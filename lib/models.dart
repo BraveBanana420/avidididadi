@@ -646,8 +646,8 @@ class WorkoutStep {
     if (durataMin.isNotEmpty) p.add('$durataMin min');
     if (intensita.isNotEmpty) p.add(l10n.intensita2(intensita));
     // Il secondo obiettivo va tenuto durante lo stesso blocco (cadenza,
-    // tecnica), non dopo: "e intanto", non "poi".
-    if (obiettivo2.isNotEmpty) p.add('e intanto $obiettivo2');
+    // tecnica), non dopo: "e", non "poi".
+    if (obiettivo2.isNotEmpty) p.add('e $obiettivo2');
     if (recuperoS.isNotEmpty) p.add(l10n.recuperoS(recuperoS));
     return p.join(', ');
   }
