@@ -4,13 +4,8 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   final oggi = DateTime(2026, 12, 1); // martedì
-  Sessione s(
-    String id,
-    DateTime d,
-    String sport,
-    int min, [
-    double km = 0,
-  ]) => Sessione(id: id, data: d, sport: sport, durataMin: min, distanzaKm: km);
+  Sessione s(String id, DateTime d, String sport, int min, [double km = 0]) =>
+      Sessione(id: id, data: d, sport: sport, durataMin: min, distanzaKm: km);
 
   // Un principiante: corse corte, una camminata lunga, un po' di palestra.
   final sessioni = [
@@ -43,10 +38,11 @@ void main() {
     });
 
     test('il futuro non conta', () {
-      final t = totaliSemplici([
-        ...sessioni,
-        s('x', DateTime(2026, 12, 3), 'Corsa', 30, 5),
-      ], PeriodoSemplice.mese, oggi);
+      final t = totaliSemplici(
+        [...sessioni, s('x', DateTime(2026, 12, 3), 'Corsa', 30, 5)],
+        PeriodoSemplice.mese,
+        oggi,
+      );
       expect(t.allenamenti, 2);
     });
   });
