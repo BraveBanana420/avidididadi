@@ -393,13 +393,14 @@ class ProfileScreen extends StatelessWidget {
                       lingueApp[codiceLingua]!,
                       const LinguaScreen(),
                     ),
-                    if (p.modoAvanzato)
-                      voce(
-                        Icons.bluetooth_rounded,
-                        l10n.mieiSensori,
-                        l10n.fasciaCardioRulloSensori,
-                        SensoriScreen(state: state),
-                      ),
+                    // Anche nella versione semplice: collegando un sensore
+                    // nuovo l'app passa da sola alla versione completa.
+                    voce(
+                      Icons.bluetooth_rounded,
+                      l10n.mieiSensori,
+                      l10n.fasciaCardioRulloSensori,
+                      SensoriScreen(state: state),
+                    ),
                     RigaPulse(
                       segno: const IconaQuadrata(Icons.speed_rounded),
                       titolo: l10n.funzioniAvanzate,
