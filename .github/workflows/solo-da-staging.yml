@@ -1,0 +1,28 @@
+# Su main arriva solo staging: ogni modifica passa prima da staging (e dal
+# telefono), poi si porta su main tutta insieme quando si rilascia.
+# Una PR verso main da un altro ramo fallisce qui; la protezione di main su
+# GitHub chiede che questo controllo sia verde prima di unire.
+name: Solo da staging
+
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, reopened, synchronize, edited]
+
+permissions: {}
+
+jobs:
+  solo-da-staging:
+    name: Su main solo da staging
+    runs-on: ubuntu-latest
+    steps:
+      - name: Controlla il ramo di partenza
+        env:
+          DA: ${{ github.head_ref }}
+          REPO_DA: ${{ github.event.pull_request.head.repo.full_name }}
+        run: |
+          if [ "$DA" != "staging" ] || [ "$REPO_DA" != "$GITHUB_REPOSITORY" ]; then
+            echo "::error::Su main si unisce solo staging. Cambia la destinazione di questa PR in staging (Edit accanto al titolo)."
+            exit 1
+          fi
+          echo "PR da staging: va bene."
