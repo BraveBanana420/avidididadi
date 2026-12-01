@@ -104,15 +104,28 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   final pagine = PageController();
+
+  /// La pagina visibile nella barra (non la sezione: senza Coach, Profilo è
+  /// la terza).
   int tab = 0;
+
+  /// Le sezioni nella barra: 0 Oggi, 1 Progressi, 2 Coach, 3 Profilo. Nella
+  /// versione semplice il Coach c'è solo con l'assistente collegato.
+  List<int> _sezioniPrima = const [0, 1, 2, 3];
+  bool _stesse(List<int> a, List<int> b) =>
+      a.length == b.length && a.indexed.every((e) => b[e.$1] == e.$2);
+
+  List<int> get _sezioni =>
+      state.coachInVista ? const [0, 1, 2, 3] : const [0, 1, 3];
 
   @override
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
     // Il giro guidato passa da una sezione all'altra.
-    vaiAllaSezione = (i) {
-      if (!mounted) return;
+    vaiAllaSezione = (sezione) {
+      final i = _sezioni.indexOf(sezione);
+      if (!mounted || i < 0) return;
       pagine.jumpToPage(i);
       setState(() => tab = i);
     };
@@ -264,8 +277,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   void _daAgente(String testo) {
     if (!mounted || !state.assistente.esterno) return;
     state.riceviDaAgente(testo);
-    pagine.jumpToPage(2);
-    setState(() => tab = 2);
+    vaiAllaSezione?.call(2);
     // Se è aperta un'altra pagina (es. un allenamento) non si chiude: avviso.
     if (Navigator.of(context).canPop()) {
       ScaffoldMessenger.of(context)
@@ -307,7 +319,36 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: state,
+    builder: (context, _) => _schermata(context),
+  );
+
+  Widget _schermata(BuildContext context) {
+    final sezioni = _sezioni;
+    coachInBarra = sezioni.contains(2);
+    // Il Coach compare o sparisce (versione completa accesa o spenta): si
+    // resta nella stessa sezione, o si torna a Oggi se era il Coach.
+    if (!_stesse(sezioni, _sezioniPrima)) {
+      final aperta = tab < _sezioniPrima.length ? _sezioniPrima[tab] : 0;
+      tab = sezioni.indexOf(aperta).clamp(0, sezioni.length - 1);
+      _sezioniPrima = sezioni;
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (pagine.hasClients) pagine.jumpToPage(tab);
+      });
+    }
+    final pagineSezioni = {
+      0: _TieniViva(child: CalendarScreen(state: state)),
+      1: _TieniViva(child: ProgressScreen(state: state)),
+      2: _TieniViva(child: AssistenteScreen(state: state)),
+      3: _TieniViva(child: ProfileScreen(state: state)),
+    };
+    final vociSezioni = {
+      0: VoceBarra(Icons.today_rounded, l10n.oggi),
+      1: VoceBarra(Icons.insights_rounded, l10n.progressi),
+      2: VoceBarra(Icons.forum_rounded, l10n.coach),
+      3: VoceBarra(Icons.person_outline_rounded, l10n.profilo),
+    };
     return IndietroAOggi(
       sezione: tab,
       tornaAOggi: () => _vaiA(0),
@@ -320,24 +361,14 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
           child: PageView(
             controller: pagine,
             onPageChanged: (i) => setState(() => tab = i),
-            children: [
-              _TieniViva(child: CalendarScreen(state: state)),
-              _TieniViva(child: ProgressScreen(state: state)),
-              _TieniViva(child: AssistenteScreen(state: state)),
-              _TieniViva(child: ProfileScreen(state: state)),
-            ],
+            children: [for (final s in sezioni) pagineSezioni[s]!],
           ),
         ),
         bottomNavigationBar: BarraPulse(
           key: ChiaviTour.barra,
-          chiavi: ChiaviTour.voci,
+          chiavi: [for (final s in sezioni) ChiaviTour.voci[s]],
           attiva: tab,
-          voci: [
-            VoceBarra(Icons.today_rounded, l10n.oggi),
-            VoceBarra(Icons.insights_rounded, l10n.progressi),
-            VoceBarra(Icons.forum_rounded, l10n.coach),
-            VoceBarra(Icons.person_outline_rounded, l10n.profilo),
-          ],
+          voci: [for (final s in sezioni) vociSezioni[s]!],
           onTocca: _vaiA,
         ),
       ),

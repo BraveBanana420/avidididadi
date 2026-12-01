@@ -1717,12 +1717,14 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                                   Padding(
                                     padding: const EdgeInsets.only(top: 4),
                                     child: Text(
-                                      intensitaCon(
-                                        mostraTesto(b.intensita),
-                                        widget.sport,
-                                        _zonePotenza,
-                                        _zone,
-                                      ),
+                                      versioneSemplice
+                                          ? senzaZone(mostraTesto(b.intensita))
+                                          : intensitaCon(
+                                              mostraTesto(b.intensita),
+                                              widget.sport,
+                                              _zonePotenza,
+                                              _zone,
+                                            ),
                                       style: t.bodyMedium,
                                     ),
                                   ),
@@ -1731,7 +1733,8 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                                     mostraTesto(b.obiettivo2),
                                     style: t.bodyMedium,
                                   ),
-                                if (sensazioneDi(b.intensita) != null)
+                                if (!versioneSemplice &&
+                                    sensazioneDi(b.intensita) != null)
                                   Text(
                                     sensazioneDi(b.intensita)!,
                                     style: t.bodySmall?.copyWith(

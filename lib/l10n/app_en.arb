@@ -2096,5 +2096,17 @@
   "formatoPost": "Post",
   "formatoStoria": "Story",
   "passiDiOggi": "{p0} steps today",
-  "passiIeriHc": "From Health Connect. Yesterday {p0}."
+  "passiIeriHc": "From Health Connect. Yesterday {p0}.",
+  "psMese": "Month",
+  "psAnno": "Year",
+  "psSempre": "All time",
+  "psAllenamenti": "workouts",
+  "psInMovimento": "moving",
+  "psOreSettimana": "Hours per week",
+  "psTuoiRecord": "Your records",
+  "psPassoMigliore": "Best pace (at least 5 km)",
+  "psCorsaPiuLunga": "Longest run",
+  "psAllenamentoPiuLungo": "Longest workout",
+  "psSettimaneDiFila": "Weeks in a row",
+  "psCondividiSettimana": "Share the week"
 }

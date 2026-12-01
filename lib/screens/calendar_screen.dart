@@ -1696,6 +1696,8 @@ class PromemoriaTest extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Versione semplice: niente FTP né test.
+    if (!state.profilo.modoAvanzato) return const SizedBox.shrink();
     final oggi = soloData(DateTime.now());
     final rimandatoFtp = state.profilo.testRimandati['FTP'];
     final ftp = state.ftpProposto;

@@ -7715,4 +7715,40 @@ class AppLocalizationsEl extends AppLocalizations {
   String passiIeriHc(Object p0) {
     return 'Από το Health Connect. Χθες $p0.';
   }
+
+  @override
+  String get psMese => 'Μήνας';
+
+  @override
+  String get psAnno => 'Έτος';
+
+  @override
+  String get psSempre => 'Πάντα';
+
+  @override
+  String get psAllenamenti => 'προπονήσεις';
+
+  @override
+  String get psInMovimento => 'σε κίνηση';
+
+  @override
+  String get psOreSettimana => 'Ώρες την εβδομάδα';
+
+  @override
+  String get psTuoiRecord => 'Τα ρεκόρ σου';
+
+  @override
+  String get psPassoMigliore => 'Καλύτερος ρυθμός (τουλάχιστον 5 km)';
+
+  @override
+  String get psCorsaPiuLunga => 'Μεγαλύτερο τρέξιμο';
+
+  @override
+  String get psAllenamentoPiuLungo => 'Μεγαλύτερη προπόνηση';
+
+  @override
+  String get psSettimaneDiFila => 'Εβδομάδες στη σειρά';
+
+  @override
+  String get psCondividiSettimana => 'Κοινοποίησε την εβδομάδα';
 }

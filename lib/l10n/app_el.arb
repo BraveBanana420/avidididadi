@@ -2096,5 +2096,17 @@
   "formatoPost": "Ανάρτηση",
   "formatoStoria": "Ιστορία",
   "passiDiOggi": "{p0} βήματα σήμερα",
-  "passiIeriHc": "Από το Health Connect. Χθες {p0}."
+  "passiIeriHc": "Από το Health Connect. Χθες {p0}.",
+  "psMese": "Μήνας",
+  "psAnno": "Έτος",
+  "psSempre": "Πάντα",
+  "psAllenamenti": "προπονήσεις",
+  "psInMovimento": "σε κίνηση",
+  "psOreSettimana": "Ώρες την εβδομάδα",
+  "psTuoiRecord": "Τα ρεκόρ σου",
+  "psPassoMigliore": "Καλύτερος ρυθμός (τουλάχιστον 5 km)",
+  "psCorsaPiuLunga": "Μεγαλύτερο τρέξιμο",
+  "psAllenamentoPiuLungo": "Μεγαλύτερη προπόνηση",
+  "psSettimaneDiFila": "Εβδομάδες στη σειρά",
+  "psCondividiSettimana": "Κοινοποίησε την εβδομάδα"
 }

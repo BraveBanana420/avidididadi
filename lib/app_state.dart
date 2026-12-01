@@ -53,6 +53,7 @@ import 'test_soglia.dart';
 import 'webhook.dart';
 import 'webhook_sfondo.dart';
 import 'workout_base.dart';
+import 'glossario.dart';
 import 'l10n/lingua.dart';
 
 /// Sport ignorati dall'app (non mostrati né importati).
@@ -2027,6 +2028,8 @@ class AppState extends ChangeNotifier {
 
   /// Perché proporre il test dell'FTP in bici adesso (null se non serve).
   MotivoTest? get motivoTestFtpBici {
+    // Nella versione semplice niente test: chi comincia non sa cos'è l'FTP.
+    if (!profilo.modoAvanzato) return null;
     if (!_sportAttivo('Bici') || testInCalendario('Bici')) return null;
     // Se basta accettare l'FTP dalle uscite, il test non serve.
     if (ftpProposto != null) return null;
@@ -2043,6 +2046,7 @@ class AppState extends ChangeNotifier {
 
   /// Perché proporre il test del passo critico (null se non serve).
   MotivoTest? get motivoTestPassoCritico {
+    if (!profilo.modoAvanzato) return null;
     if (!_sportAttivo('Nuoto') || testInCalendario('Nuoto')) return null;
     return motivoTestNuoto(
       ultimoTest: profilo.passoCriticoData,
@@ -3051,6 +3055,13 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// Il Coach nella barra in basso: sempre nella versione completa, in
+  /// quella semplice solo se l'assistente è collegato (o lo è stato).
+  bool get coachInVista =>
+      profilo.modoAvanzato ||
+      assistente.esterno ||
+      assistente.consensi.isNotEmpty;
+
   /// Passi di oggi e di ieri da Health Connect (dal telefono o dall'orologio).
   /// Solo in memoria: si rileggono a ogni sincronizzazione.
   PassiGiorno? passiGiorno;
@@ -3589,6 +3600,7 @@ class AppState extends ChangeNotifier {
   /// ognuna delle tante scritture del piano.
   @override
   void notifyListeners() {
+    versioneSemplice = !profilo.modoAvanzato;
     super.notifyListeners();
     if (!webhook.attivo) return;
     _controlloWebhook?.cancel();
