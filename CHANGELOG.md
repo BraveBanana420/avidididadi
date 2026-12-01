@@ -6,6 +6,11 @@ Una sezione per ogni versione distribuita: novità rispetto alla precedente, mol
 
 - Condividi: nuova grafica "Grafici" con battito, potenza, passo, cadenza e altitudine, uno alla volta scorrendo l'anteprima col dito, anche sopra una tua foto.
 - Corsa, nuoto, bici e camminata: in Oggi e prima del via non compare più il numero di "esercizi".
+- All'apertura una breve animazione: l'icona diventa il logo #avidididadi (un tocco la salta).
+- Condividi: si sceglie tra post (4:5) e storia (9:16), con le zone coperte da Instagram lasciate libere.
+- Oggi: i passi di oggi e di ieri da Health Connect.
+- Versione semplice: in basso solo Oggi, Progressi e Profilo; intensità a parole invece delle zone; niente test FTP o del passo critico.
+- Versione semplice: Progressi con mese, anno o sempre, totali, ore a settimana e record; Profilo con meno voci.
 
 ## 1.2.0
 
