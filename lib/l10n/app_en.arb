@@ -2092,5 +2092,21 @@
   "scorriCambiareGrafico": "Swipe the preview with your finger to change chart.",
   "mettiSopraFoto": "Put it on one of your photos",
   "togliFoto": "Remove the photo",
-  "spostaFotoScorriGrafico": "Move and zoom the photo with two fingers; swipe the chart at the bottom to change it."
+  "spostaFotoScorriGrafico": "Move and zoom the photo with two fingers; swipe the chart at the bottom to change it.",
+  "formatoPost": "Post",
+  "formatoStoria": "Story",
+  "passiDiOggi": "{p0} steps today",
+  "passiIeriHc": "From Health Connect. Yesterday {p0}.",
+  "psMese": "Month",
+  "psAnno": "Year",
+  "psSempre": "All time",
+  "psAllenamenti": "workouts",
+  "psInMovimento": "moving",
+  "psOreSettimana": "Hours per week",
+  "psTuoiRecord": "Your records",
+  "psPassoMigliore": "Best pace (at least 5 km)",
+  "psCorsaPiuLunga": "Longest run",
+  "psAllenamentoPiuLungo": "Longest workout",
+  "psSettimaneDiFila": "Weeks in a row",
+  "psCondividiSettimana": "Share the week"
 }

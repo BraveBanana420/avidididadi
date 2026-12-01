@@ -533,6 +533,28 @@ void main() {
       ('chiaro neon', creaTema(Brightness.light, neon: true)),
     ]) {
       for (final MapEntry(key: grafica, value: w) in immagini.entries) {
+        testWidgets('$grafica, storia 9:16: $nome', (t) async {
+          final f = FormatoCondiviso.storia;
+          await t.pumpWidget(
+            MaterialApp(
+              theme: tema,
+              home: Scaffold(
+                body: Center(
+                  child: SizedBox(
+                    width: 360,
+                    height: altezzaCondivisa(f),
+                    child: FormatoImmagine(formato: f, child: w),
+                  ),
+                ),
+              ),
+            ),
+          );
+          // Il logo resta fuori dalla zona che Instagram copre in alto.
+          final logo = t.getTopLeft(find.text('#avidididadi'));
+          final cima = t.getTopLeft(find.byType(FormatoImmagine));
+          expect(logo.dy - cima.dy, greaterThanOrEqualTo(zoneCoperte(f).top));
+          expect(t.takeException(), isNull);
+        });
         testWidgets('$grafica: $nome', (t) async {
           await t.pumpWidget(
             MaterialApp(

@@ -18,6 +18,7 @@ import 'package:allenamenti_app/attivita_libera.dart';
 import 'package:allenamenti_app/avvisi.dart';
 import 'package:allenamenti_app/battito.dart';
 import 'package:allenamenti_app/feedback.dart';
+import 'package:allenamenti_app/intro_avvio.dart';
 import 'package:allenamenti_app/l10n/lingua.dart';
 import 'package:allenamenti_app/main.dart';
 import 'package:allenamenti_app/models.dart';
@@ -38,7 +39,8 @@ import 'package:flutter_test/flutter_test.dart';
 final _cornice = GlobalKey();
 const _lingua = String.fromEnvironment('LINGUA', defaultValue: 'it');
 final _uscita = Directory(
-  _lingua == 'it' ? 'build/schermate' : 'build/schermate_$_lingua',
+  '${_lingua == 'it' ? 'build/schermate' : 'build/schermate_$_lingua'}'
+  '${const bool.fromEnvironment('SEMPLICE') ? '_semplice' : ''}',
 );
 
 /// I caratteri veri (nei test, senza questo, il testo è fatto di rettangoli).
@@ -66,6 +68,8 @@ Future<void> _preparaDati() async {
     giorni: 5,
     minuti: 45,
     livello: 'intermedio',
+    // Versione completa, oppure semplice con --dart-define=SEMPLICE=true.
+    avanzata: !const bool.fromEnvironment('SEMPLICE'),
   );
   final oggi = soloData(DateTime.now());
   DateTime g(int fa) => oggi.subtract(Duration(days: fa));
@@ -279,6 +283,8 @@ void main() {
       addTearDown(t.view.reset);
       tema.value = scuro ? ThemeMode.dark : ThemeMode.light;
       neon.value = conNeon;
+      // Le schermate si fotografano senza l'animazione d'avvio.
+      introFatta.value = true;
       // Nei test le ombre sono rettangoli neri: qui servono quelle vere.
       debugDisableShadows = false;
       try {
@@ -309,9 +315,12 @@ void main() {
         await _scorri(t);
         await _foto(t, nome, '06_progressi_fondo');
 
-        await t.tap(find.byKey(ChiaviTour.voci[2]));
-        await _assesta(t);
-        await _foto(t, nome, '07_coach');
+        // Nella versione semplice il Coach non è nella barra.
+        if (find.byKey(ChiaviTour.voci[2]).evaluate().isNotEmpty) {
+          await t.tap(find.byKey(ChiaviTour.voci[2]));
+          await _assesta(t);
+          await _foto(t, nome, '07_coach');
+        }
 
         await t.tap(find.byKey(ChiaviTour.voci[3]));
         await _assesta(t);

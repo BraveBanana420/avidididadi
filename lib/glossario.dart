@@ -1,3 +1,4 @@
+import 'l10n/app_localizations.dart';
 import 'l10n/lingua.dart';
 
 // Spiegazioni in parole semplici dei termini dell'allenamento, per chi non si
@@ -29,20 +30,45 @@ String? spiegaSeduta(String sport, String tipo) =>
     (tipo.isEmpty ? spiegazioniSedute[sport.trim().toLowerCase()] : null);
 
 /// Come si riconosce ogni zona di frequenza cardiaca, senza cardiofrequenzimetro.
-Map<int, String> get sensazioniZone => {
-  1: l10n.moltoFacileComeCamminata,
-  2: l10n.facileRiesciParlare,
-  3: l10n.medioParliMaFatica,
-  4: l10n.impegnativoSoloPocheParole,
-  5: l10n.alMassimoSiRegge,
+Map<int, String> get sensazioniZone => sensazioniZoneIn(l10n);
+
+/// Come [sensazioniZone], in una lingua scelta (per esempio quella della voce).
+Map<int, String> sensazioniZoneIn(AppLocalizations l) => {
+  1: l.moltoFacileComeCamminata,
+  2: l.facileRiesciParlare,
+  3: l.medioParliMaFatica,
+  4: l.impegnativoSoloPocheParole,
+  5: l.alMassimoSiRegge,
 };
 
 final _zona = RegExp(r'(?:zon[ae]|[ζΖ]ώνη) (\d)');
 
 /// "intensità zona 2" diventa anche "facile: riesci a parlare".
-String? sensazioneDi(String testo) {
+String? sensazioneDi(String testo, [AppLocalizations? lingua]) {
   final m = _zona.firstMatch(testo);
-  return m == null ? null : sensazioniZone[int.parse(m.group(1)!)];
+  if (m == null) return null;
+  return sensazioniZoneIn(lingua ?? l10n)[int.parse(m.group(1)!)];
+}
+
+/// Versione semplice dell'app (Profilo → Versione completa spenta): niente
+/// zone, watt o test, l'intensità si dice con le sensazioni. La tiene
+/// aggiornata AppState, come [temaScuroAttivo] per i colori.
+bool versioneSemplice = false;
+
+/// "zona 2" o "zona 1-2" (anche "zone 2-3") con il numero o i numeri.
+final _zone = RegExp(r'(?:[Zz]on[ae]|[ζΖ]ώνη) (\d)(?:\s*[-–]\s*(\d))?');
+
+/// Il testo dell'intensità senza zone: "zona 2" diventa "facile: riesci a
+/// parlare". Con due zone ("zona 1-2") vale la più alta, il limite da non
+/// passare. Il resto (passi al km, ripetizioni) resta com'è.
+String senzaZone(String testo, [AppLocalizations? lingua]) {
+  final sensazioni = sensazioniZoneIn(lingua ?? l10n);
+  final out = testo.replaceAllMapped(_zone, (m) {
+    final n = int.parse(m.group(2) ?? m.group(1)!);
+    return sensazioni[n] ?? m.group(0)!;
+  });
+  if (out.isEmpty || out == testo) return out;
+  return out[0].toUpperCase() + out.substring(1);
 }
 
 /// Parole che si incontrano nell'app, spiegate in breve.

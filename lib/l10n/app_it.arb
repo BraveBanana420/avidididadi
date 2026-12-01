@@ -11142,5 +11142,79 @@
   "spostaFotoScorriGrafico": "Sposta e ingrandisci la foto con due dita; scorri il grafico in basso per cambiarlo.",
   "@spostaFotoScorriGrafico": {
     "description": "screens/condividi_screen.dart"
+  },
+  "formatoPost": "Post",
+  "@formatoPost": {
+    "description": "screens/condividi_screen.dart"
+  },
+  "formatoStoria": "Storia",
+  "@formatoStoria": {
+    "description": "screens/condividi_screen.dart"
+  },
+  "passiDiOggi": "{p0} passi oggi",
+  "@passiDiOggi": {
+    "description": "screens/calendar_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "passiIeriHc": "Da Health Connect. Ieri {p0}.",
+  "@passiIeriHc": {
+    "description": "screens/calendar_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "psMese": "Mese",
+  "@psMese": {
+    "description": "screens/progress_screen.dart"
+  },
+  "psAnno": "Anno",
+  "@psAnno": {
+    "description": "screens/progress_screen.dart"
+  },
+  "psSempre": "Sempre",
+  "@psSempre": {
+    "description": "screens/progress_screen.dart"
+  },
+  "psAllenamenti": "allenamenti",
+  "@psAllenamenti": {
+    "description": "screens/progress_screen.dart"
+  },
+  "psInMovimento": "in movimento",
+  "@psInMovimento": {
+    "description": "screens/progress_screen.dart"
+  },
+  "psOreSettimana": "Ore a settimana",
+  "@psOreSettimana": {
+    "description": "screens/progress_screen.dart"
+  },
+  "psTuoiRecord": "I tuoi record",
+  "@psTuoiRecord": {
+    "description": "screens/progress_screen.dart"
+  },
+  "psPassoMigliore": "Passo migliore (almeno 5 km)",
+  "@psPassoMigliore": {
+    "description": "screens/progress_screen.dart"
+  },
+  "psCorsaPiuLunga": "Corsa più lunga",
+  "@psCorsaPiuLunga": {
+    "description": "screens/progress_screen.dart"
+  },
+  "psAllenamentoPiuLungo": "Allenamento più lungo",
+  "@psAllenamentoPiuLungo": {
+    "description": "screens/progress_screen.dart"
+  },
+  "psSettimaneDiFila": "Settimane di fila",
+  "@psSettimaneDiFila": {
+    "description": "screens/progress_screen.dart"
+  },
+  "psCondividiSettimana": "Condividi la settimana",
+  "@psCondividiSettimana": {
+    "description": "screens/progress_screen.dart"
   }
 }

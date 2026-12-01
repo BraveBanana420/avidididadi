@@ -5,6 +5,7 @@ import '../carico.dart';
 import '../charts.dart';
 import '../glossario.dart';
 import '../models.dart';
+import '../progressi_semplici.dart';
 import '../pulse.dart';
 import '../recupero.dart';
 import '../widgets.dart';
@@ -34,6 +35,9 @@ class ProgressScreen extends StatefulWidget {
 class _ProgressScreenState extends State<ProgressScreen> {
   int settimane = 13;
   bool fatica = false; // grafico: tempo oppure fatica (carico)
+  PeriodoSemplice periodoSemplice = PeriodoSemplice.mese;
+
+  void _scegliPeriodo(PeriodoSemplice p) => setState(() => periodoSemplice = p);
 
   @override
   Widget build(BuildContext context) {
@@ -76,6 +80,7 @@ class _ProgressScreenState extends State<ProgressScreen> {
     }
 
     final oggi = soloData(DateTime.now());
+    if (!state.profilo.modoAvanzato) return _semplice(context, oggi);
     final lunOggi = lunediDi(oggi);
     final zone = state.zone;
     int? rpeDi(Sessione s) => state.feedbackDel(s.data, s.sport)?.fatica;
@@ -267,6 +272,171 @@ class _ProgressScreenState extends State<ProgressScreen> {
       ]);
     }
     return children;
+  }
+}
+
+extension on _ProgressScreenState {
+  /// Versione semplice: quante volte, quanti km, quanto tempo, le ore delle
+  /// ultime settimane e i record. Niente carico, fatica o recupero.
+  List<Widget> _semplice(BuildContext context, DateTime oggi) {
+    final t = Theme.of(context).textTheme;
+    final state = widget.state;
+    final tutte = state.sessioni;
+    final tot = totaliSemplici(tutte, periodoSemplice, oggi);
+    final rec = recordSemplici(tutte, oggi);
+
+    // Le ore delle ultime 8 settimane, sport per sport.
+    final lunOggi = lunediDi(oggi);
+    final inizi = [
+      for (var i = 7; i >= 0; i--)
+        DateTime(lunOggi.year, lunOggi.month, lunOggi.day - 7 * i),
+    ];
+    final indice = {for (final (i, d) in inizi.indexed) d: i};
+    final valori = List.generate(inizi.length, (_) => <String, double>{});
+    final conteggi = List.generate(inizi.length, (_) => <String, int>{});
+    final perSport = <String, List<Sessione>>{};
+    for (final s in tutte) {
+      final i = indice[lunediDi(s.data)];
+      if (i == null) continue;
+      (perSport[s.sport] ??= []).add(s);
+      valori[i][s.sport] = (valori[i][s.sport] ?? 0) + s.durataMin / 60;
+      conteggi[i][s.sport] = (conteggi[i][s.sport] ?? 0) + 1;
+    }
+    final sport = perSport.keys.toList()
+      ..sort((a, b) => perSport[b]!.length.compareTo(perSport[a]!.length));
+
+    Widget numero(String valore, String etichetta) => Expanded(
+      child: SuperficiePulse(
+        padding: const EdgeInsets.symmetric(vertical: 14, horizontal: 6),
+        child: Column(
+          children: [
+            FittedBox(
+              fit: BoxFit.scaleDown,
+              child: Text(valore, style: t.headlineSmall?.cifreFisse),
+            ),
+            Text(etichetta, textAlign: TextAlign.center, style: t.labelMedium),
+          ],
+        ),
+      ),
+    );
+
+    final record = [
+      if (rec.passoMigliore case final p?)
+        (Icons.speed_rounded, l10n.psPassoMigliore, '${fmtPassoKm(p)} /km'),
+      if (rec.corsaPiuLunga case final km?)
+        (Icons.route_rounded, l10n.psCorsaPiuLunga, '${fmtNum(km)} km'),
+      if (rec.allenamentoPiuLungo case (final min, final s))
+        (iconaSport(s), l10n.psAllenamentoPiuLungo, fmtOre(min / 60)),
+      if (rec.settimaneDiFila > 0)
+        (
+          Icons.local_fire_department_rounded,
+          l10n.psSettimaneDiFila,
+          '${rec.settimaneDiFila}',
+        ),
+    ];
+
+    return [
+      Text(l10n.progressi, style: t.headlineMedium),
+      const SizedBox(height: 16),
+      SizedBox(
+        width: double.infinity,
+        child: SegmentedButton<PeriodoSemplice>(
+          showSelectedIcon: false,
+          segments: [
+            ButtonSegment(
+              value: PeriodoSemplice.mese,
+              label: Text(l10n.psMese),
+            ),
+            ButtonSegment(
+              value: PeriodoSemplice.anno,
+              label: Text(l10n.psAnno),
+            ),
+            ButtonSegment(
+              value: PeriodoSemplice.sempre,
+              label: Text(l10n.psSempre),
+            ),
+          ],
+          selected: {periodoSemplice},
+          onSelectionChanged: (v) => _scegliPeriodo(v.first),
+        ),
+      ),
+      const SizedBox(height: 12),
+      Row(
+        children: [
+          numero('${tot.allenamenti}', l10n.psAllenamenti),
+          const SizedBox(width: 8),
+          numero(fmtNum(tot.km), 'km'),
+          const SizedBox(width: 8),
+          numero(fmtOre(tot.ore), l10n.psInMovimento),
+        ],
+      ),
+      TitoloSezione(l10n.psOreSettimana),
+      SuperficiePulse(
+        padding: const EdgeInsets.fromLTRB(14, 16, 14, 14),
+        child: sport.isEmpty
+            ? Text(l10n.nessunAllenamentoQuestoPeriodo)
+            : Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  GraficoBarre(
+                    valori: valori,
+                    sport: sport,
+                    etichette: [for (final d in inizi) '${d.day}/${d.month}'],
+                    conteggi: conteggi,
+                    formato: fmtOre,
+                  ),
+                  const SizedBox(height: 8),
+                  Wrap(
+                    spacing: 14,
+                    runSpacing: 4,
+                    children: [
+                      for (final s in sport)
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          children: [
+                            Icon(
+                              Icons.circle_rounded,
+                              size: 10,
+                              color: coloreSport(s),
+                            ),
+                            const SizedBox(width: 4),
+                            Text(mostra(s)),
+                          ],
+                        ),
+                    ],
+                  ),
+                ],
+              ),
+      ),
+      if (record.isNotEmpty) ...[
+        TitoloSezione(l10n.psTuoiRecord),
+        SuperficiePulse(
+          padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 4),
+          child: Column(
+            children: [
+              for (final (i, (icona, nome, valore)) in record.indexed)
+                RigaPulse(
+                  segno: IconaQuadrata(icona),
+                  titolo: nome,
+                  fine: Text(
+                    valore,
+                    style: t.titleMedium?.copyWith(fontWeight: FontWeight.w800),
+                  ),
+                  linea: i < record.length - 1,
+                ),
+            ],
+          ),
+        ),
+      ],
+      const SizedBox(height: 8),
+      Center(
+        child: TextButton.icon(
+          onPressed: () => apriCondividiSettimana(context, state),
+          icon: const Icon(Icons.share_rounded),
+          label: Text(l10n.psCondividiSettimana),
+        ),
+      ),
+    ];
   }
 }
 

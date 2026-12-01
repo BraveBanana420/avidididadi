@@ -12667,6 +12667,102 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Sposta e ingrandisci la foto con due dita; scorri il grafico in basso per cambiarlo.'**
   String get spostaFotoScorriGrafico;
+
+  /// screens/condividi_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Post'**
+  String get formatoPost;
+
+  /// screens/condividi_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Storia'**
+  String get formatoStoria;
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} passi oggi'**
+  String passiDiOggi(Object p0);
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Da Health Connect. Ieri {p0}.'**
+  String passiIeriHc(Object p0);
+
+  /// screens/progress_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Mese'**
+  String get psMese;
+
+  /// screens/progress_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Anno'**
+  String get psAnno;
+
+  /// screens/progress_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Sempre'**
+  String get psSempre;
+
+  /// screens/progress_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'allenamenti'**
+  String get psAllenamenti;
+
+  /// screens/progress_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'in movimento'**
+  String get psInMovimento;
+
+  /// screens/progress_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Ore a settimana'**
+  String get psOreSettimana;
+
+  /// screens/progress_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'I tuoi record'**
+  String get psTuoiRecord;
+
+  /// screens/progress_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Passo migliore (almeno 5 km)'**
+  String get psPassoMigliore;
+
+  /// screens/progress_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Corsa più lunga'**
+  String get psCorsaPiuLunga;
+
+  /// screens/progress_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Allenamento più lungo'**
+  String get psAllenamentoPiuLungo;
+
+  /// screens/progress_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Settimane di fila'**
+  String get psSettimaneDiFila;
+
+  /// screens/progress_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Condividi la settimana'**
+  String get psCondividiSettimana;
 }
 
 class _AppLocalizationsDelegate

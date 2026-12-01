@@ -7699,4 +7699,56 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get spostaFotoScorriGrafico =>
       'Μετακίνησε και μεγέθυνε τη φωτογραφία με δύο δάχτυλα· σύρε το γράφημα κάτω για να το αλλάξεις.';
+
+  @override
+  String get formatoPost => 'Ανάρτηση';
+
+  @override
+  String get formatoStoria => 'Ιστορία';
+
+  @override
+  String passiDiOggi(Object p0) {
+    return '$p0 βήματα σήμερα';
+  }
+
+  @override
+  String passiIeriHc(Object p0) {
+    return 'Από το Health Connect. Χθες $p0.';
+  }
+
+  @override
+  String get psMese => 'Μήνας';
+
+  @override
+  String get psAnno => 'Έτος';
+
+  @override
+  String get psSempre => 'Πάντα';
+
+  @override
+  String get psAllenamenti => 'προπονήσεις';
+
+  @override
+  String get psInMovimento => 'σε κίνηση';
+
+  @override
+  String get psOreSettimana => 'Ώρες την εβδομάδα';
+
+  @override
+  String get psTuoiRecord => 'Τα ρεκόρ σου';
+
+  @override
+  String get psPassoMigliore => 'Καλύτερος ρυθμός (τουλάχιστον 5 km)';
+
+  @override
+  String get psCorsaPiuLunga => 'Μεγαλύτερο τρέξιμο';
+
+  @override
+  String get psAllenamentoPiuLungo => 'Μεγαλύτερη προπόνηση';
+
+  @override
+  String get psSettimaneDiFila => 'Εβδομάδες στη σειρά';
+
+  @override
+  String get psCondividiSettimana => 'Κοινοποίησε την εβδομάδα';
 }

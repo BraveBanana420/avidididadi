@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../generatore_endurance.dart';
 import '../avviso.dart';
 import '../app_state.dart';
+import '../contapassi.dart';
 import '../attivita.dart';
 import '../attivita_libera.dart';
 import '../carico.dart';
@@ -288,6 +289,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                           verso: _verso,
                         ),
                       ),
+                      if (state.passiGiorno case final p? when p.valeIl(oggi))
+                        _PassiOggi(p),
                       Motivazione(state: state),
                       Center(
                         child: TextButton.icon(
@@ -566,6 +569,46 @@ String quandoGiorno(DateTime d, DateTime oggi) =>
     };
 
 /// Il recupero di oggi in due parole, in alto a destra; un tocco spiega.
+/// I passi di oggi (e di ieri), da Health Connect: dal telefono o
+/// dall'orologio, anche senza allenamenti.
+class _PassiOggi extends StatelessWidget {
+  final PassiGiorno passi;
+  const _PassiOggi(this.passi);
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    return SuperficiePulse(
+      margine: const EdgeInsets.only(top: 12),
+      child: Row(
+        children: [
+          IconaQuadrata(
+            Icons.directions_walk_rounded,
+            colore: coloreSport('Camminata'),
+          ),
+          const SizedBox(width: 14),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  l10n.passiDiOggi(fmtPassi(passi.oggi)),
+                  style: t.titleSmall?.copyWith(fontWeight: FontWeight.w700),
+                ),
+                Text(
+                  l10n.passiIeriHc(fmtPassi(passi.ieri)),
+                  style: t.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+                ),
+              ],
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
 class _PillolaEnergia extends StatelessWidget {
   final Prontezza p;
   const _PillolaEnergia(this.p);
@@ -1653,6 +1696,8 @@ class PromemoriaTest extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    // Versione semplice: niente FTP né test.
+    if (!state.profilo.modoAvanzato) return const SizedBox.shrink();
     final oggi = soloData(DateTime.now());
     final rimandatoFtp = state.profilo.testRimandati['FTP'];
     final ftp = state.ftpProposto;
