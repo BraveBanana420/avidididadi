@@ -7639,4 +7639,10 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get spostaFotoScorriGrafico =>
       'Move and zoom the photo with two fingers; swipe the chart at the bottom to change it.';
+
+  @override
+  String get formatoPost => 'Post';
+
+  @override
+  String get formatoStoria => 'Story';
 }

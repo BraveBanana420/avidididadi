@@ -12667,6 +12667,18 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Sposta e ingrandisci la foto con due dita; scorri il grafico in basso per cambiarlo.'**
   String get spostaFotoScorriGrafico;
+
+  /// screens/condividi_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Post'**
+  String get formatoPost;
+
+  /// screens/condividi_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Storia'**
+  String get formatoStoria;
 }
 
 class _AppLocalizationsDelegate

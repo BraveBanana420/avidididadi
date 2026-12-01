@@ -41,6 +41,42 @@ import '../l10n/vocabolario.dart';
 const _larghezza = 360.0;
 const _altezza = 450.0;
 
+/// Post (4:5, 1080 × 1350) o storia (9:16, 1080 × 1920): si sceglie prima di
+/// condividere e resta per le volte dopo, finché l'app è aperta.
+enum FormatoCondiviso { post, storia }
+
+final formatoCondiviso = ValueNotifier(FormatoCondiviso.post);
+
+/// Altezza dell'immagine (prima del × 3 del PNG).
+double altezzaCondivisa(FormatoCondiviso f) =>
+    f == FormatoCondiviso.storia ? 640 : _altezza;
+
+/// Nelle storie Instagram copre l'alto (nome e barra) e il basso (risposta):
+/// lì l'immagine non mette niente di importante.
+EdgeInsets zoneCoperte(FormatoCondiviso f) => f == FormatoCondiviso.storia
+    ? const EdgeInsets.only(top: 84, bottom: 112)
+    : EdgeInsets.zero;
+
+/// Il formato dell'immagine che si sta disegnando.
+class FormatoImmagine extends InheritedWidget {
+  final FormatoCondiviso formato;
+  const FormatoImmagine({
+    super.key,
+    required this.formato,
+    required super.child,
+  });
+
+  /// Le zone da lasciare libere; nessuna fuori dalla pagina Condividi.
+  static EdgeInsets coperte(BuildContext context) => zoneCoperte(
+    context.dependOnInheritedWidgetOfExactType<FormatoImmagine>()?.formato ??
+        FormatoCondiviso.post,
+  );
+
+  @override
+  bool updateShouldNotify(FormatoImmagine vecchio) =>
+      vecchio.formato != formato;
+}
+
 /// Disegna [chiave] in PNG e apre il menu Condividi di Android.
 Future<bool> _condividi(GlobalKey chiave, String testo) async {
   final ro = chiave.currentContext?.findRenderObject();
@@ -107,13 +143,35 @@ class _Pagina extends StatelessWidget {
   });
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ValueListenableBuilder(
+    valueListenable: formatoCondiviso,
+    builder: (context, formato, _) => _pagina(context, formato),
+  );
+
+  Widget _pagina(BuildContext context, FormatoCondiviso formato) {
     return Scaffold(
       bottomNavigationBar: const MargineBarraSistema(),
       appBar: AppBar(title: Text(titolo)),
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          SegmentedButton<FormatoCondiviso>(
+            segments: [
+              ButtonSegment(
+                value: FormatoCondiviso.post,
+                icon: const Icon(Icons.crop_portrait_rounded),
+                label: Text(l10n.formatoPost),
+              ),
+              ButtonSegment(
+                value: FormatoCondiviso.storia,
+                icon: const Icon(Icons.smartphone_rounded),
+                label: Text(l10n.formatoStoria),
+              ),
+            ],
+            selected: {formato},
+            onSelectionChanged: (s) => formatoCondiviso.value = s.first,
+          ),
+          const SizedBox(height: 12),
           Center(
             child: ClipRRect(
               borderRadius: BorderRadius.circular(20),
@@ -122,8 +180,8 @@ class _Pagina extends StatelessWidget {
                   key: chiave,
                   child: SizedBox(
                     width: _larghezza,
-                    height: _altezza,
-                    child: immagine,
+                    height: altezzaCondivisa(formato),
+                    child: FormatoImmagine(formato: formato, child: immagine),
                   ),
                 ),
               ),
@@ -626,7 +684,12 @@ class _Cornice extends StatelessWidget {
               child: DecoratedBox(decoration: BoxDecoration(gradient: g)),
             ),
           Padding(
-            padding: const EdgeInsets.fromLTRB(24, 20, 24, 22),
+            padding: EdgeInsets.fromLTRB(
+              24,
+              20 + FormatoImmagine.coperte(context).top,
+              24,
+              22 + FormatoImmagine.coperte(context).bottom,
+            ),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
@@ -818,7 +881,7 @@ class ImmagineMappa extends StatelessWidget {
           left: 0,
           right: 0,
           top: 0,
-          height: 84,
+          height: 84 + FormatoImmagine.coperte(context).top,
           child: DecoratedBox(
             decoration: BoxDecoration(
               gradient: LinearGradient(
@@ -835,7 +898,7 @@ class ImmagineMappa extends StatelessWidget {
         Positioned(
           left: 20,
           right: 20,
-          top: 16,
+          top: 16 + FormatoImmagine.coperte(context).top,
           child: Row(
             children: [
               const _Marchio(),
@@ -855,7 +918,7 @@ class ImmagineMappa extends StatelessWidget {
         Positioned(
           left: 12,
           right: 12,
-          bottom: 12,
+          bottom: 12 + FormatoImmagine.coperte(context).bottom,
           child: DecoratedBox(
             decoration: BoxDecoration(
               color: scheme.surface.withValues(alpha: 0.86),
@@ -1708,7 +1771,7 @@ class _ImmagineGraficiState extends State<ImmagineGrafici> {
           child: Column(
             children: [
               Container(
-                height: 84,
+                height: 84 + FormatoImmagine.coperte(context).top,
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
@@ -1740,7 +1803,7 @@ class _ImmagineGraficiState extends State<ImmagineGrafici> {
         Positioned(
           left: 20,
           right: 20,
-          top: 16,
+          top: 16 + FormatoImmagine.coperte(context).top,
           child: IgnorePointer(
             child: Row(
               children: [
@@ -1767,7 +1830,7 @@ class _ImmagineGraficiState extends State<ImmagineGrafici> {
         Positioned(
           left: 20,
           right: 20,
-          bottom: 18,
+          bottom: 18 + FormatoImmagine.coperte(context).bottom,
           height: 190,
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
@@ -1918,7 +1981,7 @@ class ImmagineFoto extends StatelessWidget {
           child: Column(
             children: [
               Container(
-                height: 84,
+                height: 84 + FormatoImmagine.coperte(context).top,
                 decoration: BoxDecoration(
                   gradient: LinearGradient(
                     begin: Alignment.topCenter,
@@ -1950,7 +2013,7 @@ class ImmagineFoto extends StatelessWidget {
         Positioned(
           left: 20,
           right: 20,
-          top: 16,
+          top: 16 + FormatoImmagine.coperte(context).top,
           child: IgnorePointer(
             child: Row(
               children: [
@@ -1977,7 +2040,7 @@ class ImmagineFoto extends StatelessWidget {
         Positioned(
           left: 20,
           right: 20,
-          bottom: 18,
+          bottom: 18 + FormatoImmagine.coperte(context).bottom,
           child: IgnorePointer(
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,

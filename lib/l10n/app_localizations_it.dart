@@ -7666,4 +7666,10 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get spostaFotoScorriGrafico =>
       'Sposta e ingrandisci la foto con due dita; scorri il grafico in basso per cambiarlo.';
+
+  @override
+  String get formatoPost => 'Post';
+
+  @override
+  String get formatoStoria => 'Storia';
 }

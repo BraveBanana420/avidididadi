@@ -11142,5 +11142,13 @@
   "spostaFotoScorriGrafico": "Sposta e ingrandisci la foto con due dita; scorri il grafico in basso per cambiarlo.",
   "@spostaFotoScorriGrafico": {
     "description": "screens/condividi_screen.dart"
+  },
+  "formatoPost": "Post",
+  "@formatoPost": {
+    "description": "screens/condividi_screen.dart"
+  },
+  "formatoStoria": "Storia",
+  "@formatoStoria": {
+    "description": "screens/condividi_screen.dart"
   }
 }

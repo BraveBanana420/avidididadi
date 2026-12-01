@@ -7699,4 +7699,10 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get spostaFotoScorriGrafico =>
       'Μετακίνησε και μεγέθυνε τη φωτογραφία με δύο δάχτυλα· σύρε το γράφημα κάτω για να το αλλάξεις.';
+
+  @override
+  String get formatoPost => 'Ανάρτηση';
+
+  @override
+  String get formatoStoria => 'Ιστορία';
 }
