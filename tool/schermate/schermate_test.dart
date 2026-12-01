@@ -18,6 +18,7 @@ import 'package:allenamenti_app/attivita_libera.dart';
 import 'package:allenamenti_app/avvisi.dart';
 import 'package:allenamenti_app/battito.dart';
 import 'package:allenamenti_app/feedback.dart';
+import 'package:allenamenti_app/intro_avvio.dart';
 import 'package:allenamenti_app/l10n/lingua.dart';
 import 'package:allenamenti_app/main.dart';
 import 'package:allenamenti_app/models.dart';
@@ -279,6 +280,8 @@ void main() {
       addTearDown(t.view.reset);
       tema.value = scuro ? ThemeMode.dark : ThemeMode.light;
       neon.value = conNeon;
+      // Le schermate si fotografano senza l'animazione d'avvio.
+      introFatta.value = true;
       // Nei test le ombre sono rettangoli neri: qui servono quelle vere.
       debugDisableShadows = false;
       try {

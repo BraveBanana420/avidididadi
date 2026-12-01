@@ -8,6 +8,7 @@ import 'app_state.dart';
 import 'condivisione.dart';
 import 'health_connect.dart';
 import 'in_corso.dart';
+import 'intro_avvio.dart';
 import 'models.dart';
 import 'pulse.dart';
 import 'sincronizzazione.dart';
@@ -63,7 +64,8 @@ class AllenamentiApp extends StatelessWidget {
         builder: (context, child) {
           temaScuroAttivo = Theme.of(context).brightness == Brightness.dark;
           neonAttivo = neon.value;
-          return child!;
+          // All'apertura, sopra tutto (anche le pagine del primo avvio).
+          return ConIntro(child: child!);
         },
         home: const HomePage(),
       ),
