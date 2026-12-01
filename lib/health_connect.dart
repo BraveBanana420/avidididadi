@@ -179,6 +179,19 @@ class HealthConnectService {
     );
   }
 
+  /// Passi tra [da] e [a], sommati da Health Connect senza contare due volte
+  /// quelli scritti da più app (telefono e orologio). Null senza permesso.
+  Future<int?> passiTra(DateTime da, DateTime a) async {
+    await _configura();
+    final ok =
+        await _h.hasPermissions([
+          HealthDataType.STEPS,
+        ], permissions: _soloLettura(1)) ??
+        false;
+    if (!ok) return null;
+    return _h.getTotalStepsInInterval(da, a);
+  }
+
   /// FC a riposo, HRV e sonno tra [da] e [a], raggruppati per giorno. Legge
   /// solo i tipi per cui c'è il permesso.
   Future<List<GiornoRecupero>> recupero(DateTime da, DateTime a) async {

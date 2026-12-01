@@ -12679,6 +12679,18 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Storia'**
   String get formatoStoria;
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} passi oggi'**
+  String passiDiOggi(Object p0);
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Da Health Connect. Ieri {p0}.'**
+  String passiIeriHc(Object p0);
 }
 
 class _AppLocalizationsDelegate

@@ -11150,5 +11150,23 @@
   "formatoStoria": "Storia",
   "@formatoStoria": {
     "description": "screens/condividi_screen.dart"
+  },
+  "passiDiOggi": "{p0} passi oggi",
+  "@passiDiOggi": {
+    "description": "screens/calendar_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "passiIeriHc": "Da Health Connect. Ieri {p0}.",
+  "@passiIeriHc": {
+    "description": "screens/calendar_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
   }
 }

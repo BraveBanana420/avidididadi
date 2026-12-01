@@ -7645,4 +7645,14 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get formatoStoria => 'Story';
+
+  @override
+  String passiDiOggi(Object p0) {
+    return '$p0 steps today';
+  }
+
+  @override
+  String passiIeriHc(Object p0) {
+    return 'From Health Connect. Yesterday $p0.';
+  }
 }

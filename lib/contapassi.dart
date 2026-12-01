@@ -83,6 +83,17 @@ int? mediaPassiAlMinuto(int passi, Duration tempo) {
   return v >= 30 && v <= 260 ? v : null;
 }
 
+/// I passi di un giorno e di quello prima, letti da Health Connect.
+class PassiGiorno {
+  final DateTime giorno;
+  final int oggi;
+  final int ieri;
+  const PassiGiorno(this.giorno, this.oggi, this.ieri);
+
+  /// Si mostrano solo il giorno in cui sono stati letti e se ce ne sono.
+  bool valeIl(DateTime d) => giorno == d && (oggi > 0 || ieri > 0);
+}
+
 /// "12.345": i passi con il punto delle migliaia.
 String fmtPassi(int n) {
   final s = '$n';

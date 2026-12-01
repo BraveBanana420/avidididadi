@@ -17,6 +17,7 @@ import 'backup.dart';
 import 'backup_auto.dart';
 import 'benvenuto.dart';
 import 'condivisione.dart';
+import 'contapassi.dart';
 import 'csv.dart';
 import 'dati_live.dart';
 import 'esercizi.dart';
@@ -3028,6 +3029,7 @@ class AppState extends ChangeNotifier {
       );
       _ricombina();
       await _sincronizzaRecupero();
+      await _sincronizzaPassi();
 
       final aggiunte = nuove.where((s) => !prima.contains(s.id)).length;
       final cambiate = nuove.length - aggiunte;
@@ -3046,6 +3048,26 @@ class AppState extends ChangeNotifier {
     } finally {
       sincronizzando = false;
       notifyListeners();
+    }
+  }
+
+  /// Passi di oggi e di ieri da Health Connect (dal telefono o dall'orologio).
+  /// Solo in memoria: si rileggono a ogni sincronizzazione.
+  PassiGiorno? passiGiorno;
+
+  Future<void> _sincronizzaPassi() async {
+    try {
+      final oggi = soloData(DateTime.now());
+      final ieri = DateTime(oggi.year, oggi.month, oggi.day - 1);
+      final adOggi = await hc.passiTra(oggi, DateTime.now());
+      if (adOggi == null) return;
+      passiGiorno = PassiGiorno(
+        oggi,
+        adOggi,
+        await hc.passiTra(ieri, oggi) ?? 0,
+      );
+    } catch (e) {
+      debugPrint('Health Connect: passi non letti ($e)');
     }
   }
 

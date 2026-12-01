@@ -2094,5 +2094,7 @@
   "togliFoto": "Αφαίρεση φωτογραφίας",
   "spostaFotoScorriGrafico": "Μετακίνησε και μεγέθυνε τη φωτογραφία με δύο δάχτυλα· σύρε το γράφημα κάτω για να το αλλάξεις.",
   "formatoPost": "Ανάρτηση",
-  "formatoStoria": "Ιστορία"
+  "formatoStoria": "Ιστορία",
+  "passiDiOggi": "{p0} βήματα σήμερα",
+  "passiIeriHc": "Από το Health Connect. Χθες {p0}."
 }
