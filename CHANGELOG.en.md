@@ -2,7 +2,7 @@
 
 English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points, one line each. Greek: [CHANGELOG.el.md](CHANGELOG.el.md).
 
-## In arrivo
+## 1.3.0
 
 - Share: new "Charts" design with heart rate, power, pace, cadence and elevation, one at a time by swiping the preview, also on top of one of your photos.
 - Running, swimming, cycling and walking: Today and the screen before the start no longer show the number of "exercises".
