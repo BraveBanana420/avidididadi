@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../generatore_endurance.dart';
 import '../app_state.dart';
 import '../arrampicata.dart';
 import '../attivita_libera.dart';
@@ -1716,12 +1717,14 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                                   Padding(
                                     padding: const EdgeInsets.only(top: 4),
                                     child: Text(
-                                      intensitaCon(
-                                        mostraTesto(b.intensita),
-                                        widget.sport,
-                                        _zonePotenza,
-                                        _zone,
-                                      ),
+                                      versioneSemplice
+                                          ? senzaZone(mostraTesto(b.intensita))
+                                          : intensitaCon(
+                                              mostraTesto(b.intensita),
+                                              widget.sport,
+                                              _zonePotenza,
+                                              _zone,
+                                            ),
                                       style: t.bodyMedium,
                                     ),
                                   ),
@@ -1730,7 +1733,8 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                                     mostraTesto(b.obiettivo2),
                                     style: t.bodyMedium,
                                   ),
-                                if (sensazioneDi(b.intensita) != null)
+                                if (!versioneSemplice &&
+                                    sensazioneDi(b.intensita) != null)
                                   Text(
                                     sensazioneDi(b.intensita)!,
                                     style: t.bodySmall?.copyWith(
@@ -1938,7 +1942,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
               ),
               const SizedBox(height: 4),
               TestoUnaRiga(
-                widget.libera
+                widget.libera || !contaEsercizi(widget.sport)
                     ? mostra(widget.nome)
                     : l10n.esercizi2(mostra(widget.nome), nPassi),
                 style: t.bodySmall,

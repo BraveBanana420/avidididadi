@@ -7619,4 +7619,76 @@ class AppLocalizationsEn extends AppLocalizations {
   String parteForza(Object p0) {
     return 'the strength plan \"$p0\"';
   }
+
+  @override
+  String get graficiScelta => 'Charts';
+
+  @override
+  String get massimoBreve => 'Max';
+
+  @override
+  String get scorriCambiareGrafico =>
+      'Swipe the preview with your finger to change chart.';
+
+  @override
+  String get mettiSopraFoto => 'Put it on one of your photos';
+
+  @override
+  String get togliFoto => 'Remove the photo';
+
+  @override
+  String get spostaFotoScorriGrafico =>
+      'Move and zoom the photo with two fingers; swipe the chart at the bottom to change it.';
+
+  @override
+  String get formatoPost => 'Post';
+
+  @override
+  String get formatoStoria => 'Story';
+
+  @override
+  String passiDiOggi(Object p0) {
+    return '$p0 steps today';
+  }
+
+  @override
+  String passiIeriHc(Object p0) {
+    return 'From Health Connect. Yesterday $p0.';
+  }
+
+  @override
+  String get psMese => 'Month';
+
+  @override
+  String get psAnno => 'Year';
+
+  @override
+  String get psSempre => 'All time';
+
+  @override
+  String get psAllenamenti => 'workouts';
+
+  @override
+  String get psInMovimento => 'moving';
+
+  @override
+  String get psOreSettimana => 'Hours per week';
+
+  @override
+  String get psTuoiRecord => 'Your records';
+
+  @override
+  String get psPassoMigliore => 'Best pace (at least 5 km)';
+
+  @override
+  String get psCorsaPiuLunga => 'Longest run';
+
+  @override
+  String get psAllenamentoPiuLungo => 'Longest workout';
+
+  @override
+  String get psSettimaneDiFila => 'Weeks in a row';
+
+  @override
+  String get psCondividiSettimana => 'Share the week';
 }

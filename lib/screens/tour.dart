@@ -142,14 +142,24 @@ Future<void> segnaTourProposto() async {
 /// Cambia sezione: lo imposta la schermata principale.
 void Function(int sezione)? vaiAllaSezione;
 
+/// Il Coach è nella barra (nella versione semplice solo con l'assistente
+/// collegato): senza, il giro guidato salta il suo passo.
+bool coachInBarra = true;
+
 /// Avvia il giro guidato sopra tutta l'app; alla fine si torna alla sezione
 /// [da] (0 Oggi, 3 Profilo).
 void avviaTour(BuildContext context, {int da = 3}) {
   segnaTourProposto();
   late final OverlayEntry voce;
   voce = OverlayEntry(
-    builder: (_) =>
-        _Maschera(passi: passiTour, da: da, chiudi: () => voce.remove()),
+    builder: (_) => _Maschera(
+      passi: [
+        for (final p in passiTour)
+          if (p.sezione != 2 || coachInBarra) p,
+      ],
+      da: da,
+      chiudi: () => voce.remove(),
+    ),
   );
   Overlay.of(context, rootOverlay: true).insert(voce);
 }

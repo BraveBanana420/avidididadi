@@ -289,22 +289,24 @@ class ProfileScreen extends StatelessWidget {
                           CreaPianoScreen(state: state),
                           evidenza: true,
                         ),
-                        voce(
-                          Icons.assignment_rounded,
-                          l10n.mieSchede,
-                          state.schedeAttive.isEmpty
-                              ? l10n.schedePersonalTrainerO
-                              : l10n.corso(
-                                  state.schedeAttive
-                                      .map(
-                                        (s) => s.nome.isEmpty
-                                            ? mostra(s.sport)
-                                            : s.nome,
-                                      )
-                                      .join(', '),
-                                ),
-                          SchedeScreen(state: state),
-                        ),
+                        // Versione semplice: niente schede del personal trainer.
+                        if (p.modoAvanzato)
+                          voce(
+                            Icons.assignment_rounded,
+                            l10n.mieSchede,
+                            state.schedeAttive.isEmpty
+                                ? l10n.schedePersonalTrainerO
+                                : l10n.corso(
+                                    state.schedeAttive
+                                        .map(
+                                          (s) => s.nome.isEmpty
+                                              ? mostra(s.sport)
+                                              : s.nome,
+                                        )
+                                        .join(', '),
+                                  ),
+                            SchedeScreen(state: state),
+                          ),
                       ],
                     ),
                     voce(
@@ -391,6 +393,8 @@ class ProfileScreen extends StatelessWidget {
                       lingueApp[codiceLingua]!,
                       const LinguaScreen(),
                     ),
+                    // Anche nella versione semplice: collegando un sensore
+                    // nuovo l'app passa da sola alla versione completa.
                     voce(
                       Icons.bluetooth_rounded,
                       l10n.mieiSensori,
@@ -420,12 +424,13 @@ class ProfileScreen extends StatelessWidget {
                         l10n.tuoiAllenamentiCrealiFalli,
                         AllenamentiArrampicataScreen(state: state),
                       ),
-                    voce(
-                      Icons.route_rounded,
-                      l10n.mieiPercorsi,
-                      l10n.gpxSeguireMappaIndicazioni,
-                      PercorsiScreen(state: state),
-                    ),
+                    if (p.modoAvanzato)
+                      voce(
+                        Icons.route_rounded,
+                        l10n.mieiPercorsi,
+                        l10n.gpxSeguireMappaIndicazioni,
+                        PercorsiScreen(state: state),
+                      ),
                     voce(
                       Icons.sync_rounded,
                       l10n.datiCollegamenti,
@@ -455,12 +460,13 @@ class ProfileScreen extends StatelessWidget {
                       sottotitolo: l10n.n10FunzioniPrincipaliAlla,
                       onTap: () => avviaTour(context),
                     ),
-                    voce(
-                      Icons.school_rounded,
-                      l10n.paroleDellAllenamento,
-                      l10n.zoneCaricoFartlekSpiegati,
-                      const GlossarioScreen(),
-                    ),
+                    if (p.modoAvanzato)
+                      voce(
+                        Icons.school_rounded,
+                        l10n.paroleDellAllenamento,
+                        l10n.zoneCaricoFartlekSpiegati,
+                        const GlossarioScreen(),
+                      ),
                     RigaPulse(
                       segno: const IconaQuadrata(Icons.restart_alt_rounded),
                       titolo: l10n.configurazioneGuidata,

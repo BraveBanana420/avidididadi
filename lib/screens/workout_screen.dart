@@ -353,15 +353,17 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
             // "zona 2" diventa anche bpm, con le zone personali.
             if (s.riepilogo.isNotEmpty)
               Text(
-                intensitaCon(
-                  mostraTesto(s.riepilogo),
-                  s.sport,
-                  state.zonePotenza,
-                  state.zone,
-                ),
+                versioneSemplice
+                    ? senzaZone(mostraTesto(s.riepilogo))
+                    : intensitaCon(
+                        mostraTesto(s.riepilogo),
+                        s.sport,
+                        state.zonePotenza,
+                        state.zone,
+                      ),
               ),
             // ...e come la si riconosce, anche senza orologio.
-            if (sensazioneDi(s.riepilogo) != null)
+            if (!versioneSemplice && sensazioneDi(s.riepilogo) != null)
               Text(
                 l10n.comeTiDeviSentire(sensazioneDi(s.riepilogo)!),
                 style: t.bodySmall?.copyWith(fontStyle: FontStyle.italic),

@@ -8,6 +8,7 @@ import '../serie_sessione.dart';
 import '../widgets.dart';
 import 'profilo_allenamento.dart';
 import '../l10n/lingua.dart';
+import '../glossario.dart';
 import '../l10n/vocabolario.dart';
 
 // La schermata della bici al chiuso durante l'allenamento: tutti i dati in
@@ -513,7 +514,9 @@ class _BloccoInCorso extends StatelessWidget {
                       ),
                     if (principale.isEmpty && d.intensita.isNotEmpty)
                       Text(
-                        mostraTesto(d.intensita),
+                        versioneSemplice
+                            ? senzaZone(mostraTesto(d.intensita))
+                            : mostraTesto(d.intensita),
                         maxLines: 2,
                         overflow: TextOverflow.ellipsis,
                         style: t.bodyMedium,

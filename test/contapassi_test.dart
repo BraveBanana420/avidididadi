@@ -151,4 +151,21 @@ void main() {
       expect(s.disponibile, isFalse);
     });
   });
+
+  group('passi del giorno da Health Connect', () {
+    final oggi = DateTime(2026, 12, 1);
+    test('si mostrano solo il giorno in cui sono stati letti', () {
+      final p = PassiGiorno(oggi, 6240, 8910);
+      expect(p.valeIl(oggi), isTrue);
+      expect(p.valeIl(DateTime(2026, 12, 2)), isFalse);
+    });
+    test('senza passi né oggi né ieri la scheda non compare', () {
+      expect(PassiGiorno(oggi, 0, 0).valeIl(oggi), isFalse);
+      expect(PassiGiorno(oggi, 0, 8910).valeIl(oggi), isTrue);
+    });
+    test('con il punto delle migliaia', () {
+      expect(fmtPassi(6240), '6.240');
+      expect(fmtPassi(12345), '12.345');
+    });
+  });
 }

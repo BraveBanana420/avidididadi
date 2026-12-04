@@ -81,6 +81,11 @@ TextStyle? stileMarchio(TextStyle? base) => base?.copyWith(
   letterSpacing: 0,
 );
 
+/// La fascia nera del logo e il nome chiaro sopra: uguali in ogni tema,
+/// come un adesivo.
+const fasciaMarchio = Color(0xFF000000);
+const testoMarchio = Color(0xFFF4F4F6);
+
 /// Rosso del tema scuro e neon del tema chiaro.
 const rossoPulse = Color(0xFFFF3B47);
 const rosaNeon = Color(0xFFFF2E93);

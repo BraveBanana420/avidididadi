@@ -2,6 +2,16 @@
 
 English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points, one line each. Greek: [CHANGELOG.el.md](CHANGELOG.el.md).
 
+## 1.3.0
+
+- Share: new "Charts" design with heart rate, power, pace, cadence and elevation, one at a time by swiping the preview, also on top of one of your photos.
+- Running, swimming, cycling and walking: Today and the screen before the start no longer show the number of "exercises".
+- A short animation when the app opens: the icon becomes the #avidididadi logo (one tap skips it).
+- Share: choose between post (4:5) and story (9:16), keeping clear the areas Instagram covers.
+- Today: today's and yesterday's steps from Health Connect.
+- Simple version: only Today, Progress and Profile at the bottom; intensity in words instead of zones; no FTP or critical swim speed tests.
+- Simple version: Progress with month, year or all time, totals, hours per week and records; Profile with fewer items.
+
 ## 1.2.0
 
 - Strength: the assistant prepares progressive plans (phases of a few weeks) with the app's exercises, starting from the sets you actually did.

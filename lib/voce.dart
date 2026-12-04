@@ -8,6 +8,7 @@ import 'esecuzione.dart';
 import 'models.dart';
 import 'navigazione.dart';
 import 'l10n/lingua.dart';
+import 'glossario.dart';
 import 'l10n/vocabolario.dart';
 
 // La voce dell'allenamento: frasi scritte per essere ascoltate ("zona 4",
@@ -140,7 +141,10 @@ String fraseBlocco(Blocco b) {
     l10nVoce.ora(gradiParlati(nomePerVoce(b.titolo))),
     if (b.dettaglio.isNotEmpty) parlato(_latoPerVoce(b)),
     // Intensità e obiettivo sono scritti in italiano nei dati.
-    if (b.intensita.isNotEmpty) parlato(testoPerVoce(b.intensita)),
+    if (b.intensita.isNotEmpty)
+      versioneSemplice && sensazioneDi(b.intensita, l10nVoce) != null
+          ? senzaZone(b.intensita, l10nVoce)
+          : parlato(testoPerVoce(b.intensita)),
     if (b.obiettivo2.isNotEmpty) parlato(testoPerVoce(b.obiettivo2)),
   ];
   return '${pezzi.map((p) => p.trim().replaceAll(RegExp(r'[.\s]+$'), '')).join('. ')}.';
