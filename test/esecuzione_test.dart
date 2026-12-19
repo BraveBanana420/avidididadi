@@ -135,4 +135,45 @@ void main() {
     expect(fmtTimer(const Duration(seconds: 65)), '1:05');
     expect(fmtTimer(const Duration(minutes: 62, seconds: 3)), '1:02:03');
   });
+
+  group('tornare al blocco precedente', () {
+    // Il blocco centrale di 20 minuti in bici.
+    const centrale = Blocco(
+      tipo: TipoBlocco.lavoro,
+      titolo: 'Z3',
+      passo: 1,
+      secondi: 20 * 60,
+    );
+
+    test('lasciato a metà per sbaglio: riparte da dove era', () {
+      const fatto = Duration(minutes: 6, seconds: 40);
+      expect(ripresaBlocco(centrale, fatto), fatto);
+    });
+
+    test('finito: riparte da capo', () {
+      expect(ripresaBlocco(centrale, const Duration(minutes: 20)), isNull);
+      expect(ripresaBlocco(centrale, const Duration(minutes: 21)), isNull);
+    });
+
+    test('recupero allungato con +15 s: conta anche il tempo aggiunto', () {
+      const rec = Blocco(
+        tipo: TipoBlocco.recupero,
+        titolo: 'Recupero',
+        passo: 1,
+        secondi: 60,
+      );
+      expect(ripresaBlocco(rec, const Duration(seconds: 65)), isNull);
+      expect(
+        ripresaBlocco(rec, const Duration(seconds: 65), extra: 15),
+        const Duration(seconds: 65),
+      );
+    });
+
+    test('mai iniziato o non a tempo: da capo', () {
+      expect(ripresaBlocco(centrale, null), isNull);
+      expect(ripresaBlocco(centrale, Duration.zero), isNull);
+      const serie = Blocco(tipo: TipoBlocco.lavoro, titolo: 'Squat', passo: 0);
+      expect(ripresaBlocco(serie, const Duration(seconds: 40)), isNull);
+    });
+  });
 }

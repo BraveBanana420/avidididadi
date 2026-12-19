@@ -197,6 +197,9 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
     sesso: widget.state.profilo.sesso,
   );
   final tempi = <int, Duration>{}; // tempo impiegato per ogni blocco
+  // Fin dove era arrivato ogni blocco lasciato con "avanti" (tempo e secondi
+  // aggiunti): tornando indietro si riparte da lì.
+  final _lasciati = <int, (Duration, int)>{};
 
   /// I blocchi com'è andata davvero, in ordine: per il riepilogo diviso in
   /// sezioni. Dopo una ripresa quelli di prima non ci sono più, e un elenco a
@@ -955,14 +958,16 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
     );
   }
 
-  void _nuovoBlocco({required bool aMano}) {
+  /// Fa partire il blocco [i]: da capo, o da [da] se si riprende un blocco
+  /// lasciato a metà (con i secondi [extra] già aggiunti).
+  void _nuovoBlocco({required bool aMano, Duration? da, int extra = 0}) {
     _inizioTratto = DateTime.now();
     _metriInizio = _metriOra;
     blocco
       ..reset()
       ..start();
-    _baseBlocco = Duration.zero;
-    extra = 0;
+    _baseBlocco = da ?? Duration.zero;
+    this.extra = extra;
     _ultimoBip = -1;
     ritmo.azzera();
     _ritmoCadenza.azzera();
@@ -1039,6 +1044,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
       return;
     }
     tempi[i] = (tempi[i] ?? Duration.zero) + _tempoBlocco;
+    _lasciati[i] = (_tempoBlocco, extra);
     _chiudiTratto();
     if (i >= blocchi.length - 1) {
       _fine(aMano: !daTimer);
@@ -1123,10 +1129,38 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
 
   void _indietro() {
     if (preparati || i == 0) return;
-    _chiudiTratto();
+    final k = i - 1;
+    final (fatto, extraFatto) = _lasciati[k] ?? (Duration.zero, 0);
+    final da = ripresaBlocco(blocchi[k], fatto, extra: extraFatto);
+    // Il blocco aperto per sbaglio non resta nel riepilogo: si riprende
+    // quello di prima, come se non ci si fosse mai mossi.
+    final prima = da == null ? null : _tratti.lastOrNull;
+    if (prima != null && prima.blocco == k) {
+      _inizioTratto = null;
+    } else {
+      _chiudiTratto();
+    }
+    if (da != null) {
+      // Il tempo già fatto torna nel cronometro del blocco: si toglie dal
+      // conto, che "avanti" lo rimette tutto insieme.
+      final resto = (tempi[k] ?? Duration.zero) - da;
+      if (resto > Duration.zero) {
+        tempi[k] = resto;
+      } else {
+        tempi.remove(k);
+      }
+    }
+    _lasciati.remove(k);
     setState(() {
-      i--;
-      _nuovoBlocco(aMano: true);
+      i = k;
+      _nuovoBlocco(aMano: true, da: da, extra: da == null ? 0 : extraFatto);
+      // Un tratto solo per il blocco ripreso: dall'inizio di prima, con i
+      // metri già fatti.
+      if (prima != null && prima.blocco == k) {
+        _tratti.removeLast();
+        _inizioTratto = prima.inizio;
+        _metriInizio = _metriOra - prima.metri;
+      }
     });
   }
 
