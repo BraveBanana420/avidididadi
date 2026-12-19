@@ -19,6 +19,7 @@ import '../widgets.dart';
 import '../workout_base.dart';
 import 'altra_attivita_sheet.dart';
 import 'backup_card.dart';
+import 'consiglio_card.dart';
 import 'energia.dart';
 import 'esecuzione_screen.dart';
 import 'modifica_sessione_screen.dart';
@@ -271,6 +272,8 @@ class _CalendarScreenState extends State<CalendarScreen> {
                             ? null
                             : () => _seleziona(oggi),
                       ),
+                      // Sotto la seduta: cosa fare oggi in base ai dati, e perché.
+                      ConsiglioDelGiorno(state: state),
                       // Sotto la seduta del giorno: non la spinge in basso.
                       if (!state.primaVolta) PromemoriaBackup(state: state),
                       Padding(

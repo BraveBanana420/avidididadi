@@ -11216,5 +11216,370 @@
   "psCondividiSettimana": "Condividi la settimana",
   "@psCondividiSettimana": {
     "description": "screens/progress_screen.dart"
+  },
+  "cnsTitolo": "Il consiglio del giorno",
+  "@cnsTitolo": {
+    "description": "screens/calendar_screen.dart"
+  },
+  "cnsPerche": "Perché: {p0}",
+  "@cnsPerche": {
+    "description": "screens/calendar_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "cnsChiudi": "Nascondi fino a domani",
+  "@cnsChiudi": {
+    "description": "screens/calendar_screen.dart"
+  },
+  "cnsProfiloSotto": "In Oggi, un consiglio dai tuoi dati, con il perché",
+  "@cnsProfiloSotto": {
+    "description": "screens/profile_screen.dart"
+  },
+  "cnsDato": "{p0}: {p1}, {p2}",
+  "@cnsDato": {
+    "description": "consigli.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      }
+    }
+  },
+  "cnsAccorciaCosa": "Oggi accorcia la seduta di un quarto, o falla tutta a ritmo facile.",
+  "@cnsAccorciaCosa": {
+    "description": "consigli.dart"
+  },
+  "cnsRiposaCosa": "Oggi è una buona giornata per riposare o muoverti piano.",
+  "@cnsRiposaCosa": {
+    "description": "consigli.dart"
+  },
+  "cnsRecuperoBassoPerche": "{p0}. Insieme dicono che il corpo sta ancora recuperando: spingere oggi rende poco e stanca di più.",
+  "@cnsRecuperoBassoPerche": {
+    "description": "consigli.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "cnsSonnoCosa": "Oggi evita i lavori intensi: ritmo facile o tecnica.",
+  "@cnsSonnoCosa": {
+    "description": "consigli.dart"
+  },
+  "cnsSonnoPerche": "{p0}. Con poco sonno lo sforzo sembra più pesante e il corpo recupera peggio.",
+  "@cnsSonnoPerche": {
+    "description": "consigli.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "cnsAscoltaCosa": "Ascoltati: se la seduta pesa più del solito, accorciala di 10–15 minuti.",
+  "@cnsAscoltaCosa": {
+    "description": "consigli.dart"
+  },
+  "cnsCuorePerche": "{p0}. Un cuore meno riposato del solito può voler dire stanchezza, stress o un malanno in arrivo.",
+  "@cnsCuorePerche": {
+    "description": "consigli.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "cnsCaricoCosa": "Nei prossimi giorni tieni un po' più leggero: sedute più corte o più facili.",
+  "@cnsCaricoCosa": {
+    "description": "consigli.dart"
+  },
+  "cnsCaricoPerche": "Negli ultimi 7 giorni il carico è il {p0}% sopra la tua media delle ultime 4 settimane: i salti così grandi sono quelli che più spesso portano a stanchezza e piccoli infortuni.",
+  "@cnsCaricoPerche": {
+    "description": "consigli.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "cnsRiposoCosa": "Pensa a un giorno di riposo, o a una seduta di mobilità.",
+  "@cnsRiposoCosa": {
+    "description": "consigli.dart"
+  },
+  "cnsRiposoPerche": "Ti alleni da {p0} giorni di fila. Il corpo migliora mentre recupera, non solo mentre fatica.",
+  "@cnsRiposoPerche": {
+    "description": "consigli.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "cnsReintegroCosa": "Reintegra: bevi con regolarità, un po’ di sali e un pasto con carboidrati e proteine.",
+  "@cnsReintegroCosa": {
+    "description": "consigli.dart"
+  },
+  "cnsReintegroOggiPerche": "Seduta lunga oggi ({p0}): mancano liquidi, sali ed energia, e rimetterli in fretta aiuta a recuperare.",
+  "@cnsReintegroOggiPerche": {
+    "description": "consigli.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "cnsReintegroIeriPerche": "Seduta lunga ieri ({p0}): il corpo recupera anche il giorno dopo, e liquidi ed energia lo aiutano.",
+  "@cnsReintegroIeriPerche": {
+    "description": "consigli.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "cnsBereCosa": "Porta da bere e bevi a piccoli sorsi ogni 15–20 minuti.",
+  "@cnsBereCosa": {
+    "description": "consigli.dart"
+  },
+  "cnsBereMangiareCosa": "Porta da bere e qualcosa da mangiare: piccoli sorsi ogni 15–20 minuti e, dopo la prima ora, uno spuntino.",
+  "@cnsBereMangiareCosa": {
+    "description": "consigli.dart"
+  },
+  "cnsBerePerche": "Seduta lunga in programma ({p0}): oltre un'ora si perdono liquidi ed energie, e se aspetti la sete è già tardi.",
+  "@cnsBerePerche": {
+    "description": "consigli.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "cnsRipresaCosa": "Riparti con calma: la prima seduta falla più corta e facile del solito.",
+  "@cnsRipresaCosa": {
+    "description": "consigli.dart"
+  },
+  "cnsRipresaPerche": "L'ultimo allenamento è di {p0} giorni fa. Dopo una pausa servono un paio di sedute per riabituarsi, e ripartire forte è il modo più facile per farsi male.",
+  "@cnsRipresaPerche": {
+    "description": "consigli.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msCorsa2": "{p0} di corsa: mai così lontano!",
+  "@msCorsa2": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msCorsa3": "Nuovo primato di corsa: {p0}. Le gambe se lo ricorderanno.",
+  "@msCorsa3": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msCorsa4": "Hai spostato il limite: {p0} di corsa, il tuo massimo.",
+  "@msCorsa4": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msBici2": "{p0} in sella: la tua uscita più lunga di sempre!",
+  "@msBici2": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msBici3": "Nuovo primato in bici: {p0}. Che giro!",
+  "@msBici3": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msBici4": "Mai pedalato così tanto: {p0}.",
+  "@msBici4": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msNuoto2": "{p0} in vasca: mai nuotato così tanto!",
+  "@msNuoto2": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msNuoto3": "Nuovo primato in acqua: {p0}.",
+  "@msNuoto3": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msNuoto4": "Bracciata dopo bracciata, fino a {p0}: il tuo massimo.",
+  "@msNuoto4": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msCamminata2": "{p0} a piedi: la tua camminata più lunga!",
+  "@msCamminata2": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msCamminata3": "Nuovo primato di camminata: {p0}. Un passo alla volta.",
+  "@msCamminata3": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msCamminata4": "Mai camminato così tanto: {p0}.",
+  "@msCamminata4": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msPrimo2": "Si comincia: primo allenamento nel diario!",
+  "@msPrimo2": {
+    "description": "motivazione.dart"
+  },
+  "msPrimo3": "Il primo è fatto. Il più difficile è alle spalle.",
+  "@msPrimo3": {
+    "description": "motivazione.dart"
+  },
+  "msAllenamenti2": "{p0} allenamenti: la costanza sta pagando.",
+  "@msAllenamenti2": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msAllenamenti3": "Quota {p0} allenamenti. Bel lavoro!",
+  "@msAllenamenti3": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msAllenamentiSport": "Allenamento numero {p0} (l'ultimo: {p1}). Un mattone in più!",
+  "@msAllenamentiSport": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "msForza2": "Nuovo record: {p0}. La forza cresce!",
+  "@msForza2": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msForza3": "{p0}: più forte di sempre.",
+  "@msForza3": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msForza4": "Hai alzato l'asticella: {p0}.",
+  "@msForza4": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msFilaTraguardo1": "Traguardo: {p0} settimane di fila!",
+  "@msFilaTraguardo1": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msFilaTraguardo2": "{p0} settimane di fila senza saltarne una. Che costanza!",
+  "@msFilaTraguardo2": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msFilaTraguardo3": "{p0} settimane di fila: ormai è un'abitudine.",
+  "@msFilaTraguardo3": {
+    "description": "motivazione.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "msFilaAnno1": "Un anno intero: 52 settimane di fila!",
+  "@msFilaAnno1": {
+    "description": "motivazione.dart"
+  },
+  "msFilaAnno2": "52 settimane di fila: un anno senza saltarne una. Pazzesco!",
+  "@msFilaAnno2": {
+    "description": "motivazione.dart"
   }
 }

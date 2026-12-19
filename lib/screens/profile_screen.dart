@@ -411,6 +411,16 @@ class ProfileScreen extends StatelessWidget {
                         onChanged: state.impostaAvanzata,
                       ),
                     ),
+                    RigaPulse(
+                      segno: const IconaQuadrata(Icons.lightbulb_rounded),
+                      titolo: l10n.cnsTitolo,
+                      sottotitolo: l10n.cnsProfiloSotto,
+                      onTap: () => state.impostaConsigli(!p.consigli),
+                      fine: Switch(
+                        value: p.consigli,
+                        onChanged: state.impostaConsigli,
+                      ),
+                    ),
                     voce(
                       Icons.directions_run_rounded,
                       l10n.duranteAllenamento,

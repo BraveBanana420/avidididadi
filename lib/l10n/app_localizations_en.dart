@@ -7691,4 +7691,225 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get psCondividiSettimana => 'Share the week';
+
+  @override
+  String get cnsTitolo => 'Tip of the day';
+
+  @override
+  String cnsPerche(Object p0) {
+    return 'Why: $p0';
+  }
+
+  @override
+  String get cnsChiudi => 'Hide until tomorrow';
+
+  @override
+  String get cnsProfiloSotto =>
+      'On Today, a tip from your data, with the reason';
+
+  @override
+  String cnsDato(Object p0, Object p1, Object p2) {
+    return '$p0: $p1, $p2';
+  }
+
+  @override
+  String get cnsAccorciaCosa =>
+      'Today cut your session by a quarter, or do it all at an easy pace.';
+
+  @override
+  String get cnsRiposaCosa => 'Today is a good day to rest or move gently.';
+
+  @override
+  String cnsRecuperoBassoPerche(Object p0) {
+    return '$p0. Together they say your body is still recovering: pushing today gives little and tires you more.';
+  }
+
+  @override
+  String get cnsSonnoCosa => 'Skip hard efforts today: easy pace or technique.';
+
+  @override
+  String cnsSonnoPerche(Object p0) {
+    return '$p0. With little sleep, effort feels heavier and your body recovers worse.';
+  }
+
+  @override
+  String get cnsAscoltaCosa =>
+      'Listen to your body: if the session feels harder than usual, cut it by 10–15 minutes.';
+
+  @override
+  String cnsCuorePerche(Object p0) {
+    return '$p0. A heart less rested than usual can mean fatigue, stress or an illness on the way.';
+  }
+
+  @override
+  String get cnsCaricoCosa =>
+      'Keep the next few days a bit lighter: shorter or easier sessions.';
+
+  @override
+  String cnsCaricoPerche(Object p0) {
+    return 'In the last 7 days your load is $p0% above your average of the last 4 weeks: jumps this big are what most often lead to fatigue and small injuries.';
+  }
+
+  @override
+  String get cnsRiposoCosa => 'Consider a rest day, or a mobility session.';
+
+  @override
+  String cnsRiposoPerche(Object p0) {
+    return 'You\'ve trained $p0 days in a row. Your body improves while it recovers, not only while it works.';
+  }
+
+  @override
+  String get cnsReintegroCosa =>
+      'Refuel: drink regularly, take some electrolytes and have a meal with carbs and protein.';
+
+  @override
+  String cnsReintegroOggiPerche(Object p0) {
+    return 'Long session today ($p0): you\'re short on fluids, salts and energy, and putting them back quickly helps you recover.';
+  }
+
+  @override
+  String cnsReintegroIeriPerche(Object p0) {
+    return 'Long session yesterday ($p0): your body keeps recovering the next day too, and fluids and energy help it.';
+  }
+
+  @override
+  String get cnsBereCosa =>
+      'Bring something to drink and take small sips every 15–20 minutes.';
+
+  @override
+  String get cnsBereMangiareCosa =>
+      'Bring something to drink and to eat: small sips every 15–20 minutes and, after the first hour, a snack.';
+
+  @override
+  String cnsBerePerche(Object p0) {
+    return 'Long session planned ($p0): past an hour you lose fluids and energy, and if you wait until you\'re thirsty it\'s already late.';
+  }
+
+  @override
+  String get cnsRipresaCosa =>
+      'Ease back in: make your first session shorter and easier than usual.';
+
+  @override
+  String cnsRipresaPerche(Object p0) {
+    return 'Your last workout was $p0 days ago. After a break it takes a couple of sessions to get used to it again, and coming back hard is the easiest way to get hurt.';
+  }
+
+  @override
+  String msCorsa2(Object p0) {
+    return '$p0 run: never this far!';
+  }
+
+  @override
+  String msCorsa3(Object p0) {
+    return 'New running best: $p0. Your legs will remember it.';
+  }
+
+  @override
+  String msCorsa4(Object p0) {
+    return 'You moved the limit: a $p0 run, your longest.';
+  }
+
+  @override
+  String msBici2(Object p0) {
+    return '$p0 in the saddle: your longest ride ever!';
+  }
+
+  @override
+  String msBici3(Object p0) {
+    return 'New cycling best: $p0. What a ride!';
+  }
+
+  @override
+  String msBici4(Object p0) {
+    return 'Never pedalled this much: $p0.';
+  }
+
+  @override
+  String msNuoto2(Object p0) {
+    return '$p0 in the pool: you\'ve never swum this much!';
+  }
+
+  @override
+  String msNuoto3(Object p0) {
+    return 'New best in the water: $p0.';
+  }
+
+  @override
+  String msNuoto4(Object p0) {
+    return 'Stroke after stroke, all the way to $p0: your longest.';
+  }
+
+  @override
+  String msCamminata2(Object p0) {
+    return '$p0 on foot: your longest walk!';
+  }
+
+  @override
+  String msCamminata3(Object p0) {
+    return 'New walking best: $p0. One step at a time.';
+  }
+
+  @override
+  String msCamminata4(Object p0) {
+    return 'You\'ve never walked this far: $p0.';
+  }
+
+  @override
+  String get msPrimo2 => 'Here we go: first workout in the log!';
+
+  @override
+  String get msPrimo3 =>
+      'The first one\'s done. The hardest part is behind you.';
+
+  @override
+  String msAllenamenti2(Object p0) {
+    return '$p0 workouts: consistency is paying off.';
+  }
+
+  @override
+  String msAllenamenti3(Object p0) {
+    return '$p0 workouts reached. Nice work!';
+  }
+
+  @override
+  String msAllenamentiSport(Object p0, Object p1) {
+    return 'Workout number $p0 (the last one: $p1). One more brick!';
+  }
+
+  @override
+  String msForza2(Object p0) {
+    return 'New record: $p0. Getting stronger!';
+  }
+
+  @override
+  String msForza3(Object p0) {
+    return '$p0: stronger than ever.';
+  }
+
+  @override
+  String msForza4(Object p0) {
+    return 'You raised the bar: $p0.';
+  }
+
+  @override
+  String msFilaTraguardo1(Object p0) {
+    return 'Milestone: $p0 weeks in a row!';
+  }
+
+  @override
+  String msFilaTraguardo2(Object p0) {
+    return '$p0 weeks in a row without missing one. What consistency!';
+  }
+
+  @override
+  String msFilaTraguardo3(Object p0) {
+    return '$p0 weeks in a row: it\'s a habit now.';
+  }
+
+  @override
+  String get msFilaAnno1 => 'A whole year: 52 weeks in a row!';
+
+  @override
+  String get msFilaAnno2 =>
+      '52 weeks in a row: a year without missing one. Amazing!';
 }

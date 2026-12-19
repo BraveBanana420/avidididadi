@@ -75,7 +75,7 @@ Future<void> _preparaDati() async {
   DateTime g(int fa) => oggi.subtract(Duration(days: fa));
   // (giorni fa, sport, tipo, minuti, km, battito, fatica)
   const fatte = [
-    (0, 'Corsa', 'Lento', 42, 7.1, 142, 4.0),
+    (0, 'Corsa', 'Lungo', 95, 16.4, 146, 6.0), // fa scattare un consiglio
     (1, 'Forza', 'Full body', 48, 0.0, 118, 6.0),
     (2, 'Bici', 'Fondo', 75, 31.4, 136, 5.0),
     (4, 'Nuoto', 'Tecnica', 40, 1.6, 128, 4.0),

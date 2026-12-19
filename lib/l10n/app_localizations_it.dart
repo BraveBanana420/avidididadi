@@ -7718,4 +7718,227 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get psCondividiSettimana => 'Condividi la settimana';
+
+  @override
+  String get cnsTitolo => 'Il consiglio del giorno';
+
+  @override
+  String cnsPerche(Object p0) {
+    return 'Perché: $p0';
+  }
+
+  @override
+  String get cnsChiudi => 'Nascondi fino a domani';
+
+  @override
+  String get cnsProfiloSotto =>
+      'In Oggi, un consiglio dai tuoi dati, con il perché';
+
+  @override
+  String cnsDato(Object p0, Object p1, Object p2) {
+    return '$p0: $p1, $p2';
+  }
+
+  @override
+  String get cnsAccorciaCosa =>
+      'Oggi accorcia la seduta di un quarto, o falla tutta a ritmo facile.';
+
+  @override
+  String get cnsRiposaCosa =>
+      'Oggi è una buona giornata per riposare o muoverti piano.';
+
+  @override
+  String cnsRecuperoBassoPerche(Object p0) {
+    return '$p0. Insieme dicono che il corpo sta ancora recuperando: spingere oggi rende poco e stanca di più.';
+  }
+
+  @override
+  String get cnsSonnoCosa =>
+      'Oggi evita i lavori intensi: ritmo facile o tecnica.';
+
+  @override
+  String cnsSonnoPerche(Object p0) {
+    return '$p0. Con poco sonno lo sforzo sembra più pesante e il corpo recupera peggio.';
+  }
+
+  @override
+  String get cnsAscoltaCosa =>
+      'Ascoltati: se la seduta pesa più del solito, accorciala di 10–15 minuti.';
+
+  @override
+  String cnsCuorePerche(Object p0) {
+    return '$p0. Un cuore meno riposato del solito può voler dire stanchezza, stress o un malanno in arrivo.';
+  }
+
+  @override
+  String get cnsCaricoCosa =>
+      'Nei prossimi giorni tieni un po\' più leggero: sedute più corte o più facili.';
+
+  @override
+  String cnsCaricoPerche(Object p0) {
+    return 'Negli ultimi 7 giorni il carico è il $p0% sopra la tua media delle ultime 4 settimane: i salti così grandi sono quelli che più spesso portano a stanchezza e piccoli infortuni.';
+  }
+
+  @override
+  String get cnsRiposoCosa =>
+      'Pensa a un giorno di riposo, o a una seduta di mobilità.';
+
+  @override
+  String cnsRiposoPerche(Object p0) {
+    return 'Ti alleni da $p0 giorni di fila. Il corpo migliora mentre recupera, non solo mentre fatica.';
+  }
+
+  @override
+  String get cnsReintegroCosa =>
+      'Reintegra: bevi con regolarità, un po’ di sali e un pasto con carboidrati e proteine.';
+
+  @override
+  String cnsReintegroOggiPerche(Object p0) {
+    return 'Seduta lunga oggi ($p0): mancano liquidi, sali ed energia, e rimetterli in fretta aiuta a recuperare.';
+  }
+
+  @override
+  String cnsReintegroIeriPerche(Object p0) {
+    return 'Seduta lunga ieri ($p0): il corpo recupera anche il giorno dopo, e liquidi ed energia lo aiutano.';
+  }
+
+  @override
+  String get cnsBereCosa =>
+      'Porta da bere e bevi a piccoli sorsi ogni 15–20 minuti.';
+
+  @override
+  String get cnsBereMangiareCosa =>
+      'Porta da bere e qualcosa da mangiare: piccoli sorsi ogni 15–20 minuti e, dopo la prima ora, uno spuntino.';
+
+  @override
+  String cnsBerePerche(Object p0) {
+    return 'Seduta lunga in programma ($p0): oltre un\'ora si perdono liquidi ed energie, e se aspetti la sete è già tardi.';
+  }
+
+  @override
+  String get cnsRipresaCosa =>
+      'Riparti con calma: la prima seduta falla più corta e facile del solito.';
+
+  @override
+  String cnsRipresaPerche(Object p0) {
+    return 'L\'ultimo allenamento è di $p0 giorni fa. Dopo una pausa servono un paio di sedute per riabituarsi, e ripartire forte è il modo più facile per farsi male.';
+  }
+
+  @override
+  String msCorsa2(Object p0) {
+    return '$p0 di corsa: mai così lontano!';
+  }
+
+  @override
+  String msCorsa3(Object p0) {
+    return 'Nuovo primato di corsa: $p0. Le gambe se lo ricorderanno.';
+  }
+
+  @override
+  String msCorsa4(Object p0) {
+    return 'Hai spostato il limite: $p0 di corsa, il tuo massimo.';
+  }
+
+  @override
+  String msBici2(Object p0) {
+    return '$p0 in sella: la tua uscita più lunga di sempre!';
+  }
+
+  @override
+  String msBici3(Object p0) {
+    return 'Nuovo primato in bici: $p0. Che giro!';
+  }
+
+  @override
+  String msBici4(Object p0) {
+    return 'Mai pedalato così tanto: $p0.';
+  }
+
+  @override
+  String msNuoto2(Object p0) {
+    return '$p0 in vasca: mai nuotato così tanto!';
+  }
+
+  @override
+  String msNuoto3(Object p0) {
+    return 'Nuovo primato in acqua: $p0.';
+  }
+
+  @override
+  String msNuoto4(Object p0) {
+    return 'Bracciata dopo bracciata, fino a $p0: il tuo massimo.';
+  }
+
+  @override
+  String msCamminata2(Object p0) {
+    return '$p0 a piedi: la tua camminata più lunga!';
+  }
+
+  @override
+  String msCamminata3(Object p0) {
+    return 'Nuovo primato di camminata: $p0. Un passo alla volta.';
+  }
+
+  @override
+  String msCamminata4(Object p0) {
+    return 'Mai camminato così tanto: $p0.';
+  }
+
+  @override
+  String get msPrimo2 => 'Si comincia: primo allenamento nel diario!';
+
+  @override
+  String get msPrimo3 => 'Il primo è fatto. Il più difficile è alle spalle.';
+
+  @override
+  String msAllenamenti2(Object p0) {
+    return '$p0 allenamenti: la costanza sta pagando.';
+  }
+
+  @override
+  String msAllenamenti3(Object p0) {
+    return 'Quota $p0 allenamenti. Bel lavoro!';
+  }
+
+  @override
+  String msAllenamentiSport(Object p0, Object p1) {
+    return 'Allenamento numero $p0 (l\'ultimo: $p1). Un mattone in più!';
+  }
+
+  @override
+  String msForza2(Object p0) {
+    return 'Nuovo record: $p0. La forza cresce!';
+  }
+
+  @override
+  String msForza3(Object p0) {
+    return '$p0: più forte di sempre.';
+  }
+
+  @override
+  String msForza4(Object p0) {
+    return 'Hai alzato l\'asticella: $p0.';
+  }
+
+  @override
+  String msFilaTraguardo1(Object p0) {
+    return 'Traguardo: $p0 settimane di fila!';
+  }
+
+  @override
+  String msFilaTraguardo2(Object p0) {
+    return '$p0 settimane di fila senza saltarne una. Che costanza!';
+  }
+
+  @override
+  String msFilaTraguardo3(Object p0) {
+    return '$p0 settimane di fila: ormai è un\'abitudine.';
+  }
+
+  @override
+  String get msFilaAnno1 => 'Un anno intero: 52 settimane di fila!';
+
+  @override
+  String get msFilaAnno2 =>
+      '52 settimane di fila: un anno senza saltarne una. Pazzesco!';
 }
