@@ -5545,12 +5545,6 @@ abstract class AppLocalizations {
   /// screens/calendar_screen.dart
   ///
   /// In it, this message translates to:
-  /// **'Voglio allenarmi lo stesso'**
-  String get voglioAllenarmiStesso;
-
-  /// screens/calendar_screen.dart
-  ///
-  /// In it, this message translates to:
   /// **'non fatto'**
   String get nonFatto;
 

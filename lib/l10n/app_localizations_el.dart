@@ -3344,9 +3344,6 @@ class AppLocalizationsEl extends AppLocalizations {
   String get seTiVa15 => 'Αν έχεις όρεξη: 15 λεπτά κινητικότητας';
 
   @override
-  String get voglioAllenarmiStesso => 'Θέλω να προπονηθώ ούτως ή άλλως';
-
-  @override
   String get nonFatto => 'δεν έγινε';
 
   @override

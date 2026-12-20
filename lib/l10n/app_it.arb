@@ -4844,10 +4844,6 @@
   "@seTiVa15": {
     "description": "screens/calendar_screen.dart"
   },
-  "voglioAllenarmiStesso": "Voglio allenarmi lo stesso",
-  "@voglioAllenarmiStesso": {
-    "description": "screens/calendar_screen.dart"
-  },
   "nonFatto": "non fatto",
   "@nonFatto": {
     "description": "screens/calendar_screen.dart"

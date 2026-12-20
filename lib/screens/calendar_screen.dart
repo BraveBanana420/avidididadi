@@ -924,7 +924,6 @@ class SchedaGiorno extends StatelessWidget {
       if (fatti.isEmpty && previsti.isEmpty)
         _Riposo(
           passato: passato,
-          onAggiungi: onModifica,
           // Solo oggi: un invito facoltativo, non cambia il piano.
           onMobilita: giorno == oggi
               ? () => _mobilita(context, state, 15)
@@ -1144,13 +1143,8 @@ void _mobilita(BuildContext context, AppState state, int minuti) {
 
 class _Riposo extends StatelessWidget {
   final bool passato;
-  final VoidCallback onAggiungi;
   final VoidCallback? onMobilita;
-  const _Riposo({
-    required this.passato,
-    required this.onAggiungi,
-    this.onMobilita,
-  });
+  const _Riposo({required this.passato, this.onMobilita});
 
   @override
   Widget build(BuildContext context) {
@@ -1182,13 +1176,6 @@ class _Riposo extends StatelessWidget {
                     onPressed: onMobilita,
                     icon: Icon(iconaSport(sportMobilita)),
                     label: Text(l10n.seTiVa15),
-                  ),
-                if (!passato)
-                  TextButton.icon(
-                    style: TextButton.styleFrom(padding: EdgeInsets.zero),
-                    onPressed: onAggiungi,
-                    icon: const Icon(Icons.add_rounded),
-                    label: Text(l10n.voglioAllenarmiStesso),
                   ),
               ],
             ),
