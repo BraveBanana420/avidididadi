@@ -2,6 +2,18 @@
 
 Una sezione per ogni versione distribuita: novità rispetto alla precedente, molto in breve, una riga per punto senza a capo interni (il testo va anche sul Desktop come `Avidididadi-<versione>-novita.txt`).
 
+## 1.4.0
+
+- Oggi: il consiglio del giorno, preso dai tuoi dati (recupero, carico, riposo, mangiare e bere), sempre con il perché; si spegne dal Profilo.
+- Frasi motivazionali che cambiano ogni volta, legate all'attività fatta, e traguardi per le settimane di fila (5, 10, 20…).
+- Obiettivo e Progressi: "Pronto per la gara" dice quanto sei pronto e il tempo previsto in gara.
+- Allenamento: trascinando su la maniglia usi il resto dell'app mentre l'allenamento continua.
+- Allenamento: tasto della musica in alto per Spotify o il tuo lettore (indietro, play/pausa, avanti).
+- Allenamento: tornando al blocco precedente si riprende da dove era, non da capo.
+- Peso e misure: tutti i grafici uno sotto l'altro.
+- Sensori della bici: icona di una bici da strada.
+- Oggi: nel giorno di riposo niente più "Voglio allenarmi lo stesso", basta il pulsante +.
+
 ## 1.3.0
 
 - Condividi: nuova grafica "Grafici" con battito, potenza, passo, cadenza e altitudine, uno alla volta scorrendo l'anteprima col dito, anche sopra una tua foto.
