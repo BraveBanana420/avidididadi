@@ -1,0 +1,257 @@
+import 'package:allenamenti_app/consigli.dart';
+import 'package:allenamenti_app/l10n/lingua.dart';
+import 'package:allenamenti_app/models.dart';
+import 'package:allenamenti_app/recupero.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+void main() {
+  // Sabato 19 dicembre 2026.
+  final oggi = DateTime(2026, 12, 19);
+  var n = 0;
+  Sessione s(
+    DateTime d, {
+    String sport = 'Corsa',
+    int min = 45,
+    double km = 0,
+  }) => Sessione(
+    id: 's${n++}',
+    data: d,
+    sport: sport,
+    durataMin: min,
+    distanzaKm: km,
+  );
+  PianoRiga p(String sport, int min, [DateTime? d]) =>
+      PianoRiga(data: d ?? oggi, fascia: '', sport: sport, durataMin: min);
+  DateTime giorni(int fa) => DateTime(oggi.year, oggi.month, oggi.day - fa);
+
+  // Due allenamenti a settimana nelle ultime settimane: storico tranquillo.
+  final tranquillo = [for (var i = 2; i <= 20; i += 3) s(giorni(i))];
+
+  List<TipoConsiglio> tipi(List<Consiglio> c) => [for (final x in c) x.tipo];
+
+  test('niente da dire: nessun consiglio', () {
+    expect(
+      consigliDelGiorno(sessioni: tranquillo, previsti: const [], oggi: oggi),
+      isEmpty,
+    );
+  });
+
+  group('recupero', () {
+    // Quattro settimane di FC a riposo intorno a 52 e HRV intorno a 60.
+    List<GiornoRecupero> storico(GiornoRecupero oggiR) => [
+      for (var i = 28; i >= 1; i--)
+        GiornoRecupero(giorni(i), fcRiposo: 52, hrv: 60, sonnoMin: 450),
+      oggiR,
+    ];
+
+    test('battiti a riposo alti: accorcia se serve, con i numeri', () {
+      final pr = valutaRecupero(
+        storico(GiornoRecupero(oggi, fcRiposo: 59, hrv: 58, sonnoMin: 430)),
+        oggi,
+      );
+      final c = consigliDelGiorno(
+        sessioni: tranquillo,
+        previsti: [p('Bici', 50)],
+        oggi: oggi,
+        prontezza: pr,
+      );
+      expect(c.first.tipo, TipoConsiglio.recupero);
+      expect(c.first.cosa, l10n.cnsAscoltaCosa);
+      expect(c.first.perche, contains('59 bpm'));
+      expect(c.first.perche, contains('52'));
+    });
+
+    test('battiti alti, HRV bassa e poco sonno: seduta più corta', () {
+      final pr = valutaRecupero(
+        storico(GiornoRecupero(oggi, fcRiposo: 60, hrv: 45, sonnoMin: 320)),
+        oggi,
+      );
+      expect(pr!.stato, StatoRecupero.basso);
+      final c = consigliDelGiorno(
+        sessioni: tranquillo,
+        previsti: [p('Corsa', 40)],
+        oggi: oggi,
+        prontezza: pr,
+      );
+      expect(c.first.cosa, l10n.cnsAccorciaCosa);
+      expect(c.first.perche, contains('60 bpm'));
+      expect(c.first.perche, contains('45 ms'));
+      expect(c.first.perche, contains('5 h 20'));
+    });
+
+    test('recupero basso senza sedute in programma: riposo', () {
+      final pr = valutaRecupero(
+        storico(GiornoRecupero(oggi, fcRiposo: 60, hrv: 45, sonnoMin: 320)),
+        oggi,
+      );
+      final c = consigliDelGiorno(
+        sessioni: tranquillo,
+        previsti: const [],
+        oggi: oggi,
+        prontezza: pr,
+      );
+      expect(c.first.cosa, l10n.cnsRiposaCosa);
+    });
+
+    test('dormito poco e basta: niente lavori intensi', () {
+      final pr = valutaRecupero(
+        storico(GiornoRecupero(oggi, fcRiposo: 52, hrv: 60, sonnoMin: 330)),
+        oggi,
+      );
+      final c = consigliDelGiorno(
+        sessioni: tranquillo,
+        previsti: const [],
+        oggi: oggi,
+        prontezza: pr,
+      );
+      expect(c.single.cosa, l10n.cnsSonnoCosa);
+      expect(c.single.perche, contains('5 h 30'));
+    });
+
+    test('tutto bene: nessun consiglio sul recupero', () {
+      final pr = valutaRecupero(
+        storico(GiornoRecupero(oggi, fcRiposo: 50, hrv: 66, sonnoMin: 470)),
+        oggi,
+      );
+      expect(
+        consigliDelGiorno(
+          sessioni: tranquillo,
+          previsti: const [],
+          oggi: oggi,
+          prontezza: pr,
+        ),
+        isEmpty,
+      );
+    });
+  });
+
+  group('bere e reintegrare', () {
+    test('75 minuti di bici in programma: borraccia', () {
+      final c = consigliDelGiorno(
+        sessioni: tranquillo,
+        previsti: [p('Bici', 75)],
+        oggi: oggi,
+      );
+      expect(c.single.tipo, TipoConsiglio.bere);
+      expect(c.single.cosa, l10n.cnsBereCosa);
+      expect(c.single.perche, contains('1 h 15'));
+    });
+
+    test('due ore di bici: anche qualcosa da mangiare', () {
+      final c = consigliDelGiorno(
+        sessioni: tranquillo,
+        previsti: [p('Bici', 120)],
+        oggi: oggi,
+      );
+      expect(c.single.cosa, l10n.cnsBereMangiareCosa);
+    });
+
+    test('45 minuti di bici o un nuoto lungo: niente borraccia', () {
+      expect(
+        consigliDelGiorno(
+          sessioni: tranquillo,
+          previsti: [p('Bici', 45), p('Nuoto', 70)],
+          oggi: oggi,
+        ),
+        isEmpty,
+      );
+    });
+
+    test('corsa lunga ieri: reintegra, con durata e distanza', () {
+      final c = consigliDelGiorno(
+        sessioni: [...tranquillo, s(giorni(1), min: 105, km: 18.2)],
+        previsti: const [],
+        oggi: oggi,
+      );
+      expect(c.single.tipo, TipoConsiglio.reintegro);
+      expect(
+        c.single.perche,
+        l10n.cnsReintegroIeriPerche('Corsa, 1 h 45 min, 18,2 km'),
+      );
+      expect(c.single.perche, contains('1 h 45'));
+      expect(c.single.perche, contains('18,2 km'));
+    });
+
+    test('la corsa lunga di tre giorni fa non conta più', () {
+      final c = consigliDelGiorno(
+        sessioni: [s(giorni(3), min: 105), s(giorni(6)), s(giorni(9))],
+        previsti: const [],
+        oggi: oggi,
+      );
+      expect(tipi(c), isNot(contains(TipoConsiglio.reintegro)));
+    });
+  });
+
+  group('riposo e ripresa', () {
+    test('sei giorni di fila: un giorno di riposo', () {
+      final c = consigliDelGiorno(
+        sessioni: [for (var i = 0; i < 6; i++) s(giorni(i))],
+        previsti: const [],
+        oggi: oggi,
+      );
+      expect(c.single.tipo, TipoConsiglio.riposo);
+      expect(c.single.perche, contains('6'));
+    });
+
+    test('con il riposo già in programma non serve dirlo', () {
+      final c = consigliDelGiorno(
+        sessioni: [for (var i = 1; i <= 7; i++) s(giorni(i))],
+        previsti: const [],
+        oggi: oggi,
+        riposoOggi: true,
+      );
+      expect(c, isEmpty);
+    });
+
+    test('giorni di fila: oggi ancora vuoto non interrompe', () {
+      expect(giorniDiFila([s(giorni(1)), s(giorni(2)), s(giorni(4))], oggi), 2);
+      expect(giorniDiFila([s(giorni(2))], oggi), 0);
+    });
+
+    test('due settimane di pausa: riparti con calma', () {
+      final c = consigliDelGiorno(
+        sessioni: [s(giorni(14)), s(giorni(17))],
+        previsti: [p('Corsa', 40)],
+        oggi: oggi,
+      );
+      expect(c.single.tipo, TipoConsiglio.ripresa);
+      expect(c.single.perche, contains('14'));
+    });
+  });
+
+  test('carico salito di colpo: più leggero, con la percentuale', () {
+    final c = consigliDelGiorno(
+      sessioni: tranquillo,
+      previsti: const [],
+      oggi: oggi,
+      rapporto: 1.72,
+    );
+    expect(c.single.tipo, TipoConsiglio.carico);
+    expect(c.single.perche, contains('72%'));
+  });
+
+  test('al massimo due consigli, dal più importante', () {
+    final c = consigliDelGiorno(
+      sessioni: [for (var i = 0; i < 8; i++) s(giorni(i), min: 100)],
+      previsti: [p('Bici', 90)],
+      oggi: oggi,
+      rapporto: 1.8,
+    );
+    expect(c, hasLength(consigliMassimi));
+    expect(tipi(c), [TipoConsiglio.carico, TipoConsiglio.riposo]);
+  });
+
+  test('previsti di oggi: niente riposo né sport già fatti', () {
+    final piano = [
+      p('Corsa', 40),
+      p('Forza', 30),
+      p('Riposo', 0),
+      p('Bici', 80, giorni(-1)),
+    ];
+    final fatti = [s(oggi, sport: 'Forza')];
+    expect(
+      [for (final r in previstiOggi(piano, fatti, oggi)) r.sport],
+      ['Corsa'],
+    );
+  });
+}

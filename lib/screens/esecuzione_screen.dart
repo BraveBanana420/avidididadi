@@ -3,11 +3,13 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../icona_bici.dart';
 import '../generatore_endurance.dart';
 import '../app_state.dart';
 import '../arrampicata.dart';
 import '../attivita_libera.dart';
 import '../avvisi.dart';
+import '../avviso.dart' as barra;
 import '../navigazione.dart';
 import '../calorie.dart';
 import '../contapassi.dart';
@@ -19,6 +21,7 @@ import '../esercizi.dart';
 import '../glossario.dart';
 import '../immagini.dart';
 import '../in_corso.dart';
+import '../musica.dart';
 import '../intervalli.dart';
 import '../gps.dart';
 import '../models.dart';
@@ -35,6 +38,7 @@ import '../voce.dart';
 import '../serie_sessione.dart';
 import '../sincronizzazione.dart';
 import '../widgets.dart';
+import 'app_sopra_allenamento.dart';
 import 'arrampicata_sheet.dart';
 import 'battito_sheet.dart';
 import 'serie_a_mano_screen.dart';
@@ -71,6 +75,13 @@ void avviaAllenamento(
   bool libera = false,
   bool conGps = false,
 }) {
+  // Un allenamento alla volta: dall'app aperta sopra l'allenamento non
+  // se ne avvia un altro.
+  if (allenamentoAperto.value) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(barra.avviso(content: Text(l10n.allGiaInCorso)));
+    return;
+  }
   Navigator.of(context).push(
     MaterialPageRoute<void>(
       fullscreenDialog: true,
@@ -93,6 +104,13 @@ void riprendiAllenamento(
   AppState state,
   AllenamentoInCorso r,
 ) {
+  // Un allenamento alla volta: dall'app aperta sopra l'allenamento non
+  // se ne avvia un altro.
+  if (allenamentoAperto.value) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(barra.avviso(content: Text(l10n.allGiaInCorso)));
+    return;
+  }
   Navigator.of(context).push(
     MaterialPageRoute<void>(
       fullscreenDialog: true,
@@ -197,6 +215,9 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
     sesso: widget.state.profilo.sesso,
   );
   final tempi = <int, Duration>{}; // tempo impiegato per ogni blocco
+  // Fin dove era arrivato ogni blocco lasciato con "avanti" (tempo e secondi
+  // aggiunti): tornando indietro si riparte da lì.
+  final _lasciati = <int, (Duration, int)>{};
 
   /// I blocchi com'è andata davvero, in ordine: per il riepilogo diviso in
   /// sezioni. Dopo una ripresa quelli di prima non ci sono più, e un elenco a
@@ -334,6 +355,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
   @override
   void initState() {
     super.initState();
+    allenamentoAperto.value = true;
     _schermoAcceso(true);
     caricaAvvisi();
     final notifiche = permessoNotifiche();
@@ -726,6 +748,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
 
   @override
   void dispose() {
+    allenamentoAperto.value = false;
     _tic?.cancel();
     _battiti?.cancel();
     voce.ferma();
@@ -955,14 +978,16 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
     );
   }
 
-  void _nuovoBlocco({required bool aMano}) {
+  /// Fa partire il blocco [i]: da capo, o da [da] se si riprende un blocco
+  /// lasciato a metà (con i secondi [extra] già aggiunti).
+  void _nuovoBlocco({required bool aMano, Duration? da, int extra = 0}) {
     _inizioTratto = DateTime.now();
     _metriInizio = _metriOra;
     blocco
       ..reset()
       ..start();
-    _baseBlocco = Duration.zero;
-    extra = 0;
+    _baseBlocco = da ?? Duration.zero;
+    this.extra = extra;
     _ultimoBip = -1;
     ritmo.azzera();
     _ritmoCadenza.azzera();
@@ -1039,6 +1064,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
       return;
     }
     tempi[i] = (tempi[i] ?? Duration.zero) + _tempoBlocco;
+    _lasciati[i] = (_tempoBlocco, extra);
     _chiudiTratto();
     if (i >= blocchi.length - 1) {
       _fine(aMano: !daTimer);
@@ -1121,12 +1147,132 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
     }
   }
 
+  /// La riga della barra "In corso" quando l'app è aperta sopra
+  /// l'allenamento: blocco, tempo, battito e watt.
+  String _riassuntoLive() {
+    if (!mounted || finito) return '';
+    final aTempo = b.aTempo;
+    final w = _watt;
+    return [
+      if (_inPausa) l10n.pausa2,
+      mostra(b.titolo),
+      fmtTimer(
+        aTempo
+            ? Duration(seconds: _restano.clamp(0, 99999).toInt())
+            : _tempoBlocco,
+      ),
+      if (sensoreBattito.bpm case final bpm?) '$bpm bpm',
+      if (w != null && w > 0) '$w W',
+    ].join(' · ');
+  }
+
+  /// L'app sopra l'allenamento, che intanto continua.
+  void _apriApp() {
+    if (preparati || finito) return;
+    apriAppSopraAllenamento(
+      context,
+      state: widget.state,
+      riassunto: _riassuntoLive,
+    );
+  }
+
+  /// Spotify (o l'app della musica) e i tasti play/pausa, avanti, indietro.
+  void _musica(BuildContext context) => showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    builder: (c) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                IconButton.filledTonal(
+                  tooltip: l10n.musIndietro,
+                  iconSize: 32,
+                  onPressed: () => tastoMusica(TastoMusica.indietro),
+                  icon: const Icon(Icons.skip_previous_rounded),
+                ),
+                IconButton.filled(
+                  tooltip: l10n.musPlayPausa,
+                  iconSize: 40,
+                  onPressed: () => tastoMusica(TastoMusica.playPausa),
+                  icon: const Icon(Icons.play_arrow_rounded),
+                ),
+                IconButton.filledTonal(
+                  tooltip: l10n.musAvanti,
+                  iconSize: 32,
+                  onPressed: () => tastoMusica(TastoMusica.avanti),
+                  icon: const Icon(Icons.skip_next_rounded),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () async {
+                  final navigator = Navigator.of(c);
+                  final messenger = ScaffoldMessenger.of(context);
+                  navigator.pop();
+                  if (!await apriMusica()) {
+                    messenger.showSnackBar(
+                      barra.avviso(content: Text(l10n.musNessunaApp)),
+                    );
+                  }
+                },
+                icon: const Icon(Icons.library_music_rounded),
+                label: Text(l10n.musApri),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              l10n.musNota,
+              style: Theme.of(c).textTheme.bodySmall
+                  ?.copyWith(color: Theme.of(c).colorScheme.onSurfaceVariant),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
+
   void _indietro() {
     if (preparati || i == 0) return;
-    _chiudiTratto();
+    final k = i - 1;
+    final (fatto, extraFatto) = _lasciati[k] ?? (Duration.zero, 0);
+    final da = ripresaBlocco(blocchi[k], fatto, extra: extraFatto);
+    // Il blocco aperto per sbaglio non resta nel riepilogo: si riprende
+    // quello di prima, come se non ci si fosse mai mossi.
+    final prima = da == null ? null : _tratti.lastOrNull;
+    if (prima != null && prima.blocco == k) {
+      _inizioTratto = null;
+    } else {
+      _chiudiTratto();
+    }
+    if (da != null) {
+      // Il tempo già fatto torna nel cronometro del blocco: si toglie dal
+      // conto, che "avanti" lo rimette tutto insieme.
+      final resto = (tempi[k] ?? Duration.zero) - da;
+      if (resto > Duration.zero) {
+        tempi[k] = resto;
+      } else {
+        tempi.remove(k);
+      }
+    }
+    _lasciati.remove(k);
     setState(() {
-      i--;
-      _nuovoBlocco(aMano: true);
+      i = k;
+      _nuovoBlocco(aMano: true, da: da, extra: da == null ? 0 : extraFatto);
+      // Un tratto solo per il blocco ripreso: dall'inizio di prima, con i
+      // metri già fatti.
+      if (prima != null && prima.blocco == k) {
+        _tratti.removeLast();
+        _inizioTratto = prima.inizio;
+        _metriInizio = _metriOra - prima.metri;
+      }
     });
   }
 
@@ -1476,6 +1622,11 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
   }) {
     final t = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
+    // Sugli schermi stretti (360 punti) le icone in alto si stringono un
+    // po': con sensori, musica, bip e pausa il tempo deve starci.
+    final densita = MediaQuery.sizeOf(context).width < 400
+        ? VisualDensity.compact
+        : null;
     // Senza dati dei sensori sotto resterebbe solo spazio vuoto: il movimento
     // lo riempie, in grande. Con un sensore torna piccolo accanto al nome.
     final figuraGrande =
@@ -1489,12 +1640,13 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
         _barre == null;
     return Column(
       children: [
-        // In alto: chiudi, tempo totale, pausa.
+        // In alto: chiudi, tempo totale, sensori, musica, bip, pausa.
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 4, 4, 0),
           child: Row(
             children: [
               IconButton(
+                visualDensity: densita,
                 tooltip: l10n.chiudi,
                 onPressed: () async {
                   final navigator = Navigator.of(context);
@@ -1503,16 +1655,20 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                 icon: const Icon(Icons.close_rounded),
               ),
               Expanded(
-                child: Column(
-                  children: [
-                    Text(
-                      fmtTimer(_tempoTotale),
-                      style: t.titleLarge?.copyWith(
-                        fontFeatures: const [FontFeature.tabularFigures()],
+                // Con tante icone il tempo si rimpicciolisce, non va a capo.
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    children: [
+                      Text(
+                        fmtTimer(_tempoTotale),
+                        style: t.titleLarge?.copyWith(
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
                       ),
-                    ),
-                    Text(l10n.tempoTotale, style: t.labelSmall),
-                  ],
+                      Text(l10n.tempoTotale, style: t.labelSmall),
+                    ],
+                  ),
                 ),
               ),
               // In modo semplice i sensori restano nascosti (Profilo →
@@ -1523,12 +1679,11 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                 ListenableBuilder(
                   listenable: sensoreBici,
                   builder: (_, _) => IconButton(
+                    visualDensity: densita,
                     tooltip: l10n.sensoriBici,
                     onPressed: () => mostraSensoreBici(context),
-                    icon: Icon(
-                      sensoreBici.stato == StatoSensore.collegato
-                          ? Icons.pedal_bike_rounded
-                          : Icons.pedal_bike_outlined,
+                    icon: IconaBiciStrada(
+                      piena: sensoreBici.stato == StatoSensore.collegato,
                     ),
                   ),
                 ),
@@ -1537,6 +1692,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                 ListenableBuilder(
                   listenable: sensoreBattito,
                   builder: (_, _) => IconButton(
+                    visualDensity: densita,
                     tooltip: l10n.battitoDalSensore,
                     onPressed: () => mostraBattito(context),
                     icon: Icon(
@@ -1547,6 +1703,13 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                   ),
                 ),
               IconButton(
+                visualDensity: densita,
+                tooltip: l10n.musTitolo,
+                onPressed: () => _musica(context),
+                icon: const Icon(Icons.music_note_rounded),
+              ),
+              IconButton(
+                visualDensity: densita,
                 tooltip: l10n.bipVibrazione,
                 onPressed: _apriOpzioni,
                 icon: ValueListenableBuilder(
@@ -1558,6 +1721,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
               ),
               if (!_aspettaIlVia)
                 IconButton(
+                  visualDensity: densita,
                   tooltip: pausa ? l10n.riprendi : l10n.pausa2,
                   onPressed: _pausa,
                   icon: Icon(
@@ -1859,9 +2023,11 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
               conCronometro: blocchi.length > 1,
             ),
           ),
+        // La maniglia per aprire l'app sopra l'allenamento.
+        if (!preparati) _Maniglia(onApri: _apriApp),
         // In basso: indietro, azione principale, +15 s o salta.
         Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
+          padding: EdgeInsets.fromLTRB(12, preparati ? 8 : 0, 12, 16),
           child: Row(
             children: [
               if (!_aspettaIlVia) ...[
@@ -1985,11 +2151,9 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                   type: MaterialType.transparency,
                   child: SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    secondary: Icon(
-                      stessoSport(widget.sport, 'Bici')
-                          ? Icons.pedal_bike_rounded
-                          : Icons.directions_run_rounded,
-                    ),
+                    secondary: stessoSport(widget.sport, 'Bici')
+                        ? const IconaBiciStrada()
+                        : const Icon(Icons.directions_run_rounded),
                     title: Text(l10n.indoor2(attrezzoAlChiuso(widget.sport))),
                     subtitle: Text(
                       _bici && sensoreBici.rulloInUso
@@ -2050,11 +2214,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
               if (_bici)
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(
-                    rullo
-                        ? Icons.pedal_bike_rounded
-                        : Icons.pedal_bike_outlined,
-                  ),
+                  leading: IconaBiciStrada(piena: rullo),
                   title: Text(
                     _alChiuso ? l10n.rulloSensori : l10n.sensoriBici2,
                   ),
@@ -3458,6 +3618,51 @@ class _RiepilogoArrampicata extends StatelessWidget {
             icon: const Icon(Icons.edit_rounded),
           ),
         ],
+      ),
+    );
+  }
+}
+
+/// Sopra i tasti: una maniglia da trascinare in su per aprire l'app mentre
+/// l'allenamento continua (un tocco solo non basta: niente aperture per
+/// sbaglio).
+class _Maniglia extends StatelessWidget {
+  final VoidCallback onApri;
+  const _Maniglia({required this.onApri});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final colore = Theme.of(context).colorScheme.onSurfaceVariant;
+    // Una riga bassa: sugli schermi piccoli i numeri grandi devono starci.
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onVerticalDragEnd: (d) {
+        if ((d.primaryVelocity ?? 0) < -200) onApri();
+      },
+      child: Semantics(
+        button: true,
+        label: l10n.allManiglia,
+        onTap: onApri,
+        child: SizedBox(
+          height: 32,
+          width: double.infinity,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.keyboard_arrow_up_rounded, color: colore),
+              const SizedBox(width: 4),
+              Flexible(
+                child: Text(
+                  l10n.allManiglia,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: t.labelSmall?.copyWith(color: colore),
+                ),
+              ),
+            ],
+          ),
+        ),
       ),
     );
   }

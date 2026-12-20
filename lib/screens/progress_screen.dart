@@ -12,6 +12,7 @@ import '../widgets.dart';
 import 'condividi_screen.dart';
 import 'energia.dart';
 import 'health_connect_card.dart';
+import 'pronto_gara_card.dart';
 import 'sport_screen.dart';
 import '../l10n/lingua.dart';
 import '../l10n/vocabolario.dart';
@@ -104,6 +105,8 @@ class _ProgressScreenState extends State<ProgressScreen> {
         condividi: () => apriCondividiSettimana(context, state),
       ),
     );
+    // Verso la gara obiettivo (o un invito a sceglierne una).
+    children.add(ProntoGaraCard(state: state, compatta: true));
 
     // Grafico: settimane o mesi del periodo scelto.
     final inizi = [
@@ -337,6 +340,7 @@ extension on _ProgressScreenState {
 
     return [
       Text(l10n.progressi, style: t.headlineMedium),
+      ProntoGaraCard(state: state, compatta: true),
       const SizedBox(height: 16),
       SizedBox(
         width: double.infinity,

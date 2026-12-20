@@ -9,6 +9,7 @@ import '../pulse.dart';
 import '../test_soglia.dart';
 import '../widgets.dart';
 import 'esecuzione_screen.dart';
+import 'pronto_gara_card.dart';
 import '../l10n/lingua.dart';
 import '../l10n/vocabolario.dart';
 
@@ -112,6 +113,8 @@ class _ObiettivoScreenState extends State<ObiettivoScreen> {
       body: ListView(
         padding: const EdgeInsets.all(16),
         children: [
+          // L'obiettivo salvato: quanto sei pronto, prima di poterlo cambiare.
+          ProntoGaraCard(state: widget.state),
           // Icone al posto dei nomi: "Triathlon" non ci stava in una riga.
           SegmentedButton<String>(
             showSelectedIcon: false,

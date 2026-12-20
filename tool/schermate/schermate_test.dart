@@ -73,9 +73,16 @@ Future<void> _preparaDati() async {
   );
   final oggi = soloData(DateTime.now());
   DateTime g(int fa) => oggi.subtract(Duration(days: fa));
+  // Un triathlon olimpico fra cinque mesi, con un tempo obiettivo.
+  s.profilo
+    ..garaSport = 'Triathlon'
+    ..garaTipo = 'olimpico'
+    ..garaData = DateTime(oggi.year, oggi.month, oggi.day + 146)
+    ..garaTempoMin = 165;
+  await s.salvaProfilo();
   // (giorni fa, sport, tipo, minuti, km, battito, fatica)
   const fatte = [
-    (0, 'Corsa', 'Lento', 42, 7.1, 142, 4.0),
+    (0, 'Corsa', 'Lungo', 95, 16.4, 146, 6.0), // fa scattare un consiglio
     (1, 'Forza', 'Full body', 48, 0.0, 118, 6.0),
     (2, 'Bici', 'Fondo', 75, 31.4, 136, 5.0),
     (4, 'Nuoto', 'Tecnica', 40, 1.6, 128, 4.0),
@@ -144,7 +151,11 @@ Future<void> _preparaDati() async {
     for (var i = 8; i >= 0; i--)
       Misura(g(i * 7), {
         'peso_kg': 61.5 + i * 0.25,
+        'braccio_cm': 28 - i * 0.1,
+        'petto_cm': 88 - i * 0.15,
         'vita_cm': 70 + i * 0.3,
+        'fianchi_cm': 94 + i * 0.2,
+        'coscia_cm': 54 - i * 0.1,
       }).toRow(),
   ]);
 }
@@ -358,6 +369,15 @@ void main() {
         await _apri(t, nome, 3, find.text('Le mie zone'), '12_zone');
         await _apri(t, nome, 3, find.text('Prepara le sedute'), '13_prepara');
         await _apri(t, nome, 3, find.text('Le mie attività'), '14_attivita');
+        await _apri(t, nome, 3, find.text('Il mio obiettivo'), '16_obiettivo');
+        await _apri(
+          t,
+          nome,
+          3,
+          find.byTooltip('Storico di peso e misure'),
+          '17_misure',
+          pagine: 2,
+        );
         await _apri(
           t,
           nome,
@@ -366,7 +386,7 @@ void main() {
           '15_sport_corsa',
           pagine: 3,
         );
-        await _apri(t, nome, 0, find.text('Corsa: Lento'), '18_sessione');
+        await _apri(t, nome, 0, find.text('Corsa: Lungo'), '18_sessione');
         await _apri(
           t,
           nome,

@@ -5545,12 +5545,6 @@ abstract class AppLocalizations {
   /// screens/calendar_screen.dart
   ///
   /// In it, this message translates to:
-  /// **'Voglio allenarmi lo stesso'**
-  String get voglioAllenarmiStesso;
-
-  /// screens/calendar_screen.dart
-  ///
-  /// In it, this message translates to:
   /// **'non fatto'**
   String get nonFatto;
 
@@ -12763,6 +12757,486 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Condividi la settimana'**
   String get psCondividiSettimana;
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Il consiglio del giorno'**
+  String get cnsTitolo;
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Perché: {p0}'**
+  String cnsPerche(Object p0);
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Nascondi fino a domani'**
+  String get cnsChiudi;
+
+  /// screens/profile_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'In Oggi, un consiglio dai tuoi dati, con il perché'**
+  String get cnsProfiloSotto;
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}: {p1}, {p2}'**
+  String cnsDato(Object p0, Object p1, Object p2);
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Oggi accorcia la seduta di un quarto, o falla tutta a ritmo facile.'**
+  String get cnsAccorciaCosa;
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Oggi è una buona giornata per riposare o muoverti piano.'**
+  String get cnsRiposaCosa;
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}. Insieme dicono che il corpo sta ancora recuperando: spingere oggi rende poco e stanca di più.'**
+  String cnsRecuperoBassoPerche(Object p0);
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Oggi evita i lavori intensi: ritmo facile o tecnica.'**
+  String get cnsSonnoCosa;
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}. Con poco sonno lo sforzo sembra più pesante e il corpo recupera peggio.'**
+  String cnsSonnoPerche(Object p0);
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Ascoltati: se la seduta pesa più del solito, accorciala di 10–15 minuti.'**
+  String get cnsAscoltaCosa;
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}. Un cuore meno riposato del solito può voler dire stanchezza, stress o un malanno in arrivo.'**
+  String cnsCuorePerche(Object p0);
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Nei prossimi giorni tieni un po\' più leggero: sedute più corte o più facili.'**
+  String get cnsCaricoCosa;
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Negli ultimi 7 giorni il carico è il {p0}% sopra la tua media delle ultime 4 settimane: i salti così grandi sono quelli che più spesso portano a stanchezza e piccoli infortuni.'**
+  String cnsCaricoPerche(Object p0);
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Pensa a un giorno di riposo, o a una seduta di mobilità.'**
+  String get cnsRiposoCosa;
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Ti alleni da {p0} giorni di fila. Il corpo migliora mentre recupera, non solo mentre fatica.'**
+  String cnsRiposoPerche(Object p0);
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Reintegra: bevi con regolarità, un po’ di sali e un pasto con carboidrati e proteine.'**
+  String get cnsReintegroCosa;
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Seduta lunga oggi ({p0}): mancano liquidi, sali ed energia, e rimetterli in fretta aiuta a recuperare.'**
+  String cnsReintegroOggiPerche(Object p0);
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Seduta lunga ieri ({p0}): il corpo recupera anche il giorno dopo, e liquidi ed energia lo aiutano.'**
+  String cnsReintegroIeriPerche(Object p0);
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Porta da bere e bevi a piccoli sorsi ogni 15–20 minuti.'**
+  String get cnsBereCosa;
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Porta da bere e qualcosa da mangiare: piccoli sorsi ogni 15–20 minuti e, dopo la prima ora, uno spuntino.'**
+  String get cnsBereMangiareCosa;
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Seduta lunga in programma ({p0}): oltre un\'ora si perdono liquidi ed energie, e se aspetti la sete è già tardi.'**
+  String cnsBerePerche(Object p0);
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Riparti con calma: la prima seduta falla più corta e facile del solito.'**
+  String get cnsRipresaCosa;
+
+  /// consigli.dart
+  ///
+  /// In it, this message translates to:
+  /// **'L\'ultimo allenamento è di {p0} giorni fa. Dopo una pausa servono un paio di sedute per riabituarsi, e ripartire forte è il modo più facile per farsi male.'**
+  String cnsRipresaPerche(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} di corsa: mai così lontano!'**
+  String msCorsa2(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Nuovo primato di corsa: {p0}. Le gambe se lo ricorderanno.'**
+  String msCorsa3(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Hai spostato il limite: {p0} di corsa, il tuo massimo.'**
+  String msCorsa4(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} in sella: la tua uscita più lunga di sempre!'**
+  String msBici2(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Nuovo primato in bici: {p0}. Che giro!'**
+  String msBici3(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Mai pedalato così tanto: {p0}.'**
+  String msBici4(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} in vasca: mai nuotato così tanto!'**
+  String msNuoto2(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Nuovo primato in acqua: {p0}.'**
+  String msNuoto3(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Bracciata dopo bracciata, fino a {p0}: il tuo massimo.'**
+  String msNuoto4(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} a piedi: la tua camminata più lunga!'**
+  String msCamminata2(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Nuovo primato di camminata: {p0}. Un passo alla volta.'**
+  String msCamminata3(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Mai camminato così tanto: {p0}.'**
+  String msCamminata4(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Si comincia: primo allenamento nel diario!'**
+  String get msPrimo2;
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Il primo è fatto. Il più difficile è alle spalle.'**
+  String get msPrimo3;
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} allenamenti: la costanza sta pagando.'**
+  String msAllenamenti2(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Quota {p0} allenamenti. Bel lavoro!'**
+  String msAllenamenti3(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Allenamento numero {p0} (l\'ultimo: {p1}). Un mattone in più!'**
+  String msAllenamentiSport(Object p0, Object p1);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Nuovo record: {p0}. La forza cresce!'**
+  String msForza2(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}: più forte di sempre.'**
+  String msForza3(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Hai alzato l\'asticella: {p0}.'**
+  String msForza4(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Traguardo: {p0} settimane di fila!'**
+  String msFilaTraguardo1(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} settimane di fila senza saltarne una. Che costanza!'**
+  String msFilaTraguardo2(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} settimane di fila: ormai è un\'abitudine.'**
+  String msFilaTraguardo3(Object p0);
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Un anno intero: 52 settimane di fila!'**
+  String get msFilaAnno1;
+
+  /// motivazione.dart
+  ///
+  /// In it, this message translates to:
+  /// **'52 settimane di fila: un anno senza saltarne una. Pazzesco!'**
+  String get msFilaAnno2;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Pronto per la gara'**
+  String get pgTitolo;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Hai una gara in mente?'**
+  String get pgInvitoTitolo;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli un obiettivo e vedi quanto sei pronto'**
+  String get pgInvitoSotto;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} · {p1} · tra {p2} settimane'**
+  String pgGara(Object p0, Object p1, Object p2);
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Avanti rispetto al percorso: ottimo, ora conta arrivarci senza infortuni.'**
+  String get pgAvanti;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'In linea: a questo punto della preparazione conviene essere intorno al {p0}% (la tacca sulla barra).'**
+  String pgInLinea(Object p0);
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Un po\' indietro: a questo punto conviene essere intorno al {p0}% (la tacca). Allunga piano le sedute più lunghe.'**
+  String pgIndietro(Object p0);
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Tempo previsto in gara: {p0}'**
+  String pgPrevisto(Object p0);
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Tempo previsto in gara: {p0} (obiettivo {p1})'**
+  String pgPrevistoObiettivo(Object p0, Object p1);
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Per il tempo totale mancano sedute recenti di qualche sport. Per ora:'**
+  String get pgPrevistoParziale;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Stima dalle tue sedute migliori delle ultime 8 settimane: è solo un\'indicazione.'**
+  String get pgPrevistoNota;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Il tempo previsto comparirà dopo qualche seduta con la distanza.'**
+  String get pgPrevistoNessuno;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Costanza: {p0} sedute fatte su {p1} in programma nelle ultime 4 settimane.'**
+  String pgCostanza(Object p0, Object p1);
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'È una stima: le sedute cancellate dal calendario non contano.'**
+  String get pgCostanzaNota;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'La percentuale confronta le tue sedute più lunghe delle ultime 6 settimane (e i km a settimana, nelle gare di uno sport solo) con quello che serve per la gara.'**
+  String get pgComeSiCalcola;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}: seduta più lunga'**
+  String pgLungo(Object p0);
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}: km a settimana'**
+  String pgVolume(Object p0);
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} di {p1}'**
+  String pgDi(Object p0, Object p1);
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} di {p1} a settimana'**
+  String pgDiSettimana(Object p0, Object p1);
+
+  /// screens/esecuzione_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Trascina su per usare l\'app'**
+  String get allManiglia;
+
+  /// screens/app_sopra_allenamento.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Allenamento in corso'**
+  String get allInCorso;
+
+  /// screens/app_sopra_allenamento.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Torna'**
+  String get allTorna;
+
+  /// screens/esecuzione_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'C\'è già un allenamento in corso: ci torni dalla barra in alto.'**
+  String get allGiaInCorso;
+
+  /// screens/backup_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Finisci prima l\'allenamento in corso.'**
+  String get allFinisciPrima;
+
+  /// screens/esecuzione_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Musica'**
+  String get musTitolo;
+
+  /// screens/esecuzione_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Brano precedente'**
+  String get musIndietro;
+
+  /// screens/esecuzione_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Play o pausa'**
+  String get musPlayPausa;
+
+  /// screens/esecuzione_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Brano successivo'**
+  String get musAvanti;
+
+  /// screens/esecuzione_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Apri Spotify'**
+  String get musApri;
+
+  /// screens/esecuzione_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Non c\'è un\'app per la musica sul telefono.'**
+  String get musNessunaApp;
+
+  /// screens/esecuzione_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'I tasti valgono per il lettore che sta suonando, come quelli delle cuffie.'**
+  String get musNota;
 }
 
 class _AppLocalizationsDelegate

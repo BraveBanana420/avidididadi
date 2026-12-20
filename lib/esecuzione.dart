@@ -226,3 +226,15 @@ String fmtTimer(Duration d) {
       ? '${s ~/ 3600}:${due(s % 3600 ~/ 60)}:${due(s % 60)}'
       : '${s ~/ 60}:${due(s % 60)}';
 }
+
+/// Da dove riprende un blocco a cui si torna con "indietro". Di solito si
+/// torna per sbaglio dopo aver toccato "avanti": se il blocco a tempo era
+/// stato lasciato a metà riparte da [fatto], il tempo già fatto (null =
+/// da capo). Se era finito, o non è a tempo, si ricomincia da zero.
+Duration? ripresaBlocco(Blocco b, Duration? fatto, {int extra = 0}) {
+  final s = b.secondi;
+  if (s == null || s <= 0 || fatto == null || fatto <= Duration.zero) {
+    return null;
+  }
+  return fatto.inSeconds < s + extra ? fatto : null;
+}

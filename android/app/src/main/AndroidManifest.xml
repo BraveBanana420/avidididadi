@@ -167,6 +167,8 @@
         <intent>
             <action android:name="androidx.health.ACTION_SHOW_PERMISSIONS_RATIONALE"/>
         </intent>
+        <!-- Per aprire Spotify durante l'allenamento. -->
+        <package android:name="com.spotify.music"/>
         <!-- Per aprire i link nel browser (url_launcher). -->
         <intent>
             <action android:name="android.intent.action.VIEW"/>

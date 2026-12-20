@@ -55,6 +55,13 @@ class Profilo {
   DateTime? passoCriticoData;
   // Test proposti e rimandati: sport -> fino a quando non riproporli.
   final Map<String, DateTime> testRimandati = {};
+  // Il consiglio del giorno in Oggi: acceso di default.
+  bool consigli = true;
+  DateTime? consigliChiusi; // nascosto per questo giorno
+
+  /// Il consiglio del giorno si vede oggi?
+  bool consigliIn(DateTime oggi) =>
+      consigli && consigliChiusi != soloData(oggi);
 
   Obiettivo? get obiettivoGara => garaSport.isEmpty || garaData == null
       ? null
@@ -133,6 +140,8 @@ class Profilo {
           .map((e) => '${e.key}:${isoData(e.value)}')
           .join(','),
     ],
+    ['consigli', consigli ? '' : 'no'],
+    ['consigli_chiusi', consigliChiusi == null ? '' : isoData(consigliChiusi!)],
   ];
 
   static Profilo da(Tabella? t) {
@@ -192,6 +201,8 @@ class Profilo {
       final d = kv.length == 2 ? parseData(kv[1].trim()) : null;
       if (d != null) p.testRimandati[kv[0].trim()] = d;
     }
+    p.consigli = m['consigli'] != 'no';
+    p.consigliChiusi = parseData(m['consigli_chiusi'] ?? '');
     return p;
   }
 }

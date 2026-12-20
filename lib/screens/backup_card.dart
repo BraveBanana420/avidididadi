@@ -5,6 +5,7 @@ import '../avviso.dart';
 import '../app_state.dart';
 import '../backup.dart';
 import '../backup_auto.dart';
+import '../in_corso.dart';
 import '../models.dart';
 import '../l10n/lingua.dart';
 
@@ -44,6 +45,11 @@ class _SezioneBackupState extends State<SezioneBackup> {
   }
 
   Future<void> _ripristina() async {
+    // Il ripristino cambia tutti i dati: non con un allenamento in corso.
+    if (allenamentoAperto.value) {
+      _messaggio(l10n.allFinisciPrima);
+      return;
+    }
     final DatiBackup b;
     try {
       final files = await FilePicker.pickFiles(type: FileType.any);
