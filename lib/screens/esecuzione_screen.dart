@@ -1621,6 +1621,11 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
   }) {
     final t = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
+    // Sugli schermi stretti (360 punti) le icone in alto si stringono un
+    // po': con sensori, musica, bip e pausa il tempo deve starci.
+    final densita = MediaQuery.sizeOf(context).width < 400
+        ? VisualDensity.compact
+        : null;
     // Senza dati dei sensori sotto resterebbe solo spazio vuoto: il movimento
     // lo riempie, in grande. Con un sensore torna piccolo accanto al nome.
     final figuraGrande =
@@ -1634,12 +1639,13 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
         _barre == null;
     return Column(
       children: [
-        // In alto: chiudi, tempo totale, pausa.
+        // In alto: chiudi, tempo totale, sensori, musica, bip, pausa.
         Padding(
           padding: const EdgeInsets.fromLTRB(4, 4, 4, 0),
           child: Row(
             children: [
               IconButton(
+                visualDensity: densita,
                 tooltip: l10n.chiudi,
                 onPressed: () async {
                   final navigator = Navigator.of(context);
@@ -1648,16 +1654,20 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                 icon: const Icon(Icons.close_rounded),
               ),
               Expanded(
-                child: Column(
-                  children: [
-                    Text(
-                      fmtTimer(_tempoTotale),
-                      style: t.titleLarge?.copyWith(
-                        fontFeatures: const [FontFeature.tabularFigures()],
+                // Con tante icone il tempo si rimpicciolisce, non va a capo.
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    children: [
+                      Text(
+                        fmtTimer(_tempoTotale),
+                        style: t.titleLarge?.copyWith(
+                          fontFeatures: const [FontFeature.tabularFigures()],
+                        ),
                       ),
-                    ),
-                    Text(l10n.tempoTotale, style: t.labelSmall),
-                  ],
+                      Text(l10n.tempoTotale, style: t.labelSmall),
+                    ],
+                  ),
                 ),
               ),
               // In modo semplice i sensori restano nascosti (Profilo →
@@ -1668,6 +1678,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                 ListenableBuilder(
                   listenable: sensoreBici,
                   builder: (_, _) => IconButton(
+                    visualDensity: densita,
                     tooltip: l10n.sensoriBici,
                     onPressed: () => mostraSensoreBici(context),
                     icon: Icon(
@@ -1682,6 +1693,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                 ListenableBuilder(
                   listenable: sensoreBattito,
                   builder: (_, _) => IconButton(
+                    visualDensity: densita,
                     tooltip: l10n.battitoDalSensore,
                     onPressed: () => mostraBattito(context),
                     icon: Icon(
@@ -1692,6 +1704,13 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                   ),
                 ),
               IconButton(
+                visualDensity: densita,
+                tooltip: l10n.musTitolo,
+                onPressed: () => _musica(context),
+                icon: const Icon(Icons.music_note_rounded),
+              ),
+              IconButton(
+                visualDensity: densita,
                 tooltip: l10n.bipVibrazione,
                 onPressed: _apriOpzioni,
                 icon: ValueListenableBuilder(
@@ -1703,6 +1722,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
               ),
               if (!_aspettaIlVia)
                 IconButton(
+                  visualDensity: densita,
                   tooltip: pausa ? l10n.riprendi : l10n.pausa2,
                   onPressed: _pausa,
                   icon: Icon(
@@ -2004,9 +2024,8 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
               conCronometro: blocchi.length > 1,
             ),
           ),
-        // La maniglia per aprire l'app sopra l'allenamento, e la musica.
-        if (!preparati)
-          _Maniglia(onApri: _apriApp, onMusica: () => _musica(context)),
+        // La maniglia per aprire l'app sopra l'allenamento.
+        if (!preparati) _Maniglia(onApri: _apriApp),
         // In basso: indietro, azione principale, +15 s o salta.
         Padding(
           padding: EdgeInsets.fromLTRB(12, preparati ? 8 : 0, 12, 16),
@@ -3613,60 +3632,44 @@ class _RiepilogoArrampicata extends StatelessWidget {
 
 /// Sopra i tasti: una maniglia da trascinare in su per aprire l'app mentre
 /// l'allenamento continua (un tocco solo non basta: niente aperture per
-/// sbaglio), e a destra la musica.
+/// sbaglio).
 class _Maniglia extends StatelessWidget {
   final VoidCallback onApri;
-  final VoidCallback onMusica;
-  const _Maniglia({required this.onApri, required this.onMusica});
+  const _Maniglia({required this.onApri});
 
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
-    final scheme = Theme.of(context).colorScheme;
-    final colore = scheme.onSurfaceVariant;
+    final colore = Theme.of(context).colorScheme.onSurfaceVariant;
     // Una riga bassa: sugli schermi piccoli i numeri grandi devono starci.
-    return SizedBox(
-      height: 32,
-      child: Row(
-        children: [
-          const SizedBox(width: 44),
-          Expanded(
-            child: GestureDetector(
-              behavior: HitTestBehavior.opaque,
-              onVerticalDragEnd: (d) {
-                if ((d.primaryVelocity ?? 0) < -200) onApri();
-              },
-              child: Semantics(
-                button: true,
-                label: l10n.allManiglia,
-                onTap: onApri,
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    Icon(Icons.keyboard_arrow_up_rounded, color: colore),
-                    const SizedBox(width: 4),
-                    Flexible(
-                      child: Text(
-                        l10n.allManiglia,
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                        style: t.labelSmall?.copyWith(color: colore),
-                      ),
-                    ),
-                  ],
+    return GestureDetector(
+      behavior: HitTestBehavior.opaque,
+      onVerticalDragEnd: (d) {
+        if ((d.primaryVelocity ?? 0) < -200) onApri();
+      },
+      child: Semantics(
+        button: true,
+        label: l10n.allManiglia,
+        onTap: onApri,
+        child: SizedBox(
+          height: 32,
+          width: double.infinity,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Icon(Icons.keyboard_arrow_up_rounded, color: colore),
+              const SizedBox(width: 4),
+              Flexible(
+                child: Text(
+                  l10n.allManiglia,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: t.labelSmall?.copyWith(color: colore),
                 ),
               ),
-            ),
+            ],
           ),
-          IconButton(
-            tooltip: l10n.musTitolo,
-            onPressed: onMusica,
-            visualDensity: VisualDensity.compact,
-            padding: EdgeInsets.zero,
-            constraints: const BoxConstraints.tightFor(width: 44, height: 32),
-            icon: const Icon(Icons.music_note_rounded, size: 22),
-          ),
-        ],
+        ),
       ),
     );
   }
