@@ -7974,4 +7974,126 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get msFilaAnno2 =>
       '52 εβδομάδες στη σειρά: ένας χρόνος χωρίς να χάσεις καμία. Απίστευτο!';
+
+  @override
+  String get pgTitolo => 'Έτοιμος για τον αγώνα';
+
+  @override
+  String get pgInvitoTitolo => 'Έχεις έναν αγώνα στο μυαλό σου;';
+
+  @override
+  String get pgInvitoSotto => 'Διάλεξε έναν στόχο και δες πόσο έτοιμος είσαι';
+
+  @override
+  String pgGara(Object p0, Object p1, Object p2) {
+    return '$p0 · $p1 · σε $p2 εβδομάδες';
+  }
+
+  @override
+  String get pgAvanti =>
+      'Μπροστά από το πρόγραμμα: τέλεια, τώρα μετράει να φτάσεις εκεί χωρίς τραυματισμούς.';
+
+  @override
+  String pgInLinea(Object p0) {
+    return 'Σύμφωνα με το πρόγραμμα: σε αυτό το σημείο της προετοιμασίας καλό είναι να είσαι γύρω στο $p0% (η εγκοπή στη μπάρα).';
+  }
+
+  @override
+  String pgIndietro(Object p0) {
+    return 'Λίγο πίσω: σε αυτό το σημείο καλό είναι να είσαι γύρω στο $p0% (η εγκοπή). Μεγάλωνε σιγά σιγά τις μεγάλες προπονήσεις.';
+  }
+
+  @override
+  String pgPrevisto(Object p0) {
+    return 'Προβλεπόμενος χρόνος αγώνα: $p0';
+  }
+
+  @override
+  String pgPrevistoObiettivo(Object p0, Object p1) {
+    return 'Προβλεπόμενος χρόνος αγώνα: $p0 (στόχος $p1)';
+  }
+
+  @override
+  String get pgPrevistoParziale =>
+      'Για τον συνολικό χρόνο λείπουν πρόσφατες προπονήσεις σε κάποιο άθλημα. Προς το παρόν:';
+
+  @override
+  String get pgPrevistoNota =>
+      'Εκτίμηση από τις καλύτερες προπονήσεις σου των τελευταίων 8 εβδομάδων: είναι μόνο μια ένδειξη.';
+
+  @override
+  String get pgPrevistoNessuno =>
+      'Ο προβλεπόμενος χρόνος θα εμφανιστεί μετά από μερικές προπονήσεις με απόσταση.';
+
+  @override
+  String pgCostanza(Object p0, Object p1) {
+    return 'Συνέπεια: $p0 από τις $p1 προγραμματισμένες προπονήσεις τις τελευταίες 4 εβδομάδες.';
+  }
+
+  @override
+  String get pgCostanzaNota =>
+      'Είναι εκτίμηση: οι προπονήσεις που σβήστηκαν από το ημερολόγιο δεν μετράνε.';
+
+  @override
+  String get pgComeSiCalcola =>
+      'Το ποσοστό συγκρίνει τις πιο μεγάλες προπονήσεις σου των τελευταίων 6 εβδομάδων (και τα km την εβδομάδα, στους αγώνες ενός αθλήματος) με ό,τι χρειάζεται ο αγώνας.';
+
+  @override
+  String pgLungo(Object p0) {
+    return '$p0: η πιο μεγάλη προπόνηση';
+  }
+
+  @override
+  String pgVolume(Object p0) {
+    return '$p0: km την εβδομάδα';
+  }
+
+  @override
+  String pgDi(Object p0, Object p1) {
+    return '$p0 από $p1';
+  }
+
+  @override
+  String pgDiSettimana(Object p0, Object p1) {
+    return '$p0 από $p1 την εβδομάδα';
+  }
+
+  @override
+  String get allManiglia =>
+      'Σύρε προς τα πάνω για να χρησιμοποιήσεις την εφαρμογή';
+
+  @override
+  String get allInCorso => 'Προπόνηση σε εξέλιξη';
+
+  @override
+  String get allTorna => 'Επιστροφή';
+
+  @override
+  String get allGiaInCorso =>
+      'Υπάρχει ήδη προπόνηση σε εξέλιξη: γύρνα σε αυτή από τη μπάρα επάνω.';
+
+  @override
+  String get allFinisciPrima => 'Τελείωσε πρώτα την προπόνηση σε εξέλιξη.';
+
+  @override
+  String get musTitolo => 'Μουσική';
+
+  @override
+  String get musIndietro => 'Προηγούμενο κομμάτι';
+
+  @override
+  String get musPlayPausa => 'Αναπαραγωγή ή παύση';
+
+  @override
+  String get musAvanti => 'Επόμενο κομμάτι';
+
+  @override
+  String get musApri => 'Άνοιξε το Spotify';
+
+  @override
+  String get musNessunaApp => 'Δεν υπάρχει εφαρμογή μουσικής στο τηλέφωνο.';
+
+  @override
+  String get musNota =>
+      'Τα κουμπιά ελέγχουν όποια εφαρμογή παίζει, όπως τα κουμπιά των ακουστικών.';
 }

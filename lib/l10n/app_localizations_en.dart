@@ -7912,4 +7912,125 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get msFilaAnno2 =>
       '52 weeks in a row: a year without missing one. Amazing!';
+
+  @override
+  String get pgTitolo => 'Race readiness';
+
+  @override
+  String get pgInvitoTitolo => 'Got a race in mind?';
+
+  @override
+  String get pgInvitoSotto => 'Pick a goal and see how ready you are';
+
+  @override
+  String pgGara(Object p0, Object p1, Object p2) {
+    return '$p0 · $p1 · in $p2 weeks';
+  }
+
+  @override
+  String get pgAvanti =>
+      'Ahead of schedule: great, now what matters is getting there injury-free.';
+
+  @override
+  String pgInLinea(Object p0) {
+    return 'On track: at this point of your training it helps to be around $p0% (the mark on the bar).';
+  }
+
+  @override
+  String pgIndietro(Object p0) {
+    return 'A bit behind: at this point it helps to be around $p0% (the mark). Lengthen your long sessions gradually.';
+  }
+
+  @override
+  String pgPrevisto(Object p0) {
+    return 'Predicted race time: $p0';
+  }
+
+  @override
+  String pgPrevistoObiettivo(Object p0, Object p1) {
+    return 'Predicted race time: $p0 (goal $p1)';
+  }
+
+  @override
+  String get pgPrevistoParziale =>
+      'For the total time some sports have no recent sessions. For now:';
+
+  @override
+  String get pgPrevistoNota =>
+      'Estimated from your best sessions of the last 8 weeks: just a rough guide.';
+
+  @override
+  String get pgPrevistoNessuno =>
+      'The predicted time will show up after a few sessions with distance.';
+
+  @override
+  String pgCostanza(Object p0, Object p1) {
+    return 'Consistency: $p0 of $p1 planned sessions done in the last 4 weeks.';
+  }
+
+  @override
+  String get pgCostanzaNota =>
+      'It\'s an estimate: sessions deleted from the calendar don\'t count.';
+
+  @override
+  String get pgComeSiCalcola =>
+      'The percentage compares your longest sessions of the last 6 weeks (and weekly km, for single-sport races) with what the race needs.';
+
+  @override
+  String pgLungo(Object p0) {
+    return '$p0: longest session';
+  }
+
+  @override
+  String pgVolume(Object p0) {
+    return '$p0: km per week';
+  }
+
+  @override
+  String pgDi(Object p0, Object p1) {
+    return '$p0 of $p1';
+  }
+
+  @override
+  String pgDiSettimana(Object p0, Object p1) {
+    return '$p0 of $p1 a week';
+  }
+
+  @override
+  String get allManiglia => 'Swipe up to use the app';
+
+  @override
+  String get allInCorso => 'Workout in progress';
+
+  @override
+  String get allTorna => 'Back';
+
+  @override
+  String get allGiaInCorso =>
+      'There\'s already a workout in progress: get back to it from the bar at the top.';
+
+  @override
+  String get allFinisciPrima => 'Finish the workout in progress first.';
+
+  @override
+  String get musTitolo => 'Music';
+
+  @override
+  String get musIndietro => 'Previous track';
+
+  @override
+  String get musPlayPausa => 'Play or pause';
+
+  @override
+  String get musAvanti => 'Next track';
+
+  @override
+  String get musApri => 'Open Spotify';
+
+  @override
+  String get musNessunaApp => 'There\'s no music app on the phone.';
+
+  @override
+  String get musNota =>
+      'The buttons work with whatever player is playing, like headphone buttons.';
 }

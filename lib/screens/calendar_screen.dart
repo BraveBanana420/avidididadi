@@ -10,6 +10,7 @@ import '../carico.dart';
 import '../generatore_mobilita.dart';
 import '../glossario.dart';
 import '../modifica_sessione.dart';
+import '../in_corso.dart';
 import '../models.dart';
 import '../pulse.dart';
 import '../recupero.dart';
@@ -246,23 +247,24 @@ class _CalendarScreenState extends State<CalendarScreen> {
                             ),
                             if (pronto != null)
                               KeyedSubtree(
-                                key: ChiaviTour.energia,
+                                key: chiaveTour(context, ChiaviTour.energia),
                                 child: _PillolaEnergia(pronto),
                               ),
                           ],
                         ),
                       ),
                       const SizedBox(height: 20),
-                      if (!state.primaVolta) const InvitoTour(),
+                      if (!state.primaVolta && !allenamentoAperto.value)
+                        const InvitoTour(),
                       PromemoriaPiano(state: state),
                       PromemoriaScheda(state: state),
                       PromemoriaTest(state: state),
                       KeyedSubtree(
-                        key: ChiaviTour.feedback,
+                        key: chiaveTour(context, ChiaviTour.feedback),
                         child: PromemoriaFeedback(state: state),
                       ),
                       SchedaGiorno(
-                        key: ChiaviTour.giorno,
+                        key: chiaveTour(context, ChiaviTour.giorno),
                         state: state,
                         giorno: selezionato,
                         fatti: fattiDi(selezionato),
@@ -277,7 +279,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                       // Sotto la seduta del giorno: non la spinge in basso.
                       if (!state.primaVolta) PromemoriaBackup(state: state),
                       Padding(
-                        key: ChiaviTour.settimana,
+                        key: chiaveTour(context, ChiaviTour.settimana),
                         padding: const EdgeInsets.symmetric(horizontal: 8),
                         child: _StripSettimana(
                           state: state,
@@ -374,7 +376,10 @@ class _CalendarScreenState extends State<CalendarScreen> {
                                 onTap: () => _scriviFatta(selezionato),
                               ),
                             RigaPulse(
-                              key: ChiaviTour.settimanaTipo,
+                              key: chiaveTour(
+                                context,
+                                ChiaviTour.settimanaTipo,
+                              ),
                               segno: const IconaQuadrata(
                                 Icons.view_week_rounded,
                               ),

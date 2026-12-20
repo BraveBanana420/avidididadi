@@ -8,6 +8,7 @@ import '../app_state.dart';
 import '../arrampicata.dart';
 import '../attivita_libera.dart';
 import '../avvisi.dart';
+import '../avviso.dart' as barra;
 import '../navigazione.dart';
 import '../calorie.dart';
 import '../contapassi.dart';
@@ -19,6 +20,7 @@ import '../esercizi.dart';
 import '../glossario.dart';
 import '../immagini.dart';
 import '../in_corso.dart';
+import '../musica.dart';
 import '../intervalli.dart';
 import '../gps.dart';
 import '../models.dart';
@@ -35,6 +37,7 @@ import '../voce.dart';
 import '../serie_sessione.dart';
 import '../sincronizzazione.dart';
 import '../widgets.dart';
+import 'app_sopra_allenamento.dart';
 import 'arrampicata_sheet.dart';
 import 'battito_sheet.dart';
 import 'serie_a_mano_screen.dart';
@@ -71,6 +74,13 @@ void avviaAllenamento(
   bool libera = false,
   bool conGps = false,
 }) {
+  // Un allenamento alla volta: dall'app aperta sopra l'allenamento non
+  // se ne avvia un altro.
+  if (allenamentoAperto.value) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(barra.avviso(content: Text(l10n.allGiaInCorso)));
+    return;
+  }
   Navigator.of(context).push(
     MaterialPageRoute<void>(
       fullscreenDialog: true,
@@ -93,6 +103,13 @@ void riprendiAllenamento(
   AppState state,
   AllenamentoInCorso r,
 ) {
+  // Un allenamento alla volta: dall'app aperta sopra l'allenamento non
+  // se ne avvia un altro.
+  if (allenamentoAperto.value) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(barra.avviso(content: Text(l10n.allGiaInCorso)));
+    return;
+  }
   Navigator.of(context).push(
     MaterialPageRoute<void>(
       fullscreenDialog: true,
@@ -337,6 +354,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
   @override
   void initState() {
     super.initState();
+    allenamentoAperto.value = true;
     _schermoAcceso(true);
     caricaAvvisi();
     final notifiche = permessoNotifiche();
@@ -729,6 +747,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
 
   @override
   void dispose() {
+    allenamentoAperto.value = false;
     _tic?.cancel();
     _battiti?.cancel();
     voce.ferma();
@@ -1126,6 +1145,98 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
       );
     }
   }
+
+  /// La riga della barra "In corso" quando l'app è aperta sopra
+  /// l'allenamento: blocco, tempo, battito e watt.
+  String _riassuntoLive() {
+    if (!mounted || finito) return '';
+    final aTempo = b.aTempo;
+    final w = _watt;
+    return [
+      if (_inPausa) l10n.pausa2,
+      mostra(b.titolo),
+      fmtTimer(
+        aTempo
+            ? Duration(seconds: _restano.clamp(0, 99999).toInt())
+            : _tempoBlocco,
+      ),
+      if (sensoreBattito.bpm case final bpm?) '$bpm bpm',
+      if (w != null && w > 0) '$w W',
+    ].join(' · ');
+  }
+
+  /// L'app sopra l'allenamento, che intanto continua.
+  void _apriApp() {
+    if (preparati || finito) return;
+    apriAppSopraAllenamento(
+      context,
+      state: widget.state,
+      riassunto: _riassuntoLive,
+    );
+  }
+
+  /// Spotify (o l'app della musica) e i tasti play/pausa, avanti, indietro.
+  void _musica(BuildContext context) => showModalBottomSheet<void>(
+    context: context,
+    showDragHandle: true,
+    builder: (c) => SafeArea(
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                IconButton.filledTonal(
+                  tooltip: l10n.musIndietro,
+                  iconSize: 32,
+                  onPressed: () => tastoMusica(TastoMusica.indietro),
+                  icon: const Icon(Icons.skip_previous_rounded),
+                ),
+                IconButton.filled(
+                  tooltip: l10n.musPlayPausa,
+                  iconSize: 40,
+                  onPressed: () => tastoMusica(TastoMusica.playPausa),
+                  icon: const Icon(Icons.play_arrow_rounded),
+                ),
+                IconButton.filledTonal(
+                  tooltip: l10n.musAvanti,
+                  iconSize: 32,
+                  onPressed: () => tastoMusica(TastoMusica.avanti),
+                  icon: const Icon(Icons.skip_next_rounded),
+                ),
+              ],
+            ),
+            const SizedBox(height: 16),
+            SizedBox(
+              width: double.infinity,
+              child: OutlinedButton.icon(
+                onPressed: () async {
+                  final navigator = Navigator.of(c);
+                  final messenger = ScaffoldMessenger.of(context);
+                  navigator.pop();
+                  if (!await apriMusica()) {
+                    messenger.showSnackBar(
+                      barra.avviso(content: Text(l10n.musNessunaApp)),
+                    );
+                  }
+                },
+                icon: const Icon(Icons.library_music_rounded),
+                label: Text(l10n.musApri),
+              ),
+            ),
+            const SizedBox(height: 8),
+            Text(
+              l10n.musNota,
+              style: Theme.of(c).textTheme.bodySmall
+                  ?.copyWith(color: Theme.of(c).colorScheme.onSurfaceVariant),
+            ),
+          ],
+        ),
+      ),
+    ),
+  );
 
   void _indietro() {
     if (preparati || i == 0) return;
@@ -1893,9 +2004,12 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
               conCronometro: blocchi.length > 1,
             ),
           ),
+        // La maniglia per aprire l'app sopra l'allenamento, e la musica.
+        if (!preparati)
+          _Maniglia(onApri: _apriApp, onMusica: () => _musica(context)),
         // In basso: indietro, azione principale, +15 s o salta.
         Padding(
-          padding: const EdgeInsets.fromLTRB(12, 8, 12, 16),
+          padding: EdgeInsets.fromLTRB(12, preparati ? 8 : 0, 12, 16),
           child: Row(
             children: [
               if (!_aspettaIlVia) ...[
@@ -3490,6 +3604,67 @@ class _RiepilogoArrampicata extends StatelessWidget {
             tooltip: l10n.modifica,
             onPressed: apri,
             icon: const Icon(Icons.edit_rounded),
+          ),
+        ],
+      ),
+    );
+  }
+}
+
+/// Sopra i tasti: una maniglia da trascinare in su per aprire l'app mentre
+/// l'allenamento continua (un tocco solo non basta: niente aperture per
+/// sbaglio), e a destra la musica.
+class _Maniglia extends StatelessWidget {
+  final VoidCallback onApri;
+  final VoidCallback onMusica;
+  const _Maniglia({required this.onApri, required this.onMusica});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    final colore = scheme.onSurfaceVariant;
+    // Una riga bassa: sugli schermi piccoli i numeri grandi devono starci.
+    return SizedBox(
+      height: 32,
+      child: Row(
+        children: [
+          const SizedBox(width: 44),
+          Expanded(
+            child: GestureDetector(
+              behavior: HitTestBehavior.opaque,
+              onVerticalDragEnd: (d) {
+                if ((d.primaryVelocity ?? 0) < -200) onApri();
+              },
+              child: Semantics(
+                button: true,
+                label: l10n.allManiglia,
+                onTap: onApri,
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Icon(Icons.keyboard_arrow_up_rounded, color: colore),
+                    const SizedBox(width: 4),
+                    Flexible(
+                      child: Text(
+                        l10n.allManiglia,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: t.labelSmall?.copyWith(color: colore),
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+          IconButton(
+            tooltip: l10n.musTitolo,
+            onPressed: onMusica,
+            visualDensity: VisualDensity.compact,
+            padding: EdgeInsets.zero,
+            constraints: const BoxConstraints.tightFor(width: 44, height: 32),
+            icon: const Icon(Icons.music_note_rounded, size: 22),
           ),
         ],
       ),

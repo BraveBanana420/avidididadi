@@ -7941,4 +7941,125 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get msFilaAnno2 =>
       '52 settimane di fila: un anno senza saltarne una. Pazzesco!';
+
+  @override
+  String get pgTitolo => 'Pronto per la gara';
+
+  @override
+  String get pgInvitoTitolo => 'Hai una gara in mente?';
+
+  @override
+  String get pgInvitoSotto => 'Scegli un obiettivo e vedi quanto sei pronto';
+
+  @override
+  String pgGara(Object p0, Object p1, Object p2) {
+    return '$p0 · $p1 · tra $p2 settimane';
+  }
+
+  @override
+  String get pgAvanti =>
+      'Avanti rispetto al percorso: ottimo, ora conta arrivarci senza infortuni.';
+
+  @override
+  String pgInLinea(Object p0) {
+    return 'In linea: a questo punto della preparazione conviene essere intorno al $p0% (la tacca sulla barra).';
+  }
+
+  @override
+  String pgIndietro(Object p0) {
+    return 'Un po\' indietro: a questo punto conviene essere intorno al $p0% (la tacca). Allunga piano le sedute più lunghe.';
+  }
+
+  @override
+  String pgPrevisto(Object p0) {
+    return 'Tempo previsto in gara: $p0';
+  }
+
+  @override
+  String pgPrevistoObiettivo(Object p0, Object p1) {
+    return 'Tempo previsto in gara: $p0 (obiettivo $p1)';
+  }
+
+  @override
+  String get pgPrevistoParziale =>
+      'Per il tempo totale mancano sedute recenti di qualche sport. Per ora:';
+
+  @override
+  String get pgPrevistoNota =>
+      'Stima dalle tue sedute migliori delle ultime 8 settimane: è solo un\'indicazione.';
+
+  @override
+  String get pgPrevistoNessuno =>
+      'Il tempo previsto comparirà dopo qualche seduta con la distanza.';
+
+  @override
+  String pgCostanza(Object p0, Object p1) {
+    return 'Costanza: $p0 sedute fatte su $p1 in programma nelle ultime 4 settimane.';
+  }
+
+  @override
+  String get pgCostanzaNota =>
+      'È una stima: le sedute cancellate dal calendario non contano.';
+
+  @override
+  String get pgComeSiCalcola =>
+      'La percentuale confronta le tue sedute più lunghe delle ultime 6 settimane (e i km a settimana, nelle gare di uno sport solo) con quello che serve per la gara.';
+
+  @override
+  String pgLungo(Object p0) {
+    return '$p0: seduta più lunga';
+  }
+
+  @override
+  String pgVolume(Object p0) {
+    return '$p0: km a settimana';
+  }
+
+  @override
+  String pgDi(Object p0, Object p1) {
+    return '$p0 di $p1';
+  }
+
+  @override
+  String pgDiSettimana(Object p0, Object p1) {
+    return '$p0 di $p1 a settimana';
+  }
+
+  @override
+  String get allManiglia => 'Trascina su per usare l\'app';
+
+  @override
+  String get allInCorso => 'Allenamento in corso';
+
+  @override
+  String get allTorna => 'Torna';
+
+  @override
+  String get allGiaInCorso =>
+      'C\'è già un allenamento in corso: ci torni dalla barra in alto.';
+
+  @override
+  String get allFinisciPrima => 'Finisci prima l\'allenamento in corso.';
+
+  @override
+  String get musTitolo => 'Musica';
+
+  @override
+  String get musIndietro => 'Brano precedente';
+
+  @override
+  String get musPlayPausa => 'Play o pausa';
+
+  @override
+  String get musAvanti => 'Brano successivo';
+
+  @override
+  String get musApri => 'Apri Spotify';
+
+  @override
+  String get musNessunaApp => 'Non c\'è un\'app per la musica sul telefono.';
+
+  @override
+  String get musNota =>
+      'I tasti valgono per il lettore che sta suonando, come quelli delle cuffie.';
 }

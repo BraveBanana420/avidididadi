@@ -8,6 +8,7 @@ import '../avviso.dart';
 import '../app_state.dart';
 import '../charts.dart';
 import '../figura.dart';
+import '../in_corso.dart';
 import '../models.dart';
 import '../pulse.dart';
 import '../profilo.dart';
@@ -270,7 +271,7 @@ class ProfileScreen extends StatelessWidget {
                     ),
                     // "Prepara le sedute" e "Le mie schede" insieme, per il giro.
                     Column(
-                      key: ChiaviTour.prepara,
+                      key: chiaveTour(context, ChiaviTour.prepara),
                       children: [
                         voce(
                           Icons.auto_awesome_rounded,
@@ -446,7 +447,7 @@ class ProfileScreen extends StatelessWidget {
                       l10n.datiCollegamenti,
                       l10n.orologioAppBackupDei,
                       DatiCollegamentiScreen(state: state),
-                      chiave: ChiaviTour.collegamenti,
+                      chiave: chiaveTour(context, ChiaviTour.collegamenti),
                     ),
                     // Tocco sulla riga: cerca subito; interruttore: controllo
                     // all'apertura acceso o spento.
@@ -463,13 +464,15 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ),
                     ),
-                    // Il giro guidato, vicino agli altri aiuti.
-                    RigaPulse(
-                      segno: const IconaQuadrata(Icons.help_outline_rounded),
-                      titolo: l10n.giroGuidatoDellApp,
-                      sottotitolo: l10n.n10FunzioniPrincipaliAlla,
-                      onTap: () => avviaTour(context),
-                    ),
+                    // Il giro guidato, vicino agli altri aiuti (non durante
+                    // un allenamento: lì le sezioni sono una copia).
+                    if (!allenamentoAperto.value)
+                      RigaPulse(
+                        segno: const IconaQuadrata(Icons.help_outline_rounded),
+                        titolo: l10n.giroGuidatoDellApp,
+                        sottotitolo: l10n.n10FunzioniPrincipaliAlla,
+                        onTap: () => avviaTour(context),
+                      ),
                     if (p.modoAvanzato)
                       voce(
                         Icons.school_rounded,

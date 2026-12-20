@@ -9,6 +9,8 @@ import 'package:package_info_plus/package_info_plus.dart';
 import 'adattamento.dart';
 import 'arrampicata.dart';
 import 'consigli.dart';
+import 'pronto_gara.dart' as pronto_gara;
+import 'pronto_gara.dart' show ProntoGara;
 import 'attivita_libera.dart';
 import 'agente_esterno.dart';
 import 'allenamento_agente.dart';
@@ -3141,6 +3143,19 @@ class AppState extends ChangeNotifier {
     } catch (e) {
       debugPrint('Health Connect: recupero non letto ($e)');
     }
+  }
+
+  /// Quanto sei pronto per la gara obiettivo (null senza obiettivo).
+  ProntoGara? get prontoGara {
+    final o = profilo.obiettivoGara;
+    if (o == null) return null;
+    return pronto_gara.prontoGara(
+      o,
+      sessioni,
+      piano,
+      soloData(DateTime.now()),
+      passoCritico: passoCritico,
+    );
   }
 
   /// Valutazione del recupero di oggi (null senza dati di oggi).

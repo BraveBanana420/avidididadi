@@ -13,6 +13,20 @@ import '../l10n/lingua.dart';
 // "Avanti") si passa al passo dopo: il tasto non viene premuto davvero, così
 // il giro non apre schermate e non cambia dati.
 
+/// Sezioni senza le chiavi del giro guidato: l'app aperta sopra un
+/// allenamento è una seconda copia delle sezioni, e una chiave globale non
+/// può stare in due posti insieme.
+class SenzaChiaviTour extends InheritedWidget {
+  const SenzaChiaviTour({super.key, required super.child});
+
+  @override
+  bool updateShouldNotify(SenzaChiaviTour old) => false;
+}
+
+/// La chiave [k] del giro guidato, o null nella copia sopra l'allenamento.
+GlobalKey? chiaveTour(BuildContext context, GlobalKey k) =>
+    context.getInheritedWidgetOfExactType<SenzaChiaviTour>() == null ? k : null;
+
 /// I punti dell'app da mostrare, agganciati ai widget veri.
 class ChiaviTour {
   static final barra = GlobalKey(debugLabel: 'tour-barra');

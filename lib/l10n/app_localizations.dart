@@ -13057,6 +13057,192 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'52 settimane di fila: un anno senza saltarne una. Pazzesco!'**
   String get msFilaAnno2;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Pronto per la gara'**
+  String get pgTitolo;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Hai una gara in mente?'**
+  String get pgInvitoTitolo;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli un obiettivo e vedi quanto sei pronto'**
+  String get pgInvitoSotto;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} · {p1} · tra {p2} settimane'**
+  String pgGara(Object p0, Object p1, Object p2);
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Avanti rispetto al percorso: ottimo, ora conta arrivarci senza infortuni.'**
+  String get pgAvanti;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'In linea: a questo punto della preparazione conviene essere intorno al {p0}% (la tacca sulla barra).'**
+  String pgInLinea(Object p0);
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Un po\' indietro: a questo punto conviene essere intorno al {p0}% (la tacca). Allunga piano le sedute più lunghe.'**
+  String pgIndietro(Object p0);
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Tempo previsto in gara: {p0}'**
+  String pgPrevisto(Object p0);
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Tempo previsto in gara: {p0} (obiettivo {p1})'**
+  String pgPrevistoObiettivo(Object p0, Object p1);
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Per il tempo totale mancano sedute recenti di qualche sport. Per ora:'**
+  String get pgPrevistoParziale;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Stima dalle tue sedute migliori delle ultime 8 settimane: è solo un\'indicazione.'**
+  String get pgPrevistoNota;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Il tempo previsto comparirà dopo qualche seduta con la distanza.'**
+  String get pgPrevistoNessuno;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Costanza: {p0} sedute fatte su {p1} in programma nelle ultime 4 settimane.'**
+  String pgCostanza(Object p0, Object p1);
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'È una stima: le sedute cancellate dal calendario non contano.'**
+  String get pgCostanzaNota;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'La percentuale confronta le tue sedute più lunghe delle ultime 6 settimane (e i km a settimana, nelle gare di uno sport solo) con quello che serve per la gara.'**
+  String get pgComeSiCalcola;
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}: seduta più lunga'**
+  String pgLungo(Object p0);
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}: km a settimana'**
+  String pgVolume(Object p0);
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} di {p1}'**
+  String pgDi(Object p0, Object p1);
+
+  /// screens/pronto_gara_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} di {p1} a settimana'**
+  String pgDiSettimana(Object p0, Object p1);
+
+  /// screens/esecuzione_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Trascina su per usare l\'app'**
+  String get allManiglia;
+
+  /// screens/app_sopra_allenamento.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Allenamento in corso'**
+  String get allInCorso;
+
+  /// screens/app_sopra_allenamento.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Torna'**
+  String get allTorna;
+
+  /// screens/esecuzione_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'C\'è già un allenamento in corso: ci torni dalla barra in alto.'**
+  String get allGiaInCorso;
+
+  /// screens/backup_card.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Finisci prima l\'allenamento in corso.'**
+  String get allFinisciPrima;
+
+  /// screens/esecuzione_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Musica'**
+  String get musTitolo;
+
+  /// screens/esecuzione_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Brano precedente'**
+  String get musIndietro;
+
+  /// screens/esecuzione_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Play o pausa'**
+  String get musPlayPausa;
+
+  /// screens/esecuzione_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Brano successivo'**
+  String get musAvanti;
+
+  /// screens/esecuzione_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Apri Spotify'**
+  String get musApri;
+
+  /// screens/esecuzione_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Non c\'è un\'app per la musica sul telefono.'**
+  String get musNessunaApp;
+
+  /// screens/esecuzione_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'I tasti valgono per il lettore che sta suonando, come quelli delle cuffie.'**
+  String get musNota;
 }
 
 class _AppLocalizationsDelegate

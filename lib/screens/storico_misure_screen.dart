@@ -113,83 +113,100 @@ class StoricoMisureScreen extends StatefulWidget {
 }
 
 class _StoricoMisureScreenState extends State<StoricoMisureScreen> {
-  String campo = 'peso_kg';
-
   String _data(DateTime d) => '${two(d.day)}/${two(d.month)}/${d.year}';
 
   @override
   Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
-    final (nome, unita) = campiStorico[campo]!;
-    final valori = storicoDi(widget.state, campo);
     return Scaffold(
       bottomNavigationBar: const MargineBarraSistema(),
       appBar: AppBar(title: Text(l10n.storicoMisure)),
+      // Tutte le misure una sotto l'altra, come i grafici di una corsa:
+      // si scorre e basta, senza scegliere quale guardare.
       body: GruppoGrafici(
         child: ListView(
           padding: const EdgeInsets.all(16),
           children: [
-            Wrap(
-              spacing: 8,
-              runSpacing: 8,
+            for (final campo in campiStorico.keys) _sezione(context, campo),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _sezione(BuildContext context, String campo) {
+    final t = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    final (nome, unita) = campiStorico[campo]!;
+    final valori = storicoDi(widget.state, campo);
+    return Padding(
+      padding: const EdgeInsets.only(bottom: 24),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Row(
+            crossAxisAlignment: CrossAxisAlignment.baseline,
+            textBaseline: TextBaseline.alphabetic,
+            children: [
+              Expanded(child: Text('$nome ($unita)', style: t.titleLarge)),
+              if (valori.isNotEmpty)
+                Text(
+                  '${fmtNum(valori.last.$2)} $unita',
+                  style: t.titleMedium?.copyWith(fontWeight: FontWeight.w700),
+                ),
+            ],
+          ),
+          const SizedBox(height: 8),
+          if (valori.isEmpty)
+            Text(
+              l10n.nessunValoreAncoraInserito(nome.toLowerCase()),
+              style: t.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
+            )
+          else ...[
+            if (valori.length >= 2)
+              GraficoLinea(
+                ys: [for (final (_, v) in valori) v],
+                etichette: [for (final (d, _) in valori) '${d.day}/${d.month}'],
+                fmt: (v) => v.toStringAsFixed(1),
+                colore: scheme.primary,
+                dettagli: [
+                  for (final (d, v) in valori)
+                    '${fmtNum(v)} $unita\n${dataLunga(d)} ${d.year}',
+                ],
+              )
+            else
+              Text(l10n.almenoDueValoriComparira),
+            if (valori.length >= 2) ...[
+              const SizedBox(height: 8),
+              Text(() {
+                final diff = double.parse(
+                  (valori.last.$2 - valori.first.$2).toStringAsFixed(1),
+                );
+                final dal = l10n.dal(_data(valori.first.$1));
+                if (diff == 0) return l10n.invariato(dal);
+                return '$dal: ${diff > 0 ? '+' : ''}${fmtNum(diff)} $unita';
+              }(), style: t.bodySmall),
+            ],
+            // I valori uno per uno: chiusi, per non allungare la pagina.
+            ExpansionTile(
+              tilePadding: EdgeInsets.zero,
+              // Niente linee sopra e sotto quando si apre.
+              shape: const Border(),
+              collapsedShape: const Border(),
+              title: Text(
+                '${l10n.valoriInseriti} (${valori.length})',
+                style: t.titleSmall,
+              ),
               children: [
-                for (final e in campiStorico.entries)
-                  ChoiceChip(
-                    label: Text(e.value.$1),
-                    selected: campo == e.key,
-                    onSelected: (_) => setState(() => campo = e.key),
+                for (final (d, v) in valori.reversed)
+                  ListTile(
+                    dense: true,
+                    title: Text('${fmtNum(v)} $unita'),
+                    trailing: Text(_data(d)),
                   ),
               ],
             ),
-            const SizedBox(height: 16),
-            Text('$nome ($unita)', style: t.titleLarge),
-            const SizedBox(height: 8),
-            if (valori.isEmpty)
-              Text(l10n.nessunValoreAncoraInserito(nome.toLowerCase()))
-            else ...[
-              if (valori.length >= 2)
-                GraficoLinea(
-                  ys: [for (final (_, v) in valori) v],
-                  etichette: [
-                    for (final (d, _) in valori) '${d.day}/${d.month}',
-                  ],
-                  fmt: (v) => v.toStringAsFixed(1),
-                  colore: Theme.of(context).colorScheme.primary,
-                  dettagli: [
-                    for (final (d, v) in valori)
-                      '${fmtNum(v)} $unita\n${dataLunga(d)} ${d.year}',
-                  ],
-                )
-              else
-                Text(l10n.almenoDueValoriComparira),
-              if (valori.length >= 2) ...[
-                const SizedBox(height: 8),
-                Text(() {
-                  final diff = double.parse(
-                    (valori.last.$2 - valori.first.$2).toStringAsFixed(1),
-                  );
-                  final dal = l10n.dal(_data(valori.first.$1));
-                  if (diff == 0) return l10n.invariato(dal);
-                  return '$dal: ${diff > 0 ? '+' : ''}${fmtNum(diff)} $unita';
-                }(), style: t.bodySmall),
-              ],
-              const SizedBox(height: 16),
-              Text(l10n.valoriInseriti, style: t.titleMedium),
-              Card(
-                child: Column(
-                  children: [
-                    for (final (d, v) in valori.reversed)
-                      ListTile(
-                        dense: true,
-                        title: Text('${fmtNum(v)} $unita'),
-                        trailing: Text(_data(d)),
-                      ),
-                  ],
-                ),
-              ),
-            ],
           ],
-        ),
+        ],
       ),
     );
   }

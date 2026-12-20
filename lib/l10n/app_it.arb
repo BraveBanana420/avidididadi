@@ -11581,5 +11581,197 @@
   "msFilaAnno2": "52 settimane di fila: un anno senza saltarne una. Pazzesco!",
   "@msFilaAnno2": {
     "description": "motivazione.dart"
+  },
+  "pgTitolo": "Pronto per la gara",
+  "@pgTitolo": {
+    "description": "screens/pronto_gara_card.dart"
+  },
+  "pgInvitoTitolo": "Hai una gara in mente?",
+  "@pgInvitoTitolo": {
+    "description": "screens/pronto_gara_card.dart"
+  },
+  "pgInvitoSotto": "Scegli un obiettivo e vedi quanto sei pronto",
+  "@pgInvitoSotto": {
+    "description": "screens/pronto_gara_card.dart"
+  },
+  "pgGara": "{p0} · {p1} · tra {p2} settimane",
+  "@pgGara": {
+    "description": "screens/pronto_gara_card.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      }
+    }
+  },
+  "pgAvanti": "Avanti rispetto al percorso: ottimo, ora conta arrivarci senza infortuni.",
+  "@pgAvanti": {
+    "description": "screens/pronto_gara_card.dart"
+  },
+  "pgInLinea": "In linea: a questo punto della preparazione conviene essere intorno al {p0}% (la tacca sulla barra).",
+  "@pgInLinea": {
+    "description": "screens/pronto_gara_card.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "pgIndietro": "Un po' indietro: a questo punto conviene essere intorno al {p0}% (la tacca). Allunga piano le sedute più lunghe.",
+  "@pgIndietro": {
+    "description": "screens/pronto_gara_card.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "pgPrevisto": "Tempo previsto in gara: {p0}",
+  "@pgPrevisto": {
+    "description": "screens/pronto_gara_card.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "pgPrevistoObiettivo": "Tempo previsto in gara: {p0} (obiettivo {p1})",
+  "@pgPrevistoObiettivo": {
+    "description": "screens/pronto_gara_card.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "pgPrevistoParziale": "Per il tempo totale mancano sedute recenti di qualche sport. Per ora:",
+  "@pgPrevistoParziale": {
+    "description": "screens/pronto_gara_card.dart"
+  },
+  "pgPrevistoNota": "Stima dalle tue sedute migliori delle ultime 8 settimane: è solo un'indicazione.",
+  "@pgPrevistoNota": {
+    "description": "screens/pronto_gara_card.dart"
+  },
+  "pgPrevistoNessuno": "Il tempo previsto comparirà dopo qualche seduta con la distanza.",
+  "@pgPrevistoNessuno": {
+    "description": "screens/pronto_gara_card.dart"
+  },
+  "pgCostanza": "Costanza: {p0} sedute fatte su {p1} in programma nelle ultime 4 settimane.",
+  "@pgCostanza": {
+    "description": "screens/pronto_gara_card.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "pgCostanzaNota": "È una stima: le sedute cancellate dal calendario non contano.",
+  "@pgCostanzaNota": {
+    "description": "screens/pronto_gara_card.dart"
+  },
+  "pgComeSiCalcola": "La percentuale confronta le tue sedute più lunghe delle ultime 6 settimane (e i km a settimana, nelle gare di uno sport solo) con quello che serve per la gara.",
+  "@pgComeSiCalcola": {
+    "description": "screens/pronto_gara_card.dart"
+  },
+  "pgLungo": "{p0}: seduta più lunga",
+  "@pgLungo": {
+    "description": "screens/pronto_gara_card.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "pgVolume": "{p0}: km a settimana",
+  "@pgVolume": {
+    "description": "screens/pronto_gara_card.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "pgDi": "{p0} di {p1}",
+  "@pgDi": {
+    "description": "screens/pronto_gara_card.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "pgDiSettimana": "{p0} di {p1} a settimana",
+  "@pgDiSettimana": {
+    "description": "screens/pronto_gara_card.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "allManiglia": "Trascina su per usare l'app",
+  "@allManiglia": {
+    "description": "screens/esecuzione_screen.dart"
+  },
+  "allInCorso": "Allenamento in corso",
+  "@allInCorso": {
+    "description": "screens/app_sopra_allenamento.dart"
+  },
+  "allTorna": "Torna",
+  "@allTorna": {
+    "description": "screens/app_sopra_allenamento.dart"
+  },
+  "allGiaInCorso": "C'è già un allenamento in corso: ci torni dalla barra in alto.",
+  "@allGiaInCorso": {
+    "description": "screens/esecuzione_screen.dart"
+  },
+  "allFinisciPrima": "Finisci prima l'allenamento in corso.",
+  "@allFinisciPrima": {
+    "description": "screens/backup_card.dart"
+  },
+  "musTitolo": "Musica",
+  "@musTitolo": {
+    "description": "screens/esecuzione_screen.dart"
+  },
+  "musIndietro": "Brano precedente",
+  "@musIndietro": {
+    "description": "screens/esecuzione_screen.dart"
+  },
+  "musPlayPausa": "Play o pausa",
+  "@musPlayPausa": {
+    "description": "screens/esecuzione_screen.dart"
+  },
+  "musAvanti": "Brano successivo",
+  "@musAvanti": {
+    "description": "screens/esecuzione_screen.dart"
+  },
+  "musApri": "Apri Spotify",
+  "@musApri": {
+    "description": "screens/esecuzione_screen.dart"
+  },
+  "musNessunaApp": "Non c'è un'app per la musica sul telefono.",
+  "@musNessunaApp": {
+    "description": "screens/esecuzione_screen.dart"
+  },
+  "musNota": "I tasti valgono per il lettore che sta suonando, come quelli delle cuffie.",
+  "@musNota": {
+    "description": "screens/esecuzione_screen.dart"
   }
 }
