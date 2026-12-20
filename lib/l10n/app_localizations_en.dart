@@ -3313,9 +3313,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get seTiVa15 => 'If you feel like it: 15 minutes of mobility';
 
   @override
-  String get voglioAllenarmiStesso => 'I want to train anyway';
-
-  @override
   String get nonFatto => 'not done';
 
   @override
