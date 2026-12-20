@@ -97,6 +97,35 @@ void main() {
     await _chiudi(tester);
   });
 
+  testWidgets('maniglia: l\'app sopra l\'allenamento, che intanto continua', (
+    tester,
+  ) async {
+    await _apri(tester, 'Bici', 'Rulli');
+    // Prima del via la maniglia non c'è.
+    expect(find.text('Trascina su per usare l\'app'), findsNothing);
+    await tester.tap(find.text('Inizia'));
+    await tester.pump();
+    final maniglia = find.text('Trascina su per usare l\'app');
+    expect(maniglia, findsOneWidget);
+
+    // Un tocco solo non apre niente: serve trascinare in su.
+    await tester.tap(maniglia);
+    await tester.pumpAndSettle();
+    expect(find.text('Allenamento in corso'), findsNothing);
+
+    await tester.fling(maniglia, const Offset(0, -300), 1500);
+    await tester.pumpAndSettle();
+    expect(find.text('Allenamento in corso'), findsOneWidget);
+    expect(find.text('Oggi'), findsWidgets);
+
+    // Dalla barra in alto si torna all'allenamento, ancora acceso.
+    await tester.tap(find.text('Torna'));
+    await tester.pumpAndSettle();
+    expect(find.text('Allenamento in corso'), findsNothing);
+    expect(find.byTooltip('Pausa'), findsOneWidget);
+    await _chiudi(tester);
+  });
+
   testWidgets('camminata al chiuso: aspetta il tasto, senza riga del rullo', (
     tester,
   ) async {

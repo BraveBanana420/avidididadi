@@ -1,3 +1,4 @@
+import 'package:allenamenti_app/l10n/lingua.dart';
 import 'package:allenamenti_app/models.dart';
 import 'package:allenamenti_app/motivazione.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -75,7 +76,11 @@ void main() {
         s(DateTime(2026, 10, 8), km: 6.2),
         s(DateTime(2026, 11, 12), km: 8.04),
       ];
-      expect(distanzaRecord(x, oggi), 'La tua corsa più lunga: 8,0 km');
+      expect(sedutaRecord(x, oggi)?.distanzaKm, 8.04);
+      expect(
+        frasiDistanza('Corsa', '8,04 km'),
+        contains(distanzaRecord(x, oggi)),
+      );
     });
 
     test('con due sole corse non è un record', () {
@@ -102,7 +107,10 @@ void main() {
         s(DateTime(2026, 11, 13), sport: 'Nuoto', km: 0.8),
         s(DateTime(2026, 11, 1), km: 12),
       ];
-      expect(distanzaRecord(x, oggi), 'La tua nuotata più lunga: 800 m');
+      expect(
+        frasiDistanza('Nuoto', '800 m'),
+        contains(distanzaRecord(x, oggi)),
+      );
     });
   });
 
@@ -135,7 +143,62 @@ void main() {
 
     test('primo allenamento', () {
       final r = spinte(sessioni: [s(oggi)], serie: const [], oggi: oggi);
-      expect(r.single.testo, 'Primo allenamento fatto!');
+      expect([
+        l10n.primoAllenamentoFatto,
+        l10n.msPrimo2,
+        l10n.msPrimo3,
+      ], contains(r.single.testo));
+    });
+
+    test('la frase cambia col giorno ma non a ogni ridisegno', () {
+      final x = [
+        s(DateTime(2026, 10, 1), km: 5),
+        s(DateTime(2026, 10, 8), km: 6.2),
+        s(DateTime(2026, 11, 12), km: 8.04),
+      ];
+      expect(distanzaRecord(x, oggi), distanzaRecord(x, oggi));
+      final giorni = {
+        distanzaRecord(x, DateTime(2026, 11, 12)),
+        distanzaRecord(x, DateTime(2026, 11, 13)),
+        distanzaRecord(x, DateTime(2026, 11, 14)),
+      };
+      expect(giorni.every((f) => f != null && f.contains('8,04 km')), true);
+    });
+
+    test('ogni frase di un gruppo esce prima o poi', () {
+      final gruppo = ['a', 'b', 'c', 'd'];
+      final uscite = {
+        for (var i = 0; i < 200; i++) scegliFrase(gruppo, 'chiave $i'),
+      };
+      expect(uscite, gruppo.toSet());
+    });
+  });
+
+  group('traguardi delle settimane di fila', () {
+    test('5, 10, 20, 52 e 150 sì; 6, 11 e 120 no', () {
+      for (final n in [5, 10, 20, 30, 40, 52, 75, 100, 150, 200]) {
+        expect(traguardoSettimane(n), true, reason: '$n');
+      }
+      for (final n in [2, 6, 11, 51, 120, 125]) {
+        expect(traguardoSettimane(n), false, reason: '$n');
+      }
+    });
+
+    test('la quinta settimana di fila: una festa al posto della fila', () {
+      final x = [for (var w = 0; w < 5; w++) s(DateTime(2026, 11, 11 - 7 * w))];
+      x.add(s(DateTime(2026, 9, 1))); // non 5 allenamenti in tutto
+      final r = spinte(sessioni: x, serie: const [], oggi: oggi);
+      expect(r.single.tipo, TipoSpinta.traguardo);
+      expect(r.single.testo, contains('5'));
+      expect(r.single.testo, isNot(l10n.settimaneFilaGrande(5)));
+    });
+
+    test('52 settimane: un anno intero', () {
+      final x = [
+        for (var w = 0; w < 52; w++) s(DateTime(2026, 11, 11 - 7 * w)),
+      ];
+      final r = spinte(sessioni: x, serie: const [], oggi: oggi);
+      expect([l10n.msFilaAnno1, l10n.msFilaAnno2], contains(r.last.testo));
     });
   });
 }

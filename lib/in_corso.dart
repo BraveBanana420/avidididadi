@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
 
 import 'csv.dart';
@@ -11,6 +12,10 @@ import 'percorso.dart';
 // La seduta in corso, salvata spesso su in_corso.json: se Android chiude
 // l'app o si blocca, alla riapertura si riprende da lì. Resta solo sul
 // telefono (non entra nel backup) e si cancella a fine allenamento.
+
+/// Vero mentre la modalità allenamento è aperta (anche sotto l'app aperta
+/// con la maniglia): niente secondo allenamento né ripristino del backup.
+final allenamentoAperto = ValueNotifier<bool>(false);
 
 /// Oltre questo tempo una seduta interrotta non si propone più.
 const scadenzaInCorso = Duration(hours: 24);

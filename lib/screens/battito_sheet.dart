@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_reactive_ble/flutter_reactive_ble.dart';
 
+import '../icona_bici.dart';
 import '../battito.dart';
 import '../gps.dart';
 import '../models.dart';
@@ -18,9 +19,9 @@ Future<void> mostraBattito(BuildContext context) => _mostra(
     sensore: sensoreBattito,
     titolo: l10n.battitoDalSensore,
     spiegazione: l10n.fasciaCardioOOrologio,
-    icona: Icons.favorite_rounded,
-    iconaVuota: Icons.favorite_border_rounded,
-    iconaTrovato: Icons.monitor_heart_rounded,
+    icona: const Icon(Icons.favorite_rounded),
+    iconaVuota: const Icon(Icons.favorite_border_rounded),
+    iconaTrovato: const Icon(Icons.monitor_heart_rounded),
     dati: () => sensoreBattito.bpm == null ? null : '${sensoreBattito.bpm} bpm',
     aiuto: l10n.garminSullOrologioCerca,
   ),
@@ -33,9 +34,9 @@ Future<void> mostraSensoreBici(BuildContext context) => _mostra(
     sensore: sensoreBici,
     titolo: l10n.sensoriBici,
     spiegazione: l10n.rulliSmartTacxWahoo,
-    icona: Icons.pedal_bike_rounded,
-    iconaVuota: Icons.pedal_bike_outlined,
-    iconaTrovato: Icons.pedal_bike_outlined,
+    icona: const IconaBiciStrada(),
+    iconaVuota: const IconaBiciStrada(piena: false),
+    iconaTrovato: const IconaBiciStrada(piena: false),
     dati: () => [
       if (sensoreBici.potenza case final w?) '$w W',
       if (sensoreBici.cadenza case final c?) '${c.round()} rpm',
@@ -67,9 +68,9 @@ class _FoglioSensore extends StatefulWidget {
   final SensoreBle sensore;
   final String titolo;
   final String spiegazione;
-  final IconData icona;
-  final IconData iconaVuota;
-  final IconData iconaTrovato;
+  final Widget icona;
+  final Widget iconaVuota;
+  final Widget iconaTrovato;
 
   /// I dati di adesso ("142 bpm"), null se non ne arrivano.
   final String? Function() dati;
@@ -182,11 +183,11 @@ class _FoglioSensoreState extends State<_FoglioSensore> {
                     type: MaterialType.transparency,
                     child: ListTile(
                       contentPadding: EdgeInsets.zero,
-                      leading: Icon(
-                        s.stato == StatoSensore.collegato
+                      leading: IconTheme.merge(
+                        data: IconThemeData(color: scheme.primary),
+                        child: s.stato == StatoSensore.collegato
                             ? widget.icona
                             : widget.iconaVuota,
-                        color: scheme.primary,
                       ),
                       title: Text(s.nome),
                       subtitle: Text(switch (s.stato) {
@@ -235,7 +236,7 @@ class _FoglioSensoreState extends State<_FoglioSensore> {
                         for (final d in trovati.values)
                           ListTile(
                             contentPadding: EdgeInsets.zero,
-                            leading: Icon(widget.iconaTrovato),
+                            leading: widget.iconaTrovato,
                             title: Text(d.name.isEmpty ? s.nomeDiBase : d.name),
                             subtitle: Text(_segnale(d.rssi)),
                             onTap: () async {

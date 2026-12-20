@@ -8,6 +8,9 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import 'adattamento.dart';
 import 'arrampicata.dart';
+import 'consigli.dart';
+import 'pronto_gara.dart' as pronto_gara;
+import 'pronto_gara.dart' show ProntoGara;
 import 'attivita_libera.dart';
 import 'agente_esterno.dart';
 import 'allenamento_agente.dart';
@@ -960,6 +963,44 @@ class AppState extends ChangeNotifier {
   Future<void> impostaAvanzata(bool accesa) async {
     profilo.avanzata = accesa ? 'si' : 'no';
     await salvaProfilo();
+  }
+
+  /// Il consiglio del giorno in Oggi acceso o spento.
+  Future<void> impostaConsigli(bool acceso) async {
+    profilo.consigli = acceso;
+    profilo.consigliChiusi = null;
+    // Niente ricalcolo delle sedute: cambia solo Oggi.
+    await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
+    notifyListeners();
+  }
+
+  /// Nasconde il consiglio del giorno fino a domani.
+  Future<void> chiudiConsigli() async {
+    profilo.consigliChiusi = soloData(DateTime.now());
+    // Niente ricalcolo delle sedute: cambia solo Oggi.
+    await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
+    notifyListeners();
+  }
+
+  /// I consigli di oggi (vuoto se spenti o nascosti per oggi).
+  List<Consiglio> get consigliOggi {
+    final oggi = soloData(DateTime.now());
+    if (!profilo.consigliIn(oggi)) return const [];
+    return consigliDelGiorno(
+      sessioni: sessioni,
+      previsti: previstiOggi(piano, sessioni, oggi),
+      oggi: oggi,
+      prontezza: prontezza,
+      rapporto: rapportoCaricoOggi(
+        sessioni,
+        zone,
+        oggi,
+        rpeDi: (s) => feedbackDel(s.data, s.sport)?.fatica,
+      ),
+      riposoOggi: piano.any(
+        (r) => soloData(r.data) == oggi && stessoSport(r.sport, 'Riposo'),
+      ),
+    );
   }
 
   /// Seduta lunga di corsa e bici accesa o spenta.
@@ -3102,6 +3143,19 @@ class AppState extends ChangeNotifier {
     } catch (e) {
       debugPrint('Health Connect: recupero non letto ($e)');
     }
+  }
+
+  /// Quanto sei pronto per la gara obiettivo (null senza obiettivo).
+  ProntoGara? get prontoGara {
+    final o = profilo.obiettivoGara;
+    if (o == null) return null;
+    return pronto_gara.prontoGara(
+      o,
+      sessioni,
+      piano,
+      soloData(DateTime.now()),
+      passoCritico: passoCritico,
+    );
   }
 
   /// Valutazione del recupero di oggi (null senza dati di oggi).

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../icona_bici.dart';
 import '../esecuzione.dart';
 import '../obiettivo.dart';
 import '../potenza.dart';
@@ -606,7 +607,7 @@ class _CollegaSensori extends StatelessWidget {
       onTap: onTap,
       child: Row(
         children: [
-          Icon(Icons.pedal_bike_rounded, size: 20, color: scheme.primary),
+          IconaBiciStrada(size: 20, color: scheme.primary),
           const SizedBox(width: 10),
           Expanded(
             child: Text(l10n.collegaRulloOMisuratore, style: t.bodySmall),

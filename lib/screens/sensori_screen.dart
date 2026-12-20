@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../icona_bici.dart';
 import '../app_state.dart';
 import '../avviso.dart';
 import '../battito.dart';
@@ -66,12 +67,12 @@ class _SensoriScreenState extends State<SensoriScreen> {
 
   Widget _riga(
     SensoreBle sensore,
-    IconData icona,
+    Widget icona,
     String titolo,
     String vuoto, {
     bool linea = true,
   }) => RigaPulse(
-    segno: IconaQuadrata(icona, evidenza: sensore.ricordato),
+    segno: IconaQuadrata.figura(icona, evidenza: sensore.ricordato),
     titolo: titolo,
     sottotitolo: sensore.ricordato ? l10n.ricordato(sensore.nome) : vuoto,
     linea: linea,
@@ -92,7 +93,7 @@ class _SensoriScreenState extends State<SensoriScreen> {
           const SizedBox(height: 12),
           _riga(
             sensoreBattito,
-            Icons.favorite_border_rounded,
+            const Icon(Icons.favorite_border_rounded),
             l10n.battito,
             l10n.fasciaCardioOOrologio2,
             linea: bici,
@@ -100,7 +101,7 @@ class _SensoriScreenState extends State<SensoriScreen> {
           if (bici)
             _riga(
               sensoreBici,
-              Icons.pedal_bike_outlined,
+              const IconaBiciStrada(piena: false),
               'Bici',
               l10n.rulloSmartPotenzaVelocita,
               linea: false,

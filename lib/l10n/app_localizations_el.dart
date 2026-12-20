@@ -7751,4 +7751,349 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get psCondividiSettimana => 'Κοινοποίησε την εβδομάδα';
+
+  @override
+  String get cnsTitolo => 'Η συμβουλή της ημέρας';
+
+  @override
+  String cnsPerche(Object p0) {
+    return 'Γιατί: $p0';
+  }
+
+  @override
+  String get cnsChiudi => 'Απόκρυψη μέχρι αύριο';
+
+  @override
+  String get cnsProfiloSotto =>
+      'Στο Σήμερα, μια συμβουλή από τα δεδομένα σου, με το γιατί';
+
+  @override
+  String cnsDato(Object p0, Object p1, Object p2) {
+    return '$p0: $p1, $p2';
+  }
+
+  @override
+  String get cnsAccorciaCosa =>
+      'Σήμερα κόψε το ένα τέταρτο της προπόνησης ή κάν’ την όλη σε εύκολο ρυθμό.';
+
+  @override
+  String get cnsRiposaCosa =>
+      'Σήμερα είναι καλή μέρα για ξεκούραση ή για ήπια κίνηση.';
+
+  @override
+  String cnsRecuperoBassoPerche(Object p0) {
+    return '$p0. Μαζί δείχνουν ότι το σώμα ακόμα αναρρώνει: αν πιέσεις σήμερα, θα κερδίσεις λίγα και θα κουραστείς περισσότερο.';
+  }
+
+  @override
+  String get cnsSonnoCosa =>
+      'Σήμερα απόφυγε τις έντονες προπονήσεις: εύκολος ρυθμός ή τεχνική.';
+
+  @override
+  String cnsSonnoPerche(Object p0) {
+    return '$p0. Με λίγο ύπνο η προσπάθεια μοιάζει πιο βαριά και το σώμα αναρρώνει χειρότερα.';
+  }
+
+  @override
+  String get cnsAscoltaCosa =>
+      'Άκου το σώμα σου: αν η προπόνηση σε βαραίνει περισσότερο από το συνηθισμένο, κόψε 10–15 λεπτά.';
+
+  @override
+  String cnsCuorePerche(Object p0) {
+    return '$p0. Μια καρδιά λιγότερο ξεκούραστη από το συνηθισμένο μπορεί να σημαίνει κούραση, άγχος ή μια αδιαθεσία που έρχεται.';
+  }
+
+  @override
+  String get cnsCaricoCosa =>
+      'Τις επόμενες μέρες κράτα το πιο ελαφρύ: πιο σύντομες ή πιο εύκολες προπονήσεις.';
+
+  @override
+  String cnsCaricoPerche(Object p0) {
+    return 'Τις τελευταίες 7 μέρες το φορτίο είναι $p0% πάνω από τον μέσο όρο σου των 4 τελευταίων εβδομάδων: τόσο μεγάλα άλματα είναι αυτά που συχνότερα φέρνουν κούραση και μικροτραυματισμούς.';
+  }
+
+  @override
+  String get cnsRiposoCosa =>
+      'Σκέψου μια μέρα ξεκούρασης ή μια προπόνηση κινητικότητας.';
+
+  @override
+  String cnsRiposoPerche(Object p0) {
+    return 'Προπονείσαι $p0 μέρες στη σειρά. Το σώμα βελτιώνεται όταν αναρρώνει, όχι μόνο όταν κοπιάζει.';
+  }
+
+  @override
+  String get cnsReintegroCosa =>
+      'Αναπλήρωσε: πίνε τακτικά, λίγους ηλεκτρολύτες και ένα γεύμα με υδατάνθρακες και πρωτεΐνες.';
+
+  @override
+  String cnsReintegroOggiPerche(Object p0) {
+    return 'Μεγάλη προπόνηση σήμερα ($p0): λείπουν υγρά, άλατα και ενέργεια, και αν τα αναπληρώσεις γρήγορα αναρρώνεις καλύτερα.';
+  }
+
+  @override
+  String cnsReintegroIeriPerche(Object p0) {
+    return 'Μεγάλη προπόνηση χθες ($p0): το σώμα συνεχίζει να αναρρώνει και την επόμενη μέρα, και τα υγρά και η ενέργεια το βοηθούν.';
+  }
+
+  @override
+  String get cnsBereCosa =>
+      'Πάρε μαζί νερό και πίνε μικρές γουλιές κάθε 15–20 λεπτά.';
+
+  @override
+  String get cnsBereMangiareCosa =>
+      'Πάρε μαζί νερό και κάτι να φας: μικρές γουλιές κάθε 15–20 λεπτά και, μετά την πρώτη ώρα, ένα σνακ.';
+
+  @override
+  String cnsBerePerche(Object p0) {
+    return 'Μεγάλη προπόνηση στο πρόγραμμα ($p0): πάνω από μία ώρα χάνεις υγρά και ενέργεια, και αν περιμένεις να διψάσεις είναι ήδη αργά.';
+  }
+
+  @override
+  String get cnsRipresaCosa =>
+      'Ξεκίνα πάλι ήρεμα: την πρώτη προπόνηση κάν’ την πιο σύντομη και πιο εύκολη από το συνηθισμένο.';
+
+  @override
+  String cnsRipresaPerche(Object p0) {
+    return 'Η τελευταία προπόνηση ήταν πριν από $p0 μέρες. Μετά από διάλειμμα χρειάζονται μερικές προπονήσεις για να ξανασυνηθίσεις, και το δυνατό ξεκίνημα είναι ο πιο εύκολος τρόπος να τραυματιστείς.';
+  }
+
+  @override
+  String msCorsa2(Object p0) {
+    return '$p0 τρέξιμο: ποτέ τόσο μακριά!';
+  }
+
+  @override
+  String msCorsa3(Object p0) {
+    return 'Νέο ρεκόρ στο τρέξιμο: $p0. Τα πόδια θα το θυμούνται.';
+  }
+
+  @override
+  String msCorsa4(Object p0) {
+    return 'Μετακίνησες το όριο: $p0 τρέξιμο, το μέγιστό σου.';
+  }
+
+  @override
+  String msBici2(Object p0) {
+    return '$p0 στη σέλα: η μεγαλύτερη βόλτα σου!';
+  }
+
+  @override
+  String msBici3(Object p0) {
+    return 'Νέο ρεκόρ στο ποδήλατο: $p0. Τι διαδρομή!';
+  }
+
+  @override
+  String msBici4(Object p0) {
+    return 'Ποτέ δεν έκανες τόσο πετάλι: $p0.';
+  }
+
+  @override
+  String msNuoto2(Object p0) {
+    return '$p0 στην πισίνα: ποτέ δεν κολύμπησες τόσο!';
+  }
+
+  @override
+  String msNuoto3(Object p0) {
+    return 'Νέο ρεκόρ στο νερό: $p0.';
+  }
+
+  @override
+  String msNuoto4(Object p0) {
+    return 'Απλωτή με απλωτή, μέχρι τα $p0: το μέγιστό σου.';
+  }
+
+  @override
+  String msCamminata2(Object p0) {
+    return '$p0 με τα πόδια: το μεγαλύτερο περπάτημά σου!';
+  }
+
+  @override
+  String msCamminata3(Object p0) {
+    return 'Νέο ρεκόρ στο περπάτημα: $p0. Βήμα βήμα.';
+  }
+
+  @override
+  String msCamminata4(Object p0) {
+    return 'Ποτέ δεν περπάτησες τόσο: $p0.';
+  }
+
+  @override
+  String get msPrimo2 => 'Ξεκινάμε: η πρώτη προπόνηση στο ημερολόγιο!';
+
+  @override
+  String get msPrimo3 => 'Η πρώτη έγινε. Το πιο δύσκολο πέρασε.';
+
+  @override
+  String msAllenamenti2(Object p0) {
+    return '$p0 προπονήσεις: η συνέπεια αποδίδει.';
+  }
+
+  @override
+  String msAllenamenti3(Object p0) {
+    return 'Έφτασες τις $p0 προπονήσεις. Μπράβο!';
+  }
+
+  @override
+  String msAllenamentiSport(Object p0, Object p1) {
+    return 'Προπόνηση νούμερο $p0 (η τελευταία: $p1). Ένα τούβλο ακόμα!';
+  }
+
+  @override
+  String msForza2(Object p0) {
+    return 'Νέο ρεκόρ: $p0. Η δύναμη μεγαλώνει!';
+  }
+
+  @override
+  String msForza3(Object p0) {
+    return '$p0: η καλύτερή σου επίδοση.';
+  }
+
+  @override
+  String msForza4(Object p0) {
+    return 'Ανέβασες τον πήχη: $p0.';
+  }
+
+  @override
+  String msFilaTraguardo1(Object p0) {
+    return 'Ορόσημο: $p0 εβδομάδες στη σειρά!';
+  }
+
+  @override
+  String msFilaTraguardo2(Object p0) {
+    return '$p0 εβδομάδες στη σειρά χωρίς να χάσεις καμία. Τι συνέπεια!';
+  }
+
+  @override
+  String msFilaTraguardo3(Object p0) {
+    return '$p0 εβδομάδες στη σειρά: πλέον είναι συνήθεια.';
+  }
+
+  @override
+  String get msFilaAnno1 => 'Ένας ολόκληρος χρόνος: 52 εβδομάδες στη σειρά!';
+
+  @override
+  String get msFilaAnno2 =>
+      '52 εβδομάδες στη σειρά: ένας χρόνος χωρίς να χάσεις καμία. Απίστευτο!';
+
+  @override
+  String get pgTitolo => 'Έτοιμος για τον αγώνα';
+
+  @override
+  String get pgInvitoTitolo => 'Έχεις έναν αγώνα στο μυαλό σου;';
+
+  @override
+  String get pgInvitoSotto => 'Διάλεξε έναν στόχο και δες πόσο έτοιμος είσαι';
+
+  @override
+  String pgGara(Object p0, Object p1, Object p2) {
+    return '$p0 · $p1 · σε $p2 εβδομάδες';
+  }
+
+  @override
+  String get pgAvanti =>
+      'Μπροστά από το πρόγραμμα: τέλεια, τώρα μετράει να φτάσεις εκεί χωρίς τραυματισμούς.';
+
+  @override
+  String pgInLinea(Object p0) {
+    return 'Σύμφωνα με το πρόγραμμα: σε αυτό το σημείο της προετοιμασίας καλό είναι να είσαι γύρω στο $p0% (η εγκοπή στη μπάρα).';
+  }
+
+  @override
+  String pgIndietro(Object p0) {
+    return 'Λίγο πίσω: σε αυτό το σημείο καλό είναι να είσαι γύρω στο $p0% (η εγκοπή). Μεγάλωνε σιγά σιγά τις μεγάλες προπονήσεις.';
+  }
+
+  @override
+  String pgPrevisto(Object p0) {
+    return 'Προβλεπόμενος χρόνος αγώνα: $p0';
+  }
+
+  @override
+  String pgPrevistoObiettivo(Object p0, Object p1) {
+    return 'Προβλεπόμενος χρόνος αγώνα: $p0 (στόχος $p1)';
+  }
+
+  @override
+  String get pgPrevistoParziale =>
+      'Για τον συνολικό χρόνο λείπουν πρόσφατες προπονήσεις σε κάποιο άθλημα. Προς το παρόν:';
+
+  @override
+  String get pgPrevistoNota =>
+      'Εκτίμηση από τις καλύτερες προπονήσεις σου των τελευταίων 8 εβδομάδων: είναι μόνο μια ένδειξη.';
+
+  @override
+  String get pgPrevistoNessuno =>
+      'Ο προβλεπόμενος χρόνος θα εμφανιστεί μετά από μερικές προπονήσεις με απόσταση.';
+
+  @override
+  String pgCostanza(Object p0, Object p1) {
+    return 'Συνέπεια: $p0 από τις $p1 προγραμματισμένες προπονήσεις τις τελευταίες 4 εβδομάδες.';
+  }
+
+  @override
+  String get pgCostanzaNota =>
+      'Είναι εκτίμηση: οι προπονήσεις που σβήστηκαν από το ημερολόγιο δεν μετράνε.';
+
+  @override
+  String get pgComeSiCalcola =>
+      'Το ποσοστό συγκρίνει τις πιο μεγάλες προπονήσεις σου των τελευταίων 6 εβδομάδων (και τα km την εβδομάδα, στους αγώνες ενός αθλήματος) με ό,τι χρειάζεται ο αγώνας.';
+
+  @override
+  String pgLungo(Object p0) {
+    return '$p0: η πιο μεγάλη προπόνηση';
+  }
+
+  @override
+  String pgVolume(Object p0) {
+    return '$p0: km την εβδομάδα';
+  }
+
+  @override
+  String pgDi(Object p0, Object p1) {
+    return '$p0 από $p1';
+  }
+
+  @override
+  String pgDiSettimana(Object p0, Object p1) {
+    return '$p0 από $p1 την εβδομάδα';
+  }
+
+  @override
+  String get allManiglia =>
+      'Σύρε προς τα πάνω για να χρησιμοποιήσεις την εφαρμογή';
+
+  @override
+  String get allInCorso => 'Προπόνηση σε εξέλιξη';
+
+  @override
+  String get allTorna => 'Επιστροφή';
+
+  @override
+  String get allGiaInCorso =>
+      'Υπάρχει ήδη προπόνηση σε εξέλιξη: γύρνα σε αυτή από τη μπάρα επάνω.';
+
+  @override
+  String get allFinisciPrima => 'Τελείωσε πρώτα την προπόνηση σε εξέλιξη.';
+
+  @override
+  String get musTitolo => 'Μουσική';
+
+  @override
+  String get musIndietro => 'Προηγούμενο κομμάτι';
+
+  @override
+  String get musPlayPausa => 'Αναπαραγωγή ή παύση';
+
+  @override
+  String get musAvanti => 'Επόμενο κομμάτι';
+
+  @override
+  String get musApri => 'Άνοιξε το Spotify';
+
+  @override
+  String get musNessunaApp => 'Δεν υπάρχει εφαρμογή μουσικής στο τηλέφωνο.';
+
+  @override
+  String get musNota =>
+      'Τα κουμπιά ελέγχουν όποια εφαρμογή παίζει, όπως τα κουμπιά των ακουστικών.';
 }

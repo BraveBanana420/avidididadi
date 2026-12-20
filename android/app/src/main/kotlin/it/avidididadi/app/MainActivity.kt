@@ -4,6 +4,7 @@ import android.Manifest
 import android.app.NotificationChannel
 import android.app.NotificationManager
 import android.app.PendingIntent
+import android.content.ActivityNotFoundException
 import android.content.BroadcastReceiver
 import android.content.ComponentName
 import android.content.Context
@@ -29,6 +30,7 @@ import android.provider.Settings
 import android.speech.tts.TextToSpeech
 import android.speech.tts.UtteranceProgressListener
 import android.util.Log
+import android.view.KeyEvent
 import android.view.WindowManager
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.core.app.NotificationCompat
@@ -775,6 +777,33 @@ class MainActivity : FlutterFragmentActivity() {
                         }
                         val ms = if (call.arguments == true) 400L else 80L
                         v.vibrate(VibrationEffect.createOneShot(ms, VibrationEffect.DEFAULT_AMPLITUDE))
+                        result.success(null)
+                    }
+                    // Musica durante l'allenamento: Spotify, o l'app della musica.
+                    "apriMusica" -> {
+                        val spotify = packageManager.getLaunchIntentForPackage("com.spotify.music")
+                        val intent = spotify ?: Intent.makeMainSelectorActivity(
+                            Intent.ACTION_MAIN,
+                            Intent.CATEGORY_APP_MUSIC,
+                        )
+                        try {
+                            intent.addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+                            startActivity(intent)
+                            result.success(true)
+                        } catch (e: ActivityNotFoundException) {
+                            result.success(false)
+                        }
+                    }
+                    // Come i tasti delle cuffie: il lettore che suona li riceve.
+                    "tastoMusica" -> {
+                        val codice = when (call.arguments as? String) {
+                            "avanti" -> KeyEvent.KEYCODE_MEDIA_NEXT
+                            "indietro" -> KeyEvent.KEYCODE_MEDIA_PREVIOUS
+                            else -> KeyEvent.KEYCODE_MEDIA_PLAY_PAUSE
+                        }
+                        val audio = getSystemService(AUDIO_SERVICE) as AudioManager
+                        audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_DOWN, codice))
+                        audio.dispatchMediaKeyEvent(KeyEvent(KeyEvent.ACTION_UP, codice))
                         result.success(null)
                     }
                     else -> result.notImplemented()
