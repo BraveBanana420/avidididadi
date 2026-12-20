@@ -2,6 +2,18 @@
 
 English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points, one line each. Greek: [CHANGELOG.el.md](CHANGELOG.el.md).
 
+## 1.4.0
+
+- Today: the tip of the day, based on your data (recovery, load, rest, eating and drinking), always with the reason; it can be turned off in Profile.
+- Motivational messages that change every time, tied to the activity you did, and milestones for weeks in a row (5, 10, 20…).
+- Goal and Progress: "Race readiness" shows how ready you are and your predicted race time.
+- Workout: drag the handle up to use the rest of the app while the workout keeps going.
+- Workout: music button at the top for Spotify or your player (previous, play/pause, next).
+- Workout: going back to the previous block resumes where it was, not from the start.
+- Weight and measurements: all charts one below the other.
+- Bike sensors: road bike icon.
+- Today: on rest days "I want to train anyway" is gone, the + button does the same.
+
 ## 1.3.0
 
 - Share: new "Charts" design with heart rate, power, pace, cadence and elevation, one at a time by swiping the preview, also on top of one of your photos.
