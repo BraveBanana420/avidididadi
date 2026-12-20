@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import '../icona_bici.dart';
 import '../generatore_endurance.dart';
 import '../app_state.dart';
 import '../arrampicata.dart';
@@ -1681,10 +1682,8 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                     visualDensity: densita,
                     tooltip: l10n.sensoriBici,
                     onPressed: () => mostraSensoreBici(context),
-                    icon: Icon(
-                      sensoreBici.stato == StatoSensore.collegato
-                          ? Icons.pedal_bike_rounded
-                          : Icons.pedal_bike_outlined,
+                    icon: IconaBiciStrada(
+                      piena: sensoreBici.stato == StatoSensore.collegato,
                     ),
                   ),
                 ),
@@ -2152,11 +2151,9 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                   type: MaterialType.transparency,
                   child: SwitchListTile(
                     contentPadding: EdgeInsets.zero,
-                    secondary: Icon(
-                      stessoSport(widget.sport, 'Bici')
-                          ? Icons.pedal_bike_rounded
-                          : Icons.directions_run_rounded,
-                    ),
+                    secondary: stessoSport(widget.sport, 'Bici')
+                        ? const IconaBiciStrada()
+                        : const Icon(Icons.directions_run_rounded),
                     title: Text(l10n.indoor2(attrezzoAlChiuso(widget.sport))),
                     subtitle: Text(
                       _bici && sensoreBici.rulloInUso
@@ -2217,11 +2214,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
               if (_bici)
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  leading: Icon(
-                    rullo
-                        ? Icons.pedal_bike_rounded
-                        : Icons.pedal_bike_outlined,
-                  ),
+                  leading: IconaBiciStrada(piena: rullo),
                   title: Text(
                     _alChiuso ? l10n.rulloSensori : l10n.sensoriBici2,
                   ),

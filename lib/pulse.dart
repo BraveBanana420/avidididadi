@@ -529,15 +529,25 @@ class PallinoPulse extends StatelessWidget {
 
 /// Icona in un quadratino arrotondato; [evidenza] la mette sul gradiente.
 class IconaQuadrata extends StatelessWidget {
-  final IconData icona;
+  final IconData? icona;
+
+  /// Un disegno al posto dell'icona (es. la bici da strada): prende misura e
+  /// colore da [IconTheme].
+  final Widget? figura;
   final bool evidenza;
   final Color? colore;
   const IconaQuadrata(
-    this.icona, {
+    IconData this.icona, {
     super.key,
     this.evidenza = false,
     this.colore,
-  });
+  }) : figura = null;
+  const IconaQuadrata.figura(
+    Widget this.figura, {
+    super.key,
+    this.evidenza = false,
+    this.colore,
+  }) : icona = null;
 
   @override
   Widget build(BuildContext context) {
@@ -553,10 +563,12 @@ class IconaQuadrata extends StatelessWidget {
             : (colore?.withValues(alpha: 0.16) ?? scheme.surfaceContainerHigh),
         borderRadius: BorderRadius.circular(14),
       ),
-      child: Icon(
-        icona,
-        size: 20,
-        color: evidenza ? p.suPrimario : (colore ?? scheme.onSurface),
+      child: IconTheme.merge(
+        data: IconThemeData(
+          size: 20,
+          color: evidenza ? p.suPrimario : (colore ?? scheme.onSurface),
+        ),
+        child: Center(child: figura ?? Icon(icona)),
       ),
     );
   }
