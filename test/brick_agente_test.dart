@@ -252,7 +252,9 @@ void main() {
     expect(find.textContaining('restano in calendario anche'), findsOneWidget);
     await t.runAsync(() async {
       await t.tap(find.text('Salva e metti nel calendario'));
-      await Future<void>.delayed(const Duration(milliseconds: 500));
+      for (var i = 0; i < 100 && !stato.rispostaApplicata; i++) {
+        await Future<void>.delayed(const Duration(milliseconds: 50));
+      }
     });
     await t.pump();
     expect(find.text('Salvato.'), findsOneWidget);
