@@ -8,6 +8,8 @@ import 'app_state.dart';
 import 'condivisione.dart';
 import 'health_connect.dart';
 import 'in_corso.dart';
+import 'brick.dart';
+import 'screens/brick_in_corso_screen.dart';
 import 'intro_avvio.dart';
 import 'models.dart';
 import 'pulse.dart';
@@ -185,7 +187,12 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     if (condiviso != null) _daAgente(condiviso);
     // Un allenamento interrotto (app chiusa da Android o bloccata).
     final interrotto = await leggiInCorso();
-    if (interrotto != null && mounted) await _proponiRipresa(interrotto);
+    final brick = await leggiBrickInCorso();
+    if (brick != null && mounted) {
+      await _proponiRipresaBrick(brick, interrotto);
+    } else if (interrotto != null && mounted) {
+      await _proponiRipresa(interrotto);
+    }
     // Prima apertura: domande semplici e il piano è pronto.
     if (state.primaVolta && mounted) {
       Navigator.of(
@@ -209,33 +216,61 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     }
   }
 
+  /// Un brick rimasto a metà: si riprende la parte o il cambio. Se lo si
+  /// scarta, le parti già finite restano nello storico.
+  Future<void> _proponiRipresaBrick(
+    BrickInCorso b,
+    AllenamentoInCorso? parte,
+  ) async {
+    if (await _chiediRipresa(b.brick.nome) == true && mounted) {
+      final sua =
+          !b.inCambio &&
+          parte != null &&
+          stessoSport(parte.sport, b.brick.parti[b.indice].sport);
+      avviaBrick(
+        context,
+        state,
+        b.brick,
+        ripresa: b,
+        parte: sua ? parte : null,
+      );
+      return;
+    }
+    if (b.fatte.length > 1) {
+      await state.registraBrickFatto(brickFattoDa(b.brick, b.fatte));
+    }
+    await cancellaInCorso();
+    await cancellaBrickInCorso();
+  }
+
   /// Chiede se riprendere la seduta rimasta a metà.
   Future<void> _proponiRipresa(AllenamentoInCorso r) async {
-    final riprendi = await showDialog<bool>(
-      context: context,
-      barrierDismissible: false,
-      builder: (c) => AlertDialog(
-        icon: const Icon(Icons.restore_rounded),
-        title: Text(l10n.allenamentoInterrotto),
-        content: Text(l10n.appSiEraChiusa(r.riassunto)),
-        actions: [
-          TextButton(
-            onPressed: () => Navigator.pop(c, false),
-            child: Text(l10n.scarta),
-          ),
-          FilledButton(
-            onPressed: () => Navigator.pop(c, true),
-            child: Text(l10n.riprendi),
-          ),
-        ],
-      ),
-    );
-    if (riprendi == true && mounted) {
+    if (await _chiediRipresa(r.riassunto) == true && mounted) {
       riprendiAllenamento(context, state, r);
     } else {
       await cancellaInCorso();
     }
   }
+
+  Future<bool?> _chiediRipresa(String riassunto) => showDialog<bool>(
+    context: context,
+    barrierDismissible: false,
+    builder: (c) => AlertDialog(
+      icon: const Icon(Icons.restore_rounded),
+      title: Text(l10n.allenamentoInterrotto),
+      content: Text(l10n.appSiEraChiusa(riassunto)),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(c, false),
+          child: Text(l10n.scarta),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(c, true),
+          child: Text(l10n.riprendi),
+        ),
+      ],
+    ),
+  );
 
   Timer? _attesaWidget;
 

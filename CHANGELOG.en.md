@@ -2,6 +2,12 @@
 
 English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points, one line each. Greek: [CHANGELOG.el.md](CHANGELOG.el.md).
 
+## 1.5.0
+
+- Brick: from the + you join several sports in a single workout (e.g. trainer then run, or bodyweight then run), in any order.
+- Brick: one button to switch from one sport to the next, with the time of each transition (T1, T2…); heart rate and GPS stay ready.
+- Brick: each sport is free, timed or with its own exercises; you can add it to the calendar and at the end there's a single summary.
+
 ## 1.4.0
 
 - Today: the tip of the day, based on your data (recovery, load, rest, eating and drinking), always with the reason; it can be turned off in Profile.

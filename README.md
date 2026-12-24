@@ -34,6 +34,8 @@ The app is available in Italian, English and Greek.
   GPS for running, walking and cycling (also with the screen off); routes to
   follow with turn-by-turn voice directions. The voice can speak a different
   language from the app (Italian, English or Greek).
+- **Brick**: any sports back to back in a single workout (e.g. smart trainer,
+  then a run), with a tap to switch and the time of each transition (T1, T2…).
 - **Smart trainer** (FTMS, e.g. Tacx Flux S): ERG mode with the watts of each
   block, calibration from the app; heart rate straps and bike sensors via
   Bluetooth.

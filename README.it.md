@@ -34,6 +34,8 @@ tracciamento. L'app è in italiano, inglese e greco.
   voce; GPS per corsa, camminata e bici (anche a schermo spento); percorsi da
   seguire con le indicazioni a voce. La voce può parlare una lingua diversa
   da quella dell'app (italiano, inglese o greco).
+- **Brick**: più sport di fila in un allenamento solo (es. rullo smart e poi
+  corsa), con un tocco per cambiare e il tempo di ogni cambio (T1, T2…).
 - **Rullo smart** (FTMS, es. Tacx Flux S): modalità ERG con i watt di ogni
   blocco, calibrazione dall'app; fasce cardio e sensori della bici via
   Bluetooth.

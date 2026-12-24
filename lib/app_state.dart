@@ -18,6 +18,7 @@ import 'allenamento_arrampicata.dart';
 import 'assistente.dart';
 import 'backup.dart';
 import 'backup_auto.dart';
+import 'brick.dart';
 import 'benvenuto.dart';
 import 'condivisione.dart';
 import 'contapassi.dart';
@@ -303,6 +304,7 @@ class AppState extends ChangeNotifier {
       await Storage.readTabella('schede.csv'),
       await Storage.readTabella('schede_esercizi.csv'),
     );
+    await _caricaBrick();
     profilo = Profilo.da(await Storage.readTabella('profilo.csv'));
     // FTP e passo scritti con una versione senza le date: valgono come
     // confermati adesso, altrimenti l'app proporrebbe subito un altro test.
@@ -808,18 +810,46 @@ class AppState extends ChangeNotifier {
 
   /// Salva battito, potenza e cadenza registrati dai sensori durante
   /// l'allenamento, per i grafici.
-  Future<void> salvaSerieApp(DateTime giorno, String sport, SerieSessione s) =>
-      Storage.scriviTesto(fileSerieApp(giorno, sport), serieAppCsv(s));
+  /// [idSessione]: la parte di un brick, che ha anche un file tutto suo.
+  Future<void> salvaSerieApp(
+    DateTime giorno,
+    String sport,
+    SerieSessione s, {
+    String? idSessione,
+  }) async {
+    final testo = serieAppCsv(s);
+    await Storage.scriviTesto(fileSerieApp(giorno, sport), testo);
+    if (idSessione != null) {
+      await Storage.scriviTesto(fileSerieSessione(idSessione), testo);
+    }
+  }
 
   /// Le serie registrate dall'app per una sessione (vuote se non ci sono).
   Future<SerieSessione> serieApp(Sessione s) async {
-    final t = await Storage.leggiTesto(fileSerieApp(s.data, s.sport));
+    final t = await Storage.leggiTesto(
+      diBrick(s.id) ? fileSerieSessione(s.id) : fileSerieApp(s.data, s.sport),
+    );
     return t == null ? const SerieSessione() : serieAppDa(t);
   }
 
   /// Salva il percorso GPS registrato dall'app durante l'allenamento.
-  Future<void> salvaPercorsoApp(DateTime giorno, String sport, Percorso p) =>
-      Storage.scriviTesto(filePercorsoApp(giorno, sport), p.toCsvText());
+  Future<void> salvaPercorsoApp(
+    DateTime giorno,
+    String sport,
+    Percorso p, {
+    String? idSessione,
+  }) async {
+    final testo = p.toCsvText();
+    await Storage.scriviTesto(filePercorsoApp(giorno, sport), testo);
+    if (idSessione != null) {
+      await Storage.scriviTesto(filePercorsoSessione(idSessione), testo);
+    }
+  }
+
+  /// Dove sta il percorso registrato dall'app per [s].
+  String _filePercorso(Sessione s) => diBrick(s.id)
+      ? filePercorsoSessione(s.id)
+      : filePercorsoApp(s.data, s.sport);
 
   /// Uuid di Health Connect della sessione e dei pezzi da cui è composta.
   List<String> _uuidHc(Sessione s) => [
@@ -836,7 +866,7 @@ class AppState extends ChangeNotifier {
       final t = await Storage.leggiTesto(filePercorsoHc(u));
       if (t != null) return RispostaPercorso.dati(Percorso.daCsv(t));
     }
-    final app = await Storage.leggiTesto(filePercorsoApp(s.data, s.sport));
+    final app = await Storage.leggiTesto(_filePercorso(s));
     if (app != null) return RispostaPercorso.dati(Percorso.daCsv(app));
     var consenso = false;
     for (final u in uuid) {
@@ -887,9 +917,7 @@ class AppState extends ChangeNotifier {
   Future<void> salvaPercorsoGpx(Sessione s, Percorso p) {
     final uuid = _uuidHc(s);
     return Storage.scriviTesto(
-      uuid.isEmpty
-          ? filePercorsoApp(s.data, s.sport)
-          : filePercorsoHc(uuid.first),
+      uuid.isEmpty ? _filePercorso(s) : filePercorsoHc(uuid.first),
       p.toCsvText(),
     );
   }
@@ -2400,7 +2428,7 @@ class AppState extends ChangeNotifier {
   /// Il percorso registrato dall'app per questa sessione, se c'è e se è suo:
   /// il file è uno per giorno e sport, quindi l'orario deve combaciare.
   Future<Percorso?> percorsoApp(Sessione s) async {
-    final t = await Storage.leggiTesto(filePercorsoApp(s.data, s.sport));
+    final t = await Storage.leggiTesto(_filePercorso(s));
     if (t == null) return null;
     final p = Percorso.daCsv(t);
     if (p.vuoto) return null;
@@ -3227,6 +3255,114 @@ class AppState extends ChangeNotifier {
       serieFatte.map((s) => s.toRow()).toList(),
     );
     notifyListeners();
+  }
+
+  // ---------------------------------------------------------------------
+  // Brick: più sport di fila in un allenamento solo
+
+  List<Brick> brick = []; // creati dall'utente
+  List<BrickPrevisto> brickPiano = [];
+  List<BrickFatto> brickFatti = [];
+
+  Future<void> _caricaBrick() async {
+    brick = brickDa(
+      await Storage.readTabella('brick.csv'),
+      await Storage.readTabella('brick_esercizi.csv'),
+    );
+    brickPiano = brickPianoDa(await Storage.readTabella('brick_piano.csv'));
+    brickFatti = brickFattiDa(await Storage.readTabella('brick_fatti.csv'));
+  }
+
+  Future<void> _salvaBrick() async {
+    await Storage.write('brick.csv', brickHeader, righeBrick(brick));
+    await Storage.write(
+      'brick_esercizi.csv',
+      schedeEserciziHeader,
+      righeEserciziBrick(brick),
+    );
+  }
+
+  Future<void> _salvaBrickPiano() =>
+      Storage.write('brick_piano.csv', brickPianoHeader, [
+        for (final p in brickPiano) [isoData(p.data), p.idBrick],
+      ]);
+
+  Future<void> salvaBrick(Brick b) async {
+    final i = brick.indexWhere((x) => x.id == b.id);
+    brick = i < 0 ? [...brick, b] : ([...brick]..[i] = b);
+    await _salvaBrick();
+    notifyListeners();
+  }
+
+  /// Toglie il brick e i giorni in cui era in programma; quelli già fatti
+  /// restano nello storico.
+  Future<void> eliminaBrick(String id) async {
+    brick = brick.where((b) => b.id != id).toList();
+    brickPiano = brickPiano.where((p) => p.idBrick != id).toList();
+    await _salvaBrick();
+    await _salvaBrickPiano();
+    notifyListeners();
+  }
+
+  Future<void> programmaBrick(String id, DateTime giorno) async {
+    final d = soloData(giorno);
+    if (brickPiano.any((p) => p.data == d && p.idBrick == id)) return;
+    brickPiano = [...brickPiano, (data: d, idBrick: id)];
+    await _salvaBrickPiano();
+    notifyListeners();
+  }
+
+  Future<void> togliBrickDal(String id, DateTime giorno) async {
+    final d = soloData(giorno);
+    brickPiano = [
+      for (final p in brickPiano)
+        if (p.data != d || p.idBrick != id) p,
+    ];
+    await _salvaBrickPiano();
+    notifyListeners();
+  }
+
+  /// I brick in programma quel giorno e non ancora fatti.
+  List<Brick> brickPrevistiIl(DateTime giorno) {
+    final d = soloData(giorno);
+    return [
+      for (final p in brickPiano)
+        if (p.data == d &&
+            !brickFatti.any((f) => f.idBrick == p.idBrick && f.data == d))
+          ...brick.where((b) => b.id == p.idBrick),
+    ];
+  }
+
+  /// I brick fatti quel giorno che hanno ancora almeno una sessione.
+  List<BrickFatto> brickFattiIl(DateTime giorno) => [
+    for (final f in brickFatti)
+      if (f.data == soloData(giorno) && sessioniDelBrick(f).isNotEmpty) f,
+  ];
+
+  /// Le sessioni del brick, in ordine (senza quelle tolte dallo storico).
+  List<Sessione> sessioniDelBrick(BrickFatto f) => [
+    for (final t in f.tappe) ?sessioneDiTappa(t, sessioni),
+  ];
+
+  Future<void> _scriviBrickFatti(List<BrickFatto> nuovi) async {
+    brickFatti = nuovi;
+    await Storage.write(
+      'brick_fatti.csv',
+      brickFattiHeader,
+      righeBrickFatti(brickFatti),
+    );
+    notifyListeners();
+  }
+
+  Future<void> registraBrickFatto(BrickFatto f) =>
+      _scriviBrickFatti([...brickFatti.where((x) => x.id != f.id), f]);
+
+  /// Toglie dallo storico il brick con tutte le sue sessioni.
+  Future<void> eliminaBrickFatto(BrickFatto f) async {
+    for (final s in sessioniDelBrick(f)) {
+      await eliminaSessione(s);
+    }
+    await _scriviBrickFatti(brickFatti.where((x) => x.id != f.id).toList());
   }
 
   // ---------------------------------------------------------------------

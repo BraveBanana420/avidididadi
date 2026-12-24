@@ -36,8 +36,16 @@ class RegistratoreGps extends ChangeNotifier {
   Percorso get percorso => filtro.percorso;
 
   /// Chiede il permesso e accende il GPS. Restituisce lo stato raggiunto.
-  Future<StatoGps> avvia() async {
-    if (_flusso != null) return stato;
+  Future<StatoGps> avvia() {
+    // Nel cambio di un brick lo accendono in due: un ascolto solo.
+    if (_flusso != null) return Future.value(stato);
+    return _avvio ??= _avvia().whenComplete(() => _avvio = null);
+  }
+
+  Future<StatoGps>? _avvio;
+  bool _chiuso = false;
+
+  Future<StatoGps> _avvia() async {
     if (!await Geolocator.isLocationServiceEnabled()) {
       return _cambia(StatoGps.disattivato);
     }
@@ -49,6 +57,7 @@ class RegistratoreGps extends ChangeNotifier {
         p == LocationPermission.deniedForever) {
       return _cambia(StatoGps.permessoNegato);
     }
+    if (_chiuso) return stato; // chiuso mentre si chiedeva il permesso
     _cambia(StatoGps.cerca);
     _flusso =
         Geolocator.getPositionStream(
@@ -118,6 +127,7 @@ class RegistratoreGps extends ChangeNotifier {
 
   StatoGps _cambia(StatoGps s) {
     stato = s;
+    if (_chiuso) return s;
     notifyListeners();
     return s;
   }
@@ -130,6 +140,7 @@ class RegistratoreGps extends ChangeNotifier {
 
   @override
   void dispose() {
+    _chiuso = true;
     _flusso?.cancel();
     super.dispose();
   }

@@ -2,6 +2,12 @@
 
 Una sezione per ogni versione distribuita: novità rispetto alla precedente, molto in breve, una riga per punto senza a capo interni (il testo va anche sul Desktop come `Avidididadi-<versione>-novita.txt`).
 
+## 1.5.0
+
+- Brick: dal + unisci più sport in un allenamento solo (es. rulli e poi corsa, o corpo libero e poi corsa), in qualsiasi ordine.
+- Brick: un tasto per passare da uno sport all'altro, con il tempo di ogni cambio (T1, T2…); battito e GPS restano pronti.
+- Brick: ogni sport è libero, a tempo o con i suoi esercizi; si può mettere in calendario e alla fine c'è un riepilogo unico.
+
 ## 1.4.0
 
 - Oggi: il consiglio del giorno, preso dai tuoi dati (recupero, carico, riposo, mangiare e bere), sempre con il perché; si spegne dal Profilo.
