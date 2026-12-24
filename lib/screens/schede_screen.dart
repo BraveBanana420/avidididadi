@@ -514,6 +514,119 @@ class _SchedaScreenState extends State<SchedaScreen> {
   }
 }
 
+/// Gli esercizi (forza) o i passi (corsa, bici, nuoto) da comporre a mano:
+/// per i giorni delle schede e per le parti di un brick.
+class ElencoEsercizi extends StatelessWidget {
+  final AppState state;
+  final String sport;
+  final List<EsercizioScheda> esercizi;
+  final ValueChanged<List<EsercizioScheda>> cambia;
+  const ElencoEsercizi({
+    super.key,
+    required this.state,
+    required this.sport,
+    required this.esercizi,
+    required this.cambia,
+  });
+
+  bool get _forza => stessoSport(sport, 'Forza');
+
+  Future<void> _aggiungi(BuildContext context) async {
+    if (!_forza) {
+      final nuovo = await modificaPasso(
+        context,
+        sport,
+        EsercizioScheda(
+          nome: '',
+          serie: 1,
+          ripetizioni: '',
+          recuperoS: 0,
+          fase: esercizi.isEmpty ? 'riscaldamento' : 'principale',
+          durataMin: '10',
+        ),
+      );
+      if (nuovo == null) return;
+      cambia([...esercizi, nuovo]);
+      return;
+    }
+    final scelto = await Navigator.of(context).push<EsercizioScheda>(
+      MaterialPageRoute(builder: (_) => SceltaEsercizioScreen(state: state)),
+    );
+    if (scelto == null || !context.mounted) return;
+    final completo = await modificaEsercizio(context, scelto);
+    if (completo == null) return;
+    cambia([...esercizi, completo]);
+  }
+
+  Future<void> _modifica(BuildContext context, int i) async {
+    final e = _forza
+        ? await modificaEsercizio(context, esercizi[i])
+        : await modificaPasso(context, sport, esercizi[i]);
+    if (e == null) return;
+    cambia([...esercizi]..[i] = e);
+  }
+
+  void _sposta(int i, int verso) {
+    final l = [...esercizi];
+    final x = l.removeAt(i);
+    l.insert(i + verso, x);
+    cambia(l);
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        if (esercizi.isEmpty)
+          Text(
+            _forza ? l10n.nessunEsercizio : l10n.nessunPasso,
+            style: t.bodySmall,
+          ),
+        Material(
+          type: MaterialType.transparency,
+          child: Column(
+            children: [
+              for (final (i, e) in esercizi.indexed)
+                ListTile(
+                  contentPadding: EdgeInsets.zero,
+                  title: Text(e.nome),
+                  subtitle: Text(e.riassunto),
+                  onTap: () => _modifica(context, i),
+                  trailing: PopupMenuButton<String>(
+                    tooltip: mostra('Altro'),
+                    onSelected: (v) => switch (v) {
+                      'su' => _sposta(i, -1),
+                      'giu' => _sposta(i, 1),
+                      _ => cambia([...esercizi]..removeAt(i)),
+                    },
+                    itemBuilder: (_) => [
+                      if (i > 0)
+                        PopupMenuItem(value: 'su', child: Text(l10n.spostaSu)),
+                      if (i < esercizi.length - 1)
+                        PopupMenuItem(
+                          value: 'giu',
+                          child: Text(l10n.spostaGiu),
+                        ),
+                      PopupMenuItem(value: 'via', child: Text(l10n.togli)),
+                    ],
+                  ),
+                ),
+            ],
+          ),
+        ),
+        const SizedBox(height: 4),
+        TextButton.icon(
+          onPressed: () => _aggiungi(context),
+          icon: const Icon(Icons.add_rounded),
+          label: Text(_forza ? l10n.aggiungiEsercizio2 : l10n.aggiungiPasso),
+        ),
+      ],
+    );
+  }
+}
+
 /// Un giorno della scheda: nome, giorni della settimana ed esercizi.
 class _GiornoCard extends StatefulWidget {
   final AppState state;
@@ -555,55 +668,8 @@ class _GiornoCardState extends State<_GiornoCard> {
     if (_nome.text.trim() != g.nome) _nome.text = g.nome;
   }
 
-  bool get _forza => stessoSport(widget.sport, 'Forza');
-
-  Future<void> _aggiungi() async {
-    if (!_forza) {
-      final nuovo = await modificaPasso(
-        context,
-        widget.sport,
-        EsercizioScheda(
-          nome: '',
-          serie: 1,
-          ripetizioni: '',
-          recuperoS: 0,
-          fase: g.esercizi.isEmpty ? 'riscaldamento' : 'principale',
-          durataMin: '10',
-        ),
-      );
-      if (nuovo == null) return;
-      widget.cambia(g.copyWith(esercizi: [...g.esercizi, nuovo]));
-      return;
-    }
-    final scelto = await Navigator.of(context).push<EsercizioScheda>(
-      MaterialPageRoute(
-        builder: (_) => SceltaEsercizioScreen(state: widget.state),
-      ),
-    );
-    if (scelto == null || !mounted) return;
-    final completo = await modificaEsercizio(context, scelto);
-    if (completo == null) return;
-    widget.cambia(g.copyWith(esercizi: [...g.esercizi, completo]));
-  }
-
-  Future<void> _modifica(int i) async {
-    final e = _forza
-        ? await modificaEsercizio(context, g.esercizi[i])
-        : await modificaPasso(context, widget.sport, g.esercizi[i]);
-    if (e == null) return;
-    widget.cambia(g.copyWith(esercizi: [...g.esercizi]..[i] = e));
-  }
-
-  void _sposta(int i, int verso) {
-    final l = [...g.esercizi];
-    final x = l.removeAt(i);
-    l.insert(i + verso, x);
-    widget.cambia(g.copyWith(esercizi: l));
-  }
-
   @override
   Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     return SuperficiePulse(
       child: Column(
@@ -681,53 +747,11 @@ class _GiornoCardState extends State<_GiornoCard> {
             ],
           ),
           const SizedBox(height: 8),
-          if (g.esercizi.isEmpty)
-            Text(
-              _forza ? l10n.nessunEsercizio : l10n.nessunPasso,
-              style: t.bodySmall,
-            ),
-          Material(
-            type: MaterialType.transparency,
-            child: Column(
-              children: [
-                for (final (i, e) in g.esercizi.indexed)
-                  ListTile(
-                    contentPadding: EdgeInsets.zero,
-                    title: Text(e.nome),
-                    subtitle: Text(e.riassunto),
-                    onTap: () => _modifica(i),
-                    trailing: PopupMenuButton<String>(
-                      tooltip: mostra('Altro'),
-                      onSelected: (v) => switch (v) {
-                        'su' => _sposta(i, -1),
-                        'giu' => _sposta(i, 1),
-                        _ => widget.cambia(
-                          g.copyWith(esercizi: [...g.esercizi]..removeAt(i)),
-                        ),
-                      },
-                      itemBuilder: (_) => [
-                        if (i > 0)
-                          PopupMenuItem(
-                            value: 'su',
-                            child: Text(l10n.spostaSu),
-                          ),
-                        if (i < g.esercizi.length - 1)
-                          PopupMenuItem(
-                            value: 'giu',
-                            child: Text(l10n.spostaGiu),
-                          ),
-                        PopupMenuItem(value: 'via', child: Text(l10n.togli)),
-                      ],
-                    ),
-                  ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 4),
-          TextButton.icon(
-            onPressed: _aggiungi,
-            icon: const Icon(Icons.add_rounded),
-            label: Text(_forza ? l10n.aggiungiEsercizio2 : l10n.aggiungiPasso),
+          ElencoEsercizi(
+            state: widget.state,
+            sport: widget.sport,
+            esercizi: g.esercizi,
+            cambia: (e) => widget.cambia(g.copyWith(esercizi: e)),
           ),
         ],
       ),

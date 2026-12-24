@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../generatore_endurance.dart';
 import '../avviso.dart';
+import '../brick.dart';
 import '../app_state.dart';
 import '../contapassi.dart';
 import '../attivita.dart';
@@ -20,6 +21,7 @@ import '../widgets.dart';
 import '../workout_base.dart';
 import 'altra_attivita_sheet.dart';
 import 'backup_card.dart';
+import 'brick_screen.dart';
 import 'consiglio_card.dart';
 import 'energia.dart';
 import 'esecuzione_screen.dart';
@@ -184,6 +186,13 @@ class _CalendarScreenState extends State<CalendarScreen> {
             )
             .toList();
         List<Sessione> fattiDi(DateTime d) => svolte[isoData(d)] ?? [];
+        // Per le icone della settimana e del mese: anche gli sport dei brick.
+        List<PianoRiga> conBrick(DateTime d) => [
+          ...previstiDi(d),
+          for (final b in state.brickPrevistiIl(d))
+            for (final p in b.parti)
+              PianoRiga(data: d, fascia: '', sport: p.sport, tipo: p.tipo),
+        ];
 
         // I prossimi giorni con qualcosa in programma, dopo quello scelto.
         final prossimi = <(DateTime, PianoRiga)>[];
@@ -287,7 +296,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                           lunedi: settimanaVista,
                           oggi: oggi,
                           fattiDi: fattiDi,
-                          previstiDi: previstiDi,
+                          previstiDi: conBrick,
                           icona: _icona,
                           onTocca: _seleziona,
                           onSettimana: _cambiaSettimana,
@@ -315,7 +324,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                         duration: const Duration(milliseconds: 250),
                         alignment: Alignment.topCenter,
                         child: meseAperto
-                            ? _mese(context, oggi, fattiDi, previstiDi)
+                            ? _mese(context, oggi, fattiDi, conBrick)
                             : const SizedBox(width: double.infinity),
                       ),
                       Padding(
@@ -920,8 +929,15 @@ class SchedaGiorno extends StatelessWidget {
       for (final r in previsti)
         if (r != hero) r,
     ];
+    // Un brick è un allenamento solo: le sue sessioni non si ripetono sotto.
+    final brickFatti = state.brickFattiIl(giorno);
+    final brickPrevisti = state.brickPrevistiIl(giorno);
+    final nelBrick = {
+      for (final f in brickFatti)
+        for (final s in state.sessioniDelBrick(f)) s.id,
+    };
     final elenco = <Widget>[
-      if (fatti.isEmpty && previsti.isEmpty)
+      if (fatti.isEmpty && previsti.isEmpty && brickPrevisti.isEmpty)
         _Riposo(
           passato: passato,
           // Solo oggi: un invito facoltativo, non cambia il piano.
@@ -929,7 +945,11 @@ class SchedaGiorno extends StatelessWidget {
               ? () => _mobilita(context, state, 15)
               : null,
         ),
-      for (final s in fatti) _Fatto(state: state, sessione: s),
+      for (final b in brickPrevisti)
+        RigaBrickPrevisto(state: state, brick: b, giorno: giorno),
+      for (final f in brickFatti) RigaBrickFatto(state: state, fatto: f),
+      for (final s in fatti)
+        if (!nelBrick.contains(s.id)) _Fatto(state: state, sessione: s),
       for (final r in altri) _DaFare(state: state, riga: r, passato: passato),
     ];
     return Column(
@@ -1869,6 +1889,7 @@ Future<(String, String, String)?> scegliAttivitaLibera(
   BuildContext context, {
   required String titolo,
   required String sottotitolo,
+  bool conBrick = false, // anche "Brick": più sport di fila
 }) => showModalBottomSheet<(String, String, String)>(
   context: context,
   showDragHandle: true,
@@ -1900,6 +1921,14 @@ Future<(String, String, String)?> scegliAttivitaLibera(
                     nome: mostra(a.$3),
                     onTap: () => Navigator.pop(c, a),
                   ),
+                if (conBrick)
+                  _Scelta(
+                    sport: sceltaBrick,
+                    icona: Icons.swap_horiz_rounded,
+                    nome: l10n.brkTitolo,
+                    onTap: () =>
+                        Navigator.pop(c, (sceltaBrick, '', sceltaBrick)),
+                  ),
               ],
             ),
           ],
@@ -1920,8 +1949,15 @@ class PulsanteLibera extends StatelessWidget {
       context,
       titolo: l10n.cosaVuoiFareAdesso,
       sottotitolo: l10n.siAggiungeQuelloC,
+      conBrick: true,
     );
     if (scelta == null || !context.mounted) return;
+    if (scelta.$1 == sceltaBrick) {
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => BrickScreen(state: state)),
+      );
+      return;
+    }
     var (sport, tipo, nome) = scelta;
     var conGps = false;
     // Altra attività: il nome che scrivi (es. Kayak) e, se vuoi, il GPS.
@@ -1980,14 +2016,20 @@ class PulsanteLibera extends StatelessWidget {
 class _Scelta extends StatelessWidget {
   final String sport;
   final String nome;
+  final IconData? icona; // al posto di quella dello sport
   final VoidCallback onTap;
-  const _Scelta({required this.sport, required this.nome, required this.onTap});
+  const _Scelta({
+    required this.sport,
+    required this.nome,
+    this.icona,
+    required this.onTap,
+  });
 
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
-    final c = coloreSport(sport);
+    final c = icona == null ? coloreSport(sport) : scheme.primary;
     return Material(
       color: scheme.surfaceContainerHigh,
       borderRadius: BorderRadius.circular(20),
@@ -2002,7 +2044,7 @@ class _Scelta extends StatelessWidget {
               CircleAvatar(
                 radius: 22,
                 backgroundColor: c.withValues(alpha: 0.18),
-                child: Icon(iconaSport(sport), color: c),
+                child: Icon(icona ?? iconaSport(sport), color: c),
               ),
               const SizedBox(height: 8),
               Text(
