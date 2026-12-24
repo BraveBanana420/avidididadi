@@ -6,6 +6,7 @@ import '../app_state.dart';
 import '../avviso.dart' as barra;
 import '../battito.dart';
 import '../brick.dart';
+import '../dati_live.dart';
 import '../esecuzione.dart';
 import '../gps.dart';
 import '../in_corso.dart';
@@ -13,25 +14,47 @@ import '../l10n/lingua.dart';
 import '../l10n/vocabolario.dart';
 import '../models.dart';
 import '../notifica_allenamento.dart';
+import '../percorso.dart';
 import '../pulse.dart';
 import '../widgets.dart';
 import 'brick_screen.dart';
 import 'esecuzione_screen.dart';
 
+bool _inAvvio = false; // un doppio tocco non ne apre due
+
 /// Fa partire un brick; con [ripresa] riparte da dove si era interrotto.
-void avviaBrick(
+Future<void> avviaBrick(
   BuildContext context,
   AppState state,
   Brick brick, {
   BrickInCorso? ripresa,
   AllenamentoInCorso? parte,
-}) {
+}) async {
   if (allenamentoAperto.value) {
     ScaffoldMessenger.of(context)
         .showSnackBar(barra.avviso(content: Text(l10n.allGiaInCorso)));
     return;
   }
-  Navigator.of(context).push(
+  if (_inAvvio) return;
+  _inAvvio = true;
+  try {
+    // La prima parte controlla il GPS da sola, nei preparativi.
+    final conGps = brick.parti
+        .skip((ripresa?.indice ?? 0) + 1)
+        .where((p) => p.usaGps)
+        .firstOrNull;
+    if (conGps != null && !await gpsUtilizzabile() && context.mounted) {
+      ScaffoldMessenger.of(context).showSnackBar(
+        barra.avviso(
+          content: Text(l10n.brkGpsSpento(mostra(nomeParte(conGps)))),
+        ),
+      );
+    }
+  } finally {
+    _inAvvio = false;
+  }
+  if (!context.mounted) return;
+  await Navigator.of(context).push(
     MaterialPageRoute<void>(
       fullscreenDialog: true,
       builder: (_) => BrickInCorsoScreen(
@@ -84,7 +107,9 @@ class _BrickInCorsoScreenState extends State<BrickInCorsoScreen> {
   Timer? _tic;
   DateTime _notificataIl = DateTime(2000);
 
-  List<ParteBrick> get _parti => widget.brick.parti;
+  /// Le parti di oggi: nel cambio si può dire se la prossima è al chiuso,
+  /// senza toccare il brick salvato.
+  late final List<ParteBrick> _parti = [...widget.brick.parti];
   ParteBrick get _parte => _parti[_indice];
 
   @override
@@ -117,7 +142,11 @@ class _BrickInCorsoScreenState extends State<BrickInCorsoScreen> {
 
   void _salvaStato() {
     final b = BrickInCorso(
-      brick: widget.brick,
+      brick: Brick(
+        id: widget.brick.id,
+        nome: widget.brick.nome,
+        parti: [..._parti],
+      ),
       indice: _indice,
       inCambio: _inCambio,
       fineUltima: _fineUltima,
@@ -128,12 +157,26 @@ class _BrickInCorsoScreenState extends State<BrickInCorsoScreen> {
     _inFila(() => salvaBrickInCorso(b));
   }
 
+  /// Si cerca il segnale già nel cambio: alla partenza è pronto.
+  void _accendiGps() {
+    if (!_parte.usaGps) return;
+    _gpsCeduto = false;
+    _gps = RegistratoreGps(_parte.sport)..avvia();
+  }
+
+  /// La prossima parte al chiuso o all'aperto: dopo "Parti" non si cambia più.
+  void _cambiaAlChiuso(bool chiuso) {
+    setState(() {
+      _parti[_indice] = _parte.copyWith(alChiuso: chiuso);
+      _gps?.dispose();
+      _gps = null;
+      _accendiGps();
+    });
+    _salvaStato();
+  }
+
   void _entraNelCambio() {
-    if (_parte.usaGps) {
-      // Si cerca il segnale già adesso: alla partenza è pronto.
-      _gpsCeduto = false;
-      _gps = RegistratoreGps(_parte.sport)..avvia();
-    }
+    _accendiGps();
     _tic = Timer.periodic(const Duration(milliseconds: 250), (_) {
       if (!mounted) return;
       if (DateTime.now().difference(_notificataIl) >
@@ -333,6 +376,20 @@ class _BrickInCorsoScreenState extends State<BrickInCorsoScreen> {
                                 ],
                               ),
                             ),
+                            if (sportConPercorso(p.sport, p.tipo))
+                              Material(
+                                type: MaterialType.transparency,
+                                child: SwitchListTile(
+                                  contentPadding: const EdgeInsets.symmetric(
+                                    horizontal: 4,
+                                  ),
+                                  title: Text(
+                                    l10n.indoor2(attrezzoAlChiuso(p.sport)),
+                                  ),
+                                  value: p.alChiuso,
+                                  onChanged: _cambiaAlChiuso,
+                                ),
+                              ),
                             const SizedBox(height: 16),
                             if (sensoreBattito.bpm case final bpm?)
                               Text('♥ $bpm bpm', style: t.titleLarge),

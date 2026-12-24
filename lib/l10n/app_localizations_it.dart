@@ -8186,4 +8186,46 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get brkFinireQuiTesto => 'Le parti già fatte restano salvate.';
+
+  @override
+  String brkAgServonoParti(Object p0, Object p1) {
+    return 'Brick \"$p0\": servono da 2 a $p1 parti.';
+  }
+
+  @override
+  String brkAgParteNonValida(Object p0, Object p1) {
+    return 'Brick \"$p0\", parte $p1: sport, minuti o esercizi non validi.';
+  }
+
+  @override
+  String brkAgDataNonValida(Object p0) {
+    return 'Brick \"$p0\": la data non è valida.';
+  }
+
+  @override
+  String brkAgParteBrick(Object p0) {
+    return 'brick: $p0';
+  }
+
+  @override
+  String get brkAgTraSalvati => 'Tra i brick salvati';
+
+  @override
+  String get brkAgSostituisce =>
+      'Prende il posto del brick salvato con lo stesso nome.';
+
+  @override
+  String brkAgRestano(Object p0) {
+    return 'Quel giorno restano in calendario anche: $p0.';
+  }
+
+  @override
+  String brkAgFatto(Object p0, Object p1) {
+    return 'Brick salvati: $p0. Nel calendario: $p1.';
+  }
+
+  @override
+  String brkGpsSpento(Object p0) {
+    return 'Per $p0 serve il GPS: accendi la posizione del telefono e dai il permesso all\'app prima del cambio.';
+  }
 }
