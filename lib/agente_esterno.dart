@@ -1,6 +1,7 @@
 import 'dart:math';
 
 import 'assistente.dart';
+import 'brick_agente.dart';
 import 'carico.dart';
 import 'esercizi.dart';
 import 'models.dart';
@@ -43,7 +44,7 @@ String messaggioInizialeAgente({
   required DateTime oggi,
 }) => '''${istruzioniAgente(codice)}
 
-${datiAgente(codice: codice, contesto: contesto, oggi: oggi)}''';
+${_dati(codice, contesto, oggi)}''';
 
 /// Solo le istruzioni fisse (per un Progetto di Claude, un GPT o un Gem).
 String istruzioniAgente(String codice) =>
@@ -52,14 +53,20 @@ Rispondi in $linguaRisposta, in modo breve e concreto, basandoti sui miei dati p
 
 ${_formato(codice)}''';
 
-/// I dati aggiornati, da mandare quando ci sono allenamenti nuovi.
+String _dati(String codice, String contesto, DateTime oggi) =>
+    '''I MIEI DATI, aggiornati a ${dataLunga(oggi)} (codice $codice). Usa questi al posto di quelli mandati prima.
+$contesto''';
+
+/// I dati aggiornati, da mandare quando ci sono allenamenti nuovi. Con il
+/// formato dei brick: le chat (e i Progetti) iniziate prima non lo conoscono.
 String datiAgente({
   required String codice,
   required String contesto,
   required DateTime oggi,
-}) =>
-    '''I MIEI DATI, aggiornati a ${dataLunga(oggi)} (codice $codice). Usa questi al posto di quelli mandati prima.
-$contesto''';
+}) => '''${_dati(codice, contesto, oggi)}
+
+FORMATO DEI BRICK. Vale insieme agli altri formati che ti ho già dato, anche se all'inizio non c'era: la chiave "brick" può stare nello stesso blocco con le altre.
+${formatoBrick('<avidididadi codice="$codice">', '</avidididadi>')}''';
 
 final _blocco = RegExp(
   r'''<avidididadi\s+codice\s*=\s*["']?([A-Za-z0-9-]+)["']?\s*>(.*?)</avidididadi\s*>''',

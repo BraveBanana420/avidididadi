@@ -2223,5 +2223,13 @@
   "brkFinireParte": "Τέλος αυτού του μέρους εδώ;",
   "brkFinireParteTesto": "Τα υπόλοιπα μπλοκ παραλείπονται. Ό,τι έκανες μένει αποθηκευμένο.",
   "brkFinireQui": "Τέλος του brick εδώ;",
-  "brkFinireQuiTesto": "Τα μέρη που έγιναν μένουν αποθηκευμένα."
+  "brkFinireQuiTesto": "Τα μέρη που έγιναν μένουν αποθηκευμένα.",
+  "brkAgServonoParti": "Brick «{p0}»: χρειάζονται από 2 έως {p1} μέρη.",
+  "brkAgParteNonValida": "Brick «{p0}», μέρος {p1}: μη έγκυρο άθλημα, λεπτά ή ασκήσεις.",
+  "brkAgDataNonValida": "Brick «{p0}»: η ημερομηνία δεν είναι έγκυρη.",
+  "brkAgParteBrick": "brick: {p0}",
+  "brkAgTraSalvati": "Στα αποθηκευμένα brick",
+  "brkAgSostituisce": "Αντικαθιστά το αποθηκευμένο brick με το ίδιο όνομα.",
+  "brkAgRestano": "Εκείνη την ημέρα μένουν στο ημερολόγιο και: {p0}.",
+  "brkAgFatto": "Αποθηκευμένα brick: {p0}. Στο ημερολόγιο: {p1}."
 }

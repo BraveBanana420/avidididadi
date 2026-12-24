@@ -7,10 +7,14 @@ import '../allenamento_agente.dart';
 import '../allenamento_arrampicata.dart';
 import '../app_state.dart';
 import '../assistente.dart';
+import '../brick.dart';
+import '../brick_agente.dart';
 import '../esecuzione.dart';
 import '../forza_agente.dart';
 import '../models.dart';
 import '../potenza.dart';
+import '../scheda.dart';
+import '../dati_live.dart';
 import '../widgets.dart';
 import 'allenamenti_arrampicata_screen.dart';
 import 'profilo_allenamento.dart';
@@ -19,7 +23,7 @@ import '../l10n/vocabolario.dart';
 
 // Anteprime delle proposte del coach (chat con la chiave API) e
 // dell'assistente esterno: allenamenti passo per passo, piano nuovo e
-// scheda di forza graduale.
+// scheda di forza graduale, brick.
 
 /// Anteprima degli allenamenti scritti dall'agente: giorno, durata, passi (in
 /// bici con il diagramma dei watt) e conferma.
@@ -524,6 +528,141 @@ class SchedaForza extends StatelessWidget {
                 },
                 icon: const Icon(Icons.save_alt_rounded),
                 label: Text(l10n.salvaScheda),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Anteprima dei brick dell'assistente: gli sport in fila con i loro passi.
+/// Vanno tra i brick salvati e, quelli con la data, nel calendario.
+class SchedaBrick extends StatelessWidget {
+  final AppState state;
+  final List<PropostaBrick> proposte;
+  final MessaggioChat?
+  messaggio; // dalla chat del coach; null: assistente esterno
+  /// Falso quando la risposta cambia più cose: si applica tutto insieme.
+  final bool conPulsante;
+  const SchedaBrick({
+    super.key,
+    this.conPulsante = true,
+    required this.state,
+    required this.proposte,
+    this.messaggio,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final oggi = soloData(DateTime.now());
+    final zp = state.zonePotenza;
+    final perId = {for (final e in state.esercizi) e.id: e};
+    final applicata = messaggio?.applicata ?? state.rispostaApplicata;
+    bool passata(PropostaBrick p) => p.data?.isBefore(oggi) ?? false;
+    final conData = proposte.any((p) => p.data != null && !passata(p));
+
+    String quanto(ParteBrick p) => p.durataMin > 0
+        ? l10n.quantiMinuti(p.durataMin)
+        : p.libera
+        ? l10n.brkLibera
+        : '';
+    String riga(ParteBrick p, EsercizioScheda e) =>
+        stessoSport(p.sport, 'Forza')
+        ? '${perId[e.esercizio]?.nome ?? mostra(e.nome)}: ${e.riassunto}'
+        : '${e.nome}: ${intensitaCon(e.riassunto, p.sport, zp, state.zone)}';
+
+    // Le sedute di quel giorno che il brick non toglie: meglio saperlo.
+    List<String> restano(PropostaBrick p) => [
+      if (conPulsante && !applicata && !passata(p))
+        for (final r in state.piano)
+          if (r.data == p.data &&
+              p.brick.parti.any((x) => stessoSport(x.sport, r.sport)))
+            titoloSessione(r.sport, r.tipo),
+    ];
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 8,
+          children: [
+            for (final p in proposte) ...[
+              Row(
+                children: [
+                  const Icon(Icons.swap_horiz_rounded),
+                  const SizedBox(width: 8),
+                  Expanded(
+                    child: Text(
+                      '${l10n.brkTitolo} · ${p.brick.nome}',
+                      style: t.titleSmall,
+                    ),
+                  ),
+                ],
+              ),
+              Text(
+                p.data == null
+                    ? l10n.brkAgTraSalvati
+                    : l10n.nelCalendario2(dataLunga(p.data!)),
+                style: t.bodySmall,
+              ),
+              if (p.motivo.isNotEmpty) Text(p.motivo, style: t.bodySmall),
+              for (final (i, x) in p.brick.parti.indexed) ...[
+                if (i > 0) Text('↓ ${l10n.brkCambio(i)}', style: t.labelLarge),
+                Row(
+                  children: [
+                    Icon(
+                      iconaSport(x.sport),
+                      size: 18,
+                      color: coloreSport(x.sport),
+                    ),
+                    const SizedBox(width: 8),
+                    Expanded(
+                      child: Text(
+                        [
+                          mostra(nomeParte(x)),
+                          if (x.alChiuso)
+                            l10n.indoor2(attrezzoAlChiuso(x.sport)),
+                          if (quanto(x).isNotEmpty) quanto(x),
+                        ].join(' · '),
+                        style: t.labelLarge,
+                      ),
+                    ),
+                  ],
+                ),
+                for (final e in x.esercizi)
+                  Text('• ${riga(x, e)}', style: t.bodySmall),
+              ],
+              if (!applicata &&
+                  state.brick.any(
+                    (b) => b.nome.toLowerCase() == p.brick.nome.toLowerCase(),
+                  ))
+                Text(l10n.brkAgSostituisce, style: t.bodySmall),
+              if (restano(p) case final l when l.isNotEmpty)
+                Text(l10n.brkAgRestano(l.join(', ')), style: t.bodySmall),
+            ],
+            if (proposte.any(passata))
+              Text(l10n.datePassateNonVanno, style: t.bodySmall),
+            if (applicata)
+              Text(l10n.salvato)
+            else if (conPulsante)
+              FilledButton.icon(
+                onPressed: () async {
+                  final messenger = ScaffoldMessenger.of(context);
+                  final (salvati, messi) = await state.applicaProposteBrick(
+                    proposte,
+                    da: messaggio,
+                  );
+                  messenger.showSnackBar(
+                    avviso(content: Text(l10n.brkAgFatto(salvati, messi))),
+                  );
+                },
+                icon: const Icon(Icons.save_alt_rounded),
+                label: Text(
+                  conData ? l10n.salvaMettiNelCalendario : l10n.salva,
+                ),
               ),
           ],
         ),

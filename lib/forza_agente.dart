@@ -65,7 +65,8 @@ Esercizio? esercizioDelCatalogo(List<Esercizio> catalogo, String testo) {
   return null;
 }
 
-EsercizioScheda _esercizio(
+/// Un esercizio di forza scritto dall'assistente. Lancia [FormatException].
+EsercizioScheda esercizioForzaDa(
   Map<dynamic, dynamic> m,
   String dove,
   List<Esercizio> catalogo,
@@ -128,7 +129,7 @@ GiornoScheda _giorno(
     giorni: giorni,
     esercizi: [
       for (final (i, e) in lista.indexed)
-        if (e is Map) _esercizio(e, '$dove, ${i + 1}', catalogo),
+        if (e is Map) esercizioForzaDa(e, '$dove, ${i + 1}', catalogo),
     ],
   );
 }

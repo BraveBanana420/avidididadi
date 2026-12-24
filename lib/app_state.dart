@@ -19,6 +19,7 @@ import 'assistente.dart';
 import 'backup.dart';
 import 'backup_auto.dart';
 import 'brick.dart';
+import 'brick_agente.dart';
 import 'benvenuto.dart';
 import 'condivisione.dart';
 import 'contapassi.dart';
@@ -1359,6 +1360,12 @@ class AppState extends ChangeNotifier {
     blocchi: _blocchiContesto,
     potenze: potenzeMigliori,
     nuotate: nuotate,
+    brick: righeBrickAssistente(
+      oggi: DateTime.now(),
+      salvati: brick,
+      previsti: brickPiano,
+      fatti: brickFatti,
+    ),
     forza: attivitaScelta('Forza')
         ? righeForzaAssistente(
             oggi: DateTime.now(),
@@ -1470,6 +1477,7 @@ class AppState extends ChangeNotifier {
           allenamenti: p?.allenamenti,
           arrampicata: p?.arrampicata,
           forza: p?.forza,
+          brick: p?.brick,
           motivo: p?.motivo ?? '',
           errore: r.errore,
         ),
@@ -1804,6 +1812,28 @@ class AppState extends ChangeNotifier {
     return esito.accettate.length;
   }
 
+  /// I brick dell'assistente: tutti tra quelli salvati, quelli con una data da
+  /// oggi in poi anche nel calendario. Restituisce (salvati, nel calendario).
+  Future<(int, int)> applicaProposteBrick(
+    List<PropostaBrick> proposte, {
+    MessaggioChat? da,
+  }) async {
+    final oggi = soloData(DateTime.now());
+    var messi = 0;
+    final salvati = <String>{};
+    for (final (b, data) in brickDaSalvare(proposte, brick, DateTime.now())) {
+      await salvaBrick(b);
+      salvati.add(b.id);
+      if (data != null && !data.isBefore(oggi)) {
+        await programmaBrick(b.id, data);
+        messi++;
+      }
+    }
+    _segnaApplicata(da);
+    notifyListeners();
+    return (salvati.length, messi);
+  }
+
   /// Una risposta che cambia più cose insieme, applicata con un tocco solo:
   /// prima il piano nuovo, poi le modifiche, poi gli allenamenti precisi e
   /// l'arrampicata. Ogni parte si ricontrolla sul piano di quel momento.
@@ -1829,6 +1859,10 @@ class AppState extends ChangeNotifier {
     if (r.forza case final f?) {
       await applicaPropostaForza(f, da: da);
       fatto.add(l10n.parteForza(f.nome));
+    }
+    if (r.brick case final b?) {
+      final (salvati, _) = await applicaProposteBrick(b, da: da);
+      if (salvati > 0) fatto.add(l10n.brkAgParteBrick(salvati));
     }
     _segnaApplicata(da);
     if (da == null) propostaAgente?.applicata = true;

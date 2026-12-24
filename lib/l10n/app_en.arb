@@ -2223,5 +2223,13 @@
   "brkFinireParte": "End this part here?",
   "brkFinireParteTesto": "The remaining blocks are skipped. What you've done stays saved.",
   "brkFinireQui": "End the brick here?",
-  "brkFinireQuiTesto": "The parts already done stay saved."
+  "brkFinireQuiTesto": "The parts already done stay saved.",
+  "brkAgServonoParti": "Brick \"{p0}\": it needs from 2 to {p1} parts.",
+  "brkAgParteNonValida": "Brick \"{p0}\", part {p1}: invalid sport, minutes or exercises.",
+  "brkAgDataNonValida": "Brick \"{p0}\": the date is not valid.",
+  "brkAgParteBrick": "bricks: {p0}",
+  "brkAgTraSalvati": "In your saved bricks",
+  "brkAgSostituisce": "It replaces the saved brick with the same name.",
+  "brkAgRestano": "These also stay in the calendar that day: {p0}.",
+  "brkAgFatto": "Bricks saved: {p0}. In the calendar: {p1}."
 }

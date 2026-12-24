@@ -8157,4 +8157,41 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get brkFinireQuiTesto => 'The parts already done stay saved.';
+
+  @override
+  String brkAgServonoParti(Object p0, Object p1) {
+    return 'Brick \"$p0\": it needs from 2 to $p1 parts.';
+  }
+
+  @override
+  String brkAgParteNonValida(Object p0, Object p1) {
+    return 'Brick \"$p0\", part $p1: invalid sport, minutes or exercises.';
+  }
+
+  @override
+  String brkAgDataNonValida(Object p0) {
+    return 'Brick \"$p0\": the date is not valid.';
+  }
+
+  @override
+  String brkAgParteBrick(Object p0) {
+    return 'bricks: $p0';
+  }
+
+  @override
+  String get brkAgTraSalvati => 'In your saved bricks';
+
+  @override
+  String get brkAgSostituisce =>
+      'It replaces the saved brick with the same name.';
+
+  @override
+  String brkAgRestano(Object p0) {
+    return 'These also stay in the calendar that day: $p0.';
+  }
+
+  @override
+  String brkAgFatto(Object p0, Object p1) {
+    return 'Bricks saved: $p0. In the calendar: $p1.';
+  }
 }

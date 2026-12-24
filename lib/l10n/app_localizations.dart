@@ -13453,6 +13453,54 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Le parti già fatte restano salvate.'**
   String get brkFinireQuiTesto;
+
+  /// brick_agente.dart, schede_proposte.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Brick \"{p0}\": servono da 2 a {p1} parti.'**
+  String brkAgServonoParti(Object p0, Object p1);
+
+  /// brick_agente.dart, schede_proposte.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Brick \"{p0}\", parte {p1}: sport, minuti o esercizi non validi.'**
+  String brkAgParteNonValida(Object p0, Object p1);
+
+  /// brick_agente.dart, schede_proposte.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Brick \"{p0}\": la data non è valida.'**
+  String brkAgDataNonValida(Object p0);
+
+  /// brick_agente.dart, schede_proposte.dart
+  ///
+  /// In it, this message translates to:
+  /// **'brick: {p0}'**
+  String brkAgParteBrick(Object p0);
+
+  /// brick_agente.dart, schede_proposte.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Tra i brick salvati'**
+  String get brkAgTraSalvati;
+
+  /// brick_agente.dart, schede_proposte.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Prende il posto del brick salvato con lo stesso nome.'**
+  String get brkAgSostituisce;
+
+  /// brick_agente.dart, schede_proposte.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Quel giorno restano in calendario anche: {p0}.'**
+  String brkAgRestano(Object p0);
+
+  /// brick_agente.dart, schede_proposte.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Brick salvati: {p0}. Nel calendario: {p1}.'**
+  String brkAgFatto(Object p0, Object p1);
 }
 
 class _AppLocalizationsDelegate
