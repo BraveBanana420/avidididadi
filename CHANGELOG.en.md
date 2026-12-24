@@ -2,6 +2,12 @@
 
 English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points, one line each. Greek: [CHANGELOG.el.md](CHANGELOG.el.md).
 
+## 1.5.1
+
+- Assistant: it can prepare bricks, even in chats already started (just send it the updated data); you see a preview and they go in the calendar.
+- Brick: during the transition you choose whether the next sport is indoor or outdoor.
+- Brick: if GPS is needed, permission and location are checked before you start.
+
 ## 1.5.0
 
 - Brick: from the + you join several sports in a single workout (e.g. trainer then run, or bodyweight then run), in any order.

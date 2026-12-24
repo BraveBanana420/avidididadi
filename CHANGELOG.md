@@ -2,6 +2,12 @@
 
 Una sezione per ogni versione distribuita: novità rispetto alla precedente, molto in breve, una riga per punto senza a capo interni (il testo va anche sul Desktop come `Avidididadi-<versione>-novita.txt`).
 
+## 1.5.1
+
+- Assistente: sa preparare i brick, anche nelle chat già iniziate (basta mandargli i dati aggiornati); li vedi in anteprima e vanno nel calendario.
+- Brick: nel cambio scegli se il prossimo sport è indoor o outdoor.
+- Brick: se serve il GPS, permesso e posizione spenta si controllano prima di partire.
+
 ## 1.5.0
 
 - Brick: dal + unisci più sport in un allenamento solo (es. rulli e poi corsa, o corpo libero e poi corsa), in qualsiasi ordine.
