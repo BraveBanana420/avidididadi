@@ -219,6 +219,17 @@ void main() {
     }
   }
 
+  /// Aspetta che [vero] lo diventi: i salvataggi vanno su disco, e su una
+  /// macchina lenta un tempo fisso non basta.
+  Future<void> attendi(WidgetTester t, bool Function() vero) async {
+    for (var i = 0; i < 300 && !vero(); i++) {
+      await assesta(t, 1);
+    }
+    expect(vero(), isTrue, reason: 'non è successo in tempo');
+  }
+
+  bool esiste(String nome) => File('${dati.path}/$nome').existsSync();
+
   Future<AppState> apri(
     WidgetTester t,
     Brick b, {
@@ -252,13 +263,16 @@ void main() {
     expect(find.text('Parte 1 di 2 · poi Corsa'), findsOneWidget);
     await t.tap(find.text('Inizia'));
     await assesta(t);
-    expect(File('${dati.path}/brick_in_corso.json').existsSync(), isTrue);
+    await attendi(t, () => esiste('brick_in_corso.json'));
 
     await t.tap(find.text('Vai al T1'));
     // Un doppio tocco non salta il cambio: "Parti" si accende dopo un attimo.
     await t.pump();
     await t.tap(find.text('Parti: Corsa'));
-    await assesta(t, 60);
+    await attendi(
+      t,
+      () => stato.sessioni.isNotEmpty && !esiste('in_corso.json'),
+    );
     expect(find.text('T1'), findsOneWidget);
     expect(
       find.text('Cerco il segnale GPS… meglio all\'aperto'),
@@ -287,8 +301,10 @@ void main() {
     expect(find.text('Parte 2 di 2'), findsOneWidget);
     await t.runAsync(() => Future<void>.delayed(const Duration(seconds: 2)));
     await t.tap(find.text('Finisci'));
-    await assesta(t, 25);
-    expect(find.text('Allenamento completato!'), findsOneWidget);
+    await attendi(
+      t,
+      () => find.text('Allenamento completato!').evaluate().isNotEmpty,
+    );
     final f = stato.brickFatti.single;
     expect(f.tappe.map((x) => x.sport), ['Bici', 'Corsa']);
     expect(f.tappe.last.cambio.inSeconds, greaterThanOrEqualTo(1));
@@ -300,7 +316,7 @@ void main() {
 
     await t.tap(find.text('Fatto'));
     await assesta(t);
-    expect(find.text('via'), findsOneWidget);
+    await attendi(t, () => find.text('via').evaluate().isNotEmpty);
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 6));
   });
@@ -326,7 +342,11 @@ void main() {
     await t.tap(find.byType(Switch));
     await assesta(t);
     expect(gps, findsOneWidget);
-    final salvato = await t.runAsync(leggiBrickInCorso);
+    var salvato = await t.runAsync(leggiBrickInCorso);
+    for (var i = 0; i < 300 && salvato!.brick.parti.last.alChiuso; i++) {
+      await assesta(t, 1);
+      salvato = await t.runAsync(leggiBrickInCorso);
+    }
     expect(salvato!.brick.parti.last.alChiuso, isFalse);
     // Avanti e indietro: si spegne e si riaccende.
     await t.tap(find.byType(Switch));
@@ -367,13 +387,14 @@ void main() {
     await t.tap(find.text('Vai al T1').last);
     await assesta(t);
     expect(find.text('Parti: Corsa'), findsOneWidget);
+    await attendi(t, () => stato.sessioni.isNotEmpty);
     expect(stato.sessioni.single.sport, 'Forza');
 
     // Fermandosi qui resta una sessione normale, non un brick.
     await t.tap(find.text('Termina qui'));
     await assesta(t);
     await t.tap(find.text('Termina qui').last);
-    await assesta(t, 25);
+    await attendi(t, () => !esiste('brick_in_corso.json'));
     expect(stato.brickFatti, isEmpty);
     expect(stato.sessioni, hasLength(1));
     await t.pumpWidget(const SizedBox());
@@ -490,6 +511,7 @@ void main() {
     );
     await t.tap(find.text('Salva'));
     await assesta(t);
+    await attendi(t, () => stato.brick.isNotEmpty);
     expect(stato.brick.single.parti.map((p) => p.sport), ['Forza', 'Corsa']);
     expect(find.text('Forza → Corsa'), findsWidgets);
 
