@@ -201,7 +201,7 @@ class _EditorBrickScreenState extends State<EditorBrickScreen> {
     id: _id,
     nome: _nome.text.trim().isEmpty
         ? sportInFila(_parti.map(nomeParte))
-        : _nome.text.trim(),
+        : nomeConSport(_nome.text.trim()),
     parti: _parti,
   );
 
