@@ -48,6 +48,7 @@ Tabella _tab(List<String> h, List<List<String>> r) =>
 
 void main() {
   late Directory dati;
+  var posizioneAccesa = true;
 
   setUpAll(() {
     TestWidgetsFlutterBinding.ensureInitialized();
@@ -72,7 +73,7 @@ void main() {
       m.setMockMethodCallHandler(
         MethodChannel(c),
         (x) async => switch (x.method) {
-          'isLocationServiceEnabled' => true,
+          'isLocationServiceEnabled' => posizioneAccesa,
           'checkPermission' || 'requestPermission' => 3,
           _ => null,
         },
@@ -230,11 +231,13 @@ void main() {
     final stato = AppState();
     await t.pumpWidget(
       MaterialApp(
-        home: Builder(
-          builder: (c) => TextButton(
-            onPressed: () =>
-                avviaBrick(c, stato, b, ripresa: ripresa, parte: parte),
-            child: const Text('via'),
+        home: Scaffold(
+          body: Builder(
+            builder: (c) => TextButton(
+              onPressed: () =>
+                  avviaBrick(c, stato, b, ripresa: ripresa, parte: parte),
+              child: const Text('via'),
+            ),
           ),
         ),
       ),
@@ -298,6 +301,55 @@ void main() {
     await t.tap(find.text('Fatto'));
     await assesta(t);
     expect(find.text('via'), findsOneWidget);
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 6));
+  });
+
+  testWidgets('nel T1 si sceglie se la corsa è al chiuso o all\'aperto', (
+    t,
+  ) async {
+    // Il caso da salvare: corsa segnata per sbaglio sul tapis roulant.
+    final stato = await apri(
+      t,
+      Brick(
+        id: 'b3',
+        nome: 'X',
+        parti: [_rulli, _corsa.copyWith(alChiuso: true)],
+      ),
+    );
+    await t.tap(find.text('Inizia'));
+    await assesta(t);
+    await t.tap(find.text('Vai al T1'));
+    await assesta(t, 60);
+    final gps = find.textContaining('Cerco il segnale GPS');
+    expect(gps, findsNothing);
+    await t.tap(find.byType(Switch));
+    await assesta(t);
+    expect(gps, findsOneWidget);
+    final salvato = await t.runAsync(leggiBrickInCorso);
+    expect(salvato!.brick.parti.last.alChiuso, isFalse);
+    // Avanti e indietro: si spegne e si riaccende.
+    await t.tap(find.byType(Switch));
+    await assesta(t);
+    expect(gps, findsNothing);
+    await t.tap(find.byType(Switch));
+    await assesta(t);
+    await t.runAsync(() => Future<void>.delayed(const Duration(seconds: 2)));
+    await assesta(t);
+    await t.tap(find.text('Parti: Corsa'));
+    await assesta(t);
+    expect(gps, findsOneWidget);
+    expect(stato.sessioni, hasLength(1));
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 6));
+  });
+
+  testWidgets('posizione spenta: lo si sa prima di partire', (t) async {
+    posizioneAccesa = false;
+    addTearDown(() => posizioneAccesa = true);
+    await apri(t, _brick);
+    expect(find.textContaining('Per Corsa serve il GPS'), findsOneWidget);
+    expect(find.text('Inizia'), findsOneWidget); // si può partire lo stesso
     await t.pumpWidget(const SizedBox());
     await t.pump(const Duration(seconds: 6));
   });

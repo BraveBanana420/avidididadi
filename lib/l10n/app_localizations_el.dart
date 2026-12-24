@@ -8220,4 +8220,46 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get brkFinireQuiTesto => 'Τα μέρη που έγιναν μένουν αποθηκευμένα.';
+
+  @override
+  String brkAgServonoParti(Object p0, Object p1) {
+    return 'Brick «$p0»: χρειάζονται από 2 έως $p1 μέρη.';
+  }
+
+  @override
+  String brkAgParteNonValida(Object p0, Object p1) {
+    return 'Brick «$p0», μέρος $p1: μη έγκυρο άθλημα, λεπτά ή ασκήσεις.';
+  }
+
+  @override
+  String brkAgDataNonValida(Object p0) {
+    return 'Brick «$p0»: η ημερομηνία δεν είναι έγκυρη.';
+  }
+
+  @override
+  String brkAgParteBrick(Object p0) {
+    return 'brick: $p0';
+  }
+
+  @override
+  String get brkAgTraSalvati => 'Στα αποθηκευμένα brick';
+
+  @override
+  String get brkAgSostituisce =>
+      'Αντικαθιστά το αποθηκευμένο brick με το ίδιο όνομα.';
+
+  @override
+  String brkAgRestano(Object p0) {
+    return 'Εκείνη την ημέρα μένουν στο ημερολόγιο και: $p0.';
+  }
+
+  @override
+  String brkAgFatto(Object p0, Object p1) {
+    return 'Αποθηκευμένα brick: $p0. Στο ημερολόγιο: $p1.';
+  }
+
+  @override
+  String brkGpsSpento(Object p0) {
+    return 'Για $p0 χρειάζεται GPS: άνοιξε την τοποθεσία του κινητού και δώσε άδεια στην εφαρμογή πριν από την αλλαγή.';
+  }
 }

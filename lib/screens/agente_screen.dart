@@ -239,6 +239,8 @@ class PannelloAgente extends StatelessWidget {
           SchedaArrampicata(state: state, proposte: a, conPulsante: unaParte),
         if (state.rispostaAgente?.forza case final f?)
           SchedaForza(state: state, proposta: f, conPulsante: unaParte),
+        if (state.rispostaAgente?.brick case final b?)
+          SchedaBrick(state: state, proposte: b, conPulsante: unaParte),
         if (state.rispostaAgente?.allenamenti case final a?)
           SchedaAllenamenti(
             state: state,
