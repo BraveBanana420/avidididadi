@@ -12025,5 +12025,14 @@
         "type": "Object"
       }
     }
+  },
+  "brkGpsSpento": "Per {p0} serve il GPS: accendi la posizione del telefono e dai il permesso all'app prima del cambio.",
+  "@brkGpsSpento": {
+    "description": "brick_in_corso_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
   }
 }

@@ -2231,5 +2231,6 @@
   "brkAgTraSalvati": "In your saved bricks",
   "brkAgSostituisce": "It replaces the saved brick with the same name.",
   "brkAgRestano": "These also stay in the calendar that day: {p0}.",
-  "brkAgFatto": "Bricks saved: {p0}. In the calendar: {p1}."
+  "brkAgFatto": "Bricks saved: {p0}. In the calendar: {p1}.",
+  "brkGpsSpento": "{p0} needs GPS: turn on the phone's location and allow it for the app before the transition."
 }

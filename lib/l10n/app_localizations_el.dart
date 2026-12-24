@@ -8257,4 +8257,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String brkAgFatto(Object p0, Object p1) {
     return 'Αποθηκευμένα brick: $p0. Στο ημερολόγιο: $p1.';
   }
+
+  @override
+  String brkGpsSpento(Object p0) {
+    return 'Για $p0 χρειάζεται GPS: άνοιξε την τοποθεσία του κινητού και δώσε άδεια στην εφαρμογή πριν από την αλλαγή.';
+  }
 }

@@ -13501,6 +13501,12 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Brick salvati: {p0}. Nel calendario: {p1}.'**
   String brkAgFatto(Object p0, Object p1);
+
+  /// brick_in_corso_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Per {p0} serve il GPS: accendi la posizione del telefono e dai il permesso all\'app prima del cambio.'**
+  String brkGpsSpento(Object p0);
 }
 
 class _AppLocalizationsDelegate

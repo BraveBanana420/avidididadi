@@ -8223,4 +8223,9 @@ class AppLocalizationsIt extends AppLocalizations {
   String brkAgFatto(Object p0, Object p1) {
     return 'Brick salvati: $p0. Nel calendario: $p1.';
   }
+
+  @override
+  String brkGpsSpento(Object p0) {
+    return 'Per $p0 serve il GPS: accendi la posizione del telefono e dai il permesso all\'app prima del cambio.';
+  }
 }

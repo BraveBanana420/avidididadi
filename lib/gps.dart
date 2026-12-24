@@ -146,6 +146,23 @@ class RegistratoreGps extends ChangeNotifier {
   }
 }
 
+/// Posizione accesa e permesso dato, senza accendere il GPS: prima di un brick,
+/// così non lo si scopre nel cambio. Chiede il permesso se manca.
+Future<bool> gpsUtilizzabile() async {
+  try {
+    if (!await Geolocator.isLocationServiceEnabled()) return false;
+    var p = await Geolocator.checkPermission();
+    if (p == LocationPermission.denied) {
+      p = await Geolocator.requestPermission();
+    }
+    return p != LocationPermission.denied &&
+        p != LocationPermission.deniedForever;
+  } catch (e) {
+    debugPrint('GPS: controllo non riuscito $e');
+    return true; // lo dirà la riga del GPS
+  }
+}
+
 /// Apre le impostazioni della posizione (GPS spento) o dell'app (permesso negato).
 Future<void> apriImpostazioniGps(StatoGps s) async {
   if (s == StatoGps.disattivato) {
