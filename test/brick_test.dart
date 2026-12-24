@@ -289,16 +289,15 @@ void main() {
     await t.runAsync(() => Future<void>.delayed(const Duration(seconds: 2)));
     await assesta(t);
     await t.tap(find.text('Parti: Corsa'));
+    // Il doppio tocco su "Parti" non chiude la corsa appena iniziata.
+    await t.pump();
+    await t.tap(find.text('Finisci'));
     await assesta(t);
     // Si corre subito, senza altri preparativi.
     expect(find.text('Parti quando vuoi'), findsNothing);
     expect(find.text('Parte 2 di 2'), findsOneWidget);
     expect(find.byTooltip('Pausa'), findsOneWidget);
 
-    // Il doppio tocco su "Parti" non chiude la corsa appena iniziata.
-    await t.tap(find.text('Finisci'));
-    await assesta(t);
-    expect(find.text('Parte 2 di 2'), findsOneWidget);
     await t.runAsync(() => Future<void>.delayed(const Duration(seconds: 2)));
     await t.tap(find.text('Finisci'));
     await attendi(
