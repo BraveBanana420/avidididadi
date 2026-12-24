@@ -13237,6 +13237,222 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'I tasti valgono per il lettore che sta suonando, come quelli delle cuffie.'**
   String get musNota;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Brick'**
+  String get brkTitolo;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Più sport uno dopo l\'altro in un allenamento solo, con il tempo di ogni cambio (T1, T2…). Per esempio rulli e poi corsa.'**
+  String get brkSpiegazione;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Crea un brick'**
+  String get brkCrea;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Modifica il brick'**
+  String get brkModifica;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Es. Rulli e corsa'**
+  String get brkEsNome;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Che sport?'**
+  String get brkCheSport;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Si parte da questo.'**
+  String get brkSiParteDa;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Si fa dopo quelli già scelti.'**
+  String get brkSiAggiunge;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi uno sport'**
+  String get brkAggiungiSport;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Servono almeno due sport.'**
+  String get brkServonoDue;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Salva e inizia'**
+  String get brkSalvaEInizia;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Uscire senza salvare?'**
+  String get brkUscireSenzaSalvare;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Libero'**
+  String get brkLibera;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'A tempo'**
+  String get brkATempo;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Esercizi'**
+  String get brkEsercizi;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Passi precisi'**
+  String get brkPassi;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Il cronometro sale finché non passi al cambio.'**
+  String get brkLiberaSpiega;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'5 minuti in meno'**
+  String get brkMenoMinuti;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'5 minuti in più'**
+  String get brkPiuMinuti;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Copia da una seduta pronta'**
+  String get brkCopiaSeduta;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Metti in calendario'**
+  String get brkMettiInCalendario;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}: in programma {p1}.'**
+  String brkInCalendario(Object p0, Object p1);
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Togli da questo giorno'**
+  String get brkTogliDalGiorno;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Eliminare \"{p0}\"?'**
+  String brkEliminare(Object p0);
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Sparisce anche dal calendario. Quelli già fatti restano nello storico.'**
+  String get brkEliminareTesto;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Dallo storico spariscono tutte le sue parti.'**
+  String get brkEliminareFattoTesto;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'T{p0}'**
+  String brkCambio(Object p0);
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Vai al T{p0}'**
+  String brkVaiAlCambio(Object p0);
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Finisci'**
+  String get brkFinisci;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Parti: {p0}'**
+  String brkParti(Object p0);
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Parte {p0} di {p1}'**
+  String brkParte(Object p0, Object p1);
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'poi {p0}'**
+  String brkPoi(Object p0);
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Finire qui questa parte?'**
+  String get brkFinireParte;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'I blocchi che mancano si saltano. Quello che hai fatto resta salvato.'**
+  String get brkFinireParteTesto;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Finire qui il brick?'**
+  String get brkFinireQui;
+
+  /// brick
+  ///
+  /// In it, this message translates to:
+  /// **'Le parti già fatte restano salvate.'**
+  String get brkFinireQuiTesto;
 }
 
 class _AppLocalizationsDelegate

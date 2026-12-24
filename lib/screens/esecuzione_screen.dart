@@ -53,12 +53,13 @@ import 'profilo_allenamento.dart';
 import 'vista_bici.dart';
 import 'opzioni_allenamento_screen.dart';
 import '../l10n/lingua.dart';
+import '../brick.dart';
 import '../l10n/vocabolario.dart';
 
 const _canale = MethodChannel('avidididadi/avvio');
 
 /// Tiene acceso lo schermo durante l'allenamento (no-op fuori da Android).
-Future<void> _schermoAcceso(bool acceso) async {
+Future<void> schermoAcceso(bool acceso) async {
   try {
     await _canale.invokeMethod('schermoAcceso', acceso);
   } catch (_) {}
@@ -128,6 +129,33 @@ void riprendiAllenamento(
   );
 }
 
+/// La parte di un brick che si sta facendo. Schermo acceso e battito sono del
+/// brick, che li tiene anche nel cambio; alla fine niente riepilogo: si salva
+/// e si passa al cambio.
+class TappaInCorso {
+  final int numero; // da 1
+  final int totale;
+  final String? prossima; // lo sport dopo, null all'ultima parte
+  final bool alChiuso;
+  final RegistratoreGps? gps; // già acceso durante il cambio
+  final VoidCallback onPartita;
+
+  /// La parte è finita in quel momento; il salvataggio continua da solo.
+  final void Function(Sessione s, DateTime quando, Future<void> salvata)
+  onFatta;
+  final VoidCallback onEsci;
+  const TappaInCorso({
+    required this.numero,
+    required this.totale,
+    this.prossima,
+    this.alChiuso = false,
+    this.gps,
+    required this.onPartita,
+    required this.onFatta,
+    required this.onEsci,
+  });
+}
+
 /// Modalità allenamento: un esercizio alla volta, con cronometro totale,
 /// conto alla rovescia per i blocchi a tempo e i recuperi, e "Fatto" per gli
 /// esercizi a ripetizioni.
@@ -143,6 +171,7 @@ class EsecuzioneScreen extends StatefulWidget {
   /// ce l'hanno già.
   final bool conGps;
   final AllenamentoInCorso? ripresa; // seduta interrotta da riprendere
+  final TappaInCorso? tappa; // parte di un brick
   const EsecuzioneScreen({
     super.key,
     required this.state,
@@ -153,6 +182,7 @@ class EsecuzioneScreen extends StatefulWidget {
     this.libera = false,
     this.conGps = false,
     this.ripresa,
+    this.tappa,
   });
 
   @override
@@ -263,6 +293,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
   DateTime? _partenza;
   late bool registra =
       widget.libera ||
+      widget.tappa != null ||
       !widget.state.sessioni.any(
         (s) =>
             s.data == soloData(DateTime.now()) &&
@@ -277,7 +308,9 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
 
   /// Sport con tapis roulant o rulli: solo lì c'è l'interruttore "Al chiuso".
   late final bool _conAttrezzo = sportConPercorso(widget.sport, widget.tipo);
-  late bool _alChiuso = _conPercorso && tipoAlChiuso(widget.tipo);
+  late bool _alChiuso =
+      _conPercorso &&
+      (tipoAlChiuso(widget.tipo) || (widget.tappa?.alChiuso ?? false));
 
   /// Corsa, bici e camminata si preparano con calma (rullo, percorso, GPS):
   /// si parte col tasto Inizia, senza conto alla rovescia.
@@ -300,7 +333,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
   final _kmScritti = TextEditingController();
 
   late RegistratoreGps? gps = _conPercorso && !_alChiuso
-      ? RegistratoreGps(widget.sport)
+      ? widget.tappa?.gps ?? RegistratoreGps(widget.sport)
       : null;
 
   /// Giri di 1 km (5 in bici): l'ultimo compare per qualche secondo.
@@ -356,7 +389,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
   void initState() {
     super.initState();
     allenamentoAperto.value = true;
-    _schermoAcceso(true);
+    schermoAcceso(true);
     caricaAvvisi();
     final notifiche = permessoNotifiche();
     Future<void>? gpsAcceso;
@@ -384,6 +417,19 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
       const Duration(milliseconds: 200),
       (_) => _aggiorna(),
     );
+    if (r != null && r.finito && widget.tappa != null) {
+      // L'app si era chiusa mentre si salvava la parte: si finisce adesso.
+      WidgetsBinding.instance.addPostFrameCallback((_) {
+        if (mounted) {
+          _consegna(r.salvato);
+        }
+      });
+    } else if (r == null &&
+        (widget.tappa?.numero ?? 1) > 1 &&
+        blocchi.isNotEmpty) {
+      // Dopo un cambio si parte subito: i preparativi sono già stati fatti.
+      _avanti();
+    }
   }
 
   /// Accende il contapassi dopo le altre richieste: Android mostra un
@@ -543,10 +589,10 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
 
   /// Fotografia della seduta su in_corso.json, per riprenderla se l'app
   /// viene chiusa.
-  void _salvaInCorso() {
+  Future<void> _salvaInCorso() async {
     if (preparati || blocchi.isEmpty) return;
     _salvatoIl = DateTime.now();
-    salvaInCorso(
+    await salvaInCorso(
       AllenamentoInCorso(
         sport: widget.sport,
         tipo: widget.tipo,
@@ -748,16 +794,17 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
 
   @override
   void dispose() {
-    allenamentoAperto.value = false;
+    final sola = widget.tappa == null;
+    if (sola) allenamentoAperto.value = false;
     _tic?.cancel();
     _battiti?.cancel();
     voce.ferma();
     if (pausaDaNotifica == _pausaDaNotifica) pausaDaNotifica = null;
     togliNotifica();
-    sensoreBattito.ferma();
+    if (sola) sensoreBattito.ferma();
     sensorePassi.ferma();
     if (_bici) sensoreBici.libera().whenComplete(sensoreBici.ferma);
-    _schermoAcceso(false);
+    if (sola) schermoAcceso(false);
     gps?.dispose();
     _kmScritti.dispose();
     _pagine.dispose();
@@ -1046,6 +1093,12 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
   }();
 
   void _avanti({bool saltato = false, bool daTimer = false}) {
+    // Appena usciti dal cambio: è il secondo tocco su "Parti".
+    if (!preparati &&
+        (widget.tappa?.numero ?? 1) > 1 &&
+        _tempoTotale < attesaDoppioTocco) {
+      return;
+    }
     if (!preparati && _daRegistrare(i)) {
       if (saltato) {
         fatte.remove(i);
@@ -1057,6 +1110,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
       setState(() {
         preparati = false;
         _partenza ??= DateTime.now();
+        widget.tappa?.onPartita();
         totale.start();
         gps?.imposta(true);
         _nuovoBlocco(aMano: !daTimer);
@@ -1357,19 +1411,25 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
   }
 
   void _fine({bool aMano = true}) {
+    final adesso = DateTime.now(); // da qui corre il cambio del brick
     totale.stop();
     blocco.stop();
     sensorePassi.ferma();
     if (_bici) sensoreBici.libera();
     // Spento il GPS se ne va anche la sua notifica; poi si toglie la nostra.
     (gps?.ferma() ?? Future<void>.value()).then((_) => togliNotifica());
-    _schermoAcceso(false);
+    if (widget.tappa == null) schermoAcceso(false);
     avviso(fine: true);
     // Rulli con sensore di velocità: i km sono già lì, si possono correggere.
     if (_alChiuso && _metriSensore >= 100 && _kmScritti.text.isEmpty) {
       _kmScritti.text = (_metriSensore / 1000)
           .toStringAsFixed(2)
           .replaceAll('.', ',');
+    }
+    if (widget.tappa != null) {
+      finito = true;
+      _consegna(adesso);
+      return;
     }
     voce.di(
       l10nVoce.allenamentoCompletato(
@@ -1382,6 +1442,58 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
     );
     setState(() => finito = true);
     _salvaInCorso(); // anche il riepilogo si ritrova, se l'app si chiude
+  }
+
+  /// Fine di una parte del brick: si passa subito al cambio e intanto si
+  /// salva. Il file della seduta in corso lo toglie il brick, dopo aver
+  /// segnato la parte come fatta.
+  void _consegna(DateTime quando) {
+    final salvata = () async {
+      await _salvaInCorso();
+      await _salvaDati();
+    }();
+    widget.tappa!.onFatta(_sessioneFatta(), quando, salvata);
+  }
+
+  /// Da qualunque punto della parte si va al cambio (o si finisce).
+  Future<void> _cambiaSport() async {
+    if (i < blocchi.length - 1) {
+      final si = await showDialog<bool>(
+        context: context,
+        builder: (c) => AlertDialog(
+          title: Text(l10n.brkFinireParte),
+          content: Text(l10n.brkFinireParteTesto),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(c, false),
+              child: Text(l10n.continua),
+            ),
+            FilledButton(
+              onPressed: () => Navigator.pop(c, true),
+              child: Text(_testoCambio),
+            ),
+          ],
+        ),
+      );
+      if (si != true || !mounted || finito) return;
+    }
+    tempi[i] = (tempi[i] ?? Duration.zero) + _tempoBlocco;
+    _chiudiTratto();
+    _fine();
+  }
+
+  String get _testoCambio => widget.tappa!.prossima == null
+      ? l10n.brkFinisci
+      : l10n.brkVaiAlCambio(widget.tappa!.numero);
+
+  /// Chiude la pagina: in un brick già partito decide lui cosa mostrare.
+  void _esci(NavigatorState navigator) {
+    final t = widget.tappa;
+    if (t == null || preparati) {
+      navigator.pop();
+    } else {
+      t.onEsci();
+    }
   }
 
   Future<bool> _confermaUscita() async {
@@ -1419,24 +1531,54 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
   /// Id della sessione che si salva alla fine.
   String get _idSessione {
     final inizio = _partenza ?? DateTime.now().subtract(_tempoTotale);
+    if (widget.tappa case final t?) {
+      return idTappa(inizio, widget.sport, t.numero);
+    }
     return widget.libera
         ? idLibera(inizio, widget.sport)
         : 'app-${isoData(soloData(inizio))}-${widget.sport.toLowerCase()}';
   }
 
-  Future<void> _salvaEChiudi({
-    bool feedback = false,
-    bool aMano = false,
-  }) async {
-    final navigator = Navigator.of(context);
-    // Per scrivere i dati la seduta deve esserci.
-    if (aMano) registra = true;
+  /// La seduta com'è adesso, da mettere nello storico.
+  Sessione _sessioneFatta() {
+    final inizio = _partenza ?? DateTime.now().subtract(_tempoTotale);
+    final calorie = _calorie;
+    return Sessione(
+      id: _idSessione,
+      data: soloData(inizio),
+      inizio: inizio,
+      fine: inizio.add(_tempoTotale),
+      sport: widget.sport,
+      tipo: widget.tipo,
+      durataMin: (_tempoTotale.inSeconds / 60).round().clamp(1, 600),
+      // I km del display (tapis roulant, rulli) valgono più del GPS.
+      distanzaKm: _km,
+      calorieAttive: calorie?.attive.roundToDouble() ?? 0,
+      calorieTotali: calorie?.totali.roundToDouble() ?? 0,
+      fcMedia: fc.media,
+      fcMax: fc.massimo,
+      potenzaMedia: potenza.media,
+      cadenzaMedia: cadenza.media,
+      passi: contaPassi.passi,
+      fonte: fonteApp,
+      note: widget.nome,
+    );
+  }
+
+  /// Salva percorso, sensori, serie di forza e, se [registra], la sessione.
+  Future<void> _salvaDati() async {
     final oggi = soloData(_partenza ?? DateTime.now());
     final percorso = gps?.percorso;
+    final idParte = widget.tappa == null ? null : _idSessione;
     // Il percorso si tiene anche se vale la sessione dell'orologio: la mappa
     // lo mostra quando Health Connect non ne ha uno.
     if (percorso != null && !percorso.vuoto) {
-      await widget.state.salvaPercorsoApp(oggi, widget.sport, percorso);
+      await widget.state.salvaPercorsoApp(
+        oggi,
+        widget.sport,
+        percorso,
+        idSessione: idParte,
+      );
     }
     if (_serieFc.isNotEmpty ||
         _seriePotenza.isNotEmpty ||
@@ -1450,6 +1592,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
           cadenza: _serieCadenza,
           velocita: _serieVelocita,
         ),
+        idSessione: idParte,
       );
     }
     await widget.state.salvaSerie(oggi, [
@@ -1464,31 +1607,8 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
         ),
     ]);
     if (registra) {
-      final inizio = _partenza ?? DateTime.now().subtract(_tempoTotale);
-      final id = widget.libera
-          ? idLibera(inizio, widget.sport)
-          : 'app-${isoData(oggi)}-${widget.sport.toLowerCase()}';
-      final calorie = _calorie;
-      final fatta = Sessione(
-        id: id,
-        data: oggi,
-        inizio: inizio,
-        fine: inizio.add(_tempoTotale),
-        sport: widget.sport,
-        tipo: widget.tipo,
-        durataMin: (_tempoTotale.inSeconds / 60).round().clamp(1, 600),
-        // I km del display (tapis roulant, rulli) valgono più del GPS.
-        distanzaKm: _km,
-        calorieAttive: calorie?.attive.roundToDouble() ?? 0,
-        calorieTotali: calorie?.totali.roundToDouble() ?? 0,
-        fcMedia: fc.media,
-        fcMax: fc.massimo,
-        potenzaMedia: potenza.media,
-        cadenzaMedia: cadenza.media,
-        passi: contaPassi.passi,
-        fonte: fonteApp,
-        note: widget.nome,
-      );
+      final fatta = _sessioneFatta();
+      final id = fatta.id;
       await widget.state.registraSvolta(fatta);
       // I blocchi uno per uno: nel riepilogo, divisi in sezioni come la seduta
       // prevista. L'attività libera ha un blocco solo: non servono.
@@ -1512,6 +1632,20 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
       if (_alChiuso) {
         await widget.state.ritoccaSessione(RitoccoSessione(id, alChiuso: true));
       }
+    }
+  }
+
+  Future<void> _salvaEChiudi({
+    bool feedback = false,
+    bool aMano = false,
+  }) async {
+    final navigator = Navigator.of(context);
+    // Per scrivere i dati la seduta deve esserci.
+    if (aMano) registra = true;
+    final oggi = soloData(_partenza ?? DateTime.now());
+    await _salvaDati();
+    if (registra) {
+      final fatta = _sessioneFatta();
       // Nuoto e arrampicata non hanno niente che li misuri: subito i dati a mano.
       if ((aMano ||
               stessoSport(widget.sport, 'Nuoto') ||
@@ -1549,11 +1683,11 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: finito || preparati,
+      canPop: preparati || (finito && widget.tappa == null),
       onPopInvokedWithResult: (fatto, _) async {
         if (fatto) return;
         final navigator = Navigator.of(context);
-        if (await _confermaUscita()) navigator.pop();
+        if (await _confermaUscita()) _esci(navigator);
       },
       child: Scaffold(
         bottomNavigationBar: const MargineBarraSistema(),
@@ -1561,6 +1695,8 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
           child: SafeArea(
             child: blocchi.isEmpty
                 ? Center(child: Text(l10n.questoAllenamentoNonHa))
+                : finito && widget.tappa != null
+                ? const Center(child: CircularProgressIndicator())
                 : finito
                 ? _riepilogo(context)
                 : _esecuzione(context),
@@ -1650,7 +1786,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                 tooltip: l10n.chiudi,
                 onPressed: () async {
                   final navigator = Navigator.of(context);
-                  if (await _confermaUscita()) navigator.pop();
+                  if (await _confermaUscita()) _esci(navigator);
                 },
                 icon: const Icon(Icons.close_rounded),
               ),
@@ -1731,6 +1867,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
             ],
           ),
         ),
+        if (widget.tappa case final tappa?) _rigaBrick(context, tappa),
         Expanded(
           // Prima del via solo il timer e le scelte: i dati arrivano dopo.
           child: preparati
@@ -1778,7 +1915,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                           // Durante la seduta il GPS si nomina solo se non va.
                           if (gps != null && gps!.stato != StatoGps.pronto) ...[
                             const SizedBox(height: 8),
-                            _StatoGps(gps: gps!, riaccendi: _accendiGps),
+                            RigaStatoGps(gps: gps!, riaccendi: _accendiGps),
                           ],
                           if (gps != null &&
                               vistaMappa.value == VistaMappa.minimappa &&
@@ -2056,6 +2193,8 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                       ? l10n.iniziaSubito
                       : recupero
                       ? l10n.saltaRecupero
+                      : widget.tappa != null && i == blocchi.length - 1
+                      ? _testoCambio
                       : b.aTempo
                       ? l10n.avanti
                       : l10n.fatto,
@@ -2088,6 +2227,31 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
       ],
     );
   }
+
+  /// "Parte 1 di 2 · poi Corsa", con il tasto per cambiare sport quando si
+  /// vuole. All'ultimo blocco il tasto è già quello grande in basso.
+  Widget _rigaBrick(BuildContext context, TappaInCorso tappa) => Padding(
+    padding: const EdgeInsets.fromLTRB(20, 0, 12, 0),
+    child: Row(
+      children: [
+        Expanded(
+          child: Text(
+            [
+              l10n.brkParte(tappa.numero, tappa.totale),
+              if (tappa.prossima case final p?) l10n.brkPoi(mostra(p)),
+            ].join(' · '),
+            style: Theme.of(context).textTheme.bodySmall,
+          ),
+        ),
+        if (!preparati && i < blocchi.length - 1)
+          TextButton.icon(
+            onPressed: _cambiaSport,
+            icon: const Icon(Icons.swap_horiz_rounded),
+            label: Text(_testoCambio),
+          ),
+      ],
+    ),
+  );
 
   /// Prima del via: le scelte (al chiuso, percorso, sensori) e lo stato del
   /// GPS. La forza e le altre sedute senza preparativi hanno anche il timer
@@ -2190,7 +2354,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                   ),
                 ),
                 const SizedBox(height: 8),
-                _StatoGps(gps: gps!, riaccendi: _accendiGps),
+                RigaStatoGps(gps: gps!, riaccendi: _accendiGps),
               ],
               if (_aspettaIlVia) _sensoriPrimaDelVia(),
             ],
@@ -2671,10 +2835,11 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
 }
 
 /// Riga del GPS: com'è il segnale; se è spento, come accenderlo.
-class _StatoGps extends StatelessWidget {
+/// Il segnale GPS in una riga; se manca il permesso, un tocco lo chiede.
+class RigaStatoGps extends StatelessWidget {
   final RegistratoreGps gps;
   final Future<void> Function() riaccendi;
-  const _StatoGps({required this.gps, required this.riaccendi});
+  const RigaStatoGps({super.key, required this.gps, required this.riaccendi});
 
   @override
   Widget build(BuildContext context) {

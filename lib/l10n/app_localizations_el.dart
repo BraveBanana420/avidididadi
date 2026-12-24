@@ -8093,4 +8093,131 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get musNota =>
       'Τα κουμπιά ελέγχουν όποια εφαρμογή παίζει, όπως τα κουμπιά των ακουστικών.';
+
+  @override
+  String get brkTitolo => 'Brick';
+
+  @override
+  String get brkSpiegazione =>
+      'Πολλά αθλήματα το ένα μετά το άλλο σε μία μόνο προπόνηση, με τον χρόνο κάθε αλλαγής (T1, T2…). Για παράδειγμα προπονητήριο και μετά τρέξιμο.';
+
+  @override
+  String get brkCrea => 'Δημιούργησε ένα brick';
+
+  @override
+  String get brkModifica => 'Επεξεργασία brick';
+
+  @override
+  String get brkEsNome => 'Π.χ. Προπονητήριο και τρέξιμο';
+
+  @override
+  String get brkCheSport => 'Ποιο άθλημα;';
+
+  @override
+  String get brkSiParteDa => 'Ξεκινάς με αυτό.';
+
+  @override
+  String get brkSiAggiunge => 'Γίνεται μετά από όσα έχεις ήδη επιλέξει.';
+
+  @override
+  String get brkAggiungiSport => 'Πρόσθεσε άθλημα';
+
+  @override
+  String get brkServonoDue => 'Χρειάζονται τουλάχιστον δύο αθλήματα.';
+
+  @override
+  String get brkSalvaEInizia => 'Αποθήκευση και έναρξη';
+
+  @override
+  String get brkUscireSenzaSalvare => 'Έξοδος χωρίς αποθήκευση;';
+
+  @override
+  String get brkLibera => 'Ελεύθερα';
+
+  @override
+  String get brkATempo => 'Με χρόνο';
+
+  @override
+  String get brkEsercizi => 'Ασκήσεις';
+
+  @override
+  String get brkPassi => 'Συγκεκριμένα βήματα';
+
+  @override
+  String get brkLiberaSpiega =>
+      'Το χρονόμετρο τρέχει μέχρι να περάσεις στην αλλαγή.';
+
+  @override
+  String get brkMenoMinuti => '5 λεπτά λιγότερα';
+
+  @override
+  String get brkPiuMinuti => '5 λεπτά περισσότερα';
+
+  @override
+  String get brkCopiaSeduta => 'Αντιγραφή από έτοιμη προπόνηση';
+
+  @override
+  String get brkMettiInCalendario => 'Βάλε στο ημερολόγιο';
+
+  @override
+  String brkInCalendario(Object p0, Object p1) {
+    return '$p0: προγραμματίστηκε για $p1.';
+  }
+
+  @override
+  String get brkTogliDalGiorno => 'Αφαίρεση από αυτή την ημέρα';
+
+  @override
+  String brkEliminare(Object p0) {
+    return 'Διαγραφή του «$p0»;';
+  }
+
+  @override
+  String get brkEliminareTesto =>
+      'Εξαφανίζεται και από το ημερολόγιο. Όσα έχουν ήδη γίνει μένουν στο ιστορικό.';
+
+  @override
+  String get brkEliminareFattoTesto =>
+      'Από το ιστορικό αφαιρούνται όλα τα μέρη του.';
+
+  @override
+  String brkCambio(Object p0) {
+    return 'T$p0';
+  }
+
+  @override
+  String brkVaiAlCambio(Object p0) {
+    return 'Πήγαινε στο T$p0';
+  }
+
+  @override
+  String get brkFinisci => 'Τέλος';
+
+  @override
+  String brkParti(Object p0) {
+    return 'Ξεκίνα: $p0';
+  }
+
+  @override
+  String brkParte(Object p0, Object p1) {
+    return 'Μέρος $p0 από $p1';
+  }
+
+  @override
+  String brkPoi(Object p0) {
+    return 'μετά $p0';
+  }
+
+  @override
+  String get brkFinireParte => 'Τέλος αυτού του μέρους εδώ;';
+
+  @override
+  String get brkFinireParteTesto =>
+      'Τα υπόλοιπα μπλοκ παραλείπονται. Ό,τι έκανες μένει αποθηκευμένο.';
+
+  @override
+  String get brkFinireQui => 'Τέλος του brick εδώ;';
+
+  @override
+  String get brkFinireQuiTesto => 'Τα μέρη που έγιναν μένουν αποθηκευμένα.';
 }

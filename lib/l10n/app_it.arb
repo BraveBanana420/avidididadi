@@ -11769,5 +11769,190 @@
   "musNota": "I tasti valgono per il lettore che sta suonando, come quelli delle cuffie.",
   "@musNota": {
     "description": "screens/esecuzione_screen.dart"
+  },
+  "brkTitolo": "Brick",
+  "@brkTitolo": {
+    "description": "brick"
+  },
+  "brkSpiegazione": "Più sport uno dopo l'altro in un allenamento solo, con il tempo di ogni cambio (T1, T2…). Per esempio rulli e poi corsa.",
+  "@brkSpiegazione": {
+    "description": "brick"
+  },
+  "brkCrea": "Crea un brick",
+  "@brkCrea": {
+    "description": "brick"
+  },
+  "brkModifica": "Modifica il brick",
+  "@brkModifica": {
+    "description": "brick"
+  },
+  "brkEsNome": "Es. Rulli e corsa",
+  "@brkEsNome": {
+    "description": "brick"
+  },
+  "brkCheSport": "Che sport?",
+  "@brkCheSport": {
+    "description": "brick"
+  },
+  "brkSiParteDa": "Si parte da questo.",
+  "@brkSiParteDa": {
+    "description": "brick"
+  },
+  "brkSiAggiunge": "Si fa dopo quelli già scelti.",
+  "@brkSiAggiunge": {
+    "description": "brick"
+  },
+  "brkAggiungiSport": "Aggiungi uno sport",
+  "@brkAggiungiSport": {
+    "description": "brick"
+  },
+  "brkServonoDue": "Servono almeno due sport.",
+  "@brkServonoDue": {
+    "description": "brick"
+  },
+  "brkSalvaEInizia": "Salva e inizia",
+  "@brkSalvaEInizia": {
+    "description": "brick"
+  },
+  "brkUscireSenzaSalvare": "Uscire senza salvare?",
+  "@brkUscireSenzaSalvare": {
+    "description": "brick"
+  },
+  "brkLibera": "Libero",
+  "@brkLibera": {
+    "description": "brick"
+  },
+  "brkATempo": "A tempo",
+  "@brkATempo": {
+    "description": "brick"
+  },
+  "brkEsercizi": "Esercizi",
+  "@brkEsercizi": {
+    "description": "brick"
+  },
+  "brkPassi": "Passi precisi",
+  "@brkPassi": {
+    "description": "brick"
+  },
+  "brkLiberaSpiega": "Il cronometro sale finché non passi al cambio.",
+  "@brkLiberaSpiega": {
+    "description": "brick"
+  },
+  "brkMenoMinuti": "5 minuti in meno",
+  "@brkMenoMinuti": {
+    "description": "brick"
+  },
+  "brkPiuMinuti": "5 minuti in più",
+  "@brkPiuMinuti": {
+    "description": "brick"
+  },
+  "brkCopiaSeduta": "Copia da una seduta pronta",
+  "@brkCopiaSeduta": {
+    "description": "brick"
+  },
+  "brkMettiInCalendario": "Metti in calendario",
+  "@brkMettiInCalendario": {
+    "description": "brick"
+  },
+  "brkInCalendario": "{p0}: in programma {p1}.",
+  "@brkInCalendario": {
+    "description": "brick",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "brkTogliDalGiorno": "Togli da questo giorno",
+  "@brkTogliDalGiorno": {
+    "description": "brick"
+  },
+  "brkEliminare": "Eliminare \"{p0}\"?",
+  "@brkEliminare": {
+    "description": "brick",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "brkEliminareTesto": "Sparisce anche dal calendario. Quelli già fatti restano nello storico.",
+  "@brkEliminareTesto": {
+    "description": "brick"
+  },
+  "brkEliminareFattoTesto": "Dallo storico spariscono tutte le sue parti.",
+  "@brkEliminareFattoTesto": {
+    "description": "brick"
+  },
+  "brkCambio": "T{p0}",
+  "@brkCambio": {
+    "description": "brick",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "brkVaiAlCambio": "Vai al T{p0}",
+  "@brkVaiAlCambio": {
+    "description": "brick",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "brkFinisci": "Finisci",
+  "@brkFinisci": {
+    "description": "brick"
+  },
+  "brkParti": "Parti: {p0}",
+  "@brkParti": {
+    "description": "brick",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "brkParte": "Parte {p0} di {p1}",
+  "@brkParte": {
+    "description": "brick",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "brkPoi": "poi {p0}",
+  "@brkPoi": {
+    "description": "brick",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "brkFinireParte": "Finire qui questa parte?",
+  "@brkFinireParte": {
+    "description": "brick"
+  },
+  "brkFinireParteTesto": "I blocchi che mancano si saltano. Quello che hai fatto resta salvato.",
+  "@brkFinireParteTesto": {
+    "description": "brick"
+  },
+  "brkFinireQui": "Finire qui il brick?",
+  "@brkFinireQui": {
+    "description": "brick"
+  },
+  "brkFinireQuiTesto": "Le parti già fatte restano salvate.",
+  "@brkFinireQuiTesto": {
+    "description": "brick"
   }
 }

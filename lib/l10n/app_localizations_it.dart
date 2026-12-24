@@ -8059,4 +8059,131 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get musNota =>
       'I tasti valgono per il lettore che sta suonando, come quelli delle cuffie.';
+
+  @override
+  String get brkTitolo => 'Brick';
+
+  @override
+  String get brkSpiegazione =>
+      'Più sport uno dopo l\'altro in un allenamento solo, con il tempo di ogni cambio (T1, T2…). Per esempio rulli e poi corsa.';
+
+  @override
+  String get brkCrea => 'Crea un brick';
+
+  @override
+  String get brkModifica => 'Modifica il brick';
+
+  @override
+  String get brkEsNome => 'Es. Rulli e corsa';
+
+  @override
+  String get brkCheSport => 'Che sport?';
+
+  @override
+  String get brkSiParteDa => 'Si parte da questo.';
+
+  @override
+  String get brkSiAggiunge => 'Si fa dopo quelli già scelti.';
+
+  @override
+  String get brkAggiungiSport => 'Aggiungi uno sport';
+
+  @override
+  String get brkServonoDue => 'Servono almeno due sport.';
+
+  @override
+  String get brkSalvaEInizia => 'Salva e inizia';
+
+  @override
+  String get brkUscireSenzaSalvare => 'Uscire senza salvare?';
+
+  @override
+  String get brkLibera => 'Libero';
+
+  @override
+  String get brkATempo => 'A tempo';
+
+  @override
+  String get brkEsercizi => 'Esercizi';
+
+  @override
+  String get brkPassi => 'Passi precisi';
+
+  @override
+  String get brkLiberaSpiega =>
+      'Il cronometro sale finché non passi al cambio.';
+
+  @override
+  String get brkMenoMinuti => '5 minuti in meno';
+
+  @override
+  String get brkPiuMinuti => '5 minuti in più';
+
+  @override
+  String get brkCopiaSeduta => 'Copia da una seduta pronta';
+
+  @override
+  String get brkMettiInCalendario => 'Metti in calendario';
+
+  @override
+  String brkInCalendario(Object p0, Object p1) {
+    return '$p0: in programma $p1.';
+  }
+
+  @override
+  String get brkTogliDalGiorno => 'Togli da questo giorno';
+
+  @override
+  String brkEliminare(Object p0) {
+    return 'Eliminare \"$p0\"?';
+  }
+
+  @override
+  String get brkEliminareTesto =>
+      'Sparisce anche dal calendario. Quelli già fatti restano nello storico.';
+
+  @override
+  String get brkEliminareFattoTesto =>
+      'Dallo storico spariscono tutte le sue parti.';
+
+  @override
+  String brkCambio(Object p0) {
+    return 'T$p0';
+  }
+
+  @override
+  String brkVaiAlCambio(Object p0) {
+    return 'Vai al T$p0';
+  }
+
+  @override
+  String get brkFinisci => 'Finisci';
+
+  @override
+  String brkParti(Object p0) {
+    return 'Parti: $p0';
+  }
+
+  @override
+  String brkParte(Object p0, Object p1) {
+    return 'Parte $p0 di $p1';
+  }
+
+  @override
+  String brkPoi(Object p0) {
+    return 'poi $p0';
+  }
+
+  @override
+  String get brkFinireParte => 'Finire qui questa parte?';
+
+  @override
+  String get brkFinireParteTesto =>
+      'I blocchi che mancano si saltano. Quello che hai fatto resta salvato.';
+
+  @override
+  String get brkFinireQui => 'Finire qui il brick?';
+
+  @override
+  String get brkFinireQuiTesto => 'Le parti già fatte restano salvate.';
 }

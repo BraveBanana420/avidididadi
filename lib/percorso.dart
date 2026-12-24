@@ -32,6 +32,10 @@ String _pulito(String s) =>
 String filePercorsoApp(DateTime giorno, String sport) =>
     'percorso_app_${_pulito(isoData(giorno))}_${_pulito(sport)}.csv';
 
+/// File del percorso di una sola sessione: serve alle parti di un brick, dove
+/// lo stesso sport può tornare due volte nello stesso giorno.
+String filePercorsoSessione(String id) => 'percorso_app_id_${_pulito(id)}.csv';
+
 /// File con la copia del percorso letto da Health Connect (uuid della sessione).
 String filePercorsoHc(String uuid) => 'percorso_hc_${_pulito(uuid)}.csv';
 

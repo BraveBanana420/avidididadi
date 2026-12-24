@@ -8030,4 +8030,131 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get musNota =>
       'The buttons work with whatever player is playing, like headphone buttons.';
+
+  @override
+  String get brkTitolo => 'Brick';
+
+  @override
+  String get brkSpiegazione =>
+      'Several sports one after the other in a single workout, with the time of each transition (T1, T2…). For example indoor trainer, then a run.';
+
+  @override
+  String get brkCrea => 'Create a brick';
+
+  @override
+  String get brkModifica => 'Edit brick';
+
+  @override
+  String get brkEsNome => 'E.g. Trainer and run';
+
+  @override
+  String get brkCheSport => 'Which sport?';
+
+  @override
+  String get brkSiParteDa => 'You start with this one.';
+
+  @override
+  String get brkSiAggiunge => 'It comes after the ones already chosen.';
+
+  @override
+  String get brkAggiungiSport => 'Add a sport';
+
+  @override
+  String get brkServonoDue => 'You need at least two sports.';
+
+  @override
+  String get brkSalvaEInizia => 'Save and start';
+
+  @override
+  String get brkUscireSenzaSalvare => 'Leave without saving?';
+
+  @override
+  String get brkLibera => 'Free';
+
+  @override
+  String get brkATempo => 'Timed';
+
+  @override
+  String get brkEsercizi => 'Exercises';
+
+  @override
+  String get brkPassi => 'Set steps';
+
+  @override
+  String get brkLiberaSpiega =>
+      'The timer runs until you move to the transition.';
+
+  @override
+  String get brkMenoMinuti => '5 minutes less';
+
+  @override
+  String get brkPiuMinuti => '5 minutes more';
+
+  @override
+  String get brkCopiaSeduta => 'Copy from a ready session';
+
+  @override
+  String get brkMettiInCalendario => 'Add to calendar';
+
+  @override
+  String brkInCalendario(Object p0, Object p1) {
+    return '$p0: planned for $p1.';
+  }
+
+  @override
+  String get brkTogliDalGiorno => 'Remove from this day';
+
+  @override
+  String brkEliminare(Object p0) {
+    return 'Delete \"$p0\"?';
+  }
+
+  @override
+  String get brkEliminareTesto =>
+      'It also disappears from the calendar. The ones already done stay in your history.';
+
+  @override
+  String get brkEliminareFattoTesto =>
+      'All its parts are removed from your history.';
+
+  @override
+  String brkCambio(Object p0) {
+    return 'T$p0';
+  }
+
+  @override
+  String brkVaiAlCambio(Object p0) {
+    return 'Go to T$p0';
+  }
+
+  @override
+  String get brkFinisci => 'Finish';
+
+  @override
+  String brkParti(Object p0) {
+    return 'Start: $p0';
+  }
+
+  @override
+  String brkParte(Object p0, Object p1) {
+    return 'Part $p0 of $p1';
+  }
+
+  @override
+  String brkPoi(Object p0) {
+    return 'then $p0';
+  }
+
+  @override
+  String get brkFinireParte => 'End this part here?';
+
+  @override
+  String get brkFinireParteTesto =>
+      'The remaining blocks are skipped. What you\'ve done stays saved.';
+
+  @override
+  String get brkFinireQui => 'End the brick here?';
+
+  @override
+  String get brkFinireQuiTesto => 'The parts already done stay saved.';
 }

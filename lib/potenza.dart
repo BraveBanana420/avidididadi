@@ -580,6 +580,11 @@ String fileSerieApp(DateTime giorno, String sport) =>
     'serie_app_${isoData(giorno).replaceAll('-', '_')}_'
     '${sport.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '_')}.csv';
 
+/// File con le serie di una sola sessione (le parti di un brick).
+String fileSerieSessione(String id) =>
+    'serie_app_id_${id.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '_')}'
+    '.csv';
+
 /// Le serie dell'app in CSV: una riga al secondo, vuoto dove manca il dato.
 String serieAppCsv(SerieSessione s) {
   final righe = <int, List<String>>{};
