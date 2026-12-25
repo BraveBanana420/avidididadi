@@ -4,13 +4,13 @@
 #define PI 3.14159265f
 #define D2R .01745329f
 // ---------- posa
-enum{BACINO,BPITCH,BYAW,BROLL,SCHIENA,TORSIONE,LATERALE,TESTA,TESTAY,MONDO,TRONCO,ARCO,GOMITO,PIEDE,PIEDEP,PIEDEY,GINOCCHIO,PUGNO,CAM,CAMC,CAMA,PALMO,ANCA,SFERA,RESPIRO,SCAPOLE,CERCHIO,MOBILE,MOBILEG,NP};
-static const char*NM[NP]={"bacino","bacino_pitch","bacino_yaw","bacino_roll","schiena","torsione","laterale","testa","testa_yaw","mani_mondo","mani_tronco","mani_arco","gomiti","piedi","piedi_pitch","piedi_yaw","ginocchia","pugno","camera_yaw","camera_centro","camera_altezza","palmo","anca","mani_sfera","respiro","scapole","cerchio","mobile","mobile_giro"};
-static const int LAT[NP]={0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,0,0,1,0,0};
-static const int MIR[NP]={0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,1,1,0,0,0,0,1,0,1,0,0,0,0,0};
+enum{BACINO,BPITCH,BYAW,BROLL,SCHIENA,TORSIONE,LATERALE,TESTA,TESTAY,MONDO,TRONCO,ARCO,GOMITO,PIEDE,PIEDEP,PIEDEY,GINOCCHIO,PUGNO,CAM,CAMC,CAMA,PALMO,ANCA,SFERA,RESPIRO,SCAPOLE,CERCHIO,MOBILE,MOBILEG,PASSAGGIO,NP};
+static const char*NM[NP]={"bacino","bacino_pitch","bacino_yaw","bacino_roll","schiena","torsione","laterale","testa","testa_yaw","mani_mondo","mani_tronco","mani_arco","gomiti","piedi","piedi_pitch","piedi_yaw","ginocchia","pugno","camera_yaw","camera_centro","camera_altezza","palmo","anca","mani_sfera","respiro","scapole","cerchio","mobile","mobile_giro","passaggio"};
+static const int LAT[NP]={0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,0,0,1,0,0,0};
+static const int MIR[NP]={0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,1,1,0,0,0,0,1,0,1,0,0,0,0,0,0};
 typedef struct{float t,e;float v[NP][2][3];}Key;static Key K[160];static int NK;static float DUR;static int HM=ARCO;static float ELAST;static float MORB;static char PROP[32]="";static int PRESA=0;static char MUS1[256],MUS2[256];static float GIRO[NP][2][3];static int FK[2]={0,0};static float CAMR=0,ZOOM=1,EQUI=0,VIVO=0;static int NCIC=1;
 // attrezzi e macchine: ogni riga 'pezzo' e' una scatola, un tubo o un cavo, fermo oppure legato a una parte del corpo
-enum{L_FERMO,L_MANI,L_MANO_DX,L_MANO_SX,L_STINCHI,L_PIEDI,L_BUSTO,L_MOBILE,L_GIN_DX,L_GIN_SX,L_CAV_DX,NL};static const char*LNOME[]={"fermo","mani","mano_dx","mano_sx","stinchi","piedi","busto","mobile","ginocchio_dx","ginocchio_sx","caviglia_dx"};
+enum{L_FERMO,L_MANI,L_MANO_DX,L_MANO_SX,L_STINCHI,L_PIEDI,L_BUSTO,L_MOBILE,L_GIN_DX,L_GIN_SX,L_CAV_DX,L_PRESA,L_TRAMANI,NL};static const char*LNOME[]={"fermo","mani","mano_dx","mano_sx","stinchi","piedi","busto","mobile","ginocchio_dx","ginocchio_sx","caviglia_dx","presa","tra_mani"};
 typedef struct{int leg,tipo;float q[8];uint32_t col;}Pezzo;static Pezzo PZ[96];static int NPZ;
 static int PGAMBA[2]={0,0}; // 1: il piede sta ad angolo retto con lo stinco, anche a gamba accavallata
 static int ASSI=0; // 1: gomiti e mani appoggiate seguono il mondo e non il bacino che ruota
@@ -204,13 +204,17 @@ static void corpo(Key*k){
     {V y=nrm(sub(add(Kn[0],Kn[1]),add(An_[0],An_[1])));V x=nrm(sub(ps,mul(y,dot(ps,y))));F[4]=(Xf){mul(add(An_[0],An_[1]),.5f),x,y,cross(x,y)};V z=nrm(add(pd[0],pd[1]));y=nrm(add(pq[0],pq[1]));F[5]=(Xf){mul(add(An_[0],An_[1]),.5f),cross(y,z),y,z};}
     for(int i=0;i<2;i++){V y=nrm(sub(H[i],Kn[i])),z=nrm(sub(gp[i],mul(y,dot(gp[i],y))));F[L_GIN_DX+i]=(Xf){Kn[i],cross(y,z),y,z};}F[L_CAV_DX]=(Xf){An_[0],v(1,0,0),v(0,1,0),v(0,0,1)};
     F[L_BUSTO]=(Xf){C0,cs,cu,cf};{float g=k->v[MOBILEG][0][0]*D2R;F[L_MOBILE]=(Xf){vv(k->v[MOBILE][0]),v(1,0,0),rotX(v(0,1,0),g),rotX(v(0,0,1),g)};}
+    { // presa: l'attrezzo sta nella mano che lo tiene e durante il passaggio va dall'una all'altra (0 destra, 1 sinistra)
+      float*q=k->v[PASSAGGIO][0],w=cl(q[0],0,1);V su=nrm(v(q[1],-1,q[2])),l1=PR[1].x;if(dot(PR[0].x,l1)<0)l1=mul(l1,-1);V l=mix(PR[0].x,l1,w);l=nrm(sub(l,mul(su,dot(l,su))));F[L_PRESA]=(Xf){mix(PR[0].o,PR[1].o,w),l,su,cross(l,su)};}
+    { // tra_mani: tenuto ai due lati, segue la linea tra le mani
+      V l=nrm(sub(PR[0].o,PR[1].o)),z=nrm(sub(cf,mul(l,dot(cf,l))));F[L_TRAMANI]=(Xf){mul(add(PR[0].o,PR[1].o),.5f),l,cross(z,l),z};}
     float jt=JIT;JIT=0;for(int i=0;i<NPZ;i++){Pezzo*z=&PZ[i];float*q=z->q;V c=hex(z->col);push();X=F[z->leg];
-      if(z->leg==L_MANI||z->leg==L_MANO_DX||z->leg==L_MANO_SX||z->leg==L_MOBILE){V a=xp(v(q[0],q[1],q[2]));if(z->tipo==1)tocca(a,xp(v(q[3],q[4],q[5])),fminf(q[6],.06f),i);else if(z->tipo==2)tocca(a,v(q[3],q[4],q[5]),q[6],i);else if(z->tipo==3)tocca(a,a,q[3],i);else if(z->tipo==4){V e=add(a,mul(z->leg==L_MOBILE||X.z.y<-.3f?v(0,-1,0):X.y,KBD));tocca(e,e,KBR,i);}}
+      if(z->leg==L_MANI||z->leg==L_MANO_DX||z->leg==L_MANO_SX||z->leg==L_MOBILE||z->leg>=L_PRESA){V a=xp(v(q[0],q[1],q[2]));if(z->tipo==1)tocca(a,xp(v(q[3],q[4],q[5])),fminf(q[6],.06f),i);else if(z->tipo==2)tocca(a,v(q[3],q[4],q[5]),q[6],i);else if(z->tipo==3)tocca(a,a,q[3],i);else if(z->tipo==4){V e=add(a,mul(z->leg==L_PRESA?X.y:z->leg==L_MOBILE||X.z.y<-.3f?v(0,-1,0):X.y,KBD));tocca(e,e,KBR,i);}}
       if(z->tipo==0){tr(q[0],q[1],q[2]);pit(q[6]*D2R);box(v(0,0,0),v(q[3],q[4],q[5]),c);} // centro, mezze misure, inclinazione
       else if(z->tipo==1)limb(v(q[0],q[1],q[2]),v(q[3],q[4],q[5]),q[6],q[6],16,c); // da, a, raggio
       else if(z->tipo==3){V o=xp(v(q[0],q[1],q[2]));X=F[0];sfera(o,q[3],c);} // centro, raggio
       else if(z->tipo==5){V o=xp(v(q[0],q[1],q[2]));X=F[0];limb(o,PR[z->leg==L_MANO_DX].o,q[3],q[3],8,c);} // teso da una mano all'altra, raggio
-      else if(z->tipo==4){V d=X.z,o=X.o,l=X.x,su=add(v(0,-1,0),mul(X.y,1.3f*fmaxf(0,d.y+.25f)));if(z->leg==L_MOBILE)su=v(0,-1,0);X=F[0];kettlebell(sub(o,mul(nrm(su),.02f)),su,l);} // pende dalla mano; con l'avambraccio in su si appoggia dietro
+      else if(z->tipo==4){V d=X.z,o=X.o,l=X.x,su=add(v(0,-1,0),mul(X.y,1.3f*fmaxf(0,d.y+.25f)));if(z->leg==L_MOBILE)su=v(0,-1,0);if(z->leg==L_PRESA)su=X.y;X=F[0];kettlebell(sub(o,mul(nrm(su),.02f)),su,l);} // pende dalla mano; con l'avambraccio in su si appoggia dietro
       else{V a=xp(v(q[0],q[1],q[2]));X=F[0];limb(a,v(q[3],q[4],q[5]),q[6],q[6],8,c);} // dal corpo a un punto fermo
       pop();}JIT=jt;}
   if(kb)kettlebell(PRESA?sub(PIV,mul(kd,.040f)):PIV,kd,HM==TRONCO?cs:bx);

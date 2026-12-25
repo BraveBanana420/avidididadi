@@ -49,6 +49,8 @@ Impostazioni generali, prima della prima posa:
 
 - `assi_mondo 1`: gomiti e mani seguono gli assi del mondo e non il bacino che ruota (alzata turca, plank laterale)
 - `piede_gamba si` (o `_dx`, `_sx`): il piede segue lo stinco ad angolo retto invece degli assi del mondo; serve a gamba accavallata
+- legame `tra_mani`: attrezzo tenuto ai due lati (disco), x = linea tra le mani, z = davanti al busto: resta sempre in tutte e due le mani
+- legame `presa` + `passaggio p x z`: attrezzo che passa di mano (0 = destra, 1 = sinistra); x e z inclinano il peso che pende. Durante il passaggio le due mani devono stare vicine
 - `tre_d si`: prepara la vista 3D anche se ci sono dei `pezzo`, quando l'attrezzo è solo un appoggio (sedia, muro)
 - Al massimo 160 pose e 96 pezzi per esercizio
 - Mani su un muro: `mani_mondo` con `palmo 0 0 1` appoggia il palmo e gira le dita in su
