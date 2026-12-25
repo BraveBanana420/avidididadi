@@ -11,7 +11,8 @@ import numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 QUI = pathlib.Path(__file__).resolve().parent
-L, A, FPS, QUALITA = 960, 480, 25, 78
+L, A, FPS, QUALITA = 960, 480, 25, 70
+WEBP = (800, 400)   # si disegna piu' grande e si riduce: bordi piu' puliti e file piu' leggeri
 GIRO_SECONDI, GIRO_QUALITA = 8, 70   # durata indicativa del giro: si arrotonda a ripetizioni intere
 STILI = ('anatomico', 'manichino', 'muscoli', 'lowpoly')
 subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-w', '-o', QUI/'figura', QUI/'figura.c', '-lm'], check=True)
@@ -40,7 +41,7 @@ def disegna(nome, st, l=L, a=A, fps=FPS, giro=False):
 
 def animazione(x):
     nome, st, giro = x
-    fr = disegna(nome, st, giro=giro)
+    fr = [f.resize(WEBP, Image.LANCZOS) for f in disegna(nome, st, giro=giro)]
     f = QUI/'webp'/f"{nome}_{st}{'_giro' if giro else ''}.webp"
     fr[0].save(f, save_all=True, append_images=fr[1:], duration=round(1000/FPS), loop=0, quality=GIRO_QUALITA if giro else QUALITA, method=4)
     return f'{f.name}: {len(fr)} fotogrammi, {f.stat().st_size//1024} KB'
@@ -58,7 +59,8 @@ def scrivi_js(f, chiave, dati, tipo):
 
 def dati3d(nome):
     durata, zoom, yaw, alt, cx, cy, cz = map(float, esporta(nome, 'dati').split())
-    n = max(8, round(durata*ISTANTI_AL_SECONDO)); b = esporta(nome, 'geometria', istanti=n)
+    veloce = re.search(r'^elastico 0\s*$', (QUI/'esercizi'/f'{nome}.txt').read_text(), re.M)   # salti e scambi: serve ogni fotogramma
+    n = max(8, round(durata*(FPS if veloce else ISTANTI_AL_SECONDO))); b = esporta(nome, 'geometria', istanti=n)
     nt = int(np.frombuffer(b[4:8], np.int32)[0]); o = 8 + nt*36
     testa = np.frombuffer(b[8:o], np.float32).reshape(nt, 9)
     uv = testa[:, :6].reshape(-1, 2); col = np.repeat(np.clip(testa[:, 6:], 0, 1)**(1/2.2), 3, 0)
@@ -100,9 +102,10 @@ else:
     with ThreadPoolExecutor(2) as ex:
         for r in ex.map(animazione, [(n, s, g) for n in elenco(arg) for s in stili for g in giri]): print(r, flush=True)
     if tre_d:
-        nomi = elenco(arg)
+        # niente 3D con attrezzi e macchine: li' la posizione e' obbligata e girarla non serve
+        nomi = [n for n in elenco(arg) if not re.search(r'^(pezzo|attrezzo)\s', (QUI/'esercizi'/f'{n}.txt').read_text(), re.M)]
         for n in nomi:
             print(dati3d(n), flush=True)
             if 'muscoli' in stili: print(pelle3d(n, 'muscoli'), flush=True)
         for s in stili:
-            if s in ('anatomico', 'manichino'): print(pelle3d(nomi[0], s), flush=True)
+            if nomi and s in ('anatomico', 'manichino'): print(pelle3d(nomi[0], s), flush=True)

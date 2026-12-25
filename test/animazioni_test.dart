@@ -5,8 +5,7 @@ import 'package:allenamenti_app/animazioni_esercizi.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
-  test('senza animazione l\'esercizio usa le foto (anche il push-up)', () {
-    expect(animazioneDi('Pushups'), isNull);
+  test('senza animazione l\'esercizio usa le foto ', () {
     expect(animazioneDi('Incline_Push-Up'), isNull);
   });
 
@@ -61,8 +60,19 @@ void main() {
     for (final MapEntry(:key, value: a) in avatarEsercizi.entries) {
       expect(animazioniEsercizi.keys, isNot(contains(key)));
       uguale(a.webp, 'webp/${a.nome}_${a.stile}.webp');
+      if (!a.gira) continue;
       uguale(a.dati, '3d/dati/${a.nome}.js');
       uguale(a.pelle, a.pelle.replaceFirst(cartellaAvatar, ''));
+    }
+  });
+
+  test('si girano in 3D solo gli esercizi a corpo libero', () {
+    final esercizi = (jsonDecode(
+      File('assets/esercizi.json').readAsStringSync(),
+    ) as List).cast<Map<String, dynamic>>();
+    for (final MapEntry(:key, value: a) in avatarEsercizi.entries) {
+      final e = esercizi.firstWhere((x) => x['id'] == key);
+      expect(a.gira, (e['attrezzi'] as List).isEmpty, reason: key);
     }
   });
 
@@ -72,6 +82,18 @@ void main() {
       'quadricipiti': 'quadriceps',
       'glutei': 'gluteal',
       'femorali': 'hamstring',
+      'spalle': 'deltoids',
+      'tricipiti': 'triceps',
+      'bicipiti': 'biceps',
+      'avambracci': 'forearm',
+      'petto': 'chest',
+      'addominali': 'abs',
+      'obliqui': 'obliques',
+      'dorsali': 'upper-back',
+      'lombari': 'lower-back',
+      'trapezi': 'trapezius',
+      'adduttori': 'adductors',
+      'polpacci': 'calves',
     };
     final esercizi = (jsonDecode(
       File('assets/esercizi.json').readAsStringSync(),
@@ -82,7 +104,7 @@ void main() {
       final righe = File('strumenti/avatar/esercizi/${a.nome}.txt')
           .readAsLinesSync();
       Set<String?> kit(String voce) => righe
-          .firstWhere((r) => r.startsWith('$voce '))
+          .firstWhere((r) => r.startsWith('$voce '), orElse: () => voce)
           .split(' ')
           .skip(1)
           .map((m) => nomi[m])

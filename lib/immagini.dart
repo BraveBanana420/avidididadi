@@ -62,7 +62,9 @@ class AnimazioneEsercizio extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final avatar = avatarEsercizi[id];
-    if (avatar != null) return AnimazioneAvatar(avatar, con3d: con3d);
+    if (avatar != null) {
+      return AnimazioneAvatar(avatar, con3d: con3d && avatar.gira);
+    }
     final webp = animazioneDi(id);
     return webp != null
         ? AnimazioneWebp(webp)

@@ -24,11 +24,15 @@ const posizioniFerme = <String>{'Runners_Stretch', 'Childs_Pose'};
 
 /// L'animazione di un esercizio fatta con il kit dell'avatar 3D (guida in
 /// strumenti/avatar/ISTRUZIONI.md): [nome] è l'esercizio nel kit, [stile] il
-/// disegno della figura. Oltre alla WebP ha i dati per girarla col dito.
+/// disegno della figura. Se [gira], oltre alla WebP ha i dati per girarla col dito.
 class AvatarEsercizio {
   final String nome;
   final String stile;
-  const AvatarEsercizio(this.nome, this.stile);
+
+  /// Se la figura si può girare in 3D: solo a corpo libero. Con attrezzi e
+  /// macchine la posizione è obbligata: niente freccia e niente dati 3D.
+  final bool gira;
+  const AvatarEsercizio(this.nome, this.stile, {this.gira = true});
 
   String get webp => '$cartellaAvatar${nome}_$stile.webp';
   String get dati => '${cartellaAvatar}3d/dati/$nome.js';
@@ -42,6 +46,27 @@ class AvatarEsercizio {
 /// Gli esercizi con l'animazione del kit: vince su [animazioniEsercizi].
 const avatarEsercizi = <String, AvatarEsercizio>{
   'Bodyweight_Squat': AvatarEsercizio('squat', 'muscoli'),
+  'Arm_Circles': AvatarEsercizio('cerchi_braccia', 'muscoli'),
+  'Crunches': AvatarEsercizio('crunch', 'muscoli'),
+  'Reverse_Crunch': AvatarEsercizio('crunch_inverso', 'muscoli'),
+  'Dead_Bug': AvatarEsercizio('dead_bug', 'muscoli'),
+  'Cat_Stretch': AvatarEsercizio('gatto', 'muscoli'),
+  'Mountain_Climbers': AvatarEsercizio('mountain_climber', 'muscoli'),
+  'Pushups': AvatarEsercizio('piegamenti', 'muscoli'),
+  'Push-Up_Wide': AvatarEsercizio('piegamenti_larghi', 'muscoli'),
+  'Push-Ups_-_Close_Triceps_Position': AvatarEsercizio(
+    'piegamenti_stretti',
+    'muscoli',
+  ),
+  'Plank': AvatarEsercizio('plank', 'muscoli'),
+  'Butt_Lift_Bridge': AvatarEsercizio('ponte_glutei', 'muscoli'),
+  'Single_Leg_Glute_Bridge': AvatarEsercizio('ponte_una_gamba', 'muscoli'),
+  'Hip_Circles_prone': AvatarEsercizio('rotazione_anca', 'muscoli'),
+  'Russian_Twist': AvatarEsercizio('russian_twist_corpo', 'muscoli'),
+  'Flutter_Kicks': AvatarEsercizio('sforbiciate', 'muscoli'),
+  'Glute_Kickback': AvatarEsercizio('slanci_glutei', 'muscoli'),
+  'Freehand_Jump_Squat': AvatarEsercizio('squat_jump', 'muscoli'),
+  'Superman': AvatarEsercizio('superman', 'muscoli'),
 };
 
 /// Cartella delle animazioni del kit negli asset dell'app.

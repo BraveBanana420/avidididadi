@@ -3491,7 +3491,12 @@ class _AnteprimaEsercizio extends StatelessWidget {
             content: SizedBox(
               width: double.maxFinite,
               child: girata(
-                AnimazioneEsercizio(id: e.id, immagini: e.immagini),
+                AnimazioneEsercizio(
+                  id: e.id,
+                  immagini: e.immagini,
+                  // Specchiata, il dito girerebbe la figura al contrario.
+                  con3d: !specchio,
+                ),
               ),
             ),
             actions: [

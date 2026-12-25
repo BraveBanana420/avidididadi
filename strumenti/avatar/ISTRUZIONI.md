@@ -14,7 +14,7 @@ Linux, macOS o WSL con `gcc`, Python 3, Pillow e numpy (`pip install pillow nump
     python3 genera.py --prova squat    # foglio PNG con 8 fotogrammi, veloce
     python3 genera.py --verifica       # controlla le collisioni di tutti gli esercizi
 
-Formato: 960x480 (2:1), 25 fotogrammi al secondo. Dimensioni e qualità si cambiano in cima a `genera.py`.
+Formato: 800x400 (2:1, disegnate a 960x480 e ridotte), 25 fotogrammi al secondo. Dimensioni e qualità si cambiano in cima a `genera.py`.
 
 ## metodo per un esercizio nuovo (per Claude Code)
 1. Copia in `esercizi/` il file più simile e cambia nome.
@@ -46,6 +46,8 @@ Impostazioni generali, prima della prima posa:
   - `scatola` centro x y z, mezze misure x y z, inclinazione in gradi (positiva = la parte alta va indietro); `tubo` da x y z, a x y z, raggio (corto e largo = un disco); `cavo` da x y z nel legame, a x y z nel mondo, raggio
   - colori: `ferro` (se manca), `nero`, `rosso`, `imbottito`, `legno`
   - i pezzi non entrano in `--verifica`: controlla a occhio che non attraversino la figura
+
+Salti e movimenti esplosivi: le molle e lo smussamento falsano la gravita'. Usa `elastico 0`, `morbido 0.015` e una posa ogni 0,04 s, con il bacino in volo su una parabola (`y = y0 + v t - 4,9 t^2`) e i piedi che lo seguono (vedi `squat_jump.txt`).
 
 Pose: `tempo 1.3` apre una posa. `tempo 0.85 scatto` rende esplosivo il movimento che parte da quella posa.
 
@@ -132,7 +134,7 @@ Per misurare: `TRACCIA=1 ./figura esercizi/NOME.txt verifica` stampa a ogni foto
 
 ## Vista 3D da girare col dito
 
-La freccia circolare sull'animazione apre la stessa figura in 3D vero (WebGL2, nessuna libreria): l'esercizio continua, il dito la gira, e resta ferma dove la lasci. Orizzontale = giro completo, verticale = altezza della camera.
+Solo per gli esercizi a corpo libero: con attrezzi e macchine (`pezzo`, `attrezzo`) `genera.py` non prepara il 3D, perche' la posizione e' obbligata. La freccia circolare sull'animazione apre la stessa figura in 3D vero (WebGL2, nessuna libreria): l'esercizio continua, il dito la gira, e resta ferma dove la lasci. Orizzontale = giro completo, verticale = altezza della camera.
 
 `genera.py` prepara tutto insieme alle WebP. In `3d/`:
 - `avatar3d.js` il visore, `avatar3d.html` la pagina per la WebView dell'app
