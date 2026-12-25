@@ -1,6 +1,7 @@
-# piegamenti sulle braccia (push-up): discesa controllata, spinta piu' veloce, un respiro in alto
-muscoli petto tricipiti
-muscoli_secondari spalle addominali
+# piegamenti sulle braccia
+# stessi muscoli della scheda (Pushups)
+muscoli petto
+muscoli_secondari spalle tricipiti
 durata 3.0
 vivo 0.5
 camera_yaw 58

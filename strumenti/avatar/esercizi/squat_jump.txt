@@ -1,0 +1,56 @@
+# squat jump: spinta esplosiva e atterraggio morbido
+# stessi muscoli della scheda (Freehand_Jump_Squat)
+muscoli quadricipiti
+muscoli_secondari polpacci glutei femorali
+durata 2.0
+camera_yaw 42
+camera_centro 0 1.02 0
+zoom 0.86
+piedi_yaw 14
+ginocchia 0.46 0 1
+tempo 0
+bacino 0 0.60 -0.23
+bacino_pitch 32
+schiena 8
+testa -24
+mani_arco 0.37 -8 0.50
+gomiti 0.5 0 -1
+piedi 0.17 0.09 0
+piedi_pitch 0
+respiro 1
+tempo 0.30
+bacino 0 0.93 0
+bacino_pitch 6
+schiena 0
+testa -4
+mani_arco 0.34 32 0.52
+piedi 0.17 0.135 0.01
+piedi_pitch 22
+respiro 0.4
+tempo 0.62
+bacino 0 1.20 0.02
+bacino_pitch 0
+schiena -4
+testa -4
+mani_arco 0.34 66 0.53
+piedi 0.16 0.355 -0.01
+piedi_pitch 48
+respiro 0.2
+tempo 0.94
+bacino 0 0.93 -0.02
+bacino_pitch 9
+schiena 1
+testa -6
+mani_arco 0.34 42 0.52
+piedi 0.17 0.14 0.01
+piedi_pitch 22
+respiro 0.4
+tempo 1.30
+bacino 0 0.62 -0.22
+bacino_pitch 31
+schiena 8
+testa -23
+mani_arco 0.37 -4 0.50
+piedi 0.17 0.09 0
+piedi_pitch 0
+respiro 0.8

@@ -1,0 +1,54 @@
+# slanci posteriori a quattro zampe, ginocchio a 90 gradi
+# stessi muscoli della scheda (Glute_Kickback)
+muscoli glutei
+muscoli_secondari femorali
+durata 2.8
+camera_yaw 112
+camera_altezza 12
+camera_centro 0 0.42 0.02
+zoom 1.4
+gomiti 0.4 0 -1
+mani_mondo 0.19 0.045 0.50
+palmo 0 -1 0
+piedi_sx -0.10 0.178 -0.43
+piedi_pitch_sx 92
+ginocchia_sx 0 -1 0.4
+tempo 0
+bacino 0 0.506 0
+bacino_pitch 82
+bacino_roll 0
+schiena 2
+testa -18
+anca_dx 80 0 99
+piedi_pitch_dx 72
+respiro 0.8
+tempo 0.5
+bacino -0.02 0.507 0.006
+bacino_pitch 83
+bacino_roll 1
+schiena 1
+testa -19
+anca_dx 40 0 95
+piedi_pitch_dx 40
+respiro 0.4
+tempo 0.95
+bacino -0.03 0.508 0.010
+bacino_pitch 85
+bacino_roll 2
+schiena -2
+testa -20
+anca_dx 0 0 92
+piedi_pitch_dx 10
+respiro 0
+tempo 1.35
+anca_dx -3 0 92
+bacino -0.03 0.508 0.010
+tempo 2.0
+bacino -0.018 0.507 0.005
+bacino_pitch 83
+bacino_roll 1
+schiena 1
+testa -18
+anca_dx 42 0 95
+piedi_pitch_dx 42
+respiro 0.5

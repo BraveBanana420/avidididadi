@@ -1,7 +1,7 @@
-# rotazione dell'anca a quattro zampe: il ginocchio disegna un cerchio attorno all'anca
-# parte da sotto, va indietro, sale di lato, viene avanti e torna sotto, senza mai fermarsi
+# circonduzioni dell'anca a quattro zampe
+# stessi muscoli della scheda (Hip_Circles_prone)
 muscoli glutei
-muscoli_secondari adduttori quadricipiti obliqui lombari
+muscoli_secondari adduttori
 durata 4.0
 camera_yaw 122
 camera_altezza 14

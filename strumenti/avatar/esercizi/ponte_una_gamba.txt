@@ -1,0 +1,59 @@
+# ponte glutei su una gamba: lavora la destra
+# stessi muscoli della scheda (Single_Leg_Glute_Bridge)
+muscoli glutei
+muscoli_secondari femorali
+durata 3.4
+vivo 0.4
+camera_yaw 60
+camera_altezza 14
+zoom 1.35
+camera_centro 0 0.3 0.0
+ginocchia 0.05 1 0.25
+gomiti 1 0.1 0
+palmo 0 -1 0
+piedi_yaw 4
+mani_mondo 0.30 0.045 0.04
+piedi_dx 0.10 0.09 0.40
+piedi_pitch_sx 20
+tempo 0
+bacino 0 0.125 0
+bacino_pitch -90
+schiena 0
+testa 4
+respiro 0.8
+anca_sx 48 0 6
+tempo 0.55
+bacino 0.006 0.255 -0.020
+bacino_pitch -104
+schiena 1
+testa 22
+respiro 0.3
+anca_sx 24 0 5
+tempo 1.0
+bacino 0.010 0.372 -0.062
+bacino_pitch -117
+schiena 1
+testa 40
+respiro 0
+anca_sx 4 0 4
+tempo 1.8
+bacino 0.010 0.379 -0.064
+bacino_pitch -118
+schiena 0
+testa 41
+respiro 0.2
+anca_sx 3 0 4
+tempo 2.5
+bacino 0.006 0.245 -0.018
+bacino_pitch -103
+schiena 1
+testa 21
+respiro 0.6
+anca_sx 26 0 5
+tempo 3.1
+bacino 0 0.125 0
+bacino_pitch -90
+schiena 0
+testa 4
+respiro 0.9
+anca_sx 48 0 6

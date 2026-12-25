@@ -41,6 +41,12 @@ Impostazioni generali, prima della prima posa:
 - `giro mani_arco 360` per i movimenti circolari: a ogni ciclo l'angolo aumenta di 360 e il loop non torna indietro. Scrivi gli angoli in ordine crescente (0, 90, 178, 222...). Vale anche `giro mani_arco_dx 360` o `giro bacino_yaw 360`; con -360 gira al contrario
 - `morbido 0.10` quanto si smussano partenze e arresti, in secondi: 0 secco, 0.15 molto dolce (riduce un po' l'ampiezza dei gesti veloci)
 
+- `pezzo LEGAME FORMA misure COLORE` costruisce attrezzi e macchine, un pezzo per riga (vedi `leg_press.txt`, `lat_machine_larga.txt`, `panca_piana.txt`):
+  - legame: `fermo` (coordinate del mondo), oppure segue il corpo: `mani` (punto medio delle prese, assi del mondo), `mano_dx` `mano_sx` (x = asse della presa, z = dita), `stinchi` (origine tra le caviglie, y verso le ginocchia, z davanti), `piedi` (y verso l'alto dalla suola, z = punta)
+  - `scatola` centro x y z, mezze misure x y z, inclinazione in gradi (positiva = la parte alta va indietro); `tubo` da x y z, a x y z, raggio (corto e largo = un disco); `cavo` da x y z nel legame, a x y z nel mondo, raggio
+  - colori: `ferro` (se manca), `nero`, `rosso`, `imbottito`, `legno`
+  - i pezzi non entrano in `--verifica`: controlla a occhio che non attraversino la figura
+
 Pose: `tempo 1.3` apre una posa. `tempo 0.85 scatto` rende esplosivo il movimento che parte da quella posa.
 
 | parametro | valori | note |

@@ -1,0 +1,49 @@
+# allungamento del gatto: la schiena si incurva verso l'alto
+# stessi muscoli della scheda (Cat_Stretch)
+muscoli lombari
+muscoli_secondari dorsali trapezi
+durata 5
+camera_yaw 112
+camera_altezza 12
+camera_centro 0 0.42 0.02
+zoom 1.4
+gomiti 0.4 0 -1
+mani_mondo 0.19 0.045 0.50
+palmo 0 -1 0
+piedi 0.10 0.178 -0.43
+piedi_pitch 92
+ginocchia 0 -1 0.4
+tempo 0
+bacino 0 0.506 0
+bacino_pitch 86
+schiena -8
+testa -14
+respiro 1
+scapole 0 -0.01
+tempo 1.0
+bacino 0 0.515 0.01
+bacino_pitch 74
+schiena 20
+testa 8
+respiro 0.4
+scapole 0 0.02
+tempo 1.8
+bacino 0 0.520 0.025
+bacino_pitch 62
+schiena 44
+testa 28
+respiro 0
+scapole 0.01 0.045
+tempo 3.1
+bacino 0 0.521 0.026
+bacino_pitch 61
+schiena 46
+testa 30
+respiro 0.2
+tempo 4.1
+bacino 0 0.512 0.01
+bacino_pitch 76
+schiena 16
+testa 6
+respiro 0.7
+scapole 0 0.015

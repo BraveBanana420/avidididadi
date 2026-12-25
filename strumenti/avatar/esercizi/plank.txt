@@ -1,0 +1,29 @@
+# plank sugli avambracci: fermo, si muove solo il respiro
+# stessi muscoli della scheda (Plank)
+muscoli addominali obliqui
+durata 4
+vivo 0.5
+camera_yaw 66
+camera_altezza 10
+camera_centro 0 0.25 -0.5
+zoom 1.45
+gomiti 0.05 -1 -0.2
+mani_mondo 0.17 0.045 0.27
+palmo 0 -1 0
+piedi 0.09 0.19 -1.325
+piedi_pitch 76
+ginocchia 0 -1 0.1
+tempo 0
+bacino 0 0.300 -0.487
+bacino_pitch 83
+schiena 1
+testa -24
+respiro 0
+scapole 0 0.01
+tempo 2
+bacino 0 0.306 -0.486
+bacino_pitch 82
+schiena 2
+testa -23
+respiro 1
+scapole 0 0.016

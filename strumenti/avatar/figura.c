@@ -9,10 +9,16 @@ static const char*NM[NP]={"bacino","bacino_pitch","bacino_yaw","bacino_roll","sc
 static const int LAT[NP]={0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,0,0,1};
 static const int MIR[NP]={0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,1,1,0,0,0,0,1,0,1,0,0,0};
 typedef struct{float t,e;float v[NP][2][3];}Key;static Key K[64];static int NK;static float DUR;static int HM=ARCO;static float ELAST;static float MORB;static char PROP[32]="";static int PRESA=0;static char MUS1[256],MUS2[256];static float GIRO[NP][2][3];static int FK[2]={0,0};static float CAMR=0,ZOOM=1,EQUI=0,VIVO=0;static int NCIC=1;
+// attrezzi e macchine: ogni riga 'pezzo' e' una scatola, un tubo o un cavo, fermo oppure legato a una parte del corpo
+enum{L_FERMO,L_MANI,L_MANO_DX,L_MANO_SX,L_STINCHI,L_PIEDI};static const char*LNOME[]={"fermo","mani","mano_dx","mano_sx","stinchi","piedi"};
+typedef struct{int leg,tipo;float q[8];uint32_t col;}Pezzo;static Pezzo PZ[96];static int NPZ;
+static void pezzo(char*s){char l[24],f[24],c[24]="ferro";int n=0;if(sscanf(s,"%23s %23s%n",l,f,&n)<2)return;Pezzo z;memset(&z,0,sizeof z);z.leg=-1;for(int i=0;i<6;i++)if(!strcmp(l,LNOME[i]))z.leg=i;z.tipo=!strcmp(f,"scatola")?0:!strcmp(f,"tubo")?1:!strcmp(f,"cavo")?2:-1;
+  char*w=s+n;for(int i=0;i<8;i++){char*e;float x=strtof(w,&e);if(e==w)break;z.q[i]=x;w=e;}sscanf(w,"%23s",c);z.col=!strcmp(c,"nero")?0x33333B:!strcmp(c,"rosso")?0xDC3540:!strcmp(c,"imbottito")?0x4A4A55:!strcmp(c,"legno")?0xB08A62:0x9AA0A8;
+  if(z.leg<0||z.tipo<0||NPZ>=96){fprintf(stderr,"pezzo non valido: %s\n",s);return;}PZ[NPZ++]=z;}
 static void load(const char*fn){FILE*f=fopen(fn,"r");if(!f){fprintf(stderr,"manca %s\n",fn);exit(1);}char ln[512];Key c;memset(&c,0,sizeof c);
   c.v[BACINO][0][1]=.97f;c.v[CAM][0][0]=35;c.v[CAMC][0][1]=.905f;c.v[CAMA][0][0]=6;for(int s=0;s<2;s++){float m=s?-1:1;c.v[GOMITO][s][0]=.5f*m;c.v[GOMITO][s][2]=-1;c.v[GINOCCHIO][s][0]=.15f*m;c.v[GINOCCHIO][s][2]=1;c.v[PIEDE][s][0]=.12f*m;c.v[PIEDE][s][1]=.09f;c.v[PIEDEY][s][0]=8*m;c.v[ARCO][s][0]=.30f*m;c.v[ARCO][s][1]=6;c.v[ARCO][s][2]=.56f;}
   while(fgets(ln,512,f)){char*p=strchr(ln,'#');if(p)*p=0;char n[64];int k;if(sscanf(ln,"%63s%n",n,&k)<1)continue;p=ln+k;
-    if(!strcmp(n,"durata")){DUR=atof(p);continue;}if(!strcmp(n,"attrezzo")){sscanf(p,"%31s",PROP);continue;}if(!strcmp(n,"camera_giro")){CAMR=atof(p);continue;}if(!strcmp(n,"giro")){char w[64];float g=360;int j=1;sscanf(p,"%63s %f",w,&g);int a=0,b=2,l=strlen(w);if(l>3&&!strcmp(w+l-3,"_dx")){b=1;w[l-3]=0;}else if(l>3&&!strcmp(w+l-3,"_sx")){a=1;w[l-3]=0;}for(int i=0;i<NP;i++)if(!strcmp(w,NM[i])){if(!LAT[i]){j=0;b=1;}for(int q=a;q<b;q++)GIRO[i][q][j]=g;}continue;}if(!strcmp(n,"muscoli")||!strcmp(n,"muscoli_secondari")){strncpy(n[7]?MUS2:MUS1,p,250);continue;}if(!strcmp(n,"presa")){char w[32]="";sscanf(p,"%31s",w);PRESA=!strcmp(w,"lati");continue;}if(!strcmp(n,"zoom")){ZOOM=atof(p);continue;}if(!strcmp(n,"equilibrio")){EQUI=atof(p);continue;}if(!strcmp(n,"vivo")){VIVO=atof(p);continue;}if(!strcmp(n,"elastico")){ELAST=atof(p);continue;}if(!strcmp(n,"morbido")){MORB=atof(p);continue;}
+    if(!strcmp(n,"durata")){DUR=atof(p);continue;}if(!strcmp(n,"attrezzo")){sscanf(p,"%31s",PROP);continue;}if(!strcmp(n,"pezzo")){pezzo(p);continue;}if(!strcmp(n,"camera_giro")){CAMR=atof(p);continue;}if(!strcmp(n,"giro")){char w[64];float g=360;int j=1;sscanf(p,"%63s %f",w,&g);int a=0,b=2,l=strlen(w);if(l>3&&!strcmp(w+l-3,"_dx")){b=1;w[l-3]=0;}else if(l>3&&!strcmp(w+l-3,"_sx")){a=1;w[l-3]=0;}for(int i=0;i<NP;i++)if(!strcmp(w,NM[i])){if(!LAT[i]){j=0;b=1;}for(int q=a;q<b;q++)GIRO[i][q][j]=g;}continue;}if(!strcmp(n,"muscoli")||!strcmp(n,"muscoli_secondari")){strncpy(n[7]?MUS2:MUS1,p,250);continue;}if(!strcmp(n,"presa")){char w[32]="";sscanf(p,"%31s",w);PRESA=!strcmp(w,"lati");continue;}if(!strcmp(n,"zoom")){ZOOM=atof(p);continue;}if(!strcmp(n,"equilibrio")){EQUI=atof(p);continue;}if(!strcmp(n,"vivo")){VIVO=atof(p);continue;}if(!strcmp(n,"elastico")){ELAST=atof(p);continue;}if(!strcmp(n,"morbido")){MORB=atof(p);continue;}
     if(!strcmp(n,"tempo")){if(NK)K[NK-1]=c;c.t=atof(p);c.e=0;char w[32];if(sscanf(p,"%*f %31s",w)==1&&!strcmp(w,"scatto"))c.e=1;NK++;continue;}
     int sd=-1,L=strlen(n);if(L>3&&!strcmp(n+L-3,"_dx")){sd=0;n[L-3]=0;}else if(L>3&&!strcmp(n+L-3,"_sx")){sd=1;n[L-3]=0;}
     int id=-1;for(int i=0;i<NP;i++)if(!strcmp(n,NM[i]))id=i;if(id<0){fprintf(stderr,"parametro sconosciuto: %s\n",n);exit(1);}
@@ -179,14 +185,22 @@ static void corpo(Key*k){
   #define RH(q) RC(rotX(rotY(q,A1(TESTAY)),A1(TESTA)))
   V hu=RH(v(0,1,0)),hf=RH(v(0,0,1)),hs_=RH(v(1,0,0));V nk=add(C0,sub(mul(cu,.065f),mul(cf,.006f)));V hb=add(nk,add(mul(nrm(add(cu,mul(hu,.6f))),.084f),mul(hf,.010f)));V hc=add(hb,add(mul(hu,.098f),mul(hf,.012f)));
   JC=200;{int t0=NT;if(STILE){V q0=sub(nk,mul(cu,.01f)),q3=add(hb,add(mul(hu,.055f),mul(hf,.004f)));V q1=add(q0,mul(cu,.05f)),q2=sub(q3,mul(hu,.05f));int n=12,nc=24;for(int j=0;j<=n;j++){float t=(float)j/n,m=1-t;V p=add(add(mul(q0,m*m*m),mul(q1,3*m*m*t)),add(mul(q2,3*m*t*t),mul(q3,t*t*t)));V sx=nrm(mix(cs,hs_,t)),fx=nrm(mix(cf,hf,t));float r=mixf(.076f,.058f,ss(0,.60f,t))-.012f*ss(.7f,1,t);GU[j]=0;for(int i=0;i<nc;i++){float a=2*PI*(i+.5f)/nc;GP[j][i]=add(p,add(mul(sx,(r+.034f*gau(t,.24f))*sinf(a)),mul(fx,r*1.04f*cosf(a))));}}liscia(n,nc,P_COLLO,1);}else limb(nk,add(hb,mul(hu,.02f)),.068f,.058f,9,SK);}push();X.o=hc;X.x=hs_;X.y=hu;X.z=hf;JC=220;testa();pop();
-  PIV=v(0,0,0);V pb[2]={SK,FASCIA},pg[3]={NERO,ROSSO,NERO2};
+  Xf PR[2];PIV=v(0,0,0);V pb[2]={SK,FASCIA},pg[3]={NERO,ROSSO,NERO2};
   for(int i=0;i<2;i++){float s=i?-1:1;V fd=nrm(sub(h[i],E[i]));V pn=vv(k->v[PALMO][i]);if(len(pn)<.1f)pn=mul(cs,-s);if(HM==SFERA){float q=cosf(k->v[SFERA][i][1]*D2R*.5f);pn=add(sf[i],mul(cs,-1.4f*s*q*q*q*q));}V dv=fd;if((HM==MONDO&&k->v[PALMO][i][1]<-.7f)){dv=nrm(add(by,mul(bx,-.12f*s)));pn=v(0,-1,0);}pn=nrm(sub(pn,mul(dv,dot(pn,dv))));
     if(kb&&PRESA)pn=pl[i];else if(kb){V a=nrm(sub(bx,mul(fd,dot(bx,fd))));if(HM==TRONCO)a=nrm(sub(cs,mul(fd,dot(cs,fd))));pn=nrm(cross(a,fd));if(dot(pn,v(0,-1,0))<0)pn=mul(pn,-1);}
     PIV=add(PIV,mul(add(h[i],add(mul(dv,PRESA?.086f:.078f),mul(pn,PRESA?.032f:.026f))),.5f));
     V lato=nrm(cross(dv,pn));JC=300+i*50;arto(S[i],E[i],h[i],mul(pol[i],-1),s,ABR,19,12,pb,(HM==MONDO&&k->v[PALMO][i][1]<-.7f)?bx:lato,.17f,MBR,12,0);JC=340+i;V sg=cross(dv,mul(pn,-1));mano(h[i],dv,mul(pn,-1),s,k->v[PUGNO][i][0]);
+    PR[i]=(Xf){add(h[i],add(mul(dv,.078f),mul(pn,.026f))),nrm(cross(dv,pn)),mul(pn,-1),dv};
     V po=gp[i],dl=nrm(sub(An_[i],H[i]));V F=nrm(sub(po,mul(dl,dot(po,dl))));JC=400+i*50;
     int t0=NT;arto(H[i],Kn[i],An_[i],F,s,AGA,19,14,pg,v(0,0,0),.15f,MGA,14,1);
     JC=500+i;piede(An_[i],pd[i],pq[i],sub(Kn[i],An_[i]));}
+  if(NPZ){Xf F[6]={{{0,0,0},{1,0,0},{0,1,0},{0,0,1}},{mul(add(PR[0].o,PR[1].o),.5f),bx,v(0,1,0),by},PR[0],PR[1]};
+    {V y=nrm(sub(add(Kn[0],Kn[1]),add(An_[0],An_[1])));V x=nrm(sub(ps,mul(y,dot(ps,y))));F[4]=(Xf){mul(add(An_[0],An_[1]),.5f),x,y,cross(x,y)};V z=nrm(add(pd[0],pd[1]));y=nrm(add(pq[0],pq[1]));F[5]=(Xf){mul(add(An_[0],An_[1]),.5f),cross(y,z),y,z};}
+    float jt=JIT;JIT=0;for(int i=0;i<NPZ;i++){Pezzo*z=&PZ[i];float*q=z->q;V c=hex(z->col);push();X=F[z->leg];
+      if(z->tipo==0){tr(q[0],q[1],q[2]);pit(q[6]*D2R);box(v(0,0,0),v(q[3],q[4],q[5]),c);} // centro, mezze misure, inclinazione
+      else if(z->tipo==1)limb(v(q[0],q[1],q[2]),v(q[3],q[4],q[5]),q[6],q[6],16,c); // da, a, raggio
+      else{V a=xp(v(q[0],q[1],q[2]));X=F[0];limb(a,v(q[3],q[4],q[5]),q[6],q[6],8,c);} // dal corpo a un punto fermo
+      pop();}JIT=jt;}
   if(kb)kettlebell(PRESA?sub(PIV,mul(kd,.040f)):PIV,kd,HM==TRONCO?cs:bx);
 }
 // l'attrezzo e' un peso appeso alle mani: gravita', inerzia e un po' di attrito della presa

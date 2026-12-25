@@ -1,0 +1,55 @@
+# mountain climber: un ginocchio al petto, poi l'altro
+# stessi muscoli della scheda (Mountain_Climbers)
+muscoli quadricipiti
+muscoli_secondari petto femorali spalle
+durata 1.2
+camera_yaw 62
+camera_altezza 9
+camera_centro 0 0.40 -0.52
+zoom 1.4
+gomiti 0.75 0.2 -1
+mani_mondo 0.22 0.045 0.0
+palmo 0 -1 0
+ginocchia 0.05 -0.35 1
+tempo 0
+bacino -0.012 0.462 -0.480
+bacino_pitch 72
+schiena 4
+testa -27
+bacino_roll -1.5
+piedi_dx 0.09 0.235 -0.6
+piedi_sx -0.09 0.19 -1.335
+piedi_pitch_dx 50
+piedi_pitch_sx 72
+respiro 0
+tempo 0.3
+bacino 0 0.476 -0.482
+bacino_pitch 73
+schiena 3
+bacino_roll 0
+piedi_dx 0.09 0.25 -0.98
+piedi_sx -0.09 0.27 -0.98
+piedi_pitch_dx 66
+piedi_pitch_sx 62
+respiro 0.5
+tempo 0.6
+bacino 0.012 0.462 -0.480
+bacino_pitch 72
+schiena 4
+testa -27
+bacino_roll 1.5
+piedi_sx -0.09 0.235 -0.6
+piedi_dx 0.09 0.19 -1.335
+piedi_pitch_sx 50
+piedi_pitch_dx 72
+respiro 0
+tempo 0.8999999999999999
+bacino 0 0.476 -0.482
+bacino_pitch 73
+schiena 3
+bacino_roll 0
+piedi_sx -0.09 0.25 -0.98
+piedi_dx 0.09 0.27 -0.98
+piedi_pitch_sx 66
+piedi_pitch_dx 62
+respiro 0.5
