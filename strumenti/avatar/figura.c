@@ -212,10 +212,14 @@ static int regione(int part,int lato,float s,float a){a=fmodf(a+540,360)-180;flo
     return ID_(M_MANO,1);}
   case P_GAMBA:{a*=lato;x=fabsf(a);
     float w=180-x; // dietro
-    if(x>88){float gl=.27f+.05f*sinf(cl(w/92,0,1)*PI)-.07f*ss(60,92,w)-.05f*gau(w,10);if(s<gl)return ID_(GLUT,lato>0?1:2);}
+    if(x>88){float gl=.27f+.05f*sinf(cl(w/92,0,1)*PI)-.07f*ss(60,92,w)-.05f*gau(w,10);if(STILE==2)gl=.175f-.36f*ss(38,96,w)-.03f*gau(w,12); // nella mappa il gluteo finisce alla sua piega
+      if(s<gl)return ID_(GLUT,lato>0?1:2);}
     float lf=.86f+.055f*sinf((-a-10)*D2R*1.25f)+.02f*cosf(a*D2R*3),lb=.84f-.075f*cosf(w*D2R*2.1f);float t=ss(80,106,x);float lo=mixf(lf,lb,t); // bordo basso della coscia
     if(VEST&&s>lo&&s<lo+.028f)return ID_(ORLO,0);
-    if(s<lo){float fw=24*powf(cl(1-s/.70f,0,1),.6f);if(ang(a,82)<fw)return ID_(ORLO,1);if(a>98||a<-128)return ID_(FEMO,1);if(a<-60&&s<.55f&&STILE==2)return ID_(ADDU,8);return ID_(QUAD,8);}
+    if(s<lo){float fw=24*powf(cl(1-s/.70f,0,1),.6f);if(ang(a,82)<fw)return ID_(ORLO,1);
+      if(STILE==2){float u=cl(s/.70f,0,1),da=mixf(-42,-112,powf(u,.85f)),di=mixf(-142,-112,u*u),fe=98+36*powf(cl(1-s/.26f,0,1),.8f); // adduttori: larghi all'inguine, a punta verso l'interno del ginocchio
+        if(a>fe||a<fminf(di,-112))return ID_(FEMO,1);if(s<.70f&&a<da)return ID_(ADDU,8);return ID_(QUAD,8);}
+      if(a>98||a<-128)return ID_(FEMO,1);return ID_(QUAD,8);}
     {float q=w/96,up=1.04f+.11f*q*q,e=1.66f-.12f*ss(-70,70,a>0?w:-w)-.36f*q*q*q;if(w<96&&s>up&&s<e)return ID_(POLP,1);}
     return ID_(M_BASE,0);}
   case P_BUSTO:{

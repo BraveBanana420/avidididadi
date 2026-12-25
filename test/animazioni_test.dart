@@ -66,6 +66,36 @@ void main() {
     }
   });
 
+  test('i muscoli colorati sono quelli della scheda', () {
+    // I nomi del kit e quelli del catalogo; uno nuovo va aggiunto qui.
+    const nomi = {
+      'quadricipiti': 'quadriceps',
+      'glutei': 'gluteal',
+      'femorali': 'hamstring',
+    };
+    final esercizi = (jsonDecode(
+      File('assets/esercizi.json').readAsStringSync(),
+    ) as List).cast<Map<String, dynamic>>();
+    for (final MapEntry(:key, value: a) in avatarEsercizi.entries) {
+      if (a.stile != 'muscoli') continue;
+      final e = esercizi.firstWhere((x) => x['id'] == key);
+      final righe = File('strumenti/avatar/esercizi/${a.nome}.txt')
+          .readAsLinesSync();
+      Set<String?> kit(String voce) => righe
+          .firstWhere((r) => r.startsWith('$voce '))
+          .split(' ')
+          .skip(1)
+          .map((m) => nomi[m])
+          .toSet();
+      expect(kit('muscoli'), (e['muscoli'] as List).toSet(), reason: key);
+      expect(
+        kit('muscoli_secondari'),
+        (e['muscoli_secondari'] as List).toSet(),
+        reason: key,
+      );
+    }
+  });
+
   test('ogni animazione rispetta il suo limite di peso', () {
     // 300 KB a corpo libero, 400 KB con attrezzi o macchine (più dettagli).
     final esercizi = (jsonDecode(
