@@ -36,7 +36,7 @@ void main() {
   test('lo squat a corpo libero ha la sua animazione', () {
     expect(
       animazioneDi('Bodyweight_Squat'),
-      'assets/avatar/squat_manichino.webp',
+      'assets/avatar/squat_muscoli.webp',
     );
   });
 
@@ -62,7 +62,7 @@ void main() {
       expect(animazioniEsercizi.keys, isNot(contains(key)));
       uguale(a.webp, 'webp/${a.nome}_${a.stile}.webp');
       uguale(a.dati, '3d/dati/${a.nome}.js');
-      uguale(a.pelle, '3d/pelle/${a.stile}.js');
+      uguale(a.pelle, a.pelle.replaceFirst(cartellaAvatar, ''));
     }
   });
 

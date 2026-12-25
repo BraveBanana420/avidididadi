@@ -32,12 +32,16 @@ class AvatarEsercizio {
 
   String get webp => '$cartellaAvatar${nome}_$stile.webp';
   String get dati => '${cartellaAvatar}3d/dati/$nome.js';
-  String get pelle => '${cartellaAvatar}3d/pelle/$stile.js';
+
+  /// I colori della figura: la mappa dei muscoli è diversa per ogni esercizio.
+  String get pelle => stile == 'muscoli'
+      ? '${cartellaAvatar}3d/pelle/${nome}_muscoli.js'
+      : '${cartellaAvatar}3d/pelle/$stile.js';
 }
 
 /// Gli esercizi con l'animazione del kit: vince su [animazioniEsercizi].
 const avatarEsercizi = <String, AvatarEsercizio>{
-  'Bodyweight_Squat': AvatarEsercizio('squat', 'manichino'),
+  'Bodyweight_Squat': AvatarEsercizio('squat', 'muscoli'),
 };
 
 /// Cartella delle animazioni del kit negli asset dell'app.

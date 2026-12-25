@@ -139,7 +139,7 @@ void main() {
 
     await apri(t);
     final c = web.create.single;
-    expect(c.comandi, [paginaAvatar3d, "apri('squat','manichino')"]);
+    expect(c.comandi, [paginaAvatar3d, "apri('squat','muscoli')"]);
     expect(vista, findsOneWidget);
     expect(opacita(t), 1);
 
