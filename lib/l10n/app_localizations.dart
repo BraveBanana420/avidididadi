@@ -4771,8 +4771,8 @@ abstract class AppLocalizations {
   /// screens/backup_card.dart
   ///
   /// In it, this message translates to:
-  /// **'In una cartella che scegli tu: resta anche se disinstalli l\'app. Tiene gli ultimi {p0}.'**
-  String cartellaScegliTuResta(Object p0);
+  /// **'In una cartella che scegli tu: resta anche se disinstalli l\'app. Ogni nuovo backup sostituisce quello di prima.'**
+  String get cartellaScegliTuResta;
 
   /// screens/backup_card.dart
   ///
@@ -8417,7 +8417,7 @@ abstract class AppLocalizations {
   /// screens/privacy_screen.dart
   ///
   /// In it, this message translates to:
-  /// **'Il file di backup che crei contiene tutti i dati dell\'app, compresi dati sulla salute, foto e percorsi GPS (non la chiave API). Lo salvi dove scegli tu: tienilo in un posto sicuro e non condividerlo. Se accendi il backup automatico, l\'app scrive lo stesso file da sola nella cartella che hai scelto e tiene gli ultimi 5; le altre app che leggono quella cartella possono vederlo.'**
+  /// **'Il file di backup che crei contiene tutti i dati dell\'app, compresi dati sulla salute, foto e percorsi GPS (non la chiave API). Lo salvi dove scegli tu: tienilo in un posto sicuro e non condividerlo. Se accendi il backup automatico, l\'app scrive lo stesso file da sola nella cartella che hai scelto al posto di quello di prima; le altre app che leggono quella cartella possono vederlo.'**
   String get fileBackupCreiContiene;
 
   /// screens/privacy_screen.dart

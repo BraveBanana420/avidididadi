@@ -635,10 +635,11 @@ class MainActivity : FlutterFragmentActivity() {
                         suiFile(result) {
                             val doc = DocumentsContract.createDocument(
                                 contentResolver, cartellaDi(albero), "application/gzip", nome,
-                            ) ?: return@suiFile false
+                            ) ?: return@suiFile null
                             contentResolver.openOutputStream(doc)?.use { it.write(dati) }
-                                ?: return@suiFile false
-                            true
+                                ?: return@suiFile null
+                            // L'id del file nuovo: l'app cancella solo gli altri.
+                            DocumentsContract.getDocumentId(doc)
                         }
                     }
                     "fileInCartella" -> {

@@ -2855,9 +2855,8 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
-  String cartellaScegliTuResta(Object p0) {
-    return 'In a folder you choose: it stays even if you uninstall the app. Keeps the last $p0.';
-  }
+  String get cartellaScegliTuResta =>
+      'In a folder you choose: it stays even if you uninstall the app. Each new backup replaces the previous one.';
 
   @override
   String get ogniGiorno => 'Every day';
@@ -5062,7 +5061,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fileBackupCreiContiene =>
-      'The backup file you create contains all the app data, including health data, photos and GPS routes (not the API key). You save it where you choose: keep it somewhere safe and don\'t share it. If you turn on automatic backup, the app writes the same file by itself in the folder you chose and keeps the last 5; other apps that read that folder can see it.';
+      'The backup file you create contains all the app data, including health data, photos and GPS routes (not the API key). You save it where you choose: keep it somewhere safe and don\'t share it. If you turn on automatic backup, the app writes the same file by itself in the folder you chose in place of the previous one; other apps that read that folder can see it.';
 
   @override
   String get permessiTelefono => 'Phone permissions';
