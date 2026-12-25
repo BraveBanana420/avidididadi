@@ -8,7 +8,7 @@ enum{BACINO,BPITCH,BYAW,BROLL,SCHIENA,TORSIONE,LATERALE,TESTA,TESTAY,MONDO,TRONC
 static const char*NM[NP]={"bacino","bacino_pitch","bacino_yaw","bacino_roll","schiena","torsione","laterale","testa","testa_yaw","mani_mondo","mani_tronco","mani_arco","gomiti","piedi","piedi_pitch","piedi_yaw","ginocchia","pugno","camera_yaw","camera_centro","camera_altezza","palmo","anca","mani_sfera","respiro","scapole","cerchio","mobile","mobile_giro"};
 static const int LAT[NP]={0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,0,0,1,0,0};
 static const int MIR[NP]={0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,1,1,0,0,0,0,1,0,1,0,0,0,0,0};
-typedef struct{float t,e;float v[NP][2][3];}Key;static Key K[64];static int NK;static float DUR;static int HM=ARCO;static float ELAST;static float MORB;static char PROP[32]="";static int PRESA=0;static char MUS1[256],MUS2[256];static float GIRO[NP][2][3];static int FK[2]={0,0};static float CAMR=0,ZOOM=1,EQUI=0,VIVO=0;static int NCIC=1;
+typedef struct{float t,e;float v[NP][2][3];}Key;static Key K[160];static int NK;static float DUR;static int HM=ARCO;static float ELAST;static float MORB;static char PROP[32]="";static int PRESA=0;static char MUS1[256],MUS2[256];static float GIRO[NP][2][3];static int FK[2]={0,0};static float CAMR=0,ZOOM=1,EQUI=0,VIVO=0;static int NCIC=1;
 // attrezzi e macchine: ogni riga 'pezzo' e' una scatola, un tubo o un cavo, fermo oppure legato a una parte del corpo
 enum{L_FERMO,L_MANI,L_MANO_DX,L_MANO_SX,L_STINCHI,L_PIEDI,L_BUSTO,L_MOBILE,L_GIN_DX,L_GIN_SX,L_CAV_DX,NL};static const char*LNOME[]={"fermo","mani","mano_dx","mano_sx","stinchi","piedi","busto","mobile","ginocchio_dx","ginocchio_sx","caviglia_dx"};
 typedef struct{int leg,tipo;float q[8];uint32_t col;}Pezzo;static Pezzo PZ[96];static int NPZ;
