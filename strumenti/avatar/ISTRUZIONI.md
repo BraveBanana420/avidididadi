@@ -48,8 +48,9 @@ Impostazioni generali, prima della prima posa:
   - `--verifica` controlla solo i pezzi che si muovono (legati alle mani e `mobile`) contro gambe, busto e testa: "pezzo dentro il corpo". Quelli fermi vanno guardati a occhio
 
 - `assi_mondo 1`: gomiti e mani seguono gli assi del mondo e non il bacino che ruota (alzata turca, plank laterale)
+- `piede_gamba si` (o `_dx`, `_sx`): il piede segue lo stinco ad angolo retto invece degli assi del mondo; serve a gamba accavallata
 - `tre_d si`: prepara la vista 3D anche se ci sono dei `pezzo`, quando l'attrezzo è solo un appoggio (sedia, muro)
-- Al massimo 64 pose e 96 pezzi per esercizio
+- Al massimo 160 pose e 96 pezzi per esercizio
 - Mani su un muro: `mani_mondo` con `palmo 0 0 1` appoggia il palmo e gira le dita in su
 
 Salti e movimenti esplosivi: le molle e lo smussamento falsano la gravita'. Usa `elastico 0`, `morbido 0.015` e una posa ogni 0,04 s, con il bacino in volo su una parabola (`y = y0 + v t - 4,9 t^2`) e i piedi che lo seguono (vedi `squat_jump.txt`).
