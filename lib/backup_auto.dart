@@ -14,9 +14,6 @@ import 'l10n/lingua.dart';
 
 const _canale = MethodChannel('avidididadi/avvio');
 
-/// Quanti backup automatici tenere: i più vecchi si cancellano.
-const backupDaTenere = 5;
-
 enum FrequenzaBackup { giorno, settimana }
 
 class ImpostazioniBackup {
@@ -123,20 +120,19 @@ bool backupDovuto(ImpostazioniBackup b, DateTime ora) {
 String nomeBackup(DateTime giorno) =>
     'avidididadi_backup_${isoData(soloData(giorno))}.gz';
 
-final _nomeBackup = RegExp(r'^avidididadi_backup_\d{4}-\d{2}-\d{2}\.gz$');
+/// Anche "… (1).gz": Android chiama così il secondo backup dello stesso giorno.
+final _nomeBackup = RegExp(
+  r'^avidididadi_backup_\d{4}-\d{2}-\d{2}(?: \(\d+\))?\.gz$',
+);
 
-/// I file da cancellare (id): solo i backup dell'app, oltre i [tieni] più
-/// recenti. Gli altri file della cartella non si toccano.
-List<String> backupDaCancellare(
-  List<(String, String)> file, {
-  int tieni = backupDaTenere,
-}) {
-  final nostri = [
+/// I file da cancellare (id): i backup dell'app fatti prima di [nuovo], quello
+/// appena scritto. Se il nuovo nella cartella non c'è, non si cancella niente.
+/// Gli altri file della cartella non si toccano.
+List<String> backupDaCancellare(List<(String, String)> file, String nuovo) => [
+  if (file.any((f) => f.$1 == nuovo))
     for (final (id, nome) in file)
-      if (_nomeBackup.hasMatch(nome)) (id, nome),
-  ]..sort((a, b) => b.$2.compareTo(a.$2));
-  return [for (final (id, _) in nostri.skip(tieni)) id];
-}
+      if (id != nuovo && _nomeBackup.hasMatch(nome)) id,
+];
 
 Future<File> _file() async =>
     File('${(await getApplicationDocumentsDirectory()).path}/backup_auto.txt');
@@ -168,8 +164,11 @@ Future<(String, String)?> scegliCartellaBackup() async {
   }
 }
 
-/// Scrive il backup nella cartella e toglie i più vecchi. Restituisce le
+/// Scrive il backup nella cartella e toglie quelli di prima. Restituisce le
 /// impostazioni aggiornate (con l'orario, o con l'errore).
+///
+/// Il primo dopo l'accensione non cancella niente: su un telefono nuovo l'app è
+/// ancora vuota e nella cartella c'è il backup buono, da ripristinare.
 Future<ImpostazioniBackup> scriviBackupAuto(
   ImpostazioniBackup b,
   Uint8List dati, {
@@ -177,14 +176,15 @@ Future<ImpostazioniBackup> scriviBackupAuto(
 }) async {
   final adesso = ora ?? DateTime.now();
   try {
-    final ok = await _canale.invokeMethod<bool>('scriviInCartella', {
+    final nuovo = await _canale.invokeMethod<String>('scriviInCartella', {
       'cartella': b.cartella,
       'nome': nomeBackup(adesso),
       'dati': dati,
     });
-    if (ok != true) {
+    if (nuovo == null) {
       return b.copyWith(errore: l10n.nonRiescoScrivereNella);
     }
+    if (b.ultimo == null) return b.copyWith(ultimo: adesso, errore: '');
     final elenco =
         await _canale.invokeMethod<List<Object?>>(
           'fileInCartella',
@@ -195,7 +195,7 @@ Future<ImpostazioniBackup> scriviBackupAuto(
       for (var k = 0; k + 1 < elenco.length; k += 2)
         ('${elenco[k]}', '${elenco[k + 1]}'),
     ];
-    for (final id in backupDaCancellare(file)) {
+    for (final id in backupDaCancellare(file, nuovo)) {
       await _canale.invokeMethod('cancellaInCartella', {
         'cartella': b.cartella,
         'id': id,

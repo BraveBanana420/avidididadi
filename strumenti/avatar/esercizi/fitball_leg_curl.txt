@@ -1,0 +1,126 @@
+# leg curl con fitball, bacino sollevato
+# stessi muscoli della scheda (Ball_Leg_Curl)
+muscoli femorali
+muscoli_secondari polpacci glutei
+durata 3.0
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 68
+camera_altezza 11
+camera_centro 0 0.34 0.15
+zoom 1.25
+pezzo mobile palla 0 0 0 0.27 blu
+ginocchia 0.05 1 0.1
+mani_mondo 0.34 0.045 0.02
+palmo 0 -1 0
+gomiti 1 0.1 0
+pugno 0
+tempo 0.000
+bacino 0 0.3550 -0.0750
+bacino_pitch -114.00
+schiena 1
+testa 36.00
+piedi 0.10 0.6150 0.7650
+piedi_pitch -62.00
+mobile 0 0.27 0.7850
+respiro 1.00
+tempo 0.190
+bacino 0 0.3597 -0.0729
+bacino_pitch -114.62
+schiena 1
+testa 36.62
+piedi 0.10 0.6134 0.7312
+piedi_pitch -58.46
+mobile 0 0.27 0.7512
+respiro 0.90
+tempo 0.380
+bacino 0 0.3708 -0.0680
+bacino_pitch -116.11
+schiena 1
+testa 38.11
+piedi 0.10 0.6097 0.6506
+piedi_pitch -50.03
+mobile 0 0.27 0.6706
+respiro 0.65
+tempo 0.570
+bacino 0 0.3842 -0.0620
+bacino_pitch -117.89
+schiena 1
+testa 39.89
+piedi 0.10 0.6053 0.5544
+piedi_pitch -39.97
+mobile 0 0.27 0.5744
+respiro 0.35
+tempo 0.760
+bacino 0 0.3953 -0.0571
+bacino_pitch -119.38
+schiena 1
+testa 41.38
+piedi 0.10 0.6016 0.4738
+piedi_pitch -31.54
+mobile 0 0.27 0.4938
+respiro 0.10
+tempo 0.950
+bacino 0 0.4000 -0.0550
+bacino_pitch -120.00
+schiena 1
+testa 42.00
+piedi 0.10 0.6000 0.4400
+piedi_pitch -28.00
+mobile 0 0.27 0.4600
+respiro 0.00
+tempo 1.150
+bacino 0 0.4000 -0.0550
+bacino_pitch -120.00
+schiena 1
+testa 42.00
+piedi 0.10 0.6000 0.4400
+piedi_pitch -28.00
+mobile 0 0.27 0.4600
+respiro 0.00
+tempo 1.400
+bacino 0 0.3953 -0.0571
+bacino_pitch -119.38
+schiena 1
+testa 41.38
+piedi 0.10 0.6016 0.4738
+piedi_pitch -31.54
+mobile 0 0.27 0.4938
+respiro 0.10
+tempo 1.650
+bacino 0 0.3842 -0.0620
+bacino_pitch -117.89
+schiena 1
+testa 39.89
+piedi 0.10 0.6053 0.5544
+piedi_pitch -39.97
+mobile 0 0.27 0.5744
+respiro 0.35
+tempo 1.900
+bacino 0 0.3708 -0.0680
+bacino_pitch -116.11
+schiena 1
+testa 38.11
+piedi 0.10 0.6097 0.6506
+piedi_pitch -50.03
+mobile 0 0.27 0.6706
+respiro 0.65
+tempo 2.150
+bacino 0 0.3597 -0.0729
+bacino_pitch -114.62
+schiena 1
+testa 36.62
+piedi 0.10 0.6134 0.7312
+piedi_pitch -58.46
+mobile 0 0.27 0.7512
+respiro 0.90
+tempo 2.400
+bacino 0 0.3550 -0.0750
+bacino_pitch -114.00
+schiena 1
+testa 36.00
+piedi 0.10 0.6150 0.7650
+piedi_pitch -62.00
+mobile 0 0.27 0.7850
+respiro 1.00

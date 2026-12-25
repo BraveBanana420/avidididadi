@@ -1,0 +1,59 @@
+# bicycle crunch: gomito verso il ginocchio opposto
+# stessi muscoli della scheda (Air_Bike)
+muscoli addominali obliqui
+durata 2.4
+camera_yaw 58
+camera_altezza 16
+camera_centro 0 0.30 0.10
+zoom 1.25
+gomiti 1 0.25 -0.35
+mani_tronco 0.125 0.20 0.0
+piedi_pitch 40
+tempo 0
+bacino 0 0.123 0
+bacino_pitch -93
+schiena 34
+torsione 30
+testa 12
+anca_dx 14 0 8
+anca_sx 108 0 112
+respiro 0
+bacino_roll -2
+tempo 0.22
+torsione 29
+anca_dx 15 0 10
+anca_sx 107 0 112
+bacino 0 0.123 0
+tempo 0.6
+bacino 0 0.122 0
+bacino_pitch -92
+schiena 31
+torsione 0
+anca_dx 66 0 82
+anca_sx 60 0 66
+respiro 0.7
+bacino_roll 0
+tempo 1.2
+bacino 0 0.123 0
+bacino_pitch -93
+schiena 34
+torsione -30
+testa 12
+anca_sx 14 0 8
+anca_dx 108 0 112
+respiro 0
+bacino_roll 2
+tempo 1.42
+torsione -29
+anca_sx 15 0 10
+anca_dx 107 0 112
+bacino 0 0.123 0
+tempo 1.7999999999999998
+bacino 0 0.122 0
+bacino_pitch -92
+schiena 31
+torsione 0
+anca_sx 66 0 82
+anca_dx 60 0 66
+respiro 0.7
+bacino_roll 0

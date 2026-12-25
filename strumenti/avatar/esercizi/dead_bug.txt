@@ -1,0 +1,77 @@
+# dead bug: braccio e gamba opposti si allungano
+# stessi muscoli della scheda (Dead_Bug)
+muscoli addominali obliqui
+durata 5.2
+camera_yaw 66
+camera_altezza 14
+camera_centro 0 0.36 -0.05
+zoom 1.12
+gomiti 1 -0.2 0
+tempo 0
+bacino 0 0.12 0
+bacino_pitch -90
+schiena 2
+testa 6
+mani_mondo_dx 0.18 0.665 -0.46
+mani_mondo_sx -0.18 0.665 -0.46
+anca_dx 90 0 90
+anca_sx 90 0 90
+respiro 1
+tempo 0.6
+mani_mondo_dx 0.19 0.52 -0.84
+mani_mondo_sx -0.18 0.665 -0.46
+anca_dx 91 0 91
+anca_sx 48 0 48
+respiro 0.5
+tempo 1.1
+bacino 0 0.12 0.004
+mani_mondo_dx 0.2 0.2 -0.99
+mani_mondo_sx -0.18 0.665 -0.46
+anca_dx 92 0 92
+anca_sx 12 0 6
+respiro 0
+tempo 1.35
+mani_mondo_dx 0.2 0.19 -0.99
+mani_mondo_sx -0.18 0.665 -0.46
+anca_dx 92 0 92
+anca_sx 11 0 5
+tempo 2.0
+mani_mondo_dx 0.19 0.52 -0.84
+mani_mondo_sx -0.18 0.665 -0.46
+anca_dx 91 0 91
+anca_sx 50 0 52
+respiro 0.6
+tempo 2.6
+bacino 0 0.12 0
+bacino_pitch -90
+schiena 2
+testa 6
+mani_mondo_sx -0.18 0.665 -0.46
+mani_mondo_dx 0.18 0.665 -0.46
+anca_sx 90 0 90
+anca_dx 90 0 90
+respiro 1
+tempo 3.2
+mani_mondo_sx -0.19 0.52 -0.84
+mani_mondo_dx 0.18 0.665 -0.46
+anca_sx 91 0 91
+anca_dx 48 0 48
+respiro 0.5
+tempo 3.7
+bacino 0 0.12 0.004
+mani_mondo_sx -0.2 0.2 -0.99
+mani_mondo_dx 0.18 0.665 -0.46
+anca_sx 92 0 92
+anca_dx 12 0 6
+respiro 0
+tempo 3.95
+mani_mondo_sx -0.2 0.19 -0.99
+mani_mondo_dx 0.18 0.665 -0.46
+anca_sx 92 0 92
+anca_dx 11 0 5
+tempo 4.6
+mani_mondo_sx -0.19 0.52 -0.84
+mani_mondo_dx 0.18 0.665 -0.46
+anca_sx 91 0 91
+anca_dx 50 0 52
+respiro 0.6

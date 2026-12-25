@@ -1,0 +1,70 @@
+# plank laterale sul lato destro: sale, tiene, scende
+# stessi muscoli della scheda (Side_Bridge)
+muscoli addominali obliqui
+muscoli_secondari spalle
+durata 5.2
+assi_mondo 1
+camera_yaw 14
+camera_altezza 9
+camera_centro 0 0.40 0
+zoom 1.35
+mani_mondo_dx 0.52 0.045 0.24
+palmo_dx 0 -1 0
+gomiti_dx 0 -1 -0.3
+gomiti_sx 0.2 0.6 -1
+pugno_sx 0.3
+piedi_pitch 5
+tempo 0
+bacino 0.0203 0.32 0
+bacino_roll -68
+anca_dx 0 -11.55 2
+anca_sx 0 5.84 2
+laterale 10
+testa -2
+mani_mondo_sx -0.02 0.510 0.05
+respiro 0.8
+tempo 0.9
+bacino 0.0151 0.375 0
+bacino_roll -72
+anca_dx 0 -3.99 2
+anca_sx 0 -2.13 2
+laterale 1
+testa -2
+mani_mondo_sx -0.02 0.565 0.05
+respiro 0.2
+tempo 1.4
+bacino 0.0128 0.387 0
+bacino_roll -72.5
+anca_dx 0 -2.69 2
+anca_sx 0 -3.49 2
+laterale 0
+testa -2
+mani_mondo_sx -0.02 0.577 0.05
+respiro 0.1
+tempo 2.8
+bacino 0.0121 0.391 0
+bacino_roll -72.7
+anca_dx 0 -2.23 2
+anca_sx 0 -3.98 2
+laterale 0.5
+testa -2
+mani_mondo_sx -0.02 0.581 0.05
+respiro 0.9
+tempo 4.1
+bacino 0.0131 0.386 0
+bacino_roll -72.5
+anca_dx 0 -2.76 2
+anca_sx 0 -3.42 2
+laterale 0
+testa -2
+mani_mondo_sx -0.02 0.576 0.05
+respiro 0.1
+tempo 4.9
+bacino 0.0191 0.335 0
+bacino_roll -69
+anca_dx 0 -9.58 2
+anca_sx 0 3.77 2
+laterale 8
+testa -2
+mani_mondo_sx -0.02 0.525 0.05
+respiro 0.6

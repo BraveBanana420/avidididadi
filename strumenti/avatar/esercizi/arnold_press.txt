@@ -1,0 +1,157 @@
+# arnold press: i polsi ruotano mentre si spinge
+# stessi muscoli della scheda (Arnold_Dumbbell_Press)
+muscoli spalle
+muscoli_secondari tricipiti
+durata 3.4
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 30
+camera_altezza 7
+camera_centro 0 1.08 0
+zoom 0.82
+piedi 0.14 0.09 0
+piedi_yaw 12
+ginocchia 0.25 0 1
+pezzo mano_dx tubo -0.065 0 0 0.065 0 0 0.014
+pezzo mano_dx tubo 0.060 0 0 0.125 0 0 0.052 nero
+pezzo mano_dx tubo -0.060 0 0 -0.125 0 0 0.052 nero
+pezzo mano_dx tubo 0.124 0 0 0.132 0 0 0.031 rosso
+pezzo mano_dx tubo -0.124 0 0 -0.132 0 0 0.031 rosso
+pezzo mano_sx tubo -0.065 0 0 0.065 0 0 0.014
+pezzo mano_sx tubo 0.060 0 0 0.125 0 0 0.052 nero
+pezzo mano_sx tubo -0.060 0 0 -0.125 0 0 0.052 nero
+pezzo mano_sx tubo 0.124 0 0 0.132 0 0 0.031 rosso
+pezzo mano_sx tubo -0.124 0 0 -0.132 0 0 0.031 rosso
+tempo 0.000
+bacino 0 0.9570 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0000 0
+mani_mondo 0.1300 1.4300 0.2300
+palmo -0.000 0 -0.500
+gomiti 0.250 -0.8 0.900
+scapole 0.0000 0
+respiro 1.00
+tempo 0.240
+bacino 0 0.9572 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0006 0
+mani_mondo 0.1882 1.4945 0.2050
+palmo -0.020 0 -0.500
+gomiti 0.479 -0.8 0.775
+scapole 0.0036 0
+respiro 0.90
+tempo 0.480
+bacino 0 0.9577 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0021 0
+mani_mondo 0.2782 1.6482 0.1374
+palmo -0.407 0 -0.291
+gomiti 0.882 -0.8 0.478
+scapole 0.0123 0
+respiro 0.65
+tempo 0.720
+bacino 0 0.9583 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0039 0
+mani_mondo 0.2663 1.8318 0.0604
+palmo -0.210 0 0.454
+gomiti 1.000 -0.8 0.270
+scapole 0.0227 0
+respiro 0.35
+tempo 0.960
+bacino 0 0.9588 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0054 0
+mani_mondo 0.2266 1.9855 0.0225
+palmo -0.000 0 0.500
+gomiti 1.000 -0.8 0.250
+scapole 0.0314 0
+respiro 0.10
+tempo 1.200
+bacino 0 0.9590 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0060 0
+mani_mondo 0.2100 2.0500 0.0100
+palmo -0.000 0 0.500
+gomiti 1.000 -0.8 0.250
+scapole 0.0350 0
+respiro 0.00
+tempo 1.400
+bacino 0 0.9590 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0060 0
+mani_mondo 0.2100 2.0500 0.0100
+palmo -0.000 0 0.500
+gomiti 1.000 -0.8 0.250
+scapole 0.0350 0
+respiro 0.00
+tempo 1.680
+bacino 0 0.9588 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0054 0
+mani_mondo 0.2266 1.9855 0.0225
+palmo -0.000 0 0.500
+gomiti 1.000 -0.8 0.250
+scapole 0.0314 0
+respiro 0.10
+tempo 1.960
+bacino 0 0.9583 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0039 0
+mani_mondo 0.2663 1.8318 0.0604
+palmo -0.210 0 0.454
+gomiti 1.000 -0.8 0.270
+scapole 0.0227 0
+respiro 0.35
+tempo 2.240
+bacino 0 0.9577 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0021 0
+mani_mondo 0.2782 1.6482 0.1374
+palmo -0.407 0 -0.291
+gomiti 0.882 -0.8 0.478
+scapole 0.0123 0
+respiro 0.65
+tempo 2.520
+bacino 0 0.9572 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0006 0
+mani_mondo 0.1882 1.4945 0.2050
+palmo -0.020 0 -0.500
+gomiti 0.479 -0.8 0.775
+scapole 0.0036 0
+respiro 0.90
+tempo 2.800
+bacino 0 0.9570 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0000 0
+mani_mondo 0.1300 1.4300 0.2300
+palmo -0.000 0 -0.500
+gomiti 0.250 -0.8 0.900
+scapole 0.0000 0
+respiro 1.00

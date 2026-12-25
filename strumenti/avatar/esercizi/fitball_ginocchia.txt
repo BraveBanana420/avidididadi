@@ -1,0 +1,114 @@
+# ginocchia al petto con i piedi sulla fitball
+# stessi muscoli della scheda (Exercise_Ball_Pull-In)
+muscoli addominali obliqui
+durata 3.0
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 62
+camera_altezza 7
+camera_centro 0 0.5 -0.55
+zoom 1.12
+pezzo mobile palla 0 0 0 0.27 blu
+ginocchia 0.05 -1 0.6
+piedi_pitch 150
+mani_mondo 0.21 0.045 0
+palmo 0 -1 0
+gomiti 0.7 0.2 -1
+pugno 0
+tempo 0.000
+bacino 0 0.6200 -0.4700
+bacino_pitch 92.34
+schiena 0.00
+testa -24.00
+piedi 0.09 0.6300 -1.3000
+mobile 0 0.27 -1.1400
+respiro 1.00
+tempo 0.190
+bacino 0 0.6429 -0.4669
+bacino_pitch 95.03
+schiena 1.46
+testa -22.54
+piedi 0.09 0.6373 -1.2480
+mobile 0 0.27 -1.1254
+respiro 0.90
+tempo 0.380
+bacino 0 0.6974 -0.4594
+bacino_pitch 101.49
+schiena 4.93
+testa -19.07
+piedi 0.09 0.6546 -1.1240
+mobile 0 0.27 -1.0907
+respiro 0.65
+tempo 0.570
+bacino 0 0.7626 -0.4506
+bacino_pitch 109.06
+schiena 9.07
+testa -14.93
+piedi 0.09 0.6546 -0.9760
+mobile 0 0.27 -1.0078
+respiro 0.35
+tempo 0.760
+bacino 0 0.8171 -0.4431
+bacino_pitch 115.12
+schiena 12.54
+testa -11.46
+piedi 0.09 0.6373 -0.8520
+mobile 0 0.27 -0.9037
+respiro 0.10
+tempo 0.950
+bacino 0 0.8400 -0.4400
+bacino_pitch 117.55
+schiena 14.00
+testa -10.00
+piedi 0.09 0.6300 -0.8000
+mobile 0 0.27 -0.8600
+respiro 0.00
+tempo 1.150
+bacino 0 0.8400 -0.4400
+bacino_pitch 117.55
+schiena 14.00
+testa -10.00
+piedi 0.09 0.6300 -0.8000
+mobile 0 0.27 -0.8600
+respiro 0.00
+tempo 1.400
+bacino 0 0.8171 -0.4431
+bacino_pitch 115.12
+schiena 12.54
+testa -11.46
+piedi 0.09 0.6373 -0.8520
+mobile 0 0.27 -0.9037
+respiro 0.10
+tempo 1.650
+bacino 0 0.7626 -0.4506
+bacino_pitch 109.06
+schiena 9.07
+testa -14.93
+piedi 0.09 0.6546 -0.9760
+mobile 0 0.27 -1.0078
+respiro 0.35
+tempo 1.900
+bacino 0 0.6974 -0.4594
+bacino_pitch 101.49
+schiena 4.93
+testa -19.07
+piedi 0.09 0.6546 -1.1240
+mobile 0 0.27 -1.0907
+respiro 0.65
+tempo 2.150
+bacino 0 0.6429 -0.4669
+bacino_pitch 95.03
+schiena 1.46
+testa -22.54
+piedi 0.09 0.6373 -1.2480
+mobile 0 0.27 -1.1254
+respiro 0.90
+tempo 2.400
+bacino 0 0.6200 -0.4700
+bacino_pitch 92.34
+schiena 0.00
+testa -24.00
+piedi 0.09 0.6300 -1.3000
+mobile 0 0.27 -1.1400
+respiro 1.00

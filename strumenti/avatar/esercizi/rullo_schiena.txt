@@ -1,0 +1,105 @@
+# rullo sotto la parte alta della schiena, mani appoggiate sul petto verso le spalle opposte
+# stessi muscoli della scheda (Rhomboids-SMR)
+muscoli dorsali
+muscoli_secondari trapezi
+durata 4.4
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 114
+camera_altezza 24
+camera_centro 0 0.32 -0.1
+zoom 1.35
+pezzo mobile tubo -0.24 0 0 0.24 0 0 0.075 blu
+pezzo mobile tubo -0.25 0 0 0.25 0 0 0.045 nero
+pugno 0
+piedi 0.14 0.09 0.44
+ginocchia 0.05 1 0.25
+palmo 0 -1 0
+gomiti 1 0.7 0.5
+mani_tronco_dx -0.02 -0.04 0.138
+mani_tronco_sx 0.02 -0.085 0.172
+tempo 0.000
+bacino 0 0.2700 -0.0800
+bacino_pitch -93.00
+schiena 4.00
+testa 22
+mobile 0 0.075 -0.4900
+respiro 1.00
+tempo 0.380
+bacino 0 0.2721 -0.0634
+bacino_pitch -92.69
+schiena 3.79
+testa 22
+mobile 0 0.075 -0.4817
+respiro 0.90
+tempo 0.760
+bacino 0 0.2770 -0.0237
+bacino_pitch -91.94
+schiena 3.30
+testa 22
+mobile 0 0.075 -0.4618
+respiro 0.65
+tempo 1.140
+bacino 0 0.2830 0.0237
+bacino_pitch -91.06
+schiena 2.70
+testa 22
+mobile 0 0.075 -0.4382
+respiro 0.35
+tempo 1.520
+bacino 0 0.2879 0.0634
+bacino_pitch -90.31
+schiena 2.21
+testa 22
+mobile 0 0.075 -0.4183
+respiro 0.10
+tempo 1.900
+bacino 0 0.2900 0.0800
+bacino_pitch -90.00
+schiena 2.00
+testa 22
+mobile 0 0.075 -0.4100
+respiro 0.00
+tempo 2.100
+bacino 0 0.2900 0.0800
+bacino_pitch -90.00
+schiena 2.00
+testa 22
+mobile 0 0.075 -0.4100
+respiro 0.00
+tempo 2.480
+bacino 0 0.2879 0.0634
+bacino_pitch -90.31
+schiena 2.21
+testa 22
+mobile 0 0.075 -0.4183
+respiro 0.10
+tempo 2.860
+bacino 0 0.2830 0.0237
+bacino_pitch -91.06
+schiena 2.70
+testa 22
+mobile 0 0.075 -0.4382
+respiro 0.35
+tempo 3.240
+bacino 0 0.2770 -0.0237
+bacino_pitch -91.94
+schiena 3.30
+testa 22
+mobile 0 0.075 -0.4618
+respiro 0.65
+tempo 3.620
+bacino 0 0.2721 -0.0634
+bacino_pitch -92.69
+schiena 3.79
+testa 22
+mobile 0 0.075 -0.4817
+respiro 0.90
+tempo 4.000
+bacino 0 0.2700 -0.0800
+bacino_pitch -93.00
+schiena 4.00
+testa 22
+mobile 0 0.075 -0.4900
+respiro 1.00

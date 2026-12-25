@@ -53,6 +53,8 @@ dependencies:
   http: ^1.6.0
   crypto: ^3.0.8
   workmanager: ^0.10.10
+  # Solo per la vista 3D degli esercizi: apre una pagina dentro l'app.
+  webview_flutter: ^4.14.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -63,6 +65,7 @@ dev_dependencies:
   # package. See that file for information about deactivating specific lint
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
+  webview_flutter_platform_interface: ^2.15.1
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -81,6 +84,12 @@ flutter:
     - assets/esercizi.json
     # Animazioni WebP degli esercizi (vedi lib/animazioni_esercizi.dart).
     - assets/exercises/animated/
+    # Animazioni del kit dell'avatar (strumenti/avatar) e la loro vista 3D,
+    # tutta dentro l'app (lib/animazione_avatar.dart).
+    - assets/avatar/
+    - assets/avatar/3d/
+    - assets/avatar/3d/dati/
+    - assets/avatar/3d/pelle/
     # L'icona dell'app, per l'animazione all'avvio (lib/intro_avvio.dart).
     - assets/immagini/icona.png
 

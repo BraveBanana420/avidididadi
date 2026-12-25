@@ -1,0 +1,47 @@
+# crunch: si staccano solo le spalle
+# stessi muscoli della scheda (Crunches)
+muscoli addominali obliqui
+durata 2.8
+camera_yaw 66
+camera_altezza 14
+zoom 1.35
+camera_centro 0 0.3 0.0
+ginocchia 0.05 1 0.25
+gomiti 1 0.25 -0.35
+piedi_yaw 4
+piedi 0.13 0.09 0.42
+mani_tronco 0.125 0.20 0.0
+tempo 0
+bacino 0 0.12 0
+bacino_pitch -90
+schiena 2
+testa 8
+respiro 1
+tempo 0.55
+bacino 0 0.12 0
+bacino_pitch -91
+schiena 22
+testa 10
+respiro 0.4
+tempo 0.95
+bacino 0 0.121 0
+bacino_pitch -92
+schiena 38
+testa 12
+respiro 0
+tempo 1.25
+schiena 39
+testa 12
+bacino 0 0.121 0
+tempo 1.9
+bacino 0 0.12 0
+bacino_pitch -91
+schiena 20
+testa 10
+respiro 0.5
+tempo 2.5
+bacino_pitch -90
+schiena 2
+testa 8
+respiro 1
+bacino 0 0.12 0

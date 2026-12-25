@@ -1,0 +1,177 @@
+# avatar per le animazioni degli esercizi
+
+Figura 3D con i colori dell'avatar di Avidididadi, disegnata in più stili. Ogni esercizio è un file di testo con poche pose chiave: il programma calcola i movimenti intermedi e produce le WebP in loop. Il fondo è sempre chiaro, in qualsiasi tema dell'app. Non servono Blender né servizi a pagamento.
+
+## dove metterlo
+Copia questa cartella in `strumenti/avatar/`. Le WebP finiscono in `webp/` e la vista 3D in `3d/`: da lì vanno copiate negli asset dell'app. `figura` (il programma compilato) e i file `prova_*.png` non vanno nel commit.
+
+## cosa serve
+Linux, macOS o WSL con `gcc`, Python 3, Pillow e numpy (`pip install pillow numpy`).
+
+    python3 genera.py                  # tutti gli esercizi
+    python3 genera.py squat            # solo uno
+    python3 genera.py --stile manichino
+    python3 genera.py --prova squat    # foglio PNG con 8 fotogrammi, veloce
+    python3 genera.py --verifica       # controlla le collisioni di tutti gli esercizi
+
+Formato: 800x400 (2:1, disegnate a 960x480 e ridotte), 25 fotogrammi al secondo. Dimensioni e qualità si cambiano in cima a `genera.py`.
+
+## metodo per un esercizio nuovo (per Claude Code)
+1. Copia in `esercizi/` il file più simile e cambia nome.
+2. Scrivi solo le pose chiave: inizio, punto più basso o più alto, ritorno. L'ultima posa deve portare di nuovo alla prima, così il loop non scatta.
+3. Lancia `--prova` e **guarda il PNG**. Controlla: piedi e mani fermi quando sono appoggiati, niente arti che attraversano il corpo, ginocchia e gomiti piegati dal lato giusto, figura tutta dentro l'inquadratura.
+4. Lancia `--verifica`: segnala attrezzo, mani o braccia dentro il corpo, piedi fuori posto e scatti, con il secondo in cui succede.
+5. Correggi e ripeti. Genera le WebP solo quando il foglio è a posto e la verifica non segnala nulla.
+6. Non cambiare `figura.c` per sistemare un singolo esercizio: quasi sempre basta il file di testo. Se lo modifichi, rigenera e ricontrolla tutti gli esercizi.
+7. Mostra le WebP al proprietario del progetto prima di sostituire quelle dell'app.
+
+## il file di un esercizio
+Unità: metri e gradi. `x` = destra della figura, `y` = alto, `z` = davanti. Il pavimento è `y 0`. Un valore resta valido finché una posa successiva non lo cambia. Le righe che iniziano con `#` sono commenti.
+
+Impostazioni generali, prima della prima posa:
+- `durata 3.2` secondi del loop
+- `attrezzo kettlebell` mette la kettlebell tra le mani (per ora è l'unico attrezzo)
+- `presa lati`: le mani stringono la maniglia ai due lati, con i palmi che si guardano (russian twist, goblet squat). Senza, la impugnano da sopra (swing)
+- `zoom 1.35`, `camera_yaw 42` (0 = di fronte, 90 = di lato), `camera_altezza 6` (gradi), `camera_centro x y z`
+- `camera_giro 360` fa girare la camera durante il loop. Di norma non serve: la versione che gira la crea già `genera.py`
+- `vivo 1` aggiunge le piccole oscillazioni di chi sta in equilibrio (0 = nessuna)
+- `equilibrio 1` sposta il bacino in automatico per tenere il baricentro sopra i piedi. Utile in piedi, quando si muovono solo le braccia
+
+- `elastico 1` quanto le parti del corpo arrivano in ritardo e oltrepassano leggermente la posa: 0 rigido, 1 normale, 1.5 molto morbido
+- `giro mani_arco 360` per i movimenti circolari: a ogni ciclo l'angolo aumenta di 360 e il loop non torna indietro. Scrivi gli angoli in ordine crescente (0, 90, 178, 222...). Vale anche `giro mani_arco_dx 360` o `giro bacino_yaw 360`; con -360 gira al contrario
+- `morbido 0.10` quanto si smussano partenze e arresti, in secondi: 0 secco, 0.15 molto dolce (riduce un po' l'ampiezza dei gesti veloci)
+
+- `pezzo LEGAME FORMA misure COLORE` costruisce attrezzi e macchine, un pezzo per riga (vedi `leg_press.txt`, `lat_machine_larga.txt`, `panca_piana.txt`):
+  - legame: `fermo` (coordinate del mondo), oppure segue il corpo: `mani` (punto medio delle prese, assi del mondo), `mano_dx` `mano_sx` (x = asse della presa, z = dita), `stinchi` (origine tra le caviglie, y verso le ginocchia, z davanti), `piedi` (y verso l'alto dalla suola, z = punta), `ginocchio_dx` `ginocchio_sx` (y verso l'anca, z davanti), `caviglia_dx` (assi del mondo), `busto` (origine tra le spalle, y verso la testa, z davanti), `mobile` (un oggetto libero: la posizione si anima con `mobile x y z` e la rotazione con `mobile_giro gradi`)
+  - `scatola` centro x y z, mezze misure x y z, inclinazione in gradi (positiva = la parte alta va indietro); `tubo` da x y z, a x y z, raggio (corto e largo = un disco); `cavo` da x y z nel legame, a x y z nel mondo, raggio; `palla` centro x y z, raggio; `kettlebell` senza misure (pende dalla mano, si appoggia sull'avambraccio quando sta in alto); `teso` x y z, raggio: un elastico tra le due mani (legame `mano_dx`)
+  - colori: `ferro` (se manca), `nero`, `rosso`, `imbottito`, `legno`, `blu`
+  - `--verifica` controlla solo i pezzi che si muovono (legati alle mani e `mobile`) contro gambe, busto e testa: "pezzo dentro il corpo". Quelli fermi vanno guardati a occhio
+
+- `assi_mondo 1`: gomiti e mani seguono gli assi del mondo e non il bacino che ruota (alzata turca, plank laterale)
+- `piede_gamba si` (o `_dx`, `_sx`): il piede segue lo stinco ad angolo retto invece degli assi del mondo; serve a gamba accavallata
+- legame `tra_mani`: attrezzo tenuto ai due lati (disco), x = linea tra le mani, z = davanti al busto: resta sempre in tutte e due le mani
+- legame `presa` + `passaggio p x z`: attrezzo che passa di mano (0 = destra, 1 = sinistra); x e z inclinano il peso che pende. Durante il passaggio le due mani devono stare vicine
+- `tre_d si`: prepara la vista 3D anche se ci sono dei `pezzo`, quando l'attrezzo è solo un appoggio (sedia, muro)
+- Al massimo 160 pose e 96 pezzi per esercizio
+- Mani su un muro: `mani_mondo` con `palmo 0 0 1` appoggia il palmo e gira le dita in su
+
+Salti e movimenti esplosivi: le molle e lo smussamento falsano la gravita'. Usa `elastico 0`, `morbido 0.015` e una posa ogni 0,04 s, con il bacino in volo su una parabola (`y = y0 + v t - 4,9 t^2`) e i piedi che lo seguono (vedi `squat_jump.txt`).
+
+Pose: `tempo 1.3` apre una posa. `tempo 0.85 scatto` rende esplosivo il movimento che parte da quella posa.
+
+| parametro | valori | note |
+|---|---|---|
+| `bacino` | x y z | in piedi: `0 0.965 0` |
+| `bacino_pitch` `bacino_yaw` `bacino_roll` | gradi | pitch positivo = busto in avanti |
+| `schiena` | gradi | flessione del petto rispetto al bacino |
+| `respiro` | 0-1 | 1 = torace pieno. Si inspira nella fase facile, si espira nello sforzo |
+| `scapole` | su, avanti (metri) | spalle che salgono (0.02) o si chiudono in avanti; negativo = indietro |
+| `torsione` `laterale` | gradi | rotazione e inclinazione del busto |
+| `testa` `testa_yaw` | gradi | rispetto al petto; negativo = guarda in su |
+| `mani_arco` | x, angolo, distanza | 0 = braccia giù, 90 = avanti, 180 = in alto; distanza massima 0.56 |
+| `mani_sfera` | piano, alzata, distanza | per alzate e rotazioni delle braccia. Piano: 0 davanti, 90 di lato. Alzata: 0 giù, 90 orizzontale, 175 in verticale. Gomiti e palmi si orientano da soli |
+| `mani_mondo` | x y z | mani ferme nello spazio (piegamenti, plank) |
+| `mani_tronco` | x y z | mani che seguono il petto (twist, goblet) |
+| `palmo` | x y z | direzione del palmo; `0 -1 0` = mano appoggiata a terra |
+| `pugno` | 0-1 | 0 aperta, 1 chiusa |
+| `gomiti` `ginocchia` | x y z | direzione verso cui si piegano |
+| `piedi` | x y z | posizione della caviglia; piede a terra: `y 0.09` |
+| `anca_dx` `anca_sx` | flessione, abduzione, ginocchio | guida la gamba dall'anca invece che dal piede, per una gamba sollevata; 0 0 0 = gamba dritta in linea col busto. Con questo parametro `piedi` e `ginocchia` di quel lato sono ignorati e `piedi_pitch` positivo = punta tesa |
+| `cerchio_dx` `cerchio_sx` | asse, fase, ampiezza | cerchi dell'anca a quattro zampe. Asse 45 = verso fuori e in basso. Fase: 0 ginocchio sotto l'anca, 90 dietro, 180 in alto di lato, 270 davanti. Ampiezza 40 = cerchio pieno, 25 = piccolo |
+| `piedi_pitch` `piedi_yaw` | gradi | pitch positivo = punta in basso |
+
+- I valori sono per il lato destro e il sinistro viene specchiato. Per un lato solo aggiungi `_dx` o `_sx`: `piedi_dx`, `mani_mondo_sx`. Con `_sx` le `x` vanno scritte negative.
+- In un esercizio usa un solo tipo di `mani_...`: non si possono mescolare.
+- Il movimento passa in modo continuo dalle pose intermedie e si ferma solo dove la direzione si inverte. Per un gesto naturale fai partire prima il bacino e aggiungi una posa a metà strada; le braccia arrivano dopo da sole.
+- La kettlebell e le mani vengono spinte fuori da gambe e busto in automatico, ma è solo una rete di sicurezza: la spinta deforma la traiettoria e crea un'onda. `--verifica` dice di quanti cm interviene: deve restare a 0. Se è più alta, cambia le pose (mani più in alto, piedi più larghi o più bassi) finché l'arco è libero.
+- `--verifica` conta anche le cime della traiettoria dell'attrezzo in un ciclo: 2 per lo swing (davanti e dietro), 2 per il russian twist (una per passaggio). Se sono di più, il movimento ondeggia.
+- La kettlebell non è incollata alle mani: è un pendolo con gravità e inerzia, calcolato da solo a partire dal movimento delle mani. Non va animata. Per darle più slancio, fai muovere più in fretta le mani.
+- Rotazioni delle braccia: usa `mani_sfera` (vedi `rotazioni_braccia.txt`). Le braccia salgono sul piano davanti, si fermano in verticale a 175 mentre cambia il piano, poi scendono di lato. Non superare 178, altrimenti vanno dietro la testa.
+- Rotazione dell'anca (vedi `rotazione_anca.txt`): si usa solo `cerchio_dx` con `giro cerchio_dx 360`. Il ginocchio disegna un cerchio attorno all'anca, a velocità costante e senza soste; tibia e piede si orientano da soli. Le altre pose muovono appena bacino e busto, a ogni quarto di giro. Per girare al contrario: fasi 0, -90, -180, -270 e `giro cerchio_dx -360`.
+- Esercizi a quattro zampe: parti da `rotazione_anca.txt`. La gamba d'appoggio usa `piedi_sx` con `piedi_pitch_sx 92` (piede a 90 gradi, appoggiato sulla punta), quella che lavora `piedi_pitch_dx 0`.
+- La distanza massima tra bacino e caviglia è 0.88: oltre, il piede si stacca da dove dovrebbe stare.
+
+## gli stili, stesso scheletro
+- Tutti gli stili tranne `lowpoly` hanno luce morbida: ogni punto del corpo è sfumato secondo la sua inclinazione, come una superficie liscia, con ombre proprie e un leggero riflesso. I rilievi di petto, addominali e schiena sono nella funzione del busto (`gau(...)`), la luce è dove si calcola `O3[o]`.
+- `anatomico`: corpo liscio con i muscoli separati da linee sottili, vestito di nero e rosso, pelle color carne e capelli.
+- `manichino`: come sopra, ma con la pelle grigia e la testa senza capelli.
+- `muscoli`: mappa muscolare grigia. In rosso i muscoli principali dell'esercizio, in rosso scuro quelli secondari.
+- `lowpoly`: la prima versione, a triangoli.
+
+      python3 genera.py --stile manichino squat
+      python3 genera.py --stile tutti
+
+I muscoli si dichiarano in cima al file dell'esercizio:
+
+    muscoli quadricipiti glutei
+    muscoli_secondari femorali adduttori lombari
+
+Nomi validi: spalle, bicipiti, tricipiti, avambracci, petto, addominali, obliqui, dorsali, trapezi, lombari, glutei, quadricipiti, femorali, adduttori, polpacci, tibiali, collo. Se l'app ha gia' un elenco dei muscoli per esercizio, usa quello come fonte invece di inventarli.
+
+I confini dei muscoli sono nella funzione `regione` di `figura.c`, i colori nella funzione `tinta`.
+
+## aspetto
+I colori sono nella funzione `colori` di `figura.c`. Le proporzioni sono nelle tabelle `ABS_` (braccia), `AGS` (gambe), `TOS` (busto) per gli stili lisci e `ABR`, `AGA`, `TOR` per il low poly, e nella funzione `testa`. I muscoli sono in `MBR` (braccia) e `MGA` (gambe): posizione lungo l'arto, angolo, lunghezza, larghezza, rilievo e quanto si gonfiano quando l'articolazione si piega. Braccia e gambe sono una maglia unica dalla spalla al polso e dall'anca alla caviglia: non aggiungere pezzi sovrapposti alle articolazioni. Il volto resta senza lineamenti.
+
+## limiti noti
+La pelle non si schiaccia dove due parti si toccano. La verifica usa forme semplificate (capsule): il controllo a occhio del foglio di prova resta necessario. Panca, sbarra, manubri e bilanciere sono da aggiungere come attrezzi in `figura.c`, insieme alle loro collisioni.
+
+## Proporzioni
+
+Altezza della figura 1,84 m. Riferimento: mediane maschili ANSUR II, in frazione dell'altezza.
+
+| misura | riferimento | figura |
+|---|---|---|
+| altezza spalle (acromion) | 0,820 | 0,82 |
+| altezza polso, braccia lungo i fianchi | 0,483 | 0,48 |
+| altezza anca | 0,512 | 0,53 |
+| altezza ginocchio | 0,277 | 0,29 |
+
+Se si toccano `SPA`, `SPB` (posizione della spalla), `BR1`, `BR2`, `GA` (lunghezze di omero, avambraccio, coscia e gamba) o la tabella `TOS` (busto), ricontrollare con `MISURE=1 ./figura esercizi/squat.txt 960 480 25 0 manichino > /dev/null`: stampa le altezze delle articolazioni. Una spalla troppo bassa fa sembrare lunghe le braccia.
+
+## Movimento naturale
+
+Nessuna parte del corpo resta ferma, nemmeno quella che "non lavora". Riferimento: `swing.txt`. Per ogni esercizio nuovo:
+1. Il corpo e gli arti partono, si invertono e arrivano insieme. Se le braccia accompagnano le gambe (squat), metti un valore di `mani_...` in ogni posa in cui si muove il bacino, anche in quelle intermedie.
+2. Il busto accompagna: `bacino`, `schiena`, `testa`, `respiro` e `scapole` cambiano in ogni posa, anche di poco.
+3. Il peso si sposta: prima di staccare un arto il bacino va verso l'appoggio, e le parti libere bilanciano dal lato opposto.
+4. Salita e discesa non durano uguale: la discesa e' controllata, la spinta piu' veloce, con una breve pausa.
+5. Mani e piedi appoggiati restano fermi: se strisciano, il busto si sta muovendo troppo.
+
+Per misurare: `TRACCIA=1 ./figura esercizi/NOME.txt verifica` stampa a ogni fotogramma tempo e posizione (x y z) di bacino, petto, testa, spalla, gomito, mano, ginocchio destro, piede, baricentro, ginocchio sinistro.
+
+## Vista 3D da girare col dito
+
+Solo per gli esercizi a corpo libero: con attrezzi e macchine (`pezzo`, `attrezzo`) `genera.py` non prepara il 3D, perche' la posizione e' obbligata. La freccia circolare sull'animazione apre la stessa figura in 3D vero (WebGL2, nessuna libreria): l'esercizio continua, il dito la gira, e resta ferma dove la lasci. Orizzontale = giro completo, verticale = altezza della camera.
+
+`genera.py` prepara tutto insieme alle WebP. In `3d/`:
+- `avatar3d.js` il visore, `avatar3d.html` la pagina per la WebView dell'app
+- `dati/NOME.js` movimento e forma dell'esercizio (circa 250 KB), uguale per tutti gli stili
+- `pelle/STILE.js` colori (circa 40 KB): `manichino`, `anatomico`, e `NOME_muscoli` per la mappa dei muscoli di ogni esercizio
+
+I dati sono `.js` e non `.json` apposta: una WebView che apre file locali blocca `fetch`, ma carica gli script. Non convertirli.
+
+Nell'app Flutter:
+1. Le WebP restano l'immagine normale (elenchi, widget Home, inquadratura fissa). Il 3D si crea **solo al tocco della freccia** e si distrugge quando si chiude.
+2. Dipendenza: `webview_flutter`. In `pubspec.yaml` vanno elencate tutte e tre le cartelle: `assets/avatar/3d/`, `assets/avatar/3d/dati/`, `assets/avatar/3d/pelle/`.
+3. Traccia, da adattare e provare su un telefono vero:
+
+       final c = WebViewController()
+         ..setJavaScriptMode(JavaScriptMode.unrestricted)
+         ..setBackgroundColor(const Color(0xFFE8E8EB))
+         ..addJavaScriptChannel('Avatar', onMessageReceived: (m) {
+           if (m.message == 'pronto') setState(() => pronto = true);   // ora copri la WebP
+           if (m.message.startsWith('errore')) chiudi();               // resta la WebP
+         })
+         ..loadFlutterAsset('assets/avatar/3d/avatar3d.html');
+       // a pagina caricata (NavigationDelegate.onPageFinished):
+       c.runJavaScript("apri('squat','manichino')");
+
+4. Dentro una pagina che scorre, passa a `WebViewWidget` `gestureRecognizers: {Factory(() => EagerGestureRecognizer())}`, altrimenti lo scorrimento ruba il trascinamento.
+5. Tieni la WebP sotto finche' non arriva `pronto`. Se arriva `errore` (WebGL2 assente, telefoni molto vecchi) resta la WebP e la freccia si nasconde.
+6. Al primo uso mostra "Trascina per girare", che sparisce al primo tocco. Freccia almeno 44x44, etichetta "Vista 3D: gira la figura". Secondo tocco = torna all'inquadratura fissa.
+7. App in secondo piano o animazione fuori schermo: `pausa(true)`.
+
+Se si modifica la figura (`figura.c`) o un esercizio, rilancia `genera.py`: WebP e 3D escono dalla stessa fonte e restano uguali. La luce del visore e' la copia di quella in `figura.c` (dove si calcola `O3[o]`): se cambi una, cambia anche l'altra.
+
+`--senza-3d` salta questa parte. `--giro` crea in piu' una WebP con la camera che gira da sola, utile per video e social.

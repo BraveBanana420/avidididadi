@@ -1,0 +1,143 @@
+# sumo high pull: il kettlebell sale vicino al corpo, gomiti in fuori
+# stessi muscoli della scheda (Kettlebell_Sumo_High_Pull)
+muscoli trapezi
+muscoli_secondari adduttori glutei femorali quadricipiti spalle
+durata 3.0
+elastico 0.8
+morbido 0.06
+pugno 1
+pezzo mani kettlebell
+palmo 0 0 -0.5
+camera_yaw 24
+camera_altezza 7
+camera_centro 0 0.88 0
+zoom 0.92
+piedi 0.40 0.09 0
+piedi_yaw 32
+ginocchia 0.9 0 1
+tempo 0.000
+bacino 0 0.6200 -0.1700
+bacino_pitch 44.00
+schiena 2
+testa -19.80
+mani_mondo 0.045 0.3900 0.1600
+gomiti 1 0.000 -0.200
+scapole 0.0000 0
+respiro 1.00
+tempo 0.167
+bacino 0 0.6556 -0.1633
+bacino_pitch 40.89
+schiena 2
+testa -18.40
+mani_mondo 0.045 0.4456 0.1678
+gomiti 1 -0.011 -0.200
+scapole 0.0000 0
+respiro 0.93
+tempo 0.333
+bacino 0 0.7444 -0.1467
+bacino_pitch 33.11
+schiena 2
+testa -14.90
+mani_mondo 0.045 0.5844 0.1872
+gomiti 1 -0.039 -0.200
+scapole 0.0000 0
+respiro 0.74
+tempo 0.500
+bacino 0 0.8625 -0.0700
+bacino_pitch 16.00
+schiena 2
+testa -7.20
+mani_mondo 0.045 0.7950 0.2000
+gomiti 1 -0.025 -0.300
+scapole 0.0050 0
+respiro 0.50
+tempo 0.667
+bacino 0 0.9461 0.0000
+bacino_pitch 1.56
+schiena 2
+testa -0.70
+mani_mondo 0.045 1.0278 0.2117
+gomiti 1 0.100 -0.422
+scapole 0.0122 0
+respiro 0.26
+tempo 0.833
+bacino 0 0.9489 0.0000
+bacino_pitch 0.44
+schiena 2
+testa -0.20
+mani_mondo 0.045 1.2222 0.2283
+gomiti 1 0.350 -0.478
+scapole 0.0178 0
+respiro 0.07
+tempo 1.000
+bacino 0 0.9500 0.0000
+bacino_pitch 0.00
+schiena 2
+testa -0.00
+mani_mondo 0.045 1.3000 0.2350
+gomiti 1 0.450 -0.500
+scapole 0.0200 0
+respiro 0.00
+tempo 1.150
+bacino 0 0.9500 0.0000
+bacino_pitch 0.00
+schiena 2
+testa -0.00
+mani_mondo 0.045 1.3000 0.2350
+gomiti 1 0.450 -0.500
+scapole 0.0200 0
+respiro 0.00
+tempo 1.367
+bacino 0 0.9489 0.0000
+bacino_pitch 0.44
+schiena 2
+testa -0.20
+mani_mondo 0.045 1.2222 0.2283
+gomiti 1 0.350 -0.478
+scapole 0.0178 0
+respiro 0.07
+tempo 1.583
+bacino 0 0.9461 0.0000
+bacino_pitch 1.56
+schiena 2
+testa -0.70
+mani_mondo 0.045 1.0278 0.2117
+gomiti 1 0.100 -0.422
+scapole 0.0122 0
+respiro 0.26
+tempo 1.800
+bacino 0 0.8625 -0.0700
+bacino_pitch 16.00
+schiena 2
+testa -7.20
+mani_mondo 0.045 0.7950 0.2000
+gomiti 1 -0.025 -0.300
+scapole 0.0050 0
+respiro 0.50
+tempo 2.017
+bacino 0 0.7444 -0.1467
+bacino_pitch 33.11
+schiena 2
+testa -14.90
+mani_mondo 0.045 0.5844 0.1872
+gomiti 1 -0.039 -0.200
+scapole 0.0000 0
+respiro 0.74
+tempo 2.233
+bacino 0 0.6556 -0.1633
+bacino_pitch 40.89
+schiena 2
+testa -18.40
+mani_mondo 0.045 0.4456 0.1678
+gomiti 1 -0.011 -0.200
+scapole 0.0000 0
+respiro 0.93
+tempo 2.450
+bacino 0 0.6200 -0.1700
+bacino_pitch 44.00
+schiena 2
+testa -19.80
+mani_mondo 0.045 0.3900 0.1600
+gomiti 1 0.000 -0.200
+scapole 0.0000 0
+respiro 1.00

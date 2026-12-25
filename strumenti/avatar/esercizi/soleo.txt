@@ -1,0 +1,50 @@
+# soleo e tendine: ginocchia piegate, talloni a terra, peso sulla gamba destra dietro
+# stessi muscoli della scheda (Standing_Soleus_And_Achilles_Stretch)
+muscoli polpacci
+durata 5.2
+camera_yaw 84
+camera_altezza 6
+camera_centro 0 0.90 0
+zoom 0.97
+mani_tronco 0.235 -0.36 0.03
+gomiti 1 0 -0.7
+pugno 0.5
+palmo -1 -0.2 0
+piedi_dx 0.10 0.09 -0.20
+piedi_sx -0.10 0.09 0.22
+piedi_yaw 4
+ginocchia 0.08 0 1
+tempo 0
+bacino 0 0.935 -0.01
+bacino_pitch 3
+schiena 1
+testa -2
+respiro 1
+tempo 0.9
+bacino 0.01 0.87 -0.05
+bacino_pitch 8
+schiena 2
+testa -5
+respiro 0.5
+tempo 1.7
+bacino 0.02 0.775 -0.09
+bacino_pitch 13
+schiena 3
+testa -9
+respiro 0
+tempo 2.7
+bacino 0.02 0.778 -0.09
+bacino_pitch 13
+schiena 3
+respiro 0.9
+tempo 3.6
+bacino 0.02 0.773 -0.092
+bacino_pitch 13
+schiena 3
+respiro 0
+tempo 4.5
+bacino 0.01 0.875 -0.05
+bacino_pitch 8
+schiena 2
+testa -5
+respiro 0.6

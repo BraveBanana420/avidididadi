@@ -1,0 +1,119 @@
+# crunch al cavo in ginocchio: mani staccate dalla fronte, si arrotonda la schiena
+# stessi muscoli della scheda (Cable_Crunch)
+muscoli addominali obliqui
+durata 3.0
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 66
+camera_altezza 7
+camera_centro 0 0.92 0.26
+zoom 0.86
+piedi 0.10 0.08 -0.49
+piedi_pitch 150
+ginocchia 0.05 -1 0.6
+pezzo fermo tubo -0.17 0 1.1099999999999999 -0.17 1.9 1.1099999999999999 0.025 
+pezzo fermo tubo 0.17 0 1.1099999999999999 0.17 1.9 1.1099999999999999 0.025 
+pezzo fermo tubo -0.17 1.9 1.1099999999999999 0.17 1.9 1.1099999999999999 0.025 
+pezzo fermo tubo -0.3 0.03 1.1099999999999999 0.3 0.03 1.1099999999999999 0.03 
+pezzo fermo scatola 0 0.14 1.14 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.202 1.14 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.264 1.14 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.326 1.14 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.388 1.14 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.45 1.14 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.512 1.14 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.5740000000000001 1.14 0.135 0.027 0.07 0 rosso
+pezzo fermo tubo -0.17 1.8 1.1099999999999999 0.17 1.8 1.1099999999999999 0.018 
+pezzo fermo tubo 0 1.8 1.1099999999999999 0 1.8 0.98 0.018 
+pezzo fermo tubo -0.02 1.8 0.98 0.02 1.8 0.98 0.05 nero
+pezzo mano_dx cavo 0 0 0 0 1.8 0.98 0.011 nero
+pezzo mano_dx palla 0 0 0 0.030 nero
+pezzo mano_sx cavo 0 0 0 0 1.8 0.98 0.011 nero
+pezzo mano_sx palla 0 0 0 0.030 nero
+gomiti 0.5 -1 0.3
+palmo -0.5 0 0
+tempo 0.000
+bacino 0 0.4750 -0.1200
+bacino_pitch 12.00
+schiena 4.00
+testa 4.00
+mani_tronco 0.135 0.2800 0.2600
+respiro 1.00
+tempo 0.190
+bacino 0 0.4729 -0.1252
+bacino_pitch 14.29
+schiena 8.99
+testa 5.04
+mani_tronco 0.135 0.2977 0.2527
+respiro 0.90
+tempo 0.380
+bacino 0 0.4680 -0.1376
+bacino_pitch 19.74
+schiena 20.90
+testa 7.52
+mani_tronco 0.135 0.3398 0.2354
+respiro 0.65
+tempo 0.570
+bacino 0 0.4620 -0.1524
+bacino_pitch 26.26
+schiena 35.10
+testa 10.48
+mani_tronco 0.135 0.3902 0.2146
+respiro 0.35
+tempo 0.760
+bacino 0 0.4571 -0.1648
+bacino_pitch 31.71
+schiena 47.01
+testa 12.96
+mani_tronco 0.135 0.4323 0.1973
+respiro 0.10
+tempo 0.950
+bacino 0 0.4550 -0.1700
+bacino_pitch 34.00
+schiena 52.00
+testa 14.00
+mani_tronco 0.135 0.4500 0.1900
+respiro 0.00
+tempo 1.150
+bacino 0 0.4550 -0.1700
+bacino_pitch 34.00
+schiena 52.00
+testa 14.00
+mani_tronco 0.135 0.4500 0.1900
+respiro 0.00
+tempo 1.400
+bacino 0 0.4571 -0.1648
+bacino_pitch 31.71
+schiena 47.01
+testa 12.96
+mani_tronco 0.135 0.4323 0.1973
+respiro 0.10
+tempo 1.650
+bacino 0 0.4620 -0.1524
+bacino_pitch 26.26
+schiena 35.10
+testa 10.48
+mani_tronco 0.135 0.3902 0.2146
+respiro 0.35
+tempo 1.900
+bacino 0 0.4680 -0.1376
+bacino_pitch 19.74
+schiena 20.90
+testa 7.52
+mani_tronco 0.135 0.3398 0.2354
+respiro 0.65
+tempo 2.150
+bacino 0 0.4729 -0.1252
+bacino_pitch 14.29
+schiena 8.99
+testa 5.04
+mani_tronco 0.135 0.2977 0.2527
+respiro 0.90
+tempo 2.400
+bacino 0 0.4750 -0.1200
+bacino_pitch 12.00
+schiena 4.00
+testa 4.00
+mani_tronco 0.135 0.2800 0.2600
+respiro 1.00

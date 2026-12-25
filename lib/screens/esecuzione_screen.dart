@@ -3491,7 +3491,12 @@ class _AnteprimaEsercizio extends StatelessWidget {
             content: SizedBox(
               width: double.maxFinite,
               child: girata(
-                AnimazioneEsercizio(id: e.id, immagini: e.immagini),
+                AnimazioneEsercizio(
+                  id: e.id,
+                  immagini: e.immagini,
+                  // Specchiata, il dito girerebbe la figura al contrario.
+                  con3d: !specchio,
+                ),
               ),
             ),
             actions: [
@@ -3509,6 +3514,8 @@ class _AnteprimaEsercizio extends StatelessWidget {
               id: e.id,
               immagini: e.immagini,
               mini: larghezza != null,
+              // Qui un tocco apre l'animazione grande: la freccia è lì.
+              con3d: false,
             ),
           ),
         ),

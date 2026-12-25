@@ -1,0 +1,48 @@
+# sforbiciate: gambe tese, movimento piccolo e rapido
+# stessi muscoli della scheda (Flutter_Kicks)
+muscoli glutei
+muscoli_secondari femorali
+durata 1.4
+camera_yaw 66
+camera_altezza 14
+zoom 1.3
+camera_centro 0 0.25 0.18
+ginocchia 0.05 1 0.25
+gomiti 1 0.1 0
+palmo 0 -1 0
+piedi_yaw 4
+mani_mondo 0.20 0.045 0.03
+bacino 0 0.12 0
+piedi_pitch 65
+tempo 0
+bacino_pitch -92
+schiena 10
+testa 14
+anca_dx 24 0 4
+anca_sx 9 0 3
+bacino_roll 1
+respiro 0.4
+tempo 0.35
+bacino_pitch -92.4
+schiena 10.5
+testa 14
+anca_dx 16.5 0 7
+anca_sx 16.5 0 3
+bacino_roll 0
+respiro 0.6
+tempo 0.7
+bacino_pitch -92
+schiena 10
+testa 14
+anca_dx 9 0 3
+anca_sx 24 0 4
+bacino_roll -1
+respiro 0.4
+tempo 1.05
+bacino_pitch -92.4
+schiena 10.5
+testa 14
+anca_dx 16.5 0 3
+anca_sx 16.5 0 7
+bacino_roll 0
+respiro 0.6

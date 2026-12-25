@@ -1,0 +1,75 @@
+# piegamenti con le mani su un rialzo
+# stessi muscoli della scheda (Incline_Push-Up)
+muscoli petto
+muscoli_secondari spalle tricipiti
+durata 3.0
+vivo 0.4
+camera_yaw 62
+camera_altezza 9
+gomiti 0.75 0.2 -1
+palmo 0 -1 0
+piedi_yaw 0
+ginocchia 0 -1 0.1
+tre_d si
+camera_centro 0 0.58 -0.45
+zoom 1.15
+mani_mondo 0.25 0.465 0.0
+pezzo fermo scatola 0 0.38 0.12 0.45 0.04 0.18 imbottito
+pezzo fermo tubo -0.38 0.34 0 -0.38 0 0 0.02
+pezzo fermo tubo 0.38 0.34 0 0.38 0 0 0.02
+pezzo fermo tubo -0.38 0.34 0.24 -0.38 0 0.24 0.02
+pezzo fermo tubo 0.38 0.34 0.24 0.38 0 0.24 0.02
+tempo 0
+bacino 0 0.6955 -0.4642
+bacino_pitch 54.00
+schiena 1
+testa -24
+piedi 0.09 0.190 -1.16
+piedi_pitch 55.0
+respiro 0.3
+scapole 0 0.012
+tempo 0.7
+bacino 0 0.6004 -0.4042
+bacino_pitch 61.50
+schiena -1
+testa -24
+piedi 0.09 0.190 -1.16
+piedi_pitch 62.5
+respiro 0.8
+scapole 0 -0.004
+tempo 1.35
+bacino 0 0.4982 -0.3571
+bacino_pitch 69.00
+schiena -2
+testa -24
+piedi 0.09 0.190 -1.16
+piedi_pitch 70.0
+respiro 1
+scapole 0 -0.016
+tempo 1.5
+bacino 0 0.4982 -0.3571
+bacino_pitch 69.00
+schiena -2
+testa -24
+piedi 0.09 0.190 -1.16
+piedi_pitch 70.0
+respiro 1
+scapole 0 -0.016
+tempo 1.9
+bacino 0 0.5904 -0.3989
+bacino_pitch 62.25
+schiena -4
+testa -24
+piedi 0.09 0.190 -1.16
+piedi_pitch 63.2
+respiro 0.4
+scapole 0 0.004
+tempo 2.3
+bacino 0 0.6991 -0.4669
+bacino_pitch 53.70
+schiena 3
+testa -24
+piedi 0.09 0.190 -1.16
+piedi_pitch 54.7
+respiro 0
+scapole 0 0.026

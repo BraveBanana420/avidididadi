@@ -1,0 +1,63 @@
+# rotazione delle braccia: salgono davanti, si fermano in verticale, scendono di lato
+# il corpo accompagna: ginocchia morbide alla partenza, petto che si apre e si allunga in alto, spalle che salgono, sguardo che segue
+muscoli spalle
+muscoli_secondari trapezi petto dorsali
+durata 4.2
+vivo 1
+equilibrio 1
+camera_yaw 30
+camera_centro 0 1.10 0
+zoom 0.79
+piedi_yaw 12
+ginocchia 0.3 0 1
+tempo 0
+bacino 0 0.948 0
+bacino_pitch 5
+schiena 7
+testa 5
+mani_sfera 16 4 0.55
+piedi 0.15 0.09 0
+piedi_pitch 0
+respiro 0
+scapole -0.008 0.012
+tempo 0.75
+bacino 0 0.955 0
+bacino_pitch 1
+schiena 2
+testa -1
+mani_sfera 10 74 0.55
+respiro 0.5
+scapole 0 0.024
+tempo 1.55
+bacino 0 0.976 0
+bacino_pitch -3
+schiena -7
+testa -9
+mani_sfera 10 174 0.56
+piedi 0.15 0.101 0.010
+piedi_pitch 6
+respiro 1
+scapole 0.022 0
+tempo 2.0
+bacino 0 0.977 0
+schiena -8
+mani_sfera 84 174 0.56
+scapole 0.022 -0.012
+tempo 2.85
+bacino 0 0.962 0
+bacino_pitch 0
+schiena -5
+testa -3
+mani_sfera 88 92 0.56
+piedi 0.15 0.09 0
+piedi_pitch 0
+respiro 0.6
+scapole 0 -0.018
+tempo 3.65
+bacino 0 0.948 0
+bacino_pitch 4
+schiena 4
+testa 3
+mani_sfera 82 10 0.55
+respiro 0.1
+scapole -0.010 0

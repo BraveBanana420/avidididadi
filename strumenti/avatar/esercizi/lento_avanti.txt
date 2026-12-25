@@ -1,0 +1,129 @@
+# lento avanti: in basso il bilanciere appoggia sulle clavicole
+# stessi muscoli della scheda (Standing_Military_Press)
+muscoli spalle
+muscoli_secondari tricipiti
+durata 3.0
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 34
+camera_altezza 7
+camera_centro 0 1.08 0
+zoom 0.8
+piedi 0.14 0.09 0
+piedi_yaw 12
+ginocchia 0.25 0 1
+palmo 0 0 0.5
+pezzo mani tubo -0.98 0 0 0.98 0 0 0.014
+pezzo mani tubo -0.78 0 0 -0.73 0 0 0.17 nero
+pezzo mani tubo 0.73 0 0 0.78 0 0 0.17 nero
+pezzo mani tubo -0.80 0 0 -0.78 0 0 0.105 rosso
+pezzo mani tubo 0.78 0 0 0.80 0 0 0.105 rosso
+tempo 0.000
+bacino 0 0.957 0.0000
+bacino_pitch -2.00
+schiena -2.00
+testa -0.00
+mani_mondo 0.2500 1.4150 0.0620
+gomiti 0.350 -1 0.450
+scapole 0.0000 0
+respiro 1.00
+tempo 0.190
+bacino 0 0.957 0.0039
+bacino_pitch -2.65
+schiena -2.64
+testa -2.57
+mani_mondo 0.2510 1.4810 0.0799
+gomiti 0.444 -1 0.429
+scapole 0.0036 0
+respiro 0.90
+tempo 0.380
+bacino 0 0.957 0.0107
+bacino_pitch -3.63
+schiena -3.79
+testa -7.15
+mani_mondo 0.2535 1.6385 0.0968
+gomiti 0.667 -1 0.380
+scapole 0.0123 0
+respiro 0.65
+tempo 0.570
+bacino 0 0.957 0.0107
+bacino_pitch -2.74
+schiena -3.79
+testa -7.15
+mani_mondo 0.2565 1.8265 0.0643
+gomiti 0.800 -1 0.350
+scapole 0.0227 0
+respiro 0.35
+tempo 0.760
+bacino 0 0.957 0.0039
+bacino_pitch -0.27
+schiena -2.64
+testa -2.57
+mani_mondo 0.2590 1.9840 0.0325
+gomiti 0.800 -1 0.350
+scapole 0.0314 0
+respiro 0.10
+tempo 0.950
+bacino 0 0.957 0.0000
+bacino_pitch 1.00
+schiena -2.00
+testa -0.00
+mani_mondo 0.2600 2.0500 0.0200
+gomiti 0.800 -1 0.350
+scapole 0.0350 0
+respiro 0.00
+tempo 1.150
+bacino 0 0.957 0.0000
+bacino_pitch 1.00
+schiena -2.00
+testa -0.00
+mani_mondo 0.2600 2.0500 0.0200
+gomiti 0.800 -1 0.350
+scapole 0.0350 0
+respiro 0.00
+tempo 1.400
+bacino 0 0.957 0.0039
+bacino_pitch -0.27
+schiena -2.64
+testa -2.57
+mani_mondo 0.2590 1.9840 0.0325
+gomiti 0.800 -1 0.350
+scapole 0.0314 0
+respiro 0.10
+tempo 1.650
+bacino 0 0.957 0.0107
+bacino_pitch -2.74
+schiena -3.79
+testa -7.15
+mani_mondo 0.2565 1.8265 0.0643
+gomiti 0.800 -1 0.350
+scapole 0.0227 0
+respiro 0.35
+tempo 1.900
+bacino 0 0.957 0.0107
+bacino_pitch -3.63
+schiena -3.79
+testa -7.15
+mani_mondo 0.2535 1.6385 0.0968
+gomiti 0.667 -1 0.380
+scapole 0.0123 0
+respiro 0.65
+tempo 2.150
+bacino 0 0.957 0.0039
+bacino_pitch -2.65
+schiena -2.64
+testa -2.57
+mani_mondo 0.2510 1.4810 0.0799
+gomiti 0.444 -1 0.429
+scapole 0.0036 0
+respiro 0.90
+tempo 2.400
+bacino 0 0.957 0.0000
+bacino_pitch -2.00
+schiena -2.00
+testa -0.00
+mani_mondo 0.2500 1.4150 0.0620
+gomiti 0.350 -1 0.450
+scapole 0.0000 0
+respiro 1.00

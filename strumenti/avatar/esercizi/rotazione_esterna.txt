@@ -1,0 +1,130 @@
+# rotazione esterna con elastico, braccio destro, gomito fermo al fianco
+# stessi muscoli della scheda (External_Rotation_with_Band)
+muscoli spalle
+durata 2.8
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 16
+camera_altezza 7
+camera_centro -0.20 0.95 0.05
+zoom 0.92
+piedi 0.14 0.09 0
+piedi_yaw 12
+ginocchia 0.25 0 1
+pezzo fermo tubo -0.95 0 0.2 -0.95 1.75 0.2 0.03 
+pezzo fermo tubo -1.15 0.03 0.2 -0.75 0.03 0.2 0.03 
+pezzo fermo tubo -0.95 0.03 0 -0.95 0.03 0.4 0.03 
+pezzo mano_dx cavo 0 0 0 -0.95 1.13 0.2 0.007 rosso
+gomiti_dx 0 -1 -0.4
+gomiti_sx -1 0 -0.5
+palmo_sx 0.5 0 0
+pugno_sx 0.4
+tempo 0.000
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+mani_mondo_dx 0.0303 1.135 0.1953
+palmo_dx -0.335 0 -0.372
+mani_mondo_sx -0.26 0.985 -0.02
+respiro 1.00
+tempo 0.190
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+mani_mondo_dx 0.0651 1.135 0.2276
+palmo_dx -0.396 0 -0.305
+mani_mondo_sx -0.26 0.985 -0.02
+respiro 0.90
+tempo 0.380
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+mani_mondo_dx 0.1670 1.135 0.2755
+palmo_dx -0.488 0 -0.111
+mani_mondo_sx -0.26 0.985 -0.02
+respiro 0.65
+tempo 0.570
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+mani_mondo_dx 0.3007 1.135 0.2708
+palmo_dx -0.479 0 0.145
+mani_mondo_sx -0.26 0.985 -0.02
+respiro 0.35
+tempo 0.760
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+mani_mondo_dx 0.3989 1.135 0.2159
+palmo_dx -0.374 0 0.332
+mani_mondo_sx -0.26 0.985 -0.02
+respiro 0.10
+tempo 0.950
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+mani_mondo_dx 0.4315 1.135 0.1813
+palmo_dx -0.308 0 0.394
+mani_mondo_sx -0.26 0.985 -0.02
+respiro 0.00
+tempo 1.150
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+mani_mondo_dx 0.4315 1.135 0.1813
+palmo_dx -0.308 0 0.394
+mani_mondo_sx -0.26 0.985 -0.02
+respiro 0.00
+tempo 1.400
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+mani_mondo_dx 0.3989 1.135 0.2159
+palmo_dx -0.374 0 0.332
+mani_mondo_sx -0.26 0.985 -0.02
+respiro 0.10
+tempo 1.650
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+mani_mondo_dx 0.3007 1.135 0.2708
+palmo_dx -0.479 0 0.145
+mani_mondo_sx -0.26 0.985 -0.02
+respiro 0.35
+tempo 1.900
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+mani_mondo_dx 0.1670 1.135 0.2755
+palmo_dx -0.488 0 -0.111
+mani_mondo_sx -0.26 0.985 -0.02
+respiro 0.65
+tempo 2.150
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+mani_mondo_dx 0.0651 1.135 0.2276
+palmo_dx -0.396 0 -0.305
+mani_mondo_sx -0.26 0.985 -0.02
+respiro 0.90
+tempo 2.400
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+mani_mondo_dx 0.0303 1.135 0.1953
+palmo_dx -0.335 0 -0.372
+mani_mondo_sx -0.26 0.985 -0.02
+respiro 1.00

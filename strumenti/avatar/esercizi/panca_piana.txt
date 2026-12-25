@@ -1,0 +1,62 @@
+# panca piana con bilanciere
+# stessi muscoli della scheda (Barbell_Bench_Press_-_Medium_Grip)
+muscoli petto
+muscoli_secondari spalle tricipiti
+durata 3.2
+camera_yaw 32
+camera_altezza 14
+camera_centro 0 0.62 -0.18
+zoom 0.95
+pezzo mani tubo -0.98 0 0 0.98 0 0 0.014
+pezzo mani tubo -0.78 0 0 -0.73 0 0 0.20 nero
+pezzo mani tubo 0.73 0 0 0.78 0 0 0.20 nero
+pezzo mani tubo -0.80 0 0 -0.78 0 0 0.13 rosso
+pezzo mani tubo 0.78 0 0 0.80 0 0 0.13 rosso
+pezzo fermo scatola 0 0.41 -0.32 0.15 0.04 0.58 imbottito
+pezzo fermo tubo 0 0.37 0.12 0 0.04 0.12 0.03
+pezzo fermo tubo -0.22 0.04 0.12 0.22 0.04 0.12 0.03
+pezzo fermo tubo -0.56 0.04 -0.72 0.56 0.04 -0.72 0.03
+pezzo fermo tubo -0.56 0.04 -0.72 -0.56 1.08 -0.72 0.03
+pezzo fermo tubo 0.56 0.04 -0.72 0.56 1.08 -0.72 0.03
+pezzo fermo tubo 0 0.37 -0.72 0 0.04 -0.72 0.03
+piedi 0.27 0.09 0.36
+piedi_yaw 10
+ginocchia 0.35 1 0.5
+palmo 0 0 1
+pugno 1
+gomiti 1 -0.5 0.45
+tempo 0
+bacino 0 0.57 0
+bacino_pitch -90
+schiena -4
+testa 6
+mani_mondo 0.36 1.06 -0.46
+scapole 0 -0.01
+respiro 0.6
+tempo 0.7
+bacino 0 0.57 0
+mani_mondo 0.36 0.86 -0.41
+schiena -6
+scapole 0 -0.02
+respiro 1
+tempo 1.3
+bacino 0 0.572 0
+mani_mondo 0.36 0.655 -0.34
+schiena -8
+scapole 0 -0.03
+respiro 1
+tempo 1.5
+mani_mondo 0.36 0.655 -0.34
+bacino 0 0.572 0
+tempo 2.05
+bacino 0 0.57 0
+mani_mondo 0.36 0.87 -0.42
+schiena -6
+scapole 0 -0.02
+respiro 0.3
+tempo 2.6
+bacino 0 0.57 0
+mani_mondo 0.36 1.06 -0.46
+schiena -4
+scapole 0 -0.01
+respiro 0

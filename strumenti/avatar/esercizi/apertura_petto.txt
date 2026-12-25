@@ -1,0 +1,49 @@
+# apertura dinamica del petto a braccia tese
+# stessi muscoli della scheda (Dynamic_Chest_Stretch)
+muscoli petto
+muscoli_secondari dorsali
+durata 2.8
+equilibrio 1
+camera_yaw 34
+camera_centro 0 0.98 0
+zoom 0.88
+vivo 0.7
+camera_altezza 7
+piedi 0.13 0.09 0
+bacino 0 0.957 0
+tempo 0
+mani_sfera 4 88 0.53
+schiena 6
+testa -2
+scapole 0 0.025
+bacino_pitch 1
+respiro 0
+tempo 0.55
+mani_sfera 55 90 0.53
+schiena 0
+scapole 0 0
+bacino_pitch 0
+respiro 0.5
+tempo 1.05
+mani_sfera 108 92 0.53
+schiena -9
+testa 2
+scapole 0 -0.03
+bacino_pitch -1
+respiro 1
+tempo 1.3
+mani_sfera 110 92 0.53
+schiena -9
+tempo 1.95
+mani_sfera 52 90 0.53
+schiena -1
+scapole 0 0
+bacino_pitch 0
+respiro 0.4
+tempo 2.55
+mani_sfera 4 88 0.53
+schiena 6
+testa -2
+scapole 0 0.025
+bacino_pitch 1
+respiro 0

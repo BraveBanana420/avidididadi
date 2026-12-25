@@ -1,0 +1,136 @@
+# chest press inclinata alla macchina
+# stessi muscoli della scheda (Leverage_Incline_Chest_Press)
+muscoli petto
+muscoli_secondari spalle tricipiti
+durata 3.0
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 48
+camera_altezza 7
+camera_centro 0 1.0 0.05
+zoom 0.88
+pezzo fermo scatola 0 0.455 0.13 0.2 0.04 0.25 0 imbottito
+pezzo fermo scatola 0 0.835 -0.3 0.17 0.36 0.04 22 imbottito
+pezzo fermo tubo 0 0.42 0.1 0 0.04 0.1 0.035 
+pezzo fermo tubo 0 0.04 -0.55 0 0.04 0.24 0.035 
+pezzo fermo tubo -0.3 0.04 -0.55 0.3 0.04 -0.55 0.035 
+pezzo fermo tubo -0.28 0.04 0.2 0.28 0.04 0.2 0.035 
+pezzo fermo tubo -0.17 0.04 -0.55 -0.17 1.6 -0.55 0.025 
+pezzo fermo tubo 0.17 0.04 -0.55 0.17 1.6 -0.55 0.025 
+pezzo fermo tubo -0.17 1.6 -0.55 0.17 1.6 -0.55 0.025 
+pezzo fermo scatola 0 0.14 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.202 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.264 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.326 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.388 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.45 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.512 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.5740000000000001 -0.55 0.135 0.027 0.07 0 rosso
+pezzo fermo tubo -0.17 1.6 -0.55 -0.36 1.85 0.25 0.028 
+pezzo fermo tubo 0.17 1.6 -0.55 0.36 1.85 0.25 0.028 
+pezzo fermo tubo -0.38 1.85 0.25 0.38 1.85 0.25 0.028 
+pezzo mano_dx tubo -0.08 0 0 0.08 0 0 0.018 nero
+pezzo mano_dx cavo 0.08 0 0 0.36 1.85 0.25 0.022
+pezzo mano_sx tubo -0.08 0 0 0.08 0 0 0.018 nero
+pezzo mano_sx cavo -0.08 0 0 -0.36 1.85 0.25 0.022
+piedi 0.20 0.09 0.40
+ginocchia 0.3 1 0.3
+palmo 0 -0.6 0.05
+gomiti 1 -0.5 -0.3
+tempo 0.000
+bacino 0 0.62 -0.02
+bacino_pitch -22
+schiena -2.00
+testa 8
+mani_mondo 0.3000 1.0800 0.0300
+scapole 0 -0.0200
+respiro 1.00
+tempo 0.190
+bacino 0 0.62 -0.02
+bacino_pitch -22
+schiena -1.79
+testa 8
+mani_mondo 0.2927 1.1060 0.0612
+scapole 0 -0.0167
+respiro 0.90
+tempo 0.380
+bacino 0 0.62 -0.02
+bacino_pitch -22
+schiena -1.30
+testa 8
+mani_mondo 0.2754 1.1680 0.1356
+scapole 0 -0.0087
+respiro 0.65
+tempo 0.570
+bacino 0 0.62 -0.02
+bacino_pitch -22
+schiena -0.70
+testa 8
+mani_mondo 0.2546 1.2420 0.2244
+scapole 0 0.0007
+respiro 0.35
+tempo 0.760
+bacino 0 0.62 -0.02
+bacino_pitch -22
+schiena -0.21
+testa 8
+mani_mondo 0.2373 1.3040 0.2988
+scapole 0 0.0087
+respiro 0.10
+tempo 0.950
+bacino 0 0.62 -0.02
+bacino_pitch -22
+schiena 0.00
+testa 8
+mani_mondo 0.2300 1.3300 0.3300
+scapole 0 0.0120
+respiro 0.00
+tempo 1.150
+bacino 0 0.62 -0.02
+bacino_pitch -22
+schiena 0.00
+testa 8
+mani_mondo 0.2300 1.3300 0.3300
+scapole 0 0.0120
+respiro 0.00
+tempo 1.400
+bacino 0 0.62 -0.02
+bacino_pitch -22
+schiena -0.21
+testa 8
+mani_mondo 0.2373 1.3040 0.2988
+scapole 0 0.0087
+respiro 0.10
+tempo 1.650
+bacino 0 0.62 -0.02
+bacino_pitch -22
+schiena -0.70
+testa 8
+mani_mondo 0.2546 1.2420 0.2244
+scapole 0 0.0007
+respiro 0.35
+tempo 1.900
+bacino 0 0.62 -0.02
+bacino_pitch -22
+schiena -1.30
+testa 8
+mani_mondo 0.2754 1.1680 0.1356
+scapole 0 -0.0087
+respiro 0.65
+tempo 2.150
+bacino 0 0.62 -0.02
+bacino_pitch -22
+schiena -1.79
+testa 8
+mani_mondo 0.2927 1.1060 0.0612
+scapole 0 -0.0167
+respiro 0.90
+tempo 2.400
+bacino 0 0.62 -0.02
+bacino_pitch -22
+schiena -2.00
+testa 8
+mani_mondo 0.3000 1.0800 0.0300
+scapole 0 -0.0200
+respiro 1.00

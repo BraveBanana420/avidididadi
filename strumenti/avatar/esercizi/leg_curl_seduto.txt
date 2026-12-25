@@ -1,0 +1,148 @@
+# leg curl da seduti
+# stessi muscoli della scheda (Seated_Leg_Curl)
+muscoli femorali
+durata 3.0
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 60
+camera_altezza 7
+camera_centro 0 0.7 0.08
+zoom 1.12
+pezzo fermo scatola 0 0.455 0.13 0.20 0.04 0.25 imbottito
+pezzo fermo scatola 0 0.86 -0.205 0.17 0.36 0.04 6 imbottito
+pezzo fermo tubo 0 0.42 0.10 0 0.04 0.10 0.035
+pezzo fermo tubo 0 0.04 -0.55 0 0.04 0.24 0.035
+pezzo fermo tubo -0.30 0.04 -0.55 0.30 0.04 -0.55 0.035
+pezzo fermo tubo -0.28 0.04 0.20 0.28 0.04 0.20 0.035
+pezzo fermo tubo -0.17 0.04 -0.55 -0.17 1.25 -0.55 0.025
+pezzo fermo tubo 0.17 0.04 -0.55 0.17 1.25 -0.55 0.025
+pezzo fermo tubo -0.17 1.25 -0.55 0.17 1.25 -0.55 0.025
+pezzo fermo scatola 0 0.120 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.182 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.244 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.306 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.368 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.430 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.492 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.554 -0.55 0.135 0.027 0.07 0 rosso
+pezzo fermo tubo 0.27 0.40 0.02 0.27 0.56 0.02 0.016
+pezzo fermo tubo -0.27 0.40 0.02 -0.27 0.56 0.02 0.016
+pezzo fermo tubo -0.17 0.04 -0.55 -0.17 1.25 -0.55 0.025 
+pezzo fermo tubo 0.17 0.04 -0.55 0.17 1.25 -0.55 0.025 
+pezzo fermo tubo -0.17 1.25 -0.55 0.17 1.25 -0.55 0.025 
+pezzo fermo scatola 0 0.14 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.202 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.264 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.326 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.388 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.45 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.512 -0.55 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.5740000000000001 -0.55 0.135 0.027 0.07 0 rosso
+pezzo stinchi tubo -0.20 0.05 -0.09 0.20 0.05 -0.09 0.048 imbottito
+pezzo stinchi tubo 0.20 0.05 -0.09 0.29 0.05 -0.09 0.018
+pezzo stinchi tubo 0.29 0.05 -0.09 0.29 0.44 0.0 0.022
+pezzo fermo tubo -0.22 0.755 0.34 0.22 0.755 0.34 0.045 imbottito
+pezzo fermo tubo 0.29 0.42 0.1 0.29 0.755 0.34 0.022 
+pezzo fermo tubo 0.22 0.755 0.34 0.29 0.755 0.34 0.022 
+pezzo fermo tubo 0.29 0.755 0.34 0.29 0.63 0.43 0.022 
+pezzo fermo tubo 0 0.42 0.1 0.29 0.42 0.1 0.022 
+mani_mondo 0.27 0.60 -0.02
+palmo -1 0 0
+gomiti 0.4 0 -1
+tempo 0.000
+bacino 0 0.62 -0.02
+bacino_pitch -6
+schiena 2
+testa 2
+anca 83.5 0 10.00
+piedi_pitch -12.00
+respiro 1.00
+tempo 0.190
+bacino 0 0.62 -0.02
+bacino_pitch -6
+schiena 2
+testa 2
+anca 83.5 0 19.57
+piedi_pitch -10.75
+respiro 0.90
+tempo 0.380
+bacino 0 0.62 -0.02
+bacino_pitch -6
+schiena 2
+testa 2
+anca 83.5 0 42.38
+piedi_pitch -7.78
+respiro 0.65
+tempo 0.570
+bacino 0 0.62 -0.02
+bacino_pitch -6
+schiena 2
+testa 2
+anca 83.5 0 69.62
+piedi_pitch -4.22
+respiro 0.35
+tempo 0.760
+bacino 0 0.62 -0.02
+bacino_pitch -6
+schiena 2
+testa 2
+anca 83.5 0 92.43
+piedi_pitch -1.25
+respiro 0.10
+tempo 0.950
+bacino 0 0.62 -0.02
+bacino_pitch -6
+schiena 2
+testa 2
+anca 83.5 0 102.00
+piedi_pitch 0.00
+respiro 0.00
+tempo 1.150
+bacino 0 0.62 -0.02
+bacino_pitch -6
+schiena 2
+testa 2
+anca 83.5 0 102.00
+piedi_pitch 0.00
+respiro 0.00
+tempo 1.400
+bacino 0 0.62 -0.02
+bacino_pitch -6
+schiena 2
+testa 2
+anca 83.5 0 92.43
+piedi_pitch -1.25
+respiro 0.10
+tempo 1.650
+bacino 0 0.62 -0.02
+bacino_pitch -6
+schiena 2
+testa 2
+anca 83.5 0 69.62
+piedi_pitch -4.22
+respiro 0.35
+tempo 1.900
+bacino 0 0.62 -0.02
+bacino_pitch -6
+schiena 2
+testa 2
+anca 83.5 0 42.38
+piedi_pitch -7.78
+respiro 0.65
+tempo 2.150
+bacino 0 0.62 -0.02
+bacino_pitch -6
+schiena 2
+testa 2
+anca 83.5 0 19.57
+piedi_pitch -10.75
+respiro 0.90
+tempo 2.400
+bacino 0 0.62 -0.02
+bacino_pitch -6
+schiena 2
+testa 2
+anca 83.5 0 10.00
+piedi_pitch -12.00
+respiro 1.00

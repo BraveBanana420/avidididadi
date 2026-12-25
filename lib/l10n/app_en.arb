@@ -778,7 +778,7 @@
   "cartellaTelefono": "a folder on the phone",
   "ultimo": " · last {p0}",
   "inTesto": "In {p0}{p1}",
-  "cartellaScegliTuResta": "In a folder you choose: it stays even if you uninstall the app. Keeps the last {p0}.",
+  "cartellaScegliTuResta": "In a folder you choose: it stays even if you uninstall the app. Each new backup replaces the previous one.",
   "ogniGiorno": "Every day",
   "ogniSettimana": "Every week",
   "siFaSoloQuando": "It runs by itself when you open the app. So you don't lose it with the phone, now and then copy the folder to your PC or Drive.",
@@ -1384,7 +1384,7 @@
   "seAggiungiWidgetSeduta": "If you add the widget, today's session and the week are visible on the home screen, so also to anyone who sees the unlocked phone.",
   "doveRestanoDati": "Where the data stays",
   "nellaCartellaPrivataDell": "In the app's private folder on the phone, which other apps can't access. It doesn't go into Android's automatic backup to Google or the transfer to a new phone: to move it use the app's backup.",
-  "fileBackupCreiContiene": "The backup file you create contains all the app data, including health data, photos and GPS routes (not the API key). You save it where you choose: keep it somewhere safe and don't share it. If you turn on automatic backup, the app writes the same file by itself in the folder you chose and keeps the last 5; other apps that read that folder can see it.",
+  "fileBackupCreiContiene": "The backup file you create contains all the app data, including health data, photos and GPS routes (not the API key). You save it where you choose: keep it somewhere safe and don't share it. If you turn on automatic backup, the app writes the same file by itself in the folder you chose in place of the previous one; other apps that read that folder can see it.",
   "permessiTelefono": "Phone permissions",
   "healthConnectLetturaDei": "Health Connect (reading the data listed above), precise location (only during running, walking and cycling), nearby devices (only for the heart rate sensor), physical activity (only for steps while running and walking), internet (maps, images, assistant, updates), install apps (only for app updates, which you confirm each time), notifications (only the one for the workout in progress, with time and data, visible even on the lock screen). You can deny each of these permissions: the app keeps working without the part that needs it.",
   "comeRevocareOCancellare": "How to revoke or delete",
@@ -2232,5 +2232,8 @@
   "brkAgSostituisce": "It replaces the saved brick with the same name.",
   "brkAgRestano": "These also stay in the calendar that day: {p0}.",
   "brkAgFatto": "Bricks saved: {p0}. In the calendar: {p1}.",
-  "brkGpsSpento": "{p0} needs GPS: turn on the phone's location and allow it for the app before the transition."
+  "brkGpsSpento": "{p0} needs GPS: turn on the phone's location and allow it for the app before the transition.",
+  "vista3dApri": "3D view: turn the figure",
+  "vista3dChiudi": "Back to the fixed view",
+  "vista3dTrascina": "Drag to turn"
 }

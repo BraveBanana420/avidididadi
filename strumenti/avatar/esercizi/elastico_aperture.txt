@@ -1,0 +1,124 @@
+# aperture con elastico davanti al petto
+# stessi muscoli della scheda (Band_Pull_Apart)
+muscoli spalle
+muscoli_secondari dorsali trapezi
+durata 2.8
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 30
+camera_altezza 7
+camera_centro 0 0.98 0
+zoom 0.9
+piedi 0.14 0.09 0
+piedi_yaw 12
+ginocchia 0.25 0 1
+pezzo mano_dx teso 0 0 0 0.008 rosso
+tempo 0.000
+bacino 0 0.9570 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0000 0
+mani_sfera 12.00 86.00 0.53
+scapole 0 0.0200
+respiro 1.00
+tempo 0.190
+bacino 0 0.9572 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0006 0
+mani_sfera 17.41 86.21 0.53
+scapole 0 0.0148
+respiro 0.90
+tempo 0.380
+bacino 0 0.9577 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0021 0
+mani_sfera 30.30 86.70 0.53
+scapole 0 0.0024
+respiro 0.65
+tempo 0.570
+bacino 0 0.9583 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0039 0
+mani_sfera 45.70 87.30 0.53
+scapole 0 -0.0124
+respiro 0.35
+tempo 0.760
+bacino 0 0.9588 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0054 0
+mani_sfera 58.59 87.79 0.53
+scapole 0 -0.0248
+respiro 0.10
+tempo 0.950
+bacino 0 0.9590 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0060 0
+mani_sfera 64.00 88.00 0.53
+scapole 0 -0.0300
+respiro 0.00
+tempo 1.150
+bacino 0 0.9590 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0060 0
+mani_sfera 64.00 88.00 0.53
+scapole 0 -0.0300
+respiro 0.00
+tempo 1.400
+bacino 0 0.9588 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0054 0
+mani_sfera 58.59 87.79 0.53
+scapole 0 -0.0248
+respiro 0.10
+tempo 1.650
+bacino 0 0.9583 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0039 0
+mani_sfera 45.70 87.30 0.53
+scapole 0 -0.0124
+respiro 0.35
+tempo 1.900
+bacino 0 0.9577 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0021 0
+mani_sfera 30.30 86.70 0.53
+scapole 0 0.0024
+respiro 0.65
+tempo 2.150
+bacino 0 0.9572 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0006 0
+mani_sfera 17.41 86.21 0.53
+scapole 0 0.0148
+respiro 0.90
+tempo 2.400
+bacino 0 0.9570 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0000 0
+mani_sfera 12.00 86.00 0.53
+scapole 0 0.0200
+respiro 1.00

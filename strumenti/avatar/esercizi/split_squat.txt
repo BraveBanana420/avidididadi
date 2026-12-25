@@ -1,0 +1,111 @@
+# split squat con manubri, gamba destra avanti
+# stessi muscoli della scheda (Split_Squat_with_Dumbbells)
+muscoli quadricipiti
+muscoli_secondari glutei femorali
+durata 3.0
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 66
+camera_altezza 7
+camera_centro 0 0.9 0
+zoom 0.95
+piedi_dx 0.11 0.09 0.38
+piedi_sx -0.11 0.2087 -0.3936
+piedi_pitch_sx 54
+piedi_yaw 4
+ginocchia 0.05 -0.15 1
+pezzo mano_dx tubo -0.065 0 0 0.065 0 0 0.014
+pezzo mano_dx tubo 0.060 0 0 0.125 0 0 0.052 nero
+pezzo mano_dx tubo -0.060 0 0 -0.125 0 0 0.052 nero
+pezzo mano_dx tubo 0.124 0 0 0.132 0 0 0.031 rosso
+pezzo mano_dx tubo -0.124 0 0 -0.132 0 0 0.031 rosso
+pezzo mano_sx tubo -0.065 0 0 0.065 0 0 0.014
+pezzo mano_sx tubo 0.060 0 0 0.125 0 0 0.052 nero
+pezzo mano_sx tubo -0.060 0 0 -0.125 0 0 0.052 nero
+pezzo mano_sx tubo 0.124 0 0 0.132 0 0 0.031 rosso
+pezzo mano_sx tubo -0.124 0 0 -0.132 0 0 0.031 rosso
+tempo 0.000
+bacino 0 0.8600 -0.0200
+bacino_pitch 2.00
+schiena 1
+testa -0.00
+mani_arco 0.29 3 0.55
+respiro 0.00
+tempo 0.240
+bacino 0 0.8272 -0.0200
+bacino_pitch 2.52
+schiena 1
+testa -0.52
+mani_arco 0.29 3 0.55
+respiro 0.10
+tempo 0.480
+bacino 0 0.7491 -0.0200
+bacino_pitch 3.76
+schiena 1
+testa -1.76
+mani_arco 0.29 3 0.55
+respiro 0.35
+tempo 0.720
+bacino 0 0.6559 -0.0200
+bacino_pitch 5.24
+schiena 1
+testa -3.24
+mani_arco 0.29 3 0.55
+respiro 0.65
+tempo 0.960
+bacino 0 0.5778 -0.0200
+bacino_pitch 6.48
+schiena 1
+testa -4.48
+mani_arco 0.29 3 0.55
+respiro 0.90
+tempo 1.200
+bacino 0 0.5450 -0.0200
+bacino_pitch 7.00
+schiena 1
+testa -5.00
+mani_arco 0.29 3 0.55
+respiro 1.00
+tempo 1.350
+bacino 0 0.5450 -0.0200
+bacino_pitch 7.00
+schiena 1
+testa -5.00
+mani_arco 0.29 3 0.55
+respiro 1.00
+tempo 1.550
+bacino 0 0.5778 -0.0200
+bacino_pitch 6.48
+schiena 1
+testa -4.48
+mani_arco 0.29 3 0.55
+respiro 0.90
+tempo 1.750
+bacino 0 0.6559 -0.0200
+bacino_pitch 5.24
+schiena 1
+testa -3.24
+mani_arco 0.29 3 0.55
+respiro 0.65
+tempo 1.950
+bacino 0 0.7491 -0.0200
+bacino_pitch 3.76
+schiena 1
+testa -1.76
+mani_arco 0.29 3 0.55
+respiro 0.35
+tempo 2.150
+bacino 0 0.8272 -0.0200
+bacino_pitch 2.52
+schiena 1
+testa -0.52
+mani_arco 0.29 3 0.55
+respiro 0.10
+tempo 2.350
+bacino 0 0.8600 -0.0200
+bacino_pitch 2.00
+schiena 1
+testa -0.00
+mani_arco 0.29 3 0.55
+respiro 0.00

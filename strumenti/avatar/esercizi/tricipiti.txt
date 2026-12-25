@@ -1,0 +1,49 @@
+# allungamento dei tricipiti: la mano sinistra tira il gomito destro
+# stessi muscoli della scheda (Triceps_Stretch)
+muscoli tricipiti
+muscoli_secondari dorsali
+durata 5.2
+camera_yaw 150
+camera_centro 0 1.0 0
+zoom 0.88
+vivo 0.7
+camera_altezza 7
+piedi 0.13 0.09 0
+bacino 0 0.957 0
+gomiti_dx 0.35 1 0
+gomiti_sx -0.6 1 -0.1
+pugno_sx 0.6
+palmo_dx 0 0 1
+palmo_sx 0 -1 0.1
+tempo 0
+laterale 0
+schiena 0
+testa 4
+mani_tronco_dx 0.075 0.06 -0.15
+mani_tronco_sx 0.14 0.335 -0.09
+respiro 1
+tempo 0.9
+laterale 3
+mani_tronco_dx 0.055 0.03 -0.155
+mani_tronco_sx 0.12 0.335 -0.095
+respiro 0.5
+tempo 1.7
+laterale 7
+mani_tronco_dx 0.03 0.0 -0.16
+mani_tronco_sx 0.10 0.33 -0.10
+respiro 0
+tempo 2.7
+laterale 6.5
+mani_tronco_dx 0.03 0.0 -0.16
+mani_tronco_sx 0.10 0.33 -0.10
+respiro 0.9
+tempo 3.6
+laterale 7.3
+mani_tronco_dx 0.03 0.0 -0.16
+mani_tronco_sx 0.10 0.33 -0.10
+respiro 0
+tempo 4.5
+laterale 3
+mani_tronco_dx 0.055 0.03 -0.155
+mani_tronco_sx 0.12 0.335 -0.095
+respiro 0.6

@@ -1,0 +1,50 @@
+# superman: braccia, petto e gambe si alzano insieme
+# stessi muscoli della scheda (Superman)
+muscoli lombari
+muscoli_secondari glutei femorali
+durata 3.6
+camera_yaw 72
+camera_altezza 12
+camera_centro 0 0.25 0.08
+zoom 1.15
+palmo 0 -1 0
+gomiti 1 0.2 0
+piedi_pitch 72
+tempo 0
+bacino 0 0.128 0
+bacino_pitch 90
+schiena -2
+testa -12
+mani_mondo 0.19 0.055 1.02
+anca 0 6 3
+respiro 0.3
+tempo 0.7
+bacino 0 0.126 0
+bacino_pitch 89
+schiena -20
+testa -14
+mani_mondo 0.21 0.33 0.96
+anca -12 7 4
+respiro 0.9
+tempo 1.0
+bacino 0 0.126 0
+schiena -23
+testa -14
+mani_mondo 0.21 0.37 0.95
+anca -14 7 4
+respiro 1
+tempo 2.3
+bacino 0 0.126 0
+schiena -22
+testa -13
+mani_mondo 0.21 0.36 0.95
+anca -13 7 4
+respiro 0.6
+tempo 3.1
+bacino 0 0.128 0
+bacino_pitch 90
+schiena -3
+testa -12
+mani_mondo 0.19 0.06 1.02
+anca 0 6 3
+respiro 0.2
