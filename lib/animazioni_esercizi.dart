@@ -8,19 +8,13 @@ import 'package:flutter/material.dart';
 /// avatar del progetto e con licenza CC0; da dove viene ognuna è scritto in
 /// docs/animazioni/FONTI.md.
 const animazioniEsercizi = <String, String>{
-  'Leg_Extensions': 'leg_extensions.webp',
-  'Kneeling_Hip_Flexor': 'kneeling_hip_flexor.webp',
-  'Bodyweight_Walking_Lunge': 'bodyweight_walking_lunge.webp',
-  'Seated_Floor_Hamstring_Stretch': 'seated_floor_hamstring_stretch.webp',
-  'Runners_Stretch': 'runners_stretch.webp',
-  'Childs_Pose': 'childs_pose.webp',
-  'Worlds_Greatest_Stretch': 'worlds_greatest_stretch.webp',
+  // Per ora vuota: tutte le animazioni vengono dal kit dell'avatar 3D.
 };
 
 /// Esercizi della mappa che hanno un'immagine ferma invece di un video: gli
 /// allungamenti in cui si resta fermi ("tipo": "posizione" in richieste.json).
 /// Anche questo elenco lo aggiorna "integra".
-const posizioniFerme = <String>{'Runners_Stretch', 'Childs_Pose'};
+const posizioniFerme = <String>{};
 
 /// L'animazione di un esercizio fatta con il kit dell'avatar 3D (guida in
 /// strumenti/avatar/ISTRUZIONI.md): [nome] è l'esercizio nel kit, [stile] il
@@ -67,6 +61,63 @@ const avatarEsercizi = <String, AvatarEsercizio>{
   'Glute_Kickback': AvatarEsercizio('slanci_glutei', 'muscoli'),
   'Freehand_Jump_Squat': AvatarEsercizio('squat_jump', 'muscoli'),
   'Superman': AvatarEsercizio('superman', 'muscoli'),
+  'Incline_Push-Up': AvatarEsercizio('piegamenti_mani_rialzate', 'muscoli'),
+  'Push-Ups_With_Feet_Elevated': AvatarEsercizio(
+    'piegamenti_piedi_rialzati',
+    'muscoli',
+  ),
+  'Push_Up_to_Side_Plank': AvatarEsercizio(
+    'piegamento_plank_laterale',
+    'muscoli',
+  ),
+  'Bench_Dips': AvatarEsercizio('dip_panca', 'muscoli'),
+  'Bodyweight_Walking_Lunge': AvatarEsercizio('affondi_camminati', 'muscoli'),
+  'Side_Bridge': AvatarEsercizio('plank_laterale', 'muscoli'),
+  'Air_Bike': AvatarEsercizio('bicycle_crunch', 'muscoli'),
+  'Star_Jump': AvatarEsercizio('star_jump', 'muscoli'),
+  'Split_Jump': AvatarEsercizio('affondi_saltati', 'muscoli'),
+  'Knee_Tuck_Jump': AvatarEsercizio('salti_ginocchia', 'muscoli'),
+  'Worlds_Greatest_Stretch': AvatarEsercizio('worlds_greatest', 'muscoli'),
+  'Childs_Pose': AvatarEsercizio('posizione_bambino', 'muscoli'),
+  'Kneeling_Hip_Flexor': AvatarEsercizio('flessori_anca', 'muscoli'),
+  'Seated_Floor_Hamstring_Stretch': AvatarEsercizio(
+    'femorali_seduto',
+    'muscoli',
+  ),
+  'Calf_Stretch_Hands_Against_Wall': AvatarEsercizio(
+    'polpacci_muro',
+    'muscoli',
+  ),
+  'Standing_Soleus_And_Achilles_Stretch': AvatarEsercizio('soleo', 'muscoli'),
+  'On_Your_Side_Quad_Stretch': AvatarEsercizio(
+    'quadricipiti_fianco',
+    'muscoli',
+  ),
+  'Runners_Stretch': AvatarEsercizio('allungamento_corridore', 'muscoli'),
+  'Pelvic_Tilt_Into_Bridge': AvatarEsercizio('retroversione_ponte', 'muscoli'),
+  'Spinal_Stretch': AvatarEsercizio('torsione_seduto', 'muscoli'),
+  'Upper_Back_Stretch': AvatarEsercizio('alta_schiena', 'muscoli'),
+  'Shoulder_Stretch': AvatarEsercizio('spalla', 'muscoli'),
+  'Triceps_Stretch': AvatarEsercizio('tricipiti', 'muscoli'),
+  'Dynamic_Chest_Stretch': AvatarEsercizio('apertura_petto', 'muscoli'),
+  'Ankle_Circles': AvatarEsercizio('cerchi_caviglia', 'muscoli'),
+  'Leg_Press': AvatarEsercizio('leg_press', 'muscoli', gira: false),
+  'Wide-Grip_Lat_Pulldown': AvatarEsercizio(
+    'lat_machine_larga',
+    'muscoli',
+    gira: false,
+  ),
+  'Leg_Extensions': AvatarEsercizio('leg_extension', 'muscoli', gira: false),
+  'Leverage_Chest_Press': AvatarEsercizio(
+    'chest_press',
+    'muscoli',
+    gira: false,
+  ),
+  'Barbell_Bench_Press_-_Medium_Grip': AvatarEsercizio(
+    'panca_piana',
+    'muscoli',
+    gira: false,
+  ),
 };
 
 /// Cartella delle animazioni del kit negli asset dell'app.

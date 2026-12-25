@@ -42,10 +42,15 @@ Impostazioni generali, prima della prima posa:
 - `morbido 0.10` quanto si smussano partenze e arresti, in secondi: 0 secco, 0.15 molto dolce (riduce un po' l'ampiezza dei gesti veloci)
 
 - `pezzo LEGAME FORMA misure COLORE` costruisce attrezzi e macchine, un pezzo per riga (vedi `leg_press.txt`, `lat_machine_larga.txt`, `panca_piana.txt`):
-  - legame: `fermo` (coordinate del mondo), oppure segue il corpo: `mani` (punto medio delle prese, assi del mondo), `mano_dx` `mano_sx` (x = asse della presa, z = dita), `stinchi` (origine tra le caviglie, y verso le ginocchia, z davanti), `piedi` (y verso l'alto dalla suola, z = punta)
-  - `scatola` centro x y z, mezze misure x y z, inclinazione in gradi (positiva = la parte alta va indietro); `tubo` da x y z, a x y z, raggio (corto e largo = un disco); `cavo` da x y z nel legame, a x y z nel mondo, raggio
-  - colori: `ferro` (se manca), `nero`, `rosso`, `imbottito`, `legno`
+  - legame: `fermo` (coordinate del mondo), oppure segue il corpo: `mani` (punto medio delle prese, assi del mondo), `mano_dx` `mano_sx` (x = asse della presa, z = dita), `stinchi` (origine tra le caviglie, y verso le ginocchia, z davanti), `piedi` (y verso l'alto dalla suola, z = punta), `ginocchio_dx` `ginocchio_sx` (y verso l'anca, z davanti), `caviglia_dx` (assi del mondo), `busto` (origine tra le spalle, y verso la testa, z davanti), `mobile` (un oggetto libero: la posizione si anima con `mobile x y z` e la rotazione con `mobile_giro gradi`)
+  - `scatola` centro x y z, mezze misure x y z, inclinazione in gradi (positiva = la parte alta va indietro); `tubo` da x y z, a x y z, raggio (corto e largo = un disco); `cavo` da x y z nel legame, a x y z nel mondo, raggio; `palla` centro x y z, raggio; `kettlebell` senza misure (pende dalla mano, si appoggia sull'avambraccio quando sta in alto); `teso` x y z, raggio: un elastico tra le due mani (legame `mano_dx`)
+  - colori: `ferro` (se manca), `nero`, `rosso`, `imbottito`, `legno`, `blu`
   - i pezzi non entrano in `--verifica`: controlla a occhio che non attraversino la figura
+
+- `assi_mondo 1`: gomiti e mani seguono gli assi del mondo e non il bacino che ruota (alzata turca, plank laterale)
+- `tre_d si`: prepara la vista 3D anche se ci sono dei `pezzo`, quando l'attrezzo è solo un appoggio (sedia, muro)
+- Al massimo 64 pose e 96 pezzi per esercizio
+- Mani su un muro: `mani_mondo` con `palmo 0 0 1` appoggia il palmo e gira le dita in su
 
 Salti e movimenti esplosivi: le molle e lo smussamento falsano la gravita'. Usa `elastico 0`, `morbido 0.015` e una posa ogni 0,04 s, con il bacino in volo su una parabola (`y = y0 + v t - 4,9 t^2`) e i piedi che lo seguono (vedi `squat_jump.txt`).
 
@@ -98,7 +103,7 @@ I muscoli si dichiarano in cima al file dell'esercizio:
     muscoli quadricipiti glutei
     muscoli_secondari femorali adduttori lombari
 
-Nomi validi: spalle, bicipiti, tricipiti, avambracci, petto, addominali, obliqui, dorsali, trapezi, lombari, glutei, quadricipiti, femorali, adduttori, polpacci, tibiali. Se l'app ha gia' un elenco dei muscoli per esercizio, usa quello come fonte invece di inventarli.
+Nomi validi: spalle, bicipiti, tricipiti, avambracci, petto, addominali, obliqui, dorsali, trapezi, lombari, glutei, quadricipiti, femorali, adduttori, polpacci, tibiali, collo. Se l'app ha gia' un elenco dei muscoli per esercizio, usa quello come fonte invece di inventarli.
 
 I confini dei muscoli sono nella funzione `regione` di `figura.c`, i colori nella funzione `tinta`.
 

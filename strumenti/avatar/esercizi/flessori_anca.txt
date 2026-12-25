@@ -1,0 +1,60 @@
+# allungamento dei flessori: ginocchio destro a terra, il bacino va avanti
+# stessi muscoli della scheda (Kneeling_Hip_Flexor)
+muscoli quadricipiti
+durata 5.6
+camera_yaw 74
+camera_altezza 8
+camera_centro 0 0.55 0.02
+zoom 1.25
+piedi_dx 0.10 0.178 -0.525
+piedi_pitch_dx 92
+ginocchia_dx 0 -1 0.2
+piedi_sx -0.10 0.09 0.42
+ginocchia_sx 0 0.6 1
+palmo 0 -0.75 0.2
+gomiti 0.7 0 -0.6
+tempo 0
+bacino 0 0.500 -0.06
+bacino_pitch 4
+schiena 2
+testa 0
+mani_mondo_dx -0.055 0.610 0.23
+mani_mondo_sx -0.17 0.610 0.23
+respiro 1
+tempo 0.9
+bacino 0 0.485 0.03
+bacino_pitch 1
+schiena -1
+testa -1
+mani_mondo_dx -0.055 0.600 0.315
+mani_mondo_sx -0.17 0.600 0.315
+respiro 0.5
+tempo 1.7
+bacino 0 0.446 0.13
+bacino_pitch -3
+schiena -4
+testa 0
+mani_mondo_dx -0.055 0.575 0.40
+mani_mondo_sx -0.17 0.575 0.40
+respiro 0
+tempo 2.8
+bacino 0 0.444 0.133
+bacino_pitch -4
+schiena -5
+mani_mondo_dx -0.055 0.575 0.402
+mani_mondo_sx -0.17 0.575 0.402
+respiro 0.9
+tempo 3.9
+bacino 0 0.446 0.13
+bacino_pitch -3
+schiena -4
+mani_mondo_dx -0.055 0.575 0.40
+mani_mondo_sx -0.17 0.575 0.40
+respiro 0.1
+tempo 4.8
+bacino 0 0.487 0.02
+bacino_pitch 1
+schiena 0
+mani_mondo_dx -0.055 0.602 0.305
+mani_mondo_sx -0.17 0.602 0.305
+respiro 0.6

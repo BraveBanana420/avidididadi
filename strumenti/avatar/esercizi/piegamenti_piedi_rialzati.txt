@@ -1,0 +1,75 @@
+# piegamenti con i piedi su un rialzo
+# stessi muscoli della scheda (Push-Ups_With_Feet_Elevated)
+muscoli petto
+muscoli_secondari spalle tricipiti
+durata 3.0
+vivo 0.4
+camera_yaw 62
+camera_altezza 9
+gomiti 0.75 0.2 -1
+palmo 0 -1 0
+piedi_yaw 0
+ginocchia 0 -1 0.1
+tre_d si
+camera_centro 0 0.42 -0.62
+zoom 1.25
+mani_mondo 0.27 0.045 0.0
+pezzo fermo scatola 0 0.34 -1.42 0.32 0.04 0.22 imbottito
+pezzo fermo tubo -0.26 0.30 -1.28 -0.26 0 -1.28 0.02
+pezzo fermo tubo 0.26 0.30 -1.28 0.26 0 -1.28 0.02
+pezzo fermo tubo -0.26 0.30 -1.58 -0.26 0 -1.58 0.02
+pezzo fermo tubo 0.26 0.30 -1.58 0.26 0 -1.58 0.02
+tempo 0
+bacino 0 0.5550 -0.4701
+bacino_pitch 91.00
+schiena 1
+testa -22
+piedi 0.09 0.570 -1.33
+piedi_pitch 88.0
+respiro 0.3
+scapole 0 0.012
+tempo 0.7
+bacino 0 0.4689 -0.4760
+bacino_pitch 96.75
+schiena -1
+testa -22
+piedi 0.09 0.570 -1.33
+piedi_pitch 88.0
+respiro 0.8
+scapole 0 -0.004
+tempo 1.35
+bacino 0 0.3839 -0.4904
+bacino_pitch 102.50
+schiena -2
+testa -22
+piedi 0.09 0.570 -1.33
+piedi_pitch 88.0
+respiro 1
+scapole 0 -0.016
+tempo 1.5
+bacino 0 0.3839 -0.4904
+bacino_pitch 102.50
+schiena -2
+testa -22
+piedi 0.09 0.570 -1.33
+piedi_pitch 88.0
+respiro 1
+scapole 0 -0.016
+tempo 1.9
+bacino 0 0.4604 -0.4770
+bacino_pitch 97.33
+schiena -4
+testa -22
+piedi 0.09 0.570 -1.33
+piedi_pitch 88.0
+respiro 0.4
+scapole 0 0.004
+tempo 2.3
+bacino 0 0.5595 -0.4701
+bacino_pitch 90.70
+schiena 3
+testa -22
+piedi 0.09 0.570 -1.33
+piedi_pitch 88.0
+respiro 0
+scapole 0 0.026

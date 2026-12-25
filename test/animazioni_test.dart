@@ -6,7 +6,7 @@ import 'package:flutter_test/flutter_test.dart';
 
 void main() {
   test('senza animazione l\'esercizio usa le foto ', () {
-    expect(animazioneDi('Incline_Push-Up'), isNull);
+    expect(animazioneDi('Esercizio_Senza_Animazione'), isNull);
   });
 
   test('una riga della mappa diventa il percorso dell\'asset', () {
@@ -94,6 +94,7 @@ void main() {
       'trapezi': 'trapezius',
       'adduttori': 'adductors',
       'polpacci': 'calves',
+      'collo': 'neck',
     };
     final esercizi = (jsonDecode(
       File('assets/esercizi.json').readAsStringSync(),

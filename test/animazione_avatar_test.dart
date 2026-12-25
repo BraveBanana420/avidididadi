@@ -214,14 +214,12 @@ void main() {
     expect(c.comandi.last, 'pausa(false)');
   });
 
-  testWidgets('niente freccia nelle anteprime e negli altri esercizi', (
-    t,
-  ) async {
+  testWidgets('niente freccia nelle anteprime e sulle macchine', (t) async {
     await mostra(t, con3d: false);
     expect(find.byType(AnimazioneAvatar), findsOneWidget);
     expect(find.byType(IconButton), findsNothing);
     await mostra(t, id: 'Leg_Extensions');
-    expect(find.byType(AnimazioneWebp), findsOneWidget);
+    expect(find.byType(AnimazioneAvatar), findsOneWidget);
     expect(find.byType(IconButton), findsNothing);
   });
 

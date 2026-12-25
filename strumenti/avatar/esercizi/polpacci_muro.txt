@@ -1,0 +1,51 @@
+# polpacci al muro: gamba destra tesa dietro, tallone a terra
+# stessi muscoli della scheda (Calf_Stretch_Hands_Against_Wall)
+muscoli polpacci
+durata 5.2
+tre_d si
+camera_yaw 104
+camera_altezza 6
+camera_centro 0 0.92 0.05
+zoom 0.96
+pezzo fermo scatola 0 1.0 0.62 0.55 1.0 0.03 ferro
+mani_mondo 0.21 1.26 0.545
+palmo 0 0.2 1
+gomiti 0.5 -1 0
+piedi_dx 0.10 0.09 -0.46
+piedi_sx -0.10 0.09 0.10
+piedi_yaw 2
+ginocchia 0.05 0 1
+tempo 0
+bacino 0 0.868 -0.10
+bacino_pitch 10
+schiena 2
+testa -6
+respiro 1
+tempo 0.9
+bacino 0 0.853 -0.03
+bacino_pitch 11
+schiena 1
+testa -7
+respiro 0.5
+tempo 1.7
+bacino 0 0.820 0.03
+bacino_pitch 11
+schiena 0
+testa -7
+respiro 0
+tempo 2.7
+bacino 0 0.821 0.028
+bacino_pitch 11
+schiena 0
+respiro 0.9
+tempo 3.6
+bacino 0 0.819 0.032
+bacino_pitch 11
+schiena 0
+respiro 0
+tempo 4.5
+bacino 0 0.855 -0.04
+bacino_pitch 10
+schiena 1
+testa -6
+respiro 0.6

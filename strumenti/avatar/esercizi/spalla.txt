@@ -1,0 +1,48 @@
+# allungamento della spalla destra: il braccio passa davanti al petto
+# stessi muscoli della scheda (Shoulder_Stretch)
+muscoli spalle
+durata 5.2
+camera_yaw 24
+camera_centro 0 0.95 0
+zoom 0.92
+vivo 0.7
+camera_altezza 7
+piedi 0.13 0.09 0
+bacino 0 0.957 0
+gomiti_dx 0.6 -0.5 0.4
+gomiti_sx -0.8 -1 0.3
+pugno_sx 0.7
+palmo_dx 0 0 -1
+palmo_sx 0 0 -1
+tempo 0
+torsione 0
+schiena 1
+testa 0
+mani_tronco_dx -0.20 -0.06 0.38
+mani_tronco_sx -0.09 -0.10 0.33
+respiro 1
+tempo 0.9
+torsione 1
+mani_tronco_dx -0.27 -0.05 0.31
+mani_tronco_sx -0.10 -0.10 0.27
+respiro 0.5
+tempo 1.7
+torsione 2
+mani_tronco_dx -0.325 -0.04 0.235
+mani_tronco_sx -0.10 -0.10 0.225
+respiro 0
+testa_yaw 8
+tempo 2.7
+mani_tronco_dx -0.32 -0.04 0.24
+mani_tronco_sx -0.10 -0.10 0.23
+respiro 0.9
+tempo 3.6
+mani_tronco_dx -0.327 -0.04 0.233
+mani_tronco_sx -0.10 -0.10 0.223
+respiro 0
+tempo 4.5
+torsione 1
+mani_tronco_dx -0.27 -0.05 0.31
+mani_tronco_sx -0.10 -0.10 0.27
+respiro 0.6
+testa_yaw 0

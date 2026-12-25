@@ -1,0 +1,81 @@
+# circonduzioni della caviglia destra, in piedi
+# stessi muscoli della scheda (Ankle_Circles)
+muscoli polpacci
+durata 2.8
+vivo 0.6
+camera_yaw 40
+camera_altezza 6
+camera_centro 0 0.90 0.05
+zoom 0.97
+mani_tronco 0.235 -0.36 0.03
+gomiti 1 0 -0.7
+pugno 0.5
+palmo -1 -0.2 0
+piedi_sx -0.10 0.09 0
+ginocchia 0.1 0 1
+schiena 2
+testa 6
+tempo 0.00
+bacino -0.0750 0.958 -0.02
+bacino_pitch 1
+bacino_roll -1
+piedi_dx 0.13 0.33 0.30
+piedi_pitch_dx 42.0
+piedi_yaw_dx 8.0
+respiro 1.00
+tempo 0.35
+bacino -0.0736 0.958 -0.02
+bacino_pitch 1
+bacino_roll -1
+piedi_dx 0.13 0.33 0.30
+piedi_pitch_dx 33.2
+piedi_yaw_dx 29.2
+respiro 0.85
+tempo 0.70
+bacino -0.0730 0.958 -0.02
+bacino_pitch 1
+bacino_roll -1
+piedi_dx 0.13 0.33 0.30
+piedi_pitch_dx 12.0
+piedi_yaw_dx 38.0
+respiro 0.50
+tempo 1.05
+bacino -0.0736 0.958 -0.02
+bacino_pitch 1
+bacino_roll -1
+piedi_dx 0.13 0.33 0.30
+piedi_pitch_dx -9.2
+piedi_yaw_dx 29.2
+respiro 0.15
+tempo 1.40
+bacino -0.0750 0.958 -0.02
+bacino_pitch 1
+bacino_roll -1
+piedi_dx 0.13 0.33 0.30
+piedi_pitch_dx -18.0
+piedi_yaw_dx 8.0
+respiro 0.00
+tempo 1.75
+bacino -0.0764 0.958 -0.02
+bacino_pitch 1
+bacino_roll -1
+piedi_dx 0.13 0.33 0.30
+piedi_pitch_dx -9.2
+piedi_yaw_dx -13.2
+respiro 0.15
+tempo 2.10
+bacino -0.0770 0.958 -0.02
+bacino_pitch 1
+bacino_roll -1
+piedi_dx 0.13 0.33 0.30
+piedi_pitch_dx 12.0
+piedi_yaw_dx -22.0
+respiro 0.50
+tempo 2.45
+bacino -0.0764 0.958 -0.02
+bacino_pitch 1
+bacino_roll -1
+piedi_dx 0.13 0.33 0.30
+piedi_pitch_dx 33.2
+piedi_yaw_dx -13.2
+respiro 0.85

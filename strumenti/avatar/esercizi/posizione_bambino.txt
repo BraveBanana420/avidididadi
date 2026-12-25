@@ -1,0 +1,51 @@
+# posizione del bambino: dalle mani e ginocchia ci si siede sui talloni
+# stessi muscoli della scheda (Childs_Pose)
+muscoli lombari
+muscoli_secondari glutei dorsali
+durata 6.4
+camera_yaw 66
+camera_altezza 11
+camera_centro 0 0.32 0.05
+zoom 1.45
+mani_mondo 0.18 0.045 0.50
+palmo 0 -1 0
+gomiti 1 0.1 0
+piedi 0.10 0.065 -0.44
+piedi_pitch 165
+ginocchia 0.15 -1 0.4
+tempo 0
+bacino 0 0.505 0
+bacino_pitch 84
+schiena 2
+testa -8
+respiro 0.8
+tempo 0.9
+bacino 0 0.45 -0.20
+bacino_pitch 86
+schiena 10
+testa 2
+respiro 0.5
+tempo 1.8
+bacino 0 0.265 -0.375
+bacino_pitch 87
+schiena 16
+testa 8
+respiro 0
+tempo 3.1
+bacino 0 0.272 -0.375
+bacino_pitch 86
+schiena 18
+testa 8
+respiro 1
+tempo 4.4
+bacino 0 0.262 -0.377
+bacino_pitch 87
+schiena 16
+testa 8
+respiro 0.1
+tempo 5.4
+bacino 0 0.45 -0.20
+bacino_pitch 86
+schiena 10
+testa 0
+respiro 0.6

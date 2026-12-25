@@ -103,7 +103,9 @@ else:
         for r in ex.map(animazione, [(n, s, g) for n in elenco(arg) for s in stili for g in giri]): print(r, flush=True)
     if tre_d:
         # niente 3D con attrezzi e macchine: li' la posizione e' obbligata e girarla non serve
-        nomi = [n for n in elenco(arg) if not re.search(r'^(pezzo|attrezzo)\s', (QUI/'esercizi'/f'{n}.txt').read_text(), re.M)]
+        testo = {n: (QUI/'esercizi'/f'{n}.txt').read_text() for n in elenco(arg)}
+        # 'tre_d si' lo rimette dove l'attrezzo e' solo un appoggio (sedia, rialzo, muro)
+        nomi = [n for n, t in testo.items() if re.search(r'^tre_d si', t, re.M) or not re.search(r'^(pezzo|attrezzo)\s', t, re.M)]
         for n in nomi:
             print(dati3d(n), flush=True)
             if 'muscoli' in stili: print(pelle3d(n, 'muscoli'), flush=True)

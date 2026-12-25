@@ -1,0 +1,64 @@
+# femorali da seduto: gamba destra distesa
+# stessi muscoli della scheda (Seated_Floor_Hamstring_Stretch)
+muscoli femorali
+muscoli_secondari polpacci
+durata 5.6
+camera_yaw 58
+camera_altezza 13
+camera_centro 0 0.32 0.28
+zoom 1.35
+piedi_dx 0.12 0.075 0.84
+piedi_pitch_dx -78
+ginocchia_dx 0 1 0
+piedi_sx -0.10 0.095 0.36
+piedi_pitch_sx 6
+piedi_yaw_sx 80
+ginocchia_sx -1 0.12 0.2
+palmo 0 -0.6 0.1
+gomiti 0.8 0.3 0
+tempo 0
+bacino 0 0.125 0
+bacino_pitch 2
+schiena 4
+testa -4
+mani_mondo_dx 0.18 0.22 0.42
+mani_mondo_sx 0.02 0.22 0.42
+respiro 1
+tempo 0.9
+bacino 0 0.127 0
+bacino_pitch 20
+schiena 18
+testa -2
+mani_mondo_dx 0.19 0.18 0.60
+mani_mondo_sx 0.03 0.19 0.60
+respiro 0.5
+tempo 1.8
+bacino 0 0.130 0
+bacino_pitch 34
+schiena 32
+testa 2
+mani_mondo_dx 0.19 0.15 0.74
+mani_mondo_sx 0.04 0.16 0.74
+respiro 0
+tempo 2.9
+bacino 0 0.130 0
+bacino_pitch 33
+schiena 31
+mani_mondo_dx 0.19 0.15 0.74
+mani_mondo_sx 0.04 0.16 0.74
+respiro 0.9
+tempo 3.9
+bacino 0 0.131 0
+bacino_pitch 36
+schiena 33
+mani_mondo_dx 0.19 0.15 0.745
+mani_mondo_sx 0.04 0.16 0.745
+respiro 0
+tempo 4.8
+bacino 0 0.127 0
+bacino_pitch 19
+schiena 17
+testa -2
+mani_mondo_dx 0.19 0.18 0.59
+mani_mondo_sx 0.03 0.19 0.59
+respiro 0.6
