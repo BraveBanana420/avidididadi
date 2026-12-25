@@ -1,0 +1,114 @@
+# alzate frontali con disco
+# stessi muscoli della scheda (Front_Plate_Raise)
+muscoli spalle
+durata 3.0
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 56
+camera_altezza 7
+camera_centro 0 0.98 0.08
+zoom 0.92
+piedi 0.14 0.09 0
+piedi_yaw 12
+ginocchia 0.25 0 1
+gomiti 0.6 -0.5 -0.6
+palmo -0.5 0 0
+pezzo mano_dx tubo -0.018 -0.135 0.0 0.018 -0.135 0.0 0.155 nero
+pezzo mano_dx tubo -0.022 -0.135 0.0 0.022 -0.135 0.0 0.05 rosso
+tempo 0.000
+bacino 0 0.9570 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0000 0
+mani_arco 0.135 21.00 0.52
+respiro 1.00
+tempo 0.190
+bacino 0 0.9572 -0.0006
+bacino_pitch 0.79
+schiena 0.84
+testa 0
+scapole 0.0006 0
+mani_arco 0.135 28.38 0.52
+respiro 0.90
+tempo 0.380
+bacino 0 0.9577 -0.0021
+bacino_pitch 0.30
+schiena 0.47
+testa 0
+scapole 0.0021 0
+mani_arco 0.135 45.99 0.52
+respiro 0.65
+tempo 0.570
+bacino 0 0.9583 -0.0039
+bacino_pitch -0.30
+schiena 0.03
+testa 0
+scapole 0.0039 0
+mani_arco 0.135 67.01 0.52
+respiro 0.35
+tempo 0.760
+bacino 0 0.9588 -0.0054
+bacino_pitch -0.79
+schiena -0.34
+testa 0
+scapole 0.0054 0
+mani_arco 0.135 84.62 0.52
+respiro 0.10
+tempo 0.950
+bacino 0 0.9590 -0.0060
+bacino_pitch -1.00
+schiena -0.50
+testa 0
+scapole 0.0060 0
+mani_arco 0.135 92.00 0.52
+respiro 0.00
+tempo 1.150
+bacino 0 0.9590 -0.0060
+bacino_pitch -1.00
+schiena -0.50
+testa 0
+scapole 0.0060 0
+mani_arco 0.135 92.00 0.52
+respiro 0.00
+tempo 1.400
+bacino 0 0.9588 -0.0054
+bacino_pitch -0.79
+schiena -0.34
+testa 0
+scapole 0.0054 0
+mani_arco 0.135 84.62 0.52
+respiro 0.10
+tempo 1.650
+bacino 0 0.9583 -0.0039
+bacino_pitch -0.30
+schiena 0.03
+testa 0
+scapole 0.0039 0
+mani_arco 0.135 67.01 0.52
+respiro 0.35
+tempo 1.900
+bacino 0 0.9577 -0.0021
+bacino_pitch 0.30
+schiena 0.47
+testa 0
+scapole 0.0021 0
+mani_arco 0.135 45.99 0.52
+respiro 0.65
+tempo 2.150
+bacino 0 0.9572 -0.0006
+bacino_pitch 0.79
+schiena 0.84
+testa 0
+scapole 0.0006 0
+mani_arco 0.135 28.38 0.52
+respiro 0.90
+tempo 2.400
+bacino 0 0.9570 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0000 0
+mani_arco 0.135 21.00 0.52
+respiro 1.00

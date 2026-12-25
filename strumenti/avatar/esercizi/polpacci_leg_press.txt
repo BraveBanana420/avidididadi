@@ -1,0 +1,149 @@
+# polpacci alla leg press: si muovono solo le caviglie, la pedana scorre sulle guide
+# stessi muscoli della scheda (Calf_Press_On_The_Leg_Press_Machine)
+muscoli polpacci
+durata 2.8
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 72
+camera_altezza 9
+camera_centro 0 0.72 0.22
+zoom 1.0
+pezzo fermo scatola 0 0.27 0.02 0.20 0.04 0.18 -12 imbottito
+pezzo fermo scatola 0 0.60 -0.37 0.20 0.38 0.04 42 imbottito
+pezzo fermo tubo -0.30 0.04 -0.45 -0.30 0.04 1.05 0.030
+pezzo fermo tubo 0.30 0.04 -0.45 0.30 0.04 1.05 0.030
+pezzo fermo tubo -0.30 0.04 -0.45 0.30 0.04 -0.45 0.030
+pezzo fermo tubo -0.30 0.04 1.05 0.30 0.04 1.05 0.030
+pezzo fermo tubo -0.33 0.14 0.02 -0.33 1.17 1.05 0.025
+pezzo fermo tubo 0.33 0.14 0.02 0.33 1.17 1.05 0.025
+pezzo fermo tubo -0.33 1.17 1.05 -0.33 0.04 1.05 0.025
+pezzo fermo tubo 0.33 1.17 1.05 0.33 0.04 1.05 0.025
+pezzo fermo tubo 0 0.60 -0.42 0 0.04 -0.45 0.030
+pezzo fermo tubo 0.27 0.22 0.06 0.27 0.40 0.06 0.016
+pezzo fermo tubo -0.27 0.22 0.06 -0.27 0.40 0.06 0.016
+pezzo mobile scatola 0 0.025 -0.10 0.33 0.02 0.15 0 nero
+pezzo mobile scatola 0.33 0.045 0.025 0.022 0.03 0.255 0 ferro
+pezzo mobile tubo 0.33 -0.10 0.251 0.33 0.19 0.251 0.040 nero
+pezzo mobile tubo 0.33 0.045 0.161 0.55 0.045 0.161 0.022
+pezzo mobile tubo 0.42 0.045 0.161 0.47 0.045 0.161 0.17 nero
+pezzo mobile tubo 0.47 0.045 0.161 0.49 0.045 0.161 0.12 rosso
+pezzo mobile scatola -0.33 0.045 0.025 0.022 0.03 0.255 0 ferro
+pezzo mobile tubo -0.33 -0.10 0.251 -0.33 0.19 0.251 0.040 nero
+pezzo mobile tubo -0.33 0.045 0.161 -0.55 0.045 0.161 0.022
+pezzo mobile tubo -0.42 0.045 0.161 -0.47 0.045 0.161 0.17 nero
+pezzo mobile tubo -0.47 0.045 0.161 -0.49 0.045 0.161 0.12 rosso
+mobile_giro 45
+piedi_yaw 0
+ginocchia 0.25 1 -1
+mani_mondo 0.27 0.41 0.03
+palmo -1 0 0
+gomiti 0.5 0 -1
+tempo 0.000
+bacino 0 0.42 0
+bacino_pitch -42
+schiena 2
+testa 12
+piedi 0.12 0.9195 0.6829
+piedi_pitch -147.00
+mobile 0 1.0970 0.6221
+respiro 1.00
+tempo 0.180
+bacino 0 0.42 0
+bacino_pitch -42
+schiena 2
+testa 12
+piedi 0.12 0.9195 0.6829
+piedi_pitch -142.42
+mobile 0 1.1051 0.6302
+respiro 0.90
+tempo 0.360
+bacino 0 0.42 0
+bacino_pitch -42
+schiena 2
+testa 12
+piedi 0.12 0.9195 0.6829
+piedi_pitch -131.51
+mobile 0 1.1229 0.6481
+respiro 0.65
+tempo 0.540
+bacino 0 0.42 0
+bacino_pitch -42
+schiena 2
+testa 12
+piedi 0.12 0.9195 0.6829
+piedi_pitch -118.49
+mobile 0 1.1410 0.6661
+respiro 0.35
+tempo 0.720
+bacino 0 0.42 0
+bacino_pitch -42
+schiena 2
+testa 12
+piedi 0.12 0.9195 0.6829
+piedi_pitch -107.58
+mobile 0 1.1527 0.6778
+respiro 0.10
+tempo 0.900
+bacino 0 0.42 0
+bacino_pitch -42
+schiena 2
+testa 12
+piedi 0.12 0.9195 0.6829
+piedi_pitch -103.00
+mobile 0 1.1565 0.6816
+respiro 0.00
+tempo 1.200
+bacino 0 0.42 0
+bacino_pitch -42
+schiena 2
+testa 12
+piedi 0.12 0.9195 0.6829
+piedi_pitch -103.00
+mobile 0 1.1565 0.6816
+respiro 0.00
+tempo 1.420
+bacino 0 0.42 0
+bacino_pitch -42
+schiena 2
+testa 12
+piedi 0.12 0.9195 0.6829
+piedi_pitch -107.58
+mobile 0 1.1527 0.6778
+respiro 0.10
+tempo 1.640
+bacino 0 0.42 0
+bacino_pitch -42
+schiena 2
+testa 12
+piedi 0.12 0.9195 0.6829
+piedi_pitch -118.49
+mobile 0 1.1410 0.6661
+respiro 0.35
+tempo 1.860
+bacino 0 0.42 0
+bacino_pitch -42
+schiena 2
+testa 12
+piedi 0.12 0.9195 0.6829
+piedi_pitch -131.51
+mobile 0 1.1229 0.6481
+respiro 0.65
+tempo 2.080
+bacino 0 0.42 0
+bacino_pitch -42
+schiena 2
+testa 12
+piedi 0.12 0.9195 0.6829
+piedi_pitch -142.42
+mobile 0 1.1051 0.6302
+respiro 0.90
+tempo 2.300
+bacino 0 0.42 0
+bacino_pitch -42
+schiena 2
+testa 12
+piedi 0.12 0.9195 0.6829
+piedi_pitch -147.00
+mobile 0 1.0970 0.6221
+respiro 1.00

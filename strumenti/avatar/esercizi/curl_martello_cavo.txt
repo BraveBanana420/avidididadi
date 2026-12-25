@@ -1,0 +1,142 @@
+# curl a martello al cavo basso con corda
+# stessi muscoli della scheda (Cable_Hammer_Curls_-_Rope_Attachment)
+muscoli bicipiti
+durata 3.0
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 58
+camera_altezza 7
+camera_centro 0 0.98 0.25
+zoom 0.84
+piedi 0.14 0.09 0
+piedi_yaw 12
+ginocchia 0.25 0 1
+gomiti 0.15 -0.3 -1
+pezzo fermo tubo -0.17 0 0.85 -0.17 1.75 0.85 0.025 
+pezzo fermo tubo 0.17 0 0.85 0.17 1.75 0.85 0.025 
+pezzo fermo tubo -0.17 1.75 0.85 0.17 1.75 0.85 0.025 
+pezzo fermo tubo -0.3 0.03 0.85 0.3 0.03 0.85 0.03 
+pezzo fermo scatola 0 0.14 0.88 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.202 0.88 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.264 0.88 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.326 0.88 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.388 0.88 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.45 0.88 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.512 0.88 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.5740000000000001 0.88 0.135 0.027 0.07 0 rosso
+pezzo fermo tubo -0.17 0.13 0.85 0.17 0.13 0.85 0.018 
+pezzo fermo tubo 0 0.13 0.85 0 0.13 0.72 0.018 
+pezzo fermo tubo -0.02 0.13 0.72 0.02 0.13 0.72 0.05 nero
+pezzo mano_dx cavo 0 0 0 0 0.13 0.72 0.011 nero
+pezzo mano_dx palla 0 0 0 0.030 nero
+pezzo mano_sx cavo 0 0 0 0 0.13 0.72 0.011 nero
+pezzo mano_sx palla 0 0 0 0.030 nero
+tempo 0.000
+bacino 0 0.9570 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0000 0
+mani_mondo 0.1 0.8957 0.1366
+palmo -0.5 0 0
+respiro 1.00
+tempo 0.190
+bacino 0 0.9572 -0.0006
+bacino_pitch 0.79
+schiena 0.84
+testa 0
+scapole 0.0006 0
+mani_mondo 0.1 0.9205 0.1827
+palmo -0.5 0 0
+respiro 0.90
+tempo 0.380
+bacino 0 0.9577 -0.0021
+bacino_pitch 0.30
+schiena 0.47
+testa 0
+scapole 0.0021 0
+mani_mondo 0.1 1.0085 0.2688
+palmo -0.5 0 0
+respiro 0.65
+tempo 0.570
+bacino 0 0.9583 -0.0039
+bacino_pitch -0.30
+schiena 0.03
+testa 0
+scapole 0.0039 0
+mani_mondo 0.1 1.1453 0.3114
+palmo -0.5 0 0
+respiro 0.35
+tempo 0.760
+bacino 0 0.9588 -0.0054
+bacino_pitch -0.79
+schiena -0.34
+testa 0
+scapole 0.0054 0
+mani_mondo 0.1 1.2601 0.2899
+palmo -0.5 0 0
+respiro 0.10
+tempo 0.950
+bacino 0 0.9590 -0.0060
+bacino_pitch -1.00
+schiena -0.50
+testa 0
+scapole 0.0060 0
+mani_mondo 0.1 1.3023 0.2665
+palmo -0.5 0 0
+respiro 0.00
+tempo 1.150
+bacino 0 0.9590 -0.0060
+bacino_pitch -1.00
+schiena -0.50
+testa 0
+scapole 0.0060 0
+mani_mondo 0.1 1.3023 0.2665
+palmo -0.5 0 0
+respiro 0.00
+tempo 1.400
+bacino 0 0.9588 -0.0054
+bacino_pitch -0.79
+schiena -0.34
+testa 0
+scapole 0.0054 0
+mani_mondo 0.1 1.2601 0.2899
+palmo -0.5 0 0
+respiro 0.10
+tempo 1.650
+bacino 0 0.9583 -0.0039
+bacino_pitch -0.30
+schiena 0.03
+testa 0
+scapole 0.0039 0
+mani_mondo 0.1 1.1453 0.3114
+palmo -0.5 0 0
+respiro 0.35
+tempo 1.900
+bacino 0 0.9577 -0.0021
+bacino_pitch 0.30
+schiena 0.47
+testa 0
+scapole 0.0021 0
+mani_mondo 0.1 1.0085 0.2688
+palmo -0.5 0 0
+respiro 0.65
+tempo 2.150
+bacino 0 0.9572 -0.0006
+bacino_pitch 0.79
+schiena 0.84
+testa 0
+scapole 0.0006 0
+mani_mondo 0.1 0.9205 0.1827
+palmo -0.5 0 0
+respiro 0.90
+tempo 2.400
+bacino 0 0.9570 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0000 0
+mani_mondo 0.1 0.8957 0.1366
+palmo -0.5 0 0
+respiro 1.00

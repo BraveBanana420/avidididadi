@@ -1,0 +1,168 @@
+# windmill: kettlebell in alto a destra, la mano sinistra scende verso il piede sinistro
+# stessi muscoli della scheda (Kettlebell_Windmill)
+muscoli addominali obliqui
+muscoli_secondari glutei femorali spalle tricipiti
+durata 4.0
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 6
+camera_altezza 7
+camera_centro 0 1.1 0
+zoom 0.76
+piedi_dx 0.30 0.09 0
+piedi_sx -0.34 0.09 0
+piedi_yaw_dx -10
+piedi_yaw_sx -38
+ginocchia 0.1 0 1
+scapole 0.02 0
+gomiti_dx 1 0 -0.2
+gomiti_sx -1 0 -0.3
+palmo_dx 0 0 0.5
+palmo_sx 0.5 0 0
+pugno_sx 0.2
+pezzo mano_dx kettlebell
+tempo 0.000
+bacino 0.0000 0.9450 -0.0000
+bacino_roll 0.00
+bacino_pitch 0.00
+laterale 0.00
+torsione 0.00
+schiena 0
+testa 0
+testa_yaw 0.00
+mani_mondo_dx 0.2000 2.1200 -0.0000
+mani_mondo_sx -0.2700 0.8800 0.0200
+respiro 0.00
+tempo 0.330
+bacino 0.0135 0.9398 -0.0031
+bacino_roll 4.58
+bacino_pitch 0.62
+laterale 2.91
+torsione 3.12
+schiena 0
+testa 0
+testa_yaw 3.64
+mani_mondo_dx 0.1792 2.1200 -0.0042
+mani_mondo_sx -0.2783 0.8259 0.0262
+respiro 0.10
+tempo 0.660
+bacino 0.0458 0.9274 -0.0106
+bacino_roll 15.49
+bacino_pitch 2.11
+laterale 9.86
+torsione 10.56
+schiena 0
+testa 0
+testa_yaw 12.32
+mani_mondo_dx 0.1296 2.1200 -0.0141
+mani_mondo_sx -0.2982 0.6970 0.0411
+respiro 0.35
+tempo 0.990
+bacino 0.0842 0.9126 -0.0194
+bacino_roll 28.51
+bacino_pitch 3.89
+laterale 18.14
+torsione 19.44
+schiena 0
+testa 0
+testa_yaw 22.68
+mani_mondo_dx 0.0438 2.0904 -0.0259
+mani_mondo_sx -0.3159 0.5430 0.0589
+respiro 0.65
+tempo 1.320
+bacino 0.1165 0.9002 -0.0269
+bacino_roll 39.42
+bacino_pitch 5.38
+laterale 25.09
+torsione 26.88
+schiena 0
+testa 0
+testa_yaw 31.36
+mani_mondo_dx -0.0505 2.0408 -0.0358
+mani_mondo_sx -0.3258 0.4141 0.0738
+respiro 0.90
+tempo 1.650
+bacino 0.1300 0.8950 -0.0300
+bacino_roll 44.00
+bacino_pitch 6.00
+laterale 28.00
+torsione 30.00
+schiena 0
+testa 0
+testa_yaw 35.00
+mani_mondo_dx -0.0900 2.0200 -0.0400
+mani_mondo_sx -0.3300 0.3600 0.0800
+respiro 1.00
+tempo 1.800
+bacino 0.1300 0.8950 -0.0300
+bacino_roll 44.00
+bacino_pitch 6.00
+laterale 28.00
+torsione 30.00
+schiena 0
+testa 0
+testa_yaw 35.00
+mani_mondo_dx -0.0900 2.0200 -0.0400
+mani_mondo_sx -0.3300 0.3600 0.0800
+respiro 1.00
+tempo 2.080
+bacino 0.1165 0.9002 -0.0269
+bacino_roll 39.42
+bacino_pitch 5.38
+laterale 25.09
+torsione 26.88
+schiena 0
+testa 0
+testa_yaw 31.36
+mani_mondo_dx -0.0505 2.0408 -0.0358
+mani_mondo_sx -0.3258 0.4141 0.0738
+respiro 0.90
+tempo 2.360
+bacino 0.0842 0.9126 -0.0194
+bacino_roll 28.51
+bacino_pitch 3.89
+laterale 18.14
+torsione 19.44
+schiena 0
+testa 0
+testa_yaw 22.68
+mani_mondo_dx 0.0438 2.0904 -0.0259
+mani_mondo_sx -0.3159 0.5430 0.0589
+respiro 0.65
+tempo 2.640
+bacino 0.0458 0.9274 -0.0106
+bacino_roll 15.49
+bacino_pitch 2.11
+laterale 9.86
+torsione 10.56
+schiena 0
+testa 0
+testa_yaw 12.32
+mani_mondo_dx 0.1296 2.1200 -0.0141
+mani_mondo_sx -0.2982 0.6970 0.0411
+respiro 0.35
+tempo 2.920
+bacino 0.0135 0.9398 -0.0031
+bacino_roll 4.58
+bacino_pitch 0.62
+laterale 2.91
+torsione 3.12
+schiena 0
+testa 0
+testa_yaw 3.64
+mani_mondo_dx 0.1792 2.1200 -0.0042
+mani_mondo_sx -0.2783 0.8259 0.0262
+respiro 0.10
+tempo 3.200
+bacino 0.0000 0.9450 -0.0000
+bacino_roll 0.00
+bacino_pitch 0.00
+laterale 0.00
+torsione 0.00
+schiena 0
+testa 0
+testa_yaw 0.00
+mani_mondo_dx 0.2000 2.1200 -0.0000
+mani_mondo_sx -0.2700 0.8800 0.0200
+respiro 0.00

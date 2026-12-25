@@ -1,0 +1,130 @@
+# rullo sotto il gluteo destro, caviglia destra sul ginocchio sinistro
+# stessi muscoli della scheda (Piriformis-SMR)
+muscoli glutei
+durata 4.4
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 36
+camera_altezza 12
+camera_centro 0 0.42 0.1
+zoom 1.25
+pezzo mobile tubo -0.24 0 0 0.24 0 0 0.075 blu
+pezzo mobile tubo -0.25 0 0 0.25 0 0 0.045 nero
+pugno 0
+piede_gamba_dx si
+mani_mondo 0.26 0.045 -0.38
+palmo 0 -1 0
+gomiti 0.4 0 -1
+piedi_sx -0.13 0.09 0.50
+ginocchia_sx -0.1 1 0.4
+ginocchia_dx 1 0.25 0.35
+piedi_pitch_dx 5
+tempo 0.000
+bacino 0.030 0.238 -0.0500
+bacino_roll -9
+bacino_pitch -34.00
+schiena 6
+testa 14
+mobile 0.03 0.075 -0.0300
+piedi_dx -0.17 0.5450 0.2700
+respiro 1.00
+tempo 0.380
+bacino 0.030 0.238 -0.0396
+bacino_roll -9
+bacino_pitch -34.62
+schiena 6
+testa 14
+mobile 0.03 0.075 -0.0248
+piedi_dx -0.17 0.5466 0.2752
+respiro 0.90
+tempo 0.760
+bacino 0.030 0.238 -0.0148
+bacino_roll -9
+bacino_pitch -36.11
+schiena 6
+testa 14
+mobile 0.03 0.075 -0.0124
+piedi_dx -0.17 0.5503 0.2876
+respiro 0.65
+tempo 1.140
+bacino 0.030 0.238 0.0148
+bacino_roll -9
+bacino_pitch -37.89
+schiena 6
+testa 14
+mobile 0.03 0.075 0.0024
+piedi_dx -0.17 0.5547 0.3024
+respiro 0.35
+tempo 1.520
+bacino 0.030 0.238 0.0396
+bacino_roll -9
+bacino_pitch -39.38
+schiena 6
+testa 14
+mobile 0.03 0.075 0.0148
+piedi_dx -0.17 0.5584 0.3148
+respiro 0.10
+tempo 1.900
+bacino 0.030 0.238 0.0500
+bacino_roll -9
+bacino_pitch -40.00
+schiena 6
+testa 14
+mobile 0.03 0.075 0.0200
+piedi_dx -0.17 0.5600 0.3200
+respiro 0.00
+tempo 2.100
+bacino 0.030 0.238 0.0500
+bacino_roll -9
+bacino_pitch -40.00
+schiena 6
+testa 14
+mobile 0.03 0.075 0.0200
+piedi_dx -0.17 0.5600 0.3200
+respiro 0.00
+tempo 2.480
+bacino 0.030 0.238 0.0396
+bacino_roll -9
+bacino_pitch -39.38
+schiena 6
+testa 14
+mobile 0.03 0.075 0.0148
+piedi_dx -0.17 0.5584 0.3148
+respiro 0.10
+tempo 2.860
+bacino 0.030 0.238 0.0148
+bacino_roll -9
+bacino_pitch -37.89
+schiena 6
+testa 14
+mobile 0.03 0.075 0.0024
+piedi_dx -0.17 0.5547 0.3024
+respiro 0.35
+tempo 3.240
+bacino 0.030 0.238 -0.0148
+bacino_roll -9
+bacino_pitch -36.11
+schiena 6
+testa 14
+mobile 0.03 0.075 -0.0124
+piedi_dx -0.17 0.5503 0.2876
+respiro 0.65
+tempo 3.620
+bacino 0.030 0.238 -0.0396
+bacino_roll -9
+bacino_pitch -34.62
+schiena 6
+testa 14
+mobile 0.03 0.075 -0.0248
+piedi_dx -0.17 0.5466 0.2752
+respiro 0.90
+tempo 4.000
+bacino 0.030 0.238 -0.0500
+bacino_roll -9
+bacino_pitch -34.00
+schiena 6
+testa 14
+mobile 0.03 0.075 -0.0300
+piedi_dx -0.17 0.5450 0.2700
+respiro 1.00

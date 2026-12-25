@@ -1,0 +1,118 @@
+# rematore con bilanciere: la barra arriva all'addome
+# stessi muscoli della scheda (Bent_Over_Barbell_Row)
+muscoli dorsali
+muscoli_secondari bicipiti spalle
+durata 2.8
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 56
+camera_altezza 7
+camera_centro 0 0.78 0
+zoom 0.98
+piedi 0.15 0.09 0
+piedi_yaw 8
+ginocchia 0.2 0 1
+gomiti 0.7 0.8 -1
+palmo 0 0 -0.5
+pezzo mani tubo -0.98 0 0 0.98 0 0 0.014
+pezzo mani tubo -0.78 0 0 -0.73 0 0 0.21 nero
+pezzo mani tubo 0.73 0 0 0.78 0 0 0.21 nero
+pezzo mani tubo -0.80 0 0 -0.78 0 0 0.130 rosso
+pezzo mani tubo 0.78 0 0 0.80 0 0 0.130 rosso
+tempo 0.000
+bacino 0 0.8850 -0.2
+bacino_pitch 62.00
+schiena 2.00
+testa -26
+mani_mondo 0.29 0.5713 0.2351
+scapole 0 0.0200
+respiro 1.00
+tempo 0.190
+bacino 0 0.8854 -0.2
+bacino_pitch 61.69
+schiena 1.69
+testa -26
+mani_mondo 0.29 0.6046 0.2143
+scapole 0 0.0153
+respiro 0.90
+tempo 0.380
+bacino 0 0.8864 -0.2
+bacino_pitch 60.94
+schiena 0.94
+testa -26
+mani_mondo 0.29 0.6839 0.1647
+scapole 0 0.0042
+respiro 0.65
+tempo 0.570
+bacino 0 0.8876 -0.2
+bacino_pitch 60.06
+schiena 0.06
+testa -26
+mani_mondo 0.29 0.7787 0.1055
+scapole 0 -0.0092
+respiro 0.35
+tempo 0.760
+bacino 0 0.8886 -0.2
+bacino_pitch 59.31
+schiena -0.69
+testa -26
+mani_mondo 0.29 0.8580 0.0559
+scapole 0 -0.0203
+respiro 0.10
+tempo 0.950
+bacino 0 0.8890 -0.2
+bacino_pitch 59.00
+schiena -1.00
+testa -26
+mani_mondo 0.29 0.8913 0.0351
+scapole 0 -0.0250
+respiro 0.00
+tempo 1.150
+bacino 0 0.8890 -0.2
+bacino_pitch 59.00
+schiena -1.00
+testa -26
+mani_mondo 0.29 0.8913 0.0351
+scapole 0 -0.0250
+respiro 0.00
+tempo 1.400
+bacino 0 0.8886 -0.2
+bacino_pitch 59.31
+schiena -0.69
+testa -26
+mani_mondo 0.29 0.8580 0.0559
+scapole 0 -0.0203
+respiro 0.10
+tempo 1.650
+bacino 0 0.8876 -0.2
+bacino_pitch 60.06
+schiena 0.06
+testa -26
+mani_mondo 0.29 0.7787 0.1055
+scapole 0 -0.0092
+respiro 0.35
+tempo 1.900
+bacino 0 0.8864 -0.2
+bacino_pitch 60.94
+schiena 0.94
+testa -26
+mani_mondo 0.29 0.6839 0.1647
+scapole 0 0.0042
+respiro 0.65
+tempo 2.150
+bacino 0 0.8854 -0.2
+bacino_pitch 61.69
+schiena 1.69
+testa -26
+mani_mondo 0.29 0.6046 0.2143
+scapole 0 0.0153
+respiro 0.90
+tempo 2.400
+bacino 0 0.8850 -0.2
+bacino_pitch 62.00
+schiena 2.00
+testa -26
+mani_mondo 0.29 0.5713 0.2351
+scapole 0 0.0200
+respiro 1.00

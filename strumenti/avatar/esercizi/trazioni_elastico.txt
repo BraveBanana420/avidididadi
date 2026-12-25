@@ -1,0 +1,155 @@
+# trazioni con elastico sotto i piedi
+# stessi muscoli della scheda (Band_Assisted_Pull-Up)
+muscoli dorsali
+muscoli_secondari addominali obliqui avambracci
+durata 3.2
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 140
+camera_altezza 7
+camera_centro 0 1.24 0
+zoom 0.7
+pezzo fermo tubo -0.7 2.3 0 0.7 2.3 0 0.016 
+pezzo fermo tubo -0.7 0 0 -0.7 2.3 0 0.03 
+pezzo fermo tubo -0.7 0.03 -0.4 -0.7 0.03 0.4 0.03 
+pezzo fermo tubo 0.7 0 0 0.7 2.3 0 0.03 
+pezzo fermo tubo 0.7 0.03 -0.4 0.7 0.03 0.4 0.03 
+gomiti 1 -0.8 0.1
+piedi_pitch 40
+palmo 0 0 0.5
+pezzo piedi cavo 0.07 -0.06 0.03 0.03 2.30 0 0.014 rosso
+pezzo piedi cavo -0.07 -0.06 0.03 -0.03 2.30 0 0.014 rosso
+pezzo piedi tubo -0.13 -0.07 0.03 0.13 -0.07 0.03 0.014 rosso
+tempo 0.000
+bacino 0 1.1100 -0.0200
+bacino_pitch 0.00
+schiena 0.00
+testa -4.00
+mani_mondo 0.31 2.220 -0.02
+scapole 0.0300 0.0000
+piedi 0.07 0.4200 -0.0200
+piedi_pitch 12
+ginocchia 0.1 0 1
+respiro 1.00
+tempo 0.220
+bacino 0 1.1667 -0.0325
+bacino_pitch -1.35
+schiena -0.62
+testa -3.38
+mani_mondo 0.31 2.220 -0.02
+scapole 0.0248 -0.0021
+piedi 0.07 0.4730 -0.0242
+piedi_pitch 12
+ginocchia 0.1 0 1
+respiro 0.90
+tempo 0.440
+bacino 0 1.3018 -0.0622
+bacino_pitch -4.58
+schiena -2.11
+testa -1.89
+mani_mondo 0.31 2.220 -0.02
+scapole 0.0124 -0.0070
+piedi 0.07 0.5995 -0.0341
+piedi_pitch 12
+ginocchia 0.1 0 1
+respiro 0.65
+tempo 0.660
+bacino 0 1.4632 -0.0978
+bacino_pitch -8.42
+schiena -3.89
+testa -0.11
+mani_mondo 0.31 2.220 -0.02
+scapole -0.0024 -0.0130
+piedi 0.07 0.7505 -0.0459
+piedi_pitch 12
+ginocchia 0.1 0 1
+respiro 0.35
+tempo 0.880
+bacino 0 1.5983 -0.1275
+bacino_pitch -11.65
+schiena -5.38
+testa 1.38
+mani_mondo 0.31 2.220 -0.02
+scapole -0.0148 -0.0179
+piedi 0.07 0.8770 -0.0558
+piedi_pitch 12
+ginocchia 0.1 0 1
+respiro 0.10
+tempo 1.100
+bacino 0 1.6550 -0.1400
+bacino_pitch -13.00
+schiena -6.00
+testa 2.00
+mani_mondo 0.31 2.220 -0.02
+scapole -0.0200 -0.0200
+piedi 0.07 0.9300 -0.0600
+piedi_pitch 12
+ginocchia 0.1 0 1
+respiro 0.00
+tempo 1.300
+bacino 0 1.6550 -0.1400
+bacino_pitch -13.00
+schiena -6.00
+testa 2.00
+mani_mondo 0.31 2.220 -0.02
+scapole -0.0200 -0.0200
+piedi 0.07 0.9300 -0.0600
+piedi_pitch 12
+ginocchia 0.1 0 1
+respiro 0.00
+tempo 1.600
+bacino 0 1.5983 -0.1275
+bacino_pitch -11.65
+schiena -5.38
+testa 1.38
+mani_mondo 0.31 2.220 -0.02
+scapole -0.0148 -0.0179
+piedi 0.07 0.8770 -0.0558
+piedi_pitch 12
+ginocchia 0.1 0 1
+respiro 0.10
+tempo 1.900
+bacino 0 1.4632 -0.0978
+bacino_pitch -8.42
+schiena -3.89
+testa -0.11
+mani_mondo 0.31 2.220 -0.02
+scapole -0.0024 -0.0130
+piedi 0.07 0.7505 -0.0459
+piedi_pitch 12
+ginocchia 0.1 0 1
+respiro 0.35
+tempo 2.200
+bacino 0 1.3018 -0.0622
+bacino_pitch -4.58
+schiena -2.11
+testa -1.89
+mani_mondo 0.31 2.220 -0.02
+scapole 0.0124 -0.0070
+piedi 0.07 0.5995 -0.0341
+piedi_pitch 12
+ginocchia 0.1 0 1
+respiro 0.65
+tempo 2.500
+bacino 0 1.1667 -0.0325
+bacino_pitch -1.35
+schiena -0.62
+testa -3.38
+mani_mondo 0.31 2.220 -0.02
+scapole 0.0248 -0.0021
+piedi 0.07 0.4730 -0.0242
+piedi_pitch 12
+ginocchia 0.1 0 1
+respiro 0.90
+tempo 2.800
+bacino 0 1.1100 -0.0200
+bacino_pitch 0.00
+schiena 0.00
+testa -4.00
+mani_mondo 0.31 2.220 -0.02
+scapole 0.0300 0.0000
+piedi 0.07 0.4200 -0.0200
+piedi_pitch 12
+ginocchia 0.1 0 1
+respiro 1.00

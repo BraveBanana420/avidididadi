@@ -1,0 +1,474 @@
+# alzate frontali alternate
+# stessi muscoli della scheda (Front_Dumbbell_Raise)
+muscoli spalle
+durata 5.0
+elastico 0.6
+morbido 0.05
+pugno 1
+camera_yaw 62
+camera_altezza 7
+camera_centro 0 0.95 0.08
+zoom 0.92
+piedi 0.14 0.09 0
+piedi_yaw 12
+ginocchia 0.25 0 1
+pezzo mano_dx tubo -0.065 0 0 0.065 0 0 0.014
+pezzo mano_dx tubo 0.060 0 0 0.125 0 0 0.052 nero
+pezzo mano_dx tubo -0.060 0 0 -0.125 0 0 0.052 nero
+pezzo mano_dx tubo 0.124 0 0 0.132 0 0 0.031 rosso
+pezzo mano_dx tubo -0.124 0 0 -0.132 0 0 0.031 rosso
+pezzo mano_sx tubo -0.065 0 0 0.065 0 0 0.014
+pezzo mano_sx tubo 0.060 0 0 0.125 0 0 0.052 nero
+pezzo mano_sx tubo -0.060 0 0 -0.125 0 0 0.052 nero
+pezzo mano_sx tubo 0.124 0 0 0.132 0 0 0.031 rosso
+pezzo mano_sx tubo -0.124 0 0 -0.132 0 0 0.031 rosso
+tempo 0.00
+bacino 0 0.9570 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0000 0
+mani_sfera_dx 6 17.00 0.535
+mani_sfera_sx 6 17 0.535
+respiro 1.00
+tempo 0.10
+bacino 0 0.9570 -0.0000
+bacino_pitch 0.99
+schiena 0.99
+testa 0
+scapole 0.0001 0
+mani_sfera_dx 6 17.61 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.99
+tempo 0.20
+bacino 0 0.9571 -0.0002
+bacino_pitch 0.92
+schiena 0.94
+testa 0
+scapole 0.0003 0
+mani_sfera_dx 6 21.11 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.94
+tempo 0.30
+bacino 0 0.9573 -0.0007
+bacino_pitch 0.77
+schiena 0.83
+testa 0
+scapole 0.0010 0
+mani_sfera_dx 6 28.58 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.84
+tempo 0.40
+bacino 0 0.9576 -0.0013
+bacino_pitch 0.56
+schiena 0.67
+testa 0
+scapole 0.0019 0
+mani_sfera_dx 6 39.54 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.68
+tempo 0.50
+bacino 0 0.9580 -0.0021
+bacino_pitch 0.30
+schiena 0.48
+testa 0
+scapole 0.0030 0
+mani_sfera_dx 6 52.50 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.50
+tempo 0.60
+bacino 0 0.9584 -0.0029
+bacino_pitch 0.04
+schiena 0.28
+testa 0
+scapole 0.0041 0
+mani_sfera_dx 6 65.46 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.32
+tempo 0.70
+bacino 0 0.9587 -0.0035
+bacino_pitch -0.17
+schiena 0.12
+testa 0
+scapole 0.0050 0
+mani_sfera_dx 6 76.42 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.16
+tempo 0.80
+bacino 0 0.9589 -0.0040
+bacino_pitch -0.32
+schiena 0.01
+testa 0
+scapole 0.0057 0
+mani_sfera_dx 6 83.89 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.06
+tempo 0.90
+bacino 0 0.9590 -0.0042
+bacino_pitch -0.39
+schiena -0.04
+testa 0
+scapole 0.0059 0
+mani_sfera_dx 6 87.39 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.01
+tempo 1.00
+bacino 0 0.9590 -0.0042
+bacino_pitch -0.40
+schiena -0.05
+testa 0
+scapole 0.0060 0
+mani_sfera_dx 6 88.00 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.00
+tempo 1.10
+bacino 0 0.9590 -0.0042
+bacino_pitch -0.40
+schiena -0.05
+testa 0
+scapole 0.0060 0
+mani_sfera_dx 6 88.00 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.00
+tempo 1.20
+bacino 0 0.9590 -0.0042
+bacino_pitch -0.40
+schiena -0.05
+testa 0
+scapole 0.0060 0
+mani_sfera_dx 6 88.00 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.00
+tempo 1.30
+bacino 0 0.9590 -0.0042
+bacino_pitch -0.39
+schiena -0.05
+testa 0
+scapole 0.0060 0
+mani_sfera_dx 6 87.68 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.00
+tempo 1.40
+bacino 0 0.9589 -0.0041
+bacino_pitch -0.36
+schiena -0.02
+testa 0
+scapole 0.0058 0
+mani_sfera_dx 6 85.75 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.03
+tempo 1.50
+bacino 0 0.9588 -0.0038
+bacino_pitch -0.27
+schiena 0.05
+testa 0
+scapole 0.0054 0
+mani_sfera_dx 6 81.38 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.09
+tempo 1.60
+bacino 0 0.9586 -0.0034
+bacino_pitch -0.13
+schiena 0.15
+testa 0
+scapole 0.0049 0
+mani_sfera_dx 6 74.47 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.19
+tempo 1.70
+bacino 0 0.9584 -0.0029
+bacino_pitch 0.04
+schiena 0.28
+testa 0
+scapole 0.0041 0
+mani_sfera_dx 6 65.46 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.32
+tempo 1.80
+bacino 0 0.9581 -0.0023
+bacino_pitch 0.25
+schiena 0.44
+testa 0
+scapole 0.0032 0
+mani_sfera_dx 6 55.16 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.46
+tempo 1.90
+bacino 0 0.9578 -0.0016
+bacino_pitch 0.46
+schiena 0.59
+testa 0
+scapole 0.0023 0
+mani_sfera_dx 6 44.59 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.61
+tempo 2.00
+bacino 0 0.9575 -0.0011
+bacino_pitch 0.65
+schiena 0.74
+testa 0
+scapole 0.0015 0
+mani_sfera_dx 6 34.81 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.75
+tempo 2.10
+bacino 0 0.9573 -0.0006
+bacino_pitch 0.81
+schiena 0.86
+testa 0
+scapole 0.0008 0
+mani_sfera_dx 6 26.77 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.86
+tempo 2.20
+bacino 0 0.9571 -0.0002
+bacino_pitch 0.92
+schiena 0.94
+testa 0
+scapole 0.0003 0
+mani_sfera_dx 6 21.11 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.94
+tempo 2.30
+bacino 0 0.9570 -0.0001
+bacino_pitch 0.98
+schiena 0.98
+testa 0
+scapole 0.0001 0
+mani_sfera_dx 6 18.02 0.535
+mani_sfera_sx 6 17 0.535
+respiro 0.99
+tempo 2.40
+bacino 0 0.9570 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0000 0
+mani_sfera_dx 6 17.04 0.535
+mani_sfera_sx 6 17 0.535
+respiro 1.00
+tempo 2.50
+bacino 0 0.9570 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0000 0
+mani_sfera_sx 6 17.00 0.535
+mani_sfera_dx 6 17 0.535
+respiro 1.00
+tempo 2.60
+bacino 0 0.9570 -0.0000
+bacino_pitch 0.99
+schiena 0.99
+testa 0
+scapole 0.0001 0
+mani_sfera_sx 6 17.61 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.99
+tempo 2.70
+bacino 0 0.9571 -0.0002
+bacino_pitch 0.92
+schiena 0.94
+testa 0
+scapole 0.0003 0
+mani_sfera_sx 6 21.11 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.94
+tempo 2.80
+bacino 0 0.9573 -0.0007
+bacino_pitch 0.77
+schiena 0.83
+testa 0
+scapole 0.0010 0
+mani_sfera_sx 6 28.58 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.84
+tempo 2.90
+bacino 0 0.9576 -0.0013
+bacino_pitch 0.56
+schiena 0.67
+testa 0
+scapole 0.0019 0
+mani_sfera_sx 6 39.54 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.68
+tempo 3.00
+bacino 0 0.9580 -0.0021
+bacino_pitch 0.30
+schiena 0.48
+testa 0
+scapole 0.0030 0
+mani_sfera_sx 6 52.50 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.50
+tempo 3.10
+bacino 0 0.9584 -0.0029
+bacino_pitch 0.04
+schiena 0.28
+testa 0
+scapole 0.0041 0
+mani_sfera_sx 6 65.46 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.32
+tempo 3.20
+bacino 0 0.9587 -0.0035
+bacino_pitch -0.17
+schiena 0.12
+testa 0
+scapole 0.0050 0
+mani_sfera_sx 6 76.42 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.16
+tempo 3.30
+bacino 0 0.9589 -0.0040
+bacino_pitch -0.32
+schiena 0.01
+testa 0
+scapole 0.0057 0
+mani_sfera_sx 6 83.89 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.06
+tempo 3.40
+bacino 0 0.9590 -0.0042
+bacino_pitch -0.39
+schiena -0.04
+testa 0
+scapole 0.0059 0
+mani_sfera_sx 6 87.39 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.01
+tempo 3.50
+bacino 0 0.9590 -0.0042
+bacino_pitch -0.40
+schiena -0.05
+testa 0
+scapole 0.0060 0
+mani_sfera_sx 6 88.00 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.00
+tempo 3.60
+bacino 0 0.9590 -0.0042
+bacino_pitch -0.40
+schiena -0.05
+testa 0
+scapole 0.0060 0
+mani_sfera_sx 6 88.00 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.00
+tempo 3.70
+bacino 0 0.9590 -0.0042
+bacino_pitch -0.40
+schiena -0.05
+testa 0
+scapole 0.0060 0
+mani_sfera_sx 6 88.00 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.00
+tempo 3.80
+bacino 0 0.9590 -0.0042
+bacino_pitch -0.39
+schiena -0.05
+testa 0
+scapole 0.0060 0
+mani_sfera_sx 6 87.68 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.00
+tempo 3.90
+bacino 0 0.9589 -0.0041
+bacino_pitch -0.36
+schiena -0.02
+testa 0
+scapole 0.0058 0
+mani_sfera_sx 6 85.75 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.03
+tempo 4.00
+bacino 0 0.9588 -0.0038
+bacino_pitch -0.27
+schiena 0.05
+testa 0
+scapole 0.0054 0
+mani_sfera_sx 6 81.38 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.09
+tempo 4.10
+bacino 0 0.9586 -0.0034
+bacino_pitch -0.13
+schiena 0.15
+testa 0
+scapole 0.0049 0
+mani_sfera_sx 6 74.47 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.19
+tempo 4.20
+bacino 0 0.9584 -0.0029
+bacino_pitch 0.04
+schiena 0.28
+testa 0
+scapole 0.0041 0
+mani_sfera_sx 6 65.46 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.32
+tempo 4.30
+bacino 0 0.9581 -0.0023
+bacino_pitch 0.25
+schiena 0.44
+testa 0
+scapole 0.0032 0
+mani_sfera_sx 6 55.16 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.46
+tempo 4.40
+bacino 0 0.9578 -0.0016
+bacino_pitch 0.46
+schiena 0.59
+testa 0
+scapole 0.0023 0
+mani_sfera_sx 6 44.59 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.61
+tempo 4.50
+bacino 0 0.9575 -0.0011
+bacino_pitch 0.65
+schiena 0.74
+testa 0
+scapole 0.0015 0
+mani_sfera_sx 6 34.81 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.75
+tempo 4.60
+bacino 0 0.9573 -0.0006
+bacino_pitch 0.81
+schiena 0.86
+testa 0
+scapole 0.0008 0
+mani_sfera_sx 6 26.77 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.86
+tempo 4.70
+bacino 0 0.9571 -0.0002
+bacino_pitch 0.92
+schiena 0.94
+testa 0
+scapole 0.0003 0
+mani_sfera_sx 6 21.11 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.94
+tempo 4.80
+bacino 0 0.9570 -0.0001
+bacino_pitch 0.98
+schiena 0.98
+testa 0
+scapole 0.0001 0
+mani_sfera_sx 6 18.02 0.535
+mani_sfera_dx 6 17 0.535
+respiro 0.99
+tempo 4.90
+bacino 0 0.9570 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0000 0
+mani_sfera_sx 6 17.04 0.535
+mani_sfera_dx 6 17 0.535
+respiro 1.00

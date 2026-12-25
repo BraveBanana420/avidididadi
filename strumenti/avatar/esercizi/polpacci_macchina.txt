@@ -1,0 +1,135 @@
+# polpacci in piedi alla macchina
+# stessi muscoli della scheda (Standing_Calf_Raises)
+muscoli polpacci
+durata 2.8
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 68
+camera_altezza 7
+camera_centro 0 1.02 0.18
+zoom 0.82
+piedi_yaw 3
+ginocchia 0.1 0 1
+mani_tronco 0.20 0.07 0.24
+gomiti 0.6 -1 0.2
+palmo -0.5 0 0
+pezzo fermo scatola 0 0.065 0.24 0.26 0.065 0.16 0 nero
+pezzo busto scatola 0.165 0.095 0.02 0.055 0.030 0.11 0 imbottito
+pezzo busto scatola -0.165 0.095 0.02 0.055 0.030 0.11 0 imbottito
+pezzo busto tubo -0.165 0.10 0.13 0.165 0.10 0.13 0.02
+pezzo mano_dx tubo -0.05 0 0 0.05 0 0 0.016 nero
+pezzo mano_sx tubo -0.05 0 0 0.05 0 0 0.016 nero
+pezzo busto cavo 0.165 0.10 0.13 0.145 1.55 0.86 0.022
+pezzo busto cavo -0.165 0.10 0.13 -0.145 1.55 0.86 0.022
+pezzo fermo tubo -0.17 0 0.93 -0.17 1.95 0.93 0.025 
+pezzo fermo tubo 0.17 0 0.93 0.17 1.95 0.93 0.025 
+pezzo fermo tubo -0.17 1.95 0.93 0.17 1.95 0.93 0.025 
+pezzo fermo tubo -0.3 0.03 0.93 0.3 0.03 0.93 0.03 
+pezzo fermo scatola 0 0.14 0.9600000000000001 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.202 0.9600000000000001 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.264 0.9600000000000001 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.326 0.9600000000000001 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.388 0.9600000000000001 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.45 0.9600000000000001 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.512 0.9600000000000001 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.5740000000000001 0.9600000000000001 0.135 0.027 0.07 0 rosso
+pezzo fermo tubo -0.17 1.55 0.93 0.17 1.55 0.93 0.018 
+pezzo fermo tubo 0 1.55 0.93 0 1.55 0.8 0.018 
+pezzo fermo tubo -0.02 1.55 0.8 0.02 1.55 0.8 0.05 nero
+tempo 0.000
+bacino 0 1.0539 0.0550
+bacino_pitch 3.00
+schiena 1
+testa 0
+piedi 0.11 0.1859 -0.0179
+piedi_pitch -14.00
+respiro 1.00
+tempo 0.180
+bacino 0 1.0691 0.0571
+bacino_pitch 2.79
+schiena 1
+testa 0
+piedi 0.11 0.2011 -0.0112
+piedi_pitch -7.97
+respiro 0.90
+tempo 0.360
+bacino 0 1.1020 0.0620
+bacino_pitch 2.30
+schiena 1
+testa 0
+piedi 0.11 0.2340 0.0109
+piedi_pitch 6.42
+respiro 0.65
+tempo 0.540
+bacino 0 1.1350 0.0680
+bacino_pitch 1.70
+schiena 1
+testa 0
+piedi 0.11 0.2670 0.0469
+piedi_pitch 23.58
+respiro 0.35
+tempo 0.720
+bacino 0 1.1742 0.0729
+bacino_pitch 1.21
+schiena 1
+testa 0
+piedi 0.11 0.3062 0.0829
+piedi_pitch 37.97
+respiro 0.10
+tempo 0.900
+bacino 0 1.1879 0.0750
+bacino_pitch 1.00
+schiena 1
+testa 0
+piedi 0.11 0.3199 0.0990
+piedi_pitch 44.00
+respiro 0.00
+tempo 1.200
+bacino 0 1.1879 0.0750
+bacino_pitch 1.00
+schiena 1
+testa 0
+piedi 0.11 0.3199 0.0990
+piedi_pitch 44.00
+respiro 0.00
+tempo 1.420
+bacino 0 1.1742 0.0729
+bacino_pitch 1.21
+schiena 1
+testa 0
+piedi 0.11 0.3062 0.0829
+piedi_pitch 37.97
+respiro 0.10
+tempo 1.640
+bacino 0 1.1350 0.0680
+bacino_pitch 1.70
+schiena 1
+testa 0
+piedi 0.11 0.2670 0.0469
+piedi_pitch 23.58
+respiro 0.35
+tempo 1.860
+bacino 0 1.1020 0.0620
+bacino_pitch 2.30
+schiena 1
+testa 0
+piedi 0.11 0.2340 0.0109
+piedi_pitch 6.42
+respiro 0.65
+tempo 2.080
+bacino 0 1.0691 0.0571
+bacino_pitch 2.79
+schiena 1
+testa 0
+piedi 0.11 0.2011 -0.0112
+piedi_pitch -7.97
+respiro 0.90
+tempo 2.300
+bacino 0 1.0539 0.0550
+bacino_pitch 3.00
+schiena 1
+testa 0
+piedi 0.11 0.1859 -0.0179
+piedi_pitch -14.00
+respiro 1.00

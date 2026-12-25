@@ -1,0 +1,107 @@
+# squat al multipower: la barra scorre in verticale
+# stessi muscoli della scheda (Smith_Machine_Squat)
+muscoli quadricipiti
+muscoli_secondari polpacci glutei femorali lombari
+durata 3.2
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 48
+camera_altezza 7
+camera_centro 0 1.0 -0.05
+zoom 0.8
+piedi 0.18 0.09 0.14
+piedi_yaw 16
+ginocchia 0.46 0 1
+palmo 0 0 0.5
+gomiti 0.3 -1 -0.7
+mani_tronco 0.38 -0.03 -0.085
+pezzo fermo tubo -0.62 0.0 -0.1 -0.62 2.05 -0.1 0.022 
+pezzo fermo tubo -0.62 0.03 -0.55 -0.62 0.03 0.35 0.028 
+pezzo fermo tubo -0.62 2.05 -0.1 -0.62 2.05 -0.44999999999999996 0.022 
+pezzo fermo tubo -0.62 2.05 -0.44999999999999996 -0.62 0.03 -0.52 0.022 
+pezzo fermo tubo 0.62 0.0 -0.1 0.62 2.05 -0.1 0.022 
+pezzo fermo tubo 0.62 0.03 -0.55 0.62 0.03 0.35 0.028 
+pezzo fermo tubo 0.62 2.05 -0.1 0.62 2.05 -0.44999999999999996 0.022 
+pezzo fermo tubo 0.62 2.05 -0.44999999999999996 0.62 0.03 -0.52 0.022 
+pezzo fermo tubo -0.62 2.05 -0.44999999999999996 0.62 2.05 -0.44999999999999996 0.022 
+pezzo fermo tubo -0.62 2.05 -0.1 0.62 2.05 -0.1 0.022 
+pezzo mani tubo -0.9 0 0 0.9 0 0 0.014
+pezzo mani tubo -0.78 0 0 -0.73 0 0 0.17 nero
+pezzo mani tubo 0.73 0 0 0.78 0 0 0.17 nero
+pezzo mani tubo -0.80 0 0 -0.78 0 0 0.105 rosso
+pezzo mani tubo 0.78 0 0 0.80 0 0 0.105 rosso
+pezzo mani tubo -0.65 0 0 -0.59 0 0 0.035 nero
+pezzo mani tubo 0.59 0 0 0.65 0 0 0.035 nero
+tempo 0.000
+bacino 0 0.9550 -0.0356
+bacino_pitch 1.00
+schiena 3
+testa -0.50
+respiro 0.00
+tempo 0.260
+bacino 0 0.9108 -0.0587
+bacino_pitch 3.81
+schiena 3
+testa -1.90
+respiro 0.10
+tempo 0.520
+bacino 0 0.8054 -0.1132
+bacino_pitch 10.39
+schiena 3
+testa -5.20
+respiro 0.35
+tempo 0.780
+bacino 0 0.6796 -0.1645
+bacino_pitch 16.61
+schiena 3
+testa -8.30
+respiro 0.65
+tempo 1.040
+bacino 0 0.5742 -0.1902
+bacino_pitch 19.75
+schiena 3
+testa -9.88
+respiro 0.90
+tempo 1.300
+bacino 0 0.5300 -0.2003
+bacino_pitch 21.00
+schiena 3
+testa -10.50
+respiro 1.00
+tempo 1.450
+bacino 0 0.5300 -0.2003
+bacino_pitch 21.00
+schiena 3
+testa -10.50
+respiro 1.00
+tempo 1.660
+bacino 0 0.5742 -0.1902
+bacino_pitch 19.75
+schiena 3
+testa -9.88
+respiro 0.90
+tempo 1.870
+bacino 0 0.6796 -0.1645
+bacino_pitch 16.61
+schiena 3
+testa -8.30
+respiro 0.65
+tempo 2.080
+bacino 0 0.8054 -0.1132
+bacino_pitch 10.39
+schiena 3
+testa -5.20
+respiro 0.35
+tempo 2.290
+bacino 0 0.9108 -0.0587
+bacino_pitch 3.81
+schiena 3
+testa -1.90
+respiro 0.10
+tempo 2.500
+bacino 0 0.9550 -0.0356
+bacino_pitch 1.00
+schiena 3
+testa -0.50
+respiro 0.00

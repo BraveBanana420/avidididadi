@@ -1,0 +1,130 @@
+# piegamenti al TRX: le cinghie restano fuori dalle spalle
+# stessi muscoli della scheda (Suspended_Push-Up)
+muscoli petto
+muscoli_secondari spalle tricipiti
+durata 3.0
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 56
+camera_altezza 7
+camera_centro 0 1.08 -0.42
+zoom 0.78
+pezzo mano_dx tubo -0.07 0 0 0.07 0 0 0.018 nero
+pezzo mano_dx cavo -0.06 0 0 0.42 2.25 0.03 0.008 nero
+pezzo mano_dx cavo 0.06 0 0 0.42 2.25 0.03 0.008 nero
+pezzo mano_sx tubo -0.07 0 0 0.07 0 0 0.018 nero
+pezzo mano_sx cavo -0.06 0 0 -0.42 2.25 0.03 0.008 nero
+pezzo mano_sx cavo 0.06 0 0 -0.42 2.25 0.03 0.008 nero
+pezzo fermo tubo -0.6 2.26 0.03 0.6 2.26 0.03 0.03 
+piedi 0.09 0.19 -1.22
+ginocchia 0 -1 0.1
+palmo -0.5 0 0
+tempo 0.000
+bacino 0 0.5804 -0.4537
+bacino_pitch 63.00
+schiena 0
+testa -24
+piedi_pitch 64.0
+mani_mondo 0.3150 0.27 0.0200
+gomiti 0.350 0.3 -1
+respiro 0.00
+tempo 0.250
+bacino 0 0.5608 -0.4441
+bacino_pitch 64.46
+schiena 0
+testa -24
+piedi_pitch 65.5
+mani_mondo 0.3181 0.27 0.0200
+gomiti 0.360 0.3 -1
+respiro 0.10
+tempo 0.500
+bacino 0 0.5132 -0.4230
+bacino_pitch 67.93
+schiena 0
+testa -24
+piedi_pitch 68.9
+mani_mondo 0.3256 0.27 0.0200
+gomiti 0.385 0.3 -1
+respiro 0.35
+tempo 0.750
+bacino 0 0.4547 -0.4018
+bacino_pitch 72.07
+schiena 0
+testa -24
+piedi_pitch 73.1
+mani_mondo 0.3344 0.27 0.0200
+gomiti 0.415 0.3 -1
+respiro 0.65
+tempo 1.000
+bacino 0 0.4047 -0.3872
+bacino_pitch 75.54
+schiena 0
+testa -24
+piedi_pitch 76.5
+mani_mondo 0.3419 0.27 0.0200
+gomiti 0.440 0.3 -1
+respiro 0.90
+tempo 1.250
+bacino 0 0.3835 -0.3820
+bacino_pitch 77.00
+schiena 0
+testa -24
+piedi_pitch 78.0
+mani_mondo 0.3450 0.27 0.0200
+gomiti 0.450 0.3 -1
+respiro 1.00
+tempo 1.350
+bacino 0 0.3835 -0.3820
+bacino_pitch 77.00
+schiena 0
+testa -24
+piedi_pitch 78.0
+mani_mondo 0.3450 0.27 0.0200
+gomiti 0.450 0.3 -1
+respiro 1.00
+tempo 1.550
+bacino 0 0.4047 -0.3872
+bacino_pitch 75.54
+schiena 0
+testa -24
+piedi_pitch 76.5
+mani_mondo 0.3419 0.27 0.0200
+gomiti 0.440 0.3 -1
+respiro 0.90
+tempo 1.750
+bacino 0 0.4547 -0.4018
+bacino_pitch 72.07
+schiena 0
+testa -24
+piedi_pitch 73.1
+mani_mondo 0.3344 0.27 0.0200
+gomiti 0.415 0.3 -1
+respiro 0.65
+tempo 1.950
+bacino 0 0.5132 -0.4230
+bacino_pitch 67.93
+schiena 0
+testa -24
+piedi_pitch 68.9
+mani_mondo 0.3256 0.27 0.0200
+gomiti 0.385 0.3 -1
+respiro 0.35
+tempo 2.150
+bacino 0 0.5608 -0.4441
+bacino_pitch 64.46
+schiena 0
+testa -24
+piedi_pitch 65.5
+mani_mondo 0.3181 0.27 0.0200
+gomiti 0.360 0.3 -1
+respiro 0.10
+tempo 2.350
+bacino 0 0.5804 -0.4537
+bacino_pitch 63.00
+schiena 0
+testa -24
+piedi_pitch 64.0
+mani_mondo 0.3150 0.27 0.0200
+gomiti 0.350 0.3 -1
+respiro 0.00

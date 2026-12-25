@@ -1,0 +1,162 @@
+# pulley con un braccio, a destra: gomito dietro la schiena
+# stessi muscoli della scheda (Seated_One-arm_Cable_Pulley_Rows)
+muscoli dorsali
+muscoli_secondari bicipiti trapezi
+durata 3.0
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 62
+camera_altezza 7
+camera_centro 0 0.8 0.42
+zoom 0.92
+pezzo fermo scatola 0 0.4 0.05 0.17 0.04 0.3 0 imbottito
+pezzo fermo tubo 0 0.38 -0.15 0 0.04 -0.15 0.03 
+pezzo fermo tubo -0.22 0.04 -0.15 0.22 0.04 -0.15 0.03 
+pezzo fermo tubo 0 0.36 0.3 0 0.3 1.15 0.03 
+pezzo fermo tubo 0 0.04 -0.15 0 0.04 1.15 0.03 
+pezzo fermo scatola 0 0.42 0.86 0.24 0.13 0.02 -25 nero
+pezzo fermo tubo -0.17 0 1.25 -0.17 1.6 1.25 0.025 
+pezzo fermo tubo 0.17 0 1.25 0.17 1.6 1.25 0.025 
+pezzo fermo tubo -0.17 1.6 1.25 0.17 1.6 1.25 0.025 
+pezzo fermo tubo -0.3 0.03 1.25 0.3 0.03 1.25 0.03 
+pezzo fermo scatola 0 0.14 1.28 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.202 1.28 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.264 1.28 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.326 1.28 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.388 1.28 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.45 1.28 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.512 1.28 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.5740000000000001 1.28 0.135 0.027 0.07 0 rosso
+pezzo fermo tubo -0.17 0.8 1.25 0.17 0.8 1.25 0.018 
+pezzo fermo tubo 0 0.8 1.25 0 0.8 1.12 0.018 
+pezzo fermo tubo -0.02 0.8 1.12 0.02 0.8 1.12 0.05 nero
+piedi 0.13 0.42 0.74
+piedi_pitch -25
+ginocchia 0.15 1 0.1
+pezzo mano_dx cavo 0 0 0 0 0.8 1.12 0.007 nero
+pezzo mano_dx tubo -0.065 0 0 0.065 0 0 0.017 nero
+gomiti_sx -0.6 0 -1
+palmo_dx -0.5 0 0
+palmo_sx 0 -0.5 0
+pugno_sx 0.2
+tempo 0.000
+bacino 0 0.54 -0.03
+bacino_pitch 8.00
+schiena 4.00
+torsione -10.00
+testa -6.00
+mani_mondo_dx 0.1200 0.9000 0.6700
+gomiti_dx 0.12 -1.000 -1
+mani_mondo_sx -0.15 0.70 0.30
+respiro 1.00
+tempo 0.190
+bacino 0 0.54 -0.03
+bacino_pitch 6.96
+schiena 3.48
+torsione -7.92
+testa -5.38
+mani_mondo_dx 0.1262 0.8917 0.6076
+gomiti_dx 0.12 -0.948 -1
+mani_mondo_sx -0.15 0.70 0.30
+respiro 0.90
+tempo 0.380
+bacino 0 0.54 -0.03
+bacino_pitch 4.48
+schiena 2.24
+torsione -2.96
+testa -3.89
+mani_mondo_dx 0.1411 0.8718 0.4588
+gomiti_dx 0.12 -0.824 -1
+mani_mondo_sx -0.15 0.70 0.30
+respiro 0.65
+tempo 0.570
+bacino 0 0.54 -0.03
+bacino_pitch 1.52
+schiena 0.76
+torsione 2.96
+testa -2.11
+mani_mondo_dx 0.1589 0.8482 0.2812
+gomiti_dx 0.12 -0.676 -1
+mani_mondo_sx -0.15 0.70 0.30
+respiro 0.35
+tempo 0.760
+bacino 0 0.54 -0.03
+bacino_pitch -0.96
+schiena -0.48
+torsione 7.92
+testa -0.62
+mani_mondo_dx 0.1738 0.8283 0.1324
+gomiti_dx 0.12 -0.552 -1
+mani_mondo_sx -0.15 0.70 0.30
+respiro 0.10
+tempo 0.950
+bacino 0 0.54 -0.03
+bacino_pitch -2.00
+schiena -1.00
+torsione 10.00
+testa 0.00
+mani_mondo_dx 0.1800 0.8200 0.0700
+gomiti_dx 0.12 -0.500 -1
+mani_mondo_sx -0.15 0.70 0.30
+respiro 0.00
+tempo 1.150
+bacino 0 0.54 -0.03
+bacino_pitch -2.00
+schiena -1.00
+torsione 10.00
+testa 0.00
+mani_mondo_dx 0.1800 0.8200 0.0700
+gomiti_dx 0.12 -0.500 -1
+mani_mondo_sx -0.15 0.70 0.30
+respiro 0.00
+tempo 1.400
+bacino 0 0.54 -0.03
+bacino_pitch -0.96
+schiena -0.48
+torsione 7.92
+testa -0.62
+mani_mondo_dx 0.1738 0.8283 0.1324
+gomiti_dx 0.12 -0.552 -1
+mani_mondo_sx -0.15 0.70 0.30
+respiro 0.10
+tempo 1.650
+bacino 0 0.54 -0.03
+bacino_pitch 1.52
+schiena 0.76
+torsione 2.96
+testa -2.11
+mani_mondo_dx 0.1589 0.8482 0.2812
+gomiti_dx 0.12 -0.676 -1
+mani_mondo_sx -0.15 0.70 0.30
+respiro 0.35
+tempo 1.900
+bacino 0 0.54 -0.03
+bacino_pitch 4.48
+schiena 2.24
+torsione -2.96
+testa -3.89
+mani_mondo_dx 0.1411 0.8718 0.4588
+gomiti_dx 0.12 -0.824 -1
+mani_mondo_sx -0.15 0.70 0.30
+respiro 0.65
+tempo 2.150
+bacino 0 0.54 -0.03
+bacino_pitch 6.96
+schiena 3.48
+torsione -7.92
+testa -5.38
+mani_mondo_dx 0.1262 0.8917 0.6076
+gomiti_dx 0.12 -0.948 -1
+mani_mondo_sx -0.15 0.70 0.30
+respiro 0.90
+tempo 2.400
+bacino 0 0.54 -0.03
+bacino_pitch 8.00
+schiena 4.00
+torsione -10.00
+testa -6.00
+mani_mondo_dx 0.1200 0.9000 0.6700
+gomiti_dx 0.12 -1.000 -1
+mani_mondo_sx -0.15 0.70 0.30
+respiro 1.00

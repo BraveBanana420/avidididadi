@@ -1,0 +1,128 @@
+# inclinazioni laterali, manubrio a destra
+# stessi muscoli della scheda (Dumbbell_Side_Bend)
+muscoli addominali obliqui
+durata 3.0
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 8
+camera_altezza 7
+camera_centro 0 0.95 0
+zoom 0.92
+piedi 0.14 0.09 0
+piedi_yaw 12
+ginocchia 0.25 0 1
+pezzo mano_dx tubo -0.065 0 0 0.065 0 0 0.014
+pezzo mano_dx tubo 0.060 0 0 0.125 0 0 0.052 nero
+pezzo mano_dx tubo -0.060 0 0 -0.125 0 0 0.052 nero
+pezzo mano_dx tubo 0.124 0 0 0.132 0 0 0.031 rosso
+pezzo mano_dx tubo -0.124 0 0 -0.132 0 0 0.031 rosso
+pugno_sx 0.2
+tempo 0.000
+bacino -0.0000 0.955 0
+bacino_roll -0.00
+laterale 4.00
+schiena 1
+testa 0
+mani_arco_dx 0.270 3 0.55
+mani_arco_sx -0.270 2 0.53
+respiro 0.00
+tempo 0.240
+bacino -0.0031 0.955 0
+bacino_roll -0.62
+laterale 1.19
+schiena 1
+testa 0
+mani_arco_dx 0.284 3 0.55
+mani_arco_sx -0.279 2 0.53
+respiro 0.10
+tempo 0.480
+bacino -0.0106 0.955 0
+bacino_roll -2.11
+laterale -5.50
+schiena 1
+testa 0
+mani_arco_dx 0.316 3 0.55
+mani_arco_sx -0.302 2 0.53
+respiro 0.35
+tempo 0.720
+bacino -0.0194 0.955 0
+bacino_roll -3.89
+laterale -13.50
+schiena 1
+testa 0
+mani_arco_dx 0.354 3 0.55
+mani_arco_sx -0.328 2 0.53
+respiro 0.65
+tempo 0.960
+bacino -0.0269 0.955 0
+bacino_roll -5.38
+laterale -20.19
+schiena 1
+testa 0
+mani_arco_dx 0.386 3 0.55
+mani_arco_sx -0.351 2 0.53
+respiro 0.90
+tempo 1.200
+bacino -0.0300 0.955 0
+bacino_roll -6.00
+laterale -23.00
+schiena 1
+testa 0
+mani_arco_dx 0.400 3 0.55
+mani_arco_sx -0.360 2 0.53
+respiro 1.00
+tempo 1.350
+bacino -0.0300 0.955 0
+bacino_roll -6.00
+laterale -23.00
+schiena 1
+testa 0
+mani_arco_dx 0.400 3 0.55
+mani_arco_sx -0.360 2 0.53
+respiro 1.00
+tempo 1.570
+bacino -0.0269 0.955 0
+bacino_roll -5.38
+laterale -20.19
+schiena 1
+testa 0
+mani_arco_dx 0.386 3 0.55
+mani_arco_sx -0.351 2 0.53
+respiro 0.90
+tempo 1.790
+bacino -0.0194 0.955 0
+bacino_roll -3.89
+laterale -13.50
+schiena 1
+testa 0
+mani_arco_dx 0.354 3 0.55
+mani_arco_sx -0.328 2 0.53
+respiro 0.65
+tempo 2.010
+bacino -0.0106 0.955 0
+bacino_roll -2.11
+laterale -5.50
+schiena 1
+testa 0
+mani_arco_dx 0.316 3 0.55
+mani_arco_sx -0.302 2 0.53
+respiro 0.35
+tempo 2.230
+bacino -0.0031 0.955 0
+bacino_roll -0.62
+laterale 1.19
+schiena 1
+testa 0
+mani_arco_dx 0.284 3 0.55
+mani_arco_sx -0.279 2 0.53
+respiro 0.10
+tempo 2.450
+bacino -0.0000 0.955 0
+bacino_roll -0.00
+laterale 4.00
+schiena 1
+testa 0
+mani_arco_dx 0.270 3 0.55
+mani_arco_sx -0.270 2 0.53
+respiro 0.00

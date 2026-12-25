@@ -1,0 +1,140 @@
+# trazioni a palmi verso di sé
+# stessi muscoli della scheda (Chin-Up)
+muscoli dorsali
+muscoli_secondari bicipiti avambracci
+durata 3.2
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 38
+camera_altezza 7
+camera_centro 0 1.24 0
+zoom 0.7
+pezzo fermo tubo -0.7 2.3 0 0.7 2.3 0 0.016 
+pezzo fermo tubo -0.7 0 0 -0.7 2.3 0 0.03 
+pezzo fermo tubo -0.7 0.03 -0.4 -0.7 0.03 0.4 0.03 
+pezzo fermo tubo 0.7 0 0 0.7 2.3 0 0.03 
+pezzo fermo tubo 0.7 0.03 -0.4 0.7 0.03 0.4 0.03 
+gomiti 0.25 -1 0.5
+piedi_pitch 40
+palmo 0 0 -0.5
+tempo 0.000
+bacino 0 1.1100 -0.0200
+bacino_pitch 0.00
+schiena 0.00
+testa -4.00
+mani_mondo 0.19 2.220 0.03
+scapole 0.0300 0.0000
+anca_dx 4.00 0 42.0
+anca_sx 0.00 0 30.0
+respiro 1.00
+tempo 0.220
+bacino 0 1.1667 -0.0325
+bacino_pitch -1.35
+schiena -0.62
+testa -3.38
+mani_mondo 0.19 2.220 0.03
+scapole 0.0248 -0.0021
+anca_dx 4.62 0 42.0
+anca_sx 0.52 0 30.0
+respiro 0.90
+tempo 0.440
+bacino 0 1.3018 -0.0622
+bacino_pitch -4.58
+schiena -2.11
+testa -1.89
+mani_mondo 0.19 2.220 0.03
+scapole 0.0124 -0.0070
+anca_dx 6.11 0 42.0
+anca_sx 1.76 0 30.0
+respiro 0.65
+tempo 0.660
+bacino 0 1.4632 -0.0978
+bacino_pitch -8.42
+schiena -3.89
+testa -0.11
+mani_mondo 0.19 2.220 0.03
+scapole -0.0024 -0.0130
+anca_dx 7.89 0 42.0
+anca_sx 3.24 0 30.0
+respiro 0.35
+tempo 0.880
+bacino 0 1.5983 -0.1275
+bacino_pitch -11.65
+schiena -5.38
+testa 1.38
+mani_mondo 0.19 2.220 0.03
+scapole -0.0148 -0.0179
+anca_dx 9.38 0 42.0
+anca_sx 4.48 0 30.0
+respiro 0.10
+tempo 1.100
+bacino 0 1.6550 -0.1400
+bacino_pitch -13.00
+schiena -6.00
+testa 2.00
+mani_mondo 0.19 2.220 0.03
+scapole -0.0200 -0.0200
+anca_dx 10.00 0 42.0
+anca_sx 5.00 0 30.0
+respiro 0.00
+tempo 1.300
+bacino 0 1.6550 -0.1400
+bacino_pitch -13.00
+schiena -6.00
+testa 2.00
+mani_mondo 0.19 2.220 0.03
+scapole -0.0200 -0.0200
+anca_dx 10.00 0 42.0
+anca_sx 5.00 0 30.0
+respiro 0.00
+tempo 1.600
+bacino 0 1.5983 -0.1275
+bacino_pitch -11.65
+schiena -5.38
+testa 1.38
+mani_mondo 0.19 2.220 0.03
+scapole -0.0148 -0.0179
+anca_dx 9.38 0 42.0
+anca_sx 4.48 0 30.0
+respiro 0.10
+tempo 1.900
+bacino 0 1.4632 -0.0978
+bacino_pitch -8.42
+schiena -3.89
+testa -0.11
+mani_mondo 0.19 2.220 0.03
+scapole -0.0024 -0.0130
+anca_dx 7.89 0 42.0
+anca_sx 3.24 0 30.0
+respiro 0.35
+tempo 2.200
+bacino 0 1.3018 -0.0622
+bacino_pitch -4.58
+schiena -2.11
+testa -1.89
+mani_mondo 0.19 2.220 0.03
+scapole 0.0124 -0.0070
+anca_dx 6.11 0 42.0
+anca_sx 1.76 0 30.0
+respiro 0.65
+tempo 2.500
+bacino 0 1.1667 -0.0325
+bacino_pitch -1.35
+schiena -0.62
+testa -3.38
+mani_mondo 0.19 2.220 0.03
+scapole 0.0248 -0.0021
+anca_dx 4.62 0 42.0
+anca_sx 0.52 0 30.0
+respiro 0.90
+tempo 2.800
+bacino 0 1.1100 -0.0200
+bacino_pitch 0.00
+schiena 0.00
+testa -4.00
+mani_mondo 0.19 2.220 0.03
+scapole 0.0300 0.0000
+anca_dx 4.00 0 42.0
+anca_sx 0.00 0 30.0
+respiro 1.00

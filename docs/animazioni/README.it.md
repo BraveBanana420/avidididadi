@@ -3,8 +3,8 @@
 [English](README.md) · **Italiano**
 
 Ogni esercizio dell'app può mostrare una breve animazione che si ripete, nel
-dettaglio dell'esercizio e durante l'allenamento guidato. Per ora quasi tutti
-mostrano ancora due foto: **puoi aiutare anche senza saper programmare**.
+dettaglio dell'esercizio e durante l'allenamento guidato. Ora ce l'hanno
+tutti: **puoi aiutare a migliorarle, anche senza saper programmare**.
 
 Le animazioni devono sembrare tutte **lo stesso disegno**, chiunque le faccia.
 Per questo c'è **una sola ricetta**, uguale per tutti e che non si cambia: lo

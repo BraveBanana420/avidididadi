@@ -3,8 +3,8 @@
 **English** · [Italiano](README.it.md)
 
 Every exercise in the app can show a short looping animation, on the exercise
-page and during the guided workout. For now almost all of them still show two
-photos: **you can help even if you can't code**.
+page and during the guided workout. All of them have one now:
+**you can help improve them, even without programming**.
 
 All the animations must look like **the same drawing**, whoever makes them.
 That's why there is **a single recipe**, the same for everyone, and it doesn't

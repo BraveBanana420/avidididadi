@@ -1,0 +1,132 @@
+# leg curl da sdraiati
+# stessi muscoli della scheda (Lying_Leg_Curls)
+muscoli femorali
+durata 3.0
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 68
+camera_altezza 12
+camera_centro 0 0.62 0.12
+zoom 1.0
+pezzo fermo scatola 0 0.6 0.24 0.17 0.04 0.6 0 imbottito
+pezzo fermo tubo 0 0.56 -0.2 0 0.04 -0.2 0.035 
+pezzo fermo tubo 0 0.56 0.72 0 0.04 0.72 0.035 
+pezzo fermo tubo 0 0.04 -0.55 0 0.04 1.1 0.035 
+pezzo fermo tubo -0.28 0.04 -0.55 0.28 0.04 -0.55 0.035 
+pezzo fermo tubo -0.17 0.04 1.1 -0.17 1.15 1.1 0.025 
+pezzo fermo tubo 0.17 0.04 1.1 0.17 1.15 1.1 0.025 
+pezzo fermo tubo -0.17 1.15 1.1 0.17 1.15 1.1 0.025 
+pezzo fermo scatola 0 0.14 1.1 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.202 1.1 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.264 1.1 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.326 1.1 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.388 1.1 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.45 1.1 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.512 1.1 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.5740000000000001 1.1 0.135 0.027 0.07 0 rosso
+pezzo fermo tubo -0.27 0.44 0.55 0.27 0.44 0.55 0.018 
+pezzo fermo tubo 0 0.44 0.55 0 0.56 0.55 0.018 
+pezzo fermo tubo 0 0.56 -0.3 0.29 0.745 -0.43 0.022 
+pezzo stinchi tubo -0.20 0.05 -0.1 0.20 0.05 -0.1 0.048 imbottito
+pezzo stinchi tubo 0.20 0.05 -0.1 0.29 0.05 -0.1 0.018
+pezzo stinchi tubo 0.29 0.05 -0.1 0.29 0.44 0.0 0.022
+mani_mondo 0.21 0.475 0.55
+palmo 0 0 0.5
+gomiti 1 -0.4 -0.3
+tempo 0.000
+bacino 0 0.7350 0
+bacino_pitch 89.00
+schiena 2
+testa -14
+anca 0 0 6.00
+piedi_pitch 20.00
+respiro 1.00
+tempo 0.190
+bacino 0 0.7360 0
+bacino_pitch 89.21
+schiena 2
+testa -14
+anca 0 0 17.02
+piedi_pitch 17.92
+respiro 0.90
+tempo 0.380
+bacino 0 0.7385 0
+bacino_pitch 89.70
+schiena 2
+testa -14
+anca 0 0 43.31
+piedi_pitch 12.96
+respiro 0.65
+tempo 0.570
+bacino 0 0.7415 0
+bacino_pitch 90.30
+schiena 2
+testa -14
+anca 0 0 74.69
+piedi_pitch 7.04
+respiro 0.35
+tempo 0.760
+bacino 0 0.7440 0
+bacino_pitch 90.79
+schiena 2
+testa -14
+anca 0 0 100.98
+piedi_pitch 2.08
+respiro 0.10
+tempo 0.950
+bacino 0 0.7450 0
+bacino_pitch 91.00
+schiena 2
+testa -14
+anca 0 0 112.00
+piedi_pitch 0.00
+respiro 0.00
+tempo 1.150
+bacino 0 0.7450 0
+bacino_pitch 91.00
+schiena 2
+testa -14
+anca 0 0 112.00
+piedi_pitch 0.00
+respiro 0.00
+tempo 1.400
+bacino 0 0.7440 0
+bacino_pitch 90.79
+schiena 2
+testa -14
+anca 0 0 100.98
+piedi_pitch 2.08
+respiro 0.10
+tempo 1.650
+bacino 0 0.7415 0
+bacino_pitch 90.30
+schiena 2
+testa -14
+anca 0 0 74.69
+piedi_pitch 7.04
+respiro 0.35
+tempo 1.900
+bacino 0 0.7385 0
+bacino_pitch 89.70
+schiena 2
+testa -14
+anca 0 0 43.31
+piedi_pitch 12.96
+respiro 0.65
+tempo 2.150
+bacino 0 0.7360 0
+bacino_pitch 89.21
+schiena 2
+testa -14
+anca 0 0 17.02
+piedi_pitch 17.92
+respiro 0.90
+tempo 2.400
+bacino 0 0.7350 0
+bacino_pitch 89.00
+schiena 2
+testa -14
+anca 0 0 6.00
+piedi_pitch 20.00
+respiro 1.00

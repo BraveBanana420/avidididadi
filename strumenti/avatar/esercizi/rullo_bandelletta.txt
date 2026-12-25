@@ -1,0 +1,140 @@
+# rullo sotto il lato esterno della coscia destra
+# stessi muscoli della scheda (Iliotibial_Tract-SMR)
+muscoli glutei
+durata 4.4
+elastico 0.8
+morbido 0.06
+pugno 1
+assi_mondo 1
+camera_yaw 16
+camera_altezza 12
+camera_centro 0 0.36 0
+zoom 1.35
+pezzo mobile tubo 0 0 -0.24 0 0 0.24 0.075 blu
+pezzo mobile tubo 0 0 -0.25 0 0 0.25 0.045 nero
+pugno 0
+mani_mondo_dx 0.52 0.045 0.24
+palmo_dx 0 -1 0
+gomiti_dx 0 -1 -0.3
+gomiti_sx 0.2 0.6 -1
+piedi_pitch 5
+tempo 0.000
+bacino -0.1000 0.325 0
+bacino_roll -64
+anca_dx 0 -26 3
+anca_sx 52 8 74
+laterale 4
+testa -2
+mobile -0.3800 0.075 0.02
+mani_mondo_sx -0.1200 0.52 0.06
+respiro 1.00
+tempo 0.380
+bacino -0.0792 0.325 0
+bacino_roll -64
+anca_dx 0 -26 3
+anca_sx 52 8 74
+laterale 4
+testa -2
+mobile -0.3696 0.075 0.02
+mani_mondo_sx -0.0992 0.52 0.06
+respiro 0.90
+tempo 0.760
+bacino -0.0296 0.325 0
+bacino_roll -64
+anca_dx 0 -26 3
+anca_sx 52 8 74
+laterale 4
+testa -2
+mobile -0.3448 0.075 0.02
+mani_mondo_sx -0.0496 0.52 0.06
+respiro 0.65
+tempo 1.140
+bacino 0.0296 0.325 0
+bacino_roll -64
+anca_dx 0 -26 3
+anca_sx 52 8 74
+laterale 4
+testa -2
+mobile -0.3152 0.075 0.02
+mani_mondo_sx 0.0096 0.52 0.06
+respiro 0.35
+tempo 1.520
+bacino 0.0792 0.325 0
+bacino_roll -64
+anca_dx 0 -26 3
+anca_sx 52 8 74
+laterale 4
+testa -2
+mobile -0.2904 0.075 0.02
+mani_mondo_sx 0.0592 0.52 0.06
+respiro 0.10
+tempo 1.900
+bacino 0.1000 0.325 0
+bacino_roll -64
+anca_dx 0 -26 3
+anca_sx 52 8 74
+laterale 4
+testa -2
+mobile -0.2800 0.075 0.02
+mani_mondo_sx 0.0800 0.52 0.06
+respiro 0.00
+tempo 2.100
+bacino 0.1000 0.325 0
+bacino_roll -64
+anca_dx 0 -26 3
+anca_sx 52 8 74
+laterale 4
+testa -2
+mobile -0.2800 0.075 0.02
+mani_mondo_sx 0.0800 0.52 0.06
+respiro 0.00
+tempo 2.480
+bacino 0.0792 0.325 0
+bacino_roll -64
+anca_dx 0 -26 3
+anca_sx 52 8 74
+laterale 4
+testa -2
+mobile -0.2904 0.075 0.02
+mani_mondo_sx 0.0592 0.52 0.06
+respiro 0.10
+tempo 2.860
+bacino 0.0296 0.325 0
+bacino_roll -64
+anca_dx 0 -26 3
+anca_sx 52 8 74
+laterale 4
+testa -2
+mobile -0.3152 0.075 0.02
+mani_mondo_sx 0.0096 0.52 0.06
+respiro 0.35
+tempo 3.240
+bacino -0.0296 0.325 0
+bacino_roll -64
+anca_dx 0 -26 3
+anca_sx 52 8 74
+laterale 4
+testa -2
+mobile -0.3448 0.075 0.02
+mani_mondo_sx -0.0496 0.52 0.06
+respiro 0.65
+tempo 3.620
+bacino -0.0792 0.325 0
+bacino_roll -64
+anca_dx 0 -26 3
+anca_sx 52 8 74
+laterale 4
+testa -2
+mobile -0.3696 0.075 0.02
+mani_mondo_sx -0.0992 0.52 0.06
+respiro 0.90
+tempo 4.000
+bacino -0.1000 0.325 0
+bacino_roll -64
+anca_dx 0 -26 3
+anca_sx 52 8 74
+laterale 4
+testa -2
+mobile -0.3800 0.075 0.02
+mani_mondo_sx -0.1200 0.52 0.06
+respiro 1.00

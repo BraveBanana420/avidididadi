@@ -1,0 +1,95 @@
+# squat con bilanciere
+# stessi muscoli della scheda (Barbell_Squat)
+muscoli quadricipiti
+muscoli_secondari polpacci glutei femorali lombari
+durata 3.2
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 42
+camera_altezza 7
+camera_centro 0 0.92 -0.05
+zoom 0.86
+piedi 0.18 0.09 0
+piedi_yaw 16
+ginocchia 0.46 0 1
+palmo 0 0 0.5
+gomiti 0.3 -1 -0.7
+mani_tronco 0.38 -0.03 -0.085
+pezzo mani tubo -0.98 0 0 0.98 0 0 0.014
+pezzo mani tubo -0.78 0 0 -0.73 0 0 0.21 nero
+pezzo mani tubo 0.73 0 0 0.78 0 0 0.21 nero
+pezzo mani tubo -0.80 0 0 -0.78 0 0 0.130 rosso
+pezzo mani tubo 0.78 0 0 0.80 0 0 0.130 rosso
+tempo 0.000
+bacino 0 0.9570 0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0.00
+respiro 0.00
+tempo 0.260
+bacino 0 0.9267 -0.0406
+bacino_pitch 6.62
+schiena 1.62
+testa -2.81
+respiro 0.10
+tempo 0.520
+bacino 0 0.8510 -0.1342
+bacino_pitch 19.45
+schiena 3.17
+testa -9.56
+respiro 0.35
+tempo 0.780
+bacino 0 0.7090 -0.2008
+bacino_pitch 26.55
+schiena 5.83
+testa -18.44
+respiro 0.65
+tempo 1.040
+bacino 0 0.5762 -0.2256
+bacino_pitch 29.75
+schiena 7.38
+testa -23.13
+respiro 0.90
+tempo 1.300
+bacino 0 0.5200 -0.2350
+bacino_pitch 31.00
+schiena 8.00
+testa -25.00
+respiro 1.00
+tempo 1.450
+bacino 0 0.5200 -0.2350
+bacino_pitch 31.00
+schiena 8.00
+testa -25.00
+respiro 1.00
+tempo 1.660
+bacino 0 0.5762 -0.2256
+bacino_pitch 29.75
+schiena 7.38
+testa -23.13
+respiro 0.90
+tempo 1.870
+bacino 0 0.7090 -0.2008
+bacino_pitch 26.55
+schiena 5.83
+testa -18.44
+respiro 0.65
+tempo 2.080
+bacino 0 0.8510 -0.1342
+bacino_pitch 19.45
+schiena 3.17
+testa -9.56
+respiro 0.35
+tempo 2.290
+bacino 0 0.9267 -0.0406
+bacino_pitch 6.62
+schiena 1.62
+testa -2.81
+respiro 0.10
+tempo 2.500
+bacino 0 0.9570 0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0.00
+respiro 0.00
