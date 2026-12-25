@@ -8262,4 +8262,13 @@ class AppLocalizationsEl extends AppLocalizations {
   String brkGpsSpento(Object p0) {
     return 'Για $p0 χρειάζεται GPS: άνοιξε την τοποθεσία του κινητού και δώσε άδεια στην εφαρμογή πριν από την αλλαγή.';
   }
+
+  @override
+  String get vista3dApri => 'Προβολή 3D: γύρισε τη φιγούρα';
+
+  @override
+  String get vista3dChiudi => 'Πίσω στη σταθερή προβολή';
+
+  @override
+  String get vista3dTrascina => 'Σύρε για να γυρίσεις';
 }

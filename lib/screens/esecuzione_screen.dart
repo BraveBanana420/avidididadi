@@ -3509,6 +3509,8 @@ class _AnteprimaEsercizio extends StatelessWidget {
               id: e.id,
               immagini: e.immagini,
               mini: larghezza != null,
+              // Qui un tocco apre l'animazione grande: la freccia è lì.
+              con3d: false,
             ),
           ),
         ),

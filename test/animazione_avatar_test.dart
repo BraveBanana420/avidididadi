@@ -1,0 +1,245 @@
+import 'dart:io';
+
+import 'package:allenamenti_app/animazione_avatar.dart';
+import 'package:allenamenti_app/animazioni_esercizi.dart';
+import 'package:allenamenti_app/immagini.dart';
+import 'package:allenamenti_app/tema.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart';
+
+/// Una WebView finta: annota i comandi e fa arrivare i messaggi della pagina.
+class _FintaPiattaforma extends WebViewPlatform {
+  final create = <_FintoController>[];
+
+  @override
+  PlatformWebViewController createPlatformWebViewController(
+    PlatformWebViewControllerCreationParams params,
+  ) {
+    final c = _FintoController(params);
+    create.add(c);
+    return c;
+  }
+
+  @override
+  PlatformWebViewWidget createPlatformWebViewWidget(
+    PlatformWebViewWidgetCreationParams params,
+  ) => _FintoWidget(params);
+
+  @override
+  PlatformNavigationDelegate createPlatformNavigationDelegate(
+    PlatformNavigationDelegateCreationParams params,
+  ) => _FintoDelegate(params);
+}
+
+class _FintoController extends PlatformWebViewController {
+  _FintoController(super.params) : super.implementation();
+  final comandi = <String>[];
+  late JavaScriptChannelParams canale;
+  late _FintoDelegate delegato;
+
+  void messaggio(String m) =>
+      canale.onMessageReceived(JavaScriptMessage(message: m));
+
+  @override
+  Future<void> setJavaScriptMode(JavaScriptMode javaScriptMode) async {}
+  @override
+  Future<void> setBackgroundColor(Color color) async {}
+  @override
+  Future<void> addJavaScriptChannel(JavaScriptChannelParams p) async =>
+      canale = p;
+  @override
+  Future<void> setPlatformNavigationDelegate(
+    PlatformNavigationDelegate handler,
+  ) async => delegato = handler as _FintoDelegate;
+  @override
+  Future<void> loadFlutterAsset(String key) async {
+    comandi.add(key);
+    delegato.finita?.call(key);
+  }
+
+  @override
+  Future<void> loadRequest(LoadRequestParams params) async =>
+      comandi.add('${params.uri}');
+  @override
+  Future<void> runJavaScript(String javaScript) async =>
+      comandi.add(javaScript);
+}
+
+class _FintoDelegate extends PlatformNavigationDelegate {
+  _FintoDelegate(super.params) : super.implementation();
+  PageEventCallback? finita;
+  @override
+  Future<void> setOnPageFinished(PageEventCallback onPageFinished) async =>
+      finita = onPageFinished;
+}
+
+class _FintoWidget extends PlatformWebViewWidget {
+  _FintoWidget(super.params) : super.implementation();
+  @override
+  Widget build(BuildContext context) => const SizedBox.expand(key: Key('3d'));
+}
+
+void main() {
+  late _FintaPiattaforma web;
+  late Directory cartella;
+  setUp(() {
+    WebViewPlatform.instance = web = _FintaPiattaforma();
+    cartella = Directory.systemTemp.createTempSync('avatar');
+    TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (_) async => cartella.path,
+        );
+  });
+  tearDown(() => cartella.deleteSync(recursive: true));
+
+  // I file veri si leggono solo fuori dal tempo finto dei test.
+  Future<void> disco(WidgetTester t) =>
+      t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
+
+  final freccia = find.byIcon(Icons.threesixty_rounded);
+  final vista = find.byKey(const Key('3d'));
+  double opacita(WidgetTester t) =>
+      t.widget<AnimatedOpacity>(find.byType(AnimatedOpacity)).opacity;
+
+  Future<void> mostra(
+    WidgetTester t, {
+    String id = 'Bodyweight_Squat',
+    bool con3d = true,
+    ThemeData? tema,
+  }) => t.pumpWidget(
+    MaterialApp(
+      theme: tema,
+      home: Scaffold(
+        body: ListView(
+          children: [
+            AnimazioneEsercizio(id: id, immagini: const [], con3d: con3d),
+            const SizedBox(height: 3000),
+          ],
+        ),
+      ),
+    ),
+  );
+
+  Future<void> apri(WidgetTester t) async {
+    await t.tap(freccia);
+    await t.pump();
+    await t.pump();
+  }
+
+  testWidgets('il 3D nasce al tocco, copre la WebP da pronto e si chiude', (
+    t,
+  ) async {
+    await mostra(t);
+    expect(web.create, isEmpty);
+    expect(vista, findsNothing);
+    expect(t.getSize(find.byType(IconButton)).shortestSide, greaterThan(43));
+
+    await apri(t);
+    final c = web.create.single;
+    expect(c.comandi, [paginaAvatar3d, "apri('squat','manichino')"]);
+    expect(vista, findsOneWidget);
+    expect(opacita(t), 1);
+
+    c.messaggio('pronto');
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    expect(opacita(t), 0);
+
+    // Il suggerimento sparisce al primo tocco sulla figura, e non torna più.
+    await disco(t);
+    await t.pump();
+    expect(find.text('Trascina per girare'), findsOneWidget);
+    await t.tap(vista, warnIfMissed: false);
+    await t.pump();
+    expect(find.text('Trascina per girare'), findsNothing);
+    await disco(t);
+    expect(File('${cartella.path}/vista3d.txt').existsSync(), isTrue);
+
+    await t.tap(freccia);
+    await t.pump();
+    expect(vista, findsNothing);
+    expect(opacita(t), 1);
+    expect(c.comandi.last, 'about:blank');
+    expect(freccia, findsOneWidget);
+    await t.pump(const Duration(seconds: 20));
+    expect(freccia, findsOneWidget);
+  });
+
+  testWidgets('se il 3D dà errore resta la WebP, senza freccia', (t) async {
+    await mostra(t);
+    await apri(t);
+    web.create.single.messaggio('errore: WebGL2 non disponibile');
+    await t.pump();
+    expect(vista, findsNothing);
+    expect(find.byType(Image), findsOneWidget);
+    expect(opacita(t), 1);
+    expect(find.byType(IconButton), findsNothing);
+  });
+
+  testWidgets('se il 3D non risponde mai si torna alla WebP', (t) async {
+    await mostra(t);
+    await apri(t);
+    await t.pump(attesaAvatar3d);
+    await t.pump();
+    expect(vista, findsNothing);
+    expect(find.byType(Image), findsOneWidget);
+    expect(find.byType(IconButton), findsNothing);
+  });
+
+  testWidgets('in pausa in secondo piano e fuori dallo schermo', (t) async {
+    await mostra(t);
+    await apri(t);
+    final c = web.create.single;
+    c.messaggio('pronto');
+    await t.pump(const Duration(seconds: 1));
+
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    expect(c.comandi.last, isNot('pausa(true)'));
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.hidden);
+    expect(c.comandi.last, 'pausa(true)');
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
+    t.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
+    expect(c.comandi.last, 'pausa(false)');
+
+    final p = t.state<ScrollableState>(find.byType(Scrollable).first).position;
+    final altezza = t.getSize(find.byType(AnimazioneAvatar)).height;
+    p.jumpTo(altezza + 20);
+    await t.pump();
+    expect(c.comandi.last, 'pausa(true)');
+    p.jumpTo(0);
+    await t.pump();
+    expect(c.comandi.last, 'pausa(false)');
+  });
+
+  testWidgets('niente freccia nelle anteprime e negli altri esercizi', (
+    t,
+  ) async {
+    await mostra(t, con3d: false);
+    expect(find.byType(AnimazioneAvatar), findsOneWidget);
+    expect(find.byType(IconButton), findsNothing);
+    await mostra(t, id: 'Leg_Extensions');
+    expect(find.byType(AnimazioneWebp), findsOneWidget);
+    expect(find.byType(IconButton), findsNothing);
+  });
+
+  testWidgets('lo sfondo resta chiaro nei quattro temi', (t) async {
+    for (final b in Brightness.values) {
+      for (final n in [false, true]) {
+        await mostra(t, tema: creaTema(b, neon: n));
+        await t.pump(const Duration(seconds: 1));
+        final d = t.widget<DecoratedBox>(
+          find
+              .descendant(
+                of: find.byType(AnimazioneAvatar),
+                matching: find.byType(DecoratedBox),
+              )
+              .first,
+        );
+        expect((d.decoration as BoxDecoration).color, sfondoAvatar);
+      }
+    }
+  });
+}

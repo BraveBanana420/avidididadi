@@ -8228,4 +8228,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String brkGpsSpento(Object p0) {
     return 'Per $p0 serve il GPS: accendi la posizione del telefono e dai il permesso all\'app prima del cambio.';
   }
+
+  @override
+  String get vista3dApri => 'Vista 3D: gira la figura';
+
+  @override
+  String get vista3dChiudi => 'Torna all\'inquadratura fissa';
+
+  @override
+  String get vista3dTrascina => 'Trascina per girare';
 }

@@ -36,8 +36,34 @@ void main() {
   test('lo squat a corpo libero ha la sua animazione', () {
     expect(
       animazioneDi('Bodyweight_Squat'),
-      '${cartellaAnimazioni}bodyweight_squat.webp',
+      'assets/avatar/squat_manichino.webp',
     );
+  });
+
+  test('le animazioni del kit hanno WebP e dati 3D, uguali al kit', () {
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    const kit = 'strumenti/avatar/';
+    void uguale(String asset, String originale) {
+      expect(
+        File(asset).readAsBytesSync(),
+        File('$kit$originale').readAsBytesSync(),
+        reason: asset,
+      );
+      // Senza la cartella in pubspec il file non entra nell'APK.
+      expect(
+        pubspec,
+        contains('- ${asset.substring(0, asset.lastIndexOf('/') + 1)}\n'),
+      );
+    }
+
+    uguale('${cartellaAvatar}3d/avatar3d.html', '3d/avatar3d.html');
+    uguale('${cartellaAvatar}3d/avatar3d.js', '3d/avatar3d.js');
+    for (final MapEntry(:key, value: a) in avatarEsercizi.entries) {
+      expect(animazioniEsercizi.keys, isNot(contains(key)));
+      uguale(a.webp, 'webp/${a.nome}_${a.stile}.webp');
+      uguale(a.dati, '3d/dati/${a.nome}.js');
+      uguale(a.pelle, '3d/pelle/${a.stile}.js');
+    }
   });
 
   test('ogni animazione rispetta il suo limite di peso', () {

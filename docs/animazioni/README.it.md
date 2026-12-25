@@ -15,7 +15,7 @@ accettarle, anche se sono belle.
 
 | Squat | Leg extension | Flessori dell'anca |
 |---|---|---|
-| <img src="../../assets/exercises/animated/bodyweight_squat.webp" width="240" alt="Squat a corpo libero"> | <img src="../../assets/exercises/animated/leg_extensions.webp" width="240" alt="Leg extension alla macchina"> | <img src="../../assets/exercises/animated/kneeling_hip_flexor.webp" width="240" alt="Flessori dell'anca in ginocchio"> |
+| <img src="originali/bodyweight_squat.webp" width="240" alt="Squat a corpo libero"> | <img src="../../assets/exercises/animated/leg_extensions.webp" width="240" alt="Leg extension alla macchina"> | <img src="../../assets/exercises/animated/kneeling_hip_flexor.webp" width="240" alt="Flessori dell'anca in ginocchio"> |
 
 ## Tre modi per aiutare
 

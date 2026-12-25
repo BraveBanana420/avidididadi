@@ -13507,6 +13507,24 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Per {p0} serve il GPS: accendi la posizione del telefono e dai il permesso all\'app prima del cambio.'**
   String brkGpsSpento(Object p0);
+
+  /// animazione_avatar.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Vista 3D: gira la figura'**
+  String get vista3dApri;
+
+  /// animazione_avatar.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Torna all\'inquadratura fissa'**
+  String get vista3dChiudi;
+
+  /// animazione_avatar.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Trascina per girare'**
+  String get vista3dTrascina;
 }
 
 class _AppLocalizationsDelegate

@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 
+import 'animazione_avatar.dart';
 import 'animazioni_esercizi.dart';
 import 'rete.dart';
 import 'storage.dart';
@@ -44,19 +45,24 @@ Future<File?> immagineEsercizio(String percorso) =>
 /// Il movimento di un esercizio: il WebP animato se c'è (vedi
 /// animazioni_esercizi.dart), altrimenti le sue foto alternate ogni secondo.
 /// [mini]: anteprima piccola, senza la scritta quando manca la rete.
+/// [con3d]: la freccia della vista 3D, per gli esercizi che ce l'hanno.
 class AnimazioneEsercizio extends StatelessWidget {
   final String id;
   final List<String> immagini;
   final bool mini;
+  final bool con3d;
   const AnimazioneEsercizio({
     super.key,
     this.id = '',
     required this.immagini,
     this.mini = false,
+    this.con3d = true,
   });
 
   @override
   Widget build(BuildContext context) {
+    final avatar = avatarEsercizi[id];
+    if (avatar != null) return AnimazioneAvatar(avatar, con3d: con3d);
     final webp = animazioneDi(id);
     return webp != null
         ? AnimazioneWebp(webp)

@@ -15,7 +15,7 @@ conversions), even beautiful ones.
 
 | Squat | Leg extension | Kneeling hip flexor |
 |---|---|---|
-| <img src="../../assets/exercises/animated/bodyweight_squat.webp" width="240" alt="Bodyweight squat"> | <img src="../../assets/exercises/animated/leg_extensions.webp" width="240" alt="Leg extension on the machine"> | <img src="../../assets/exercises/animated/kneeling_hip_flexor.webp" width="240" alt="Kneeling hip flexor stretch"> |
+| <img src="originali/bodyweight_squat.webp" width="240" alt="Bodyweight squat"> | <img src="../../assets/exercises/animated/leg_extensions.webp" width="240" alt="Leg extension on the machine"> | <img src="../../assets/exercises/animated/kneeling_hip_flexor.webp" width="240" alt="Kneeling hip flexor stretch"> |
 
 ## Three ways to help
 

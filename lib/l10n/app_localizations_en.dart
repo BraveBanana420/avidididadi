@@ -8199,4 +8199,13 @@ class AppLocalizationsEn extends AppLocalizations {
   String brkGpsSpento(Object p0) {
     return '$p0 needs GPS: turn on the phone\'s location and allow it for the app before the transition.';
   }
+
+  @override
+  String get vista3dApri => '3D view: turn the figure';
+
+  @override
+  String get vista3dChiudi => 'Back to the fixed view';
+
+  @override
+  String get vista3dTrascina => 'Drag to turn';
 }

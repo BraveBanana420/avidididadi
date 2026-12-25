@@ -8,7 +8,6 @@ import 'package:flutter/material.dart';
 /// avatar del progetto e con licenza CC0; da dove viene ognuna è scritto in
 /// docs/animazioni/FONTI.md.
 const animazioniEsercizi = <String, String>{
-  'Bodyweight_Squat': 'bodyweight_squat.webp',
   'Leg_Extensions': 'leg_extensions.webp',
   'Kneeling_Hip_Flexor': 'kneeling_hip_flexor.webp',
   'Bodyweight_Walking_Lunge': 'bodyweight_walking_lunge.webp',
@@ -23,6 +22,30 @@ const animazioniEsercizi = <String, String>{
 /// Anche questo elenco lo aggiorna "integra".
 const posizioniFerme = <String>{'Runners_Stretch', 'Childs_Pose'};
 
+/// L'animazione di un esercizio fatta con il kit dell'avatar 3D (guida in
+/// strumenti/avatar/ISTRUZIONI.md): [nome] è l'esercizio nel kit, [stile] il
+/// disegno della figura. Oltre alla WebP ha i dati per girarla col dito.
+class AvatarEsercizio {
+  final String nome;
+  final String stile;
+  const AvatarEsercizio(this.nome, this.stile);
+
+  String get webp => '$cartellaAvatar${nome}_$stile.webp';
+  String get dati => '${cartellaAvatar}3d/dati/$nome.js';
+  String get pelle => '${cartellaAvatar}3d/pelle/$stile.js';
+}
+
+/// Gli esercizi con l'animazione del kit: vince su [animazioniEsercizi].
+const avatarEsercizi = <String, AvatarEsercizio>{
+  'Bodyweight_Squat': AvatarEsercizio('squat', 'manichino'),
+};
+
+/// Cartella delle animazioni del kit negli asset dell'app.
+const cartellaAvatar = 'assets/avatar/';
+
+/// Lo sfondo delle animazioni del kit: chiaro con qualsiasi tema.
+const sfondoAvatar = Color(0xFFE8E8EB);
+
 /// Cartella delle animazioni negli asset dell'app.
 const cartellaAnimazioni = 'assets/exercises/animated/';
 
@@ -33,6 +56,8 @@ const baseAnimazioniRemote = '';
 /// Da dove prendere l'animazione di un esercizio: asset locale o, se c'è
 /// una base remota, il suo indirizzo. Null se l'esercizio non ne ha una.
 String? animazioneDi(String idEsercizio) {
+  final avatar = avatarEsercizi[idEsercizio];
+  if (avatar != null) return avatar.webp;
   final file = animazioniEsercizi[idEsercizio];
   if (file == null) return null;
   return baseAnimazioniRemote.isEmpty

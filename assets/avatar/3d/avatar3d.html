@@ -1,0 +1,9 @@
+<!DOCTYPE html>
+<html lang="it"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,user-scalable=no"><title>Avatar 3D</title>
+<style>html,body{margin:0;height:100%;background:#e8e8eb;overflow:hidden}canvas{display:block;width:100%;height:100%;outline:none}</style></head>
+<body><canvas id="c" role="img" aria-label="Esercizio in 3D: trascina per girare"></canvas><script src="avatar3d.js"></script><script>
+// Per la WebView dell'app: apri('squat','manichino'). L'esito arriva sul canale Avatar: 'pronto' oppure 'errore: ...'
+let v=null;const di=m=>window.Avatar?.postMessage(m);
+async function apri(nome,stile){try{v?.chiudi();const a=document.getElementById('c'),b=a.cloneNode();a.replaceWith(b);v=await apriAvatar3D(b,{nome,stile,base:''});di('pronto');}catch(e){di('errore: '+e.message);}}
+function pausa(p){v?.pausa(p);}
+</script></body></html>

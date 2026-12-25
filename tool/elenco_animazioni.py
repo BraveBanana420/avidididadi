@@ -17,6 +17,9 @@ esercizi = json.loads((radice / "assets/esercizi.json").read_text(encoding="utf-
 mappa = (radice / "lib/animazioni_esercizi.dart").read_text(encoding="utf-8")
 blocco = re.search(r"animazioniEsercizi\s*=\s*<String, String>\{(.*?)\};", mappa, re.S)
 fatti = set(re.findall(r"'([^']+)'\s*:", blocco.group(1))) if blocco else set()
+# Più quelli fatti con il kit dell'avatar 3D (strumenti/avatar).
+kit = re.search(r"avatarEsercizi\s*=\s*<String, AvatarEsercizio>\{(.*?)\};", mappa, re.S)
+fatti |= set(re.findall(r"'([^']+)'\s*:", kit.group(1))) if kit else set()
 
 # Gli id con una richiesta approvata: si possono fare subito.
 richieste = radice / "docs/animazioni/richieste.json"

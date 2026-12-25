@@ -1,0 +1,54 @@
+# rotazione dell'anca a quattro zampe: il ginocchio disegna un cerchio attorno all'anca
+# parte da sotto, va indietro, sale di lato, viene avanti e torna sotto, senza mai fermarsi
+muscoli glutei
+muscoli_secondari adduttori quadricipiti obliqui lombari
+durata 4.0
+camera_yaw 122
+camera_altezza 14
+camera_centro 0.08 0.38 0.08
+zoom 1.5
+gomiti 0.4 0 -1
+mani_mondo 0.19 0.045 0.50
+palmo 0 -1 0
+piedi_sx -0.10 0.178 -0.43
+piedi_pitch_sx 92
+piedi_yaw_sx 4
+ginocchia_sx 0 -1 0.4
+piedi_pitch_dx 0
+giro cerchio_dx 360
+tempo 0
+bacino -0.02 0.506 0
+bacino_pitch 82
+bacino_roll 0
+torsione 0
+schiena 2
+testa -18
+cerchio_dx 45 0 40
+respiro 0.2
+tempo 1
+bacino -0.036 0.507 0.01
+bacino_pitch 80.5
+bacino_roll 4
+torsione -2
+schiena 0
+testa -18
+cerchio_dx 45 90 40
+respiro 0.7
+tempo 2
+bacino -0.048 0.509 0
+bacino_pitch 81.5
+bacino_roll 9
+torsione -5
+schiena 0
+testa -18
+cerchio_dx 45 180 40
+respiro 1
+tempo 3
+bacino -0.036 0.507 -0.01
+bacino_pitch 83
+bacino_roll 4
+torsione -2
+schiena 3
+testa -17
+cerchio_dx 45 270 40
+respiro 0.4

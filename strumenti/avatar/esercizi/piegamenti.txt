@@ -1,0 +1,61 @@
+# piegamenti sulle braccia (push-up): discesa controllata, spinta piu' veloce, un respiro in alto
+muscoli petto tricipiti
+muscoli_secondari spalle addominali
+durata 3.0
+vivo 0.5
+camera_yaw 58
+camera_altezza 9
+camera_centro 0 0.40 -0.52
+zoom 1.45
+gomiti 0.75 0.2 -1
+mani_mondo 0.27 0.045 0.0
+palmo 0 -1 0
+piedi_yaw 0
+ginocchia 0 -1 0.1
+tempo 0
+bacino 0 0.447 -0.487
+bacino_pitch 71
+schiena 1
+testa -28
+piedi 0.09 0.19 -1.30
+piedi_pitch 72
+respiro 0.3
+scapole 0 0.012
+tempo 0.7
+bacino 0 0.345 -0.448
+bacino_pitch 78.5
+schiena -1
+testa -33
+piedi 0.09 0.193 -1.285
+piedi_pitch 76
+respiro 0.8
+scapole 0 -0.004
+tempo 1.35
+bacino 0 0.232 -0.412
+bacino_pitch 85.5
+schiena -2
+testa -36
+piedi 0.09 0.195 -1.272
+piedi_pitch 80
+respiro 1
+scapole 0 -0.016
+tempo 1.5
+bacino 0 0.231 -0.412
+tempo 1.9
+bacino 0 0.335 -0.446
+bacino_pitch 77.5
+schiena -4
+testa -30
+piedi 0.09 0.193 -1.285
+piedi_pitch 76
+respiro 0.4
+scapole 0 0.004
+tempo 2.3
+bacino 0 0.450 -0.488
+bacino_pitch 70.5
+schiena 3
+testa -27
+piedi 0.09 0.19 -1.30
+piedi_pitch 72
+respiro 0
+scapole 0 0.026

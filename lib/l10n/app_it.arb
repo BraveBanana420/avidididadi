@@ -12034,5 +12034,17 @@
         "type": "Object"
       }
     }
+  },
+  "vista3dApri": "Vista 3D: gira la figura",
+  "@vista3dApri": {
+    "description": "animazione_avatar.dart"
+  },
+  "vista3dChiudi": "Torna all'inquadratura fissa",
+  "@vista3dChiudi": {
+    "description": "animazione_avatar.dart"
+  },
+  "vista3dTrascina": "Trascina per girare",
+  "@vista3dTrascina": {
+    "description": "animazione_avatar.dart"
   }
 }
