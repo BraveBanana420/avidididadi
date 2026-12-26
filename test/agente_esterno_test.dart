@@ -54,6 +54,30 @@ void main() {
     expect(r.piano, isNull);
   });
 
+  test(
+    'il formato delle risposte c\'è sia all\'inizio sia nei dati aggiornati',
+    () {
+      // Caso reale: un agente in una chat nuova riceve solo i dati aggiornati
+      // e non sa come scrivere il blocco.
+      final dati = datiAgente(codice: codice, contesto: 'X', oggi: oggi);
+      final inizio = messaggioInizialeAgente(
+        codice: codice,
+        contesto: 'X',
+        oggi: oggi,
+      );
+      for (final m in [dati, inizio]) {
+        expect(m, contains('<avidididadi codice="$codice">'));
+        expect(m, contains('</avidididadi>'));
+        expect(m, contains('"modifiche"'));
+        expect(m, contains('"piano"'));
+        expect(m, contains('"forza"'));
+        // Una volta sola, non ripetuto.
+        expect('UN SOLO blocco'.allMatches(m), hasLength(1));
+      }
+      expect(inizio, contains('allenatore personale'));
+    },
+  );
+
   test('il formato chiede un blocco solo e spiega "scambia"', () {
     final m = istruzioniAgente(codice);
     expect(m, contains('UN SOLO blocco'));
