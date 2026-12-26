@@ -1,0 +1,54 @@
+# crunch inverso: il bacino si stacca e le ginocchia vanno al petto
+# stessi muscoli della scheda (Reverse_Crunch)
+muscoli addominali obliqui
+durata 3.0
+camera_yaw 66
+camera_altezza 14
+zoom 1.35
+camera_centro 0 0.3 0.0
+ginocchia 0.05 1 0.25
+gomiti 1 0.1 0
+palmo 0 -1 0
+piedi_yaw 4
+mani_mondo 0.30 0.045 0.02
+tempo 0
+bacino 0 0.13 0
+bacino_pitch -90
+schiena 0
+testa 8
+anca 88 0 92
+respiro 1
+tempo 0.5
+bacino 0 0.16 -0.004
+bacino_pitch -101
+schiena 11
+testa 5
+anca 100 0 102
+respiro 0.4
+tempo 0.95
+bacino 0 0.225 -0.018
+bacino_pitch -117
+schiena 27
+testa 5
+anca 112 0 112
+respiro 0
+tempo 1.2
+bacino 0 0.228 -0.018
+bacino_pitch -118
+schiena 28
+testa 5
+anca 113 0 112
+tempo 2.0
+bacino 0 0.168 -0.004
+bacino_pitch -100
+schiena 10
+testa 5
+anca 98 0 100
+respiro 0.6
+tempo 2.7
+bacino 0 0.13 0
+bacino_pitch -90
+schiena 0
+testa 8
+anca 88 0 92
+respiro 1

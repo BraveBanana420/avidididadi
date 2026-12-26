@@ -145,7 +145,7 @@ class _SezioneBackupState extends State<SezioneBackup> {
                           : '"${b.nomeCartella}"',
                       u == null ? '' : l10n.ultimo(dataLunga(u)),
                     )
-                  : l10n.cartellaScegliTuResta(backupDaTenere),
+                  : l10n.cartellaScegliTuResta,
             ),
             value: b.attivo,
             onChanged: inCorso ? null : _accendiAutomatico,

@@ -1,0 +1,138 @@
+# croci con manubri
+# stessi muscoli della scheda (Dumbbell_Flyes)
+muscoli petto
+durata 3.4
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 20
+camera_altezza 16
+camera_centro 0 0.62 -0.18
+zoom 1.05
+pezzo fermo scatola 0 0.41 -0.32 0.15 0.04 0.58 0 imbottito
+pezzo fermo tubo 0 0.37 0.12 0 0.04 0.12 0.03 
+pezzo fermo tubo -0.22 0.04 0.12 0.22 0.04 0.12 0.03 
+pezzo fermo tubo 0 0.37 -0.72 0 0.04 -0.72 0.03 
+pezzo fermo tubo -0.25 0.04 -0.72 0.25 0.04 -0.72 0.03 
+piedi 0.27 0.09 0.36
+piedi_yaw 10
+ginocchia 0.35 1 0.5
+pezzo mano_dx tubo -0.065 0 0 0.065 0 0 0.014
+pezzo mano_dx tubo 0.060 0 0 0.125 0 0 0.052 nero
+pezzo mano_dx tubo -0.060 0 0 -0.125 0 0 0.052 nero
+pezzo mano_dx tubo 0.124 0 0 0.132 0 0 0.031 rosso
+pezzo mano_dx tubo -0.124 0 0 -0.132 0 0 0.031 rosso
+pezzo mano_sx tubo -0.065 0 0 0.065 0 0 0.014
+pezzo mano_sx tubo 0.060 0 0 0.125 0 0 0.052 nero
+pezzo mano_sx tubo -0.060 0 0 -0.125 0 0 0.052 nero
+pezzo mano_sx tubo 0.124 0 0 0.132 0 0 0.031 rosso
+pezzo mano_sx tubo -0.124 0 0 -0.132 0 0 0.031 rosso
+gomiti 0.5 -1 0.3
+tempo 0.000
+bacino 0 0.57 0
+bacino_pitch -90
+schiena -4.00
+testa 6
+scapole 0 -0.0050
+mani_mondo 0.2216 1.1037 -0.4600
+palmo -0.499 0.035 0
+respiro 0.00
+tempo 0.270
+bacino 0 0.57 0
+bacino_pitch -90
+schiena -4.42
+testa 6
+scapole 0 -0.0074
+mani_mondo 0.2933 1.0937 -0.4600
+palmo -0.489 0.103 0
+respiro 0.10
+tempo 0.540
+bacino 0 0.57 0
+bacino_pitch -90
+schiena -5.41
+testa 6
+scapole 0 -0.0131
+mani_mondo 0.4534 1.0312 -0.4600
+palmo -0.430 0.256 0
+respiro 0.35
+tempo 0.810
+bacino 0 0.57 0
+bacino_pitch -90
+schiena -6.59
+testa 6
+scapole 0 -0.0199
+mani_mondo 0.6056 0.8941 -0.4600
+palmo -0.299 0.401 0
+respiro 0.65
+tempo 1.080
+bacino 0 0.57 0
+bacino_pitch -90
+schiena -7.58
+testa 6
+scapole 0 -0.0256
+mani_mondo 0.6846 0.7414 -0.4600
+palmo -0.154 0.476 0
+respiro 0.90
+tempo 1.350
+bacino 0 0.57 0
+bacino_pitch -90
+schiena -8.00
+testa 6
+scapole 0 -0.0280
+mani_mondo 0.7020 0.6712 -0.4600
+palmo -0.087 0.492 0
+respiro 1.00
+tempo 1.500
+bacino 0 0.57 0
+bacino_pitch -90
+schiena -8.00
+testa 6
+scapole 0 -0.0280
+mani_mondo 0.7020 0.6712 -0.4600
+palmo -0.087 0.492 0
+respiro 1.00
+tempo 1.720
+bacino 0 0.57 0
+bacino_pitch -90
+schiena -7.58
+testa 6
+scapole 0 -0.0256
+mani_mondo 0.6846 0.7414 -0.4600
+palmo -0.154 0.476 0
+respiro 0.90
+tempo 1.940
+bacino 0 0.57 0
+bacino_pitch -90
+schiena -6.59
+testa 6
+scapole 0 -0.0199
+mani_mondo 0.6056 0.8941 -0.4600
+palmo -0.299 0.401 0
+respiro 0.65
+tempo 2.160
+bacino 0 0.57 0
+bacino_pitch -90
+schiena -5.41
+testa 6
+scapole 0 -0.0131
+mani_mondo 0.4534 1.0312 -0.4600
+palmo -0.430 0.256 0
+respiro 0.35
+tempo 2.380
+bacino 0 0.57 0
+bacino_pitch -90
+schiena -4.42
+testa 6
+scapole 0 -0.0074
+mani_mondo 0.2933 1.0937 -0.4600
+palmo -0.489 0.103 0
+respiro 0.10
+tempo 2.600
+bacino 0 0.57 0
+bacino_pitch -90
+schiena -4.00
+testa 6
+scapole 0 -0.0050
+mani_mondo 0.2216 1.1037 -0.4600
+palmo -0.499 0.035 0
+respiro 0.00

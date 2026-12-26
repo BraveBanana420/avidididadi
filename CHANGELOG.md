@@ -2,6 +2,15 @@
 
 Una sezione per ogni versione distribuita: novità rispetto alla precedente, molto in breve, una riga per punto senza a capo interni (il testo va anche sul Desktop come `Avidididadi-<versione>-novita.txt`).
 
+## 1.6.0
+
+- Esercizi: animazioni nuove per tutti i 154, con i muscoli al lavoro colorati.
+- Esercizi a corpo libero: la figura si gira con il dito.
+- Backup automatico: quello nuovo sostituisce il precedente.
+- Oggi: da "Cambia gli allenamenti" si tolgono anche i brick.
+- Brick: nel nome gli sport hanno sempre la maiuscola.
+- Assistente: anche con i soli dati aggiornati sa come proporre le modifiche al piano.
+
 ## 1.5.1
 
 - Assistente: sa preparare i brick, anche nelle chat già iniziate (basta mandargli i dati aggiornati); li vedi in anteprima e vanno nel calendario.

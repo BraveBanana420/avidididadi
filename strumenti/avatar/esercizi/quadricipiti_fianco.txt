@@ -1,0 +1,55 @@
+# quadricipiti sul fianco: la mano destra tira il piede destro
+# stessi muscoli della scheda (On_Your_Side_Quad_Stretch)
+muscoli quadricipiti
+durata 5.2
+assi_mondo 1
+camera_yaw -24
+camera_altezza 20
+camera_centro -0.12 0.16 -0.02
+zoom 1.4
+bacino_roll 84
+mani_mondo_sx -0.98 0.05 0.12
+palmo_sx 0 -1 0
+gomiti_sx 0 0 1
+gomiti_dx 0 0.6 -1
+pugno_dx 0.8
+anca_sx 48 -3 78
+piedi_pitch 30
+laterale 0
+tempo 0
+bacino 0 0.215 0
+anca_dx 8 0 128
+mani_mondo_dx 0.140 0.261 -0.283
+respiro 1
+schiena -2
+testa 0
+tempo 0.9
+bacino 0 0.215 0.01
+anca_dx -4 0 138
+mani_mondo_dx 0.018 0.264 -0.252
+respiro 0.5
+schiena -5
+tempo 1.7
+bacino 0 0.215 0.02
+anca_dx -16 0 146
+mani_mondo_dx -0.069 0.266 -0.199
+respiro 0
+schiena -9
+tempo 2.7
+bacino 0 0.215 0.02
+anca_dx -16 0 145
+mani_mondo_dx -0.067 0.266 -0.205
+respiro 0.9
+schiena -8
+tempo 3.6
+bacino 0 0.215 0.02
+anca_dx -17 0 146
+mani_mondo_dx -0.074 0.266 -0.198
+respiro 0
+schiena -9
+tempo 4.5
+bacino 0 0.215 0.01
+anca_dx -4 0 138
+mani_mondo_dx 0.018 0.264 -0.252
+respiro 0.6
+schiena -5

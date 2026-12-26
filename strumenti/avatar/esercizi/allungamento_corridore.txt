@@ -1,0 +1,52 @@
+# allungamento del corridore: il bacino sale e la gamba destra davanti si distende
+# stessi muscoli della scheda (Runners_Stretch)
+muscoli femorali
+muscoli_secondari polpacci
+durata 5.6
+camera_yaw 74
+camera_altezza 8
+camera_centro 0 0.45 -0.15
+zoom 1.25
+mani_mondo 0.27 0.045 0.20
+palmo 0 -1 0
+gomiti 0.8 0.2 -0.5
+piedi_dx 0.09 0.09 0.15
+piedi_sx -0.09 0.185 -0.78
+piedi_pitch_sx 64
+piedi_yaw 2
+ginocchia_dx 0.15 0.3 1
+ginocchia_sx 0 -0.6 1
+tempo 0
+bacino 0 0.42 -0.17
+bacino_pitch 62
+schiena 22
+testa -14
+respiro 1
+tempo 0.9
+bacino 0 0.60 -0.21
+bacino_pitch 88
+schiena 26
+testa -2
+respiro 0.5
+tempo 1.8
+bacino 0 0.79 -0.24
+bacino_pitch 114
+schiena 28
+testa 8
+respiro 0
+tempo 2.9
+bacino 0 0.785 -0.24
+bacino_pitch 113
+schiena 28
+respiro 0.9
+tempo 3.9
+bacino 0 0.795 -0.24
+bacino_pitch 115
+schiena 28
+respiro 0
+tempo 4.8
+bacino 0 0.60 -0.21
+bacino_pitch 88
+schiena 26
+testa -2
+respiro 0.6

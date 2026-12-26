@@ -1,0 +1,63 @@
+# retroversione del bacino, poi ponte vertebra per vertebra
+# stessi muscoli della scheda (Pelvic_Tilt_Into_Bridge)
+muscoli lombari
+durata 6.0
+vivo 0.3
+camera_yaw 66
+camera_altezza 14
+zoom 1.35
+camera_centro 0 0.3 0.0
+ginocchia 0.05 1 0.25
+gomiti 1 0.1 0
+palmo 0 -1 0
+piedi_yaw 4
+mani_mondo 0.30 0.045 0.04
+piedi 0.13 0.09 0.40
+tempo 0
+bacino 0 0.125 0
+bacino_pitch -86
+schiena -4
+testa 4
+respiro 1
+tempo 0.8
+bacino 0 0.150 -0.002
+bacino_pitch -101
+schiena 12
+testa 4
+respiro 0.3
+tempo 1.5
+bacino 0 0.158 -0.002
+bacino_pitch -103
+schiena 14
+testa 0
+respiro 0.2
+tempo 2.3
+bacino 0 0.275 -0.022
+bacino_pitch -110
+schiena 8
+testa 18
+respiro 0.5
+tempo 3.1
+bacino 0 0.368 -0.060
+bacino_pitch -118
+schiena 3
+testa 38
+respiro 0
+tempo 3.9
+bacino 0 0.373 -0.062
+bacino_pitch -118
+schiena 2
+testa 39
+respiro 0.8
+tempo 4.8
+bacino 0 0.265 -0.020
+bacino_pitch -109
+schiena 8
+testa 17
+respiro 0.3
+tempo 5.5
+bacino 0 0.162 -0.002
+bacino_pitch -98
+schiena 9
+testa 4
+respiro 0.5

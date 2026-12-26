@@ -1,7 +1,6 @@
 import 'dart:math';
 
 import 'assistente.dart';
-import 'brick_agente.dart';
 import 'carico.dart';
 import 'esercizi.dart';
 import 'models.dart';
@@ -37,36 +36,38 @@ String _formato(String codice) =>
 ${formatoProposte('<avidididadi codice="$codice">', '</avidididadi>')}
 Usa sempre esattamente il codice $codice. Se non serve cambiare il piano, non aggiungere il blocco.''';
 
-/// Primo messaggio: il ruolo, il formato delle risposte e i dati.
+String get _ruolo =>
+    '''Da adesso sei il mio allenatore personale. Io seguo gli allenamenti nell'app Avidididadi (corsa, nuoto, bici, forza, mobilità); tu mi aiuti a capire come vanno e prepari o cambi il piano.
+Rispondi in $linguaRisposta, in modo breve e concreto, basandoti sui miei dati più recenti. Non fare diagnosi mediche: se segnalo un dolore che continua, consigliami di fermarmi e sentire un medico.''';
+
+/// Primo messaggio: il ruolo, i dati e il formato delle risposte (una volta
+/// sola, in fondo, dove l'agente lo legge per ultimo).
 String messaggioInizialeAgente({
   required String codice,
   required String contesto,
   required DateTime oggi,
-}) => '''${istruzioniAgente(codice)}
+}) => '''$_ruolo
 
-${_dati(codice, contesto, oggi)}''';
+${datiAgente(codice: codice, contesto: contesto, oggi: oggi)}''';
 
 /// Solo le istruzioni fisse (per un Progetto di Claude, un GPT o un Gem).
-String istruzioniAgente(String codice) =>
-    '''Da adesso sei il mio allenatore personale. Io seguo gli allenamenti nell'app Avidididadi (corsa, nuoto, bici, forza, mobilità); tu mi aiuti a capire come vanno e prepari o cambi il piano.
-Rispondi in $linguaRisposta, in modo breve e concreto, basandoti sui miei dati più recenti. Non fare diagnosi mediche: se segnalo un dolore che continua, consigliami di fermarmi e sentire un medico.
+String istruzioniAgente(String codice) => '''$_ruolo
 
 ${_formato(codice)}''';
 
-String _dati(String codice, String contesto, DateTime oggi) =>
-    '''I MIEI DATI, aggiornati a ${dataLunga(oggi)} (codice $codice). Usa questi al posto di quelli mandati prima.
-$contesto''';
-
-/// I dati aggiornati, da mandare quando ci sono allenamenti nuovi. Con il
-/// formato dei brick: le chat (e i Progetti) iniziate prima non lo conoscono.
+/// I dati aggiornati, da mandare quando ci sono allenamenti nuovi. Ripetono
+/// il formato delle risposte: l'agente può averlo perso (chat nuova, chat
+/// lunga riassunta, altro modello) e senza non sa scrivere il blocco.
 String datiAgente({
   required String codice,
   required String contesto,
   required DateTime oggi,
-}) => '''${_dati(codice, contesto, oggi)}
+}) =>
+    '''I MIEI DATI, aggiornati a ${dataLunga(oggi)} (codice $codice). Usa questi al posto di quelli mandati prima.
+$contesto
 
-FORMATO DEI BRICK. Vale insieme agli altri formati che ti ho già dato, anche se all'inizio non c'era: la chiave "brick" può stare nello stesso blocco con le altre.
-${formatoBrick('<avidididadi codice="$codice">', '</avidididadi>')}''';
+COME RISPONDERE (vale per tutta la conversazione)
+${_formato(codice)}''';
 
 final _blocco = RegExp(
   r'''<avidididadi\s+codice\s*=\s*["']?([A-Za-z0-9-]+)["']?\s*>(.*?)</avidididadi\s*>''',

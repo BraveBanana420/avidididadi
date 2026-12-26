@@ -97,7 +97,7 @@ List<PropostaBrick> proposteBrickDa(
   final out = <PropostaBrick>[];
   for (final m in lista) {
     if (m is! Map) continue;
-    final scritto = _testo(m['nome'], 60);
+    final scritto = nomeConSport(_testo(m['nome'], 60));
     final chiamato = scritto.isEmpty ? sceltaBrick : scritto;
     final parti = m['parti'];
     if (parti is! List || parti.length < 2 || parti.length > partiMaxBrick) {
@@ -223,19 +223,19 @@ String formatoBrick(String apri, String chiudi) =>
 ```
 $apri
 {"brick": [
-  {"nome": "Rulli e corsa", "data": "AAAA-MM-GG", "motivo": "...", "parti": [
+  {"nome": "Rulli e Corsa", "data": "AAAA-MM-GG", "motivo": "...", "parti": [
     {"sport": "Bici", "indoor": true, "passi": [
       {"fase": "riscaldamento", "nome": "Agile", "minuti": 15, "intensita": "55-65%"},
       {"fase": "principale", "nome": "Ritmo gara", "ripeti": 3, "minuti": 10, "intensita": "80-85%", "recupero_s": 180}
     ]},
     {"sport": "Corsa", "minuti": 20}
   ]},
-  {"nome": "Corpo libero e corsa", "parti": [
+  {"nome": "Corpo libero e Corsa", "parti": [
     {"sport": "Forza", "esercizi": [{"esercizio": "Pushups", "serie": 3, "ripetizioni": "10", "recupero_s": 60}]},
     {"sport": "Corsa"}
   ]}
 ]}
 $chiudi
 ```
-Da 2 a $partiMaxBrick parti, in ordine; lo stesso sport può tornare. Sport: Corsa, Bici, Nuoto, Forza, Mobilità, Camminata, Arrampicata. Ogni parte ha una sola di queste cose: "passi" (corsa, bici e nuoto: "fase", "nome", "minuti" oppure "metri", "ripeti", "recupero_s", "intensita", "secondario"), "esercizi" (forza: "esercizio" con l'id della lista nei miei dati oppure "nome", "serie", "ripetizioni", "recupero_s", "kg"), "minuti" (a tempo) o niente (libera, finché non passo al cambio). "indoor": true per rulli o tapis roulant. I cambi non si scrivono: li cronometra l'app. Con "data" va anche nel calendario; senza, resta tra i brick salvati. Un brick con il nome di uno già salvato lo sostituisce: per uno diverso usa un nome nuovo.
+Da 2 a $partiMaxBrick parti, in ordine; lo stesso sport può tornare. Sport: Corsa, Bici, Nuoto, Forza, Mobilità, Camminata, Arrampicata. Ogni parte ha una sola di queste cose: "passi" (corsa, bici e nuoto: "fase", "nome", "minuti" oppure "metri", "ripeti", "recupero_s", "intensita", "secondario"), "esercizi" (forza: "esercizio" con l'id della lista nei miei dati oppure "nome", "serie", "ripetizioni", "recupero_s", "kg"), "minuti" (a tempo) o niente (libera, finché non passo al cambio). "indoor": true per rulli o tapis roulant. I cambi non si scrivono: li cronometra l'app. Con "data" va anche nel calendario; senza, resta tra i brick salvati. Un brick con il nome di uno già salvato lo sostituisce: per uno diverso usa un nome nuovo. Nel nome scrivi gli sport con la maiuscola.
 Proponi un brick solo se lo chiedo o se serve davvero (per esempio per una gara di triathlon o duathlon): due sedute separate nello stesso giorno restano separate. Il brick si aggiunge al piano: se prende il posto di sedute di quel giorno, toglile con "modifiche" e "rimuovi" nello stesso blocco. Conta i suoi minuti nelle regole della settimana. Per togliere dal calendario un brick già messo, dimmelo: lo faccio io nell'app.''';

@@ -1,0 +1,134 @@
+# polpacci da seduti alla macchina, mani appoggiate alla seduta
+# stessi muscoli della scheda (Seated_Calf_Raise)
+muscoli polpacci
+durata 2.8
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 64
+camera_altezza 7
+camera_centro 0 0.7 0.3
+zoom 1.05
+pezzo fermo scatola 0 0.4 0.02 0.22 0.04 0.2 0 imbottito
+pezzo fermo tubo 0 0.36 0.02 0 0.04 0.02 0.03 
+pezzo fermo tubo -0.22 0.04 -0.1 0.22 0.04 -0.1 0.03 
+pezzo fermo tubo 0 0.04 -0.1 0 0.04 0.95 0.03 
+pezzo fermo tubo -0.22 0.04 0.95 0.22 0.04 0.95 0.03 
+pezzo fermo tubo 0 0.04 0.95 0 0.7 0.95 0.03 
+pezzo fermo scatola 0 0.065 0.62 0.24 0.065 0.12 0 nero
+pezzo ginocchio_dx tubo -0.09 0.05 0.115 0.09 0.05 0.115 0.045 imbottito
+pezzo ginocchio_dx cavo 0 0.05 0.12 0 0.70 0.95 0.018
+pezzo ginocchio_sx tubo -0.09 0.05 0.115 0.09 0.05 0.115 0.045 imbottito
+pezzo ginocchio_sx cavo 0 0.05 0.12 0 0.70 0.95 0.018
+palmo 0 -1 0
+pugno 0
+gomiti 0.4 0 -1
+ginocchia 0.05 1 0.2
+tempo 0.000
+bacino 0 0.55 0
+bacino_pitch 2
+schiena 1
+testa -2
+piedi 0.11 0.1859 0.4021
+piedi_pitch -14.00
+mani_mondo 0.205 0.475 -0.09
+respiro 1.00
+tempo 0.180
+bacino 0 0.55 0
+bacino_pitch 2
+schiena 1
+testa -2
+piedi 0.11 0.1975 0.4070
+piedi_pitch -9.42
+mani_mondo 0.205 0.475 -0.09
+respiro 0.90
+tempo 0.360
+bacino 0 0.55 0
+bacino_pitch 2
+schiena 1
+testa -2
+piedi 0.11 0.2233 0.4224
+piedi_pitch 1.49
+mani_mondo 0.205 0.475 -0.09
+respiro 0.65
+tempo 0.540
+bacino 0 0.55 0
+bacino_pitch 2
+schiena 1
+testa -2
+piedi 0.11 0.2497 0.4467
+piedi_pitch 14.51
+mani_mondo 0.205 0.475 -0.09
+respiro 0.35
+tempo 0.720
+bacino 0 0.55 0
+bacino_pitch 2
+schiena 1
+testa -2
+piedi 0.11 0.2725 0.4712
+piedi_pitch 25.42
+mani_mondo 0.205 0.475 -0.09
+respiro 0.10
+tempo 0.900
+bacino 0 0.55 0
+bacino_pitch 2
+schiena 1
+testa -2
+piedi 0.11 0.2856 0.4824
+piedi_pitch 30.00
+mani_mondo 0.205 0.475 -0.09
+respiro 0.00
+tempo 1.200
+bacino 0 0.55 0
+bacino_pitch 2
+schiena 1
+testa -2
+piedi 0.11 0.2856 0.4824
+piedi_pitch 30.00
+mani_mondo 0.205 0.475 -0.09
+respiro 0.00
+tempo 1.420
+bacino 0 0.55 0
+bacino_pitch 2
+schiena 1
+testa -2
+piedi 0.11 0.2725 0.4712
+piedi_pitch 25.42
+mani_mondo 0.205 0.475 -0.09
+respiro 0.10
+tempo 1.640
+bacino 0 0.55 0
+bacino_pitch 2
+schiena 1
+testa -2
+piedi 0.11 0.2497 0.4467
+piedi_pitch 14.51
+mani_mondo 0.205 0.475 -0.09
+respiro 0.35
+tempo 1.860
+bacino 0 0.55 0
+bacino_pitch 2
+schiena 1
+testa -2
+piedi 0.11 0.2233 0.4224
+piedi_pitch 1.49
+mani_mondo 0.205 0.475 -0.09
+respiro 0.65
+tempo 2.080
+bacino 0 0.55 0
+bacino_pitch 2
+schiena 1
+testa -2
+piedi 0.11 0.1975 0.4070
+piedi_pitch -9.42
+mani_mondo 0.205 0.475 -0.09
+respiro 0.90
+tempo 2.300
+bacino 0 0.55 0
+bacino_pitch 2
+schiena 1
+testa -2
+piedi 0.11 0.1859 0.4021
+piedi_pitch -14.00
+mani_mondo 0.205 0.475 -0.09
+respiro 1.00

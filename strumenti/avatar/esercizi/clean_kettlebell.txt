@@ -1,0 +1,219 @@
+# clean con kettlebell, braccio destro
+# stessi muscoli della scheda (One-Arm_Kettlebell_Clean)
+muscoli femorali
+muscoli_secondari glutei lombari spalle trapezi
+durata 3.8
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 48
+camera_altezza 7
+camera_centro 0 0.92 0
+zoom 0.88
+piedi 0.24 0.09 0
+piedi_yaw 18
+ginocchia 0.5 0 1
+gomiti_sx -0.8 0 -0.6
+palmo_sx 0.5 0 0
+pugno_sx 0.3
+pezzo mano_dx kettlebell
+tempo 0.000
+bacino 0 0.6800 -0.2700
+bacino_pitch 60.00
+schiena 2
+testa -24.00
+mani_mondo_dx 0.0300 0.3700 0.1000
+palmo_dx 0.000 0 -0.500
+gomiti_dx 0.600 0.000 -0.3
+mani_mondo_sx -0.4000 0.6200 -0.1000
+respiro 1.00
+tempo 0.122
+bacino 0 0.7019 -0.2577
+bacino_pitch 56.98
+schiena 2
+testa -22.79
+mani_mondo_dx 0.0341 0.4043 0.1082
+palmo_dx -0.021 0 -0.493
+gomiti_dx 0.655 0.041 -0.3
+mani_mondo_sx -0.3945 0.6337 -0.0931
+respiro 0.97
+tempo 0.244
+bacino 0 0.7608 -0.2246
+bacino_pitch 48.89
+schiena 2
+testa -19.56
+mani_mondo_dx 0.0451 0.4962 0.1303
+palmo_dx -0.076 0 -0.475
+gomiti_dx 0.802 0.151 -0.3
+mani_mondo_sx -0.3798 0.6705 -0.0748
+respiro 0.87
+tempo 0.367
+bacino 0 0.8443 -0.1726
+bacino_pitch 36.44
+schiena 2
+testa -14.58
+mani_mondo_dx 0.0633 0.6348 0.1630
+palmo_dx -0.159 0 -0.441
+gomiti_dx 0.996 0.289 -0.3
+mani_mondo_sx -0.3578 0.7252 -0.0463
+respiro 0.74
+tempo 0.489
+bacino 0 0.9168 -0.0464
+bacino_pitch 9.94
+schiena 2
+testa -3.98
+mani_mondo_dx 0.1201 0.8872 0.2134
+palmo_dx -0.317 0 -0.283
+gomiti_dx 0.933 0.100 -0.3
+mani_mondo_sx -0.3199 0.8135 0.0168
+respiro 0.58
+tempo 0.611
+bacino 0 0.9533 0.0134
+bacino_pitch -2.67
+schiena 2
+testa -0.00
+mani_mondo_dx 0.1566 1.1063 0.2334
+palmo_dx -0.433 0 -0.134
+gomiti_dx 0.800 -0.232 -0.3
+mani_mondo_sx -0.2934 0.8733 0.0500
+respiro 0.42
+tempo 0.733
+bacino 0 0.9502 0.0007
+bacino_pitch -0.15
+schiena 2
+testa -0.00
+mani_mondo_dx 0.1693 1.2704 0.2207
+palmo_dx -0.496 0 -0.007
+gomiti_dx 0.611 -0.674 -0.3
+mani_mondo_sx -0.2807 0.8985 0.0500
+respiro 0.26
+tempo 0.856
+bacino 0 0.9525 0.0000
+bacino_pitch 0.00
+schiena 2
+testa -0.00
+mani_mondo_dx 0.1601 1.3196 0.1804
+palmo_dx -0.500 0 0.000
+gomiti_dx 0.526 -0.849 -0.3
+mani_mondo_sx -0.2750 0.9000 0.0450
+respiro 0.13
+tempo 0.978
+bacino 0 0.9543 0.0000
+bacino_pitch 0.00
+schiena 2
+testa -0.00
+mani_mondo_dx 0.1527 1.3490 0.1510
+palmo_dx -0.500 0 0.000
+gomiti_dx 0.471 -0.959 -0.3
+mani_mondo_sx -0.2714 0.9000 0.0414
+respiro 0.03
+tempo 1.100
+bacino 0 0.9550 0.0000
+bacino_pitch 0.00
+schiena 2
+testa -0.00
+mani_mondo_dx 0.1500 1.3600 0.1400
+palmo_dx -0.500 0 0.000
+gomiti_dx 0.450 -1.000 -0.3
+mani_mondo_sx -0.2700 0.9000 0.0400
+respiro 0.00
+tempo 1.600
+bacino 0 0.9550 0.0000
+bacino_pitch 0.00
+schiena 2
+testa -0.00
+mani_mondo_dx 0.1500 1.3600 0.1400
+palmo_dx -0.500 0 0.000
+gomiti_dx 0.450 -1.000 -0.3
+mani_mondo_sx -0.2700 0.9000 0.0400
+respiro 0.00
+tempo 1.794
+bacino 0 0.9543 0.0000
+bacino_pitch 0.00
+schiena 2
+testa -0.00
+mani_mondo_dx 0.1527 1.3490 0.1510
+palmo_dx -0.500 0 0.000
+gomiti_dx 0.471 -0.959 -0.3
+mani_mondo_sx -0.2714 0.9000 0.0414
+respiro 0.03
+tempo 1.989
+bacino 0 0.9525 0.0000
+bacino_pitch 0.00
+schiena 2
+testa -0.00
+mani_mondo_dx 0.1601 1.3196 0.1804
+palmo_dx -0.500 0 0.000
+gomiti_dx 0.526 -0.849 -0.3
+mani_mondo_sx -0.2750 0.9000 0.0450
+respiro 0.13
+tempo 2.183
+bacino 0 0.9502 0.0007
+bacino_pitch -0.15
+schiena 2
+testa -0.00
+mani_mondo_dx 0.1693 1.2704 0.2207
+palmo_dx -0.496 0 -0.007
+gomiti_dx 0.611 -0.674 -0.3
+mani_mondo_sx -0.2807 0.8985 0.0500
+respiro 0.26
+tempo 2.378
+bacino 0 0.9533 0.0134
+bacino_pitch -2.67
+schiena 2
+testa -0.00
+mani_mondo_dx 0.1566 1.1063 0.2334
+palmo_dx -0.433 0 -0.134
+gomiti_dx 0.800 -0.232 -0.3
+mani_mondo_sx -0.2934 0.8733 0.0500
+respiro 0.42
+tempo 2.572
+bacino 0 0.9168 -0.0464
+bacino_pitch 9.94
+schiena 2
+testa -3.98
+mani_mondo_dx 0.1201 0.8872 0.2134
+palmo_dx -0.317 0 -0.283
+gomiti_dx 0.933 0.100 -0.3
+mani_mondo_sx -0.3199 0.8135 0.0168
+respiro 0.58
+tempo 2.767
+bacino 0 0.8443 -0.1726
+bacino_pitch 36.44
+schiena 2
+testa -14.58
+mani_mondo_dx 0.0633 0.6348 0.1630
+palmo_dx -0.159 0 -0.441
+gomiti_dx 0.996 0.289 -0.3
+mani_mondo_sx -0.3578 0.7252 -0.0463
+respiro 0.74
+tempo 2.961
+bacino 0 0.7608 -0.2246
+bacino_pitch 48.89
+schiena 2
+testa -19.56
+mani_mondo_dx 0.0451 0.4962 0.1303
+palmo_dx -0.076 0 -0.475
+gomiti_dx 0.802 0.151 -0.3
+mani_mondo_sx -0.3798 0.6705 -0.0748
+respiro 0.87
+tempo 3.156
+bacino 0 0.7019 -0.2577
+bacino_pitch 56.98
+schiena 2
+testa -22.79
+mani_mondo_dx 0.0341 0.4043 0.1082
+palmo_dx -0.021 0 -0.493
+gomiti_dx 0.655 0.041 -0.3
+mani_mondo_sx -0.3945 0.6337 -0.0931
+respiro 0.97
+tempo 3.350
+bacino 0 0.6800 -0.2700
+bacino_pitch 60.00
+schiena 2
+testa -24.00
+mani_mondo_dx 0.0300 0.3700 0.1000
+palmo_dx 0.000 0 -0.500
+gomiti_dx 0.600 0.000 -0.3
+mani_mondo_sx -0.4000 0.6200 -0.1000
+respiro 1.00

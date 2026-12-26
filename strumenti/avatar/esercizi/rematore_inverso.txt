@@ -1,0 +1,139 @@
+# rematore inverso: il petto va alla sbarra, gomiti verso i fianchi
+# stessi muscoli della scheda (Inverted_Row)
+muscoli dorsali
+durata 3.0
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 62
+camera_altezza 7
+camera_centro 0 0.6 0.25
+zoom 1.0
+pezzo fermo tubo -0.62 0.86 0 0.62 0.86 0 0.016 
+pezzo fermo tubo -0.62 0 0 -0.62 0.86 0 0.03 
+pezzo fermo tubo -0.62 0.03 -0.35 -0.62 0.03 0.35 0.03 
+pezzo fermo tubo 0.62 0 0 0.62 0.86 0 0.03 
+pezzo fermo tubo 0.62 0.03 -0.35 0.62 0.03 0.35 0.03 
+piedi 0.10 0.09 0.94
+ginocchia 0 1 0.2
+palmo 0 0 0.5
+tempo 0.000
+bacino 0 0.2761 0.1004
+bacino_pitch -77.50
+schiena 1.00
+testa 4.00
+mani_mondo 0.29 0.78 0
+scapole 0 0.0200
+piedi_pitch -71.30
+gomiti 0.700 -1.095 0.321
+respiro 1.00
+tempo 0.200
+bacino 0 0.3080 0.1081
+bacino_pitch -75.32
+schiena 0.58
+testa 4.21
+mani_mondo 0.29 0.78 0
+scapole 0 0.0148
+piedi_pitch -69.29
+gomiti 0.664 -1.107 0.279
+respiro 0.90
+tempo 0.400
+bacino 0 0.3826 0.1313
+bacino_pitch -70.11
+schiena -0.41
+testa 4.70
+mani_mondo 0.29 0.78 0
+scapole 0 0.0024
+piedi_pitch -64.50
+gomiti 0.577 -1.127 0.177
+respiro 0.65
+tempo 0.600
+bacino 0 0.4685 0.1677
+bacino_pitch -63.89
+schiena -1.59
+testa 5.30
+mani_mondo 0.29 0.78 0
+scapole 0 -0.0124
+piedi_pitch -58.78
+gomiti 0.473 -1.140 0.054
+respiro 0.35
+tempo 0.800
+bacino 0 0.5370 0.2053
+bacino_pitch -58.68
+schiena -2.58
+testa 5.79
+mani_mondo 0.29 0.78 0
+scapole 0 -0.0248
+piedi_pitch -53.99
+gomiti 0.386 -1.140 -0.050
+respiro 0.10
+tempo 1.000
+bacino 0 0.5647 0.2229
+bacino_pitch -56.50
+schiena -3.00
+testa 6.00
+mani_mondo 0.29 0.78 0
+scapole 0 -0.0300
+piedi_pitch -51.98
+gomiti 0.350 -1.137 -0.093
+respiro 0.00
+tempo 1.200
+bacino 0 0.5647 0.2229
+bacino_pitch -56.50
+schiena -3.00
+testa 6.00
+mani_mondo 0.29 0.78 0
+scapole 0 -0.0300
+piedi_pitch -51.98
+gomiti 0.350 -1.137 -0.093
+respiro 0.00
+tempo 1.450
+bacino 0 0.5370 0.2053
+bacino_pitch -58.68
+schiena -2.58
+testa 5.79
+mani_mondo 0.29 0.78 0
+scapole 0 -0.0248
+piedi_pitch -53.99
+gomiti 0.386 -1.140 -0.050
+respiro 0.10
+tempo 1.700
+bacino 0 0.4685 0.1677
+bacino_pitch -63.89
+schiena -1.59
+testa 5.30
+mani_mondo 0.29 0.78 0
+scapole 0 -0.0124
+piedi_pitch -58.78
+gomiti 0.473 -1.140 0.054
+respiro 0.35
+tempo 1.950
+bacino 0 0.3826 0.1313
+bacino_pitch -70.11
+schiena -0.41
+testa 4.70
+mani_mondo 0.29 0.78 0
+scapole 0 0.0024
+piedi_pitch -64.50
+gomiti 0.577 -1.127 0.177
+respiro 0.65
+tempo 2.200
+bacino 0 0.3080 0.1081
+bacino_pitch -75.32
+schiena 0.58
+testa 4.21
+mani_mondo 0.29 0.78 0
+scapole 0 0.0148
+piedi_pitch -69.29
+gomiti 0.664 -1.107 0.279
+respiro 0.90
+tempo 2.450
+bacino 0 0.2761 0.1004
+bacino_pitch -77.50
+schiena 1.00
+testa 4.00
+mani_mondo 0.29 0.78 0
+scapole 0 0.0200
+piedi_pitch -71.30
+gomiti 0.700 -1.095 0.321
+respiro 1.00

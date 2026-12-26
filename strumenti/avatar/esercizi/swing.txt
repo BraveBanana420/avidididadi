@@ -1,0 +1,37 @@
+# kettlebell swing
+muscoli glutei femorali
+muscoli_secondari lombari addominali quadricipiti dorsali avambracci
+durata 1.9
+attrezzo kettlebell
+camera_yaw 52
+camera_centro 0 0.9 0.1
+gomiti 0.5 0 -1
+tempo 0
+bacino 0 0.79 -0.27
+bacino_pitch 56
+schiena 4
+testa -28
+mani_arco 0.045 -30 0.55
+pugno 1
+piedi 0.29 0.09 0
+piedi_yaw 20
+ginocchia 0.55 0 1
+tempo 0.40
+bacino 0 0.91 -0.08
+bacino_pitch 22
+mani_arco 0.045 30 0.55
+testa -12
+tempo 0.72
+bacino 0 0.945 0.03
+bacino_pitch -5
+schiena -2
+testa 2
+mani_arco 0.045 88 0.54
+tempo 0.95
+mani_arco 0.045 90 0.54
+tempo 1.38
+bacino 0 0.93 -0.03
+bacino_pitch 8
+schiena 2
+testa -6
+mani_arco 0.045 30 0.55

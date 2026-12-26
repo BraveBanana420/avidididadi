@@ -1,0 +1,67 @@
+# leg press a 45 gradi
+# stessi muscoli della scheda (Leg_Press)
+muscoli quadricipiti
+muscoli_secondari polpacci glutei femorali
+durata 3.4
+camera_yaw 72
+camera_altezza 9
+camera_centro 0 0.72 0.22
+zoom 1.0
+pezzo fermo scatola 0 0.27 0.02 0.20 0.04 0.18 -12 imbottito
+pezzo fermo scatola 0 0.60 -0.37 0.20 0.38 0.04 42 imbottito
+pezzo fermo tubo -0.30 0.04 -0.45 -0.30 0.04 1.05 0.030
+pezzo fermo tubo 0.30 0.04 -0.45 0.30 0.04 1.05 0.030
+pezzo fermo tubo -0.30 0.04 -0.45 0.30 0.04 -0.45 0.030
+pezzo fermo tubo -0.30 0.04 1.05 0.30 0.04 1.05 0.030
+pezzo fermo tubo -0.33 0.14 0.02 -0.33 1.17 1.05 0.025
+pezzo fermo tubo 0.33 0.14 0.02 0.33 1.17 1.05 0.025
+pezzo fermo tubo -0.33 1.17 1.05 -0.33 0.04 1.05 0.025
+pezzo fermo tubo 0.33 1.17 1.05 0.33 0.04 1.05 0.025
+pezzo fermo tubo 0 0.60 -0.42 0 0.04 -0.45 0.030
+pezzo fermo tubo 0.27 0.22 0.06 0.27 0.40 0.06 0.016
+pezzo fermo tubo -0.27 0.22 0.06 -0.27 0.40 0.06 0.016
+pezzo piedi scatola 0 -0.115 0.05 0.29 0.02 0.19 nero
+pezzo piedi tubo -0.52 -0.17 -0.08 0.52 -0.17 -0.08 0.022
+pezzo piedi tubo -0.42 -0.17 -0.08 -0.47 -0.17 -0.08 0.17 nero
+pezzo piedi tubo 0.42 -0.17 -0.08 0.47 -0.17 -0.08 0.17 nero
+pezzo piedi tubo 0.47 -0.17 -0.08 0.49 -0.17 -0.08 0.12 rosso
+pezzo piedi tubo -0.47 -0.17 -0.08 -0.49 -0.17 -0.08 0.12 rosso
+piedi_pitch -135
+piedi_yaw 0
+ginocchia 0.25 1 -1
+mani_mondo 0.27 0.41 0.03
+palmo -1 0 0
+pugno 1
+gomiti 0.5 0 -1
+tempo 0
+bacino 0 0.42 0
+bacino_pitch -42
+schiena 2
+testa 12
+piedi 0.13 0.994 0.614
+respiro 0.5
+tempo 0.7
+bacino 0 0.42 0
+piedi 0.13 0.852 0.472
+bacino_pitch -42
+respiro 0.9
+tempo 1.35
+bacino 0 0.422 0.002
+bacino_pitch -43
+schiena 3
+piedi 0.13 0.711 0.331
+respiro 1
+tempo 1.6
+piedi 0.13 0.711 0.331
+bacino 0 0.422 0.002
+tempo 2.2
+bacino 0 0.42 0
+bacino_pitch -42
+schiena 2
+piedi 0.13 0.867 0.487
+respiro 0.3
+tempo 2.8
+piedi 0.13 0.994 0.614
+bacino 0 0.42 0
+bacino_pitch -42
+respiro 0

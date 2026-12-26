@@ -4226,14 +4226,9 @@
       }
     }
   },
-  "cartellaScegliTuResta": "In una cartella che scegli tu: resta anche se disinstalli l'app. Tiene gli ultimi {p0}.",
+  "cartellaScegliTuResta": "In una cartella che scegli tu: resta anche se disinstalli l'app. Ogni nuovo backup sostituisce quello di prima.",
   "@cartellaScegliTuResta": {
-    "description": "screens/backup_card.dart",
-    "placeholders": {
-      "p0": {
-        "type": "Object"
-      }
-    }
+    "description": "screens/backup_card.dart"
   },
   "ogniGiorno": "Ogni giorno",
   "@ogniGiorno": {
@@ -7373,7 +7368,7 @@
   "@nellaCartellaPrivataDell": {
     "description": "screens/privacy_screen.dart"
   },
-  "fileBackupCreiContiene": "Il file di backup che crei contiene tutti i dati dell'app, compresi dati sulla salute, foto e percorsi GPS (non la chiave API). Lo salvi dove scegli tu: tienilo in un posto sicuro e non condividerlo. Se accendi il backup automatico, l'app scrive lo stesso file da sola nella cartella che hai scelto e tiene gli ultimi 5; le altre app che leggono quella cartella possono vederlo.",
+  "fileBackupCreiContiene": "Il file di backup che crei contiene tutti i dati dell'app, compresi dati sulla salute, foto e percorsi GPS (non la chiave API). Lo salvi dove scegli tu: tienilo in un posto sicuro e non condividerlo. Se accendi il backup automatico, l'app scrive lo stesso file da sola nella cartella che hai scelto al posto di quello di prima; le altre app che leggono quella cartella possono vederlo.",
   "@fileBackupCreiContiene": {
     "description": "screens/privacy_screen.dart"
   },
@@ -11786,7 +11781,7 @@
   "@brkModifica": {
     "description": "brick"
   },
-  "brkEsNome": "Es. Rulli e corsa",
+  "brkEsNome": "Es. Rulli e Corsa",
   "@brkEsNome": {
     "description": "brick"
   },
@@ -12034,5 +12029,17 @@
         "type": "Object"
       }
     }
+  },
+  "vista3dApri": "Vista 3D: gira la figura",
+  "@vista3dApri": {
+    "description": "animazione_avatar.dart"
+  },
+  "vista3dChiudi": "Torna all'inquadratura fissa",
+  "@vista3dChiudi": {
+    "description": "animazione_avatar.dart"
+  },
+  "vista3dTrascina": "Trascina per girare",
+  "@vista3dTrascina": {
+    "description": "animazione_avatar.dart"
   }
 }

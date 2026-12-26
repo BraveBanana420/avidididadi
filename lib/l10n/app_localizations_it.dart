@@ -2865,9 +2865,8 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String cartellaScegliTuResta(Object p0) {
-    return 'In una cartella che scegli tu: resta anche se disinstalli l\'app. Tiene gli ultimi $p0.';
-  }
+  String get cartellaScegliTuResta =>
+      'In una cartella che scegli tu: resta anche se disinstalli l\'app. Ogni nuovo backup sostituisce quello di prima.';
 
   @override
   String get ogniGiorno => 'Ogni giorno';
@@ -5078,7 +5077,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get fileBackupCreiContiene =>
-      'Il file di backup che crei contiene tutti i dati dell\'app, compresi dati sulla salute, foto e percorsi GPS (non la chiave API). Lo salvi dove scegli tu: tienilo in un posto sicuro e non condividerlo. Se accendi il backup automatico, l\'app scrive lo stesso file da sola nella cartella che hai scelto e tiene gli ultimi 5; le altre app che leggono quella cartella possono vederlo.';
+      'Il file di backup che crei contiene tutti i dati dell\'app, compresi dati sulla salute, foto e percorsi GPS (non la chiave API). Lo salvi dove scegli tu: tienilo in un posto sicuro e non condividerlo. Se accendi il backup automatico, l\'app scrive lo stesso file da sola nella cartella che hai scelto al posto di quello di prima; le altre app che leggono quella cartella possono vederlo.';
 
   @override
   String get permessiTelefono => 'Permessi del telefono';
@@ -8074,7 +8073,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get brkModifica => 'Modifica il brick';
 
   @override
-  String get brkEsNome => 'Es. Rulli e corsa';
+  String get brkEsNome => 'Es. Rulli e Corsa';
 
   @override
   String get brkCheSport => 'Che sport?';
@@ -8228,4 +8227,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String brkGpsSpento(Object p0) {
     return 'Per $p0 serve il GPS: accendi la posizione del telefono e dai il permesso all\'app prima del cambio.';
   }
+
+  @override
+  String get vista3dApri => 'Vista 3D: gira la figura';
+
+  @override
+  String get vista3dChiudi => 'Torna all\'inquadratura fissa';
+
+  @override
+  String get vista3dTrascina => 'Trascina per girare';
 }

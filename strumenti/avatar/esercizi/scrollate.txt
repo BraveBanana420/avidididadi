@@ -1,0 +1,109 @@
+# scrollate: salgono solo le spalle
+# stessi muscoli della scheda (Dumbbell_Shrug)
+muscoli trapezi
+durata 2.6
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 26
+camera_altezza 7
+camera_centro 0 0.95 0
+zoom 0.92
+piedi 0.14 0.09 0
+piedi_yaw 12
+ginocchia 0.25 0 1
+pezzo mano_dx tubo -0.065 0 0 0.065 0 0 0.014
+pezzo mano_dx tubo 0.060 0 0 0.125 0 0 0.052 nero
+pezzo mano_dx tubo -0.060 0 0 -0.125 0 0 0.052 nero
+pezzo mano_dx tubo 0.124 0 0 0.132 0 0 0.031 rosso
+pezzo mano_dx tubo -0.124 0 0 -0.132 0 0 0.031 rosso
+pezzo mano_sx tubo -0.065 0 0 0.065 0 0 0.014
+pezzo mano_sx tubo 0.060 0 0 0.125 0 0 0.052 nero
+pezzo mano_sx tubo -0.060 0 0 -0.125 0 0 0.052 nero
+pezzo mano_sx tubo 0.124 0 0 0.132 0 0 0.031 rosso
+pezzo mano_sx tubo -0.124 0 0 -0.132 0 0 0.031 rosso
+mani_arco 0.27 2 0.55
+tempo 0.000
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+scapole 0.0000 -0.0000
+respiro 1.00
+tempo 0.140
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+scapole 0.0078 -0.0010
+respiro 0.90
+tempo 0.280
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+scapole 0.0264 -0.0035
+respiro 0.65
+tempo 0.420
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+scapole 0.0486 -0.0065
+respiro 0.35
+tempo 0.560
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+scapole 0.0672 -0.0090
+respiro 0.10
+tempo 0.700
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+scapole 0.0750 -0.0100
+respiro 0.00
+tempo 1.050
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+scapole 0.0750 -0.0100
+respiro 0.00
+tempo 1.230
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+scapole 0.0672 -0.0090
+respiro 0.10
+tempo 1.410
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+scapole 0.0486 -0.0065
+respiro 0.35
+tempo 1.590
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+scapole 0.0264 -0.0035
+respiro 0.65
+tempo 1.770
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+scapole 0.0078 -0.0010
+respiro 0.90
+tempo 1.950
+bacino 0 0.957 0
+bacino_pitch 1
+schiena 1
+testa 0
+scapole 0.0000 -0.0000
+respiro 1.00

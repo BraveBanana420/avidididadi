@@ -3,8 +3,8 @@
 **English** · [Italiano](README.it.md)
 
 Every exercise in the app can show a short looping animation, on the exercise
-page and during the guided workout. For now almost all of them still show two
-photos: **you can help even if you can't code**.
+page and during the guided workout. All of them have one now:
+**you can help improve them, even without programming**.
 
 All the animations must look like **the same drawing**, whoever makes them.
 That's why there is **a single recipe**, the same for everyone, and it doesn't
@@ -15,7 +15,7 @@ conversions), even beautiful ones.
 
 | Squat | Leg extension | Kneeling hip flexor |
 |---|---|---|
-| <img src="../../assets/exercises/animated/bodyweight_squat.webp" width="240" alt="Bodyweight squat"> | <img src="../../assets/exercises/animated/leg_extensions.webp" width="240" alt="Leg extension on the machine"> | <img src="../../assets/exercises/animated/kneeling_hip_flexor.webp" width="240" alt="Kneeling hip flexor stretch"> |
+| <img src="originali/bodyweight_squat.webp" width="240" alt="Bodyweight squat"> | <img src="originali/leg_extensions.webp" width="240" alt="Leg extension on the machine"> | <img src="originali/kneeling_hip_flexor.webp" width="240" alt="Kneeling hip flexor stretch"> |
 
 ## Three ways to help
 

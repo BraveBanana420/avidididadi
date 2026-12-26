@@ -1,0 +1,74 @@
+# squat a corpo libero: braccia e gambe partono, si fermano e tornano insieme
+# stessi muscoli della scheda dell'app (assets/esercizi.json)
+muscoli quadricipiti
+muscoli_secondari glutei femorali
+durata 3.2
+vivo 0.6
+camera_yaw 42
+gomiti 0.6 -0.2 -1
+tempo 0
+bacino 0 0.963 0
+bacino_pitch 1
+schiena 1
+testa 0
+mani_arco 0.28 6 0.55
+gomiti 0.6 -0.2 -1
+piedi 0.18 0.09 0
+piedi_yaw 18
+ginocchia 0.42 0 1
+respiro 0.4
+scapole 0 0
+tempo 0.42
+bacino 0 0.90 -0.12
+bacino_pitch 17
+schiena 3
+testa -9
+mani_arco 0.24 36 0.51
+gomiti 0.55 -0.6 -0.6
+respiro 0.9
+tempo 0.8
+bacino 0 0.68 -0.225
+bacino_pitch 27
+schiena 6
+testa -19
+mani_arco 0.18 74 0.42
+gomiti 0.45 -0.9 -0.2
+ginocchia 0.48 0 1
+tempo 1.2
+bacino 0 0.475 -0.25
+bacino_pitch 30
+schiena 9
+testa -26
+mani_arco 0.13 98 0.36
+gomiti 0.35 -1 0
+ginocchia 0.52 0 1
+respiro 1
+scapole 0.006 0.012
+tempo 1.42
+bacino 0 0.465 -0.25
+tempo 1.95
+bacino 0 0.75 -0.20
+bacino_pitch 28
+schiena 5
+testa -19
+mani_arco 0.19 58 0.44
+gomiti 0.48 -0.7 -0.4
+ginocchia 0.48 0 1
+respiro 0.5
+tempo 2.45
+bacino 0 0.965 0.012
+bacino_pitch -2
+schiena -1
+testa 1
+mani_arco 0.28 2 0.55
+gomiti 0.6 -0.2 -1
+ginocchia 0.42 0 1
+respiro 0
+scapole -0.004 -0.004
+tempo 2.8
+bacino 0 0.963 0
+bacino_pitch 1
+schiena 1
+testa 0
+mani_arco 0.28 6 0.55
+scapole 0 0

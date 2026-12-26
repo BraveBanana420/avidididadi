@@ -1,0 +1,79 @@
+# lat machine, presa larga: la sbarra scende davanti al petto
+# stessi muscoli della scheda (Wide-Grip_Lat_Pulldown)
+muscoli dorsali
+muscoli_secondari bicipiti spalle
+durata 3.0
+camera_yaw 142
+camera_altezza 8
+camera_centro 0 1.06 0.20
+zoom 0.86
+pezzo fermo scatola 0 0.455 0.06 0.19 0.04 0.19 imbottito
+pezzo fermo tubo 0 0.42 0.06 0 0.04 0.06 0.035
+pezzo fermo tubo 0 0.04 -0.10 0 0.04 0.62 0.035
+pezzo fermo tubo -0.28 0.04 -0.10 0.28 0.04 -0.10 0.035
+pezzo fermo tubo -0.26 0.04 0.62 0.26 0.04 0.62 0.035
+pezzo fermo tubo 0 0.04 0.62 0 2.05 0.62 0.035
+pezzo fermo tubo 0 2.05 0.62 0 2.05 0.06 0.030
+pezzo fermo tubo -0.02 2.02 0.10 0.02 2.02 0.10 0.055 nero
+pezzo fermo tubo -0.23 0.76 0.33 0.23 0.76 0.33 0.050 imbottito
+pezzo fermo tubo 0 0.76 0.33 0 0.76 0.62 0.022
+pezzo fermo scatola 0 0.140 0.74 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.202 0.74 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.264 0.74 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.326 0.74 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.388 0.74 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.450 0.74 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.512 0.74 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.574 0.74 0.135 0.027 0.07 0 rosso
+pezzo mani tubo -0.50 0 0 0.50 0 0 0.015
+pezzo mani tubo -0.50 0 0 -0.60 -0.07 0 0.015
+pezzo mani tubo 0.50 0 0 0.60 -0.07 0 0.015
+pezzo mani cavo 0 0 0 0 2.0 0.10 0.006 nero
+piedi 0.14 0.09 0.42
+ginocchia 0.15 1 0.3
+palmo 0 0 1
+pugno 1
+gomiti 0.9 -0.8 0.1
+tempo 0
+bacino 0 0.62 0
+bacino_pitch -3
+schiena 0
+testa -8
+mani_mondo 0.42 1.54 0.10
+scapole 0.03 0
+respiro 1
+tempo 0.5
+bacino 0 0.62 0
+bacino_pitch -8
+schiena -3
+testa -4
+mani_mondo 0.42 1.37 0.13
+scapole 0.005 -0.01
+respiro 0.5
+tempo 0.95
+bacino 0 0.62 0
+bacino_pitch -12
+schiena -6
+testa 0
+mani_mondo 0.42 1.16 0.13
+scapole -0.015 -0.025
+respiro 0
+tempo 1.2
+mani_mondo 0.42 1.15 0.13
+bacino 0 0.62 0
+tempo 2.0
+bacino 0 0.62 0
+bacino_pitch -8
+schiena -3
+testa -4
+mani_mondo 0.42 1.36 0.13
+scapole 0.005 -0.01
+respiro 0.6
+tempo 2.7
+bacino 0 0.62 0
+bacino_pitch -3
+schiena 0
+testa -8
+mani_mondo 0.42 1.54 0.10
+scapole 0.03 0
+respiro 1

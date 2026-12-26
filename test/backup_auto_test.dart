@@ -1,4 +1,5 @@
 import 'package:allenamenti_app/backup_auto.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -92,18 +93,77 @@ void main() {
     expect(nomeBackup(lunedi), 'avidididadi_backup_2026-11-02.gz');
   });
 
-  test('tiene gli ultimi 5 e non tocca gli altri file', () {
-    final file = [
-      for (var g = 1; g <= 8; g++)
-        (
-          'id$g',
-          'avidididadi_backup_2026-10-${g.toString().padLeft(2, '0')}.gz',
-        ),
+  test('tiene solo il backup nuovo e non tocca gli altri file', () {
+    const file = [
+      ('ottobre', 'avidididadi_backup_2026-10-26.gz'),
+      ('mattina', 'avidididadi_backup_2026-11-02.gz'),
+      ('nuovo', 'avidididadi_backup_2026-11-02 (1).gz'),
       ('foto', 'vacanze.jpg'),
       ('mio', 'avidididadi_backup_vecchio_a_mano.gz'),
-      ('copia', 'avidididadi_backup_2026-10-01 (1).gz'),
     ];
-    expect(backupDaCancellare(file), unorderedEquals(['id1', 'id2', 'id3']));
+    expect(
+      backupDaCancellare(file, 'nuovo'),
+      unorderedEquals(['ottobre', 'mattina']),
+    );
+    // Il nuovo non si vede nella cartella: meglio non cancellare niente.
+    expect(backupDaCancellare(file, 'altro'), isEmpty);
+  });
+
+  group('scrittura nella cartella', () {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    const canale = MethodChannel('avidididadi/avvio');
+    final cancellati = <Object?>[];
+    String? scritto;
+    setUp(() {
+      cancellati.clear();
+      scritto = 'nuovo';
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(canale, (c) async {
+            switch (c.method) {
+              case 'scriviInCartella':
+                return scritto;
+              case 'fileInCartella':
+                return [
+                  'vecchio',
+                  'avidididadi_backup_2026-10-26.gz',
+                  'nuovo',
+                  'avidididadi_backup_2026-11-02.gz',
+                ];
+              case 'cancellaInCartella':
+                cancellati.add((c.arguments as Map)['id']);
+            }
+            return null;
+          });
+    });
+    tearDown(
+      () => TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(canale, null),
+    );
+    final gia = ImpostazioniBackup(
+      cartella: 'content://x',
+      ultimo: DateTime(2026, 10, 26),
+    );
+
+    test('scritto il nuovo, cancella quello di prima', () async {
+      final r = await scriviBackupAuto(gia, Uint8List(1), ora: lunedi);
+      expect(r.ultimo, lunedi);
+      expect(cancellati, ['vecchio']);
+    });
+
+    test('se la scrittura non riesce non cancella niente', () async {
+      scritto = null;
+      final r = await scriviBackupAuto(gia, Uint8List(1), ora: lunedi);
+      expect(r.errore, isNotEmpty);
+      expect(r.ultimo, gia.ultimo);
+      expect(cancellati, isEmpty);
+    });
+
+    test('il primo dopo l\'accensione non cancella quelli trovati', () async {
+      const b = ImpostazioniBackup(cartella: 'content://x');
+      final r = await scriviBackupAuto(b, Uint8List(1), ora: lunedi);
+      expect(r.ultimo, lunedi);
+      expect(cancellati, isEmpty);
+    });
   });
 
   test('impostazioni salvate e rilette', () {

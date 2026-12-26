@@ -1,0 +1,135 @@
+# spinte sopra la testa con manubri
+# stessi muscoli della scheda (Dumbbell_Shoulder_Press)
+muscoli spalle
+muscoli_secondari tricipiti
+durata 3.0
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 26
+camera_altezza 7
+camera_centro 0 1.08 0
+zoom 0.82
+piedi 0.14 0.09 0
+piedi_yaw 12
+ginocchia 0.25 0 1
+gomiti 1 -0.7 0.25
+palmo 0 0 0.5
+pezzo mano_dx tubo -0.065 0 0 0.065 0 0 0.014
+pezzo mano_dx tubo 0.060 0 0 0.125 0 0 0.052 nero
+pezzo mano_dx tubo -0.060 0 0 -0.125 0 0 0.052 nero
+pezzo mano_dx tubo 0.124 0 0 0.132 0 0 0.031 rosso
+pezzo mano_dx tubo -0.124 0 0 -0.132 0 0 0.031 rosso
+pezzo mano_sx tubo -0.065 0 0 0.065 0 0 0.014
+pezzo mano_sx tubo 0.060 0 0 0.125 0 0 0.052 nero
+pezzo mano_sx tubo -0.060 0 0 -0.125 0 0 0.052 nero
+pezzo mano_sx tubo 0.124 0 0 0.132 0 0 0.031 rosso
+pezzo mano_sx tubo -0.124 0 0 -0.132 0 0 0.031 rosso
+tempo 0.000
+bacino 0 0.9570 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0000 0
+mani_mondo 0.3300 1.5000 0.0700
+scapole 0.0000 0
+respiro 1.00
+tempo 0.190
+bacino 0 0.9572 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0006 0
+mani_mondo 0.3269 1.5572 0.0638
+scapole 0.0036 0
+respiro 0.90
+tempo 0.380
+bacino 0 0.9577 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0021 0
+mani_mondo 0.3084 1.6936 0.0489
+scapole 0.0123 0
+respiro 0.65
+tempo 0.570
+bacino 0 0.9583 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0039 0
+mani_mondo 0.2726 1.8564 0.0311
+scapole 0.0227 0
+respiro 0.35
+tempo 0.760
+bacino 0 0.9588 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0054 0
+mani_mondo 0.2335 1.9928 0.0162
+scapole 0.0314 0
+respiro 0.10
+tempo 0.950
+bacino 0 0.9590 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0060 0
+mani_mondo 0.2150 2.0500 0.0100
+scapole 0.0350 0
+respiro 0.00
+tempo 1.150
+bacino 0 0.9590 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0060 0
+mani_mondo 0.2150 2.0500 0.0100
+scapole 0.0350 0
+respiro 0.00
+tempo 1.400
+bacino 0 0.9588 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0054 0
+mani_mondo 0.2335 1.9928 0.0162
+scapole 0.0314 0
+respiro 0.10
+tempo 1.650
+bacino 0 0.9583 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0039 0
+mani_mondo 0.2726 1.8564 0.0311
+scapole 0.0227 0
+respiro 0.35
+tempo 1.900
+bacino 0 0.9577 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0021 0
+mani_mondo 0.3084 1.6936 0.0489
+scapole 0.0123 0
+respiro 0.65
+tempo 2.150
+bacino 0 0.9572 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0006 0
+mani_mondo 0.3269 1.5572 0.0638
+scapole 0.0036 0
+respiro 0.90
+tempo 2.400
+bacino 0 0.9570 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0000 0
+mani_mondo 0.3300 1.5000 0.0700
+scapole 0.0000 0
+respiro 1.00

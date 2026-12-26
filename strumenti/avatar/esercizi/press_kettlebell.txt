@@ -1,0 +1,175 @@
+# press sopra la testa con kettlebell, braccio destro
+# stessi muscoli della scheda (One-Arm_Kettlebell_Military_Press_To_The_Side)
+muscoli spalle
+muscoli_secondari tricipiti
+durata 3.0
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 30
+camera_altezza 7
+camera_centro 0 1.08 0
+zoom 0.8
+piedi 0.14 0.09 0
+piedi_yaw 12
+ginocchia 0.25 0 1
+gomiti_sx -1 0 -0.5
+palmo_sx 0.5 0 0
+pugno_sx 0.4
+pezzo mano_dx kettlebell
+tempo 0.000
+bacino 0 0.9570 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0000 0
+laterale 0.00
+testa_yaw 0.00
+mani_mondo_dx 0.1500 1.3600 0.1400
+palmo_dx -0.500 0 0.000
+gomiti_dx 0.450 -1 0.15
+mani_mondo_sx -0.27 0.90 0.04
+respiro 1.00
+tempo 0.190
+bacino 0 0.9572 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0006 0
+laterale 0.65
+testa_yaw 1.46
+mani_mondo_dx 0.1750 1.4370 0.1317
+palmo_dx -0.448 0 0.052
+gomiti_dx 0.564 -1 0.15
+mani_mondo_sx -0.27 0.90 0.04
+respiro 0.90
+tempo 0.380
+bacino 0 0.9577 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0021 0
+laterale 2.10
+testa_yaw 4.93
+mani_mondo_dx 0.2345 1.6205 0.1118
+palmo_dx -0.324 0 0.176
+gomiti_dx 0.837 -1 0.15
+mani_mondo_sx -0.27 0.90 0.04
+respiro 0.65
+tempo 0.570
+bacino 0 0.9583 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0039 0
+laterale 3.40
+testa_yaw 9.07
+mani_mondo_dx 0.2582 1.8395 0.0704
+palmo_dx -0.176 0 0.324
+gomiti_dx 0.941 -1 0.15
+mani_mondo_sx -0.27 0.90 0.04
+respiro 0.35
+tempo 0.760
+bacino 0 0.9588 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0054 0
+laterale 3.95
+testa_yaw 12.54
+mani_mondo_dx 0.2383 2.0230 0.0208
+palmo_dx -0.052 0 0.448
+gomiti_dx 0.842 -1 0.15
+mani_mondo_sx -0.27 0.90 0.04
+respiro 0.10
+tempo 0.950
+bacino 0 0.9590 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0060 0
+laterale 4.00
+testa_yaw 14.00
+mani_mondo_dx 0.2300 2.1000 0.0000
+palmo_dx -0.000 0 0.500
+gomiti_dx 0.800 -1 0.15
+mani_mondo_sx -0.27 0.90 0.04
+respiro 0.00
+tempo 1.150
+bacino 0 0.9590 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0060 0
+laterale 4.00
+testa_yaw 14.00
+mani_mondo_dx 0.2300 2.1000 0.0000
+palmo_dx -0.000 0 0.500
+gomiti_dx 0.800 -1 0.15
+mani_mondo_sx -0.27 0.90 0.04
+respiro 0.00
+tempo 1.400
+bacino 0 0.9588 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0054 0
+laterale 3.95
+testa_yaw 12.54
+mani_mondo_dx 0.2383 2.0230 0.0208
+palmo_dx -0.052 0 0.448
+gomiti_dx 0.842 -1 0.15
+mani_mondo_sx -0.27 0.90 0.04
+respiro 0.10
+tempo 1.650
+bacino 0 0.9583 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0039 0
+laterale 3.40
+testa_yaw 9.07
+mani_mondo_dx 0.2582 1.8395 0.0704
+palmo_dx -0.176 0 0.324
+gomiti_dx 0.941 -1 0.15
+mani_mondo_sx -0.27 0.90 0.04
+respiro 0.35
+tempo 1.900
+bacino 0 0.9577 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0021 0
+laterale 2.10
+testa_yaw 4.93
+mani_mondo_dx 0.2345 1.6205 0.1118
+palmo_dx -0.324 0 0.176
+gomiti_dx 0.837 -1 0.15
+mani_mondo_sx -0.27 0.90 0.04
+respiro 0.65
+tempo 2.150
+bacino 0 0.9572 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0006 0
+laterale 0.65
+testa_yaw 1.46
+mani_mondo_dx 0.1750 1.4370 0.1317
+palmo_dx -0.448 0 0.052
+gomiti_dx 0.564 -1 0.15
+mani_mondo_sx -0.27 0.90 0.04
+respiro 0.90
+tempo 2.400
+bacino 0 0.9570 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa 0
+scapole 0.0000 0
+laterale 0.00
+testa_yaw 0.00
+mani_mondo_dx 0.1500 1.3600 0.1400
+palmo_dx -0.500 0 0.000
+gomiti_dx 0.450 -1 0.15
+mani_mondo_sx -0.27 0.90 0.04
+respiro 1.00

@@ -1,0 +1,111 @@
+# stacco a gambe tese con manubri
+# stessi muscoli della scheda (Stiff-Legged_Dumbbell_Deadlift)
+muscoli femorali
+muscoli_secondari glutei lombari
+durata 3.4
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 62
+camera_altezza 7
+camera_centro 0 0.85 0
+zoom 0.95
+piedi 0.15 0.09 0
+piedi_yaw 8
+ginocchia 0.2 0 1
+palmo 0 0 -0.5
+gomiti 1 0 -0.5
+pezzo mano_dx tubo -0.065 0 0 0.065 0 0 0.014
+pezzo mano_dx tubo 0.060 0 0 0.125 0 0 0.052 nero
+pezzo mano_dx tubo -0.060 0 0 -0.125 0 0 0.052 nero
+pezzo mano_dx tubo 0.124 0 0 0.132 0 0 0.031 rosso
+pezzo mano_dx tubo -0.124 0 0 -0.132 0 0 0.031 rosso
+pezzo mano_sx tubo -0.065 0 0 0.065 0 0 0.014
+pezzo mano_sx tubo 0.060 0 0 0.125 0 0 0.052 nero
+pezzo mano_sx tubo -0.060 0 0 -0.125 0 0 0.052 nero
+pezzo mano_sx tubo 0.124 0 0 0.132 0 0 0.031 rosso
+pezzo mano_sx tubo -0.124 0 0 -0.132 0 0 0.031 rosso
+tempo 0.000
+bacino 0 0.9570 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa -0.00
+mani_mondo 0.2 0.8850 0.1500
+respiro 0.00
+tempo 0.270
+bacino 0 0.9523 -0.0250
+bacino_pitch 8.80
+schiena 1.21
+testa -2.70
+mani_mondo 0.2 0.8387 0.1687
+respiro 0.10
+tempo 0.540
+bacino 0 0.9361 -0.0845
+bacino_pitch 27.40
+schiena 1.70
+testa -9.15
+mani_mondo 0.2 0.7284 0.2134
+respiro 0.35
+tempo 0.810
+bacino 0 0.9074 -0.1555
+bacino_pitch 49.60
+schiena 2.30
+testa -16.85
+mani_mondo 0.2 0.5966 0.2356
+respiro 0.65
+tempo 1.080
+bacino 0 0.8755 -0.2150
+bacino_pitch 68.20
+schiena 2.79
+testa -23.30
+mani_mondo 0.2 0.4863 0.2281
+respiro 0.90
+tempo 1.350
+bacino 0 0.8600 -0.2400
+bacino_pitch 76.00
+schiena 3.00
+testa -26.00
+mani_mondo 0.2 0.4400 0.2250
+respiro 1.00
+tempo 1.500
+bacino 0 0.8600 -0.2400
+bacino_pitch 76.00
+schiena 3.00
+testa -26.00
+mani_mondo 0.2 0.4400 0.2250
+respiro 1.00
+tempo 1.730
+bacino 0 0.8755 -0.2150
+bacino_pitch 68.20
+schiena 2.79
+testa -23.30
+mani_mondo 0.2 0.4863 0.2281
+respiro 0.90
+tempo 1.960
+bacino 0 0.9074 -0.1555
+bacino_pitch 49.60
+schiena 2.30
+testa -16.85
+mani_mondo 0.2 0.5966 0.2356
+respiro 0.65
+tempo 2.190
+bacino 0 0.9361 -0.0845
+bacino_pitch 27.40
+schiena 1.70
+testa -9.15
+mani_mondo 0.2 0.7284 0.2134
+respiro 0.35
+tempo 2.420
+bacino 0 0.9523 -0.0250
+bacino_pitch 8.80
+schiena 1.21
+testa -2.70
+mani_mondo 0.2 0.8387 0.1687
+respiro 0.10
+tempo 2.650
+bacino 0 0.9570 -0.0000
+bacino_pitch 1.00
+schiena 1.00
+testa -0.00
+mani_mondo 0.2 0.8850 0.1500
+respiro 0.00

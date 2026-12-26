@@ -7,6 +7,7 @@ import 'attivita.dart';
 import 'attivita_libera.dart';
 import 'csv.dart';
 import 'dati_live.dart';
+import 'l10n/vocabolario.dart';
 import 'models.dart';
 import 'percorso.dart';
 import 'scheda.dart';
@@ -98,6 +99,21 @@ class ParteBrick {
   }
 }
 
+/// Il nome di un brick con gli sport in maiuscolo: "Natale: bici + corsa"
+/// diventa "Natale: Bici + Corsa", come nel resto dell'app. Serve per i nomi
+/// scritti dall'assistente o a mano.
+String nomeConSport(String nome) {
+  final sport = {
+    for (final a in attivitaLibere)
+      if (a.$2 != tipoAltraAttivita) ...[a.$1, mostra(a.$1)],
+  }.map((s) => RegExp.escape(s.toLowerCase())).join('|');
+  // Solo parole intere: "corsaro" resta com'è.
+  return nome.replaceAllMapped(
+    RegExp('(?<!\\p{L})(?:$sport)(?!\\p{L})', unicode: true),
+    (m) => maiuscola(m[0]!),
+  );
+}
+
 /// Un brick creato dall'utente, da rifare quando vuole.
 class Brick {
   final String id;
@@ -179,7 +195,7 @@ List<Brick> brickDa(Tabella? t, Tabella? esercizi) {
     if (id.isEmpty || sport.isEmpty) continue;
     final ordine = int.tryParse(t.v(r, 'ordine')) ?? 0;
     final nome = t.v(r, 'nome_parte');
-    nomi[id] = t.v(r, 'nome');
+    nomi[id] = nomeConSport(t.v(r, 'nome'));
     (parti[id] ??= []).add((
       ordine,
       ParteBrick(
@@ -351,7 +367,7 @@ List<BrickFatto> brickFattiDa(Tabella? t) {
     final inizio = DateTime.tryParse(t.v(r, 'inizio'));
     final fine = DateTime.tryParse(t.v(r, 'fine'));
     if (id.isEmpty || inizio == null || fine == null) continue;
-    testa[id] = (t.v(r, 'id_brick'), t.v(r, 'nome'));
+    testa[id] = (t.v(r, 'id_brick'), nomeConSport(t.v(r, 'nome')));
     (tappe[id] ??= []).add((
       int.tryParse(t.v(r, 'ordine')) ?? 0,
       TappaFatta(

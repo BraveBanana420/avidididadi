@@ -1,0 +1,110 @@
+# world's greatest stretch: affondo, torsione con il braccio in alto, poi si distende la gamba davanti
+# stessi muscoli della scheda (Worlds_Greatest_Stretch)
+muscoli femorali
+muscoli_secondari polpacci glutei quadricipiti
+durata 8.4
+assi_mondo 1
+camera_yaw 50
+camera_altezza 9
+camera_centro 0 0.60 -0.15
+zoom 1.05
+gomiti_dx 0.8 0.1 -0.5
+gomiti_sx -0.6 0.1 -0.5
+piedi_dx 0.12 0.09 0.18
+piedi_sx -0.09 0.185 -0.80
+piedi_pitch_sx 66
+piedi_yaw 2
+ginocchia_dx 0.25 0.3 1
+ginocchia_sx 0 -0.6 1
+mani_mondo_sx -0.13 0.045 0.22
+palmo_sx 0 -1 0
+tempo 0
+bacino 0 0.42 -0.17
+bacino_pitch 64
+schiena 16
+torsione 0
+testa -14
+testa_yaw 0
+mani_mondo_dx 0.32 0.05 0.22
+palmo_dx 0 -1 0
+respiro 1
+tempo 1.2
+bacino 0 0.42 -0.165
+bacino_pitch 64
+schiena 14
+torsione 4
+testa -12
+mani_mondo_dx 0.32 0.05 0.22
+palmo_dx 0 -1 0
+respiro 0.6
+tempo 1.9
+bacino 0 0.41 -0.165
+bacino_pitch 63
+schiena 6
+torsione 38
+testa -4
+testa_yaw 25
+mani_mondo_dx 0.68 0.50 0.18
+palmo_dx 0 0 1
+respiro 0.3
+tempo 2.6
+bacino 0 0.42 -0.165
+bacino_pitch 62
+schiena 0
+torsione 74
+testa 0
+testa_yaw 45
+mani_mondo_dx 0.27 1.25 0.22
+palmo_dx 0 0 1
+respiro 0
+tempo 3.7
+bacino 0 0.43 -0.165
+torsione 77
+testa_yaw 47
+mani_mondo_dx 0.25 1.255 0.21
+respiro 0.9
+tempo 4.4
+bacino 0 0.41 -0.165
+bacino_pitch 63
+schiena 6
+torsione 38
+testa -4
+testa_yaw 25
+mani_mondo_dx 0.68 0.50 0.18
+palmo_dx 0 0 1
+respiro 0.6
+tempo 5.1
+bacino 0 0.43 -0.17
+bacino_pitch 66
+schiena 18
+torsione 2
+testa -12
+testa_yaw 0
+mani_mondo_dx 0.32 0.065 0.22
+palmo_dx 0 -1 0
+respiro 0.5
+tempo 5.9
+bacino 0 0.62 -0.21
+bacino_pitch 91
+schiena 26
+torsione 0
+testa -2
+respiro 0.2
+tempo 6.5
+bacino 0 0.785 -0.235
+bacino_pitch 114
+schiena 28
+testa 8
+respiro 0
+tempo 7.4
+bacino 0 0.785 -0.235
+bacino_pitch 114
+schiena 28
+testa 8
+respiro 0.7
+tempo 7.95
+bacino 0 0.58 -0.20
+bacino_pitch 86
+schiena 24
+testa -4
+respiro 0.9

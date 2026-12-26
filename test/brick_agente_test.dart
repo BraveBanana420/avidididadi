@@ -246,7 +246,7 @@ void main() {
         ),
       ),
     );
-    expect(find.text('Brick · Rulli e corsa'), findsOneWidget);
+    expect(find.text('Brick · Rulli e Corsa'), findsOneWidget);
     expect(find.textContaining('Ritmo gara'), findsOneWidget);
     // La bici separata di domani non si tocca, ma si dice.
     expect(find.textContaining('restano in calendario anche'), findsOneWidget);
@@ -258,9 +258,9 @@ void main() {
     });
     await t.pump();
     expect(find.text('Salvato.'), findsOneWidget);
-    expect(stato.brickPrevistiIl(domani).single.nome, 'Rulli e corsa');
+    expect(stato.brickPrevistiIl(domani).single.nome, 'Rulli e Corsa');
     expect(stato.piano, hasLength(1));
-    expect(stato.contestoAssistente, contains('"Rulli e corsa"'));
+    expect(stato.contestoAssistente, contains('"Rulli e Corsa"'));
     await t.pump(const Duration(seconds: 6));
   });
 }

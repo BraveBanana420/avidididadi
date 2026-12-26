@@ -1,0 +1,133 @@
+# estensioni sopra la testa al cavo, di spalle alla colonna
+# stessi muscoli della scheda (Cable_Rope_Overhead_Triceps_Extension)
+muscoli tricipiti
+durata 3.0
+elastico 0.8
+morbido 0.06
+pugno 1
+camera_yaw 66
+camera_altezza 7
+camera_centro 0 1.05 -0.15
+zoom 0.8
+piedi_dx 0.12 0.09 0.24
+piedi_sx -0.12 0.1321 -0.2168
+piedi_pitch_sx 22
+piedi_yaw 4
+ginocchia 0.1 0 1
+pezzo fermo tubo -0.17 0 -0.98 -0.17 2.0 -0.98 0.025 
+pezzo fermo tubo 0.17 0 -0.98 0.17 2.0 -0.98 0.025 
+pezzo fermo tubo -0.17 2.0 -0.98 0.17 2.0 -0.98 0.025 
+pezzo fermo tubo -0.3 0.03 -0.98 0.3 0.03 -0.98 0.03 
+pezzo fermo scatola 0 0.14 -1.01 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.202 -1.01 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.264 -1.01 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.326 -1.01 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.388 -1.01 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.45 -1.01 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.512 -1.01 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.5740000000000001 -1.01 0.135 0.027 0.07 0 rosso
+pezzo fermo tubo -0.17 1.55 -0.98 0.17 1.55 -0.98 0.018 
+pezzo fermo tubo 0 1.55 -0.98 0 1.55 -0.85 0.018 
+pezzo fermo tubo -0.02 1.55 -0.85 0.02 1.55 -0.85 0.05 nero
+pezzo mano_dx cavo 0 0 0 0 1.55 -0.85 0.011 nero
+pezzo mano_dx palla 0 0 0 0.030 nero
+pezzo mano_sx cavo 0 0 0 0 1.55 -0.85 0.011 nero
+pezzo mano_sx palla 0 0 0 0.030 nero
+gomiti 0.5 0.6 1
+palmo -0.5 0 0
+tempo 0.000
+bacino 0 0.925 0.02
+bacino_pitch 26
+schiena 1
+testa -8
+scapole 0.03 0
+mani_mondo 0.0600 1.5780 0.1065
+respiro 1.00
+tempo 0.190
+bacino 0 0.925 0.02
+bacino_pitch 26
+schiena 1
+testa -8
+scapole 0.03 0
+mani_mondo 0.0673 1.6401 0.1124
+respiro 0.90
+tempo 0.380
+bacino 0 0.925 0.02
+bacino_pitch 26
+schiena 1
+testa -8
+scapole 0.03 0
+mani_mondo 0.0846 1.7707 0.1855
+respiro 0.65
+tempo 0.570
+bacino 0 0.925 0.02
+bacino_pitch 26
+schiena 1
+testa -8
+scapole 0.03 0
+mani_mondo 0.1054 1.8471 0.3511
+respiro 0.35
+tempo 0.760
+bacino 0 0.925 0.02
+bacino_pitch 26
+schiena 1
+testa -8
+scapole 0.03 0
+mani_mondo 0.1227 1.8187 0.5048
+respiro 0.10
+tempo 0.950
+bacino 0 0.925 0.02
+bacino_pitch 26
+schiena 1
+testa -8
+scapole 0.03 0
+mani_mondo 0.1300 1.7824 0.5605
+respiro 0.00
+tempo 1.150
+bacino 0 0.925 0.02
+bacino_pitch 26
+schiena 1
+testa -8
+scapole 0.03 0
+mani_mondo 0.1300 1.7824 0.5605
+respiro 0.00
+tempo 1.400
+bacino 0 0.925 0.02
+bacino_pitch 26
+schiena 1
+testa -8
+scapole 0.03 0
+mani_mondo 0.1227 1.8187 0.5048
+respiro 0.10
+tempo 1.650
+bacino 0 0.925 0.02
+bacino_pitch 26
+schiena 1
+testa -8
+scapole 0.03 0
+mani_mondo 0.1054 1.8471 0.3511
+respiro 0.35
+tempo 1.900
+bacino 0 0.925 0.02
+bacino_pitch 26
+schiena 1
+testa -8
+scapole 0.03 0
+mani_mondo 0.0846 1.7707 0.1855
+respiro 0.65
+tempo 2.150
+bacino 0 0.925 0.02
+bacino_pitch 26
+schiena 1
+testa -8
+scapole 0.03 0
+mani_mondo 0.0673 1.6401 0.1124
+respiro 0.90
+tempo 2.400
+bacino 0 0.925 0.02
+bacino_pitch 26
+schiena 1
+testa -8
+scapole 0.03 0
+mani_mondo 0.0600 1.5780 0.1065
+respiro 1.00

@@ -3,8 +3,8 @@
 [English](README.md) · **Italiano**
 
 Ogni esercizio dell'app può mostrare una breve animazione che si ripete, nel
-dettaglio dell'esercizio e durante l'allenamento guidato. Per ora quasi tutti
-mostrano ancora due foto: **puoi aiutare anche senza saper programmare**.
+dettaglio dell'esercizio e durante l'allenamento guidato. Ora ce l'hanno
+tutti: **puoi aiutare a migliorarle, anche senza saper programmare**.
 
 Le animazioni devono sembrare tutte **lo stesso disegno**, chiunque le faccia.
 Per questo c'è **una sola ricetta**, uguale per tutti e che non si cambia: lo
@@ -15,7 +15,7 @@ accettarle, anche se sono belle.
 
 | Squat | Leg extension | Flessori dell'anca |
 |---|---|---|
-| <img src="../../assets/exercises/animated/bodyweight_squat.webp" width="240" alt="Squat a corpo libero"> | <img src="../../assets/exercises/animated/leg_extensions.webp" width="240" alt="Leg extension alla macchina"> | <img src="../../assets/exercises/animated/kneeling_hip_flexor.webp" width="240" alt="Flessori dell'anca in ginocchio"> |
+| <img src="originali/bodyweight_squat.webp" width="240" alt="Squat a corpo libero"> | <img src="originali/leg_extensions.webp" width="240" alt="Leg extension alla macchina"> | <img src="originali/kneeling_hip_flexor.webp" width="240" alt="Flessori dell'anca in ginocchio"> |
 
 ## Tre modi per aiutare
 
