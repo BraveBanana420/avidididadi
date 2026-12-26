@@ -2,6 +2,15 @@
 
 English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points, one line each. Greek: [CHANGELOG.el.md](CHANGELOG.el.md).
 
+## 1.6.0
+
+- Exercises: new animations for all 154, with the working muscles in colour.
+- Bodyweight exercises: turn the figure with your finger.
+- Automatic backup: the new one replaces the previous one.
+- Today: from "Change the workouts" you can also remove bricks.
+- Brick: sports always have a capital letter in the name.
+- Assistant: even with just the updated data, it knows how to suggest changes to the plan.
+
 ## 1.5.1
 
 - Assistant: it can prepare bricks, even in chats already started (just send it the updated data); you see a preview and they go in the calendar.
