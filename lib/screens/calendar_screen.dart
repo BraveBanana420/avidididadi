@@ -1449,6 +1449,10 @@ class _GiornoSheetState extends State<GiornoSheet> {
       .where((r) => r.data == widget.data)
       .toList();
 
+  /// I brick stanno fuori dal piano: senza di loro da qui non si toglierebbero.
+  late final List<Brick> brick = widget.state.brickPrevistiIl(widget.data);
+  final _brickTolti = <String>[];
+
   Slot _slot(PianoRiga r) => Slot(
     giorno: r.data.weekday,
     fascia: r.fascia,
@@ -1512,6 +1516,9 @@ class _GiornoSheetState extends State<GiornoSheet> {
   Future<void> _salva() async {
     final messenger = ScaffoldMessenger.of(context);
     await widget.state.salvaGiorno(widget.data, righe);
+    for (final id in _brickTolti) {
+      await widget.state.togliBrickDal(id, widget.data);
+    }
     if (!mounted) return;
     Navigator.pop(context);
     messenger.showSnackBar(
@@ -1533,10 +1540,27 @@ class _GiornoSheetState extends State<GiornoSheet> {
             const SizedBox(height: 4),
             Text(l10n.cambiaSoloQuestoGiorno),
             const SizedBox(height: 12),
-            if (righe.isEmpty)
+            if (righe.isEmpty && brick.isEmpty)
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 8),
                 child: Text(l10n.nessunaAttivitaProgrammaGiorno),
+              ),
+            for (final b in brick)
+              Card(
+                margin: const EdgeInsets.symmetric(vertical: 4),
+                child: ListTile(
+                  leading: const Icon(Icons.swap_horiz_rounded),
+                  title: Text(b.nome),
+                  subtitle: Text(sportInFila(b.parti.map(nomeParte))),
+                  trailing: IconButton(
+                    tooltip: l10n.rimuovi,
+                    icon: const Icon(Icons.delete_outline_rounded),
+                    onPressed: () => setState(() {
+                      brick.remove(b);
+                      _brickTolti.add(b.id);
+                    }),
+                  ),
+                ),
               ),
             for (var i = 0; i < righe.length; i++)
               Card(

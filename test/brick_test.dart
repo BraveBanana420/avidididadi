@@ -13,6 +13,7 @@ import 'package:allenamenti_app/screens/brick_in_corso_screen.dart';
 import 'package:allenamenti_app/screens/brick_screen.dart';
 import 'package:allenamenti_app/screens/calendar_screen.dart';
 import 'package:allenamenti_app/sincronizzazione.dart';
+import 'package:allenamenti_app/storage.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -520,5 +521,60 @@ void main() {
     expect(stato.brickPrevistiIl(oggi), hasLength(1));
     await t.runAsync(() => stato.togliBrickDal(stato.brick.single.id, oggi));
     expect(stato.brickPrevistiIl(oggi), isEmpty);
+  });
+
+  testWidgets('da "Cambia gli allenamenti" si toglie tutto, anche ieri', (
+    t,
+  ) async {
+    t.view.physicalSize = const Size(1080, 2400);
+    t.view.devicePixelRatio = 2.625;
+    addTearDown(t.view.reset);
+    final stato = AppState();
+    final oggi = soloData(DateTime.now());
+    final ieri = DateTime(oggi.year, oggi.month, oggi.day - 1);
+    await t.runAsync(() async {
+      await stato.salvaBrick(_brick);
+      await stato.programmaBrick(_brick.id, ieri);
+      await stato.programmaBrick(_brick.id, oggi);
+      await stato.salvaGiorno(ieri, [
+        PianoRiga(data: ieri, fascia: 'Mattina', sport: 'Nuoto', tipo: 'Lento'),
+      ]);
+    });
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(
+          body: Builder(
+            builder: (c) => TextButton(
+              onPressed: () => showModalBottomSheet<void>(
+                context: c,
+                isScrollControlled: true,
+                builder: (_) => GiornoSheet(state: stato, data: ieri),
+              ),
+              child: const Text('apri'),
+            ),
+          ),
+        ),
+      ),
+    );
+    await t.tap(find.text('apri'));
+    await assesta(t);
+    expect(find.text(_brick.nome), findsOneWidget);
+    for (var i = 0; i < 2; i++) {
+      await t.tap(find.byTooltip('Rimuovi').first);
+      await assesta(t);
+    }
+    // Finché non si salva non cambia niente.
+    expect(stato.brickPrevistiIl(ieri), hasLength(1));
+    await t.tap(find.text('Salva'));
+    await attendi(t, () => stato.brickPrevistiIl(ieri).isEmpty);
+    expect(stato.piano.where((r) => r.data == ieri), isEmpty);
+    expect(stato.brickPrevistiIl(oggi), hasLength(1)); // solo quel giorno
+    await assesta(t); // il file si scrive subito dopo
+    Tabella? salvati;
+    await t.runAsync(() async {
+      salvati = await Storage.readTabella('brick_piano.csv');
+    });
+    expect(brickPianoDa(salvati).map((p) => p.data), [oggi]);
+    await t.pump(const Duration(seconds: 6));
   });
 }
