@@ -8107,7 +8107,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get brkModifica => 'Επεξεργασία brick';
 
   @override
-  String get brkEsNome => 'Π.χ. Προπονητήριο και τρέξιμο';
+  String get brkEsNome => 'Π.χ. Προπονητήριο και Τρέξιμο';
 
   @override
   String get brkCheSport => 'Ποιο άθλημα;';

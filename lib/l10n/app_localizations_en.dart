@@ -8044,7 +8044,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get brkModifica => 'Edit brick';
 
   @override
-  String get brkEsNome => 'E.g. Trainer and run';
+  String get brkEsNome => 'E.g. Trainer and Run';
 
   @override
   String get brkCheSport => 'Which sport?';

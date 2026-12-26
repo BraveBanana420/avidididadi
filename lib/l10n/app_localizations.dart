@@ -13265,7 +13265,7 @@ abstract class AppLocalizations {
   /// brick
   ///
   /// In it, this message translates to:
-  /// **'Es. Rulli e corsa'**
+  /// **'Es. Rulli e Corsa'**
   String get brkEsNome;
 
   /// brick

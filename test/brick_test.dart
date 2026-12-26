@@ -109,6 +109,18 @@ void main() {
       expect(letti[1].parti.last.libera, isTrue);
     });
 
+    test('nel nome gli sport hanno la maiuscola, anche se già salvato', () {
+      expect(
+        nomeConSport('Brick Natale: bici + corsa'),
+        'Brick Natale: Bici + Corsa',
+      );
+      expect(nomeConSport('mobilità/nuoto'), 'Mobilità/Nuoto');
+      expect(nomeConSport('Il corsaro, percorsa'), 'Il corsaro, percorsa');
+      const b = Brick(id: 'x', nome: 'bici e corsa', parti: [_rulli, _corsa]);
+      final letto = brickDa(_tab(brickHeader, righeBrick([b])), null).single;
+      expect(letto.nome, 'Bici e Corsa');
+    });
+
     test('i file nuovi entrano nel backup', () {
       final ok = RegExp(r'^[a-z0-9_]+\.csv$');
       final id = idTappa(DateTime(2026, 12, 24, 9, 5), 'Mobilità', 2);
