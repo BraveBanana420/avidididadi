@@ -8,6 +8,14 @@
 - La chiave di OpenRouter nella variabile d'ambiente `OPENROUTER_API_KEY`: **mai** in un file della repo. Conviene darle un tetto di spesa di **0 $** (da openrouter.ai/settings/keys): i worker usano solo modelli `:free`, così non possono spendere niente.
 - Richieste gratuite: **50 al giorno**, **1000** con almeno 10 $ di crediti sul conto.
 
+## Dal telefono, senza PC (sessione nel cloud)
+
+`/orchestra` funziona anche in una sessione di Claude Code nel cloud, aperta dall'app di Claude:
+
+- La chiave di OpenRouter si salva una volta sola nell'**ambiente** della sessione (Network secrets, host `openrouter.ai`): Claude apre un modulo sicuro, la chiave non passa mai dalla chat e nessuno script può leggerla. Lì vale anche il consiglio del tetto di **0 $**.
+- `bash agents/cloud.sh` prepara il resto (lo lancia Claude): Flutter, OpenCode, storia della repo, identità dei commit.
+- Differenze rispetto al PC: il ramo della PR è `claude/orchestra-<nome>`, il Project non si aggiorna e l'APK di debug lo compila la CI della PR.
+
 ## Come si usa
 
 In Claude Code scrivi `/orchestra <la richiesta in parole semplici>`. Poi:
@@ -38,6 +46,7 @@ Chiedi per esempio `/orchestra fai le animazioni di affondi e curl con manubri`.
 | File | A cosa serve |
 |---|---|
 | `.claude/commands/orchestra.md` | Le istruzioni che segue Claude |
+| `agents/cloud.sh` | Prepara una sessione nel cloud |
 | `agents/orchestra.mjs` | L'aiutante: `node agents/orchestra.mjs aiuto` elenca i comandi |
 | `agents/animazione.mjs` | L'aiutante delle animazioni: `node agents/animazione.mjs` elenca i comandi |
 | `agents/models.json` | Modelli gratuiti, punteggi per tipo di compito e riserve |

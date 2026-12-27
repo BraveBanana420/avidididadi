@@ -3,6 +3,7 @@
 // OpenCode, controlla il loro lavoro, unisce i branch e aggiorna GitHub.
 // Solo moduli di Node, nessuna dipendenza. Uso: node agents/orchestra.mjs aiuto
 import fs from 'node:fs';
+import os from 'node:os';
 import path from 'node:path';
 import { spawn, execSync } from 'node:child_process';
 import { randomBytes } from 'node:crypto';
@@ -20,6 +21,18 @@ const PANNELLO = path.join(AGENTS, 'pannello.json');
 /** I worktree stanno fuori dal progetto, così flutter analyze non li vede. */
 const WT_ROOT = path.resolve(REPO, '..', path.basename(REPO) + '_wt');
 const BASE = 'staging';
+/**
+ * Sessione di Claude Code nel cloud (la variabile la mette il contenitore).
+ * Lì GitHub accetta solo le chiamate REST, la chiave di OpenRouter la aggiunge
+ * il proxy e si possono caricare solo rami `claude/…`.
+ */
+const CLOUD = process.env.CLAUDE_CODE_REMOTE === 'true';
+/** Senza SDK Android (di norma nel cloud) l'APK di debug lo compila la CI della PR. */
+const SENZA_ANDROID = CLOUD && !process.env.ANDROID_HOME && !process.env.ANDROID_SDK_ROOT;
+/** Nome del ramo della PR. */
+const PREFISSO_RAMO = CLOUD ? 'claude/orchestra-' : 'feature/';
+// Segnaposto: la chiave vera sta nell'ambiente e non si può leggere da qui.
+if (CLOUD) process.env.OPENROUTER_API_KEY ||= 'proxy-injected';
 const TIMEOUT_WORKER_MIN = 15;
 const ATTESA_429_S = 60;
 
@@ -42,17 +55,44 @@ const VIETATI = [
 ];
 const vietato = (f) => VIETATI.some((r) => r.test(f.replace(/\\/g, '/')));
 
+/**
+ * Nel cloud le credenziali di GitHub le mette il proxy, quindi un token finto
+ * non basta: git e gh vengono mandati verso indirizzi che non esistono. Si
+ * tolgono anche le variabili della sessione di Claude. Vale per i worker e per
+ * Flutter, che nei test esegue codice scritto da loro. Sul PC è vuoto.
+ */
+const ENV_ISOLATO = CLOUD
+  ? {
+      ...Object.fromEntries(Object.keys(process.env).filter((k) => /^(CLAUDE|ANTHROPIC|CCR_)/.test(k)).map((k) => [k, undefined])),
+      GH_TOKEN: 'disattivato-per-i-worker',
+      GITHUB_TOKEN: 'disattivato-per-i-worker',
+      GH_HOST: 'github-disattivato.invalid',
+      GIT_CONFIG_COUNT: '1',
+      GIT_CONFIG_KEY_0: 'url.https://github-disattivato.invalid/.insteadOf',
+      GIT_CONFIG_VALUE_0: 'https://github.com/',
+    }
+  : {};
+
 /** Il worker gira con GitHub e il push disattivati: anche se aggirasse i divieti, non può caricare niente. */
 const ENV_WORKER = {
+  ...ENV_ISOLATO,
   OPENCODE_CONFIG: WORKER_CFG,
   GH_TOKEN: 'disattivato-per-i-worker',
   GITHUB_TOKEN: 'disattivato-per-i-worker',
   GIT_TERMINAL_PROMPT: '0',
-  GIT_CONFIG_COUNT: '2',
+  GIT_CONFIG_COUNT: CLOUD ? '3' : '2',
   GIT_CONFIG_KEY_0: 'credential.helper',
   GIT_CONFIG_VALUE_0: '',
   GIT_CONFIG_KEY_1: 'remote.origin.pushurl',
   GIT_CONFIG_VALUE_1: 'https://push-disattivato-per-i-worker.invalid/',
+  ...(CLOUD
+    ? {
+        GIT_CONFIG_KEY_2: ENV_ISOLATO.GIT_CONFIG_KEY_0,
+        GIT_CONFIG_VALUE_2: ENV_ISOLATO.GIT_CONFIG_VALUE_0,
+        // L'elenco dei modelli è già dentro OpenCode; il suo sito nel cloud è bloccato.
+        OPENCODE_DISABLE_MODELS_FETCH: '1',
+      }
+    : {}),
 };
 
 // ---------- utilità ----------
@@ -85,12 +125,23 @@ function scriviJson(f, dati) {
   }
 }
 
+/** Ferma un programma e i suoi figli (fuori da Windows: tutto il suo gruppo, vedi `detached`). */
 function uccidi(pid) {
   try {
-    execSync(`taskkill /PID ${pid} /T /F`, { stdio: 'ignore' });
+    if (process.platform === 'win32') execSync(`taskkill /PID ${pid} /T /F`, { stdio: 'ignore' });
+    else process.kill(-pid, 'SIGKILL');
   } catch {
     /* già finito */
   }
+}
+
+/** Worker accesi in un gruppo loro: se si ferma l'aiutante vanno fermati a mano. */
+const gruppi = new Set();
+for (const segnale of ['SIGINT', 'SIGTERM', 'SIGHUP']) {
+  process.on(segnale, () => {
+    for (const pid of gruppi) uccidi(pid);
+    process.exit(130);
+  });
 }
 
 /** Esegue un programma e aspetta. Con `out` l'uscita va dritta nel file. */
@@ -99,23 +150,40 @@ function esegui(cmd, args, { cwd = REPO, env = {}, out = null, timeoutMs = 0, sh
     const fd = out ? fs.openSync(out, 'a') : null;
     let finito = false;
     let testo = '';
+    // Solo l'uscita normale: gli avvisi (stderr) romperebbero il JSON di `gh api`.
+    let uscita = '';
     let scaduto = false;
     const fine = (code) => {
       if (finito) return;
       finito = true;
       if (timer) clearTimeout(timer);
       if (fd !== null) fs.closeSync(fd);
-      ok({ code: scaduto ? -1 : code, testo, scaduto });
+      ok({ code: scaduto ? -1 : code, testo, uscita, scaduto });
     };
     // PWD va allineato a cwd: OpenCode lavora nella cartella di PWD, e partendo
     // da Git Bash PWD resta la cartella principale (così il 22/11 un worker ci
     // ha scritto anche da un clone separato).
     const tutto = { ...process.env, ...(cwd ? { PWD: path.resolve(cwd) } : {}), ...env };
-    const p = shell
-      ? spawn([cmd, ...args].join(' '), { cwd, env: tutto, shell: true, windowsHide: true, stdio: ['ignore', fd ?? 'pipe', fd ?? 'pipe'] })
-      : spawn(cmd, args, { cwd, env: tutto, windowsHide: true, stdio: ['ignore', fd ?? 'pipe', fd ?? 'pipe'] });
+    const opzioni = {
+      cwd,
+      env: tutto,
+      windowsHide: true,
+      stdio: ['ignore', fd ?? 'pipe', fd ?? 'pipe'],
+      // Un gruppo suo, così allo scadere del tempo si ferma con tutti i figli.
+      detached: timeoutMs > 0 && process.platform !== 'win32',
+    };
+    const p = shell ? spawn([cmd, ...args].join(' '), { ...opzioni, shell: true }) : spawn(cmd, args, opzioni);
+    if (opzioni.detached && p.pid) {
+      gruppi.add(p.pid);
+      p.on('close', () => gruppi.delete(p.pid));
+    }
     if (fd === null) {
-      p.stdout.on('data', (d) => (testo += d));
+      p.stdout.setEncoding('utf8');
+      p.stderr.setEncoding('utf8');
+      p.stdout.on('data', (d) => {
+        testo += d;
+        uscita += d;
+      });
       p.stderr.on('data', (d) => (testo += d));
     }
     const timer = timeoutMs
@@ -133,9 +201,43 @@ function esegui(cmd, args, { cwd = REPO, env = {}, out = null, timeoutMs = 0, sh
 }
 
 const git = (args, cwd = REPO) => esegui('git', args, { cwd });
-const flutter = (args, cwd, out) => esegui('flutter', args, { cwd, out, shell: true });
-const dart = (args, cwd, out) => esegui('dart', args, { cwd, out, shell: true });
+const flutter = (args, cwd, out) => esegui('flutter', args, { cwd, out, shell: true, env: ENV_ISOLATO });
+const dart = (args, cwd, out) => esegui('dart', args, { cwd, out, shell: true, env: ENV_ISOLATO });
 const gh = (args, cwd = REPO) => esegui('gh', args, { cwd });
+
+/** "proprietario/repo", letto dall'indirizzo di origin. */
+let nomeRepo = null;
+async function repoGitHub() {
+  if (!nomeRepo) {
+    const url = (await git(['remote', 'get-url', 'origin'])).testo.trim();
+    nomeRepo = (url.match(/([^/:]+\/[^/]+?)(?:\.git)?\/?$/) || [])[1];
+    if (!nomeRepo) throw new Error('Non capisco la repo GitHub dall\'indirizzo di origin.');
+  }
+  return nomeRepo;
+}
+
+/**
+ * Chiamata REST a GitHub (`gh api`): `gh issue` e `gh pr` usano GraphQL, che nel
+ * cloud è bloccato, mentre REST va dappertutto. I dati passano da un file
+ * perché i testi lunghi non stanno nella riga di comando di Windows.
+ */
+async function api(metodo, percorso, dati = null) {
+  const args = ['api', '-X', metodo, `repos/${await repoGitHub()}/${percorso}`];
+  const f = dati ? path.join(os.tmpdir(), `orchestra-${randomBytes(8).toString('hex')}.json`) : null;
+  if (f) {
+    fs.writeFileSync(f, JSON.stringify(dati));
+    args.push('--input', f);
+  }
+  try {
+    const r = await gh(args);
+    if (r.code) return { ok: false, errore: r.testo.trim().slice(0, 300), dati: null };
+    return { ok: true, errore: null, dati: r.uscita.trim() ? JSON.parse(r.uscita) : null };
+  } catch (e) {
+    return { ok: false, errore: e.message, dati: null };
+  } finally {
+    if (f) fs.rmSync(f, { force: true });
+  }
+}
 
 /** Un solo giro di controlli Flutter alla volta: in parallelo si rallentano a vicenda. */
 let codaControlli = Promise.resolve();
@@ -332,30 +434,38 @@ async function modelliGratuiti() {
 
 async function commenta(testo) {
   const s = stato();
-  if (!s?.issue?.numero) return;
-  const r = await gh(['issue', 'comment', String(s.issue.numero), '--body', testo]);
-  if (r.code) stampa(`(avviso: commento alla issue non riuscito: ${r.testo.trim().slice(0, 200)})`);
+  if (s?.issue?.numero) await commentaIssue(s.issue.numero, testo);
 }
 
-/** Spunta (o segna come fallita) la casella di un task nel corpo della issue. */
+async function commentaIssue(numero, testo) {
+  // Dal cloud si scrive a nome dell'utente: la firma dice che è stato Claude.
+  const firma = CLOUD ? '\n\n---\n_Generated by [Claude Code](https://claude.ai/code)_' : '';
+  const r = await api('POST', `issues/${numero}/comments`, { body: testo + firma });
+  if (!r.ok) stampa(`(avviso: commento alla issue non riuscito: ${r.errore})`);
+}
+
 /** Spunta (o segna come fallito) un task nella checklist; con [chi] scrive chi l'ha fatto davvero. */
 async function spunta(id, riuscito, nota = '', chi = '') {
   const s = stato();
   if (!s?.issue?.numero) return;
-  const r = await gh(['issue', 'view', String(s.issue.numero), '--json', 'body', '-q', '.body']);
-  if (r.code) return;
+  const r = await api('GET', `issues/${s.issue.numero}`);
+  if (!r.ok) return stampa(`(avviso: checklist non aggiornata: ${r.errore})`);
   const riga = new RegExp(`^- \\[[ x]\\] \\*\\*${id}\\*\\*(.*?)( · ❌.*)?$`, 'm');
-  const corpo = r.testo.replace(/\r?\n$/, '').replace(riga, (_, resto) => {
+  const corpo = (r.dati.body || '').replace(/\r\n/g, '\n').replace(/\n$/, '').replace(riga, (_, resto) => {
     const r2 = chi ? resto.replace(/ · [^·]*$/, ` · ${chi}`) : resto;
     return riuscito ? `- [x] **${id}**${r2}` : `- [ ] **${id}**${r2} · ❌ ${nota}`.slice(0, 300);
   });
-  const f = path.join(cartellaRun(s), 'issue-corpo.md');
-  fs.writeFileSync(f, corpo + '\n');
-  await gh(['issue', 'edit', String(s.issue.numero), '--body-file', f]);
+  fs.writeFileSync(path.join(cartellaRun(s), 'issue-corpo.md'), corpo + '\n');
+  const m = await api('PATCH', `issues/${s.issue.numero}`, { body: corpo + '\n' });
+  if (!m.ok) stampa(`(avviso: checklist non aggiornata: ${m.errore})`);
 }
 
-/** Sposta la issue in una colonna del Project (se il Project è configurato in agents/github.json). */
+/**
+ * Sposta la issue in una colonna del Project (se il Project è configurato in
+ * agents/github.json). Nel cloud no: i Project personali vogliono GraphQL.
+ */
 async function colonna(nome, s = stato()) {
+  if (CLOUD) return;
   const cfg = leggiJson(GITHUB_CFG);
   if (!cfg || !s?.issue?.url) return;
   const opzione = cfg.colonne?.[nome];
@@ -724,8 +834,8 @@ const comandi = {
   lancia [--paralleli 2] [--solo t1,t2]   worker + controlli + commit, con un'altra prova se fallisce
   prepara <task>                    crea il worktree di un task da fare a mano o da Claude
   completa <task> [chi]             controlli e commit di un task fatto fuori dai worker
-  unisci                            unisce i task fatti in feature/<nome> (worktree "unione")
-  verifica                          format, analyze, test e build apk --debug sull'unione
+  unisci                            unisce i task fatti in ${PREFISSO_RAMO}<nome> (worktree "unione")
+  verifica                          format, analyze, test e (se c'è l'SDK Android) build apk --debug sull'unione
   pr                                push e pull request verso ${BASE} (con Closes #issue)
   pulisci                           toglie i worktree e scrive log.md
   fase <nome> ["commento"] | errore "<testo>" | commenta "<testo>" | colonna "<nome>"
@@ -740,8 +850,15 @@ const comandi = {
     }
     const d = new Date();
     const id = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}_${pad(d.getHours())}${pad(d.getMinutes())}`;
+    // Il cloud parte da un altro ramo e non ha uno staging locale: si usa quello appena scaricato.
+    if (CLOUD) {
+      const f = await git(['fetch', '-q', 'origin', `+refs/heads/${BASE}:refs/remotes/origin/${BASE}`]);
+      if (f.code) throw new Error(`Non riesco a scaricare ${BASE}: ${f.testo.trim()}`);
+    }
+    const rif = await git(['rev-parse', '--verify', '-q', CLOUD ? `origin/${BASE}` : BASE]);
+    if (rif.code) throw new Error(`Ramo ${BASE} non trovato.`);
+    const base = rif.testo.trim();
     fs.mkdirSync(path.join(RUNS, id), { recursive: true });
-    const base = (await git(['rev-parse', BASE])).testo.trim();
     const q = await leggiQuota();
     const cfg = leggiJson(GITHUB_CFG);
     scriviJson(STATUS, {
@@ -881,18 +998,18 @@ const comandi = {
     const piano = leggiPiano(s);
     const md = fs.readFileSync(path.join(cartellaRun(s), 'piano.md'), 'utf8');
     const corpo = `${md}\n## Checklist\n\n${checklist(piano)}\n\n---\nStato aggiornato in \`agents/status.json\`. Creata da \`/orchestra\`.\n`;
-    const f = path.join(cartellaRun(s), 'issue-corpo.md');
-    fs.writeFileSync(f, corpo);
+    fs.writeFileSync(path.join(cartellaRun(s), 'issue-corpo.md'), corpo);
     if (opzione === '--aggiorna' && s.issue?.numero) {
-      await gh(['issue', 'edit', String(s.issue.numero), '--body-file', f]);
+      const m = await api('PATCH', `issues/${s.issue.numero}`, { body: corpo });
+      if (!m.ok) throw new Error(`Issue non aggiornata: ${m.errore}`);
       await commenta('📝 Piano modificato.');
       return stampa(`Issue #${s.issue.numero} aggiornata.`);
     }
-    await gh(['label', 'create', 'orchestra', '--color', '5319E7', '--description', 'Esecuzioni di /orchestra', '--force']);
-    const r = await gh(['issue', 'create', '--title', `Orchestra: ${s.esecuzione.nome} (${s.esecuzione.id})`, '--label', 'orchestra', '--body-file', f]);
-    const url = r.testo.trim().split('\n').pop();
-    const numero = Number((url.match(/\/issues\/(\d+)/) || [])[1]);
-    if (r.code || !numero) throw new Error(`Issue non creata: ${r.testo.trim()}`);
+    // Se l'etichetta c'è già GitHub risponde con un errore, che qui non conta.
+    await api('POST', 'labels', { name: 'orchestra', color: '5319E7', description: 'Esecuzioni di /orchestra' });
+    const r = await api('POST', 'issues', { title: `Orchestra: ${s.esecuzione.nome} (${s.esecuzione.id})`, labels: ['orchestra'], body: corpo });
+    if (!r.ok) throw new Error(`Issue non creata: ${r.errore}`);
+    const { number: numero, html_url: url } = r.dati;
     aggiorna((x) => (x.issue = { numero, url, item: null, colonna: null }));
     await commenta('📋 Piano pronto: aspetta l\'approvazione in Claude Code.');
     await colonna('Da approvare');
@@ -967,12 +1084,12 @@ const comandi = {
     const wt = path.join(WT_ROOT, s.esecuzione.id, 'unione');
     let branch = s.esecuzione.branch;
     if (!fs.existsSync(wt)) {
-      branch = `feature/${s.esecuzione.nome}`;
+      branch = `${PREFISSO_RAMO}${s.esecuzione.nome}`;
       for (let n = 2; ; n++) {
         const locale = (await git(['rev-parse', '--verify', '-q', branch])).code === 0;
         const remoto = (await git(['ls-remote', '--exit-code', '--heads', 'origin', branch])).code === 0;
         if (!locale && !remoto) break;
-        branch = `feature/${s.esecuzione.nome}-${n}`;
+        branch = `${PREFISSO_RAMO}${s.esecuzione.nome}-${n}`;
       }
       const r = await git(['worktree', 'add', '-q', '-b', branch, wt, s.esecuzione.base_commit]);
       if (r.code) throw new Error(r.testo);
@@ -1009,7 +1126,7 @@ const comandi = {
     const s = esecuzioneCorrente();
     const wt = s.esecuzione.cartella_unione;
     if (!wt) throw new Error('Prima "unisci".');
-    await impostaFase('controlli', '🧪 Controlli finali: formattazione, analisi, test e APK di debug.');
+    await impostaFase('controlli', '🧪 Controlli finali: formattazione, analisi, test' + (SENZA_ANDROID ? '.' : ' e APK di debug.'));
     const log = path.join(cartellaRun(s), 'verifica.log');
     fs.writeFileSync(log, `Verifica ${ora()}\n`);
     const esiti = {};
@@ -1026,11 +1143,15 @@ const comandi = {
     const te = await flutter(['test'], wt);
     esiti.test = te.code === 0 && /All tests passed/.test(te.testo);
     fs.appendFileSync(log, fo.testo + an.testo + te.testo.slice(-20000));
-    const bu = await flutter(['build', 'apk', '--debug'], wt, log);
-    esiti.build_debug = bu.code === 0;
-    aggiorna((x) => (x.verifica = { ...esiti, quando: ora() }));
+    if (!SENZA_ANDROID) {
+      const bu = await flutter(['build', 'apk', '--debug'], wt, log);
+      esiti.build_debug = bu.code === 0;
+    }
     const ok = Object.values(esiti).every(Boolean);
-    const testo = Object.entries(esiti).map(([k, v]) => `${v ? '✅' : '❌'} ${k.replace('_', ' ')}`).join(' · ');
+    aggiorna((x) => (x.verifica = { ...esiti, quando: ora() }));
+    const testo =
+      Object.entries(esiti).map(([k, v]) => `${v ? '✅' : '❌'} ${k.replace('_', ' ')}`).join(' · ') +
+      (SENZA_ANDROID ? ' · ⏭️ APK di debug: non provato qui, lo compila la CI della PR' : '');
     await commenta(`${ok ? '✅' : '❌'} Controlli finali: ${testo}`);
     if (!ok) await segnaErrore(`Controlli finali non superati (dettagli in agents/runs/${s.esecuzione.id}/verifica.log)`);
     stampa(testo);
@@ -1058,18 +1179,19 @@ const comandi = {
       '',
       note || '',
       '',
-      `Controlli: formattazione, \`flutter analyze\`, \`flutter test\` e APK di debug passati.`,
+      s.verifica.build_debug
+        ? 'Controlli: formattazione, `flutter analyze`, `flutter test` e APK di debug passati.'
+        : 'Controlli: formattazione, `flutter analyze` e `flutter test` passati. **APK di debug non provato** (PR preparata nel cloud): aspetta che la CI sia verde.',
       '',
       s.issue?.numero ? `Closes #${s.issue.numero}` : '',
       '',
       '🤖 Generated with [Claude Code](https://claude.com/claude-code)',
     ].join('\n');
-    const f = path.join(cartellaRun(s), 'pr-corpo.md');
-    fs.writeFileSync(f, corpo);
-    const r = await gh(['pr', 'create', '--base', BASE, '--head', branch, '--title', leggiPiano(s).titolo_pr || `Orchestra: ${s.esecuzione.nome}`, '--body-file', f], wt);
-    const url = r.testo.trim().split('\n').pop();
-    if (r.code || !/\/pull\/\d+/.test(url)) throw new Error(`PR non creata: ${r.testo.trim()}`);
-    aggiorna((x) => (x.pr = { url, numero: Number(url.match(/\/pull\/(\d+)/)[1]) }));
+    fs.writeFileSync(path.join(cartellaRun(s), 'pr-corpo.md'), corpo);
+    const r = await api('POST', 'pulls', { base: BASE, head: branch, title: leggiPiano(s).titolo_pr || `Orchestra: ${s.esecuzione.nome}`, body: corpo });
+    if (!r.ok) throw new Error(`PR non creata: ${r.errore}`);
+    const { number: numero, html_url: url } = r.dati;
+    aggiorna((x) => (x.pr = { url, numero }));
     await impostaFase('pr', `📬 Pull request aperta: ${url} — tocca a te revisionarla.`);
     await colonna('Da revisionare');
     stampa(url);
@@ -1110,27 +1232,34 @@ const comandi = {
     stampa(log);
   },
 
-  /** Chiude le issue delle corse la cui PR è stata unita (verso staging GitHub non lo fa da solo). */
+  /**
+   * Chiude le issue delle corse la cui PR è stata unita (verso staging GitHub
+   * non lo fa da solo). Legge tutto da GitHub e non da agents/runs: così trova
+   * anche le corse fatte nel cloud, dove la cartella sparisce con la sessione.
+   */
   async riordina() {
-    if (!fs.existsSync(RUNS)) return stampa('Nessuna corsa passata.');
+    const iss = await api('GET', 'issues?labels=orchestra&state=open&per_page=100');
+    if (!iss.ok) throw new Error(`Issue non lette: ${iss.errore}`);
+    const aperte = iss.dati.filter((i) => !i.pull_request);
+    if (!aperte.length) return stampa('Niente da riordinare.');
+    const prs = await api('GET', `pulls?base=${BASE}&state=all&sort=created&direction=desc&per_page=100`);
+    if (!prs.ok) throw new Error(`Pull request non lette: ${prs.errore}`);
     let n = 0;
-    for (const d of fs.readdirSync(RUNS)) {
-      const s = leggiJson(path.join(RUNS, d, 'stato.json'));
-      if (!s?.issue?.numero || !s?.pr?.numero) continue;
-      const iss = await gh(['issue', 'view', String(s.issue.numero), '--json', 'state', '-q', '.state']);
-      if (iss.testo.trim() !== 'OPEN') continue;
-      const pr = await gh(['pr', 'view', String(s.pr.numero), '--json', 'state', '-q', '.state']);
-      const st = pr.testo.trim();
-      if (st === 'MERGED') {
-        await gh(['issue', 'close', String(s.issue.numero), '--comment', `✅ PR #${s.pr.numero} unita in ${BASE}.`]);
-        await colonna('Fatto', s);
-        stampa(`Chiusa la issue #${s.issue.numero} (PR #${s.pr.numero} unita)`);
-        n++;
-      } else if (st === 'CLOSED') {
-        await gh(['issue', 'close', String(s.issue.numero), '--reason', 'not planned', '--comment', `PR #${s.pr.numero} chiusa senza unirla.`]);
-        stampa(`Chiusa la issue #${s.issue.numero} (PR #${s.pr.numero} scartata)`);
-        n++;
+    for (const i of aperte) {
+      const sue = prs.dati.filter((p) => new RegExp(`^Closes #${i.number}\\s*$`, 'm').test(p.body || ''));
+      const unita = sue.find((p) => p.merged_at);
+      // Una PR ancora aperta aspetta la revisione: la issue resta com'è.
+      if (!sue.length || (!unita && sue.some((p) => p.state === 'open'))) continue;
+      const pr = unita || sue[0];
+      await commentaIssue(i.number, unita ? `✅ PR #${pr.number} unita in ${BASE}.` : `PR #${pr.number} chiusa senza unirla.`);
+      const c = await api('PATCH', `issues/${i.number}`, { state: 'closed', state_reason: unita ? 'completed' : 'not_planned' });
+      if (!c.ok) {
+        stampa(`(avviso: issue #${i.number} non chiusa: ${c.errore})`);
+        continue;
       }
+      if (unita) await colonna('Fatto', { issue: { url: i.html_url } });
+      stampa(`Chiusa la issue #${i.number} (PR #${pr.number} ${unita ? 'unita' : 'scartata'})`);
+      n++;
     }
     if (!n) stampa('Niente da riordinare.');
   },
@@ -1169,6 +1298,20 @@ function leggiFile(f) {
   } catch {
     return null;
   }
+}
+
+/**
+ * Nel cloud si esce solo dal proxy, ma `fetch` di Node lo usa soltanto se
+ * NODE_USE_ENV_PROXY c'è già all'avvio: l'aiutante si rilancia da solo con quella.
+ */
+if (CLOUD && !process.env.NODE_USE_ENV_PROXY) {
+  const figlio = spawn(process.execPath, ['--disable-warning=UNDICI-EHPA', ...process.argv.slice(1)], {
+    env: { ...process.env, NODE_USE_ENV_PROXY: '1' },
+    stdio: 'inherit',
+  });
+  process.removeAllListeners('SIGINT').removeAllListeners('SIGTERM').removeAllListeners('SIGHUP');
+  for (const segnale of ['SIGINT', 'SIGTERM', 'SIGHUP']) process.on(segnale, () => figlio.kill(segnale));
+  process.exit(await new Promise((ok) => figlio.on('close', (codice) => ok(codice ?? 1))));
 }
 
 const [nome, ...argomenti] = process.argv.slice(2);

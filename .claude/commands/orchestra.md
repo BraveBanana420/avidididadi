@@ -17,6 +17,15 @@ Sei l'**orchestratore**: scomponi, fai lavorare i worker, controlli, rimonti e a
 - Massimo **3 worker insieme** (di solito 2).
 - **429** (modello sovraccarico): l'aiutante aspetta 60 s e riprova una volta, poi passa al modello di riserva. Non insistere oltre.
 
+## Nel cloud (se `CLAUDE_CODE_REMOTE` vale `true`)
+
+- Prima di tutto `bash agents/cloud.sh`: installa Flutter e OpenCode, scarica la storia completa e imposta l'identità dei commit. Sostituisce il punto 1 della preparazione: resta sul ramo della sessione, l'aiutante parte da solo da `origin/staging`.
+- Se la quota non si legge, manca la chiave: chiedila con il modulo sicuro (`request_credential`, host `openrouter.ai`), **mai in chat**.
+- Il ramo della PR è `claude/orchestra-<nome>`. Il **Project non si aggiorna** (vuole GraphQL, bloccato nel cloud): issue e PR sì.
+- Senza SDK Android l'**APK di debug non si prova**: lo compila la CI della PR. Dillo all'utente e aspetta che sia verde prima di dire che è pronta.
+- `agents/runs/` sparisce con la sessione: non lasciare una corsa a metà senza dirlo.
+- **Animazioni** (a pagamento): di norma fatte sul PC. Nel cloud solo se l'utente lo chiede e approva la spesa: useresti la stessa chiave dei worker, con il suo tetto (`OPENROUTER_VIDEO_KEY=proxy-injected NODE_USE_ENV_PROXY=1` davanti ai comandi).
+
 ## 0. Preparazione
 
 1. Su `staging`, con `git status` pulito: `git fetch` e `git pull --ff-only`. Se ci sono modifiche in sospeso, chiedi all'utente prima di andare avanti.
@@ -98,7 +107,7 @@ Per un task ancora `fallito`: guarda il motivo in `status.json` e il lavoro rima
 
 ## e. Unione
 
-1. `node agents/orchestra.mjs unisci`: crea `feature/<nome>` (worktree `unione`) e ci unisce i task fatti. Se c'è un **conflitto**, risolvilo in quella cartella, fai commit e rilancia `unisci`.
+1. `node agents/orchestra.mjs unisci`: crea `feature/<nome>` (nel cloud `claude/orchestra-<nome>`; worktree `unione`) e ci unisce i task fatti. Se c'è un **conflitto**, risolvilo in quella cartella, fai commit e rilancia `unisci`.
 2. `node agents/orchestra.mjs verifica` **in background** (circa 5 minuti): formattazione, testi generati, `flutter analyze`, `flutter test`, `flutter build apk --debug`. Se qualcosa fallisce (dettagli in `agents/runs/<id>/verifica.log`), correggi nel worktree `unione`, fai commit e rilancia `verifica`.
 3. Rileggi il diff completo (`git diff <base_commit>..HEAD` nel worktree `unione`), come farebbe un revisore: deve rispettare `CLAUDE.md` (testi in tutti e due gli ARB, niente colori fissi, nomi e commenti in italiano, niente dati personali).
 
