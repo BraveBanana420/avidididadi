@@ -60,7 +60,7 @@ static int LISCIO=0; // 1 = sfumature morbide (normali per vertice)
 static inline V xd(V d){return nrm(add(mul(X.x,d.x),add(mul(X.y,d.y),mul(X.z,d.z))));}
 static void norm3(V a,V b_,V c){if(LISCIO&&NT){Tri*t=&T[NT-1];t->lis=1;t->vn[0]=xd(a);t->vn[1]=xd(b_);t->vn[2]=xd(c);}}
 static void limb(V a,V b,float ra,float rb,int n,V col){OBJ++;
-  V d=nrm(sub(b,a)),u,w;basis(d,&u,&w);V A[16],B[16],p[16],q[16];
+  V d=nrm(sub(b,a)),u,w;basis(d,&u,&w);V A[48],B[48],p[48],q[48];
   for(int i=0;i<n;i++){float t=6.28318f*i/n,t2=t+3.14159f/n;p[i]=add(mul(u,cosf(t)),mul(w,sinf(t)));q[i]=add(mul(u,cosf(t2)),mul(w,sinf(t2)));A[i]=add(a,mul(p[i],ra));B[i]=add(b,mul(q[i],rb));}
   V m=mul(d,-1);for(int i=0;i<n;i++){int k=(i+1)%n;tri(A[i],A[k],B[i],col);norm3(p[i],p[k],q[i]);tri(A[k],B[k],B[i],col);norm3(p[k],q[k],q[i]);tri(a,A[i],A[k],col);norm3(m,p[i],p[k]);tri(b,B[i],B[k],col);norm3(d,q[i],q[k]);}}
 static void cone(V a,float r,float h,int n,V col){OBJ++;

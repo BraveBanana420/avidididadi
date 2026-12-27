@@ -237,7 +237,7 @@ static void corpo(Key*k){
     float jt=JIT;JIT=0;for(int i=0;i<NPZ;i++){Pezzo*z=&PZ[i];float*q=z->q;V c=hex(z->col);push();X=F[z->leg];
       if(z->leg==L_MANI||z->leg==L_MANO_DX||z->leg==L_MANO_SX||z->leg==L_MOBILE||z->leg>=L_PRESA){V a=xp(v(q[0],q[1],q[2]));if(z->tipo==1)tocca(a,xp(v(q[3],q[4],q[5])),fminf(q[6],.06f),i);else if(z->tipo==2)tocca(a,v(q[3],q[4],q[5]),q[6],i);else if(z->tipo==3)tocca(a,a,q[3],i);else if(z->tipo==4){V e=add(a,mul(z->leg==L_PRESA?X.y:z->leg==L_MOBILE||X.z.y<-.3f?v(0,-1,0):X.y,KBD));tocca(e,e,KBR,i);}}
       if(z->tipo==0){tr(q[0],q[1],q[2]);pit(q[6]*D2R);box(v(0,0,0),v(q[3],q[4],q[5]),c);} // centro, mezze misure, inclinazione
-      else if(z->tipo==1)limb(v(q[0],q[1],q[2]),v(q[3],q[4],q[5]),q[6],q[6],16,c); // da, a, raggio
+      else if(z->tipo==1)limb(v(q[0],q[1],q[2]),v(q[3],q[4],q[5]),q[6],q[6],q[6]>.05f?48:16,c); // da, a, raggio
       else if(z->tipo==3){V o=xp(v(q[0],q[1],q[2]));X=F[0];sfera(o,q[3],c);} // centro, raggio
       else if(z->tipo==5){V o=xp(v(q[0],q[1],q[2]));X=F[0];limb(o,PR[z->leg==L_MANO_DX].o,q[3],q[3],8,c);} // teso da una mano all'altra, raggio
       else if(z->tipo==4){V d=X.z,o=X.o,l=X.x,su=add(v(0,-1,0),mul(X.y,1.3f*fmaxf(0,d.y+.25f)));if(z->leg==L_MOBILE)su=v(0,-1,0);if(z->leg==L_PRESA)su=X.y;X=F[0];kettlebell(sub(o,mul(nrm(su),.02f)),su,l);} // pende dalla mano; con l'avambraccio in su si appoggia dietro
