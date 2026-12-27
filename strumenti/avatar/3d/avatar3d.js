@@ -45,7 +45,7 @@ in vec3 p; uniform mat3 uLb; uniform vec3 uC; void main(){ vec3 d=uLb*(p-uC); gl
 void main(){}`],
 // normale e distanza dalla camera, per l'occlusione
 gbuf:[VSC,`${F0}
-in vec3 vP,vN,vC; in vec2 vU; in float vW; out vec4 o; uniform vec3 uCP; void main(){ vec3 n=normalize(vN),v=normalize(uCP-vP); float k=dot(n,v); if(k<0.) n=normalize(n-1.02*k*v); o=vec4(n,vW); }`],
+in vec3 vP,vN,vC; in vec2 vU; in float vW; out vec4 o; uniform vec3 uCP; void main(){ vec3 n=normalize(vN),v=normalize(uCP-vP); float k=dot(n,v); if(k<0.) n=step(.75,vU.x)*step(.5,vU.y)>.5?-n:normalize(n-1.02*k*v); o=vec4(n,vW); }`],
 gfondo:[PIENO,`${F0}
 in vec2 s; out vec4 o; uniform vec3 uCP,uCX,uCY,uCZ; uniform vec2 uF; void main(){ vec3 d=uCZ+uCX*s.x/uF.x+uCY*s.y/uF.y; float t=d.y<-.001?-uCP.y/d.y:50.; o=vec4(0,1,0,min(t,50.)); }`],
 ao:[PIENO,`${F0}
@@ -61,7 +61,7 @@ in vec3 vP,vN,vC; in vec2 vU; in float vW; layout(location=0) out vec4 o; ${k===
 float lum(vec3 c){ return dot(c,vec3(.45,.35,.2)); }
 float solco(vec2 u){ vec2 e=vec2(1./2048.,1./1024.); float a=0.; for(int i=0;i<4;i++) a+=lum(textureLod(uPelle,u+e*(vec2(i&1,i>>1)*2.-1.),1.).rgb); return min(0.,a*.25-lum(textureLod(uPelle,u,3.).rgb)*.96); }
 void main(){ ${k==='specchio'?'if(vP.y<-.004) discard;':''}
-  vec3 cam=uCP; if(uMir>.5) cam.y=-cam.y; vec3 n=normalize(vN),v=normalize(cam-vP); float k=dot(n,v); if(k<0.) n=normalize(n-1.02*k*v);
+  vec3 cam=uCP; if(uMir>.5) cam.y=-cam.y; vec3 n=normalize(vN),v=normalize(cam-vP); float k=dot(n,v), ferro=step(.75,vU.x)*step(.5,vU.y); if(k<0.) n=ferro>.5?-n:normalize(n-1.02*k*v); // una faccia piana vista da dietro si gira, una pelle morbida si piega appena
   // le linee tra i muscoli diventano solchi veri, più una grana finissima
   float s0=solco(vU), gr=${n('vn(vU*vec2(950.,900.))*.6+vn(vU*vec2(2100.,1900.))*.4','0.')};
   vec2 e=vec2(1.6/2048.,1.6/1024.),Ux=dFdx(vU),Uy=dFdy(vU); if(dot(Ux,Ux)+dot(Uy,Uy)>1e-3){ Ux=vec2(0.); Uy=vec2(0.); s0=0.; }
@@ -70,7 +70,7 @@ void main(){ ${k==='specchio'?'if(vP.y<-.004) discard;':''}
   vec3 g=sign(det)*(hx*r1+hy*r2); vec3 nb=normalize(abs(det)*n-g*.85); if(dot(nb,v)<.02) nb=n; 
   vec3 t=texture(uPelle,vU).rgb*vC; t=mix(t,textureLod(uPelle,vU,3.).rgb*vC,.6); vec3 al=pow(t,vec3(2.2)); float rosso=smoothstep(.04,.20,al.r-al.b);
   float mac=vn(vU*38.)*.6+vn(vU*90.)*.4; al*=.93+.14*mac; al=mix(al*1.12,al*.86,rosso);
-  float ru=mix(.41,.39,rosso)+.10*(mac-.5)-s0*.8; float ferro=step(.75,vU.x)*step(.5,vU.y); if(ferro>.5){ ru=.55; al*=.88; } float rnd=ign(gl_FragCoord.xy);
+  float ru=mix(.41,.39,rosso)+.10*(mac-.5)-s0*.8; if(ferro>.5){ ru=.55; al*=.88; } float rnd=ign(gl_FragCoord.xy);
   float ao=uMir>.5?mix(.55,1.,smoothstep(0.,.25,vP.y)):texture(uAO,gl_FragCoord.xy/uRis).r; ao*=1.+s0*1.6;
   float o0=pcss(uO0,uS0,uL0,vP+n*.012,.014,.16,rnd), o1=pcss(uO1,uS1,uL1,vP+n*.014,.016,.40,fract(rnd+.5));
   float nl=dot(nb,uKl), nt=dot(nb,uTl), nr=dot(nb,uRl);

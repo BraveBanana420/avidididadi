@@ -77,15 +77,18 @@ def dati3d(nome, dove=QUI, istanti=None):
     tr = iv.reshape(-1, 3); tp = ip.reshape(-1, 3); buoni = (tp[:, 0] != tp[:, 1]) & (tp[:, 1] != tp[:, 2]) & (tp[:, 0] != tp[:, 2]); tr = tr[buoni]
     # movimento = somma di poche deformazioni (SVD), abbastanza da restare sotto il millimetro
     p = pos.reshape(-1, n, 3).transpose(0, 2, 1).reshape(-1, n)/8000.0
-    U, S, W = np.linalg.svd(p, full_matrices=False); passo = PRECISIONE*np.sqrt(n)
-    for m in range(4, n+1):
-        c = np.round(U[:, :m]*S[:m]/passo); err = np.abs(c*passo @ W[:m] - p).max()
-        if err < .0008: break
+    if istanti:   # per i video: tutti i fotogrammi cosi' come sono, senza comprimere
+        m, passo, W = n, .0001, np.eye(n, dtype=np.float32); c = np.round(p/passo); err = passo/2
+    else:
+        U, S, W = np.linalg.svd(p, full_matrices=False); passo = PRECISIONE*np.sqrt(n)
+        for m in range(4, n+1):
+            c = np.round(U[:, :m]*S[:m]/passo); err = np.abs(c*passo @ W[:m] - p).max()
+            if err < .0008: break
     d = np.diff(c.reshape(-1, 3, m), axis=0, prepend=0).transpose(2, 1, 0); assert np.abs(d).max() < 32768
     d = np.ascontiguousarray(d.astype('<i2')).view(np.uint8).reshape(-1, 2)
     corpo = [W[:m].astype('<f4').tobytes(), d[:, 0].tobytes(), d[:, 1].tobytes(), ver[:, 0].astype('<u2').tobytes(), ver[:, 1:3].astype('<u2').tobytes(), ver[:, 3:].astype(np.uint8).tobytes(), tr.astype('<u2').tobytes()]
     capo = json.dumps(dict(durata=durata, zoom=zoom, yaw=yaw, altezza=alt, centro=[cx, cy, cz], istanti=n, modi=m, passo=float(passo), errore_mm=round(float(err)*1000, 2), punti=len(pos), vertici=len(ver), triangoli=len(tr))).encode()
-    return scrivi_js(pathlib.Path('3d')/'dati'/f'{nome}.js', nome, gzip.compress(len(capo:=capo + b' '*(-len(capo) % 4)).to_bytes(4, 'little') + capo + b''.join(corpo), 9, mtime=0), '', dove)
+    return scrivi_js(pathlib.Path('3d')/'dati'/f'{nome}.js', nome, gzip.compress(len(capo:=capo + b' '*(-len(capo) % 4)).to_bytes(4, 'little') + capo + b''.join(corpo), 1 if istanti else 9, mtime=0), '', dove)
 
 def pelle3d(nome, st, dove=QUI):
     k = LATO_PELLE*2; im = Image.frombytes('RGB', (k*4, k*2), esporta(nome, 'atlante', st, lato=k)).resize((k*2, k), Image.LANCZOS)
