@@ -5,8 +5,11 @@ uso: python3 genera.py [--stile STILE] [nome ...]     senza nomi: tutti gli eser
      python3 genera.py --verifica [nome ...]           controlla collisioni, pavimento e scatti
 stili: anatomico (pelle color carne, predefinito), manichino (pelle grigia), muscoli (mappa con i muscoli che lavorano in rosso), lowpoly, tutti
 per ogni esercizio escono: webp/nome_stile.webp (inquadratura fissa) e i dati per la vista 3D da girare a mano (3d/dati, 3d/pelle).
---senza-3d li salta; --giro aggiunge nome_stile_giro.webp, con la camera che gira da sola di 360 gradi"""
-import base64, gzip, io, json, os, re, subprocess, sys, pathlib
+I video, tranne lowpoly, si disegnano con il visore 3D (3d/avatar3d.js) dentro Chromium: luci da studio, ombre morbide, riflesso sul pavimento.
+--senza-3d salta i dati della vista 3D; --giro aggiunge nome_stile_giro.webp, con la camera che gira da sola di 360 gradi"""
+import base64, gzip, io, json, os, queue, re, shutil, subprocess, sys, pathlib, tempfile, threading
+from functools import partial
+from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 import numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
@@ -39,9 +42,9 @@ def disegna(nome, st, l=L, a=A, fps=FPS, giro=False):
     k = l*a*3
     return [Image.frombytes('RGB', (l, a), b[i:i+k]) for i in range(0, len(b), k)]
 
-def animazione(x):
+def animazione(x, fr=None):
     nome, st, giro = x
-    fr = [f.resize(WEBP, Image.LANCZOS) for f in disegna(nome, st, giro=giro)]
+    if fr is None: fr = [f.resize(WEBP, Image.LANCZOS) for f in disegna(nome, st, giro=giro)]
     f = QUI/'webp'/f"{nome}_{st}{'_giro' if giro else ''}.webp"
     fr[0].save(f, save_all=True, append_images=fr[1:], duration=round(1000/FPS), loop=0, quality=GIRO_QUALITA if giro else QUALITA, method=4)
     return f'{f.name}: {len(fr)} fotogrammi, {f.stat().st_size//1024} KB'
@@ -52,15 +55,16 @@ def esporta(nome, cosa, st='manichino', istanti=1, lato=8):
     return subprocess.run([QUI/'figura', QUI/'esercizi'/f'{nome}.txt', '8', str(lato), '25', '-1', st], check=True, stdout=subprocess.PIPE,
                           stderr=subprocess.DEVNULL, env={**os.environ, 'ESPORTA': cosa, 'ISTANTI': str(istanti)}).stdout
 
-def scrivi_js(f, chiave, dati, tipo):
+def scrivi_js(f, chiave, dati, tipo, dove=QUI):
+    f = dove/f
     f.parent.mkdir(parents=True, exist_ok=True)
     f.write_text(f'(window.AVATAR3D=window.AVATAR3D||{{}})["{chiave}"]="{tipo}{base64.b64encode(dati).decode()}";\n')
-    return f'{f.relative_to(QUI)}: {f.stat().st_size//1024} KB'
+    return f'{f.relative_to(dove)}: {f.stat().st_size//1024} KB'
 
-def dati3d(nome):
+def dati3d(nome, dove=QUI, istanti=None):
     durata, zoom, yaw, alt, cx, cy, cz = map(float, esporta(nome, 'dati').split())
     veloce = re.search(r'^elastico 0\s*$', (QUI/'esercizi'/f'{nome}.txt').read_text(), re.M)   # salti e scambi: serve ogni fotogramma
-    n = max(8, round(durata*(FPS if veloce else ISTANTI_AL_SECONDO))); b = esporta(nome, 'geometria', istanti=n)
+    n = istanti or max(8, round(durata*(FPS if veloce else ISTANTI_AL_SECONDO))); b = esporta(nome, 'geometria', istanti=n)
     nt = int(np.frombuffer(b[4:8], np.int32)[0]); o = 8 + nt*36
     testa = np.frombuffer(b[8:o], np.float32).reshape(nt, 9)
     uv = testa[:, :6].reshape(-1, 2); col = np.repeat(np.clip(testa[:, 6:], 0, 1)**(1/2.2), 3, 0)
@@ -81,26 +85,95 @@ def dati3d(nome):
     d = np.ascontiguousarray(d.astype('<i2')).view(np.uint8).reshape(-1, 2)
     corpo = [W[:m].astype('<f4').tobytes(), d[:, 0].tobytes(), d[:, 1].tobytes(), ver[:, 0].astype('<u2').tobytes(), ver[:, 1:3].astype('<u2').tobytes(), ver[:, 3:].astype(np.uint8).tobytes(), tr.astype('<u2').tobytes()]
     capo = json.dumps(dict(durata=durata, zoom=zoom, yaw=yaw, altezza=alt, centro=[cx, cy, cz], istanti=n, modi=m, passo=float(passo), errore_mm=round(float(err)*1000, 2), punti=len(pos), vertici=len(ver), triangoli=len(tr))).encode()
-    return scrivi_js(QUI/'3d'/'dati'/f'{nome}.js', nome, gzip.compress(len(capo:=capo + b' '*(-len(capo) % 4)).to_bytes(4, 'little') + capo + b''.join(corpo), 9, mtime=0), '')
+    return scrivi_js(pathlib.Path('3d')/'dati'/f'{nome}.js', nome, gzip.compress(len(capo:=capo + b' '*(-len(capo) % 4)).to_bytes(4, 'little') + capo + b''.join(corpo), 9, mtime=0), '', dove)
 
-def pelle3d(nome, st):
+def pelle3d(nome, st, dove=QUI):
     k = LATO_PELLE*2; im = Image.frombytes('RGB', (k*4, k*2), esporta(nome, 'atlante', st, lato=k)).resize((k*2, k), Image.LANCZOS)
     f = io.BytesIO(); im.quantize(64, dither=0).save(f, 'PNG', optimize=True)
     n = f'{nome}_muscoli' if st == 'muscoli' else st
-    return scrivi_js(QUI/'3d'/'pelle'/f'{n}.js', 'pelle_'+n, f.getvalue(), 'data:image/png;base64,')
+    return scrivi_js(pathlib.Path('3d')/'pelle'/f'{n}.js', 'pelle_'+n, f.getvalue(), 'data:image/png;base64,', dove)
+
+# ---------- video: li disegna il visore 3D dentro Chromium, un fotogramma alla volta, con la qualita' "foto"
+PAGINA = """<!DOCTYPE html><meta charset=utf-8><canvas id=c></canvas><script src="avatar3d.js"></script><script>
+(async()=>{ const manda=(u,b)=>fetch(u,{method:'POST',body:b}); for(;;){ const l=await (await fetch('/lavoro')).json(); if(!l) break;
+  try{ const c=document.createElement('canvas'); c.style.cssText=`display:block;width:${l.l}px;height:${l.a}px`; document.getElementById('c').replaceWith(c); c.id='c';
+    const v=await apriAvatar3D(c,{nome:l.nome,stile:l.stile,base:l.base,foto:true}); for(const i of l.quali) await manda(`/f/${l.id}`,v.fotogramma(v.durata*i/l.n)); v.chiudi(); await manda(`/fine/${l.id}`,''); }
+  catch(e){ await manda(`/errore/${l.id}`,String(e.stack||e)); } } })()</script>"""
+
+def chromium():
+    for c in (os.environ.get('CHROMIUM'), '/opt/pw-browsers/chromium', 'chromium', 'chromium-browser', 'google-chrome'):
+        if c and shutil.which(c): return shutil.which(c)
+    sys.exit('serve Chromium o Chrome: metti il percorso nella variabile CHROMIUM')
+
+def fotografa(lavori, finito, misura=WEBP):
+    """lavori: [(nome, stile)] oppure [(nome, stile, quanti fotogrammi)]. Chiama finito(nome, stile, immagini) in un altro filo."""
+    errori, coda, aperti, posto = [], queue.Queue(), {}, threading.Semaphore((os.cpu_count() or 2) + 3)
+    with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp, ThreadPoolExecutor(2) as pool:
+        tmp = pathlib.Path(tmp); fatti = []; fermi = []
+        def prepara():
+            for i, (nome, st, *quanti) in enumerate(lavori):
+                posto.acquire()   # pochi esercizi alla volta in memoria
+                try:
+                    n = round(float(esporta(nome, 'dati').split()[0])*FPS); dove = tmp/str(i)
+                    dati3d(nome, dove, n); pelle3d(nome, st, dove)
+                    q = [k*n//quanti[0] for k in range(quanti[0])] if quanti else list(range(n))
+                    aperti[str(i)] = (nome, st, [], dove); coda.put(dict(id=str(i), nome=nome, stile=st, base=f'/{i}/3d/', n=n, quali=q, l=misura[0], a=misura[1]))
+                except Exception as e: errori.append(f'{nome}: {e}'); posto.release()
+            coda.put(None)
+        def chiudi(i):
+            nome, st, fr, dove = aperti.pop(i)
+            try: finito(nome, st, [Image.frombuffer('RGBA', misura, b).transpose(Image.FLIP_TOP_BOTTOM).convert('RGB') for b in fr])
+            except Exception as e: errori.append(f'{nome}: {e}')
+            finally: shutil.rmtree(dove); posto.release()
+        class Risposte(SimpleHTTPRequestHandler):
+            def log_message(self, *a): pass
+            def rispondi(self, b=b'', tipo='text/html'):
+                self.send_response(200); self.send_header('Content-Type', tipo); self.send_header('Content-Length', str(len(b))); self.end_headers(); self.wfile.write(b)
+            def do_GET(self):
+                if self.path == '/': return self.rispondi(PAGINA.encode())
+                if self.path == '/lavoro':
+                    l = coda.get(); self.rispondi(json.dumps(l).encode(), 'application/json')
+                    if l is None:   # finito: lo devono sapere anche gli altri
+                        coda.put(None); fermi.append(1)
+                        if len(fermi) == len(browser): threading.Thread(target=server.shutdown).start()
+                    return
+                if self.path == '/avatar3d.js': return self.rispondi((QUI/'3d'/'avatar3d.js').read_bytes(), 'text/javascript')
+                return super().do_GET()
+            def do_POST(self):
+                b = self.rfile.read(int(self.headers['Content-Length'])); _, cosa, i = self.path.split('/')
+                if cosa == 'f': aperti[i][2].append(b)
+                elif cosa == 'fine': fatti.append(pool.submit(chiudi, i))
+                else: errori.append(f'{aperti.pop(i)[0]}: {b.decode()}'); posto.release()
+                self.rispondi()
+        server = ThreadingHTTPServer(('127.0.0.1', 0), partial(Risposte, directory=str(tmp)))
+        threading.Thread(target=prepara, daemon=True).start()
+        # senza scheda grafica ogni Chromium usa un solo processore: se ne apre uno per ciascuno
+        browser = [None]*min(len(lavori), os.cpu_count() or 2)
+        for i in range(len(browser)):
+            browser[i] = subprocess.Popen([chromium(), '--headless', '--no-sandbox', '--no-proxy-server', '--ignore-gpu-blocklist', '--enable-unsafe-swiftshader', *os.environ.get('CHROMIUM_OPZIONI', '--use-angle=swiftshader').split(),
+                                           '--remote-debugging-port=0', f'--user-data-dir={tmp}/profilo{i}', f'http://127.0.0.1:{server.server_port}/'], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        try: server.serve_forever()
+        finally:
+            for b in browser: b.terminate()
+            for b in browser: b.wait()
+        for f in fatti: f.result()
+    if errori: sys.exit('ERRORI:\n' + '\n'.join(errori))
 
 if arg[:1] == ['--prova']:
     nome = arg[1]
-    fr = disegna(nome, stili[0], 480, 240)
-    foglio = Image.new('RGB', (1920, 480))
-    for i in range(8): foglio.paste(fr[i*len(fr)//8], (480*(i % 4), 240*(i//4)))
-    foglio.save(QUI/f'prova_{nome}.png'); print(f'prova_{nome}.png')
+    def foglio(nome, st, fr):
+        im = Image.new('RGB', (1920, 480))
+        for i in range(8): im.paste(fr[i*len(fr)//8], (480*(i % 4), 240*(i//4)))
+        im.save(QUI/f'prova_{nome}.png'); print(f'prova_{nome}.png')
+    if stili[0] == 'lowpoly': foglio(nome, stili[0], disegna(nome, stili[0], 480, 240))
+    else: fotografa([(nome, stili[0], 8)], foglio, (480, 240))
 elif arg[:1] == ['--verifica']:
     for n in elenco(arg[1:]):
         print(n, flush=True); subprocess.run([QUI/'figura', QUI/'esercizi'/f'{n}.txt', 'verifica'])
 else:
-    with ThreadPoolExecutor(os.cpu_count() or 2) as ex:
-        for r in ex.map(animazione, [(n, s, g) for n in elenco(arg) for s in stili for g in giri]): print(r, flush=True)
+    fotografa([(n, s) for n in elenco(arg) for s in stili if s != 'lowpoly'], lambda n, s, fr: print(animazione((n, s, False), fr), flush=True))
+    with ThreadPoolExecutor(os.cpu_count() or 2) as ex:   # il giro della camera e lo stile lowpoly restano al disegno classico
+        for r in ex.map(animazione, [(n, s, g) for n in elenco(arg) for s in stili for g in giri if g or s == 'lowpoly']): print(r, flush=True)
     if tre_d:
         # niente 3D con attrezzi e macchine: li' la posizione e' obbligata e girarla non serve
         testo = {n: (QUI/'esercizi'/f'{n}.txt').read_text() for n in elenco(arg)}

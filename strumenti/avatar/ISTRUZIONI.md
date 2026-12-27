@@ -6,7 +6,7 @@ Figura 3D con i colori dell'avatar di Avidididadi, disegnata in più stili. Ogni
 Copia questa cartella in `strumenti/avatar/`. Le WebP finiscono in `webp/` e la vista 3D in `3d/`: da lì vanno copiate negli asset dell'app. `figura` (il programma compilato) e i file `prova_*.png` non vanno nel commit.
 
 ## cosa serve
-Linux, macOS o WSL con `gcc`, Python 3, Pillow e numpy (`pip install pillow numpy`).
+Linux, macOS o WSL con `gcc`, Python 3, Pillow e numpy (`pip install pillow numpy`), e Chromium o Chrome: i video li disegna il visore 3D (`3d/avatar3d.js`) aperto di nascosto nel browser. Se non lo trova, metti il percorso nella variabile `CHROMIUM`. Senza scheda grafica servono circa 2 secondi a fotogramma per processore; con una scheda grafica prova `CHROMIUM_OPZIONI=--use-angle=default`.
 
     python3 genera.py                  # tutti gli esercizi
     python3 genera.py squat            # solo uno
@@ -14,7 +14,7 @@ Linux, macOS o WSL con `gcc`, Python 3, Pillow e numpy (`pip install pillow nump
     python3 genera.py --prova squat    # foglio PNG con 8 fotogrammi, veloce
     python3 genera.py --verifica       # controlla le collisioni di tutti gli esercizi
 
-Formato: 1440x720 (2:1, disegnate a 1728x864 e ridotte), 25 fotogrammi al secondo. Dimensioni e qualità si cambiano in cima a `genera.py`.
+Formato: 1440x720 (2:1, quattro campioni per punto), 25 fotogrammi al secondo. Dimensioni e qualità si cambiano in cima a `genera.py`.
 
 ## metodo per un esercizio nuovo (per Claude Code)
 1. Copia in `esercizi/` il file più simile e cambia nome.
@@ -92,7 +92,8 @@ Pose: `tempo 1.3` apre una posa. `tempo 0.85 scatto` rende esplosivo il moviment
 - La distanza massima tra bacino e caviglia è 0.88: oltre, il piede si stacca da dove dovrebbe stare.
 
 ## gli stili, stesso scheletro
-- Tutti gli stili tranne `lowpoly` hanno luce morbida: ogni punto del corpo è sfumato secondo la sua inclinazione, come una superficie liscia, con ombre proprie e un leggero riflesso. I rilievi di petto, addominali e schiena sono nella funzione del busto (`gau(...)`), la luce è dove si calcola `O3[o]`.
+- Video e vista 3D hanno le stesse luci da studio, scritte in `3d/avatar3d.js`: ombre che si allargano lontano dal corpo, zone scure dove le parti si toccano, riflesso sul pavimento, solchi tra i muscoli. I video usano la qualità `foto`; dal vivo i campioni sono meno e, se il telefono rallenta, la qualità scende da sola (`LIVELLI`). Una modifica alle luci vale per tutti e due: poi vanno rigenerati i video.
+- `figura.c` dà le forme e i movimenti. Il suo disegno serve ormai solo per `lowpoly` e `--giro`: ogni punto del corpo è sfumato secondo la sua inclinazione, come una superficie liscia, con ombre proprie e un leggero riflesso. I rilievi di petto, addominali e schiena sono nella funzione del busto (`gau(...)`), la luce è dove si calcola `O3[o]`.
 - `anatomico`: corpo liscio con i muscoli separati da linee sottili, vestito di nero e rosso, pelle color carne e capelli.
 - `manichino`: come sopra, ma con la pelle grigia e la testa senza capelli.
 - `muscoli`: mappa muscolare grigia. In rosso i muscoli principali dell'esercizio, in rosso scuro quelli secondari.
@@ -158,7 +159,7 @@ Nell'app Flutter:
 
        final c = WebViewController()
          ..setJavaScriptMode(JavaScriptMode.unrestricted)
-         ..setBackgroundColor(const Color(0xFFE8E8EB))
+         ..setBackgroundColor(const Color(0xFFDBDCDF))
          ..addJavaScriptChannel('Avatar', onMessageReceived: (m) {
            if (m.message == 'pronto') setState(() => pronto = true);   // ora copri la WebP
            if (m.message.startsWith('errore')) chiudi();               // resta la WebP
