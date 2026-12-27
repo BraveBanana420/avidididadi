@@ -1019,8 +1019,9 @@ class AppLocalizationsEn extends AppLocalizations {
       'Easy running alternated with walking';
 
   @override
-  String get dopo2MinutiCorsa =>
-      'After 2 minutes of running walk for 1 minute. If you\'re out of breath, walk more: that\'s perfectly fine, it\'s how everyone starts.';
+  String dopoMinutiCorsa(Object p0) {
+    return 'After $p0 minutes of running walk for 1 minute. If you\'re out of breath, walk more: that\'s perfectly fine, it\'s how everyone starts.';
+  }
 
   @override
   String lungoMin(Object p0) {
@@ -3383,18 +3384,8 @@ class AppLocalizationsEn extends AppLocalizations {
       'The calendar is empty: extend it to know what to do every day.';
 
   @override
-  String calendarioFinitoAllungaloProssimi(Object p0) {
-    return 'The calendar ended on $p0. Extend it for the coming months.';
-  }
-
-  @override
   String traGiorni(Object p0) {
     return 'in $p0 days';
-  }
-
-  @override
-  String calendarioFinisceVuoiAllungarlo(Object p0, Object p1) {
-    return 'The calendar ends $p0 ($p1). Do you want to extend it?';
   }
 
   @override
@@ -8250,4 +8241,51 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get es110120Ppm => 'e.g. 110-120 steps/min';
+
+  @override
+  String get durataPianoSettimane => 'Weeks of plan';
+
+  @override
+  String get durataPianoAiuto =>
+      '4 weeks is about a month. At the end you choose whether to carry on from where you are or create a new plan.';
+
+  @override
+  String pianoDuraFinoA(Object p0, Object p1) {
+    return 'The plan lasts $p0 weeks, until $p1.';
+  }
+
+  @override
+  String get pianoNuovoSostituisce =>
+      'It replaces the sessions from today on. What you\'ve already done stays.';
+
+  @override
+  String get livelloPianoNuovo =>
+      'With \"Never or almost never\" you start again by alternating running and walking.';
+
+  @override
+  String pianoFinisceScegli(Object p0, Object p1) {
+    return 'Your plan ends $p0 ($p1). You can carry on from where you are, just as gradually, or create a new one.';
+  }
+
+  @override
+  String pianoFinitoScegli(Object p0) {
+    return 'Your plan ended on $p0. You can carry on from where you are, just as gradually, or create a new one.';
+  }
+
+  @override
+  String continuaAltreSettimane(Object p0) {
+    return 'Carry on: $p0 more weeks';
+  }
+
+  @override
+  String pianoContinuaFinoA(Object p0) {
+    return 'Done: the plan carries on until $p0.';
+  }
+
+  @override
+  String get creaPianoNuovo => 'New plan';
+
+  @override
+  String get pianoNuovoSpiega =>
+      'Answer the questions again: sports, days, length and level.';
 }

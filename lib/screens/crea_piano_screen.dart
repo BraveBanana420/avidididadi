@@ -9,6 +9,7 @@ import '../models.dart';
 import '../obiettivo.dart';
 import '../widgets.dart';
 import 'attrezzatura_screen.dart';
+import 'benvenuto_screen.dart';
 import 'calendar_screen.dart';
 import 'week_screen.dart';
 import '../l10n/lingua.dart';
@@ -473,6 +474,20 @@ class _CreaPianoScreenState extends State<CreaPianoScreen> {
                       ? l10n.aggiornaSedute
                       : l10n.prepara(scelti.join(', ').toLowerCase()),
                   style: const TextStyle(fontSize: 16),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.restart_alt_rounded),
+                title: Text(l10n.creaPianoNuovo),
+                subtitle: Text(l10n.pianoNuovoSpiega),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => Navigator.of(context).pushReplacement(
+                  MaterialPageRoute<void>(
+                    builder: (_) => BenvenutoScreen(state: state, nuovo: true),
+                  ),
                 ),
               ),
             ),

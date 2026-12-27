@@ -56,9 +56,9 @@ const testiSalvati = <(String, String, String)>[
   ),
   ('Corsa veloce', 'Fast running', 'Γρήγορο τρέξιμο'),
   (
-    'Dopo 2 minuti di corsa cammina 1 minuto. Se ti manca il fiato, cammina di più: va benissimo, è così che si comincia.',
-    'After 2 minutes of running walk for 1 minute. If you\'re out of breath, walk more: that\'s perfectly fine, it\'s how everyone starts.',
-    'Μετά από 2 λεπτά τρέξιμο, περπάτα για 1 λεπτό. Αν λαχανιάζεις, περπάτα περισσότερο: είναι απολύτως φυσιολογικό, έτσι ξεκινούν όλοι.',
+    'Dopo {p0} minuti di corsa cammina 1 minuto. Se ti manca il fiato, cammina di più: va benissimo, è così che si comincia.',
+    'After {p0} minutes of running walk for 1 minute. If you\'re out of breath, walk more: that\'s perfectly fine, it\'s how everyone starts.',
+    'Μετά από {p0} λεπτά τρέξιμο, περπάτα για 1 λεπτό. Αν λαχανιάζεις, περπάτα περισσότερο: είναι απολύτως φυσιολογικό, έτσι ξεκινούν όλοι.',
   ),
   (
     'Dorso doppio, gambe rana',

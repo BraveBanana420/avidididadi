@@ -159,7 +159,7 @@ void main() {
       }
       expect(_settimana(p, 'Corsa', 2).first.$2, 30);
       expect(_settimana(p, 'Corsa', 3).first.$2, 25); // la leggera è la quarta
-      expect(_settimana(p, 'Corsa', 4)[1].$1, 'Fartlek');
+      expect(_settimana(p, 'Corsa', 4)[1].$1, 'Lento');
     });
 
     test('la prima settimana incompleta non accorcia le successive', () {

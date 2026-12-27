@@ -39,6 +39,11 @@ double carico(Sessione s, Zone z, {int? rpe}) =>
 DateTime lunediDi(DateTime d) =>
     DateTime(d.year, d.month, d.day - (d.weekday - 1));
 
+/// Settimane tra due lunedì. Arrotonda, perché con il cambio dell'ora un
+/// giorno dura 23 o 25 ore e i giorni interi sarebbero uno in meno.
+int settimaneTra(DateTime a, DateTime b) =>
+    (b.difference(a).inHours / 168).round();
+
 /// Carico per giorno, sommando le sessioni.
 Map<DateTime, double> caricoPerGiorno(
   List<Sessione> sessioni,

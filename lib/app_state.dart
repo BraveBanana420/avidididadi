@@ -306,7 +306,13 @@ class AppState extends ChangeNotifier {
       await Storage.readTabella('schede_esercizi.csv'),
     );
     await _caricaBrick();
-    profilo = Profilo.da(await Storage.readTabella('profilo.csv'));
+    final tabProfilo = await Storage.readTabella('profilo.csv');
+    profilo = Profilo.da(tabProfilo);
+    if (tabProfilo != null &&
+        !tabProfilo.righe.any((r) => tabProfilo.v(r, 'chiave') == 'da_zero')) {
+      profilo.daZero = daZeroDaiVecchi(profilo, soloData(DateTime.now()));
+      await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
+    }
     // FTP e passo scritti con una versione senza le date: valgono come
     // confermati adesso, altrimenti l'app proporrebbe subito un altro test.
     if (datePerSoglieVecchie(profilo, soloData(DateTime.now()))) {
@@ -407,7 +413,8 @@ class AppState extends ChangeNotifier {
       piano,
       slot,
       oggi,
-      u != null && u.isAfter(minimo) ? u : minimo,
+      // Fino alla fine del piano, che così finisce insieme per tutti.
+      u == null || pianoInScadenza ? minimo : u,
     );
     await Storage.writePiano(piano);
     // La settimana tipo è facoltativa: non nasce da sola per un solo sport.
@@ -544,10 +551,44 @@ class AppState extends ChangeNotifier {
   }
 
   /// Sostituisce le sessioni dalla data [inizio] in poi; le precedenti restano.
-  Future<void> genera(DateTime inizio, int mesi) async {
+  Future<void> genera(DateTime inizio, int mesi) {
     final ini = soloData(inizio);
+    profilo.pianoSettimane = mesi * 4;
+    return _generaFino(ini, DateTime(ini.year, ini.month + mesi, ini.day));
+  }
+
+  /// Il piano da [inizio] per [settimane] settimane intere: finisce di
+  /// domenica, dopo la settimana leggera.
+  Future<void> _generaSettimane(DateTime inizio, int settimane) {
+    profilo.pianoSettimane = settimane;
+    return _generaFino(inizio, finePiano(inizio, settimane));
+  }
+
+  /// Al termine del piano: altrettante settimane, partendo da dove si è
+  /// arrivati. Dopo una pausa si riprende da lì, non da dove si sarebbe
+  /// adesso. Restituisce l'ultimo giorno.
+  Future<DateTime> continuaPiano() async {
+    final oggi = soloData(DateTime.now());
+    final ultimo = ultimoGiornoPiano;
+    final da = ultimo == null || ultimo.isBefore(oggi)
+        ? oggi
+        : DateTime(ultimo.year, ultimo.month, ultimo.day + 1);
+    if (ultimo != null) {
+      DateTime? dopo(DateTime? inizio) =>
+          inizio == null ? null : inizioDopoPausa(inizio, ultimo, da);
+      profilo
+        ..inizioEndurance = dopo(profilo.inizioEndurance)
+        ..inizioForza = dopo(profilo.inizioForza);
+    }
+    await _generaSettimane(da, profilo.pianoSettimane);
+    final fine = finePiano(da, profilo.pianoSettimane);
+    return DateTime(fine.year, fine.month, fine.day - 1);
+  }
+
+  Future<void> _generaFino(DateTime ini, DateTime fine) async {
+    await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
     final passate = piano.where((r) => r.data.isBefore(ini));
-    piano = [...passate, ...generaPiano(settimana, ini, mesi)];
+    piano = [...passate, ...generaPianoFino(settimana, ini, fine)];
     await Storage.writePiano(piano);
     _ricombina(); // il tipo delle corse svolte può venire dal piano
     await _aggiornaForza();
@@ -942,10 +983,11 @@ class AppState extends ChangeNotifier {
     await salvaProfilo();
   }
 
-  /// Configurazione guidata: settimana tipo, piano di 3 mesi e sedute pronte
-  /// per gli sport scelti. Restituisce quante sedute ci sono da oggi.
+  /// Configurazione guidata: settimana tipo, piano di [settimane] settimane e
+  /// sedute pronte per gli sport scelti. Restituisce quante sedute ci sono da oggi.
   /// Con [daOggi] ("Inizia oggi") i giorni sono dal lunedì al venerdì e la
-  /// prima seduta è anticipata a oggi.
+  /// prima seduta è anticipata a oggi. Con [nuovo] (piano nuovo al posto di
+  /// quello di prima) la progressione riparte e le preferenze restano.
   Future<int> configuraDaZero({
     required String nome,
     required List<String> sport,
@@ -954,15 +996,25 @@ class AppState extends ChangeNotifier {
     required String livello,
     bool daOggi = false,
     bool avanzata = false,
+    int settimane = settimanePianoPredefinite,
+    bool nuovo = false,
   }) async {
     final oggi = soloData(DateTime.now());
     if (nome.trim().isNotEmpty) profilo.nome = nome.trim();
     profilo.benvenuto = true;
     profilo.attivita = sport.toSet();
-    // "Inizia oggi": sedute tutte uguali, senza quella lunga che cresce.
-    profilo.senzaLungo = daOggi;
-    // Chi comincia vede l'app semplice; con un orologio, tutto.
-    profilo.avanzata = avanzata ? 'si' : 'no';
+    profilo.daZero = livello == 'principiante';
+    if (nuovo) {
+      profilo
+        ..inizioEndurance = null
+        ..inizioForza = null
+        ..regolazioneEndurance = {};
+    } else {
+      // "Inizia oggi": sedute tutte uguali, senza quella lunga che cresce.
+      profilo.senzaLungo = daOggi;
+      // Chi comincia vede l'app semplice; con un orologio, tutto.
+      profilo.avanzata = avanzata ? 'si' : 'no';
+    }
     await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
     settimana = settimanaDa(
       sport: sport,
@@ -971,14 +1023,18 @@ class AppState extends ChangeNotifier {
       feriali: daOggi,
     );
     await Storage.writeSettimana(settimana);
-    await genera(oggi, 3);
+    await _generaSettimane(oggi, settimane);
     if (daOggi) {
       piano = conPrimaSedutaOggi(piano, oggi);
       await Storage.writePiano(piano);
     }
     if (sport.contains('Forza')) {
-      await creaPianoForza('generale', livello);
+      await creaPianoForza(
+        profilo.obiettivo.isEmpty ? 'generale' : profilo.obiettivo,
+        livello,
+      );
     } else {
+      if (profilo.obiettivo.isNotEmpty) await disattivaForza();
       // Il livello conta anche senza forza: chi parte da zero comincia
       // alternando corsa e camminata.
       profilo.livello = livello;
@@ -1174,7 +1230,7 @@ class AppState extends ChangeNotifier {
             esiti: esitiEndurance,
             regolazione: profilo.regolazioneEndurance,
             progressione: profilo.progressione,
-            principiante: profilo.livello == 'principiante',
+            principiante: profilo.daZero,
             lungo: !profilo.senzaLungo,
             ftpBici: ftpBici,
             rampaBici: usaRullo,

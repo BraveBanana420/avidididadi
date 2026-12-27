@@ -2,8 +2,19 @@ import 'models.dart';
 import 'workout_base.dart';
 
 /// Replica la settimana tipo da [inizio] per [mesi] mesi.
-List<PianoRiga> generaPiano(List<Slot> settimana, DateTime inizio, int mesi) {
-  final fine = DateTime(inizio.year, inizio.month + mesi, inizio.day);
+List<PianoRiga> generaPiano(List<Slot> settimana, DateTime inizio, int mesi) =>
+    generaPianoFino(
+      settimana,
+      inizio,
+      DateTime(inizio.year, inizio.month + mesi, inizio.day),
+    );
+
+/// Replica la settimana tipo da [inizio] a [fine], escluso.
+List<PianoRiga> generaPianoFino(
+  List<Slot> settimana,
+  DateTime inizio,
+  DateTime fine,
+) {
   final out = <PianoRiga>[];
   for (
     var d = inizio;

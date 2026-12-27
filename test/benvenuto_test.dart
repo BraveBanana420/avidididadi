@@ -100,41 +100,37 @@ void main() {
     });
   });
 
-  test(
-    'chi parte da zero: primo mese di corsa e camminata, niente qualità',
-    () {
-      final lunedi = DateTime(2026, 10, 26);
-      final piano = [
-        for (var w = 0; w < 6; w++)
-          for (final g in [0, 5])
-            PianoRiga(
-              data: lunedi.add(Duration(days: 7 * w + g)),
-              fascia: 'Mattina',
-              sport: 'Corsa',
-              durataMin: 30,
-            ),
-      ];
-      final p = generaPianoEndurance(
-        piano: piano,
-        storico: const [],
-        sport: {'Corsa'},
-        inizio: lunedi,
-        da: lunedi,
-        principiante: true,
-      );
-      String tipo(int w, int g) =>
-          p.tipi[(lunedi.add(Duration(days: 7 * w + g)), 'Corsa')]!;
-      expect([for (var w = 0; w < 4; w++) tipo(w, 0)], everyElement('Lento'));
-      expect(
-        p.passi
-            .firstWhere((x) => x.id == 'corsa_${isoData(lunedi)}')
-            .descrizione,
-        contains('camminata'),
-      );
-      // Dal secondo mese arriva la qualità, ma solo la più dolce.
-      expect(tipo(4, 0), 'Fartlek');
-    },
-  );
+  test('chi parte da zero: corsa e camminata, poi la qualità più dolce', () {
+    final lunedi = DateTime(2026, 10, 26);
+    final piano = [
+      for (var w = 0; w < 22; w++)
+        for (final g in [0, 5])
+          PianoRiga(
+            data: lunedi.add(Duration(days: 7 * w + g)),
+            fascia: 'Mattina',
+            sport: 'Corsa',
+            durataMin: 30,
+          ),
+    ];
+    final p = generaPianoEndurance(
+      piano: piano,
+      storico: const [],
+      sport: {'Corsa'},
+      inizio: lunedi,
+      da: lunedi,
+      principiante: true,
+    );
+    String tipo(int w, int g) =>
+        p.tipi[(lunedi.add(Duration(days: 7 * w + g)), 'Corsa')]!;
+    expect([for (var w = 0; w < 4; w++) tipo(w, 0)], everyElement('Lento'));
+    expect(
+      p.passi.firstWhere((x) => x.id == 'corsa_${isoData(lunedi)}').descrizione,
+      contains('camminata'),
+    );
+    expect(tipo(4, 0), 'Lento');
+    expect(tipo(16, 0), 'Allunghi');
+    expect(tipo(20, 0), 'Fartlek');
+  });
 
   test('senza seduta lunga: nessun lungo, durano tutte quanto scelto', () {
     final lunedi = DateTime(2026, 11, 16);
