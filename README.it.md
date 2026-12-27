@@ -182,9 +182,6 @@ Segnalazioni, idee e pull request sono benvenute: leggi
 [Codice di condotta](CODE_OF_CONDUCT.md). Problemi di sicurezza: vedi
 [SECURITY.md](SECURITY.md).
 
-Anche senza programmare puoi aiutare con le
-[animazioni degli esercizi](docs/animazioni/README.it.md).
-
 ## Sostieni il progetto
 
 Avidididadi è gratuita e lo resterà: una donazione non sblocca nulla, aiuta solo
