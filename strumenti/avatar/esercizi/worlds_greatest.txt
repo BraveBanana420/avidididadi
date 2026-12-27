@@ -16,7 +16,7 @@ piedi_pitch_sx 66
 piedi_yaw 2
 ginocchia_dx 0.25 0.3 1
 ginocchia_sx 0 -0.6 1
-mani_mondo_sx -0.13 0.045 0.22
+mani_mondo_sx -0.13 0.023 0.22
 palmo_sx 0 -1 0
 tempo 0
 bacino 0 0.42 -0.17

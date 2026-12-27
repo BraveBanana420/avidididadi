@@ -13,7 +13,7 @@ zoom 1.35
 pezzo mobile tubo 0 0 -0.24 0 0 0.24 0.075 blu
 pezzo mobile tubo 0 0 -0.25 0 0 0.25 0.045 nero
 pugno 0
-mani_mondo_dx 0.52 0.045 0.24
+mani_mondo_dx 0.52 0.023 0.24
 palmo_dx 0 -1 0
 gomiti_dx 0 -1 -0.3
 gomiti_sx 0.2 0.6 -1

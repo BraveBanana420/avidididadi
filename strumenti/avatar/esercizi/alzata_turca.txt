@@ -54,7 +54,7 @@ laterale 6
 schiena 6
 testa 0
 mani_mondo_dx 0.1300 1.2200 -0.1700
-mani_mondo_sx -0.3700 0.0450 -0.3400
+mani_mondo_sx -0.3700 0.023 -0.3400
 palmo_sx 0 -1 0
 piedi_sx -0.1800 0.0800 0.8400
 piedi_pitch_sx -70
@@ -67,7 +67,7 @@ laterale 16
 schiena 2
 testa 0
 mani_mondo_dx 0.1200 1.4500 -0.1200
-mani_mondo_sx -0.3800 0.0450 -0.3200
+mani_mondo_sx -0.3800 0.023 -0.3200
 palmo_sx 0 -1 0
 piedi_sx -0.2400 0.1300 0.4600
 piedi_pitch_sx 0
@@ -184,7 +184,7 @@ laterale 16
 schiena 2
 testa 0
 mani_mondo_dx 0.1200 1.4500 -0.1200
-mani_mondo_sx -0.3800 0.0450 -0.3200
+mani_mondo_sx -0.3800 0.023 -0.3200
 palmo_sx 0 -1 0
 piedi_sx -0.2400 0.1300 0.4600
 piedi_pitch_sx 0
@@ -197,7 +197,7 @@ laterale 6
 schiena 6
 testa 0
 mani_mondo_dx 0.1300 1.2200 -0.1700
-mani_mondo_sx -0.3700 0.0450 -0.3400
+mani_mondo_sx -0.3700 0.023 -0.3400
 palmo_sx 0 -1 0
 piedi_sx -0.1800 0.0800 0.8400
 piedi_pitch_sx -70

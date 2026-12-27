@@ -505,7 +505,7 @@ const avatarEsercizi = <String, AvatarEsercizio>{
 const cartellaAvatar = 'assets/avatar/';
 
 /// Lo sfondo delle animazioni del kit: chiaro con qualsiasi tema.
-const sfondoAvatar = Color(0xFFE8E8EB);
+const sfondoAvatar = Color(0xFFDBDCDF);
 
 /// Cartella delle animazioni negli asset dell'app.
 const cartellaAnimazioni = 'assets/exercises/animated/';
