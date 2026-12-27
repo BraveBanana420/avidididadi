@@ -10,7 +10,7 @@ ginocchia 0.05 1 0.25
 gomiti 1 0.1 0
 palmo 0 -1 0
 piedi_yaw 4
-mani_mondo 0.30 0.045 0.02
+mani_mondo 0.30 0.023 0.02
 tempo 0
 bacino 0 0.13 0
 bacino_pitch -90

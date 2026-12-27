@@ -8,7 +8,7 @@ camera_yaw 14
 camera_altezza 9
 camera_centro 0 0.40 0
 zoom 1.35
-mani_mondo_dx 0.52 0.045 0.24
+mani_mondo_dx 0.52 0.023 0.24
 palmo_dx 0 -1 0
 gomiti_dx 0 -1 -0.3
 gomiti_sx 0.2 0.6 -1
