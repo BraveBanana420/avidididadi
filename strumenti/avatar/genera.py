@@ -11,8 +11,8 @@ import numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 QUI = pathlib.Path(__file__).resolve().parent
-L, A, FPS, QUALITA = 960, 480, 25, 70
-WEBP = (800, 400)   # si disegna piu' grande e si riduce: bordi piu' puliti e file piu' leggeri
+L, A, FPS, QUALITA = 1728, 864, 25, 75
+WEBP = (1440, 720)   # nitide a tutta larghezza anche sugli schermi Quad HD; si disegna piu' grande e si riduce: bordi piu' puliti
 GIRO_SECONDI, GIRO_QUALITA = 8, 70   # durata indicativa del giro: si arrotonda a ripetizioni intere
 STILI = ('anatomico', 'manichino', 'muscoli', 'lowpoly')
 subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-w', '-o', QUI/'figura', QUI/'figura.c', '-lm'], check=True)
@@ -47,7 +47,7 @@ def animazione(x):
     return f'{f.name}: {len(fr)} fotogrammi, {f.stat().st_size//1024} KB'
 
 # ---------- vista 3D: i file sono .js con i dati in base64, cosi' si aprono anche da file locale (WebView) senza server
-ISTANTI_AL_SECONDO, LATO_PELLE, PRECISIONE = 12, 512, .0003
+ISTANTI_AL_SECONDO, LATO_PELLE, PRECISIONE = 12, 512, .0002
 def esporta(nome, cosa, st='manichino', istanti=1, lato=8):
     return subprocess.run([QUI/'figura', QUI/'esercizi'/f'{nome}.txt', '8', str(lato), '25', '-1', st], check=True, stdout=subprocess.PIPE,
                           stderr=subprocess.DEVNULL, env={**os.environ, 'ESPORTA': cosa, 'ISTANTI': str(istanti)}).stdout
@@ -76,7 +76,7 @@ def dati3d(nome):
     U, S, W = np.linalg.svd(p, full_matrices=False); passo = PRECISIONE*np.sqrt(n)
     for m in range(4, n+1):
         c = np.round(U[:, :m]*S[:m]/passo); err = np.abs(c*passo @ W[:m] - p).max()
-        if err < .0018: break
+        if err < .0008: break
     d = np.diff(c.reshape(-1, 3, m), axis=0, prepend=0).transpose(2, 1, 0); assert np.abs(d).max() < 32768
     d = np.ascontiguousarray(d.astype('<i2')).view(np.uint8).reshape(-1, 2)
     corpo = [W[:m].astype('<f4').tobytes(), d[:, 0].tobytes(), d[:, 1].tobytes(), ver[:, 0].astype('<u2').tobytes(), ver[:, 1:3].astype('<u2').tobytes(), ver[:, 3:].astype(np.uint8).tobytes(), tr.astype('<u2').tobytes()]
@@ -99,7 +99,7 @@ elif arg[:1] == ['--verifica']:
     for n in elenco(arg[1:]):
         print(n, flush=True); subprocess.run([QUI/'figura', QUI/'esercizi'/f'{n}.txt', 'verifica'])
 else:
-    with ThreadPoolExecutor(2) as ex:
+    with ThreadPoolExecutor(os.cpu_count() or 2) as ex:
         for r in ex.map(animazione, [(n, s, g) for n in elenco(arg) for s in stili for g in giri]): print(r, flush=True)
     if tre_d:
         # niente 3D con attrezzi e macchine: li' la posizione e' obbligata e girarla non serve

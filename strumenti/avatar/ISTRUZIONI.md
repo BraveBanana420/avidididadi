@@ -14,7 +14,7 @@ Linux, macOS o WSL con `gcc`, Python 3, Pillow e numpy (`pip install pillow nump
     python3 genera.py --prova squat    # foglio PNG con 8 fotogrammi, veloce
     python3 genera.py --verifica       # controlla le collisioni di tutti gli esercizi
 
-Formato: 800x400 (2:1, disegnate a 960x480 e ridotte), 25 fotogrammi al secondo. Dimensioni e qualità si cambiano in cima a `genera.py`.
+Formato: 1440x720 (2:1, disegnate a 1728x864 e ridotte), 25 fotogrammi al secondo. Dimensioni e qualità si cambiano in cima a `genera.py`.
 
 ## metodo per un esercizio nuovo (per Claude Code)
 1. Copia in `esercizi/` il file più simile e cambia nome.

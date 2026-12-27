@@ -87,11 +87,37 @@ static const Mu MBR[]={{.10f,90,.17f,62,.16f,0},{.12f,0,.15f,40,.05f,0},{.60f,0,
 static const An AGA[]={{-.19f,.005f,.005f,0,0},{-.15f,.063f,.063f,0,0},{-.05f,.096f,.098f,0,0},{.12f,.107f,.109f,0,0},{.34f,.104f,.108f,.002f,0},{.50f,.102f,.107f,.003f,0},{.565f,.103f,.108f,.003f,1},{.57f,.080f,.086f,.004f,1},{.68f,.073f,.080f,.004f,2},{.79f,.066f,.073f,.003f,2},{.90f,.059f,.064f,.002f,2},{1.0f,.056f,.060f,0,2},{1.10f,.052f,.054f,0,2},{1.20f,.052f,.053f,-.004f,2},{1.31f,.051f,.052f,-.005f,2},{1.44f,.048f,.048f,-.005f,2},{1.60f,.041f,.043f,-.004f,2},{1.80f,.035f,.039f,-.002f,2},{2.0f,.036f,.040f,0,2}};
 static const Mu MGA[]={{.62f,60,.20f,34,.13f,.3f},{.55f,0,.22f,26,.07f,.4f},{.83f,-42,.09f,28,.24f,.3f},{.77f,46,.10f,26,.12f,.3f},{.62f,150,.20f,32,.12f,0},{.62f,-150,.20f,32,.12f,0},{1.0f,0,.055f,26,.13f,.3f},{.92f,0,.04f,30,-.05f,0},{1.27f,-142,.14f,34,.42f,.1f},{1.23f,142,.13f,34,.34f,.1f},{1.24f,180,.10f,12,-.08f,0},{1.30f,34,.16f,24,.10f,0},{1.30f,-20,.18f,18,-.07f,0},{1.55f,115,.14f,34,.08f,0}};
 // ---------- busto, collo e testa
+// gluteo: una maglia sua che copre l'attacco dell'anca. Un volume tondo a meta' strada tra bacino e coscia, che si accorcia quando l'anca si piega;
+// da ogni direzione guarda dove finiscono bacino e coscia (da = primo triangolo utile) e si raccorda con loro, poi ai bordi rientra sotto la pelle
+static float glcoscia(float w){return .335f-.35f*ss(42,104,w)-.02f*gau(w,12);}
+static float glbacino(float w){return .262f+.062f*sinf(cl(w/84,0,1)*PI)-.035f*gau(w,10);}
+static float PIEGA=0;static float esce(V o,V d,int da,int a,float*margine){float m=0;for(int i=da;i<a;i++){Tri*t=&T[i];V e1=sub(t->p[1],t->p[0]),e2=sub(t->p[2],t->p[0]),h=cross(d,e2);float k=dot(e1,h);if(fabsf(k)<1e-12f)continue;k=1/k;V s=sub(o,t->p[0]);float u=k*dot(s,h);if(u<0||u>1)continue;V g=cross(s,e1);float w=k*dot(d,g);if(w<0||u+w>1)continue;float z=k*dot(e2,g);if(z>m&&z<.24f){m=z;float S=t->uv[0][0]+u*(t->uv[1][0]-t->uv[0][0])+w*(t->uv[2][0]-t->uv[0][0]),A=t->uv[0][1]+u*(t->uv[1][1]-t->uv[0][1])+w*(t->uv[2][1]-t->uv[0][1]),W=180-fabsf(fmodf(A+540,360)-180);*margine=t->part==P_BUSTO?fminf(glbacino(W)-S,(82-W)/260):fmaxf(.125f+.10f*PIEGA-.25f*ss(116,150,W)-S,fminf(glcoscia(W)-S,(94-W)/260));}}return m;}
+#define GLR 32
+#define GLC 48
+static void gluteo(V H,V Kn,V P,V ps,V pf,float s,int b0,int b1,int c0,int c1){V d=nrm(sub(Kn,H)),bt=nrm(cross(ps,d));float fl=1-cl(-dot(bt,pf),0,1);
+  V b=nrm(add(mul(pf,-1.15f),bt)),l0=nrm(cross(b,ps)),l=nrm(add(l0,mul(ps,(.22f-.12f*fl)*s))),x=nrm(cross(l,b));if(dot(x,ps)<0)x=mul(x,-1);
+  V o=add(H,add(mul(b,0.0480f-.011f*fl),add(mul(ps,-0.0100f*s),mul(l0,-0.0120f*(1-fl)))));float rx=0.0860f-.004f*fl,rl=0.1180f*(1-0.140f*fl),rb=0.0760f*(1+.05f*fl);const float k=0.0750f;
+  // a gamba piegata non e' una palla: il muscolo si stira in una fascia che gira l'angolo, dal bacino fin sotto la coscia
+  float pg=ss(.12f,.75f,fl);V pu=nrm(cross(pf,ps)),dn=mul(ps,-.010f*s);V c0_=add(add(H,dn),add(mul(pf,-.036f),mul(pu,.060f))),c1_=add(add(H,dn),mul(b,.050f)),c2_=add(add(H,dn),add(mul(d,.150f),mul(bt,.012f)));
+  PIEGA=pg;V FS[13];float FR[13];for(int q=0;q<13;q++){float t=q/12.f,m=1-t;FS[q]=add(add(mul(c0_,m*m),mul(c1_,2*m*t)),mul(c2_,t*t));FR[q]=.078f+.010f*sinf(PI*t)+.006f*t;}
+  static float R[GLR+1][GLC],Q[GLR+1][GLC],Y[GLR+1][GLC],N[GLR+1][GLC],Z[GLR+1][GLC];V D[GLR+1][GLC];
+  for(int j=0;j<=GLR;j++)for(int i=0;i<GLC;i++){float te=D2R*(114.f*j/GLR),f=2*PI*(i+.5f)/GLC;V u=add(mul(b,cosf(te)),mul(add(mul(x,cosf(f)),mul(l,sinf(f))),sinf(te)));D[j][i]=u;
+    float a=dot(u,x)/rx,bb=dot(u,l)/rl,c=dot(u,b)/rb,e=1/sqrtf(a*a+bb*bb+c*c);if(pg>0){float E=0;for(int q=0;q<13;q++){V w_=sub(o,FS[q]);float B=dot(w_,u),C=dot(w_,w_)-FR[q]*FR[q],D_=B*B-C;if(D_>0)E=fmaxf(E,-B+sqrtf(D_));}e=mixf(e,E,pg);}float m0=-1,m1=-1,y0=esce(o,u,b0,b1,&m0),y1=esce(o,u,c0,c1,&m1),y=fmaxf(y0,y1);float mm=y0>y1?m0:m1;if(y<=0){y=e-.03f;mm=-1;}N[j][i]=mm;float M=ss(.004f,.085f,mm)*mixf(1,1-ss(52,106,te/D2R),pg);Y[j][i]=y;float h=fmaxf(k-fabsf(e-y),0)/k;Q[j][i]=(fmaxf(e,y)+h*h*k*.25f-y)*M;R[j][i]=y+Q[j][i];}
+  // riempie la piega tra bacino e coscia: la pelle ci passa sopra tesa
+  if(pg>0){static float W_[GLR+1][GLC];memcpy(W_,Y,sizeof W_);for(int z=0;z<26;z++){for(int j=0;j<=GLR;j++)for(int i=0;i<GLC;i++){float t=0;if(!j)for(int c=0;c<GLC;c++)t+=W_[1][c]/GLC;else t=(2*W_[j][i]+W_[j-1][i]+W_[j<GLR?j+1:j][i]+W_[j][(i+1)%GLC]+W_[j][(i+GLC-1)%GLC])/6;Z[j][i]=t;}memcpy(W_,Z,sizeof Z);}
+    for(int j=0;j<=GLR;j++)for(int i=0;i<GLC;i++){float f=fmaxf(0,W_[j][i]+.004f-Y[j][i])*pg*ss(0,.06f,N[j][i])*(1-ss(80,108,114.f*j/GLR));if(f>Q[j][i]){Q[j][i]=f;R[j][i]=Y[j][i]+f;}}}
+  for(int z=0;z<10;z++)for(int m=0;m<(z<5?4:2);m++){float(*A)[GLC]=m==0?R:m==1?Q:m==2?Y:N;for(int j=0;j<=GLR;j++)for(int i=0;i<GLC;i++){float t=0;if(!j)for(int c=0;c<GLC;c++)t+=A[1][c]/GLC;else t=(2*A[j][i]+A[j-1][i]+A[j<GLR?j+1:j][i]+A[j][(i+1)%GLC]+A[j][(i+GLC-1)%GLC])/6;Z[j][i]=t;}memcpy(A,Z,sizeof Z);}
+  for(int m=0;m<2;m++){float(*A)[GLC]=m?Y:R;for(int j=0;j<5;j++){float t=0;for(int c=0;c<GLC;c++)t+=A[j][c]/GLC;for(int i=0;i<GLC;i++)A[j][i]=mixf(t,A[j][i],j/5.f);}}
+  for(int j=0;j<=GLR;j++)for(int i=0;i<GLC;i++){float f_=Q[j][i],g=mixf(Y[j][i],R[j][i],ss(.001f,.016f,f_))-.0040f*(1-ss(0,.0060f,f_))-.05f*ss(.0f,.12f,-N[j][i])-.03f*ss(GLR-4,GLR,j);V p=add(o,mul(D[j][i],g));float m=dot(sub(p,P),ps)*s,w=.018f;if(m<w){float n=m<-w?0:(m+w)*(m+w)/(4*w);p=add(p,mul(ps,s*(n-m)));}{float y=p.y,q=.010f;if(y<q)p.y=y<-q?0:(y+q)*(y+q)/(4*q);} /* da sdraiati si schiaccia sul pavimento */GP[j][i]=p;GU[j]=.05f;}
+  int t0=NT;liscia(GLR,GLC,P_GAMBA,s>0?1:-1);for(int i=t0;i<NT;i++)for(int j=0;j<3;j++){T[i].uv[j][0]=.05f;T[i].uv[j][1]=180;if(dot(T[i].vn[j],xd(sub(GP[(i-t0)/2/GLC][(i-t0)/2%GLC],o)))<0)T[i].vn[j]=mul(T[i].vn[j],-1);}}
 static const float TOR[][3]={{0,.060f,.054f},{.05f,.130f,.100f},{.14f,.167f,.122f},{.25f,.165f,.113f},{.38f,.160f,.107f},{.52f,.168f,.112f},{.66f,.183f,.126f},{.77f,.189f,.122f},{.85f,.186f,.110f},{.905f,.158f,.094f},{.945f,.096f,.074f},{1,.062f,.058f}};
 static const float TOS[][3]={{0,.055f,.050f},{.05f,.118f,.098f},{.14f,.152f,.120f},{.25f,.143f,.106f},{.38f,.133f,.098f},{.52f,.144f,.104f},{.66f,.164f,.119f},{.77f,.178f,.119f},{.86f,.184f,.108f},{.922f,.174f,.090f},{.958f,.130f,.080f},{1,.074f,.066f}};
+// pettorale: una piastra larga e piena dalla clavicola alla piega bassa, non un rigonfiamento tondo. t altezza nel busto, x gradi dal centro
+static float petto(float t,float x){float lo=.640f+.040f*ss(40,80,x),hi=.965f-.03f*ss(30,75,x);
+  float b=ss(lo,lo+.125f,t)*(1-ss(.80f,hi,t)),a=(.30f+.70f*ss(1,17,x))*(1-ss(44,84,x));return 0.145f*b*a+0.055f*gau(t-.835f,.055f)*gau(x-32,26)-0.008f*gau(t-lo-.004f,.020f)*gau(x-34,30);}
 static float ARIA=0;static void busto(V P,V pu,V ps,V pf,V Cc,V cu,V cs,V cf){int n=STILE?56:12,nc=STILE?(LEGGERO?32:44):14;V p0=sub(P,mul(pu,.075f)),p3=add(Cc,mul(cu,.105f));float L=len(sub(p3,p0));V p1=add(p0,mul(pu,L*.36f)),p2=sub(p3,mul(cu,L*.36f));
   for(int j=0;j<n;j++){float TX,TW,TZ;if(STILE){float x=j/5.f;int q=smin(10,x);float u=x-q;const float*a_=TOS[q?q-1:0],*b_=TOS[q],*c_=TOS[q+1],*d_=TOS[q+2<12?q+2:11];TX=mixf(b_[0],c_[0],u);TW=cat(a_[1],b_[1],c_[1],d_[1],u);TZ=cat(a_[2],b_[2],c_[2],d_[2],u);}else{TX=TOR[j][0];TW=TOR[j][1];TZ=TOR[j][2];}{float g=ARIA*gau(TX-.70f,.15f);TW*=1+.030f*g;TZ*=1+.075f*g;}GU[j]=TX;float t=TX,m=1-t;V p=add(add(mul(p0,m*m*m),mul(p1,3*m*m*t)),add(mul(p2,3*m*t*t),mul(p3,t*t*t)));float w=ss(.10f,.80f,t);V s=nrm(mix(ps,cs,w)),f=nrm(mix(pf,cf,w));
-    for(int i=0;i<nc;i++){float a=360.f*(i+.5f)/nc,c=cosf(a*D2R),sn=sinf(a*D2R);float k=powf(powf(fabsf(c),2.5f)+powf(fabsf(sn),2.5f),-1/2.5f);float r=1+.20f*gau(t-.72f,.075f)*gau(ang(a,0)-32,22)-.05f*gau(t-.58f,.05f)*gau(ang(a,0),50)+.07f*gau(t-.62f,.14f)*gau(ang(a,180)-55,24)+.16f*gau(t-.10f,.09f)*gau(ang(a,180)-32,24);if(STILE){float x=ang(a,0),y=ang(a,180);r+=.045f*gau(x-15,9)*(gau(t-.615f,.032f)+gau(t-.508f,.034f)+gau(t-.402f,.034f))+.03f*gau(x-12,14)*gau(t-.24f,.08f)-.035f*gau(x,5)*ss(.33f,.42f,t)*ss(.90f,.80f,t)-.03f*gau(x-36,7)*gau(t-.47f,.16f)+.022f*gau(x-34,30)*gau(t-.745f,.06f)-.024f*gau(x-34,36)*gau(t-.655f,.022f)-.05f*gau(y,8)*gau(t-.52f,.25f)+.035f*gau(y-15,9)*gau(t-.36f,.12f)+.03f*gau(y-34,16)*gau(t-.76f,.07f);}
+    for(int i=0;i<nc;i++){float a=360.f*(i+.5f)/nc,c=cosf(a*D2R),sn=sinf(a*D2R);float k=powf(powf(fabsf(c),2.5f)+powf(fabsf(sn),2.5f),-1/2.5f);float r=1+(STILE?petto(t,ang(a,0)):.20f*gau(t-.72f,.075f)*gau(ang(a,0)-32,22))-(STILE?.022f:.05f)*gau(t-.58f,.05f)*gau(ang(a,0),50)+.07f*gau(t-.62f,.14f)*gau(ang(a,180)-55,24)+.16f*gau(t-.10f,.09f)*gau(ang(a,180)-32,24);if(STILE){float x=ang(a,0),y=ang(a,180);r+=.045f*gau(x-15,9)*(gau(t-.615f,.032f)+gau(t-.508f,.034f)+gau(t-.402f,.034f))+.03f*gau(x-12,14)*gau(t-.24f,.08f)-.035f*gau(x,5)*ss(.33f,.42f,t)*ss(.90f,.80f,t)-.03f*gau(x-36,7)*gau(t-.47f,.16f)-.05f*gau(y,8)*gau(t-.52f,.25f)+.035f*gau(y-15,9)*gau(t-.36f,.12f)+.03f*gau(y-34,16)*gau(t-.76f,.07f);}
       GP[j][i]=add(p,add(mul(s,sn*k*TW*r),mul(f,c*k*TZ*r-.006f*t)));
       if(j<n-1&&!STILE){float am=360.f*(i+1)/nc,sd=smin(ang(am,90),ang(am,-90));float fr=ang(am,0);GC[j][i]=j<2?NERO:j==2?NERO2:j>9?SK:j>=8?NERO:(sd<20&&j<7?ROSSO:NERO);}}}
   if(STILE){liscia(n-1,nc,P_BUSTO,1);return;}maglia(n-1,nc,0);for(int i=0;i<nc;i++)tri(p0,GP[0][i],GP[0][(i+1)%nc],NERO);}
@@ -187,7 +213,7 @@ static void corpo(Key*k){
   if(kb)MS(add(hm,mul(kd,KBD)),.20f)BAR=mul(c,1/m);}
   if(getenv("TRACCIA")&&!REG){V hd=add(C0,mul(cu,.25f));fprintf(stderr,"T %.3f",ADESSO);V q[]={P,C0,hd,S[0],E[0],h[0],Kn[0],An_[0],BAR,Kn[1]};for(int i=0;i<10;i++)fprintf(stderr," %.4f %.4f %.4f",q[i].x,q[i].y,q[i].z);fprintf(stderr,"\n");}if(getenv("MISURE")&&!REG){fprintf(stderr,"spalla y%.3f x%.3f gomito %.3f polso %.3f | omero %.3f avambr %.3f | anca %.3f ginocchio %.3f caviglia %.3f\n",S[0].y,S[0].x,E[0].y,h[0].y,len(sub(S[0],E[0])),len(sub(E[0],h[0])),H[0].y,Kn[0].y,An_[0].y);}
   // disegno
-  JIT=.045f;JC=100;busto(P,pu,ps,pf,C0,cu,cs,cf);
+  JIT=.045f;JC=100;int bu0=NT;busto(P,pu,ps,pf,C0,cu,cs,cf);int bu1=NT;
   #define RH(q) RC(rotX(rotY(q,A1(TESTAY)),A1(TESTA)))
   V hu=RH(v(0,1,0)),hf=RH(v(0,0,1)),hs_=RH(v(1,0,0));V nk=add(C0,sub(mul(cu,.065f),mul(cf,.006f)));V hb=add(nk,add(mul(nrm(add(cu,mul(hu,.6f))),.084f),mul(hf,.010f)));V hc=add(hb,add(mul(hu,.098f),mul(hf,.012f)));
   JC=200;{int t0=NT;if(STILE){V q0=sub(nk,mul(cu,.01f)),q3=add(hb,add(mul(hu,.055f),mul(hf,.004f)));V q1=add(q0,mul(cu,.05f)),q2=sub(q3,mul(hu,.05f));int n=12,nc=24;for(int j=0;j<=n;j++){float t=(float)j/n,m=1-t;V p=add(add(mul(q0,m*m*m),mul(q1,3*m*m*t)),add(mul(q2,3*m*t*t),mul(q3,t*t*t)));V sx=nrm(mix(cs,hs_,t)),fx=nrm(mix(cf,hf,t));float r=mixf(.076f,.058f,ss(0,.60f,t))-.012f*ss(.7f,1,t);GU[j]=0;for(int i=0;i<nc;i++){float a=2*PI*(i+.5f)/nc;GP[j][i]=add(p,add(mul(sx,(r+.034f*gau(t,.24f))*sinf(a)),mul(fx,r*1.04f*cosf(a))));}}liscia(n,nc,P_COLLO,1);}else limb(nk,add(hb,mul(hu,.02f)),.068f,.058f,9,SK);}CAPS[NCAP++]=(Cap){add(hb,mul(hu,.03f)),add(hc,mul(hu,.05f)),.088f,"testa"};push();X.o=hc;X.x=hs_;X.y=hu;X.z=hf;JC=220;testa();pop();
@@ -198,7 +224,7 @@ static void corpo(Key*k){
     V lato=nrm(cross(dv,pn));JC=300+i*50;arto(S[i],E[i],h[i],mul(pol[i],-1),s,ABR,19,12,pb,(HM==MONDO&&k->v[PALMO][i][1]<-.7f)?bx:lato,.17f,MBR,12,0);JC=340+i;V sg=cross(dv,mul(pn,-1));mano(h[i],dv,mul(pn,-1),s,k->v[PUGNO][i][0]);
     PR[i]=(Xf){add(h[i],add(mul(dv,.078f),mul(pn,.026f))),nrm(cross(dv,pn)),mul(pn,-1),dv};
     V po=gp[i],dl=nrm(sub(An_[i],H[i]));V F=nrm(sub(po,mul(dl,dot(po,dl))));JC=400+i*50;
-    int t0=NT;arto(H[i],Kn[i],An_[i],F,s,AGA,19,14,pg,v(0,0,0),.15f,MGA,14,1);
+    int t0=NT;arto(H[i],Kn[i],An_[i],F,s,AGA,19,14,pg,v(0,0,0),.15f,MGA,14,1);if(STILE)gluteo(H[i],Kn[i],P,ps,pf,s,bu0,bu0+(bu1-bu0)/2,t0,t0+(NT-t0)*2/5);
     JC=500+i;piede(An_[i],pd[i],pq[i],sub(Kn[i],An_[i]));}
   if(NPZ){Xf F[NL]={{{0,0,0},{1,0,0},{0,1,0},{0,0,1}},{mul(add(PR[0].o,PR[1].o),.5f),bx,v(0,1,0),by},PR[0],PR[1]};
     {V y=nrm(sub(add(Kn[0],Kn[1]),add(An_[0],An_[1])));V x=nrm(sub(ps,mul(y,dot(ps,y))));F[4]=(Xf){mul(add(An_[0],An_[1]),.5f),x,y,cross(x,y)};V z=nrm(add(pd[0],pd[1]));y=nrm(add(pq[0],pq[1]));F[5]=(Xf){mul(add(An_[0],An_[1]),.5f),cross(y,z),y,z};}
@@ -242,7 +268,8 @@ static int regione(int part,int lato,float s,float a){a=fmodf(a+540,360)-180;flo
     return ID_(M_MANO,1);}
   case P_GAMBA:{a*=lato;x=fabsf(a);
     float w=180-x; // dietro
-    if(x>88){float gl=.27f+.05f*sinf(cl(w/92,0,1)*PI)-.07f*ss(60,92,w)-.05f*gau(w,10);if(STILE==2)gl=.175f-.36f*ss(38,96,w)-.03f*gau(w,12); // nella mappa il gluteo finisce alla sua piega
+    if(STILE==2&&s<.045f-.25f*ss(88,112,w))return ID_(GLUT,1);
+    if(x>88){float gl=.27f+.05f*sinf(cl(w/92,0,1)*PI)-.07f*ss(60,92,w)-.05f*gau(w,10);if(STILE==2)gl=glcoscia(w); // nella mappa il gluteo finisce alla sua piega
       if(s<gl)return ID_(GLUT,lato>0?1:2);}
     float lf=.86f+.055f*sinf((-a-10)*D2R*1.25f)+.02f*cosf(a*D2R*3),lb=.84f-.075f*cosf(w*D2R*2.1f);float t=ss(80,106,x);float lo=mixf(lf,lb,t); // bordo basso della coscia
     if(VEST&&s>lo&&s<lo+.028f)return ID_(ORLO,0);
@@ -255,7 +282,7 @@ static int regione(int part,int lato,float s,float a){a=fmodf(a+540,360)-180;flo
   case P_BUSTO:{
     if(s>.955f)return ID_(M_COLLO,0);
     if(x<100){ // davanti
-      float pl=.672f+.020f*cosf((x-34)*D2R*4)*-1+.030f*ss(50,88,x),pu_=.872f+.012f*cosf((x-38)*D2R*4)-.03f*gau(x,8);
+      float pl=.672f+.020f*cosf((x-34)*D2R*4)*-1+.030f*ss(50,88,x),pu_=.905f+.010f*cosf((x-38)*D2R*4)-.022f*gau(x,8);
       if(s>pl&&s<pu_&&x<90)return ID_(PETT,L);
       if(s>=pu_||(x>=90&&s>.80f)){return ID_(TRAP,8);}
       float ve=.045f+.215f*powf(cl(x/64,0,1),1.35f);if(x>64)ve=mixf(ve,.235f,ss(64,100,x));
@@ -264,7 +291,7 @@ static int regione(int part,int lato,float s,float a){a=fmodf(a+540,360)-180;flo
       if(x<aw){float c=.014f*cosf(x*D2R*3);if(s<.350f+c*.4f)return ID_(ADDO,7);int r=s<.455f+c?1:s<.560f+c?2:3;return ID_(ADDO,r*2+(a>0?0:1)-1);}
       return ID_(OBLI,L);}
     float w=180-x; // dietro, distanza dalla colonna
-    float ge=.225f+.055f*sinf(cl(w/80,0,1)*PI)-.03f*gau(w,9);if(s<ge)return ID_(GLUT,L);
+    float ge=glbacino(w);if(s<ge)return ID_(GLUT,L);
     float dl=.455f+.17f*powf(cl((22-w)/22,0,1),.8f)+.0021f*fmaxf(0,w-30)+.05f*ss(62,84,w); // lobi bassi della schiena
     if(s>dl){float tw=s>.80f?mixf(56,95,ss(.80f,.90f,s)):56*powf(cl((s-.60f)/.20f,0,1),.9f);return s>.60f&&w<tw?ID_(TRAP,8):ID_(DORS,L);}
     if(w<27*ss(.21f,.46f,s)+1)return ID_(LOMB,1);return ID_(OBLI,L);}

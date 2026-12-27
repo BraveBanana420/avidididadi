@@ -81,7 +81,7 @@ window.apriAvatar3D = async (canvas, { nome, stile = 'manichino', base = '3d/', 
 
   let gy = yaw ?? D.yaw, ga = altezza ?? D.altezza, t0 = performance.now(), fermo = false, tf = 0, vivo = true, raf = 0;
   const disegna = () => {
-    const dpr = Math.min(devicePixelRatio || 1, 2), w = Math.max(2, Math.round(canvas.clientWidth*dpr)), h = Math.max(2, Math.round(canvas.clientHeight*dpr)); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
+    const dpr = Math.min(devicePixelRatio || 1, 3), w = Math.max(2, Math.round(canvas.clientWidth*dpr)), h = Math.max(2, Math.round(canvas.clientHeight*dpr)); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     muovi(tf); const y = gy*Math.PI/180, e = ga*Math.PI/180, cd = [Math.sin(y)*Math.cos(e), Math.sin(e), Math.cos(y)*Math.cos(e)], CP = comb([D.centro, 1], [cd, 6.2]), CZ = cd.map(x => -x), CX = N(X(CZ, [0, 1, 0])), CY = X(CX, CZ);
     const kl = N(comb([CX, -.55], [CY, .75], [CZ, -.62])), rl = N(comb([CX, .75], [CY, .35], [CZ, .55])), LD = N([kl[0], Math.max(.62, kl[1]*1.5), kl[2]]), SX = N(X([0, 1, .01], LD)), SY = X(LD, SX), Lb = [SX[0], SY[0], LD[0], SX[1], SY[1], LD[1], SX[2], SY[2], LD[2]], zz = D.zoom*Math.min(1, w/h/1.25), F = [zz*6.2/1.02*h/w, zz*6.2/1.02];
     const uni = ({ p, u }) => { gl.useProgram(p); const s = (n, v) => u[n] && gl.uniform3fv(u[n], v); s('uCP', CP); s('uCX', CX); s('uCY', CY); s('uCZ', CZ); s('uKl', kl); s('uRl', rl); s('uC', D.centro); u.uF && gl.uniform2fv(u.uF, F); u.uLb && gl.uniformMatrix3fv(u.uLb, false, Lb); u.uPelle && gl.uniform1i(u.uPelle, 0); u.uOmbra && gl.uniform1i(u.uOmbra, 1); };

@@ -12,7 +12,7 @@ camera_centro 0 0.34 0.15
 zoom 1.25
 pezzo mobile palla 0 0 0 0.27 blu
 ginocchia 0.05 1 0.1
-mani_mondo 0.34 0.045 0.02
+mani_mondo 0.34 0.023 0.02
 palmo 0 -1 0
 gomiti 1 0.1 0
 pugno 0

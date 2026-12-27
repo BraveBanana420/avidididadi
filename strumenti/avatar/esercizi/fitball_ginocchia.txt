@@ -12,7 +12,7 @@ zoom 1.12
 pezzo mobile palla 0 0 0 0.27 blu
 ginocchia 0.05 -1 0.6
 piedi_pitch 150
-mani_mondo 0.21 0.045 0
+mani_mondo 0.21 0.023 0
 palmo 0 -1 0
 gomiti 0.7 0.2 -1
 pugno 0

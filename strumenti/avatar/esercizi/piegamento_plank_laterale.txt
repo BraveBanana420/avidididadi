@@ -19,8 +19,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -38,8 +38,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -57,8 +57,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -76,8 +76,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -95,8 +95,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -114,8 +114,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -133,8 +133,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -152,8 +152,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -171,8 +171,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -190,8 +190,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -209,8 +209,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -228,8 +228,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -248,7 +248,7 @@ schiena -0.94
 testa -26.44
 testa_yaw 0.0
 mani_mondo_dx 0.3220 0.0472 -0.002
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.087 0.188 -1.30
@@ -267,7 +267,7 @@ schiena -0.70
 testa -19.67
 testa_yaw 0.0
 mani_mondo_dx 0.4948 0.2638 -0.012
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -0.71 0.18
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.075 0.181 -1.30
@@ -286,7 +286,7 @@ schiena -0.35
 testa -9.90
 testa_yaw 0.0
 mani_mondo_dx 0.4006 1.0853 -0.026
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 0.00 0.60
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.058 0.171 -1.30
@@ -305,7 +305,7 @@ schiena -0.08
 testa -2.32
 testa_yaw 0.0
 mani_mondo_dx 0.0298 1.4081 -0.037
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 0.00 0.60
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.044 0.162 -1.30
@@ -324,7 +324,7 @@ schiena -0.00
 testa -0.01
 testa_yaw 0.0
 mani_mondo_dx -0.1091 1.4150 -0.040
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 0.00 0.60
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.040 0.160 -1.30
@@ -343,7 +343,7 @@ schiena 0.00
 testa 0.00
 testa_yaw 0.0
 mani_mondo_dx -0.1100 1.4150 -0.040
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 0.00 0.60
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.040 0.160 -1.30
@@ -362,7 +362,7 @@ schiena 0.00
 testa 0.00
 testa_yaw 0.0
 mani_mondo_dx -0.1100 1.4150 -0.040
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 0.00 0.60
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.040 0.160 -1.30
@@ -381,7 +381,7 @@ schiena 0.00
 testa 0.00
 testa_yaw 0.0
 mani_mondo_dx -0.1100 1.4150 -0.040
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 0.00 0.60
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.040 0.160 -1.30
@@ -400,7 +400,7 @@ schiena 0.00
 testa 0.00
 testa_yaw 0.0
 mani_mondo_dx -0.1100 1.4150 -0.040
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 0.00 0.60
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.040 0.160 -1.30
@@ -419,7 +419,7 @@ schiena -0.00
 testa -0.06
 testa_yaw 0.0
 mani_mondo_dx -0.1062 1.4150 -0.040
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 0.00 0.60
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.040 0.160 -1.30
@@ -438,7 +438,7 @@ schiena -0.11
 testa -3.01
 testa_yaw 0.0
 mani_mondo_dx 0.0703 1.4005 -0.036
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 0.00 0.60
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.045 0.163 -1.30
@@ -457,7 +457,7 @@ schiena -0.40
 testa -11.14
 testa_yaw 0.0
 mani_mondo_dx 0.4397 0.9854 -0.024
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 0.00 0.60
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.060 0.172 -1.30
@@ -476,7 +476,7 @@ schiena -0.74
 testa -20.80
 testa_yaw 0.0
 mani_mondo_dx 0.4758 0.1971 -0.010
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -0.83 0.10
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.077 0.182 -1.30
@@ -495,7 +495,7 @@ schiena -0.96
 testa -26.91
 testa_yaw 0.0
 mani_mondo_dx 0.3066 0.0458 -0.002
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.088 0.189 -1.30
@@ -513,8 +513,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -532,8 +532,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -551,8 +551,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -570,8 +570,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -589,8 +589,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -608,8 +608,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -627,8 +627,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -646,8 +646,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -665,8 +665,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -684,8 +684,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -703,8 +703,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -722,8 +722,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -741,8 +741,8 @@ bacino_roll -0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
@@ -760,7 +760,7 @@ bacino_roll -12.61
 schiena -0.94
 testa -26.44
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
 mani_mondo_sx -0.3220 0.0472 -0.002
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
@@ -779,7 +779,7 @@ bacino_roll -48.11
 schiena -0.70
 testa -19.67
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
 mani_mondo_sx -0.4948 0.2638 -0.012
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -0.71 0.18
@@ -798,7 +798,7 @@ bacino_roll -64.01
 schiena -0.35
 testa -9.90
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
 mani_mondo_sx -0.4006 1.0853 -0.026
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 0.00 0.60
@@ -817,7 +817,7 @@ bacino_roll -67.39
 schiena -0.08
 testa -2.32
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
 mani_mondo_sx -0.0298 1.4081 -0.037
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 0.00 0.60
@@ -836,7 +836,7 @@ bacino_roll -67.69
 schiena -0.00
 testa -0.01
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
 mani_mondo_sx 0.1091 1.4150 -0.040
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 0.00 0.60
@@ -855,7 +855,7 @@ bacino_roll -67.69
 schiena 0.00
 testa 0.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
 mani_mondo_sx 0.1100 1.4150 -0.040
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 0.00 0.60
@@ -874,7 +874,7 @@ bacino_roll -67.69
 schiena 0.00
 testa 0.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
 mani_mondo_sx 0.1100 1.4150 -0.040
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 0.00 0.60
@@ -893,7 +893,7 @@ bacino_roll -67.69
 schiena 0.00
 testa 0.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
 mani_mondo_sx 0.1100 1.4150 -0.040
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 0.00 0.60
@@ -912,7 +912,7 @@ bacino_roll -67.69
 schiena 0.00
 testa 0.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
 mani_mondo_sx 0.1100 1.4150 -0.040
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 0.00 0.60
@@ -931,7 +931,7 @@ bacino_roll -67.69
 schiena -0.00
 testa -0.06
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
 mani_mondo_sx 0.1062 1.4150 -0.040
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 0.00 0.60
@@ -950,7 +950,7 @@ bacino_roll -67.25
 schiena -0.11
 testa -3.01
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
 mani_mondo_sx -0.0703 1.4005 -0.036
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 0.00 0.60
@@ -969,7 +969,7 @@ bacino_roll -62.98
 schiena -0.40
 testa -11.14
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
 mani_mondo_sx -0.4397 0.9854 -0.024
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 0.00 0.60
@@ -988,7 +988,7 @@ bacino_roll -44.33
 schiena -0.74
 testa -20.80
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
 mani_mondo_sx -0.4758 0.1971 -0.010
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -0.83 0.10
@@ -1007,7 +1007,7 @@ bacino_roll -8.94
 schiena -0.96
 testa -26.91
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
 mani_mondo_sx -0.3066 0.0458 -0.002
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
@@ -1026,8 +1026,8 @@ bacino_roll 0.00
 schiena -1.00
 testa -28.00
 testa_yaw 0.0
-mani_mondo_dx 0.2700 0.0450 -0.000
-mani_mondo_sx -0.2700 0.0450 -0.000
+mani_mondo_dx 0.2700 0.023 -0.000
+mani_mondo_sx -0.2700 0.023 -0.000
 palmo_dx 0 -1.00 0.00
 palmo_sx 0 -1.00 0.00
 piedi_dx 0.090 0.190 -1.30
