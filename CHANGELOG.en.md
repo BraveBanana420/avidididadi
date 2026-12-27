@@ -2,6 +2,12 @@
 
 English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points, one line each. Greek: [CHANGELOG.el.md](CHANGELOG.el.md).
 
+## 1.6.1
+
+- Exercises: sharper videos, with realistic lights, shadows and reflections.
+- Figure: chest and glutes with more natural shapes.
+- 3D figure: sharper, with the same lights as the videos.
+
 ## 1.6.0
 
 - Exercises: new animations for all 154, with the working muscles in colour.
