@@ -1028,8 +1028,9 @@ class AppLocalizationsEl extends AppLocalizations {
       'Ελαφρύ τρέξιμο εναλλάξ με περπάτημα';
 
   @override
-  String get dopo2MinutiCorsa =>
-      'Μετά από 2 λεπτά τρέξιμο, περπάτα για 1 λεπτό. Αν λαχανιάζεις, περπάτα περισσότερο: είναι απολύτως φυσιολογικό, έτσι ξεκινούν όλοι.';
+  String dopoMinutiCorsa(Object p0) {
+    return 'Μετά από $p0 λεπτά τρέξιμο, περπάτα για 1 λεπτό. Αν λαχανιάζεις, περπάτα περισσότερο: είναι απολύτως φυσιολογικό, έτσι ξεκινούν όλοι.';
+  }
 
   @override
   String lungoMin(Object p0) {
@@ -3414,18 +3415,8 @@ class AppLocalizationsEl extends AppLocalizations {
       'Το ημερολόγιο είναι κενό: επέκτεινέ το για να ξέρεις τι να κάνεις κάθε μέρα.';
 
   @override
-  String calendarioFinitoAllungaloProssimi(Object p0) {
-    return 'Το ημερολόγιο τελείωσε στις $p0. Επέκτεινέ το για τους επόμενους μήνες.';
-  }
-
-  @override
   String traGiorni(Object p0) {
     return 'σε $p0 μέρες';
-  }
-
-  @override
-  String calendarioFinisceVuoiAllungarlo(Object p0, Object p1) {
-    return 'Το ημερολόγιο τελειώνει $p0 ($p1). Θέλεις να το επεκτείνεις;';
   }
 
   @override
@@ -3718,7 +3709,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get ultimaCorsaOUscita =>
-      'Το τελευταίο τρέξιμο ή η τελευταία διαδρομή της εβδομάδας διαρκεί περισσότερο και μεγαλώνει με τον καιρό. Κλειστό: όλες διαρκούν όσο διάλεξες.';
+      'Το τελευταίο τρέξιμο ή περπάτημα ή η τελευταία διαδρομή της εβδομάδας διαρκεί περισσότερο και μεγαλώνει με τον καιρό. Κλειστό: όλες διαρκούν όσο διάλεξες.';
 
   @override
   String get preparaSedute => 'Ετοίμασε τις προπονήσεις';
@@ -8270,4 +8261,94 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get vista3dTrascina => 'Σύρε για να γυρίσεις';
+
+  @override
+  String get camminareAlTuoPasso =>
+      'Στον ρυθμό σου, έξω. Ιδανικό αν ξεκινάς από το μηδέν.';
+
+  @override
+  String get camminateTranquilleSvelte =>
+      'Χαλαρά περπατήματα, ένα με γρήγορο βήμα και ένα πιο μεγάλο.';
+
+  @override
+  String get camminataPassoComodo => 'Περπάτημα με άνετο βήμα';
+
+  @override
+  String get passoComodoChiacchiera =>
+      'Πρέπει να μπορείς να κουβεντιάζεις χωρίς να λαχανιάζεις.';
+
+  @override
+  String get camminataPassoSvelto => 'Περπάτημα με γρήγορο βήμα';
+
+  @override
+  String get comeSeFossiInRitardo =>
+      'Περπάτα σαν να έχεις αργήσει: η αναπνοή επιταχύνεται, αλλά μπορείς ακόμα να μιλάς.';
+
+  @override
+  String get camminataLungaCostante => 'Μεγάλο περπάτημα με σταθερό βήμα';
+
+  @override
+  String get finalePassoSvelto => 'Γρήγορο βήμα στο τέλος';
+
+  @override
+  String get spiegaPasseggiata =>
+      'Περπάτημα με άνετο βήμα: συνηθίζει το σώμα στην κίνηση και βοηθά στην αποκατάσταση.';
+
+  @override
+  String get spiegaPassoSvelto =>
+      'Εναλλάσσεις γρήγορο και άνετο βήμα: γυμνάζει την αντοχή σου χωρίς τρέξιμο.';
+
+  @override
+  String get spiegaCamminataLunga =>
+      'Το πιο μεγάλο περπάτημα της εβδομάδας, με σταθερό βήμα: χτίζει αντοχή.';
+
+  @override
+  String get es110120Ppm => 'π.χ. 110-120 βήματα/λεπτό';
+
+  @override
+  String get durataPianoSettimane => 'Εβδομάδες προγράμματος';
+
+  @override
+  String get durataPianoAiuto =>
+      '4 εβδομάδες είναι περίπου ένας μήνας. Στο τέλος διαλέγεις αν θα συνεχίσεις από εκεί που έφτασες ή αν θα φτιάξεις νέο πρόγραμμα.';
+
+  @override
+  String pianoDuraFinoA(Object p0, Object p1) {
+    return 'Το πρόγραμμα διαρκεί $p0 εβδομάδες, έως $p1.';
+  }
+
+  @override
+  String get pianoNuovoSostituisce =>
+      'Αντικαθιστά τις προπονήσεις από σήμερα και μετά. Ό,τι έχεις ήδη κάνει μένει.';
+
+  @override
+  String get livelloPianoNuovo =>
+      'Με το «Ποτέ ή σχεδόν ποτέ» ξεκινάς πάλι εναλλάσσοντας τρέξιμο και περπάτημα.';
+
+  @override
+  String pianoFinisceScegli(Object p0, Object p1) {
+    return 'Το πρόγραμμά σου τελειώνει $p0 ($p1). Μπορείς να συνεχίσεις από εκεί που έφτασες, το ίδιο σταδιακά, ή να φτιάξεις νέο.';
+  }
+
+  @override
+  String pianoFinitoScegli(Object p0) {
+    return 'Το πρόγραμμά σου τελείωσε στις $p0. Μπορείς να συνεχίσεις από εκεί που έφτασες, το ίδιο σταδιακά, ή να φτιάξεις νέο.';
+  }
+
+  @override
+  String continuaAltreSettimane(Object p0) {
+    return 'Συνέχεια: άλλες $p0 εβδομάδες';
+  }
+
+  @override
+  String pianoContinuaFinoA(Object p0) {
+    return 'Έγινε: το πρόγραμμα συνεχίζεται έως $p0.';
+  }
+
+  @override
+  String get creaPianoNuovo => 'Νέο πρόγραμμα';
+
+  @override
+  String get pianoNuovoSpiega =>
+      'Απάντησε ξανά στις ερωτήσεις: αθλήματα, μέρες, διάρκεια και επίπεδο.';
 }

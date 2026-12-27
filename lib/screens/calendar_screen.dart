@@ -21,6 +21,7 @@ import '../widgets.dart';
 import '../workout_base.dart';
 import 'altra_attivita_sheet.dart';
 import 'backup_card.dart';
+import 'benvenuto_screen.dart';
 import 'brick_screen.dart';
 import 'consiglio_card.dart';
 import 'energia.dart';
@@ -1658,7 +1659,8 @@ class PromemoriaFeedback extends StatelessWidget {
   }
 }
 
-/// Avviso quando mancano 7 giorni o meno alla fine del piano.
+/// Quando mancano 7 giorni o meno alla fine del piano: continuare in
+/// progressione o crearne uno nuovo.
 class PromemoriaPiano extends StatelessWidget {
   final AppState state;
   const PromemoriaPiano({super.key, required this.state});
@@ -1675,7 +1677,7 @@ class PromemoriaPiano extends StatelessWidget {
     if (ultimo == null) {
       testo = l10n.calendarioVuotoAllungaloSapere;
     } else if (ultimo.isBefore(oggi)) {
-      testo = l10n.calendarioFinitoAllungaloProssimi(dataLunga(ultimo));
+      testo = l10n.pianoFinitoScegli(dataLunga(ultimo).toLowerCase());
     } else {
       final giorni = ultimo.difference(oggi).inDays;
       final quando = giorni == 0
@@ -1683,42 +1685,82 @@ class PromemoriaPiano extends StatelessWidget {
           : giorni == 1
           ? l10n.parolaDomani
           : l10n.traGiorni(giorni);
-      testo = l10n.calendarioFinisceVuoiAllungarlo(quando, dataLunga(ultimo));
+      testo = l10n.pianoFinisceScegli(quando, dataLunga(ultimo).toLowerCase());
     }
-    // Si riparte dal giorno dopo l'ultimo programmato, senza toccare quelli esistenti.
-    final daQuando = ultimo == null || ultimo.isBefore(oggi)
-        ? oggi
-        : DateTime(ultimo.year, ultimo.month, ultimo.day + 1);
     return Card(
       color: scheme.primaryContainer,
       margin: const EdgeInsets.only(bottom: 12),
       child: Padding(
         padding: const EdgeInsets.fromLTRB(16, 8, 4, 8),
-        child: Row(
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Icon(
-              Icons.notifications_active_rounded,
-              color: scheme.onPrimaryContainer,
+            Row(
+              children: [
+                Icon(
+                  Icons.notifications_active_rounded,
+                  color: scheme.onPrimaryContainer,
+                ),
+                const SizedBox(width: 12),
+                Expanded(
+                  child: Text(
+                    testo,
+                    style: TextStyle(color: scheme.onPrimaryContainer),
+                  ),
+                ),
+                IconButton(
+                  tooltip: l10n.piuTardi,
+                  onPressed: state.chiudiPromemoria,
+                  icon: Icon(
+                    Icons.close_rounded,
+                    color: scheme.onPrimaryContainer,
+                  ),
+                ),
+              ],
             ),
-            const SizedBox(width: 12),
-            Expanded(
-              child: Text(
-                testo,
-                style: TextStyle(color: scheme.onPrimaryContainer),
-              ),
-            ),
-            TextButton(
-              onPressed: () => showModalBottomSheet<void>(
-                context: context,
-                isScrollControlled: true,
-                builder: (_) => GeneraSheet(state: state, inizio: daQuando),
-              ),
-              child: Text(l10n.allunga),
-            ),
-            IconButton(
-              tooltip: l10n.piuTardi,
-              onPressed: state.chiudiPromemoria,
-              icon: Icon(Icons.close_rounded, color: scheme.onPrimaryContainer),
+            Wrap(
+              spacing: 4,
+              children: [
+                // Senza settimana tipo non c'è niente da continuare.
+                if (state.settimana.isNotEmpty)
+                  TextButton(
+                    onPressed: ultimo == null
+                        ? () => showModalBottomSheet<void>(
+                            context: context,
+                            isScrollControlled: true,
+                            builder: (_) => GeneraSheet(state: state),
+                          )
+                        : () async {
+                            final messenger = ScaffoldMessenger.of(context);
+                            final fine = await state.continuaPiano();
+                            messenger.showSnackBar(
+                              avviso(
+                                content: Text(
+                                  l10n.pianoContinuaFinoA(
+                                    dataLunga(fine).toLowerCase(),
+                                  ),
+                                ),
+                              ),
+                            );
+                          },
+                    child: Text(
+                      ultimo == null
+                          ? l10n.allunga
+                          : l10n.continuaAltreSettimane(
+                              state.profilo.pianoSettimane,
+                            ),
+                    ),
+                  ),
+                TextButton(
+                  onPressed: () => Navigator.of(context).push(
+                    MaterialPageRoute<void>(
+                      builder: (_) =>
+                          BenvenutoScreen(state: state, nuovo: true),
+                    ),
+                  ),
+                  child: Text(l10n.creaPianoNuovo),
+                ),
+              ],
             ),
           ],
         ),

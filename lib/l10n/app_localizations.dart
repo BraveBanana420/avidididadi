@@ -1735,8 +1735,8 @@ abstract class AppLocalizations {
   /// generatore_endurance.dart
   ///
   /// In it, this message translates to:
-  /// **'Dopo 2 minuti di corsa cammina 1 minuto. Se ti manca il fiato, cammina di più: va benissimo, è così che si comincia.'**
-  String get dopo2MinutiCorsa;
+  /// **'Dopo {p0} minuti di corsa cammina 1 minuto. Se ti manca il fiato, cammina di più: va benissimo, è così che si comincia.'**
+  String dopoMinutiCorsa(Object p0);
 
   /// generatore_endurance.dart
   ///
@@ -5653,20 +5653,8 @@ abstract class AppLocalizations {
   /// screens/calendar_screen.dart
   ///
   /// In it, this message translates to:
-  /// **'Il calendario è finito il {p0}. Allungalo per i prossimi mesi.'**
-  String calendarioFinitoAllungaloProssimi(Object p0);
-
-  /// screens/calendar_screen.dart
-  ///
-  /// In it, this message translates to:
   /// **'tra {p0} giorni'**
   String traGiorni(Object p0);
-
-  /// screens/calendar_screen.dart
-  ///
-  /// In it, this message translates to:
-  /// **'Il calendario finisce {p0} ({p1}). Vuoi allungarlo?'**
-  String calendarioFinisceVuoiAllungarlo(Object p0, Object p1);
 
   /// screens/calendar_screen.dart
   ///
@@ -6139,7 +6127,7 @@ abstract class AppLocalizations {
   /// screens/crea_piano_screen.dart
   ///
   /// In it, this message translates to:
-  /// **'L\'ultima corsa o uscita in bici della settimana dura di più e cresce col tempo. Spenta, durano tutte quanto hai scelto.'**
+  /// **'L\'ultima corsa, camminata o uscita in bici della settimana dura di più e cresce col tempo. Spenta, durano tutte quanto hai scelto.'**
   String get ultimaCorsaOUscita;
 
   /// screens/crea_piano_screen.dart
@@ -13525,6 +13513,144 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Trascina per girare'**
   String get vista3dTrascina;
+
+  /// benvenuto.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Al tuo passo, all\'aperto. Perfetta se parti da zero.'**
+  String get camminareAlTuoPasso;
+
+  /// screens/crea_piano_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Camminate tranquille, una a passo svelto e una più lunga.'**
+  String get camminateTranquilleSvelte;
+
+  /// generatore_endurance.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Camminata a passo comodo'**
+  String get camminataPassoComodo;
+
+  /// generatore_endurance.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Devi riuscire a chiacchierare senza fiatone.'**
+  String get passoComodoChiacchiera;
+
+  /// generatore_endurance.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Camminata a passo svelto'**
+  String get camminataPassoSvelto;
+
+  /// generatore_endurance.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Cammina come se fossi in ritardo: il respiro accelera, ma riesci ancora a parlare.'**
+  String get comeSeFossiInRitardo;
+
+  /// generatore_endurance.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Camminata lunga a passo costante'**
+  String get camminataLungaCostante;
+
+  /// generatore_endurance.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Finale a passo svelto'**
+  String get finalePassoSvelto;
+
+  /// glossario.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Camminata a passo comodo: abitua il corpo a muoversi e fa recuperare.'**
+  String get spiegaPasseggiata;
+
+  /// glossario.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Alterni tratti a passo svelto e tratti comodi: allena il fiato senza correre.'**
+  String get spiegaPassoSvelto;
+
+  /// glossario.dart
+  ///
+  /// In it, this message translates to:
+  /// **'La camminata più lunga della settimana, a passo costante: costruisce la resistenza.'**
+  String get spiegaCamminataLunga;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'es. 110-120 passi/min'**
+  String get es110120Ppm;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Settimane di piano'**
+  String get durataPianoSettimane;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'4 settimane sono circa un mese. Alla fine scegli se continuare da dove sei arrivato o creare un piano nuovo.'**
+  String get durataPianoAiuto;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Il piano dura {p0} settimane, fino a {p1}.'**
+  String pianoDuraFinoA(Object p0, Object p1);
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Prende il posto delle sedute da oggi in poi. Quello che hai già fatto resta.'**
+  String get pianoNuovoSostituisce;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Con \"Mai o quasi mai\" si riparte alternando corsa e camminata.'**
+  String get livelloPianoNuovo;
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Il tuo piano finisce {p0} ({p1}). Puoi continuare da dove sei arrivato, con la stessa gradualità, o crearne uno nuovo.'**
+  String pianoFinisceScegli(Object p0, Object p1);
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Il tuo piano è finito il {p0}. Puoi continuare da dove sei arrivato, con la stessa gradualità, o crearne uno nuovo.'**
+  String pianoFinitoScegli(Object p0);
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Continua: altre {p0} settimane'**
+  String continuaAltreSettimane(Object p0);
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Fatto: il piano continua fino a {p0}.'**
+  String pianoContinuaFinoA(Object p0);
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Piano nuovo'**
+  String get creaPianoNuovo;
+
+  /// screens/crea_piano_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Rispondi di nuovo alle domande: sport, giorni, durata e livello.'**
+  String get pianoNuovoSpiega;
 }
 
 class _AppLocalizationsDelegate

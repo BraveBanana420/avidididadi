@@ -23,6 +23,22 @@ const testiSalvati = <(String, String, String)>[
     '{p0} ({p1} · {p2}-{p3} bpm)',
     '{p0} ({p1} · {p2}-{p3} bpm)',
   ),
+  (
+    'Camminata lunga a passo costante',
+    'Long walk at a steady pace',
+    'Μεγάλο περπάτημα με σταθερό βήμα',
+  ),
+  (
+    'Camminata a passo comodo',
+    'Walk at a comfortable pace',
+    'Περπάτημα με άνετο βήμα',
+  ),
+  ('Camminata a passo svelto', 'Brisk walk', 'Περπάτημα με γρήγορο βήμα'),
+  (
+    'Cammina come se fossi in ritardo: il respiro accelera, ma riesci ancora a parlare.',
+    'Walk as if you were running late: you breathe faster, but you can still talk.',
+    'Περπάτα σαν να έχεις αργήσει: η αναπνοή επιταχύνεται, αλλά μπορείς ακόμα να μιλάς.',
+  ),
   ('Corsa facile', 'Easy running', 'Χαλαρό τρέξιμο'),
   (
     'Corsa leggera alternata a camminata',
@@ -40,9 +56,9 @@ const testiSalvati = <(String, String, String)>[
   ),
   ('Corsa veloce', 'Fast running', 'Γρήγορο τρέξιμο'),
   (
-    'Dopo 2 minuti di corsa cammina 1 minuto. Se ti manca il fiato, cammina di più: va benissimo, è così che si comincia.',
-    'After 2 minutes of running walk for 1 minute. If you\'re out of breath, walk more: that\'s perfectly fine, it\'s how everyone starts.',
-    'Μετά από 2 λεπτά τρέξιμο, περπάτα για 1 λεπτό. Αν λαχανιάζεις, περπάτα περισσότερο: είναι απολύτως φυσιολογικό, έτσι ξεκινούν όλοι.',
+    'Dopo {p0} minuti di corsa cammina 1 minuto. Se ti manca il fiato, cammina di più: va benissimo, è così che si comincia.',
+    'After {p0} minutes of running walk for 1 minute. If you\'re out of breath, walk more: that\'s perfectly fine, it\'s how everyone starts.',
+    'Μετά από {p0} λεπτά τρέξιμο, περπάτα για 1 λεπτό. Αν λαχανιάζεις, περπάτα περισσότερο: είναι απολύτως φυσιολογικό, έτσι ξεκινούν όλοι.',
   ),
   (
     'Dorso doppio, gambe rana',
@@ -63,6 +79,7 @@ const testiSalvati = <(String, String, String)>[
   ),
   ('Facile', 'Easy', 'Εύκολη'),
   ('il Fartlek', 'the Fartlek', 'το Fartlek'),
+  ('Finale a passo svelto', 'Brisk finish', 'Γρήγορο βήμα στο τέλος'),
   ('Finale più spinto', 'Harder finish', 'Πιο έντονο τέλος'),
   (
     'Finale in progressione',
@@ -135,6 +152,11 @@ const testiSalvati = <(String, String, String)>[
     'Parti con la sola barra e aggiungi dischi fino alla fatica indicata.',
     'Start with the bar alone and add plates until you reach the indicated effort.',
     'Ξεκίνα μόνο με τη μπάρα και πρόσθεσε δίσκους μέχρι να φτάσεις την κόπωση που λέει.',
+  ),
+  (
+    'Devi riuscire a chiacchierare senza fiatone.',
+    'You should be able to chat without getting out of breath.',
+    'Πρέπει να μπορείς να κουβεντιάζεις χωρίς να λαχανιάζεις.',
   ),
   ('Pedalata agile', 'Easy spin', 'Ελαφριά ποδηλασία'),
   ('Pedalata costante', 'Steady pedaling', 'Σταθερή ποδηλασία'),

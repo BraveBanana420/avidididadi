@@ -123,7 +123,14 @@ void main() {
         forza: true,
         arrampicata: true,
       );
-      expect(a, {'Corsa', 'Mobilità', 'Bici', 'Forza', 'Arrampicata'});
+      expect(a, {
+        'Corsa',
+        'Camminata',
+        'Mobilità',
+        'Bici',
+        'Forza',
+        'Arrampicata',
+      });
     });
 
     test('nuova installazione: nessuna, e nei menu ci sono tutte', () {

@@ -1564,9 +1564,14 @@
   "@corsaLeggeraAlternataCamminata": {
     "description": "generatore_endurance.dart"
   },
-  "dopo2MinutiCorsa": "Dopo 2 minuti di corsa cammina 1 minuto. Se ti manca il fiato, cammina di più: va benissimo, è così che si comincia.",
-  "@dopo2MinutiCorsa": {
-    "description": "generatore_endurance.dart"
+  "dopoMinutiCorsa": "Dopo {p0} minuti di corsa cammina 1 minuto. Se ti manca il fiato, cammina di più: va benissimo, è così che si comincia.",
+  "@dopoMinutiCorsa": {
+    "description": "generatore_endurance.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
   },
   "lungoMin": "Lungo · {p0} min",
   "@lungoMin": {
@@ -4947,32 +4952,11 @@
   "@calendarioVuotoAllungaloSapere": {
     "description": "screens/calendar_screen.dart"
   },
-  "calendarioFinitoAllungaloProssimi": "Il calendario è finito il {p0}. Allungalo per i prossimi mesi.",
-  "@calendarioFinitoAllungaloProssimi": {
-    "description": "screens/calendar_screen.dart",
-    "placeholders": {
-      "p0": {
-        "type": "Object"
-      }
-    }
-  },
   "traGiorni": "tra {p0} giorni",
   "@traGiorni": {
     "description": "screens/calendar_screen.dart",
     "placeholders": {
       "p0": {
-        "type": "Object"
-      }
-    }
-  },
-  "calendarioFinisceVuoiAllungarlo": "Il calendario finisce {p0} ({p1}). Vuoi allungarlo?",
-  "@calendarioFinisceVuoiAllungarlo": {
-    "description": "screens/calendar_screen.dart",
-    "placeholders": {
-      "p0": {
-        "type": "Object"
-      },
-      "p1": {
         "type": "Object"
       }
     }
@@ -5391,7 +5375,7 @@
   "@sedutaLunga": {
     "description": "screens/crea_piano_screen.dart"
   },
-  "ultimaCorsaOUscita": "L'ultima corsa o uscita in bici della settimana dura di più e cresce col tempo. Spenta, durano tutte quanto hai scelto.",
+  "ultimaCorsaOUscita": "L'ultima corsa, camminata o uscita in bici della settimana dura di più e cresce col tempo. Spenta, durano tutte quanto hai scelto.",
   "@ultimaCorsaOUscita": {
     "description": "screens/crea_piano_screen.dart"
   },
@@ -12041,5 +12025,128 @@
   "vista3dTrascina": "Trascina per girare",
   "@vista3dTrascina": {
     "description": "animazione_avatar.dart"
+  },
+  "camminareAlTuoPasso": "Al tuo passo, all'aperto. Perfetta se parti da zero.",
+  "@camminareAlTuoPasso": {
+    "description": "benvenuto.dart"
+  },
+  "camminateTranquilleSvelte": "Camminate tranquille, una a passo svelto e una più lunga.",
+  "@camminateTranquilleSvelte": {
+    "description": "screens/crea_piano_screen.dart"
+  },
+  "camminataPassoComodo": "Camminata a passo comodo",
+  "@camminataPassoComodo": {
+    "description": "generatore_endurance.dart"
+  },
+  "passoComodoChiacchiera": "Devi riuscire a chiacchierare senza fiatone.",
+  "@passoComodoChiacchiera": {
+    "description": "generatore_endurance.dart"
+  },
+  "camminataPassoSvelto": "Camminata a passo svelto",
+  "@camminataPassoSvelto": {
+    "description": "generatore_endurance.dart"
+  },
+  "comeSeFossiInRitardo": "Cammina come se fossi in ritardo: il respiro accelera, ma riesci ancora a parlare.",
+  "@comeSeFossiInRitardo": {
+    "description": "generatore_endurance.dart"
+  },
+  "camminataLungaCostante": "Camminata lunga a passo costante",
+  "@camminataLungaCostante": {
+    "description": "generatore_endurance.dart"
+  },
+  "finalePassoSvelto": "Finale a passo svelto",
+  "@finalePassoSvelto": {
+    "description": "generatore_endurance.dart"
+  },
+  "spiegaPasseggiata": "Camminata a passo comodo: abitua il corpo a muoversi e fa recuperare.",
+  "@spiegaPasseggiata": {
+    "description": "glossario.dart"
+  },
+  "spiegaPassoSvelto": "Alterni tratti a passo svelto e tratti comodi: allena il fiato senza correre.",
+  "@spiegaPassoSvelto": {
+    "description": "glossario.dart"
+  },
+  "spiegaCamminataLunga": "La camminata più lunga della settimana, a passo costante: costruisce la resistenza.",
+  "@spiegaCamminataLunga": {
+    "description": "glossario.dart"
+  },
+  "es110120Ppm": "es. 110-120 passi/min",
+  "@es110120Ppm": {
+    "description": "screens/schede_screen.dart"
+  },
+  "durataPianoSettimane": "Settimane di piano",
+  "@durataPianoSettimane": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "durataPianoAiuto": "4 settimane sono circa un mese. Alla fine scegli se continuare da dove sei arrivato o creare un piano nuovo.",
+  "@durataPianoAiuto": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "pianoDuraFinoA": "Il piano dura {p0} settimane, fino a {p1}.",
+  "@pianoDuraFinoA": {
+    "description": "screens/benvenuto_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "pianoNuovoSostituisce": "Prende il posto delle sedute da oggi in poi. Quello che hai già fatto resta.",
+  "@pianoNuovoSostituisce": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "livelloPianoNuovo": "Con \"Mai o quasi mai\" si riparte alternando corsa e camminata.",
+  "@livelloPianoNuovo": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "pianoFinisceScegli": "Il tuo piano finisce {p0} ({p1}). Puoi continuare da dove sei arrivato, con la stessa gradualità, o crearne uno nuovo.",
+  "@pianoFinisceScegli": {
+    "description": "screens/calendar_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "pianoFinitoScegli": "Il tuo piano è finito il {p0}. Puoi continuare da dove sei arrivato, con la stessa gradualità, o crearne uno nuovo.",
+  "@pianoFinitoScegli": {
+    "description": "screens/calendar_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "continuaAltreSettimane": "Continua: altre {p0} settimane",
+  "@continuaAltreSettimane": {
+    "description": "screens/calendar_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "pianoContinuaFinoA": "Fatto: il piano continua fino a {p0}.",
+  "@pianoContinuaFinoA": {
+    "description": "screens/calendar_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "creaPianoNuovo": "Piano nuovo",
+  "@creaPianoNuovo": {
+    "description": "screens/calendar_screen.dart"
+  },
+  "pianoNuovoSpiega": "Rispondi di nuovo alle domande: sport, giorni, durata e livello.",
+  "@pianoNuovoSpiega": {
+    "description": "screens/crea_piano_screen.dart"
   }
 }

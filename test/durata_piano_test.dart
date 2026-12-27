@@ -1,0 +1,251 @@
+import 'dart:io';
+
+import 'package:allenamenti_app/app_state.dart';
+import 'package:allenamenti_app/carico.dart';
+import 'package:allenamenti_app/csv.dart';
+import 'package:allenamenti_app/generatore_endurance.dart';
+import 'package:allenamenti_app/models.dart';
+import 'package:allenamenti_app/profilo.dart';
+import 'package:allenamenti_app/storage.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+/// Lunedì 28 dicembre 2026: in mezzo a 26 settimane cade il cambio dell'ora.
+final _lunedi = DateTime(2026, 12, 28);
+
+PianoEndurance _genera(String sport, {int minuti = 30}) => generaPianoEndurance(
+  piano: [
+    for (var w = 0; w < 28; w++)
+      for (final g in [0, 2, 5])
+        PianoRiga(
+          data: DateTime(2026, 12, 28 + 7 * w + g),
+          fascia: 'Mattina',
+          sport: sport,
+          durataMin: minuti,
+        ),
+  ],
+  storico: const [],
+  sport: {sport},
+  inizio: _lunedi,
+  da: _lunedi,
+  principiante: true,
+);
+
+/// I passi della seduta del giorno [g] (0 = lunedì) nella settimana [w].
+List<WorkoutStep> _passi(PianoEndurance p, String sport, int w, int g) {
+  final d = DateTime(2026, 12, 28 + 7 * w + g);
+  return [
+    for (final x in p.passi)
+      if (x.id == '${prefissoEndurance(sport)}${isoData(d)}') x,
+  ];
+}
+
+void main() {
+  test('da zero alla corsa continua senza gradini', () {
+    final p = _genera('Corsa');
+    int corsa(int w) => int.parse(_passi(p, 'Corsa', w, 0).first.durataMin);
+    expect(
+      [for (var w = 0; w < 14; w++) corsa(w)],
+      [
+        2, 2, 3, 2, //
+        3, 4, 5, 4, //
+        6, 8, 10, 8, //
+        12, 15,
+      ],
+    );
+    // Ogni settimana normale cresce al massimo della metà sulla più alta.
+    var alta = corsa(0);
+    for (var w = 1; w < 14; w++) {
+      expect(corsa(w), lessThanOrEqualTo(alta * 1.5), reason: 'settimana $w');
+      if (corsa(w) > alta) alta = corsa(w);
+    }
+    // Il tratto veloce arriva solo dopo la corsa continua.
+    String tipo(int w) =>
+        p.tipi[(DateTime(2026, 12, 28 + 7 * w + 2), 'Corsa')]!;
+    expect(tipo(15), 'Lento');
+    expect(tipo(16), 'Allunghi');
+    expect(tipo(20), 'Fartlek');
+    expect(tipo(25), 'Tempo run');
+  });
+
+  test('corsa e cammino: la seduta dura circa quanto deve', () {
+    for (final minuti in [20, 30, 45, 60]) {
+      final p = _genera('Corsa', minuti: minuti);
+      for (var w = 0; w < 14; w++) {
+        final x = _passi(p, 'Corsa', w, 0).single;
+        final fatti = int.parse(x.serie) * (int.parse(x.durataMin) + 1);
+        expect(
+          fatti,
+          closeTo(x.durataTot, 7),
+          reason: '$minuti min, settimana $w',
+        );
+      }
+    }
+  });
+
+  test('camminata e bici da zero: i tratti impegnativi si allungano', () {
+    int tratto(String sport, int w) => int.parse(
+      _passi(
+        _genera(sport, minuti: 45),
+        sport,
+        w,
+        2,
+      ).firstWhere((x) => x.fase == 'principale').durataMin,
+    );
+    expect(
+      [
+        for (final w in [4, 5, 6]) tratto('Camminata', w),
+      ],
+      [1, 2, 3],
+    );
+    expect(
+      [
+        for (final w in [4, 5, 6, 8]) tratto('Bici', w),
+      ],
+      [2, 3, 4, 6],
+    );
+  });
+
+  test('la fine del piano è di domenica, dopo settimane intere', () {
+    expect(finePiano(DateTime(2026, 12, 27), 4), DateTime(2027, 1, 25));
+    expect(finePiano(_lunedi, 4), DateTime(2027, 1, 25));
+    expect(finePiano(_lunedi, 24).weekday, DateTime.monday);
+    expect(settimaneTra(_lunedi, DateTime(2027, 6, 14)), 24);
+  });
+
+  test('dopo una pausa si riprende da dove si era arrivati', () {
+    final sabato = DateTime(2027, 1, 23); // ultima seduta di 4 settimane
+    int settimana(DateTime da) => settimaneTra(
+      lunediDi(inizioDopoPausa(_lunedi, sabato, da)),
+      lunediDi(inizioBlocchi(da)),
+    );
+    expect(settimana(DateTime(2027, 1, 24)), 4); // senza pausa
+    expect(settimana(DateTime(2027, 2, 8)), 4); // due settimane fermi
+    expect(settimana(DateTime(2027, 3, 15)), 0); // più di un mese: si ripete
+  });
+
+  test('i profili vecchi: da zero solo nel primo mese', () {
+    final oggi = DateTime(2026, 12, 27);
+    Profilo p(String livello, DateTime? inizio) => Profilo()
+      ..livello = livello
+      ..inizioEndurance = inizio;
+    expect(
+      daZeroDaiVecchi(p('principiante', DateTime(2026, 12, 7)), oggi),
+      true,
+    );
+    expect(
+      daZeroDaiVecchi(p('principiante', DateTime(2026, 10, 5)), oggi),
+      false,
+    );
+    expect(daZeroDaiVecchi(p('', DateTime(2026, 12, 7)), oggi), false);
+    final t = Tabella(
+      {'chiave': 0, 'valore': 1},
+      (Profilo()
+            ..daZero = true
+            ..pianoSettimane = 4)
+          .toRows(),
+    );
+    expect(Profilo.da(t).daZero, true);
+    expect(Profilo.da(t).pianoSettimane, 4);
+  });
+
+  group('nell\'app', () {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    late Directory dati;
+    setUp(() {
+      dati = Directory.systemTemp.createTempSync('durata');
+      final m =
+          TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
+      m.setMockMethodCallHandler(
+        const MethodChannel('plugins.flutter.io/path_provider'),
+        (_) async => dati.path,
+      );
+      m.setMockMethodCallHandler(
+        const MethodChannel('plugins.it_nomads.com/flutter_secure_storage'),
+        (_) async => null,
+      );
+    });
+    tearDown(() => dati.deleteSync(recursive: true));
+
+    Future<AppState> configura({
+      List<String> sport = const ['Corsa'],
+      int settimane = 4,
+    }) async {
+      final s = AppState();
+      await s.configuraDaZero(
+        nome: 'Marco',
+        sport: sport,
+        giorni: 3,
+        minuti: 30,
+        livello: 'principiante',
+        settimane: settimane,
+      );
+      return s;
+    }
+
+    String corsa(AppState s, PianoRiga r) =>
+        s.passiSeduta(r.data, r.sport, r.tipo).first.durataMin;
+
+    test('4 settimane, poi altre 4 in progressione', () async {
+      final s = await configura();
+      final oggi = soloData(DateTime.now());
+      final fine = finePiano(oggi, 4);
+      expect(s.piano.every((r) => r.data.isBefore(fine)), true);
+      expect(s.ultimoGiornoPiano!.weekday, DateTime.saturday);
+      final prima = [for (final r in s.piano) (r.data, r.tipo, corsa(s, r))];
+
+      final ultimo = await s.continuaPiano();
+      expect(ultimo, DateTime(fine.year, fine.month, fine.day + 27));
+      // Le prime 4 settimane restano uguali, poi si sale piano.
+      expect([
+        for (final r in s.piano.take(prima.length))
+          (r.data, r.tipo, corsa(s, r)),
+      ], prima);
+      final dopo = s.piano.skip(prima.length).toList();
+      expect(dopo.length, 12);
+      expect(corsa(s, dopo.first), '3');
+      expect(corsa(s, dopo.last), '4');
+    });
+
+    test('piano finito da tre settimane: continua da oggi, dallo stesso '
+        'punto', () async {
+      final s = await configura();
+      final oggi = soloData(DateTime.now());
+      DateTime indietro(DateTime d) => DateTime(d.year, d.month, d.day - 49);
+      // Come se il piano fosse stato creato sette settimane fa.
+      s.piano = [for (final r in s.piano) r.copia(data: indietro(r.data))];
+      s.profilo.inizioEndurance = indietro(s.profilo.inizioEndurance!);
+      await Storage.writePiano(s.piano);
+      await s.continuaPiano();
+      final nuove = s.piano.where((r) => !r.data.isBefore(oggi)).toList();
+      final lunedi = lunediDi(inizioBlocchi(oggi));
+      final prima = nuove.firstWhere((r) => !r.data.isBefore(lunedi));
+      expect(corsa(s, prima), '3'); // la quinta settimana, non l'ottava
+    });
+
+    test('piano nuovo: si riparte, ma le preferenze restano', () async {
+      final s = await configura(sport: ['Corsa', 'Forza'], settimane: 12);
+      s.profilo.avanzata = 'si';
+      await s.configuraDaZero(
+        nome: '',
+        sport: ['Corsa'],
+        giorni: 3,
+        minuti: 45,
+        livello: 'intermedio',
+        settimane: 8,
+        nuovo: true,
+      );
+      expect(s.profilo.nome, 'Marco');
+      expect(s.profilo.modoAvanzato, true);
+      expect(s.profilo.obiettivo, isEmpty);
+      expect(s.profilo.daZero, false);
+      expect(s.piano.map((r) => r.sport).toSet(), {'Corsa'});
+      expect(s.programma.every((p) => p.sport == 'Corsa'), true);
+      expect(
+        s.profilo.inizioEndurance,
+        inizioBlocchi(soloData(DateTime.now())),
+      );
+      expect(s.ultimoGiornoPiano!.isBefore(finePiano(DateTime.now(), 8)), true);
+    });
+  });
+}

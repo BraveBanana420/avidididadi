@@ -437,7 +437,7 @@ String spiegaMotivo(MotivoTest m, String sport) {
 /// Vero se la settimana di [lunedi] viene dopo una settimana leggera del
 /// piano (ogni 4 settimane dall'inizio la quarta è di scarico).
 bool dopoScarico(DateTime inizio, DateTime lunedi) {
-  final settimane = lunedi.difference(lunediDi(inizio)).inDays ~/ 7;
+  final settimane = settimaneTra(lunediDi(inizio), lunedi);
   return settimane > 0 && settimane % 4 == 0;
 }
 
