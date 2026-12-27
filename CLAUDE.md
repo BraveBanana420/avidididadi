@@ -4,7 +4,7 @@ Guida permanente per lavorare su questo progetto. Rispondi all'utente in **itali
 
 ## 1. Panoramica
 
-**Avidididadi** è un'app Android personale (Flutter) per pianificare e seguire gli allenamenti di forza, corsa, nuoto, bici, mobilità e arrampicata. Tutti i dati restano sul telefono: niente server, account o pubblicità.
+**Avidididadi** è un'app Android personale (Flutter) per pianificare e seguire gli allenamenti di forza, corsa, camminata, nuoto, bici, mobilità e arrampicata. Tutti i dati restano sul telefono: niente server, account o pubblicità.
 
 Le funzioni sono elencate in `README.md`.
 

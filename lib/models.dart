@@ -68,6 +68,7 @@ const fasce = ['Mattina', 'Pranzo', 'Pomeriggio', 'Sera'];
 const sportList = [
   'Forza',
   'Corsa',
+  'Camminata',
   'Nuoto',
   'Bici',
   'Mobilità',

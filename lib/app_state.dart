@@ -727,13 +727,13 @@ class AppState extends ChangeNotifier {
     return nuovo.programma.length;
   }
 
-  /// Sceglie quali sport tra corsa, nuoto e bici generare e prepara le sedute
+  /// Sceglie quali sport tra corsa, camminata, nuoto e bici generare e prepara le sedute
   /// da oggi in poi. Restituisce quante sedute sono state preparate.
   Future<int> creaPianoEndurance(Set<String> scelti) async {
     final oggi = soloData(DateTime.now());
     final tolti = profilo.sportGenerati.difference(scelti);
     if (profilo.inizioEndurance == null || profilo.sportGenerati.isEmpty) {
-      profilo.inizioEndurance = oggi;
+      profilo.inizioEndurance = inizioBlocchi(oggi);
     }
     profilo.sportGenerati = scelti;
     if (scelti.isEmpty) profilo.inizioEndurance = null;
@@ -976,7 +976,14 @@ class AppState extends ChangeNotifier {
       piano = conPrimaSedutaOggi(piano, oggi);
       await Storage.writePiano(piano);
     }
-    if (sport.contains('Forza')) await creaPianoForza('generale', livello);
+    if (sport.contains('Forza')) {
+      await creaPianoForza('generale', livello);
+    } else {
+      // Il livello conta anche senza forza: chi parte da zero comincia
+      // alternando corsa e camminata.
+      profilo.livello = livello;
+      await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
+    }
     final resistenza = {
       for (final s in sport)
         if (sportEndurance.contains(s) || s == sportMobilita) s,
@@ -1141,7 +1148,7 @@ class AppState extends ChangeNotifier {
     );
   }
 
-  /// Rigenera le sedute di corsa, nuoto e bici scelte da oggi in poi; i giorni
+  /// Rigenera le sedute di corsa, camminata, nuoto e bici scelte da oggi in poi; i giorni
   /// in cui lo sport è già stato svolto restano come sono.
   Future<int> _aggiornaResistenza() async {
     final inizio = profilo.inizioEndurance;
@@ -1339,7 +1346,7 @@ class AppState extends ChangeNotifier {
       if (profilo.eta != null) '${profilo.eta} anni',
       if (profilo.altezzaCm > 0) '${fmtNum(profilo.altezzaCm)} cm',
       if (peso != null) '${fmtNum(peso.$1)} kg',
-      if (profilo.livello.isNotEmpty) 'livello forza ${profilo.livello}',
+      if (profilo.livello.isNotEmpty) 'livello ${profilo.livello}',
     ].join(', ');
   }
 
@@ -1755,7 +1762,7 @@ class AppState extends ChangeNotifier {
     final nuovi = sportDaAttivare(piano, profilo.sportGenerati, oggi);
     if (nuovi.isEmpty) return;
     if (profilo.inizioEndurance == null || profilo.sportGenerati.isEmpty) {
-      profilo.inizioEndurance = oggi;
+      profilo.inizioEndurance = inizioBlocchi(oggi);
     }
     profilo.sportGenerati = {...profilo.sportGenerati, ...nuovi};
     await Storage.write('profilo.csv', profiloHeader, profilo.toRows());

@@ -6139,7 +6139,7 @@ abstract class AppLocalizations {
   /// screens/crea_piano_screen.dart
   ///
   /// In it, this message translates to:
-  /// **'L\'ultima corsa o uscita in bici della settimana dura di più e cresce col tempo. Spenta, durano tutte quanto hai scelto.'**
+  /// **'L\'ultima corsa, camminata o uscita in bici della settimana dura di più e cresce col tempo. Spenta, durano tutte quanto hai scelto.'**
   String get ultimaCorsaOUscita;
 
   /// screens/crea_piano_screen.dart
@@ -13525,6 +13525,78 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Trascina per girare'**
   String get vista3dTrascina;
+
+  /// benvenuto.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Al tuo passo, all\'aperto. Perfetta se parti da zero.'**
+  String get camminareAlTuoPasso;
+
+  /// screens/crea_piano_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Camminate tranquille, una a passo svelto e una più lunga.'**
+  String get camminateTranquilleSvelte;
+
+  /// generatore_endurance.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Camminata a passo comodo'**
+  String get camminataPassoComodo;
+
+  /// generatore_endurance.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Devi riuscire a chiacchierare senza fiatone.'**
+  String get passoComodoChiacchiera;
+
+  /// generatore_endurance.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Camminata a passo svelto'**
+  String get camminataPassoSvelto;
+
+  /// generatore_endurance.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Cammina come se fossi in ritardo: il respiro accelera, ma riesci ancora a parlare.'**
+  String get comeSeFossiInRitardo;
+
+  /// generatore_endurance.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Camminata lunga a passo costante'**
+  String get camminataLungaCostante;
+
+  /// generatore_endurance.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Finale a passo svelto'**
+  String get finalePassoSvelto;
+
+  /// glossario.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Camminata a passo comodo: abitua il corpo a muoversi e fa recuperare.'**
+  String get spiegaPasseggiata;
+
+  /// glossario.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Alterni tratti a passo svelto e tratti comodi: allena il fiato senza correre.'**
+  String get spiegaPassoSvelto;
+
+  /// glossario.dart
+  ///
+  /// In it, this message translates to:
+  /// **'La camminata più lunga della settimana, a passo costante: costruisce la resistenza.'**
+  String get spiegaCamminataLunga;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'es. 110-120 passi/min'**
+  String get es110120Ppm;
 }
 
 class _AppLocalizationsDelegate

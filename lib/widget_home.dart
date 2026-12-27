@@ -127,6 +127,7 @@ Map<String, dynamic> datiWidget({
 String _nomeIcona(String sport) => switch (sport.toLowerCase()) {
   'forza' => 'forza',
   'corsa' => 'corsa',
+  'camminata' => 'camminata',
   'nuoto' => 'nuoto',
   'bici' => 'bici',
   'mobilità' => 'mobilita',
@@ -137,6 +138,7 @@ String _nomeIcona(String sport) => switch (sport.toLowerCase()) {
 const _sportIcone = [
   'Forza',
   'Corsa',
+  'Camminata',
   'Nuoto',
   'Bici',
   'Mobilità',

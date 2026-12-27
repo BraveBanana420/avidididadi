@@ -39,6 +39,7 @@ class SchedeScreen extends StatelessWidget {
               for (final (sp, testo) in [
                 ('Forza', l10n.eserciziSerieRipetizioniKg),
                 ('Corsa', l10n.passiTempoODistanza),
+                ('Camminata', l10n.passiTempoODistanza),
                 ('Bici', l10n.passiTempoODistanza2),
                 ('Nuoto', l10n.vaschePasso100M),
               ])
@@ -1166,6 +1167,8 @@ Future<EsercizioScheda?> modificaPasso(
                         ? l10n.es8590Rpm
                         : stessoSport(sport, 'Corsa')
                         ? l10n.es170180Ppm
+                        : stessoSport(sport, 'Camminata')
+                        ? l10n.es110120Ppm
                         : l10n.es40BracciateAl,
                   ),
                 ),

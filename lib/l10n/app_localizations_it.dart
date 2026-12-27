@@ -3696,7 +3696,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get ultimaCorsaOUscita =>
-      'L\'ultima corsa o uscita in bici della settimana dura di più e cresce col tempo. Spenta, durano tutte quanto hai scelto.';
+      'L\'ultima corsa, camminata o uscita in bici della settimana dura di più e cresce col tempo. Spenta, durano tutte quanto hai scelto.';
 
   @override
   String get preparaSedute => 'Prepara le sedute';
@@ -8236,4 +8236,47 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get vista3dTrascina => 'Trascina per girare';
+
+  @override
+  String get camminareAlTuoPasso =>
+      'Al tuo passo, all\'aperto. Perfetta se parti da zero.';
+
+  @override
+  String get camminateTranquilleSvelte =>
+      'Camminate tranquille, una a passo svelto e una più lunga.';
+
+  @override
+  String get camminataPassoComodo => 'Camminata a passo comodo';
+
+  @override
+  String get passoComodoChiacchiera =>
+      'Devi riuscire a chiacchierare senza fiatone.';
+
+  @override
+  String get camminataPassoSvelto => 'Camminata a passo svelto';
+
+  @override
+  String get comeSeFossiInRitardo =>
+      'Cammina come se fossi in ritardo: il respiro accelera, ma riesci ancora a parlare.';
+
+  @override
+  String get camminataLungaCostante => 'Camminata lunga a passo costante';
+
+  @override
+  String get finalePassoSvelto => 'Finale a passo svelto';
+
+  @override
+  String get spiegaPasseggiata =>
+      'Camminata a passo comodo: abitua il corpo a muoversi e fa recuperare.';
+
+  @override
+  String get spiegaPassoSvelto =>
+      'Alterni tratti a passo svelto e tratti comodi: allena il fiato senza correre.';
+
+  @override
+  String get spiegaCamminataLunga =>
+      'La camminata più lunga della settimana, a passo costante: costruisce la resistenza.';
+
+  @override
+  String get es110120Ppm => 'es. 110-120 passi/min';
 }

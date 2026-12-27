@@ -40,6 +40,10 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
     super.dispose();
   }
 
+  /// L'ultimo sport dell'elenco, quando resta senza un vicino di riga.
+  static bool _daSolo(String s) =>
+      sportBenvenuto.length.isOdd && s == sportBenvenuto.keys.last;
+
   bool get _puoiAndare => switch (passo) {
     2 => sport.isNotEmpty,
     _ => true,
@@ -150,8 +154,8 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                     t,
                     l10n.cosaTiPiacerebbeFare,
                     l10n.puoiScegliernePiuUno,
-                    // Riquadri grandi da toccare, due per riga; la mobilità
-                    // (l'opzione più dolce) da sola, in fondo.
+                    // Riquadri grandi da toccare, due per riga; se sono
+                    // dispari l'ultimo occupa tutta la riga.
                     LayoutBuilder(
                       builder: (context, v) => Wrap(
                         spacing: 12,
@@ -159,11 +163,13 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                         children: [
                           for (final e in sportBenvenuto.entries)
                             SizedBox(
-                              width: (v.maxWidth - 12) / 2,
+                              width: _daSolo(e.key)
+                                  ? v.maxWidth
+                                  : (v.maxWidth - 12) / 2,
                               child: _TesseraSport(
                                 sport: e.key,
                                 testo: e.value,
-                                largo: false,
+                                largo: _daSolo(e.key),
                                 scelta: sport.contains(e.key),
                                 onTap: () => setState(
                                   () => sport.contains(e.key)

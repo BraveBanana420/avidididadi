@@ -1006,7 +1006,7 @@
   "comeCrescere": "{p0}: how to progress",
   "sedutaLungaCosaFare": "Long session, and what to do if it's easy",
   "sedutaLunga": "Long session",
-  "ultimaCorsaOUscita": "The last run or ride of the week lasts longer and grows over time. Off: they all last as long as you chose.",
+  "ultimaCorsaOUscita": "The last run, walk or ride of the week lasts longer and grows over time. Off: they all last as long as you chose.",
   "preparaSedute": "Prepare the sessions",
   "scegliQualiSportVuoi": "Choose the sports for which you want the app to write step-by-step workouts. It only prepares the ones you tick.",
   "qualiSport": "Which sports?",
@@ -2235,5 +2235,17 @@
   "brkGpsSpento": "{p0} needs GPS: turn on the phone's location and allow it for the app before the transition.",
   "vista3dApri": "3D view: turn the figure",
   "vista3dChiudi": "Back to the fixed view",
-  "vista3dTrascina": "Drag to turn"
+  "vista3dTrascina": "Drag to turn",
+  "camminareAlTuoPasso": "At your own pace, outdoors. Perfect if you're starting from zero.",
+  "camminateTranquilleSvelte": "Easy walks, one brisk walk and one longer walk.",
+  "camminataPassoComodo": "Walk at a comfortable pace",
+  "passoComodoChiacchiera": "You should be able to chat without getting out of breath.",
+  "camminataPassoSvelto": "Brisk walk",
+  "comeSeFossiInRitardo": "Walk as if you were running late: you breathe faster, but you can still talk.",
+  "camminataLungaCostante": "Long walk at a steady pace",
+  "finalePassoSvelto": "Brisk finish",
+  "spiegaPasseggiata": "A walk at a comfortable pace: it gets your body used to moving and helps you recover.",
+  "spiegaPassoSvelto": "You alternate brisk and comfortable stretches: it trains your breath without running.",
+  "spiegaCamminataLunga": "The longest walk of the week, at a steady pace: it builds endurance.",
+  "es110120Ppm": "e.g. 110-120 steps/min"
 }

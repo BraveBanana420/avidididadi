@@ -3684,7 +3684,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get ultimaCorsaOUscita =>
-      'The last run or ride of the week lasts longer and grows over time. Off: they all last as long as you chose.';
+      'The last run, walk or ride of the week lasts longer and grows over time. Off: they all last as long as you chose.';
 
   @override
   String get preparaSedute => 'Prepare the sessions';
@@ -8207,4 +8207,47 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get vista3dTrascina => 'Drag to turn';
+
+  @override
+  String get camminareAlTuoPasso =>
+      'At your own pace, outdoors. Perfect if you\'re starting from zero.';
+
+  @override
+  String get camminateTranquilleSvelte =>
+      'Easy walks, one brisk walk and one longer walk.';
+
+  @override
+  String get camminataPassoComodo => 'Walk at a comfortable pace';
+
+  @override
+  String get passoComodoChiacchiera =>
+      'You should be able to chat without getting out of breath.';
+
+  @override
+  String get camminataPassoSvelto => 'Brisk walk';
+
+  @override
+  String get comeSeFossiInRitardo =>
+      'Walk as if you were running late: you breathe faster, but you can still talk.';
+
+  @override
+  String get camminataLungaCostante => 'Long walk at a steady pace';
+
+  @override
+  String get finalePassoSvelto => 'Brisk finish';
+
+  @override
+  String get spiegaPasseggiata =>
+      'A walk at a comfortable pace: it gets your body used to moving and helps you recover.';
+
+  @override
+  String get spiegaPassoSvelto =>
+      'You alternate brisk and comfortable stretches: it trains your breath without running.';
+
+  @override
+  String get spiegaCamminataLunga =>
+      'The longest walk of the week, at a steady pace: it builds endurance.';
+
+  @override
+  String get es110120Ppm => 'e.g. 110-120 steps/min';
 }

@@ -3718,7 +3718,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get ultimaCorsaOUscita =>
-      'Το τελευταίο τρέξιμο ή η τελευταία διαδρομή της εβδομάδας διαρκεί περισσότερο και μεγαλώνει με τον καιρό. Κλειστό: όλες διαρκούν όσο διάλεξες.';
+      'Το τελευταίο τρέξιμο ή περπάτημα ή η τελευταία διαδρομή της εβδομάδας διαρκεί περισσότερο και μεγαλώνει με τον καιρό. Κλειστό: όλες διαρκούν όσο διάλεξες.';
 
   @override
   String get preparaSedute => 'Ετοίμασε τις προπονήσεις';
@@ -8270,4 +8270,47 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get vista3dTrascina => 'Σύρε για να γυρίσεις';
+
+  @override
+  String get camminareAlTuoPasso =>
+      'Στον ρυθμό σου, έξω. Ιδανικό αν ξεκινάς από το μηδέν.';
+
+  @override
+  String get camminateTranquilleSvelte =>
+      'Χαλαρά περπατήματα, ένα με γρήγορο βήμα και ένα πιο μεγάλο.';
+
+  @override
+  String get camminataPassoComodo => 'Περπάτημα με άνετο βήμα';
+
+  @override
+  String get passoComodoChiacchiera =>
+      'Πρέπει να μπορείς να κουβεντιάζεις χωρίς να λαχανιάζεις.';
+
+  @override
+  String get camminataPassoSvelto => 'Περπάτημα με γρήγορο βήμα';
+
+  @override
+  String get comeSeFossiInRitardo =>
+      'Περπάτα σαν να έχεις αργήσει: η αναπνοή επιταχύνεται, αλλά μπορείς ακόμα να μιλάς.';
+
+  @override
+  String get camminataLungaCostante => 'Μεγάλο περπάτημα με σταθερό βήμα';
+
+  @override
+  String get finalePassoSvelto => 'Γρήγορο βήμα στο τέλος';
+
+  @override
+  String get spiegaPasseggiata =>
+      'Περπάτημα με άνετο βήμα: συνηθίζει το σώμα στην κίνηση και βοηθά στην αποκατάσταση.';
+
+  @override
+  String get spiegaPassoSvelto =>
+      'Εναλλάσσεις γρήγορο και άνετο βήμα: γυμνάζει την αντοχή σου χωρίς τρέξιμο.';
+
+  @override
+  String get spiegaCamminataLunga =>
+      'Το πιο μεγάλο περπάτημα της εβδομάδας, με σταθερό βήμα: χτίζει αντοχή.';
+
+  @override
+  String get es110120Ppm => 'π.χ. 110-120 βήματα/λεπτό';
 }
