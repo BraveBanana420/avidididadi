@@ -192,7 +192,9 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                   _domanda(
                     t,
                     l10n.cosaTiPiacerebbeFare,
-                    l10n.puoiScegliernePiuUno,
+                    widget.nuovo
+                        ? l10n.pianoNuovoSostituisce
+                        : l10n.puoiScegliernePiuUno,
                     // Riquadri grandi da toccare, due per riga; se sono
                     // dispari l'ultimo occupa tutta la riga.
                     LayoutBuilder(
