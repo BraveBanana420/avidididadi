@@ -2,6 +2,12 @@
 
 Una sezione per ogni versione distribuita: novità rispetto alla precedente, molto in breve, una riga per punto senza a capo interni (il testo va anche sul Desktop come `Avidididadi-<versione>-novita.txt`).
 
+## 1.6.1
+
+- Esercizi: video più nitidi, con luci, ombre e riflessi realistici.
+- Figura: petto e glutei dalle forme più naturali.
+- Figura in 3D: più nitida, con le stesse luci dei video.
+
 ## 1.6.0
 
 - Esercizi: animazioni nuove per tutti i 154, con i muscoli al lavoro colorati.
