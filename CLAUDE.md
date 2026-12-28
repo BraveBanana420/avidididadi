@@ -35,7 +35,7 @@ flutter pub get
 dart format lib test                        # formattazione
 flutter analyze                             # deve dare "No issues found!"
 flutter test                                # tutti i test devono passare
-flutter build apk --release --split-per-abi --dart-define=COMMIT=$(git rev-parse --short HEAD) # APK firmato, arm64 ~163 MB (109 di video degli esercizi)
+flutter build apk --release --split-per-abi --dart-define=COMMIT=$(git rev-parse --short HEAD) # APK firmato, arm64 ~90 MB (36 di video degli esercizi)
 adb -s <seriale> install -r build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 ```
 

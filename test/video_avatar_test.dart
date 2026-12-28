@@ -62,7 +62,7 @@ class _FintoLettore extends VideoPlayerPlatform {
   Future<void> dispose(int playerId) async => comandi.add('chiudi');
   @override
   Widget buildViewWithOptions(VideoViewOptions options) =>
-      const SizedBox.expand(key: Key('video'));
+      const SizedBox.expand(key: Key('lettore finto'));
 }
 
 void main() {
@@ -86,7 +86,7 @@ void main() {
 
   testWidgets('il video si ripete muto, senza fermare la musica', (t) async {
     await mostra(t, 'Bodyweight_Squat');
-    expect(find.byKey(const Key('video')), findsOneWidget);
+    expect(find.byKey(const Key('lettore finto')), findsOneWidget);
     expect(
       lettore.comandi,
       containsAll([
@@ -113,7 +113,7 @@ void main() {
   testWidgets('se il video non si legge resta il primo fotogramma', (t) async {
     lettore.rotto = true;
     await mostra(t, 'Bodyweight_Squat');
-    expect(find.byKey(const Key('video')), findsNothing);
+    expect(find.byKey(const Key('lettore finto')), findsNothing);
     final img = t.widget<Image>(find.byType(Image));
     expect(
       (img.image as AssetImage).assetName,
