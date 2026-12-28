@@ -28,6 +28,10 @@ class EsercizioScheda {
   final String distanzaM; // "400"
   final String intensita; // "zona 2", "200 W", "passo 5:00/km"…
   final String obiettivo2; // obiettivo secondario, es. "85-90 rpm"
+  // Forza: esercizi vicini con lo stesso numero (da 1) sono un circuito, e
+  // [serie] sono i giri. 0: esercizio normale.
+  final int circuito;
+  final int recuperoGiriS; // riposo tra un giro e l'altro
   const EsercizioScheda({
     this.esercizio = '',
     required this.nome,
@@ -41,6 +45,8 @@ class EsercizioScheda {
     this.distanzaM = '',
     this.intensita = '',
     this.obiettivo2 = '',
+    this.circuito = 0,
+    this.recuperoGiriS = 0,
   });
 
   /// Un passo a tempo o a distanza (corsa, bici, nuoto).
@@ -63,6 +69,8 @@ class EsercizioScheda {
     String? distanzaM,
     String? intensita,
     String? obiettivo2,
+    int? circuito,
+    int? recuperoGiriS,
   }) => EsercizioScheda(
     esercizio: esercizio ?? this.esercizio,
     nome: nome ?? this.nome,
@@ -76,7 +84,16 @@ class EsercizioScheda {
     distanzaM: distanzaM ?? this.distanzaM,
     intensita: intensita ?? this.intensita,
     obiettivo2: obiettivo2 ?? this.obiettivo2,
+    circuito: circuito ?? this.circuito,
+    recuperoGiriS: recuperoGiriS ?? this.recuperoGiriS,
   );
+
+  /// Il riassunto per l'assistente, che non vede il titolo del circuito: i giri
+  /// vanno detti su ogni esercizio.
+  String get riassuntoCompleto => circuito > 0
+      ? '$riassunto (circuito $circuito: $serie giri, recupero $recuperoS s, '
+            '$recuperoGiriS s tra i giri)'
+      : riassunto;
 
   /// Forza: "3 × 10 · 90 s · 20 kg" oppure "3 × 10 · 20, 22,5, 25 kg".
   /// Resistenza: "6 × 400 m · zona 4 · recupero 90 s".
@@ -90,6 +107,15 @@ class EsercizioScheda {
         if (intensita.isNotEmpty) intensita,
         if (obiettivo2.isNotEmpty) obiettivo2,
         if (recuperoS > 0) l10n.recuperoS(recuperoS),
+      ].join(' · ');
+    }
+    // In un circuito giri e recuperi si dicono una volta sola, nel titolo.
+    if (circuito > 0) {
+      return [
+        RegExp(r'\p{L}', unicode: true).hasMatch(ripetizioni)
+            ? ripetizioni
+            : '$ripetizioni rip',
+        if (kg.isNotEmpty) '${kg.map(fmtKg).join(', ')} kg',
       ].join(' · ');
     }
     return [
@@ -229,6 +255,9 @@ const schedeEserciziHeader = [
   'distanza_m',
   'intensita',
   'obiettivo_2',
+  // Circuiti di forza.
+  'circuito',
+  'recupero_giri_s',
 ];
 
 String _kgTesto(List<double> kg) => kg.map(fmtKg).join(';');
@@ -276,6 +305,8 @@ List<List<String>> righeEserciziSchede(List<Scheda> schede) => [
           e.distanzaM,
           e.intensita,
           e.obiettivo2,
+          e.circuito > 0 ? '${e.circuito}' : '',
+          e.recuperoGiriS > 0 ? '${e.recuperoGiriS}' : '',
         ],
 ];
 
@@ -317,6 +348,8 @@ List<Scheda> schedeDa(Tabella? schede, Tabella? esercizi) {
           distanzaM: esercizi.v(r, 'distanza_m'),
           intensita: esercizi.v(r, 'intensita'),
           obiettivo2: esercizi.v(r, 'obiettivo_2'),
+          circuito: int.tryParse(esercizi.v(r, 'circuito')) ?? 0,
+          recuperoGiriS: int.tryParse(esercizi.v(r, 'recupero_giri_s')) ?? 0,
         ),
       ));
     }
@@ -388,6 +421,8 @@ List<WorkoutStep> passiScheda(
         esercizio: forza ? e.esercizio : '',
         kg: forza ? _kgTesto(e.kg) : '',
         obiettivo2: forza ? '' : e.obiettivo2,
+        circuito: forza ? e.circuito : 0,
+        recuperoGiriS: forza ? e.recuperoGiriS : 0,
       ),
   ];
 }

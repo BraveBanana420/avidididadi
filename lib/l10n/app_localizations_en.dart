@@ -8288,4 +8288,83 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get pianoNuovoSpiega =>
       'Answer the questions again: sports, days, length and level.';
+
+  @override
+  String get crcTitolo => 'Circuits';
+
+  @override
+  String get crcSpiegazione =>
+      'Several exercises one after the other, repeated for a number of rounds: for HIIT, cardio and bodyweight training.';
+
+  @override
+  String get crcCrea => 'Create a circuit';
+
+  @override
+  String get crcAggiungi => 'Add circuit';
+
+  @override
+  String get crcEsNome => 'E.g. Morning HIIT';
+
+  @override
+  String get crcEliminareTesto => 'Workouts already done stay in your history.';
+
+  @override
+  String get crcGiri => 'Rounds';
+
+  @override
+  String get crcTraEsercizi => 'Rest between exercises';
+
+  @override
+  String get crcTraGiri => 'Rest between rounds';
+
+  @override
+  String get crcVuoto => 'Add the exercises to do in each round.';
+
+  @override
+  String get crcTempiPronti => 'Same time for all';
+
+  @override
+  String get crcTempiProntiSpiega =>
+      'Seconds of work and rest. For reps, tap an exercise.';
+
+  @override
+  String get crcFine => 'After the circuit';
+
+  @override
+  String crcQuantiGiri(Object p0) {
+    return '$p0 rounds';
+  }
+
+  @override
+  String crcCirca(Object p0) {
+    return 'about $p0 min';
+  }
+
+  @override
+  String crcRecuperoGiri(Object p0) {
+    return '$p0 s between rounds';
+  }
+
+  @override
+  String crcGiro(Object p0, Object p1) {
+    return 'Round $p0 of $p1';
+  }
+
+  @override
+  String crcPoiGiro(Object p0, Object p1) {
+    return 'Then round $p0 of $p1';
+  }
+
+  @override
+  String crcMeno(Object p0) {
+    return '$p0: less';
+  }
+
+  @override
+  String crcPiu(Object p0) {
+    return '$p0: more';
+  }
+
+  @override
+  String get crcUnGiro => '1 round';
 }

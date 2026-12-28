@@ -20,6 +20,7 @@ import 'backup.dart';
 import 'backup_auto.dart';
 import 'brick.dart';
 import 'brick_agente.dart';
+import 'circuito.dart';
 import 'benvenuto.dart';
 import 'condivisione.dart';
 import 'contapassi.dart';
@@ -306,6 +307,7 @@ class AppState extends ChangeNotifier {
       await Storage.readTabella('schede_esercizi.csv'),
     );
     await _caricaBrick();
+    await _caricaCircuiti();
     final tabProfilo = await Storage.readTabella('profilo.csv');
     profilo = Profilo.da(tabProfilo);
     if (tabProfilo != null &&
@@ -3351,6 +3353,44 @@ class AppState extends ChangeNotifier {
       serieHeader,
       serieFatte.map((s) => s.toRow()).toList(),
     );
+    notifyListeners();
+  }
+
+  // ---------------------------------------------------------------------
+  // Circuiti salvati, da rifare quando si vuole
+
+  List<Circuito> circuiti = [];
+
+  Future<void> _caricaCircuiti() async {
+    circuiti = circuitiDa(
+      await Storage.readTabella('circuiti.csv'),
+      await Storage.readTabella('circuiti_esercizi.csv'),
+    );
+  }
+
+  Future<void> _salvaCircuiti() async {
+    await Storage.write(
+      'circuiti.csv',
+      circuitiHeader,
+      righeCircuiti(circuiti),
+    );
+    await Storage.write(
+      'circuiti_esercizi.csv',
+      schedeEserciziHeader,
+      righeEserciziCircuiti(circuiti),
+    );
+  }
+
+  Future<void> salvaCircuito(Circuito c) async {
+    final i = circuiti.indexWhere((x) => x.id == c.id);
+    circuiti = i < 0 ? [...circuiti, c] : ([...circuiti]..[i] = c);
+    await _salvaCircuiti();
+    notifyListeners();
+  }
+
+  Future<void> eliminaCircuito(String id) async {
+    circuiti = circuiti.where((c) => c.id != id).toList();
+    await _salvaCircuiti();
     notifyListeners();
   }
 

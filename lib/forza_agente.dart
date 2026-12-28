@@ -301,7 +301,7 @@ List<String> righeForzaAssistente({
     righe.add(
       'Scheda di forza "${s.nome}" dal ${isoData(s.inizio)}'
       '${s.fine == null ? '' : ' al ${isoData(s.fine!)}'}: '
-      '${[for (final g in s.giorni) '${g.nome} (${(g.giorni.toList()..sort()).map(_giornoBreve).join(', ')}): ${g.esercizi.map((e) => '${e.esercizio.isEmpty ? e.nome : e.esercizio} ${e.riassunto}').join('; ')}'].join(' | ')}',
+      '${[for (final g in s.giorni) '${g.nome} (${(g.giorni.toList()..sort()).map(_giornoBreve).join(', ')}): ${g.esercizi.map((e) => '${e.esercizio.isEmpty ? e.nome : e.esercizio} ${e.riassuntoCompleto}').join('; ')}'].join(' | ')}',
     );
   }
 

@@ -13651,6 +13651,132 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Rispondi di nuovo alle domande: sport, giorni, durata e livello.'**
   String get pianoNuovoSpiega;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Circuiti'**
+  String get crcTitolo;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Più esercizi uno dopo l\'altro, da ripetere per un certo numero di giri: per HIIT, cardio e corpo libero.'**
+  String get crcSpiegazione;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Crea un circuito'**
+  String get crcCrea;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi circuito'**
+  String get crcAggiungi;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Es. HIIT del mattino'**
+  String get crcEsNome;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Gli allenamenti già fatti restano nello storico.'**
+  String get crcEliminareTesto;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Giri'**
+  String get crcGiri;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Recupero tra gli esercizi'**
+  String get crcTraEsercizi;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Recupero tra i giri'**
+  String get crcTraGiri;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi gli esercizi da fare in ogni giro.'**
+  String get crcVuoto;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Stesso tempo per tutti'**
+  String get crcTempiPronti;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Secondi di lavoro e di recupero. Per le ripetizioni tocca un esercizio.'**
+  String get crcTempiProntiSpiega;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Dopo il circuito'**
+  String get crcFine;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} giri'**
+  String crcQuantiGiri(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'circa {p0} min'**
+  String crcCirca(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} s tra i giri'**
+  String crcRecuperoGiri(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Giro {p0} di {p1}'**
+  String crcGiro(Object p0, Object p1);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Poi giro {p0} di {p1}'**
+  String crcPoiGiro(Object p0, Object p1);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}: meno'**
+  String crcMeno(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}: più'**
+  String crcPiu(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'1 giro'**
+  String get crcUnGiro;
 }
 
 class _AppLocalizationsDelegate

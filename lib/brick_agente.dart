@@ -171,7 +171,7 @@ String _riassunto(ParteBrick p) => [
   p.sport,
   if (p.alChiuso) 'indoor',
   if (p.esercizi.isNotEmpty)
-    '(${p.esercizi.map((e) => '${e.nome} ${e.riassunto}').join('; ')})'
+    '(${p.esercizi.map((e) => '${e.nome} ${e.riassuntoCompleto}').join('; ')})'
   else if (p.durataMin > 0)
     '${p.durataMin} min'
   else

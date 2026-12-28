@@ -244,6 +244,8 @@ EsercizioScheda esercizioDaPasso(WorkoutStep p, String sport) {
     distanzaM: p.distanzaM,
     intensita: p.intensita,
     obiettivo2: p.obiettivo2,
+    circuito: p.circuito,
+    recuperoGiriS: p.recuperoGiriS,
   );
 }
 

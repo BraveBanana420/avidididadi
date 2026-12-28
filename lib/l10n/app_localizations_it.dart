@@ -8317,4 +8317,84 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get pianoNuovoSpiega =>
       'Rispondi di nuovo alle domande: sport, giorni, durata e livello.';
+
+  @override
+  String get crcTitolo => 'Circuiti';
+
+  @override
+  String get crcSpiegazione =>
+      'Più esercizi uno dopo l\'altro, da ripetere per un certo numero di giri: per HIIT, cardio e corpo libero.';
+
+  @override
+  String get crcCrea => 'Crea un circuito';
+
+  @override
+  String get crcAggiungi => 'Aggiungi circuito';
+
+  @override
+  String get crcEsNome => 'Es. HIIT del mattino';
+
+  @override
+  String get crcEliminareTesto =>
+      'Gli allenamenti già fatti restano nello storico.';
+
+  @override
+  String get crcGiri => 'Giri';
+
+  @override
+  String get crcTraEsercizi => 'Recupero tra gli esercizi';
+
+  @override
+  String get crcTraGiri => 'Recupero tra i giri';
+
+  @override
+  String get crcVuoto => 'Aggiungi gli esercizi da fare in ogni giro.';
+
+  @override
+  String get crcTempiPronti => 'Stesso tempo per tutti';
+
+  @override
+  String get crcTempiProntiSpiega =>
+      'Secondi di lavoro e di recupero. Per le ripetizioni tocca un esercizio.';
+
+  @override
+  String get crcFine => 'Dopo il circuito';
+
+  @override
+  String crcQuantiGiri(Object p0) {
+    return '$p0 giri';
+  }
+
+  @override
+  String crcCirca(Object p0) {
+    return 'circa $p0 min';
+  }
+
+  @override
+  String crcRecuperoGiri(Object p0) {
+    return '$p0 s tra i giri';
+  }
+
+  @override
+  String crcGiro(Object p0, Object p1) {
+    return 'Giro $p0 di $p1';
+  }
+
+  @override
+  String crcPoiGiro(Object p0, Object p1) {
+    return 'Poi giro $p0 di $p1';
+  }
+
+  @override
+  String crcMeno(Object p0) {
+    return '$p0: meno';
+  }
+
+  @override
+  String crcPiu(Object p0) {
+    return '$p0: più';
+  }
+
+  @override
+  String get crcUnGiro => '1 giro';
 }

@@ -8351,4 +8351,84 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get pianoNuovoSpiega =>
       'Απάντησε ξανά στις ερωτήσεις: αθλήματα, μέρες, διάρκεια και επίπεδο.';
+
+  @override
+  String get crcTitolo => 'Κυκλικές προπονήσεις';
+
+  @override
+  String get crcSpiegazione =>
+      'Πολλές ασκήσεις η μία μετά την άλλη, που επαναλαμβάνονται για μερικούς γύρους: για HIIT, καρδιο και ασκήσεις με το βάρος του σώματος.';
+
+  @override
+  String get crcCrea => 'Δημιούργησε ένα κύκλωμα';
+
+  @override
+  String get crcAggiungi => 'Προσθήκη κυκλώματος';
+
+  @override
+  String get crcEsNome => 'Π.χ. Πρωινό HIIT';
+
+  @override
+  String get crcEliminareTesto =>
+      'Οι προπονήσεις που έγιναν μένουν στο ιστορικό.';
+
+  @override
+  String get crcGiri => 'Γύροι';
+
+  @override
+  String get crcTraEsercizi => 'Διάλειμμα μεταξύ ασκήσεων';
+
+  @override
+  String get crcTraGiri => 'Διάλειμμα μεταξύ γύρων';
+
+  @override
+  String get crcVuoto => 'Πρόσθεσε τις ασκήσεις κάθε γύρου.';
+
+  @override
+  String get crcTempiPronti => 'Ίδιος χρόνος για όλες';
+
+  @override
+  String get crcTempiProntiSpiega =>
+      'Δευτερόλεπτα άσκησης και διαλείμματος. Για επαναλήψεις πάτησε μια άσκηση.';
+
+  @override
+  String get crcFine => 'Μετά το κύκλωμα';
+
+  @override
+  String crcQuantiGiri(Object p0) {
+    return '$p0 γύροι';
+  }
+
+  @override
+  String crcCirca(Object p0) {
+    return 'περίπου $p0 λεπ.';
+  }
+
+  @override
+  String crcRecuperoGiri(Object p0) {
+    return '$p0 δευτ. μεταξύ γύρων';
+  }
+
+  @override
+  String crcGiro(Object p0, Object p1) {
+    return 'Γύρος $p0 από $p1';
+  }
+
+  @override
+  String crcPoiGiro(Object p0, Object p1) {
+    return 'Μετά γύρος $p0 από $p1';
+  }
+
+  @override
+  String crcMeno(Object p0) {
+    return '$p0: λιγότερο';
+  }
+
+  @override
+  String crcPiu(Object p0) {
+    return '$p0: περισσότερο';
+  }
+
+  @override
+  String get crcUnGiro => '1 γύρος';
 }

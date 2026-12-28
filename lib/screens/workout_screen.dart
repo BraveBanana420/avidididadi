@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../avviso.dart';
 import '../adattamento.dart';
 import '../app_state.dart';
+import '../circuito.dart';
 import '../arrampicata.dart';
 import '../attivita.dart';
 import '../dati_live.dart';
@@ -339,6 +340,21 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
         if (s.fase != faseCorrente) {
           faseCorrente = s.fase;
           if (s.fase.isNotEmpty) children.add(_TitoloFase(mostra(s.fase)));
+        }
+        // Giri e recuperi del circuito una volta sola, sopra i suoi esercizi.
+        if (s.circuito > 0 && (k == 0 || steps[k - 1].circuito != s.circuito)) {
+          children.add(
+            _TitoloFase(
+              [
+                l10n.circuito,
+                quantiGiri(int.tryParse(s.serie) ?? 1),
+                if (s.recuperoS.isNotEmpty) l10n.recuperoS(s.recuperoS),
+                if (s.recuperoGiriS > 0) l10n.crcRecuperoGiri(s.recuperoGiriS),
+              ].join(' · '),
+            ),
+          );
+        } else if (s.circuito == 0 && k > 0 && steps[k - 1].circuito > 0) {
+          children.add(_TitoloFase(l10n.crcFine));
         }
         final esercizio = perId[s.esercizio];
         final scelto = selezionato == s.ordine;

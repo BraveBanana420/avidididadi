@@ -136,6 +136,8 @@ const workoutHeader = [
   'id_esercizio',
   'kg', // aggiunta: pesi per serie dalla scheda del personal trainer
   'obiettivo_2', // aggiunta: obiettivo secondario, es. "85-90 rpm"
+  'circuito', // aggiunte: passi vicini con lo stesso numero, fatti a giri
+  'recupero_giri_s',
 ];
 const programmaHeader = ['data', 'sport', 'id_workout'];
 
@@ -541,6 +543,10 @@ class WorkoutStep {
   final String esercizio; // id nel catalogo esercizi, se c'è
   final String kg; // pesi per serie, es. "20;22,5;25" (vuoto se non detti)
   final String obiettivo2; // obiettivo secondario, es. "85-90 rpm"
+  /// Passi vicini con lo stesso numero (da 1) sono un circuito, e [serie]
+  /// sono i giri. 0: passo normale.
+  final int circuito;
+  final int recuperoGiriS; // riposo tra un giro e l'altro
 
   const WorkoutStep({
     required this.id,
@@ -560,6 +566,8 @@ class WorkoutStep {
     this.esercizio = '',
     this.kg = '',
     this.obiettivo2 = '',
+    this.circuito = 0,
+    this.recuperoGiriS = 0,
   });
 
   /// Lo stesso passo sotto un altro id (es. la seduta spostata a un altro giorno).
@@ -581,6 +589,8 @@ class WorkoutStep {
     esercizio: esercizio,
     kg: kg,
     obiettivo2: obiettivo2,
+    circuito: circuito,
+    recuperoGiriS: recuperoGiriS,
   );
 
   List<String> toRow() => [
@@ -601,6 +611,8 @@ class WorkoutStep {
     esercizio,
     kg,
     obiettivo2,
+    circuito > 0 ? '$circuito' : '',
+    recuperoGiriS > 0 ? '$recuperoGiriS' : '',
   ];
 
   static WorkoutStep? da(Tabella t, List<String> r) {
@@ -624,6 +636,8 @@ class WorkoutStep {
       esercizio: t.v(r, 'id_esercizio'),
       kg: t.v(r, 'kg'),
       obiettivo2: t.v(r, 'obiettivo_2'),
+      circuito: numero(t.v(r, 'circuito')).round(),
+      recuperoGiriS: numero(t.v(r, 'recupero_giri_s')).round(),
     );
   }
 
@@ -637,6 +651,8 @@ class WorkoutStep {
               ? ripetizioni
               : '$ripetizioni rip')
         : '';
+    // In un circuito giri e recuperi si dicono una volta sola, nel titolo.
+    if (circuito > 0) return qta;
     if (serie.isNotEmpty && qta.isNotEmpty) {
       p.add('$serie x $qta');
     } else if (serie.isNotEmpty) {

@@ -12148,5 +12148,130 @@
   "pianoNuovoSpiega": "Rispondi di nuovo alle domande: sport, giorni, durata e livello.",
   "@pianoNuovoSpiega": {
     "description": "screens/crea_piano_screen.dart"
+  },
+  "crcTitolo": "Circuiti",
+  "@crcTitolo": {
+    "description": "circuito"
+  },
+  "crcSpiegazione": "Più esercizi uno dopo l'altro, da ripetere per un certo numero di giri: per HIIT, cardio e corpo libero.",
+  "@crcSpiegazione": {
+    "description": "circuito"
+  },
+  "crcCrea": "Crea un circuito",
+  "@crcCrea": {
+    "description": "circuito"
+  },
+  "crcAggiungi": "Aggiungi circuito",
+  "@crcAggiungi": {
+    "description": "circuito"
+  },
+  "crcEsNome": "Es. HIIT del mattino",
+  "@crcEsNome": {
+    "description": "circuito"
+  },
+  "crcEliminareTesto": "Gli allenamenti già fatti restano nello storico.",
+  "@crcEliminareTesto": {
+    "description": "circuito"
+  },
+  "crcGiri": "Giri",
+  "@crcGiri": {
+    "description": "circuito"
+  },
+  "crcTraEsercizi": "Recupero tra gli esercizi",
+  "@crcTraEsercizi": {
+    "description": "circuito"
+  },
+  "crcTraGiri": "Recupero tra i giri",
+  "@crcTraGiri": {
+    "description": "circuito"
+  },
+  "crcVuoto": "Aggiungi gli esercizi da fare in ogni giro.",
+  "@crcVuoto": {
+    "description": "circuito"
+  },
+  "crcTempiPronti": "Stesso tempo per tutti",
+  "@crcTempiPronti": {
+    "description": "circuito"
+  },
+  "crcTempiProntiSpiega": "Secondi di lavoro e di recupero. Per le ripetizioni tocca un esercizio.",
+  "@crcTempiProntiSpiega": {
+    "description": "circuito"
+  },
+  "crcFine": "Dopo il circuito",
+  "@crcFine": {
+    "description": "circuito"
+  },
+  "crcQuantiGiri": "{p0} giri",
+  "@crcQuantiGiri": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcCirca": "circa {p0} min",
+  "@crcCirca": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcRecuperoGiri": "{p0} s tra i giri",
+  "@crcRecuperoGiri": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcGiro": "Giro {p0} di {p1}",
+  "@crcGiro": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcPoiGiro": "Poi giro {p0} di {p1}",
+  "@crcPoiGiro": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcMeno": "{p0}: meno",
+  "@crcMeno": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcPiu": "{p0}: più",
+  "@crcPiu": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcUnGiro": "1 giro",
+  "@crcUnGiro": {
+    "description": "circuito"
   }
 }

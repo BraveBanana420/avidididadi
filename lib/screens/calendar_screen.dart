@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../generatore_endurance.dart';
 import '../avviso.dart';
 import '../brick.dart';
+import '../circuito.dart';
 import '../app_state.dart';
 import '../contapassi.dart';
 import '../attivita.dart';
@@ -23,6 +24,7 @@ import 'altra_attivita_sheet.dart';
 import 'backup_card.dart';
 import 'benvenuto_screen.dart';
 import 'brick_screen.dart';
+import 'circuito_screen.dart';
 import 'consiglio_card.dart';
 import 'energia.dart';
 import 'esecuzione_screen.dart';
@@ -1955,7 +1957,7 @@ Future<(String, String, String)?> scegliAttivitaLibera(
   BuildContext context, {
   required String titolo,
   required String sottotitolo,
-  bool conBrick = false, // anche "Brick": più sport di fila
+  bool conBrick = false, // anche "Circuito" e "Brick"
 }) => showModalBottomSheet<(String, String, String)>(
   context: context,
   showDragHandle: true,
@@ -1987,7 +1989,14 @@ Future<(String, String, String)?> scegliAttivitaLibera(
                     nome: mostra(a.$3),
                     onTap: () => Navigator.pop(c, a),
                   ),
-                if (conBrick)
+                if (conBrick) ...[
+                  _Scelta(
+                    sport: sceltaCircuito,
+                    icona: Icons.loop_rounded,
+                    nome: l10n.circuito,
+                    onTap: () =>
+                        Navigator.pop(c, (sceltaCircuito, '', sceltaCircuito)),
+                  ),
                   _Scelta(
                     sport: sceltaBrick,
                     icona: Icons.swap_horiz_rounded,
@@ -1995,6 +2004,7 @@ Future<(String, String, String)?> scegliAttivitaLibera(
                     onTap: () =>
                         Navigator.pop(c, (sceltaBrick, '', sceltaBrick)),
                   ),
+                ],
               ],
             ),
           ],
@@ -2018,6 +2028,12 @@ class PulsanteLibera extends StatelessWidget {
       conBrick: true,
     );
     if (scelta == null || !context.mounted) return;
+    if (scelta.$1 == sceltaCircuito) {
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => CircuitiScreen(state: state)),
+      );
+      return;
+    }
     if (scelta.$1 == sceltaBrick) {
       await Navigator.of(context).push(
         MaterialPageRoute<void>(builder: (_) => BrickScreen(state: state)),

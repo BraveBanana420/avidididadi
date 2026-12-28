@@ -1,3 +1,4 @@
+import 'circuito.dart';
 import 'models.dart';
 import 'l10n/lingua.dart';
 
@@ -119,80 +120,40 @@ double? _metriPrevisti(String testo) {
   return m != null && m > 0 ? m : null;
 }
 
-/// I blocchi da eseguire, nell'ordine dei passi.
+/// I blocchi da eseguire, nell'ordine dei passi. I passi di un circuito si
+/// alternano: un giro di tutti, poi il giro dopo.
 List<Blocco> blocchiDa(List<WorkoutStep> passi) {
   final ordinati = [...passi]..sort((a, b) => a.ordine.compareTo(b.ordine));
   final out = <Blocco>[];
-  for (var p = 0; p < ordinati.length; p++) {
-    final s = ordinati[p];
-    final n = (int.tryParse(s.serie.trim()) ?? 1).clamp(1, 50).toInt();
-    final rec = int.tryParse(s.recuperoS.trim()) ?? 0;
-    final quanti = _quantita(s);
-    final titolo = s.descrizione.isEmpty ? s.nome : s.descrizione;
-    // "30 s per lato": due blocchi da 30 s, prima a destra e poi a sinistra,
-    // ognuno con il suo conto alla rovescia e la voce che dice il lato, con
-    // in mezzo qualche secondo per girarsi.
-    final perLatoS = _secondiPerLato(s);
+  final indici = [for (var p = 0; p < ordinati.length; p++) p];
+  for (final g in gruppiCircuito(indici, (p) => ordinati[p].circuito)) {
+    final primo = ordinati[g.first];
+    final n = (int.tryParse(primo.serie.trim()) ?? 1).clamp(1, 50).toInt();
+    final circuito = primo.circuito > 0;
     for (var i = 1; i <= n; i++) {
-      Blocco lavoro({int lato = 0}) => Blocco(
-        tipo: TipoBlocco.lavoro,
-        titolo: titolo,
-        dettaglio: [
-          // Nell'arrampicata le "serie" di un passo sono le ripetizioni.
-          if (n > 1)
-            s.sport == 'Arrampicata'
-                ? l10n.ripetizione(i, n)
-                : l10n.serie(i, n),
-          if (lato == latoDestro) l10n.latoDestro,
-          if (lato == latoSinistro) l10n.latoSinistro,
-          if (lato != 0) '$perLatoS s' else if (quanti.isNotEmpty) quanti,
-        ].join(' · '),
-        intensita: s.intensita,
-        obiettivo2: s.obiettivo2,
-        // Il consiglio del passo una volta sola, sul primo lato.
-        note: lato == latoSinistro ? '' : s.note,
-        fase: s.fase,
-        esercizio: s.esercizio,
-        secondi: lato != 0 ? perLatoS : secondiDi(s),
-        passo: p,
-        serie: i,
-        ripetizioni: s.ripetizioni,
-        kg: kgDellaSerie(s.kg, i),
-        kgPerSerie: s.kg.split(';').toSet().length > 1,
-        metri: _metriPrevisti(s.distanzaM),
-        lato: lato,
-      );
-      if (perLatoS != null) {
-        out
-          ..add(lavoro(lato: latoDestro))
-          ..add(
-            Blocco(
-              tipo: TipoBlocco.recupero,
-              titolo: 'Cambia lato',
-              fase: s.fase,
-              secondi: pausaCambioLato,
-              passo: p,
-              serie: i,
-              lato: latoSinistro,
-            ),
-          )
-          ..add(lavoro(lato: latoSinistro));
-      } else {
-        out.add(lavoro());
-      }
-      // Recupero tra le serie, e dopo l'ultima se c'è un altro passo.
-      final ultimoDelWorkout = i == n && p == ordinati.length - 1;
-      if (rec > 0 && !ultimoDelWorkout) {
+      for (final p in g) {
+        final s = ordinati[p];
+        out.addAll(_lavoro(s, p, i, n));
+        // Recupero tra le serie (o i giri), e dopo l'ultima se c'è un altro
+        // passo.
+        final fineGiro = p == g.last;
+        final rec = circuito && fineGiro
+            ? s.recuperoGiriS
+            : int.tryParse(s.recuperoS.trim()) ?? 0;
+        final ultimoDelWorkout = i == n && fineGiro && p == ordinati.length - 1;
+        if (rec <= 0 || ultimoDelWorkout) continue;
         out.add(
           Blocco(
             tipo: TipoBlocco.recupero,
             titolo: 'Recupero',
-            dettaglio: i < n
-                ? s.sport == 'Arrampicata'
-                      ? l10n.poiRipetizione(i + 1, n)
-                      : l10n.poiSerie(i + 1, n)
-                : '',
-            note: siCammina(s.sport) || s.sport == 'Bici'
+            dettaglio: i == n || !fineGiro
+                ? ''
+                : circuito
+                ? l10n.crcPoiGiro(i + 1, n)
+                : s.sport == 'Arrampicata'
+                ? l10n.poiRipetizione(i + 1, n)
+                : l10n.poiSerie(i + 1, n),
+            note: s.sport == 'Corsa' || s.sport == 'Bici'
                 ? l10n.continuaPianoSenzaFermarti
                 : l10n.respiraBeviSorsoAcqua,
             fase: s.fase,
@@ -202,6 +163,77 @@ List<Blocco> blocchiDa(List<WorkoutStep> passi) {
         );
       }
     }
+  }
+  return out;
+}
+
+/// La serie (o il giro) [i] di [n] del passo [s]. "30 s per lato": due blocchi
+/// da 30 s, prima a destra e poi a sinistra, ognuno con il suo conto alla
+/// rovescia e la voce che dice il lato, con in mezzo qualche secondo per
+/// girarsi.
+List<Blocco> _lavoro(WorkoutStep s, int p, int i, int n) {
+  final quanti = _quantita(s);
+  final perLatoS = _secondiPerLato(s);
+  Blocco lavoro({int lato = 0}) => Blocco(
+    tipo: TipoBlocco.lavoro,
+    titolo: s.descrizione.isEmpty ? s.nome : s.descrizione,
+    dettaglio: [
+      // Nell'arrampicata le "serie" di un passo sono le ripetizioni.
+      if (n > 1)
+        s.circuito > 0
+            ? l10n.crcGiro(i, n)
+            : s.sport == 'Arrampicata'
+            ? l10n.ripetizione(i, n)
+            : l10n.serie(i, n),
+      if (lato == latoDestro) l10n.latoDestro,
+      if (lato == latoSinistro) l10n.latoSinistro,
+      if (lato != 0) '$perLatoS s' else if (quanti.isNotEmpty) quanti,
+    ].join(' · '),
+    intensita: s.intensita,
+    obiettivo2: s.obiettivo2,
+    // Il consiglio del passo una volta sola, sul primo lato.
+    note: lato == latoSinistro ? '' : s.note,
+    fase: s.fase,
+    esercizio: s.esercizio,
+    secondi: lato != 0 ? perLatoS : secondiDi(s),
+    passo: p,
+    serie: i,
+    ripetizioni: s.ripetizioni,
+    kg: kgDellaSerie(s.kg, i),
+    kgPerSerie: s.kg.split(';').toSet().length > 1,
+    metri: _metriPrevisti(s.distanzaM),
+    lato: lato,
+  );
+  if (perLatoS == null) return [lavoro()];
+  return [
+    lavoro(lato: latoDestro),
+    Blocco(
+      tipo: TipoBlocco.recupero,
+      titolo: 'Cambia lato',
+      fase: s.fase,
+      secondi: pausaCambioLato,
+      passo: p,
+      serie: i,
+      lato: latoSinistro,
+    ),
+    lavoro(lato: latoSinistro),
+  ];
+}
+
+enum StatoPasso { daFare, iniziato, fatto }
+
+/// A che punto è ogni passo quando si è al blocco [i], per la barra in alto.
+/// In un circuito si torna sugli stessi passi a ogni giro: un passo è fatto
+/// solo dopo l'ultimo. Con [i] a -1 non si è ancora partiti.
+List<StatoPasso> statoPassi(List<Blocco> blocchi, int i) {
+  final n = blocchi.isEmpty ? 0 : blocchi.last.passo + 1;
+  final out = List.filled(n, StatoPasso.fatto);
+  for (var k = blocchi.length - 1; k >= i && k >= 0; k--) {
+    out[blocchi[k].passo] = StatoPasso.daFare;
+  }
+  for (var k = 0; k <= i && k < blocchi.length; k++) {
+    final p = blocchi[k].passo;
+    if (out[p] == StatoPasso.daFare) out[p] = StatoPasso.iniziato;
   }
   return out;
 }

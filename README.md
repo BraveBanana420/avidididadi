@@ -34,6 +34,9 @@ The app is available in Italian, English and Greek.
   GPS for running, walking and cycling (also with the screen off); routes to
   follow with turn-by-turn voice directions. The voice can speak a different
   language from the app (Italian, English or Greek).
+- **Circuits**: several exercises in a row repeated for a number of rounds
+  (HIIT, cardio, bodyweight), timed or by reps, with rests between exercises
+  and between rounds; on their own, inside a training plan or in a brick.
 - **Brick**: any sports back to back in a single workout (e.g. smart trainer,
   then a run), with a tap to switch and the time of each transition (T1, T2…).
 - **Smart trainer** (FTMS, e.g. Tacx Flux S): ERG mode with the watts of each

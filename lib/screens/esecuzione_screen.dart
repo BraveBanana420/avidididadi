@@ -193,7 +193,6 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
   static const _preparazione = 5; // secondi prima del primo esercizio
 
   late final List<Blocco> blocchi = blocchiDa(widget.passi);
-  late final int nPassi = blocchi.isEmpty ? 0 : blocchi.last.passo + 1;
   final totale = Stopwatch();
   final blocco = Stopwatch();
 
@@ -1077,7 +1076,8 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
     // La serie prima dello stesso esercizio, in questa seduta.
     (int, double)? precedente;
     for (var j = k - 1; j >= 0; j--) {
-      if (blocchi[j].passo != x.passo) break;
+      // Nei circuiti in mezzo ci sono gli altri esercizi del giro.
+      if (blocchi[j].passo != x.passo) continue;
       if (blocchi[j].tipo != TipoBlocco.lavoro) continue;
       precedente = fatte[j] ?? _valori[j];
       break;
@@ -1887,21 +1887,24 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                           // Un segmento per esercizio: pieni quelli fatti, mezzo quello in corso.
                           Row(
                             children: [
-                              for (var k = 0; k < nPassi; k++) ...[
+                              for (final (k, stato) in statoPassi(
+                                blocchi,
+                                preparati ? -1 : i,
+                              ).indexed) ...[
                                 if (k > 0) const SizedBox(width: 4),
                                 Expanded(
                                   child: Container(
                                     height: 6,
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(6),
-                                      color: !preparati && k < b.passo
+                                      color: stato == StatoPasso.fatto
                                           ? null
-                                          : !preparati && k == b.passo
+                                          : stato == StatoPasso.iniziato
                                           ? scheme.primary.withValues(
                                               alpha: 0.5,
                                             )
                                           : scheme.surfaceContainerHigh,
-                                      gradient: !preparati && k < b.passo
+                                      gradient: stato == StatoPasso.fatto
                                           ? LinearGradient(
                                               colors: Pulse.di(context).anello,
                                             )
@@ -2274,7 +2277,10 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
               TestoUnaRiga(
                 widget.libera || !contaEsercizi(widget.sport)
                     ? mostra(widget.nome)
-                    : l10n.esercizi2(mostra(widget.nome), nPassi),
+                    : l10n.esercizi2(
+                        mostra(widget.nome),
+                        blocchi.last.passo + 1,
+                      ),
                 style: t.bodySmall,
                 textAlign: TextAlign.center,
               ),

@@ -26,7 +26,9 @@ double faticaStimata(Sessione s, Zone z, {int? rpe}) {
   final t = s.tipo.toLowerCase();
   if (t.contains('test') || t.contains('ftp')) return 9;
   if (t.contains('ripetute') || t.contains('hiit')) return 8;
-  if (t.contains('fartlek') || t.contains('tempo')) return 7;
+  if (t.contains('fartlek') || t.contains('tempo') || t.contains('circuito')) {
+    return 7;
+  }
   if (t.contains('lento') || t.contains('lungo') || t.contains('recupero')) {
     return 4;
   }
