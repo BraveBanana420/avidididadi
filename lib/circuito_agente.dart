@@ -159,6 +159,7 @@ const regoleEsercizi =
     '''REGOLE PER GLI ESERCIZI (schede di forza, brick e circuiti):
 - I movimenti (squat, piegamenti, ponti, crunch) sempre a ripetizioni: "40", "8-10". I secondi solo per le tenute, come il plank ("30 s"), o se li chiedo io.
 - Gli esercizi segnati "per lato" nella lista si fanno prima da una parte e poi dall'altra: scrivi quante per ogni lato, "12 per lato" o "30 s per lato", mai il totale ("24").
+- I numeri scritti qui e nei formati sono solo esempi: scegli ripetizioni, secondi, giri e recuperi in base all'esercizio, al mio livello, al mio obiettivo e a quello che ho fatto davvero.
 - Ogni allenamento ha riscaldamento e defaticamento. A un circuito da solo ("circuiti") li aggiunge l'app: non metterli tu. In una scheda di forza o in un brick l'app non li aggiunge: apri con 2-3 esercizi leggeri e chiudi con gli allungamenti dei muscoli usati, a meno che nel brick non ci pensi già un'altra parte.
 - Più esercizi da ripetere di fila sono un circuito: mai tante sedute o parti di forza una dopo l'altra. "Giri fissi": un numero di giri con il recupero in mezzo. "AMRAP": più giri possibili in un tempo. "EMOM": un esercizio all'inizio di ogni minuto, poi recupero fino al minuto dopo.
 - Se non conosco una sigla o sono principiante, spiegamela in una riga e parti dai giri fissi.''';
