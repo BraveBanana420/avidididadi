@@ -143,7 +143,7 @@ Per misurare: `TRACCIA=1 ./figura esercizi/NOME.txt verifica` stampa a ogni foto
 
 ## Vista 3D da girare col dito
 
-Per tutti gli esercizi. Con attrezzi e macchine (`pezzo`, `attrezzo`) `genera.py` prepara il 3D solo se nel file c'e' `tre_d si`: l'app lo vuole per ogni esercizio, quindi va sempre messo. La freccia circolare sull'animazione apre la stessa figura in 3D vero (WebGL2, nessuna libreria): l'esercizio continua, il dito la gira, e resta ferma dove la lasci. Orizzontale = giro completo, verticale = altezza della camera.
+Per tutti gli esercizi. Con attrezzi e macchine (`pezzo`, `attrezzo`) `genera.py` prepara il 3D solo se nel file c'e' `tre_d si`: l'app lo vuole per ogni esercizio, quindi va sempre messo. La freccia circolare sull'animazione apre la stessa figura in 3D vero (WebGL2, nessuna libreria): l'esercizio continua, il dito la gira, e resta ferma dove la lasci. Orizzontale = giro completo, verticale = altezza della camera. Un muro (scatola alta almeno 1,5 m, larga 0,8 m e sottile) sfuma da solo quando finisce davanti al corpo, e torna quando non lo copre piu'; nei video resta sempre.
 
 `genera.py` prepara tutto insieme ai video. In `3d/`:
 - `avatar3d.js` il visore, `avatar3d.html` la pagina per la WebView dell'app
