@@ -13709,18 +13709,6 @@ abstract class AppLocalizations {
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'Stesso tempo per tutti'**
-  String get crcTempiPronti;
-
-  /// circuito
-  ///
-  /// In it, this message translates to:
-  /// **'Secondi di lavoro e di recupero. Per le ripetizioni tocca un esercizio.'**
-  String get crcTempiProntiSpiega;
-
-  /// circuito
-  ///
-  /// In it, this message translates to:
   /// **'Dopo il circuito'**
   String get crcFine;
 
@@ -13799,13 +13787,13 @@ abstract class AppLocalizations {
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'A giri'**
+  /// **'Giri fissi'**
   String get crcAGiri;
 
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'Un numero fisso di giri, con i recuperi.'**
+  /// **'Un numero fisso di giri, con i recuperi. Il più semplice per iniziare.'**
   String get crcAGiriSpiega;
 
   /// circuito
@@ -13817,7 +13805,7 @@ abstract class AppLocalizations {
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'Un esercizio all\'inizio di ogni minuto: quando hai finito, riposi fino al minuto dopo.'**
+  /// **'Un esercizio all\'inizio di ogni minuto: quando hai finito, recuperi fino al minuto dopo.'**
   String get crcEmomSpiega;
 
   /// circuito
@@ -13879,6 +13867,72 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'La versione salvata viene sostituita da quella dell\'assistente, anche nei giorni in cui è già in calendario.'**
   String get sostituireSalvatiTesto;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'circa {p0} min in tutto'**
+  String crcInTutto(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Riscaldamento'**
+  String get crcRiscaldamento;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Quanto farne in ogni giro.'**
+  String get crcOgniGiro;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Per lato'**
+  String get crcPerLato;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Il numero vale per ogni lato: 12 sono 12 a destra e 12 a sinistra.'**
+  String get crcPerLatoSpiega;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Riscaldamento e defaticamento li aggiunge l\'app.'**
+  String get crcAgContorno;
+
+  /// glossario
+  ///
+  /// In it, this message translates to:
+  /// **'Più esercizi fatti in fila, uno dopo l\'altro: finita la fila hai fatto un giro. Poi recuperi e ricominci. \"Giri fissi\" vuol dire che decidi prima quanti giri fare: è il modo più semplice per iniziare.'**
+  String get crcGlossarioCircuito;
+
+  /// glossario
+  ///
+  /// In it, this message translates to:
+  /// **'Dall\'inglese \"più giri possibili\". Scegli quanti minuti e ripeti gli esercizi in fila, al tuo ritmo, finché il tempo non finisce. Per esempio: in 12 minuti, 10 squat e 10 piegamenti quante più volte riesci. La volta dopo provi a fare un giro in più.'**
+  String get crcGlossarioAmrap;
+
+  /// glossario
+  ///
+  /// In it, this message translates to:
+  /// **'Dall\'inglese \"ogni minuto, allo scoccare del minuto\". A ogni minuto parte un esercizio: lo fai e recuperi con i secondi che restano. Per esempio: 10 squat in 25 secondi, poi 35 secondi di recupero. Se non ti resta tempo per recuperare, fai meno ripetizioni.'**
+  String get crcGlossarioEmom;
+
+  /// glossario
+  ///
+  /// In it, this message translates to:
+  /// **'Recupero tra esercizi e giri'**
+  String get crcGlossarioRecuperoTitolo;
+
+  /// glossario
+  ///
+  /// In it, this message translates to:
+  /// **'La pausa per riprendere fiato prima di continuare. Tra un esercizio e l\'altro è breve, tra un giro e l\'altro più lunga. Se arrivi all\'esercizio dopo ancora senza fiato, allungala.'**
+  String get crcGlossarioRecupero;
 }
 
 class _AppLocalizationsDelegate

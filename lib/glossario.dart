@@ -82,4 +82,8 @@ Map<String, String> get glossario => {
   l10n.settimanaScarico: l10n.ogniQuattroSettimanePiu,
   l10n.glossarioRecupero: l10n.comeStaiOggiSonno,
   l10n.glossarioMobilita: l10n.movimentiLentiSciogliereArticolazioni,
+  l10n.circuito: l10n.crcGlossarioCircuito,
+  'AMRAP': l10n.crcGlossarioAmrap,
+  'EMOM': l10n.crcGlossarioEmom,
+  l10n.crcGlossarioRecuperoTitolo: l10n.crcGlossarioRecupero,
 };

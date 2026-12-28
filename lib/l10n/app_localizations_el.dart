@@ -8373,20 +8373,13 @@ class AppLocalizationsEl extends AppLocalizations {
   String get crcGiri => 'Γύροι';
 
   @override
-  String get crcTraEsercizi => 'Διάλειμμα μεταξύ ασκήσεων';
+  String get crcTraEsercizi => 'Ξεκούραση ανάμεσα στις ασκήσεις';
 
   @override
-  String get crcTraGiri => 'Διάλειμμα μεταξύ γύρων';
+  String get crcTraGiri => 'Ξεκούραση ανάμεσα στους γύρους';
 
   @override
   String get crcVuoto => 'Πρόσθεσε τις ασκήσεις κάθε γύρου.';
-
-  @override
-  String get crcTempiPronti => 'Ίδιος χρόνος για όλες';
-
-  @override
-  String get crcTempiProntiSpiega =>
-      'Δευτερόλεπτα άσκησης και διαλείμματος. Για επαναλήψεις πάτησε μια άσκηση.';
 
   @override
   String get crcFine => 'Μετά το κύκλωμα';
@@ -8444,10 +8437,11 @@ class AppLocalizationsEl extends AppLocalizations {
   String get crcTogliGiro => 'Αφαίρεση ενός γύρου';
 
   @override
-  String get crcAGiri => 'Με γύρους';
+  String get crcAGiri => 'Σταθεροί γύροι';
 
   @override
-  String get crcAGiriSpiega => 'Σταθερός αριθμός γύρων, με διαλείμματα.';
+  String get crcAGiriSpiega =>
+      'Σταθερός αριθμός γύρων, με διαλείμματα. Ο πιο απλός τρόπος για να ξεκινήσεις.';
 
   @override
   String get crcAmrapSpiega =>
@@ -8461,7 +8455,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get crcMinuti => 'Λεπτά';
 
   @override
-  String get crcAllaFine => 'Διάλειμμα στο τέλος';
+  String get crcAllaFine => 'Ξεκούραση στο τέλος';
 
   @override
   String crcAgNonValido(Object p0) {
@@ -8498,4 +8492,46 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get sostituireSalvatiTesto =>
       'Η αποθηκευμένη έκδοση αντικαθίσταται από αυτή του βοηθού, και στις ημέρες που είναι ήδη στο ημερολόγιο.';
+
+  @override
+  String crcInTutto(Object p0) {
+    return 'περίπου $p0 λεπτά συνολικά';
+  }
+
+  @override
+  String get crcRiscaldamento => 'Ζέσταμα';
+
+  @override
+  String get crcOgniGiro => 'Πόσο θα κάνεις σε κάθε γύρο.';
+
+  @override
+  String get crcPerLato => 'Ανά πλευρά';
+
+  @override
+  String get crcPerLatoSpiega =>
+      'Ο αριθμός ισχύει για κάθε πλευρά: 12 σημαίνει 12 δεξιά και 12 αριστερά.';
+
+  @override
+  String get crcAgContorno =>
+      'Το ζέσταμα και την αποθεραπεία τα προσθέτει η εφαρμογή.';
+
+  @override
+  String get crcGlossarioCircuito =>
+      'Πολλές ασκήσεις η μία μετά την άλλη: όταν τις τελειώσεις όλες, έκανες έναν γύρο. Μετά ξεκουράζεσαι και ξαναρχίζεις. «Σταθεροί γύροι» σημαίνει ότι αποφασίζεις από πριν πόσους γύρους θα κάνεις: είναι ο πιο απλός τρόπος για να ξεκινήσεις.';
+
+  @override
+  String get crcGlossarioAmrap =>
+      'Σημαίνει «όσους περισσότερους γύρους μπορείς». Διαλέγεις πόσα λεπτά και επαναλαμβάνεις τις ασκήσεις στη σειρά, στον ρυθμό σου, μέχρι να τελειώσει ο χρόνος. Για παράδειγμα: σε 12 λεπτά, 10 squat και 10 push-up όσες φορές μπορείς. Την επόμενη φορά δοκιμάζεις έναν γύρο παραπάνω.';
+
+  @override
+  String get crcGlossarioEmom =>
+      'Σημαίνει «κάθε λεπτό, στην αρχή του λεπτού». Κάθε λεπτό ξεκινά μία άσκηση: την κάνεις και ξεκουράζεσαι στα δευτερόλεπτα που μένουν. Για παράδειγμα: 10 squat σε 25 δευτερόλεπτα και μετά 35 δευτερόλεπτα ξεκούραση. Αν δεν μένει χρόνος για ξεκούραση, κάνε λιγότερες επαναλήψεις.';
+
+  @override
+  String get crcGlossarioRecuperoTitolo =>
+      'Διάλειμμα ανάμεσα σε ασκήσεις και γύρους';
+
+  @override
+  String get crcGlossarioRecupero =>
+      'Η παύση για να πάρεις ανάσα πριν συνεχίσεις. Ανάμεσα στις ασκήσεις είναι σύντομη, ανάμεσα στους γύρους μεγαλύτερη. Αν φτάνεις στην επόμενη άσκηση ακόμα λαχανιασμένος, μεγάλωσέ την.';
 }

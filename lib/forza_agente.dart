@@ -411,14 +411,20 @@ List<String> righeForzaAssistente({
 
   final fattibili = [
     for (final e in catalogo)
-      if (e.tipo == 'forza' && e.fattibile(attrezzatura)) e,
+      if (e.fattibile(attrezzatura)) e,
   ];
   righe.add(
     '\nEsercizi di forza dell\'app fattibili con l\'attrezzatura '
-    '(id: nome, schema, livello):',
+    '(id: nome, schema, livello; "per lato" se si fa un lato alla volta):',
   );
-  for (final e in fattibili) {
-    righe.add('- ${e.id}: ${e.nome}, ${e.schema}, ${e.livello}');
+  String lato(Esercizio e) => e.lati ? ', per lato' : '';
+  for (final e in fattibili.where((e) => e.tipo == 'forza')) {
+    righe.add('- ${e.id}: ${e.nome}, ${e.schema}, ${e.livello}${lato(e)}');
+  }
+  // Servono per aprire e chiudere schede e brick.
+  righe.add('\nPer riscaldamento e allungamenti finali (id: nome):');
+  for (final e in fattibili.where((e) => e.tipo == 'mobilita')) {
+    righe.add('- ${e.id}: ${e.nome}${lato(e)}');
   }
   return righe;
 }

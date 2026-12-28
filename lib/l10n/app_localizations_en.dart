@@ -8319,13 +8319,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crcVuoto => 'Add the exercises to do in each round.';
 
   @override
-  String get crcTempiPronti => 'Same time for all';
-
-  @override
-  String get crcTempiProntiSpiega =>
-      'Seconds of work and rest. For reps, tap an exercise.';
-
-  @override
   String get crcFine => 'After the circuit';
 
   @override
@@ -8381,10 +8374,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crcTogliGiro => 'Remove a round';
 
   @override
-  String get crcAGiri => 'Rounds';
+  String get crcAGiri => 'Fixed rounds';
 
   @override
-  String get crcAGiriSpiega => 'A fixed number of rounds, with rests.';
+  String get crcAGiriSpiega =>
+      'A fixed number of rounds, with rests. The easiest way to start.';
 
   @override
   String get crcAmrapSpiega =>
@@ -8435,4 +8429,44 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sostituireSalvatiTesto =>
       'The saved version is replaced by the assistant\'s one, also on the days it is already in the calendar.';
+
+  @override
+  String crcInTutto(Object p0) {
+    return 'about $p0 min in total';
+  }
+
+  @override
+  String get crcRiscaldamento => 'Warm-up';
+
+  @override
+  String get crcOgniGiro => 'How much to do in each round.';
+
+  @override
+  String get crcPerLato => 'Per side';
+
+  @override
+  String get crcPerLatoSpiega =>
+      'The number is for each side: 12 means 12 right and 12 left.';
+
+  @override
+  String get crcAgContorno => 'The app adds the warm-up and cool-down.';
+
+  @override
+  String get crcGlossarioCircuito =>
+      'Several exercises done one after the other: once you finish them all, you have done a round. Then you rest and start again. \"Fixed rounds\" means you decide beforehand how many rounds to do: it is the easiest way to start.';
+
+  @override
+  String get crcGlossarioAmrap =>
+      'It stands for \"as many rounds as possible\". Choose how many minutes and repeat the exercises in a row, at your own pace, until time runs out. For example: in 12 minutes, 10 squats and 10 push-ups as many times as you can. Next time, try one more round.';
+
+  @override
+  String get crcGlossarioEmom =>
+      'It stands for \"every minute on the minute\". An exercise starts every minute: do it and rest for the seconds left. For example: 10 squats in 25 seconds, then 35 seconds of rest. If there is no time left to rest, do fewer reps.';
+
+  @override
+  String get crcGlossarioRecuperoTitolo => 'Rest between exercises and rounds';
+
+  @override
+  String get crcGlossarioRecupero =>
+      'The pause to catch your breath before going on. It is short between exercises and longer between rounds. If you are still out of breath at the next exercise, make it longer.';
 }

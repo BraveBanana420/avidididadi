@@ -141,12 +141,24 @@ String formatoCircuiti(String apri, String chiudi) =>
 $apri
 {"circuiti": [
   {"nome": "HIIT del mattino", "data": "AAAA-MM-GG", "motivo": "...", "modo": "giri", "giri": 4, "recupero_s": 20, "recupero_giri_s": 60, "esercizi": [
-    {"esercizio": "Star_Jump", "ripetizioni": "40 s"},
+    {"esercizio": "Bodyweight_Squat", "ripetizioni": "20"},
+    {"esercizio": "Single_Leg_Glute_Bridge", "ripetizioni": "12 per lato"},
+    {"esercizio": "Plank", "ripetizioni": "40 s"},
     {"esercizio": "Pushups", "ripetizioni": "10"}
   ]},
   {"nome": "AMRAP 12", "modo": "amrap", "minuti": 12, "esercizi": [{"esercizio": "Bodyweight_Squat", "ripetizioni": "15"}]},
-  {"nome": "EMOM 10", "modo": "emom", "giri": 5, "esercizi": [{"esercizio": "Pushups", "ripetizioni": "10"}, {"esercizio": "Mountain_Climbers", "ripetizioni": "40 s"}]}
+  {"nome": "EMOM 10", "modo": "emom", "giri": 5, "esercizi": [{"esercizio": "Pushups", "ripetizioni": "10"}, {"esercizio": "Mountain_Climbers", "ripetizioni": "20"}]}
 ]}
 $chiudi
 ```
-"modo": "giri" (un numero fisso di "giri", da 1 a $giriMax, con "recupero_s" tra gli esercizi e "recupero_giri_s" tra i giri), "amrap" (più giri possibili in "minuti", da 1 a $minutiMaxAmrap) o "emom" (un esercizio all'inizio di ogni minuto, a rotazione: dura "giri" × numero di esercizi; ogni esercizio deve stare in meno di 60 s). Gli esercizi come nelle schede di forza ("esercizio" con l'id della lista oppure "nome", "ripetizioni", "kg"), senza "serie" né recuperi; da 1 a 20. Con "data" va anche nel calendario, in più rispetto al piano; senza, resta tra i circuiti salvati. Uno con il nome di uno già salvato lo sostituisce. Se deve stare in una scheda o in un brick, mettilo lì come {"circuito": {...}} con le stesse chiavi. Mai più sedute o parti di forza di fila per fare un circuito.''';
+"modo": "giri" (un numero fisso di "giri", da 1 a $giriMax, con "recupero_s" tra gli esercizi e "recupero_giri_s" tra i giri), "amrap" (più giri possibili in "minuti", da 1 a $minutiMaxAmrap) o "emom" (un esercizio all'inizio di ogni minuto, a rotazione: dura "giri" × numero di esercizi; ogni esercizio deve stare in meno di 60 s). Gli esercizi come nelle schede di forza ("esercizio" con l'id della lista oppure "nome", "ripetizioni", "kg"), senza "serie" né recuperi; da 1 a 20. Con "data" va anche nel calendario, in più rispetto al piano; senza, resta tra i circuiti salvati. Uno con il nome di uno già salvato lo sostituisce. Se deve stare in una scheda o in un brick, mettilo lì come {"circuito": {...}} con le stesse chiavi.''';
+
+/// Le regole degli esercizi di forza, valide in schede, brick e circuiti.
+/// Vanno in ogni messaggio all'assistente, insieme ai formati.
+const regoleEsercizi =
+    '''REGOLE PER GLI ESERCIZI (schede di forza, brick e circuiti):
+- I movimenti (squat, piegamenti, ponti, crunch) sempre a ripetizioni: "40", "8-10". I secondi solo per le tenute, come il plank ("30 s"), o se li chiedo io.
+- Gli esercizi segnati "per lato" nella lista si fanno prima da una parte e poi dall'altra: scrivi quante per ogni lato, "12 per lato" o "30 s per lato", mai il totale ("24").
+- Ogni allenamento ha riscaldamento e defaticamento. A un circuito da solo ("circuiti") li aggiunge l'app: non metterli tu. In una scheda di forza o in un brick l'app non li aggiunge: apri con 2-3 esercizi leggeri e chiudi con gli allungamenti dei muscoli usati, a meno che nel brick non ci pensi già un'altra parte.
+- Più esercizi da ripetere di fila sono un circuito: mai tante sedute o parti di forza una dopo l'altra. "Giri fissi": un numero di giri con il recupero in mezzo. "AMRAP": più giri possibili in un tempo. "EMOM": un esercizio all'inizio di ogni minuto, poi recupero fino al minuto dopo.
+- Se non conosco una sigla o sono principiante, spiegamela in una riga e parti dai giri fissi.''';

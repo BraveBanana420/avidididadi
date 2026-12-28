@@ -8348,13 +8348,6 @@ class AppLocalizationsIt extends AppLocalizations {
   String get crcVuoto => 'Aggiungi gli esercizi da fare in ogni giro.';
 
   @override
-  String get crcTempiPronti => 'Stesso tempo per tutti';
-
-  @override
-  String get crcTempiProntiSpiega =>
-      'Secondi di lavoro e di recupero. Per le ripetizioni tocca un esercizio.';
-
-  @override
   String get crcFine => 'Dopo il circuito';
 
   @override
@@ -8410,10 +8403,11 @@ class AppLocalizationsIt extends AppLocalizations {
   String get crcTogliGiro => 'Togli un giro';
 
   @override
-  String get crcAGiri => 'A giri';
+  String get crcAGiri => 'Giri fissi';
 
   @override
-  String get crcAGiriSpiega => 'Un numero fisso di giri, con i recuperi.';
+  String get crcAGiriSpiega =>
+      'Un numero fisso di giri, con i recuperi. Il più semplice per iniziare.';
 
   @override
   String get crcAmrapSpiega =>
@@ -8421,7 +8415,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get crcEmomSpiega =>
-      'Un esercizio all\'inizio di ogni minuto: quando hai finito, riposi fino al minuto dopo.';
+      'Un esercizio all\'inizio di ogni minuto: quando hai finito, recuperi fino al minuto dopo.';
 
   @override
   String get crcMinuti => 'Minuti';
@@ -8464,4 +8458,45 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get sostituireSalvatiTesto =>
       'La versione salvata viene sostituita da quella dell\'assistente, anche nei giorni in cui è già in calendario.';
+
+  @override
+  String crcInTutto(Object p0) {
+    return 'circa $p0 min in tutto';
+  }
+
+  @override
+  String get crcRiscaldamento => 'Riscaldamento';
+
+  @override
+  String get crcOgniGiro => 'Quanto farne in ogni giro.';
+
+  @override
+  String get crcPerLato => 'Per lato';
+
+  @override
+  String get crcPerLatoSpiega =>
+      'Il numero vale per ogni lato: 12 sono 12 a destra e 12 a sinistra.';
+
+  @override
+  String get crcAgContorno =>
+      'Riscaldamento e defaticamento li aggiunge l\'app.';
+
+  @override
+  String get crcGlossarioCircuito =>
+      'Più esercizi fatti in fila, uno dopo l\'altro: finita la fila hai fatto un giro. Poi recuperi e ricominci. \"Giri fissi\" vuol dire che decidi prima quanti giri fare: è il modo più semplice per iniziare.';
+
+  @override
+  String get crcGlossarioAmrap =>
+      'Dall\'inglese \"più giri possibili\". Scegli quanti minuti e ripeti gli esercizi in fila, al tuo ritmo, finché il tempo non finisce. Per esempio: in 12 minuti, 10 squat e 10 piegamenti quante più volte riesci. La volta dopo provi a fare un giro in più.';
+
+  @override
+  String get crcGlossarioEmom =>
+      'Dall\'inglese \"ogni minuto, allo scoccare del minuto\". A ogni minuto parte un esercizio: lo fai e recuperi con i secondi che restano. Per esempio: 10 squat in 25 secondi, poi 35 secondi di recupero. Se non ti resta tempo per recuperare, fai meno ripetizioni.';
+
+  @override
+  String get crcGlossarioRecuperoTitolo => 'Recupero tra esercizi e giri';
+
+  @override
+  String get crcGlossarioRecupero =>
+      'La pausa per riprendere fiato prima di continuare. Tra un esercizio e l\'altro è breve, tra un giro e l\'altro più lunga. Se arrivi all\'esercizio dopo ancora senza fiato, allungala.';
 }

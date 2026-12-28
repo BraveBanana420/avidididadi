@@ -230,17 +230,9 @@ PianoForza generaPianoForza({
 
     // Riscaldamento: 5 minuti di movimenti leggeri.
     final riscaldamento = <Esercizio>[];
-    for (final rid in _riscaldamento) {
-      final e = perId[rid];
-      if (e == null) continue;
+    for (final (e, rip) in riscaldamentoForza(perId)) {
       riscaldamento.add(e);
-      passi.add(
-        passo(
-          'riscaldamento',
-          e,
-          rip: e.tipo == 'mobilita' ? l10n.n10Lato : l10n.n10Lenti,
-        ),
-      );
+      passi.add(passo('riscaldamento', e, rip: rip));
     }
 
     // Parte principale: esercizi in ordine di priorità finché c'è tempo.
@@ -276,7 +268,7 @@ PianoForza generaPianoForza({
       if (sb == 3) serie--; // settimana di scarico
       if (gambeLeggere && _gambe.contains(schema)) serie--;
       serie = math.max(2, serie);
-      final tenuta = _aTenuta.contains(e.id);
+      final tenuta = aTenuta(e.id);
       // I feedback spostano il peso se ce n'è più d'uno, altrimenti ripetizioni e secondi.
       final pesiEs = _pesiDisponibili(e, attrezzatura);
       final suPeso = pesiEs.length > 1;
@@ -333,7 +325,7 @@ PianoForza generaPianoForza({
     final allenati = {
       for (final e in scelti) ...{...e.muscoli, ...e.muscoliSecondari},
     };
-    for (final e in _mobilita(
+    for (final e in mobilitaFinale(
       esercizi,
       attrezzatura,
       allenati,
@@ -347,6 +339,17 @@ PianoForza generaPianoForza({
   }
   return PianoForza(passi, programma);
 }
+
+/// I movimenti leggeri che aprono ogni seduta di forza, con quanti farne.
+List<(Esercizio, String)> riscaldamentoForza(Map<String, Esercizio> perId) => [
+  for (final id in _riscaldamento)
+    if (perId[id] case final e?)
+      (e, e.tipo == 'mobilita' ? l10n.n10Lato : l10n.n10Lenti),
+];
+
+/// Vero per gli esercizi in cui si resta fermi: vanno a secondi, gli altri a
+/// ripetizioni.
+bool aTenuta(String esercizio) => _aTenuta.contains(esercizio);
 
 String _nomeCorsa(String? tipo) => switch (tipo) {
   'lungo' => l10n.lungo,
@@ -388,7 +391,7 @@ Esercizio? _scegli(
 }
 
 /// Esercizi di mobilità più utili per i muscoli allenati, a rotazione.
-List<Esercizio> _mobilita(
+List<Esercizio> mobilitaFinale(
   List<Esercizio> esercizi,
   Attrezzatura a,
   Set<String> allenati,
