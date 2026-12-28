@@ -2,6 +2,7 @@
 # stessi muscoli della scheda (Dumbbell_Side_Bend)
 muscoli addominali obliqui
 durata 3.0
+tre_d si
 elastico 0.8
 morbido 0.06
 pugno 1
@@ -24,105 +25,105 @@ bacino_roll -0.00
 laterale 4.00
 schiena 1
 testa 0
-mani_arco_dx 0.270 3 0.55
-mani_arco_sx -0.270 2 0.53
 respiro 0.00
+mani_mondo_dx 0.2850 0.8798 0.0350
+mani_mondo_sx -0.2849 0.8720 0.0238
 tempo 0.240
 bacino -0.0031 0.955 0
 bacino_roll -0.62
 laterale 1.19
 schiena 1
 testa 0
-mani_arco_dx 0.284 3 0.55
-mani_arco_sx -0.279 2 0.53
 respiro 0.10
+mani_mondo_dx 0.2850 0.8715 0.0350
+mani_mondo_sx -0.2822 0.8806 0.0258
 tempo 0.480
 bacino -0.0106 0.955 0
 bacino_roll -2.11
 laterale -5.50
 schiena 1
 testa 0
-mani_arco_dx 0.316 3 0.55
-mani_arco_sx -0.302 2 0.53
 respiro 0.35
+mani_mondo_dx 0.2850 0.8461 0.0350
+mani_mondo_sx -0.2754 0.9051 0.0279
 tempo 0.720
 bacino -0.0194 0.955 0
 bacino_roll -3.89
 laterale -13.50
 schiena 1
 testa 0
-mani_arco_dx 0.354 3 0.55
-mani_arco_sx -0.328 2 0.53
 respiro 0.65
+mani_mondo_dx 0.2850 0.8032 0.0350
+mani_mondo_sx -0.2637 0.9381 0.0296
 tempo 0.960
 bacino -0.0269 0.955 0
 bacino_roll -5.38
 laterale -20.19
 schiena 1
 testa 0
-mani_arco_dx 0.386 3 0.55
-mani_arco_sx -0.351 2 0.53
 respiro 0.90
+mani_mondo_dx 0.2850 0.7671 0.0350
+mani_mondo_sx -0.2559 0.9583 0.0298
 tempo 1.200
 bacino -0.0300 0.955 0
 bacino_roll -6.00
 laterale -23.00
 schiena 1
 testa 0
-mani_arco_dx 0.400 3 0.55
-mani_arco_sx -0.360 2 0.53
 respiro 1.00
+mani_mondo_dx 0.2850 0.7478 0.0350
+mani_mondo_sx -0.2521 0.9667 0.0284
 tempo 1.350
 bacino -0.0300 0.955 0
 bacino_roll -6.00
 laterale -23.00
 schiena 1
 testa 0
-mani_arco_dx 0.400 3 0.55
-mani_arco_sx -0.360 2 0.53
 respiro 1.00
+mani_mondo_dx 0.2850 0.7459 0.0350
+mani_mondo_sx -0.2517 0.9676 0.0268
 tempo 1.570
 bacino -0.0269 0.955 0
 bacino_roll -5.38
 laterale -20.19
 schiena 1
 testa 0
-mani_arco_dx 0.386 3 0.55
-mani_arco_sx -0.351 2 0.53
 respiro 0.90
+mani_mondo_dx 0.2850 0.7560 0.0350
+mani_mondo_sx -0.2540 0.9641 0.0246
 tempo 1.790
 bacino -0.0194 0.955 0
 bacino_roll -3.89
 laterale -13.50
 schiena 1
 testa 0
-mani_arco_dx 0.354 3 0.55
-mani_arco_sx -0.328 2 0.53
 respiro 0.65
+mani_mondo_dx 0.2850 0.7891 0.0350
+mani_mondo_sx -0.2610 0.9485 0.0221
 tempo 2.010
 bacino -0.0106 0.955 0
 bacino_roll -2.11
 laterale -5.50
 schiena 1
 testa 0
-mani_arco_dx 0.316 3 0.55
-mani_arco_sx -0.302 2 0.53
 respiro 0.35
+mani_mondo_dx 0.2850 0.8255 0.0350
+mani_mondo_sx -0.2706 0.9244 0.0207
 tempo 2.230
 bacino -0.0031 0.955 0
 bacino_roll -0.62
 laterale 1.19
 schiena 1
 testa 0
-mani_arco_dx 0.284 3 0.55
-mani_arco_sx -0.279 2 0.53
 respiro 0.10
+mani_mondo_dx 0.2850 0.8617 0.0350
+mani_mondo_sx -0.2801 0.8923 0.0200
 tempo 2.450
 bacino -0.0000 0.955 0
 bacino_roll -0.00
 laterale 4.00
 schiena 1
 testa 0
-mani_arco_dx 0.270 3 0.55
-mani_arco_sx -0.270 2 0.53
 respiro 0.00
+mani_mondo_dx 0.2850 0.8787 0.0350
+mani_mondo_sx -0.2846 0.8739 0.0204

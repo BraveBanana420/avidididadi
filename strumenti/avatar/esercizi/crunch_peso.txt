@@ -2,6 +2,7 @@
 # stessi muscoli della scheda (Weighted_Crunches)
 muscoli addominali obliqui
 durata 2.8
+tre_d si
 camera_yaw 66
 camera_altezza 14
 zoom 1.35

@@ -3,6 +3,7 @@
 muscoli addominali obliqui
 muscoli_secondari petto spalle tricipiti
 durata 3.4
+tre_d si
 elastico 0.8
 morbido 0.06
 pugno 1

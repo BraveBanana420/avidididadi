@@ -2,6 +2,7 @@
 # stessi muscoli della scheda (Inverted_Row)
 muscoli dorsali
 durata 3.0
+tre_d si
 elastico 0.8
 morbido 0.06
 pugno 1

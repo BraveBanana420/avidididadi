@@ -3,6 +3,7 @@
 muscoli dorsali
 muscoli_secondari bicipiti spalle
 durata 3.0
+tre_d si
 camera_yaw 142
 camera_altezza 8
 camera_centro 0 1.06 0.20

@@ -3,6 +3,7 @@
 muscoli petto
 muscoli_secondari spalle tricipiti
 durata 3.0
+tre_d si
 camera_yaw 48
 camera_altezza 8
 camera_centro 0 0.95 0.08

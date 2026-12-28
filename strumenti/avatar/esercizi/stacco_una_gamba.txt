@@ -3,6 +3,7 @@
 muscoli femorali
 muscoli_secondari glutei lombari
 durata 3.6
+tre_d si
 elastico 0.8
 morbido 0.06
 pugno 1
