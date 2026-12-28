@@ -320,6 +320,54 @@ List<StatoPasso> statoPassi(List<Blocco> blocchi, int i) {
   return out;
 }
 
+enum TipoSezione { riscaldamento, circuito, esercizi, defaticamento }
+
+/// Un pezzo della seduta di forza, con i passi che ne fanno parte.
+typedef Sezione = ({TipoSezione tipo, int primo, int quanti});
+
+/// Riscaldamento, parte centrale e defaticamento di una seduta di forza: ognuno
+/// ha il suo titolo e il suo avanzamento. Vuota se la seduta è un pezzo solo o
+/// se le parti non sono in quest'ordine.
+List<Sezione> sezioniDi(List<WorkoutStep> passi) {
+  final ordinati = [...passi]..sort((a, b) => a.ordine.compareTo(b.ordine));
+  final out = <Sezione>[];
+  for (final (i, s) in ordinati.indexed) {
+    if (s.sport != 'Forza') return const [];
+    final tipo = switch (s.fase) {
+      'riscaldamento' => TipoSezione.riscaldamento,
+      'mobilità' || 'defaticamento' => TipoSezione.defaticamento,
+      _ => s.circuito > 0 ? TipoSezione.circuito : TipoSezione.esercizi,
+    };
+    final prima = out.lastOrNull;
+    if (prima == null) {
+      out.add((tipo: tipo, primo: i, quanti: 1));
+      continue;
+    }
+    bool centro(TipoSezione t) =>
+        t == TipoSezione.circuito || t == TipoSezione.esercizi;
+    if (prima.tipo == tipo || centro(prima.tipo) && centro(tipo)) {
+      out.last = (
+        // Circuito ed esercizi normali insieme: "Esercizi".
+        tipo: prima.tipo == tipo ? tipo : TipoSezione.esercizi,
+        primo: prima.primo,
+        quanti: prima.quanti + 1,
+      );
+    } else if (tipo.index < prima.tipo.index) {
+      return const [];
+    } else {
+      out.add((tipo: tipo, primo: i, quanti: 1));
+    }
+  }
+  return out.length < 2 ? const [] : out;
+}
+
+String titoloSezione(TipoSezione t) => switch (t) {
+  TipoSezione.riscaldamento => l10n.crcRiscaldamento,
+  TipoSezione.circuito => l10n.circuito,
+  TipoSezione.esercizi => l10n.esercizi,
+  TipoSezione.defaticamento => l10n.defaticamento,
+};
+
 /// Il dettaglio da mostrare durante il blocco: "Serie 2 di 5" resta, "10 min"
 /// no, perché nei blocchi a tempo lo dice già il timer.
 String dettaglioBreve(Blocco b) => b.dettaglio

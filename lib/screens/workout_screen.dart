@@ -10,6 +10,7 @@ import '../circuito.dart';
 import '../arrampicata.dart';
 import '../attivita.dart';
 import '../dati_live.dart';
+import '../esecuzione.dart';
 import '../esercizi.dart';
 import '../esporta.dart';
 import '../figura.dart';
@@ -44,6 +45,7 @@ import 'modifica_sessione_screen.dart';
 import 'mappa_percorso.dart';
 import 'percorsi_screen.dart';
 import 'riepilogo_bici.dart';
+import 'sezioni_seduta.dart';
 import '../l10n/lingua.dart';
 import '../l10n/vocabolario.dart';
 
@@ -333,13 +335,30 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
         ),
       );
       if (tot > 0) children.add(Text(l10n.durataTotaleMin(tot)));
+      // Nella forza riscaldamento e defaticamento sono sezioni con le figure,
+      // come nei circuiti; gli esercizi restano in elenco, con serie e kg.
+      final sezioni = {for (final s in sezioniDi(steps)) s.primo: s};
       String? faseCorrente;
       for (var k = 0; k < steps.length; k++) {
+        final sezione = sezioni[k];
+        if (sezione != null &&
+            (sezione.tipo == TipoSezione.riscaldamento ||
+                sezione.tipo == TipoSezione.defaticamento)) {
+          children.add(
+            SezioneContorno(state: state, passi: steps, tipo: sezione.tipo),
+          );
+          k += sezione.quanti - 1;
+          continue;
+        }
         final s = steps[k];
-        final ultimo = k == steps.length - 1;
+        final ultimo = k == steps.length - 1 || sezioni.containsKey(k + 1);
         if (s.fase != faseCorrente) {
           faseCorrente = s.fase;
-          if (s.fase.isNotEmpty) children.add(_TitoloFase(mostra(s.fase)));
+          if (sezione != null) {
+            children.add(TitoloSezione(titoloSezione(sezione.tipo)));
+          } else if (s.fase.isNotEmpty) {
+            children.add(_TitoloFase(mostra(s.fase)));
+          }
         }
         // Giri e recuperi del circuito una volta sola, sopra i suoi esercizi.
         if (s.circuito > 0 && (k == 0 || steps[k - 1].circuito != s.circuito)) {
