@@ -23,10 +23,10 @@ schiena 11.6300
 laterale 0.6648
 torsione 2.0790
 testa -18
-mani_mondo_dx 0.2191 0.6026 -0.3111
-mani_mondo_sx 0.1070 0.6175 -0.2156
-gomiti_dx 0.9938 -0.0943 0.0595
-gomiti_sx -0.9016 -0.3126 -0.2991
+mani_mondo_dx 0.2209 0.6003 -0.3084
+mani_mondo_sx 0.1081 0.6163 -0.2132
+gomiti_dx 0.9996 -0.0269 -0.0081
+gomiti_sx -0.8880 -0.4258 -0.1734
 palmo_dx -0.1982 0.0000 0.5663
 palmo_sx -0.0654 0.0000 -0.5964
 passaggio 0.5000 -0.0091 -0.1575
@@ -39,10 +39,10 @@ schiena 11.5372
 laterale 0.2658
 torsione 1.9523
 testa -18
-mani_mondo_dx 0.2163 0.6052 -0.3131
-mani_mondo_sx 0.1070 0.6193 -0.2157
-gomiti_dx 0.9973 -0.0686 0.0248
-gomiti_sx -0.8922 -0.4097 -0.1900
+mani_mondo_dx 0.2173 0.6055 -0.3129
+mani_mondo_sx 0.1061 0.6201 -0.2159
+gomiti_dx 0.9995 -0.0221 -0.0204
+gomiti_sx -0.8807 -0.4535 -0.1366
 palmo_dx -0.2218 0.0000 0.5575
 palmo_sx -0.0631 0.0000 -0.5967
 passaggio 0.2435 -0.0293 -0.1675
@@ -55,10 +55,10 @@ schiena 11.2664
 laterale -0.2438
 torsione 1.5840
 testa -18
-mani_mondo_dx 0.2147 0.6102 -0.3088
-mani_mondo_sx 0.1112 0.6190 -0.2074
-gomiti_dx 0.9983 -0.0564 0.0126
-gomiti_sx -0.8862 -0.4433 -0.1348
+mani_mondo_dx 0.2142 0.6119 -0.3120
+mani_mondo_sx 0.1062 0.6245 -0.2125
+gomiti_dx 0.9993 -0.0098 -0.0362
+gomiti_sx -0.8860 -0.4431 -0.1370
 palmo_dx -0.2647 0.0000 0.5384
 palmo_sx -0.0565 0.0000 -0.5973
 passaggio 0.0554 -0.0397 -0.1711
@@ -71,10 +71,10 @@ schiena 10.8398
 laterale -0.8457
 torsione 1.0099
 testa -18
-mani_mondo_dx 0.2362 0.6099 -0.3308
-mani_mondo_sx 0.1012 0.6034 -0.1844
-gomiti_dx 0.9823 -0.1188 0.1452
-gomiti_sx -0.9165 -0.3568 -0.1810
+mani_mondo_dx 0.2239 0.6128 -0.3278
+mani_mondo_sx 0.0964 0.6206 -0.2004
+gomiti_dx 0.9999 -0.0117 0.0000
+gomiti_sx -0.9122 -0.3640 -0.1883
 palmo_dx -0.3216 0.0000 0.5065
 palmo_sx -0.0454 0.0000 -0.5983
 passaggio 0.0000 -0.0401 -0.1693
@@ -87,10 +87,10 @@ schiena 10.2909
 laterale -1.5104
 torsione 0.2861
 testa -18
-mani_mondo_dx 0.2748 0.6119 -0.3451
-mani_mondo_sx 0.0820 0.5849 -0.1489
-gomiti_dx 0.9017 -0.2291 0.3667
-gomiti_sx -0.9344 -0.2032 -0.2927
+mani_mondo_dx 0.2399 0.6156 -0.3358
+mani_mondo_sx 0.0800 0.6140 -0.1802
+gomiti_dx 0.9986 -0.0144 0.0502
+gomiti_sx -0.9321 -0.2438 -0.2678
 palmo_dx -0.3852 0.0000 0.4600
 palmo_sx -0.0301 0.0000 -0.5992
 passaggio 0.0000 -0.0318 -0.1628
@@ -103,10 +103,10 @@ schiena 9.6602
 laterale -2.2053
 torsione -0.5209
 testa -18
-mani_mondo_dx 0.3252 0.6144 -0.3478
-mani_mondo_sx 0.0544 0.5695 -0.1046
-gomiti_dx 0.7694 -0.2983 0.5648
-gomiti_sx -0.9015 -0.0411 -0.4308
+mani_mondo_dx 0.2614 0.6188 -0.3375
+mani_mondo_sx 0.0572 0.6071 -0.1538
+gomiti_dx 0.9959 0.0011 0.0900
+gomiti_sx -0.9279 -0.1144 -0.3549
 palmo_dx -0.4468 0.0000 0.4005
 palmo_sx -0.0110 0.0000 -0.5999
 passaggio 0.0000 -0.0163 -0.1526
@@ -119,10 +119,10 @@ schiena 8.9906
 laterale -2.8944
 torsione -1.3420
 testa -18
-mani_mondo_dx 0.3829 0.6176 -0.3371
-mani_mondo_sx 0.0198 0.5598 -0.0535
-gomiti_dx 0.7036 -0.2519 0.6644
-gomiti_sx -0.8231 0.0822 -0.5619
+mani_mondo_dx 0.2866 0.6211 -0.3334
+mani_mondo_sx 0.0288 0.6017 -0.1217
+gomiti_dx 0.9937 0.0441 0.1033
+gomiti_sx -0.9000 -0.0014 -0.4359
 palmo_dx -0.4992 0.0000 0.3329
 palmo_sx 0.0116 0.0000 -0.5999
 passaggio 0.0000 0.0042 -0.1394
@@ -135,10 +135,10 @@ schiena 8.3222
 laterale -3.5453
 torsione -2.1120
 testa -18
-mani_mondo_dx 0.4392 0.6223 -0.3114
-mani_mondo_sx -0.0194 0.5613 -0.0020
-gomiti_dx 0.7472 -0.0824 0.6594
-gomiti_sx -0.7243 0.1510 -0.6728
+mani_mondo_dx 0.3133 0.6245 -0.3211
+mani_mondo_sx -0.0036 0.6003 -0.0867
+gomiti_dx 0.9903 0.1131 0.0806
+gomiti_sx -0.8574 0.0845 -0.5077
 palmo_dx -0.5390 0.0000 0.2637
 palmo_sx 0.0376 0.0000 -0.5988
 passaggio 0.0000 0.0275 -0.1243
@@ -151,10 +151,10 @@ schiena 7.6888
 laterale -4.1303
 torsione -2.7766
 testa -18
-mani_mondo_dx 0.4944 0.6305 -0.2742
-mani_mondo_sx -0.0629 0.5711 0.0507
-gomiti_dx 0.8476 0.1917 0.4948
-gomiti_sx -0.6265 0.1710 -0.7605
+mani_mondo_dx 0.3415 0.6276 -0.3026
+mani_mondo_sx -0.0403 0.6030 -0.0486
+gomiti_dx 0.9794 0.2017 0.0115
+gomiti_sx -0.8097 0.1418 -0.5694
 palmo_dx -0.5663 0.0000 0.1982
 palmo_sx 0.0668 0.0000 -0.5963
 passaggio 0.0000 0.0515 -0.1081
@@ -167,10 +167,10 @@ schiena 7.1157
 laterale -4.6287
 torsione -3.2959
 testa -18
-mani_mondo_dx 0.5381 0.6441 -0.2288
-mani_mondo_sx -0.1066 0.5893 0.0975
-gomiti_dx 0.8796 0.4606 0.1192
-gomiti_sx -0.5416 0.1554 -0.8262
+mani_mondo_dx 0.3675 0.6302 -0.2769
+mani_mondo_sx -0.0783 0.6108 -0.0117
+gomiti_dx 0.9469 0.2988 -0.1190
+gomiti_sx -0.7627 0.1751 -0.6226
 palmo_dx -0.5837 0.0000 0.1389
 palmo_sx 0.0988 0.0000 -0.5918
 passaggio 0.0000 0.0745 -0.0918
@@ -183,10 +183,10 @@ schiena 6.6184
 laterale -5.0280
 torsione -3.6456
 testa -18
-mani_mondo_dx 0.5728 0.6618 -0.1776
-mani_mondo_sx -0.1526 0.6147 0.1410
-gomiti_dx 0.7735 0.5537 -0.3085
-gomiti_sx -0.4763 0.1180 -0.8713
+mani_mondo_dx 0.3928 0.6334 -0.2432
+mani_mondo_sx -0.1195 0.6233 0.0258
+gomiti_dx 0.8762 0.3755 -0.3020
+gomiti_sx -0.7201 0.1894 -0.6676
 palmo_dx -0.5941 0.0000 0.0841
 palmo_sx 0.1336 0.0000 -0.5849
 passaggio 0.0000 0.0952 -0.0758
@@ -199,10 +199,10 @@ schiena 6.2036
 laterale -5.3225
 torsione -3.8200
 testa -18
-mani_mondo_dx 0.5936 0.6801 -0.1275
-mani_mondo_sx -0.1955 0.6433 0.1757
-gomiti_dx 0.6347 0.4914 -0.5964
-gomiti_sx -0.4345 0.0722 -0.8978
+mani_mondo_dx 0.4138 0.6378 -0.2055
+mani_mondo_sx -0.1596 0.6392 0.0593
+gomiti_dx 0.7747 0.4008 -0.4891
+gomiti_sx -0.6829 0.1903 -0.7053
 palmo_dx -0.5992 0.0000 0.0318
 palmo_sx 0.1709 0.0000 -0.5752
 passaggio 0.0000 0.1128 -0.0605
@@ -215,10 +215,10 @@ schiena 5.8702
 laterale -5.5139
 torsione -3.8227
 testa -18
-mani_mondo_dx 0.6034 0.6980 -0.0765
-mani_mondo_sx -0.2382 0.6748 0.2031
-gomiti_dx 0.5447 0.3864 -0.7443
-gomiti_sx -0.4176 0.0301 -0.9081
+mani_mondo_dx 0.4309 0.6442 -0.1617
+mani_mondo_sx -0.2013 0.6591 0.0903
+gomiti_dx 0.6727 0.3744 -0.6382
+gomiti_sx -0.6521 0.1824 -0.7359
 palmo_dx -0.5997 0.0000 -0.0200
 palmo_sx 0.2105 0.0000 -0.5619
 passaggio 0.0000 0.1268 -0.0458
@@ -231,10 +231,10 @@ schiena 5.6117
 laterale -5.6074
 torsione -3.6676
 testa -18
-mani_mondo_dx 0.6043 0.7136 -0.0299
-mani_mondo_sx -0.2766 0.7044 0.2219
-gomiti_dx 0.5074 0.2920 -0.8107
-gomiti_sx -0.4247 0.0017 -0.9053
+mani_mondo_dx 0.4432 0.6519 -0.1179
+mani_mondo_sx -0.2407 0.6799 0.1163
+gomiti_dx 0.5952 0.3173 -0.7383
+gomiti_sx -0.6284 0.1698 -0.7591
 palmo_dx -0.5956 0.0000 -0.0728
 palmo_sx 0.2522 0.0000 -0.5444
 passaggio 0.0000 0.1369 -0.0317
@@ -247,10 +247,10 @@ schiena 5.4180
 laterale -5.6118
 torsione -3.3764
 testa -18
-mani_mondo_dx 0.5959 0.7275 0.0149
-mani_mondo_sx -0.3130 0.7316 0.2315
-gomiti_dx 0.5082 0.2216 -0.8322
-gomiti_sx -0.4516 -0.0075 -0.8922
+mani_mondo_dx 0.4496 0.6617 -0.0713
+mani_mondo_sx -0.2800 0.7026 0.1372
+gomiti_dx 0.5602 0.2525 -0.7890
+gomiti_sx -0.6106 0.1558 -0.7765
 palmo_dx -0.5863 0.0000 -0.1275
 palmo_sx 0.2955 0.0000 -0.5222
 passaggio 0.0000 0.1430 -0.0181
@@ -263,10 +263,10 @@ schiena 5.2777
 laterale -5.5369
 torsione -2.9702
 testa -18
-mani_mondo_dx 0.5838 0.7390 0.0550
-mani_mondo_sx -0.3451 0.7543 0.2340
-gomiti_dx 0.5295 0.1710 -0.8309
-gomiti_sx -0.4968 0.0075 -0.8678
+mani_mondo_dx 0.4498 0.6715 -0.0268
+mani_mondo_sx -0.3162 0.7241 0.1525
+gomiti_dx 0.5735 0.1969 -0.7952
+gomiti_sx -0.5989 0.1437 -0.7878
 palmo_dx -0.5709 0.0000 -0.1847
 palmo_sx 0.3394 0.0000 -0.4948
 passaggio 0.0000 0.1453 -0.0046
@@ -279,10 +279,10 @@ schiena 5.1794
 laterale -5.3935
 torsione -2.4732
 testa -18
-mani_mondo_dx 0.5666 0.7491 0.0921
-mani_mondo_sx -0.3746 0.7716 0.2283
-gomiti_dx 0.5628 0.1373 -0.8151
-gomiti_sx -0.5560 0.0473 -0.8299
+mani_mondo_dx 0.4453 0.6827 0.0168
+mani_mondo_sx -0.3510 0.7440 0.1618
+gomiti_dx 0.5845 0.1440 -0.7985
+gomiti_sx -0.5923 0.1355 -0.7942
 palmo_dx -0.5483 0.0000 -0.2437
 palmo_sx 0.3829 0.0000 -0.4620
 passaggio 0.0000 0.1444 0.0089
@@ -295,10 +295,10 @@ schiena 5.1128
 laterale -5.1907
 torsione -1.9067
 testa -18
-mani_mondo_dx 0.5476 0.7571 0.1249
-mani_mondo_sx -0.4001 0.7837 0.2172
-gomiti_dx 0.6006 0.1158 -0.7911
-gomiti_sx -0.6201 0.1068 -0.7773
+mani_mondo_dx 0.4385 0.6935 0.0560
+mani_mondo_sx -0.3823 0.7609 0.1652
+gomiti_dx 0.5767 0.0885 -0.8121
+gomiti_sx -0.5899 0.1330 -0.7964
 palmo_dx -0.5180 0.0000 -0.3028
 palmo_sx 0.4246 0.0000 -0.4239
 passaggio 0.0000 0.1410 0.0228
@@ -311,10 +311,10 @@ schiena 5.0693
 laterale -4.9374
 torsione -1.2893
 testa -18
-mani_mondo_dx 0.5264 0.7642 0.1551
-mani_mondo_sx -0.4236 0.7911 0.2011
-gomiti_dx 0.6363 0.1004 -0.7649
-gomiti_sx -0.6777 0.1747 -0.7143
+mani_mondo_dx 0.4282 0.7042 0.0916
+mani_mondo_sx -0.4111 0.7743 0.1626
+gomiti_dx 0.5535 0.0317 -0.8322
+gomiti_sx -0.5912 0.1372 -0.7948
 palmo_dx -0.4806 0.0000 -0.3592
 palmo_sx 0.4635 0.0000 -0.3810
 passaggio 0.0000 0.1358 0.0373
@@ -327,10 +327,10 @@ schiena 5.0420
 laterale -4.6409
 torsione -0.6380
 testa -18
-mani_mondo_dx 0.5045 0.7694 0.1820
-mani_mondo_sx -0.4440 0.7943 0.1809
-gomiti_dx 0.6626 0.0837 -0.7443
-gomiti_sx -0.7191 0.2374 -0.6531
+mani_mondo_dx 0.4149 0.7124 0.1207
+mani_mondo_sx -0.4358 0.7827 0.1539
+gomiti_dx 0.5241 -0.0207 -0.8514
+gomiti_sx -0.5955 0.1487 -0.7895
 palmo_dx -0.4379 0.0000 -0.4102
 palmo_sx 0.4986 0.0000 -0.3338
 passaggio 0.0000 0.1298 0.0526
@@ -343,10 +343,10 @@ schiena 5.0262
 laterale -4.3078
 torsione 0.0347
 testa -18
-mani_mondo_dx 0.4818 0.7738 0.2071
-mani_mondo_sx -0.4632 0.7942 0.1581
-gomiti_dx 0.6688 0.0535 -0.7415
-gomiti_sx -0.7423 0.2870 -0.6055
+mani_mondo_dx 0.3989 0.7185 0.1447
+mani_mondo_sx -0.4578 0.7870 0.1409
+gomiti_dx 0.4974 -0.0623 -0.8653
+gomiti_sx -0.6033 0.1681 -0.7796
 palmo_dx -0.3922 0.0000 -0.4541
 palmo_sx 0.5290 0.0000 -0.2832
 passaggio 0.0000 0.1234 0.0691
@@ -359,10 +359,10 @@ schiena 5.0190
 laterale -3.9441
 torsione 0.7164
 testa -18
-mani_mondo_dx 0.4589 0.7764 0.2294
-mani_mondo_sx -0.4803 0.7911 0.1323
-gomiti_dx 0.6463 0.0021 -0.7630
-gomiti_sx -0.7477 0.3196 -0.5821
+mani_mondo_dx 0.3791 0.7205 0.1606
+mani_mondo_sx -0.4749 0.7857 0.1221
+gomiti_dx 0.4816 -0.0878 -0.8720
+gomiti_sx -0.6127 0.1931 -0.7664
 palmo_dx -0.3460 0.0000 -0.4902
 palmo_sx 0.5543 0.0000 -0.2298
 passaggio 0.0000 0.1174 0.0869
@@ -375,10 +375,10 @@ schiena 5.0191
 laterale -3.5545
 torsione 1.3952
 testa -18
-mani_mondo_dx 0.4360 0.7776 0.2492
-mani_mondo_sx -0.4963 0.7862 0.1049
-gomiti_dx 0.5944 -0.0664 -0.8014
-gomiti_sx -0.7384 0.3383 -0.5833
+mani_mondo_dx 0.3570 0.7188 0.1707
+mani_mondo_sx -0.4884 0.7803 0.1000
+gomiti_dx 0.4831 -0.0942 -0.8705
+gomiti_sx -0.6259 0.2243 -0.7470
 palmo_dx -0.3014 0.0000 -0.5188
 palmo_sx 0.5741 0.0000 -0.1744
 passaggio 0.0000 0.1120 0.1061
@@ -391,10 +391,10 @@ schiena 5.0274
 laterale -3.1457
 torsione 2.0611
 testa -18
-mani_mondo_dx 0.4124 0.7754 0.2642
-mani_mondo_sx -0.5102 0.7791 0.0748
-gomiti_dx 0.5206 -0.1372 -0.8427
-gomiti_sx -0.7118 0.3423 -0.6133
+mani_mondo_dx 0.3312 0.7127 0.1724
+mani_mondo_sx -0.4974 0.7707 0.0735
+gomiti_dx 0.5044 -0.0823 -0.8596
+gomiti_sx -0.6425 0.2596 -0.7210
 palmo_dx -0.2601 0.0000 -0.5407
 palmo_sx 0.5884 0.0000 -0.1176
 passaggio 0.0000 0.1070 0.1262
@@ -407,10 +407,10 @@ schiena 5.0468
 laterale -2.7237
 torsione 2.7006
 testa -18
-mani_mondo_dx 0.3891 0.7691 0.2735
-mani_mondo_sx -0.5202 0.7702 0.0441
-gomiti_dx 0.4424 -0.1905 -0.8763
-gomiti_sx -0.6749 0.3405 -0.6547
+mani_mondo_dx 0.3031 0.7036 0.1669
+mani_mondo_sx -0.5015 0.7582 0.0452
+gomiti_dx 0.5474 -0.0553 -0.8350
+gomiti_sx -0.6599 0.2936 -0.6917
 palmo_dx -0.2228 0.0000 -0.5571
 palmo_sx 0.5970 0.0000 -0.0597
 passaggio 0.0000 0.1020 0.1465
@@ -423,10 +423,10 @@ schiena 5.0831
 laterale -2.2977
 torsione 3.2978
 testa -18
-mani_mondo_dx 0.3645 0.7569 0.2746
-mani_mondo_sx -0.5272 0.7591 0.0110
-gomiti_dx 0.3759 -0.2127 -0.9019
-gomiti_sx -0.6369 0.3429 -0.6905
+mani_mondo_dx 0.2715 0.6915 0.1544
+mani_mondo_sx -0.5012 0.7429 0.0138
+gomiti_dx 0.6120 -0.0189 -0.7907
+gomiti_sx -0.6717 0.3209 -0.6678
 palmo_dx -0.1900 0.0000 -0.5691
 palmo_sx 0.6000 0.0000 -0.0010
 passaggio 0.0000 0.0960 0.1658
@@ -439,10 +439,10 @@ schiena 5.1451
 laterale -1.8769
 torsione 3.8328
 testa -18
-mani_mondo_dx 0.3393 0.7381 0.2636
-mani_mondo_sx -0.5289 0.7460 -0.0225
-gomiti_dx 0.3287 -0.1996 -0.9231
-gomiti_sx -0.6008 0.3510 -0.7182
+mani_mondo_dx 0.2381 0.6789 0.1349
+mani_mondo_sx -0.4958 0.7264 -0.0182
+gomiti_dx 0.6924 0.0170 -0.7213
+gomiti_sx -0.6802 0.3433 -0.6476
 palmo_dx -0.1608 0.0000 -0.5780
 palmo_sx 0.5972 0.0000 0.0581
 passaggio 0.0000 0.0878 0.1825
@@ -455,10 +455,10 @@ schiena 5.2451
 laterale -1.4757
 torsione 4.2792
 testa -18
-mani_mondo_dx 0.3113 0.7130 0.2423
-mani_mondo_sx -0.5262 0.7305 -0.0581
-gomiti_dx 0.3174 -0.1458 -0.9370
-gomiti_sx -0.5666 0.3635 -0.7395
+mani_mondo_dx 0.2015 0.6655 0.1095
+mani_mondo_sx -0.4868 0.7083 -0.0521
+gomiti_dx 0.7831 0.0419 -0.6205
+gomiti_sx -0.6857 0.3613 -0.6319
 palmo_dx -0.1346 0.0000 -0.5847
 palmo_sx 0.5885 0.0000 0.1169
 passaggio 0.0000 0.0755 0.1946
@@ -471,10 +471,10 @@ schiena 5.3990
 laterale -1.1086
 torsione 4.6083
 testa -18
-mani_mondo_dx 0.2812 0.6840 0.2065
-mani_mondo_sx -0.5171 0.7138 -0.0927
-gomiti_dx 0.3789 -0.0464 -0.9243
-gomiti_sx -0.5379 0.3815 -0.7517
+mani_mondo_dx 0.1646 0.6540 0.0795
+mani_mondo_sx -0.4731 0.6907 -0.0848
+gomiti_dx 0.8715 0.0433 -0.4886
+gomiti_sx -0.6917 0.3770 -0.6160
 palmo_dx -0.1106 0.0000 -0.5897
 palmo_sx 0.5740 0.0000 0.1749
 passaggio 0.0000 0.0576 0.1999
@@ -487,10 +487,10 @@ schiena 5.6250
 laterale -0.7943
 torsione 4.7845
 testa -18
-mani_mondo_dx 0.2459 0.6545 0.1576
-mani_mondo_sx -0.5023 0.6950 -0.1286
-gomiti_dx 0.6756 0.1215 -0.7272
-gomiti_sx -0.5159 0.4036 -0.7556
+mani_mondo_dx 0.1252 0.6442 0.0450
+mani_mondo_sx -0.4554 0.6723 -0.1183
+gomiti_dx 0.9431 0.0127 -0.3322
+gomiti_sx -0.6985 0.3901 -0.5999
 palmo_dx -0.0884 0.0000 -0.5935
 palmo_sx 0.5537 0.0000 0.2312
 passaggio 0.0000 0.0332 0.1966
@@ -503,10 +503,10 @@ schiena 5.9416
 laterale -0.5500
 torsione 4.7737
 testa -18
-mani_mondo_dx 0.2083 0.6318 0.1001
-mani_mondo_sx -0.4817 0.6762 -0.1619
-gomiti_dx 0.9110 0.1343 0.3899
-gomiti_sx -0.5101 0.4306 -0.7445
+mani_mondo_dx 0.0874 0.6374 0.0099
+mani_mondo_sx -0.4350 0.6551 -0.1493
+gomiti_dx 0.9834 -0.0508 -0.1744
+gomiti_sx -0.7112 0.4010 -0.5774
 palmo_dx -0.0675 0.0000 -0.5962
 palmo_sx 0.5279 0.0000 0.2851
 passaggio 0.0000 0.0024 0.1833
@@ -519,10 +519,10 @@ schiena 6.3643
 laterale -0.3913
 torsione 4.5481
 testa -18
-mani_mondo_dx 0.1611 0.6223 0.0341
-mani_mondo_sx -0.4542 0.6565 -0.1948
-gomiti_dx 0.7049 -0.0739 0.7054
-gomiti_sx -0.5353 0.4599 -0.7085
+mani_mondo_dx 0.0488 0.6332 -0.0268
+mani_mondo_sx -0.4101 0.6383 -0.1790
+gomiti_dx 0.9895 -0.1354 -0.0502
+gomiti_sx -0.7349 0.4064 -0.5429
 palmo_dx -0.0477 0.0000 -0.5981
 palmo_sx 0.4970 0.0000 0.3361
 passaggio 0.0000 -0.0328 0.1598
@@ -535,10 +535,10 @@ schiena 6.9012
 laterale -0.3276
 torsione 4.0894
 testa -18
-mani_mondo_dx 0.1194 0.6215 -0.0271
-mani_mondo_sx -0.4232 0.6385 -0.2234
-gomiti_dx 0.6114 -0.2470 0.7518
-gomiti_sx -0.6065 0.4802 -0.6337
+mani_mondo_dx 0.0137 0.6303 -0.0601
+mani_mondo_sx -0.3844 0.6233 -0.2054
+gomiti_dx 0.9758 -0.2184 0.0075
+gomiti_sx -0.7706 0.4024 -0.4943
 palmo_dx -0.0287 0.0000 -0.5993
 palmo_sx 0.4613 0.0000 0.3836
 passaggio 0.0000 -0.0682 0.1271
@@ -551,10 +551,10 @@ schiena 7.5478
 laterale -0.3584
 torsione 3.4026
 testa -18
-mani_mondo_dx 0.0730 0.6214 -0.0791
-mani_mondo_sx -0.3866 0.6208 -0.2496
-gomiti_dx 0.5933 -0.3812 0.7090
-gomiti_sx -0.7425 0.4618 -0.4852
+mani_mondo_dx -0.0195 0.6275 -0.0911
+mani_mondo_sx -0.3558 0.6095 -0.2296
+gomiti_dx 0.9592 -0.2826 -0.0030
+gomiti_sx -0.8245 0.3799 -0.4194
 palmo_dx -0.0105 0.0000 -0.5999
 palmo_sx 0.4212 0.0000 0.4273
 passaggio 0.0000 -0.0984 0.0871
@@ -567,10 +567,10 @@ schiena 8.2837
 laterale -0.4701
 torsione 2.5202
 testa -18
-mani_mondo_dx 0.0280 0.6212 -0.1201
-mani_mondo_sx -0.3492 0.6065 -0.2703
-gomiti_dx 0.6535 -0.4733 0.5906
-gomiti_sx -0.8880 0.3666 -0.2775
+mani_mondo_dx -0.0486 0.6245 -0.1182
+mani_mondo_sx -0.3280 0.5979 -0.2502
+gomiti_dx 0.9451 -0.3207 -0.0622
+gomiti_sx -0.8932 0.3249 -0.3109
 palmo_dx 0.0068 0.0000 -0.6000
 palmo_sx 0.3769 0.0000 0.4668
 passaggio 0.0000 -0.1177 0.0428
@@ -583,10 +583,10 @@ schiena 9.0701
 laterale -0.6356
 torsione 1.5045
 testa -18
-mani_mondo_dx -0.0172 0.6219 -0.1515
-mani_mondo_sx -0.3104 0.5983 -0.2836
-gomiti_dx 0.7836 -0.5043 0.3629
-gomiti_sx -0.9716 0.2183 -0.0910
+mani_mondo_dx -0.0738 0.6215 -0.1429
+mani_mondo_sx -0.2995 0.5901 -0.2666
+gomiti_dx 0.9315 -0.3357 -0.1400
+gomiti_sx -0.9532 0.2362 -0.1886
 palmo_dx 0.0229 0.0000 -0.5996
 palmo_sx 0.3301 0.0000 0.5010
 passaggio 0.0000 -0.1217 -0.0026
@@ -599,10 +599,10 @@ schiena 9.8517
 laterale -0.8128
 torsione 0.4459
 testa -18
-mani_mondo_dx -0.0570 0.6227 -0.1752
-mani_mondo_sx -0.2753 0.5941 -0.2918
-gomiti_dx 0.8971 -0.4401 0.0384
-gomiti_sx -0.9970 0.0705 0.0306
+mani_mondo_dx -0.0939 0.6186 -0.1640
+mani_mondo_sx -0.2734 0.5855 -0.2786
+gomiti_dx 0.9176 -0.3374 -0.2102
+gomiti_sx -0.9863 0.1376 -0.0911
 palmo_dx 0.0372 0.0000 -0.5988
 palmo_sx 0.2843 0.0000 0.5284
 passaggio 0.0000 -0.1098 -0.0458
@@ -615,10 +615,10 @@ schiena 10.5619
 laterale -0.9526
 torsione -0.5469
 testa -18
-mani_mondo_dx -0.0885 0.6228 -0.1924
-mani_mondo_sx -0.2459 0.5947 -0.2959
-gomiti_dx 0.9166 -0.3140 -0.2476
-gomiti_sx -0.9962 -0.0367 0.0794
+mani_mondo_dx -0.1078 0.6160 -0.1824
+mani_mondo_sx -0.2502 0.5861 -0.2863
+gomiti_dx 0.9060 -0.3371 -0.2558
+gomiti_sx -0.9975 0.0574 -0.0412
 palmo_dx 0.0490 0.0000 -0.5980
 palmo_sx 0.2438 0.0000 0.5482
 passaggio 0.0000 -0.0848 -0.0842
@@ -631,10 +631,10 @@ schiena 11.1321
 laterale -1.0022
 torsione -1.3601
 testa -18
-mani_mondo_dx -0.1088 0.6218 -0.2035
-mani_mondo_sx -0.2249 0.6031 -0.2942
-gomiti_dx 0.8921 -0.2213 -0.3938
-gomiti_sx -0.9918 -0.0964 0.0839
+mani_mondo_dx -0.1147 0.6145 -0.1964
+mani_mondo_sx -0.2304 0.5946 -0.2867
+gomiti_dx 0.8992 -0.3491 -0.2638
+gomiti_sx -0.9997 0.0022 -0.0245
 palmo_dx 0.0579 0.0000 -0.5972
 palmo_sx 0.2131 0.0000 0.5609
 passaggio 0.0554 -0.0525 -0.1160
@@ -647,10 +647,10 @@ schiena 11.5019
 laterale -0.9165
 torsione -1.8934
 testa -18
-mani_mondo_dx -0.1085 0.6175 -0.2113
-mani_mondo_sx -0.2217 0.6018 -0.3062
-gomiti_dx 0.8937 -0.2293 -0.3857
-gomiti_sx -0.9904 -0.1101 0.0835
+mani_mondo_dx -0.1110 0.6130 -0.2071
+mani_mondo_sx -0.2254 0.5960 -0.3008
+gomiti_dx 0.8962 -0.3814 -0.2268
+gomiti_sx -0.9998 -0.0187 -0.0114
 palmo_dx 0.0635 0.0000 -0.5966
 palmo_sx 0.1964 0.0000 0.5669
 passaggio 0.2435 -0.0194 -0.1405
@@ -663,10 +663,10 @@ schiena 11.6300
 laterale -0.6648
 torsione -2.0790
 testa -18
-mani_mondo_dx -0.1070 0.6175 -0.2155
-mani_mondo_sx -0.2191 0.6026 -0.3111
-gomiti_dx 0.9016 -0.3126 -0.2991
-gomiti_sx -0.9938 -0.0943 0.0595
+mani_mondo_dx -0.1081 0.6163 -0.2132
+mani_mondo_sx -0.2209 0.6003 -0.3084
+gomiti_dx 0.8880 -0.4258 -0.1734
+gomiti_sx -0.9996 -0.0269 -0.0081
 palmo_dx 0.0654 0.0000 -0.5964
 palmo_sx 0.1982 0.0000 0.5663
 passaggio 0.5000 0.0091 -0.1575
@@ -679,10 +679,10 @@ schiena 11.5372
 laterale -0.2658
 torsione -1.9523
 testa -18
-mani_mondo_dx -0.1071 0.6189 -0.2162
-mani_mondo_sx -0.2163 0.6052 -0.3131
-gomiti_dx 0.8922 -0.4097 -0.1900
-gomiti_sx -0.9973 -0.0686 0.0248
+mani_mondo_dx -0.1061 0.6199 -0.2162
+mani_mondo_sx -0.2173 0.6055 -0.3129
+gomiti_dx 0.8807 -0.4535 -0.1366
+gomiti_sx -0.9995 -0.0221 -0.0204
 palmo_dx 0.0631 0.0000 -0.5967
 palmo_sx 0.2218 0.0000 0.5575
 passaggio 0.7565 0.0293 -0.1675
@@ -695,10 +695,10 @@ schiena 11.2664
 laterale 0.2438
 torsione -1.5840
 testa -18
-mani_mondo_dx -0.1113 0.6188 -0.2075
-mani_mondo_sx -0.2147 0.6102 -0.3088
-gomiti_dx 0.8862 -0.4433 -0.1348
-gomiti_sx -0.9983 -0.0564 0.0126
+mani_mondo_dx -0.1063 0.6242 -0.2129
+mani_mondo_sx -0.2142 0.6119 -0.3120
+gomiti_dx 0.8860 -0.4431 -0.1370
+gomiti_sx -0.9993 -0.0098 -0.0362
 palmo_dx 0.0565 0.0000 -0.5973
 palmo_sx 0.2647 0.0000 0.5384
 passaggio 0.9446 0.0397 -0.1711
@@ -711,10 +711,10 @@ schiena 10.8398
 laterale 0.8457
 torsione -1.0099
 testa -18
-mani_mondo_dx -0.1011 0.6029 -0.1849
-mani_mondo_sx -0.2362 0.6099 -0.3308
-gomiti_dx 0.9165 -0.3568 -0.1810
-gomiti_sx -0.9823 -0.1188 0.1452
+mani_mondo_dx -0.0965 0.6199 -0.2012
+mani_mondo_sx -0.2239 0.6128 -0.3279
+gomiti_dx 0.9122 -0.3640 -0.1883
+gomiti_sx -0.9999 -0.0117 0.0000
 palmo_dx 0.0454 0.0000 -0.5983
 palmo_sx 0.3216 0.0000 0.5065
 passaggio 1.0000 0.0401 -0.1693
@@ -727,10 +727,10 @@ schiena 10.2909
 laterale 1.5104
 torsione -0.2861
 testa -18
-mani_mondo_dx -0.0820 0.5841 -0.1496
-mani_mondo_sx -0.2748 0.6119 -0.3451
-gomiti_dx 0.9344 -0.2032 -0.2927
-gomiti_sx -0.9017 -0.2291 0.3667
+mani_mondo_dx -0.0800 0.6133 -0.1809
+mani_mondo_sx -0.2399 0.6159 -0.3356
+gomiti_dx 0.9321 -0.2438 -0.2678
+gomiti_sx -0.9986 -0.0144 0.0502
 palmo_dx 0.0301 0.0000 -0.5992
 palmo_sx 0.3852 0.0000 0.4600
 passaggio 1.0000 0.0318 -0.1628
@@ -743,10 +743,10 @@ schiena 9.6602
 laterale 2.2053
 torsione 0.5209
 testa -18
-mani_mondo_dx -0.0545 0.5687 -0.1051
-mani_mondo_sx -0.3252 0.6144 -0.3478
-gomiti_dx 0.9015 -0.0411 -0.4308
-gomiti_sx -0.7694 -0.2983 0.5648
+mani_mondo_dx -0.0572 0.6065 -0.1543
+mani_mondo_sx -0.2607 0.6166 -0.3393
+gomiti_dx 0.9279 -0.1144 -0.3549
+gomiti_sx -0.9959 0.0011 0.0900
 palmo_dx 0.0110 0.0000 -0.5999
 palmo_sx 0.4468 0.0000 0.4005
 passaggio 1.0000 0.0163 -0.1526
@@ -759,10 +759,10 @@ schiena 8.9906
 laterale 2.8944
 torsione 1.3420
 testa -18
-mani_mondo_dx -0.0198 0.5593 -0.0538
-mani_mondo_sx -0.3829 0.6174 -0.3372
-gomiti_dx 0.8231 0.0822 -0.5619
-gomiti_sx -0.7036 -0.2519 0.6644
+mani_mondo_dx -0.0288 0.6015 -0.1218
+mani_mondo_sx -0.2859 0.6177 -0.3361
+gomiti_dx 0.9000 -0.0014 -0.4359
+gomiti_sx -0.9937 0.0441 0.1033
 palmo_dx -0.0116 0.0000 -0.5999
 palmo_sx 0.4992 0.0000 0.3329
 passaggio 1.0000 -0.0042 -0.1394
@@ -775,10 +775,10 @@ schiena 8.3222
 laterale 3.5453
 torsione 2.1120
 testa -18
-mani_mondo_dx 0.0194 0.5613 -0.0020
-mani_mondo_sx -0.4393 0.6216 -0.3118
-gomiti_dx 0.7243 0.1510 -0.6728
-gomiti_sx -0.7472 -0.0824 0.6594
+mani_mondo_dx 0.0036 0.6003 -0.0867
+mani_mondo_sx -0.3129 0.6204 -0.3240
+gomiti_dx 0.8574 0.0845 -0.5077
+gomiti_sx -0.9903 0.1131 0.0806
 palmo_dx -0.0376 0.0000 -0.5988
 palmo_sx 0.5390 0.0000 0.2637
 passaggio 1.0000 -0.0275 -0.1243
@@ -791,10 +791,10 @@ schiena 7.6888
 laterale 4.1303
 torsione 2.7766
 testa -18
-mani_mondo_dx 0.0629 0.5710 0.0507
-mani_mondo_sx -0.4952 0.6280 -0.2757
-gomiti_dx 0.6265 0.1710 -0.7605
-gomiti_sx -0.8476 0.1917 0.4948
+mani_mondo_dx 0.0403 0.6030 -0.0486
+mani_mondo_sx -0.3414 0.6238 -0.3051
+gomiti_dx 0.8097 0.1418 -0.5694
+gomiti_sx -0.9794 0.2017 0.0115
 palmo_dx -0.0668 0.0000 -0.5963
 palmo_sx 0.5663 0.0000 0.1982
 passaggio 1.0000 -0.0515 -0.1081
@@ -807,10 +807,10 @@ schiena 7.1157
 laterale 4.6287
 torsione 3.2959
 testa -18
-mani_mondo_dx 0.1066 0.5893 0.0975
-mani_mondo_sx -0.5396 0.6409 -0.2305
-gomiti_dx 0.5416 0.1554 -0.8262
-gomiti_sx -0.8796 0.4606 0.1192
+mani_mondo_dx 0.0783 0.6108 -0.0117
+mani_mondo_sx -0.3677 0.6272 -0.2786
+gomiti_dx 0.7627 0.1751 -0.6226
+gomiti_sx -0.9469 0.2988 -0.1190
 palmo_dx -0.0988 0.0000 -0.5918
 palmo_sx 0.5837 0.0000 0.1389
 passaggio 1.0000 -0.0745 -0.0918
@@ -823,10 +823,10 @@ schiena 6.6184
 laterale 5.0280
 torsione 3.6456
 testa -18
-mani_mondo_dx 0.1526 0.6147 0.1410
-mani_mondo_sx -0.5741 0.6594 -0.1785
-gomiti_dx 0.4763 0.1180 -0.8713
-gomiti_sx -0.7735 0.5537 -0.3085
+mani_mondo_dx 0.1195 0.6233 0.0258
+mani_mondo_sx -0.3930 0.6318 -0.2441
+gomiti_dx 0.7201 0.1894 -0.6676
+gomiti_sx -0.8762 0.3755 -0.3020
 palmo_dx -0.1336 0.0000 -0.5849
 palmo_sx 0.5941 0.0000 0.0841
 passaggio 1.0000 -0.0952 -0.0758
@@ -839,10 +839,10 @@ schiena 6.2036
 laterale 5.3225
 torsione 3.8200
 testa -18
-mani_mondo_dx 0.1955 0.6433 0.1757
-mani_mondo_sx -0.5946 0.6783 -0.1280
-gomiti_dx 0.4345 0.0722 -0.8978
-gomiti_sx -0.6347 0.4914 -0.5964
+mani_mondo_dx 0.1596 0.6392 0.0593
+mani_mondo_sx -0.4139 0.6372 -0.2057
+gomiti_dx 0.6829 0.1903 -0.7053
+gomiti_sx -0.7747 0.4008 -0.4891
 palmo_dx -0.1709 0.0000 -0.5752
 palmo_sx 0.5992 0.0000 0.0318
 passaggio 1.0000 -0.1128 -0.0605
@@ -855,10 +855,10 @@ schiena 5.8702
 laterale 5.5139
 torsione 3.8227
 testa -18
-mani_mondo_dx 0.2382 0.6748 0.2031
-mani_mondo_sx -0.6037 0.6976 -0.0766
-gomiti_dx 0.4176 0.0301 -0.9081
-gomiti_sx -0.5447 0.3864 -0.7443
+mani_mondo_dx 0.2013 0.6591 0.0903
+mani_mondo_sx -0.4309 0.6442 -0.1617
+gomiti_dx 0.6521 0.1824 -0.7359
+gomiti_sx -0.6727 0.3744 -0.6382
 palmo_dx -0.2105 0.0000 -0.5619
 palmo_sx 0.5997 0.0000 -0.0200
 passaggio 1.0000 -0.1268 -0.0458
@@ -871,10 +871,10 @@ schiena 5.6117
 laterale 5.6074
 torsione 3.6676
 testa -18
-mani_mondo_dx 0.2766 0.7044 0.2219
-mani_mondo_sx -0.6043 0.7137 -0.0299
-gomiti_dx 0.4247 0.0017 -0.9053
-gomiti_sx -0.5074 0.2920 -0.8107
+mani_mondo_dx 0.2407 0.6799 0.1163
+mani_mondo_sx -0.4432 0.6519 -0.1179
+gomiti_dx 0.6284 0.1698 -0.7591
+gomiti_sx -0.5952 0.3173 -0.7383
 palmo_dx -0.2522 0.0000 -0.5444
 palmo_sx 0.5956 0.0000 -0.0728
 passaggio 1.0000 -0.1369 -0.0317
@@ -887,10 +887,10 @@ schiena 5.4180
 laterale 5.6118
 torsione 3.3764
 testa -18
-mani_mondo_dx 0.3130 0.7316 0.2315
-mani_mondo_sx -0.5959 0.7275 0.0149
-gomiti_dx 0.4516 -0.0075 -0.8922
-gomiti_sx -0.5082 0.2216 -0.8322
+mani_mondo_dx 0.2800 0.7026 0.1372
+mani_mondo_sx -0.4496 0.6617 -0.0713
+gomiti_dx 0.6106 0.1558 -0.7765
+gomiti_sx -0.5602 0.2525 -0.7890
 palmo_dx -0.2955 0.0000 -0.5222
 palmo_sx 0.5863 0.0000 -0.1275
 passaggio 1.0000 -0.1430 -0.0181
@@ -903,10 +903,10 @@ schiena 5.2777
 laterale 5.5369
 torsione 2.9702
 testa -18
-mani_mondo_dx 0.3451 0.7543 0.2340
-mani_mondo_sx -0.5838 0.7390 0.0550
-gomiti_dx 0.4968 0.0075 -0.8678
-gomiti_sx -0.5295 0.1710 -0.8309
+mani_mondo_dx 0.3162 0.7241 0.1525
+mani_mondo_sx -0.4498 0.6715 -0.0268
+gomiti_dx 0.5989 0.1437 -0.7878
+gomiti_sx -0.5735 0.1969 -0.7952
 palmo_dx -0.3394 0.0000 -0.4948
 palmo_sx 0.5709 0.0000 -0.1847
 passaggio 1.0000 -0.1453 -0.0046
@@ -919,10 +919,10 @@ schiena 5.1794
 laterale 5.3935
 torsione 2.4732
 testa -18
-mani_mondo_dx 0.3746 0.7716 0.2283
-mani_mondo_sx -0.5666 0.7491 0.0921
-gomiti_dx 0.5560 0.0473 -0.8299
-gomiti_sx -0.5628 0.1373 -0.8151
+mani_mondo_dx 0.3510 0.7440 0.1618
+mani_mondo_sx -0.4453 0.6827 0.0168
+gomiti_dx 0.5923 0.1355 -0.7942
+gomiti_sx -0.5845 0.1440 -0.7985
 palmo_dx -0.3829 0.0000 -0.4620
 palmo_sx 0.5483 0.0000 -0.2437
 passaggio 1.0000 -0.1444 0.0089
@@ -935,10 +935,10 @@ schiena 5.1128
 laterale 5.1907
 torsione 1.9067
 testa -18
-mani_mondo_dx 0.4001 0.7837 0.2172
-mani_mondo_sx -0.5477 0.7570 0.1249
-gomiti_dx 0.6201 0.1068 -0.7773
-gomiti_sx -0.6006 0.1158 -0.7911
+mani_mondo_dx 0.3823 0.7609 0.1652
+mani_mondo_sx -0.4385 0.6935 0.0560
+gomiti_dx 0.5899 0.1330 -0.7964
+gomiti_sx -0.5767 0.0885 -0.8121
 palmo_dx -0.4246 0.0000 -0.4239
 palmo_sx 0.5180 0.0000 -0.3028
 passaggio 1.0000 -0.1410 0.0228
@@ -951,10 +951,10 @@ schiena 5.0693
 laterale 4.9374
 torsione 1.2893
 testa -18
-mani_mondo_dx 0.4236 0.7911 0.2011
-mani_mondo_sx -0.5267 0.7637 0.1552
-gomiti_dx 0.6777 0.1747 -0.7143
-gomiti_sx -0.6363 0.1004 -0.7649
+mani_mondo_dx 0.4111 0.7743 0.1626
+mani_mondo_sx -0.4282 0.7042 0.0916
+gomiti_dx 0.5912 0.1372 -0.7948
+gomiti_sx -0.5535 0.0317 -0.8322
 palmo_dx -0.4635 0.0000 -0.3810
 palmo_sx 0.4806 0.0000 -0.3592
 passaggio 1.0000 -0.1358 0.0373
@@ -967,10 +967,10 @@ schiena 5.0420
 laterale 4.6409
 torsione 0.6380
 testa -18
-mani_mondo_dx 0.4440 0.7943 0.1809
-mani_mondo_sx -0.5050 0.7685 0.1823
-gomiti_dx 0.7191 0.2374 -0.6531
-gomiti_sx -0.6626 0.0837 -0.7443
+mani_mondo_dx 0.4358 0.7827 0.1539
+mani_mondo_sx -0.4149 0.7124 0.1207
+gomiti_dx 0.5955 0.1487 -0.7895
+gomiti_sx -0.5241 -0.0207 -0.8514
 palmo_dx -0.4986 0.0000 -0.3338
 palmo_sx 0.4379 0.0000 -0.4102
 passaggio 1.0000 -0.1298 0.0526
@@ -983,10 +983,10 @@ schiena 5.0262
 laterale 4.3078
 torsione -0.0347
 testa -18
-mani_mondo_dx 0.4632 0.7942 0.1581
-mani_mondo_sx -0.4824 0.7728 0.2076
-gomiti_dx 0.7423 0.2870 -0.6055
-gomiti_sx -0.6688 0.0535 -0.7415
+mani_mondo_dx 0.4578 0.7870 0.1409
+mani_mondo_sx -0.3989 0.7185 0.1447
+gomiti_dx 0.6033 0.1681 -0.7796
+gomiti_sx -0.4974 -0.0623 -0.8653
 palmo_dx -0.5290 0.0000 -0.2832
 palmo_sx 0.3922 0.0000 -0.4541
 passaggio 1.0000 -0.1234 0.0691
@@ -999,10 +999,10 @@ schiena 5.0190
 laterale 3.9441
 torsione -0.7164
 testa -18
-mani_mondo_dx 0.4803 0.7911 0.1323
-mani_mondo_sx -0.4594 0.7754 0.2299
-gomiti_dx 0.7477 0.3196 -0.5821
-gomiti_sx -0.6463 0.0021 -0.7630
+mani_mondo_dx 0.4748 0.7858 0.1221
+mani_mondo_sx -0.3791 0.7205 0.1606
+gomiti_dx 0.6127 0.1931 -0.7664
+gomiti_sx -0.4816 -0.0878 -0.8720
 palmo_dx -0.5543 0.0000 -0.2298
 palmo_sx 0.3460 0.0000 -0.4902
 passaggio 1.0000 -0.1174 0.0869
@@ -1015,10 +1015,10 @@ schiena 5.0191
 laterale 3.5545
 torsione -1.3952
 testa -18
-mani_mondo_dx 0.4964 0.7859 0.1050
-mani_mondo_sx -0.4363 0.7770 0.2495
-gomiti_dx 0.7384 0.3383 -0.5833
-gomiti_sx -0.5944 -0.0664 -0.8014
+mani_mondo_dx 0.4886 0.7802 0.1001
+mani_mondo_sx -0.3570 0.7188 0.1707
+gomiti_dx 0.6259 0.2243 -0.7470
+gomiti_sx -0.4831 -0.0942 -0.8705
 palmo_dx -0.5741 0.0000 -0.1744
 palmo_sx 0.3014 0.0000 -0.5188
 passaggio 1.0000 -0.1120 0.1061
@@ -1031,10 +1031,10 @@ schiena 5.0274
 laterale 3.1457
 torsione -2.0611
 testa -18
-mani_mondo_dx 0.5108 0.7781 0.0750
-mani_mondo_sx -0.4124 0.7754 0.2642
-gomiti_dx 0.7118 0.3423 -0.6133
-gomiti_sx -0.5206 -0.1372 -0.8427
+mani_mondo_dx 0.4980 0.7698 0.0736
+mani_mondo_sx -0.3312 0.7127 0.1724
+gomiti_dx 0.6425 0.2596 -0.7210
+gomiti_sx -0.5044 -0.0823 -0.8596
 palmo_dx -0.5884 0.0000 -0.1176
 palmo_sx 0.2601 0.0000 -0.5407
 passaggio 1.0000 -0.1070 0.1262
@@ -1047,10 +1047,10 @@ schiena 5.0468
 laterale 2.7237
 torsione -2.7006
 testa -18
-mani_mondo_dx 0.5210 0.7691 0.0442
-mani_mondo_sx -0.3890 0.7691 0.2735
-gomiti_dx 0.6749 0.3405 -0.6547
-gomiti_sx -0.4424 -0.1905 -0.8763
+mani_mondo_dx 0.5021 0.7571 0.0453
+mani_mondo_sx -0.3031 0.7036 0.1669
+gomiti_dx 0.6599 0.2936 -0.6917
+gomiti_sx -0.5474 -0.0553 -0.8350
 palmo_dx -0.5970 0.0000 -0.0597
 palmo_sx 0.2228 0.0000 -0.5571
 passaggio 1.0000 -0.1020 0.1465
@@ -1063,10 +1063,10 @@ schiena 5.0831
 laterale 2.2977
 torsione -3.2978
 testa -18
-mani_mondo_dx 0.5280 0.7577 0.0110
-mani_mondo_sx -0.3645 0.7569 0.2746
-gomiti_dx 0.6369 0.3429 -0.6905
-gomiti_sx -0.3759 -0.2127 -0.9019
+mani_mondo_dx 0.5020 0.7415 0.0138
+mani_mondo_sx -0.2715 0.6915 0.1544
+gomiti_dx 0.6717 0.3209 -0.6678
+gomiti_sx -0.6120 -0.0189 -0.7907
 palmo_dx -0.6000 0.0000 -0.0010
 palmo_sx 0.1900 0.0000 -0.5691
 passaggio 1.0000 -0.0960 0.1658
@@ -1079,10 +1079,10 @@ schiena 5.1451
 laterale 1.8769
 torsione -3.8328
 testa -18
-mani_mondo_dx 0.5297 0.7447 -0.0227
-mani_mondo_sx -0.3393 0.7381 0.2636
-gomiti_dx 0.6008 0.3510 -0.7182
-gomiti_sx -0.3287 -0.1996 -0.9231
+mani_mondo_dx 0.4966 0.7249 -0.0182
+mani_mondo_sx -0.2381 0.6789 0.1349
+gomiti_dx 0.6802 0.3433 -0.6476
+gomiti_sx -0.6924 0.0170 -0.7213
 palmo_dx -0.5972 0.0000 0.0581
 palmo_sx 0.1608 0.0000 -0.5780
 passaggio 1.0000 -0.0878 0.1825
@@ -1095,10 +1095,10 @@ schiena 5.2451
 laterale 1.4757
 torsione -4.2792
 testa -18
-mani_mondo_dx 0.5275 0.7284 -0.0584
-mani_mondo_sx -0.3113 0.7130 0.2423
-gomiti_dx 0.5666 0.3635 -0.7395
-gomiti_sx -0.3174 -0.1458 -0.9370
+mani_mondo_dx 0.4879 0.7059 -0.0523
+mani_mondo_sx -0.2015 0.6655 0.1095
+gomiti_dx 0.6857 0.3613 -0.6319
+gomiti_sx -0.7831 0.0419 -0.6205
 palmo_dx -0.5885 0.0000 0.1169
 palmo_sx 0.1346 0.0000 -0.5847
 passaggio 1.0000 -0.0755 0.1946
@@ -1111,10 +1111,10 @@ schiena 5.3990
 laterale 1.1086
 torsione -4.6083
 testa -18
-mani_mondo_dx 0.5184 0.7113 -0.0933
-mani_mondo_sx -0.2813 0.6837 0.2066
-gomiti_dx 0.5379 0.3815 -0.7517
-gomiti_sx -0.3789 -0.0464 -0.9243
+mani_mondo_dx 0.4743 0.6878 -0.0853
+mani_mondo_sx -0.1646 0.6540 0.0795
+gomiti_dx 0.6917 0.3770 -0.6160
+gomiti_sx -0.8715 0.0433 -0.4886
 palmo_dx -0.5740 0.0000 0.1749
 palmo_sx 0.1106 0.0000 -0.5897
 passaggio 1.0000 -0.0576 0.1999
@@ -1127,10 +1127,10 @@ schiena 5.6250
 laterale 0.7943
 torsione -4.7845
 testa -18
-mani_mondo_dx 0.5039 0.6916 -0.1296
-mani_mondo_sx -0.2470 0.6496 0.1582
-gomiti_dx 0.5159 0.4036 -0.7556
-gomiti_sx -0.6756 0.1215 -0.7272
+mani_mondo_dx 0.4568 0.6684 -0.1193
+mani_mondo_sx -0.1252 0.6442 0.0450
+gomiti_dx 0.6985 0.3901 -0.5999
+gomiti_sx -0.9431 0.0127 -0.3322
 palmo_dx -0.5537 0.0000 0.2312
 palmo_sx 0.0884 0.0000 -0.5935
 passaggio 1.0000 -0.0332 0.1966
@@ -1143,10 +1143,10 @@ schiena 5.9416
 laterale 0.5500
 torsione -4.7737
 testa -18
-mani_mondo_dx 0.4834 0.6721 -0.1634
-mani_mondo_sx -0.2091 0.6275 0.1000
-gomiti_dx 0.5101 0.4306 -0.7445
-gomiti_sx -0.9110 0.1343 0.3899
+mani_mondo_dx 0.4363 0.6506 -0.1507
+mani_mondo_sx -0.0874 0.6374 0.0099
+gomiti_dx 0.7112 0.4010 -0.5774
+gomiti_sx -0.9834 -0.0508 -0.1744
 palmo_dx -0.5279 0.0000 0.2851
 palmo_sx 0.0675 0.0000 -0.5962
 passaggio 1.0000 -0.0024 0.1833
@@ -1159,10 +1159,10 @@ schiena 6.3643
 laterale 0.3913
 torsione -4.5481
 testa -18
-mani_mondo_dx 0.4559 0.6513 -0.1970
-mani_mondo_sx -0.1610 0.6227 0.0341
-gomiti_dx 0.5353 0.4599 -0.7085
-gomiti_sx -0.7049 -0.0739 0.7054
+mani_mondo_dx 0.4112 0.6334 -0.1809
+mani_mondo_sx -0.0488 0.6332 -0.0268
+gomiti_dx 0.7349 0.4064 -0.5429
+gomiti_sx -0.9895 -0.1354 -0.0502
 palmo_dx -0.4970 0.0000 0.3361
 palmo_sx 0.0477 0.0000 -0.5981
 passaggio 1.0000 0.0328 0.1598
@@ -1175,10 +1175,10 @@ schiena 6.9012
 laterale 0.3276
 torsione -4.0894
 testa -18
-mani_mondo_dx 0.4246 0.6325 -0.2264
-mani_mondo_sx -0.1194 0.6215 -0.0271
-gomiti_dx 0.6065 0.4802 -0.6337
-gomiti_sx -0.6114 -0.2470 0.7518
+mani_mondo_dx 0.3851 0.6183 -0.2077
+mani_mondo_sx -0.0137 0.6303 -0.0601
+gomiti_dx 0.7706 0.4024 -0.4943
+gomiti_sx -0.9758 -0.2184 0.0075
 palmo_dx -0.4613 0.0000 0.3836
 palmo_sx 0.0287 0.0000 -0.5993
 passaggio 1.0000 0.0682 0.1271
@@ -1191,10 +1191,10 @@ schiena 7.5478
 laterale 0.3584
 torsione -3.4026
 testa -18
-mani_mondo_dx 0.3873 0.6148 -0.2529
-mani_mondo_sx -0.0730 0.6214 -0.0791
-gomiti_dx 0.7425 0.4618 -0.4852
-gomiti_sx -0.5933 -0.3812 0.7090
+mani_mondo_dx 0.3561 0.6039 -0.2325
+mani_mondo_sx 0.0195 0.6275 -0.0911
+gomiti_dx 0.8245 0.3799 -0.4194
+gomiti_sx -0.9592 -0.2826 -0.0030
 palmo_dx -0.4212 0.0000 0.4273
 palmo_sx 0.0105 0.0000 -0.5999
 passaggio 1.0000 0.0984 0.0871
@@ -1207,10 +1207,10 @@ schiena 8.2837
 laterale 0.4701
 torsione -2.5202
 testa -18
-mani_mondo_dx 0.3491 0.6016 -0.2733
-mani_mondo_sx -0.0280 0.6213 -0.1201
-gomiti_dx 0.8880 0.3666 -0.2775
-gomiti_sx -0.6535 -0.4733 0.5906
+mani_mondo_dx 0.3277 0.5928 -0.2532
+mani_mondo_sx 0.0486 0.6245 -0.1182
+gomiti_dx 0.8932 0.3249 -0.3109
+gomiti_sx -0.9451 -0.3207 -0.0622
 palmo_dx -0.3769 0.0000 0.4668
 palmo_sx -0.0068 0.0000 -0.6000
 passaggio 1.0000 0.1177 0.0428
@@ -1223,10 +1223,10 @@ schiena 9.0701
 laterale 0.6356
 torsione -1.5045
 testa -18
-mani_mondo_dx 0.3099 0.5945 -0.2861
-mani_mondo_sx 0.0172 0.6214 -0.1518
-gomiti_dx 0.9716 0.2183 -0.0910
-gomiti_sx -0.7836 -0.5043 0.3629
+mani_mondo_dx 0.2991 0.5867 -0.2687
+mani_mondo_sx 0.0739 0.6213 -0.1430
+gomiti_dx 0.9532 0.2362 -0.1886
+gomiti_sx -0.9315 -0.3357 -0.1400
 palmo_dx -0.3301 0.0000 0.5010
 palmo_sx -0.0229 0.0000 -0.5996
 passaggio 1.0000 0.1217 -0.0026
@@ -1239,10 +1239,10 @@ schiena 9.8517
 laterale 0.8128
 torsione -0.4459
 testa -18
-mani_mondo_dx 0.2752 0.5935 -0.2922
-mani_mondo_sx 0.0572 0.6209 -0.1767
-gomiti_dx 0.9970 0.0705 0.0306
-gomiti_sx -0.8971 -0.4401 0.0384
+mani_mondo_dx 0.2733 0.5853 -0.2786
+mani_mondo_sx 0.0939 0.6181 -0.1644
+gomiti_dx 0.9863 0.1376 -0.0911
+gomiti_sx -0.9176 -0.3374 -0.2102
 palmo_dx -0.2843 0.0000 0.5284
 palmo_sx -0.0372 0.0000 -0.5988
 passaggio 1.0000 0.1098 -0.0458
@@ -1255,10 +1255,10 @@ schiena 10.5619
 laterale 0.9526
 torsione 0.5469
 testa -18
-mani_mondo_dx 0.2459 0.5947 -0.2959
-mani_mondo_sx 0.0886 0.6214 -0.1938
-gomiti_dx 0.9962 -0.0367 0.0794
-gomiti_sx -0.9166 -0.3140 -0.2476
+mani_mondo_dx 0.2502 0.5861 -0.2863
+mani_mondo_sx 0.1079 0.6152 -0.1830
+gomiti_dx 0.9975 0.0574 -0.0412
+gomiti_sx -0.9060 -0.3371 -0.2558
 palmo_dx -0.2438 0.0000 0.5482
 palmo_sx -0.0490 0.0000 -0.5980
 passaggio 1.0000 0.0848 -0.0842
@@ -1271,10 +1271,10 @@ schiena 11.1321
 laterale 1.0022
 torsione 1.3601
 testa -18
-mani_mondo_dx 0.2249 0.6031 -0.2942
-mani_mondo_sx 0.1088 0.6214 -0.2039
-gomiti_dx 0.9918 -0.0964 0.0839
-gomiti_sx -0.8921 -0.2213 -0.3938
+mani_mondo_dx 0.2304 0.5946 -0.2867
+mani_mondo_sx 0.1147 0.6141 -0.1968
+gomiti_dx 0.9997 0.0022 -0.0245
+gomiti_sx -0.8992 -0.3491 -0.2638
 palmo_dx -0.2131 0.0000 0.5609
 palmo_sx -0.0579 0.0000 -0.5972
 passaggio 0.9446 0.0525 -0.1160
@@ -1287,10 +1287,10 @@ schiena 11.5019
 laterale 0.9165
 torsione 1.8934
 testa -18
-mani_mondo_dx 0.2217 0.6018 -0.3062
-mani_mondo_sx 0.1086 0.6171 -0.2117
-gomiti_dx 0.9904 -0.1101 0.0835
-gomiti_sx -0.8937 -0.2293 -0.3857
+mani_mondo_dx 0.2254 0.5960 -0.3008
+mani_mondo_sx 0.1110 0.6126 -0.2075
+gomiti_dx 0.9998 -0.0187 -0.0114
+gomiti_sx -0.8962 -0.3814 -0.2268
 palmo_dx -0.1964 0.0000 0.5669
 palmo_sx -0.0635 0.0000 -0.5966
 passaggio 0.7565 0.0194 -0.1405
