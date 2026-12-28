@@ -26,7 +26,9 @@ double faticaStimata(Sessione s, Zone z, {int? rpe}) {
   final t = s.tipo.toLowerCase();
   if (t.contains('test') || t.contains('ftp')) return 9;
   if (t.contains('ripetute') || t.contains('hiit')) return 8;
-  if (t.contains('fartlek') || t.contains('tempo')) return 7;
+  if (t.contains('fartlek') || t.contains('tempo') || t.contains('circuito')) {
+    return 7;
+  }
   if (t.contains('lento') || t.contains('lungo') || t.contains('recupero')) {
     return 4;
   }
@@ -38,6 +40,11 @@ double carico(Sessione s, Zone z, {int? rpe}) =>
 
 DateTime lunediDi(DateTime d) =>
     DateTime(d.year, d.month, d.day - (d.weekday - 1));
+
+/// Settimane tra due lunedì. Arrotonda, perché con il cambio dell'ora un
+/// giorno dura 23 o 25 ore e i giorni interi sarebbero uno in meno.
+int settimaneTra(DateTime a, DateTime b) =>
+    (b.difference(a).inHours / 168).round();
 
 /// Carico per giorno, sommando le sessioni.
 Map<DateTime, double> caricoPerGiorno(

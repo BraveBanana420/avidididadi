@@ -3,6 +3,7 @@
 muscoli spalle
 muscoli_secondari tricipiti
 durata 3.4
+tre_d si
 elastico 0.8
 morbido 0.06
 pugno 1

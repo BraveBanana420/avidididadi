@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../avviso.dart';
+import '../circuito.dart';
 import '../app_state.dart';
 import '../esercizi.dart';
 import '../models.dart';
@@ -11,6 +12,7 @@ import '../scheda.dart';
 import '../widgets.dart';
 import '../l10n/lingua.dart';
 import '../l10n/vocabolario.dart';
+import 'circuito_screen.dart';
 
 /// Le schede scritte a mano: forza (per esempio dal personal trainer) e
 /// corsa, bici e nuoto (per esempio dall'allenatore o dal gruppo).
@@ -30,26 +32,30 @@ class SchedeScreen extends StatelessWidget {
     final sport = await showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,
+      isScrollControlled: true, // con i caratteri grandi serve più spazio
       builder: (c) => SafeArea(
         child: Material(
           type: MaterialType.transparency,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final (sp, testo) in [
-                ('Forza', l10n.eserciziSerieRipetizioniKg),
-                ('Corsa', l10n.passiTempoODistanza),
-                ('Bici', l10n.passiTempoODistanza2),
-                ('Nuoto', l10n.vaschePasso100M),
-              ])
-                if (state.attivitaScelta(sp))
-                  ListTile(
-                    leading: Icon(iconaSport(sp), color: coloreSport(sp)),
-                    title: Text(sp),
-                    subtitle: Text(testo),
-                    onTap: () => Navigator.pop(c, sp),
-                  ),
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final (sp, testo) in [
+                  ('Forza', l10n.eserciziSerieRipetizioniKg),
+                  ('Corsa', l10n.passiTempoODistanza),
+                  ('Camminata', l10n.passiTempoODistanza),
+                  ('Bici', l10n.passiTempoODistanza2),
+                  ('Nuoto', l10n.vaschePasso100M),
+                ])
+                  if (state.attivitaScelta(sp))
+                    ListTile(
+                      leading: Icon(iconaSport(sp), color: coloreSport(sp)),
+                      title: Text(mostra(sp)),
+                      subtitle: Text(testo),
+                      onTap: () => Navigator.pop(c, sp),
+                    ),
+              ],
+            ),
           ),
         ),
       ),
@@ -79,7 +85,7 @@ class SchedeScreen extends StatelessWidget {
           Widget riga(Scheda s, bool linea) => RigaPulse(
             segno: IconaQuadrata(iconaSport(s.sport), evidenza: s.valida(oggi)),
             titolo: s.nome.isEmpty
-                ? l10n.scheda3(s.sport.toLowerCase())
+                ? maiuscola(l10n.scheda3(mostra(s.sport).toLowerCase()))
                 : s.nome,
             sottotitolo: [
               descriviValidita(s),
@@ -258,7 +264,7 @@ class _SchedaScreenState extends State<SchedaScreen> {
   Future<bool?> _conferma(int giorno, List<Slot> tolti, Slot aggiunto) {
     String descrivi(Slot x) => [
       titoloSessione(x.sport, x.tipo),
-      x.fascia.toLowerCase(),
+      mostra(x.fascia).toLowerCase(),
       '${x.durataMin} min',
     ].join(' · ');
     final nome = giorniSettimana[giorno - 1];
@@ -444,7 +450,7 @@ class _SchedaScreenState extends State<SchedaScreen> {
             Text(
               _forza
                   ? l10n.ogniGiornoSchedaBusto
-                  : l10n.ogniSedutaSchedaRipetute(_sport.toLowerCase()),
+                  : l10n.ogniSedutaSchedaRipetute(mostra(_sport).toLowerCase()),
               style: t.bodySmall,
             ),
             if (senzaForza.isNotEmpty)
@@ -453,7 +459,7 @@ class _SchedaScreenState extends State<SchedaScreen> {
                 child: Text(
                   l10n.nellaSettimanaTipoNon(
                     senzaForza.map((d) => giorniSettimana[d - 1]).join(', '),
-                    _sport.toLowerCase(),
+                    mostra(_sport).toLowerCase(),
                   ),
                   style: t.bodySmall?.copyWith(
                     color: Theme.of(context).colorScheme.error,
@@ -566,16 +572,47 @@ class ElencoEsercizi extends StatelessWidget {
     cambia([...esercizi]..[i] = e);
   }
 
+  /// Un circuito resta sempre intero: si sposta e si toglie tutto insieme.
+  List<List<EsercizioScheda>> get _gruppi =>
+      gruppiCircuito(esercizi, (e) => e.circuito);
+
+  void _cambiaGruppi(List<List<EsercizioScheda>> g) =>
+      cambia([for (final x in g) ...x]);
+
   void _sposta(int i, int verso) {
-    final l = [...esercizi];
+    final l = _gruppi;
     final x = l.removeAt(i);
     l.insert(i + verso, x);
-    cambia(l);
+    _cambiaGruppi(l);
+  }
+
+  Future<List<EsercizioScheda>?> _editor(
+    BuildContext context,
+    List<EsercizioScheda> parte,
+  ) => Navigator.of(context).push<List<EsercizioScheda>>(
+    MaterialPageRoute(
+      builder: (_) => EditorCircuitoScreen(state: state, parte: parte),
+    ),
+  );
+
+  Future<void> _aggiungiCircuito(BuildContext context) async {
+    final nuovo = await _editor(context, const []);
+    if (nuovo == null) return;
+    final numero = circuitoNuovo(esercizi);
+    cambia([...esercizi, for (final e in nuovo) e.copyWith(circuito: numero)]);
+  }
+
+  Future<void> _modificaCircuito(BuildContext context, int gruppo) async {
+    final g = _gruppi;
+    final nuovo = await _editor(context, g[gruppo]);
+    if (nuovo == null) return;
+    _cambiaGruppi(g..[gruppo] = nuovo);
   }
 
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
+    final gruppi = _gruppi;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -588,23 +625,44 @@ class ElencoEsercizi extends StatelessWidget {
           type: MaterialType.transparency,
           child: Column(
             children: [
-              for (final (i, e) in esercizi.indexed)
+              for (final (i, g) in gruppi.indexed)
                 ListTile(
                   contentPadding: EdgeInsets.zero,
-                  title: Text(e.nome),
-                  subtitle: Text(e.riassunto),
-                  onTap: () => _modifica(context, i),
+                  title: g.first.circuito > 0
+                      ? Row(
+                          children: [
+                            const Icon(Icons.loop_rounded, size: 20),
+                            const SizedBox(width: 8),
+                            Expanded(child: Text(l10n.circuito)),
+                          ],
+                        )
+                      : Text(g.first.nome),
+                  subtitle: Text(
+                    g.first.circuito > 0
+                        ? [
+                            descriviCircuito(g),
+                            for (final e in g)
+                              '${e.nome} · ${mostraTesto(e.riassunto)}',
+                          ].join('\n')
+                        : g.first.riassunto,
+                  ),
+                  onTap: () => g.first.circuito > 0
+                      ? _modificaCircuito(context, i)
+                      : _modifica(
+                          context,
+                          gruppi.take(i).fold(0, (t, x) => t + x.length),
+                        ),
                   trailing: PopupMenuButton<String>(
                     tooltip: mostra('Altro'),
                     onSelected: (v) => switch (v) {
                       'su' => _sposta(i, -1),
                       'giu' => _sposta(i, 1),
-                      _ => cambia([...esercizi]..removeAt(i)),
+                      _ => _cambiaGruppi(_gruppi..removeAt(i)),
                     },
                     itemBuilder: (_) => [
                       if (i > 0)
                         PopupMenuItem(value: 'su', child: Text(l10n.spostaSu)),
-                      if (i < esercizi.length - 1)
+                      if (i < gruppi.length - 1)
                         PopupMenuItem(
                           value: 'giu',
                           child: Text(l10n.spostaGiu),
@@ -622,6 +680,12 @@ class ElencoEsercizi extends StatelessWidget {
           icon: const Icon(Icons.add_rounded),
           label: Text(_forza ? l10n.aggiungiEsercizio2 : l10n.aggiungiPasso),
         ),
+        if (_forza)
+          TextButton.icon(
+            onPressed: () => _aggiungiCircuito(context),
+            icon: const Icon(Icons.loop_rounded),
+            label: Text(l10n.crcAggiungi),
+          ),
       ],
     );
   }
@@ -766,11 +830,13 @@ List<double> leggiKgSerie(String testo) => [
     if (double.tryParse(x.replaceAll(',', '.')) case final v? when v >= 0) v,
 ];
 
-/// Serie, ripetizioni, recupero, kg e note di un esercizio della scheda.
+/// Serie, ripetizioni, recupero, kg e note di un esercizio della scheda. In un
+/// circuito giri e recuperi valgono per tutti: qui non si chiedono.
 Future<EsercizioScheda?> modificaEsercizio(
   BuildContext context,
-  EsercizioScheda e,
-) {
+  EsercizioScheda e, {
+  bool inCircuito = false,
+}) {
   final rip = TextEditingController(text: e.ripetizioni);
   final rec = TextEditingController(text: '${e.recuperoS}');
   final kg = TextEditingController(text: e.kg.map(fmtKg).join(' '));
@@ -790,31 +856,34 @@ Future<EsercizioScheda?> modificaEsercizio(
             spacing: 12,
             children: [
               Text(e.nome, style: Theme.of(c).textTheme.titleLarge),
-              Row(
-                children: [
-                  Expanded(child: Text(l10n.serie2)),
-                  IconButton.filledTonal(
-                    tooltip: l10n.serieMeno,
-                    onPressed: serie > 1 ? () => aggiorna(() => serie--) : null,
-                    icon: const Icon(Icons.remove_rounded),
-                  ),
-                  SizedBox(
-                    width: 44,
-                    child: Text(
-                      '$serie',
-                      textAlign: TextAlign.center,
-                      style: Theme.of(c).textTheme.titleLarge,
+              if (!inCircuito)
+                Row(
+                  children: [
+                    Expanded(child: Text(l10n.serie2)),
+                    IconButton.filledTonal(
+                      tooltip: l10n.serieMeno,
+                      onPressed: serie > 1
+                          ? () => aggiorna(() => serie--)
+                          : null,
+                      icon: const Icon(Icons.remove_rounded),
                     ),
-                  ),
-                  IconButton.filledTonal(
-                    tooltip: l10n.seriePiu,
-                    onPressed: serie < 20
-                        ? () => aggiorna(() => serie++)
-                        : null,
-                    icon: const Icon(Icons.add_rounded),
-                  ),
-                ],
-              ),
+                    SizedBox(
+                      width: 44,
+                      child: Text(
+                        '$serie',
+                        textAlign: TextAlign.center,
+                        style: Theme.of(c).textTheme.titleLarge,
+                      ),
+                    ),
+                    IconButton.filledTonal(
+                      tooltip: l10n.seriePiu,
+                      onPressed: serie < 20
+                          ? () => aggiorna(() => serie++)
+                          : null,
+                      icon: const Icon(Icons.add_rounded),
+                    ),
+                  ],
+                ),
               TextField(
                 controller: rip,
                 decoration: InputDecoration(
@@ -822,11 +891,12 @@ Future<EsercizioScheda?> modificaEsercizio(
                   helperText: l10n.es10810,
                 ),
               ),
-              TextField(
-                controller: rec,
-                keyboardType: TextInputType.number,
-                decoration: InputDecoration(labelText: l10n.recuperoSecondi),
-              ),
+              if (!inCircuito)
+                TextField(
+                  controller: rec,
+                  keyboardType: TextInputType.number,
+                  decoration: InputDecoration(labelText: l10n.recuperoSecondi),
+                ),
               TextField(
                 controller: kg,
                 keyboardType: const TextInputType.numberWithOptions(
@@ -1036,7 +1106,10 @@ Future<EsercizioScheda?> modificaPasso(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 12,
               children: [
-                Text(l10n.passo2(sport.toLowerCase()), style: t.titleLarge),
+                Text(
+                  maiuscola(l10n.passo2(mostra(sport).toLowerCase())),
+                  style: t.titleLarge,
+                ),
                 Wrap(
                   spacing: 8,
                   children: [
@@ -1166,6 +1239,8 @@ Future<EsercizioScheda?> modificaPasso(
                         ? l10n.es8590Rpm
                         : stessoSport(sport, 'Corsa')
                         ? l10n.es170180Ppm
+                        : stessoSport(sport, 'Camminata')
+                        ? l10n.es110120Ppm
                         : l10n.es40BracciateAl,
                   ),
                 ),

@@ -4,7 +4,7 @@ Guida permanente per lavorare su questo progetto. Rispondi all'utente in **itali
 
 ## 1. Panoramica
 
-**Avidididadi** è un'app Android personale (Flutter) per pianificare e seguire gli allenamenti di forza, corsa, nuoto, bici, mobilità e arrampicata. Tutti i dati restano sul telefono: niente server, account o pubblicità.
+**Avidididadi** è un'app Android personale (Flutter) per pianificare e seguire gli allenamenti di forza, corsa, camminata, nuoto, bici, mobilità e arrampicata. Tutti i dati restano sul telefono: niente server, account o pubblicità.
 
 Le funzioni sono elencate in `README.md`.
 
@@ -24,8 +24,9 @@ Le funzioni sono elencate in `README.md`.
 - **Testi**: italiano, inglese e greco in `lib/l10n/app_it.arb` (modello), `app_en.arb` e `app_el.arb`; si usano con `l10n.chiave` (`lib/l10n/lingua.dart`). Lingua scelta al primo avvio e dal Profilo, salvata in `lingua.txt`. La voce dell'allenamento ha una lingua sua (Durante l'allenamento → Lingua della voce, in `avvisi.txt`): le frasi dette usano `l10nVoce`, non `l10n`. Configurazione in `lib/config.dart` (URL delle donazioni).
 - `NOTE.md`: appunti e lavori in sospeso (pubblico). `CHANGELOG.md`: novità di ogni versione distribuita, tradotte punto per punto in `CHANGELOG.en.md` e `CHANGELOG.el.md` (la release le pubblica tutte e tre e l'avviso di aggiornamento nell'app mostra quelle della lingua scelta; il controllo è in `test/changelog_test.dart`).
 - **Test delle soglie** in `lib/test_soglia.dart`: FTP della bici (rampa o 20 minuti), passo critico, stima dell'FTP dalle uscite (`potenze_migliori.csv`) e quando proporre un test.
-- **Esercizi per lato**: `"lati": true` in `assets/esercizi.json` (elenco `LATI` in `tool/genera_esercizi.py`) per quelli da fare prima su un lato e poi sull'altro; in allenamento "30 s per lato" diventa due blocchi, "Lato destro" e "Lato sinistro" (`Blocco.lato`), con in mezzo 5 s di pausa "Cambia lato" (`Blocco.cambioLato`). Le animazioni mostrano il lato destro. Lavori in sospeso in `docs/animazioni/LATI.md`.
+- **Esercizi per lato**: `"lati": true` in `assets/esercizi.json` (elenco `LATI` in `tool/genera_esercizi.py`) per quelli da fare prima su un lato e poi sull'altro; in allenamento "30 s per lato" diventa due blocchi, "Lato destro" e "Lato sinistro" (`Blocco.lato`), con in mezzo 5 s di pausa "Cambia lato" (`Blocco.cambioLato`). Le animazioni mostrano il lato destro. Le animazioni si fanno con il kit 3D (`strumenti/avatar/ISTRUZIONI.md`).
 - **Brick** (più sport di fila) in `lib/brick.dart`, `brick_screen.dart` e `brick_in_corso_screen.dart`: ogni parte è una `EsecuzioneScreen` con `tappa` e si salva come sessione del suo sport (id che finisce in `-b<numero>`, percorso e serie in file suoi); `brick_fatti.csv` le tiene insieme con i tempi dei cambi. Un brick esiste solo se l'utente lo crea: mai collegare sedute separate dello stesso giorno.
+- **Circuiti** (HIIT, cardio, corpo libero) in `lib/circuito.dart` e `circuito_screen.dart`: esercizi di forza vicini con lo stesso numero in `circuito` (colonna in fondo, 0 = esercizio normale), con `serie` = giri e `recuperoGiriS` tra un giro e l'altro. `blocchiDa` li alterna: un passo torna a ogni giro, quindi `Blocco.passo` non va sempre avanti (`statoPassi` per la barra in alto). Quelli creati dal "+" stanno in `circuiti.csv` e `circuiti_esercizi.csv`; si salvano come sessione di Forza di tipo `Circuito`, in più rispetto alla seduta del piano (`idCircuitoDi` riconosce i loro passi dall'id). Tre modi (`ModoCircuito`): a giri, AMRAP (un blocco solo di `minutiCircuito`, i giri si contano con il tasto grande e stanno in `fatte`) ed EMOM (un blocco da 60 s per esercizio, minuti = giri × esercizi). In calendario con `circuiti_piano.csv` (`fatto` = `si` quando si finisce). L'assistente li propone con la chiave `circuiti` o, dentro schede e brick, con una voce `{"circuito": {...}}` tra gli esercizi (`lib/circuito_agente.dart`, `circuitoForzaDa`).
 - **Dati dell'app**: CSV nella cartella privata. I nuovi file devono rispettare `^[a-z0-9_]+\.csv$`, altrimenti non entrano nel backup. Le colonne nuove si aggiungono **in fondo**, e le righe vecchie devono restare leggibili.
 
 ## 4. Comandi
@@ -35,7 +36,7 @@ flutter pub get
 dart format lib test                        # formattazione
 flutter analyze                             # deve dare "No issues found!"
 flutter test                                # tutti i test devono passare
-flutter build apk --release --split-per-abi --dart-define=COMMIT=$(git rev-parse --short HEAD) # APK firmato, arm64 ~32 MB
+flutter build apk --release --split-per-abi --dart-define=COMMIT=$(git rev-parse --short HEAD) # APK firmato, arm64 ~90 MB (36 di video degli esercizi)
 adb -s <seriale> install -r build/app/outputs/flutter-apk/app-arm64-v8a-release.apk
 ```
 
@@ -49,7 +50,7 @@ adb -s <seriale> install -r build/app/outputs/flutter-apk/app-arm64-v8a-release.
     - funzioni nuove → MINOR (1.0.1 → 1.1.0);
     - cambi che rompono i dati o le abitudini di chi usa l'app → MAJOR (1.1.0 → 2.0.0), solo dopo averlo chiesto all'utente.
   - Il numero di build (`+N`) sale di 1 insieme alla versione e **non scende mai**: Android rifiuta di installare un numero più basso sopra uno più alto (per questo dopo la 1.12.4+32 si è ripartiti da 0.1.0+32).
-  - Attuale: `1.6.1+43` (su `main` e `staging`).
+  - Attuale: `1.7.0+44` (su `main` e `staging`).
 - **Installazione a ogni aggiornamento di `staging`**: dopo il push prova sempre a installare sul telefono. Prima la stessa Wi-Fi (`adb mdns services`, poi `adb connect <ip>:<porta>`), poi Tailscale. Se non è raggiungibile, dillo e installa alla prima occasione.
 - **APK per gli amici (tester)**: è lo **stesso APK di `staging` installato sul telefono**, con la stessa versione e lo stesso nome (`Avidididadi-<versione>.apk`, niente "staging" nel nome). Copialo in `Desktop\Avidididadi-<versione>.apk` (togliendo quello vecchio) **solo quando l'utente lo chiede**.
   - Insieme all'APK: aggiorna `CHANGELOG.md` (novità rispetto all'ultima versione distribuita, per chi usa l'app: estremamente sintetico, una riga per punto, nessun a capo dentro le righe) e la stessa sezione tradotta in `CHANGELOG.en.md` e `CHANGELOG.el.md` e copia quella sezione sul Desktop come `Avidididadi-<versione>-novita.txt`, togliendo quello vecchio.

@@ -7,6 +7,7 @@ import 'intervalli.dart';
 import 'allenamento_agente.dart';
 import 'allenamento_arrampicata.dart';
 import 'brick_agente.dart';
+import 'circuito_agente.dart';
 import 'esercizi.dart';
 import 'forza_agente.dart';
 import 'modifica_sessione.dart';
@@ -115,6 +116,7 @@ class MessaggioChat {
   final List<PropostaArrampicata>? arrampicata;
   final PropostaForza? forza;
   final List<PropostaBrick>? brick;
+  final List<PropostaCircuito>? circuiti;
   final String motivo;
   final String? errore; // la proposta c'era ma non si legge
   bool applicata = false;
@@ -127,6 +129,7 @@ class MessaggioChat {
     this.arrampicata,
     this.forza,
     this.brick,
+    this.circuiti,
     this.motivo = '',
     this.errore,
   });
@@ -158,6 +161,7 @@ String contestoAllenamento({
   List<SedutaNuoto> nuotate = const [],
   List<String> forza = const [],
   List<String> brick = const [],
+  List<String> circuiti = const [],
 }) {
   final o = soloData(oggi);
   final b = StringBuffer()..writeln('Oggi: ${_gg(o)}');
@@ -286,6 +290,12 @@ String contestoAllenamento({
   if (brick.isNotEmpty) {
     b.writeln('\nBrick (più sport di fila in un allenamento solo):');
     for (final r in brick) {
+      b.writeln(r);
+    }
+  }
+  if (circuiti.isNotEmpty) {
+    b.writeln('\nCircuiti (più esercizi di fila da ripetere):');
+    for (final r in circuiti) {
       b.writeln(r);
     }
   }
@@ -428,7 +438,7 @@ const settimaneMaxPiano = 16;
 /// l'assistente nella sua app: cambiare sedute, un piano nuovo, allenamenti
 /// passo per passo. [apri] e [chiudi] sono i segni attorno al JSON.
 String formatoProposte(String apri, String chiudi) =>
-    '''Metti TUTTO quello che cambi in UN SOLO blocco: le chiavi "modifiche", "piano", "allenamenti", "arrampicata", "forza" e "brick" possono stare insieme nello stesso JSON. Per esempio togliere una seduta, allungarne un'altra e mettere un allenamento preciso è un blocco solo, così l'utente copia una volta sola.
+    '''Metti TUTTO quello che cambi in UN SOLO blocco: le chiavi "modifiche", "piano", "allenamenti", "arrampicata", "forza", "brick" e "circuiti" possono stare insieme nello stesso JSON. Per esempio togliere una seduta, allungarne un'altra e mettere un allenamento preciso è un blocco solo, così l'utente copia una volta sola.
 ```
 $apri
 {"modifiche": [
@@ -441,7 +451,7 @@ $apri
  "allenamenti": [ ...come sotto... ]}
 $chiudi
 ```
-Le azioni: "cambia" cambia durata (per allungare o accorciare), tipo o fascia di una seduta; "sposta" la porta in un giorno libero per quello sport; "scambia" inverte due sedute: quella di "sport" in "data" va in "nuova_data" e quella di "con_sport" (se manca, lo stesso sport) in "nuova_data" va in "data"; "rimuovi" la toglie; "aggiungi" ne mette una nuova. Per sostituire una seduta con uno sport diverso usa "rimuovi" e "aggiungi"; per sostituirla con un allenamento preciso dello stesso sport basta "allenamenti". L'app applica in ordine: piano nuovo, poi modifiche, poi allenamenti e brick.
+Le azioni: "cambia" cambia durata (per allungare o accorciare), tipo o fascia di una seduta; "sposta" la porta in un giorno libero per quello sport; "scambia" inverte due sedute: quella di "sport" in "data" va in "nuova_data" e quella di "con_sport" (se manca, lo stesso sport) in "nuova_data" va in "data"; "rimuovi" la toglie; "aggiungi" ne mette una nuova. Per sostituire una seduta con uno sport diverso usa "rimuovi" e "aggiungi"; per sostituirla con un allenamento preciso dello stesso sport basta "allenamenti". L'app applica in ordine: piano nuovo, poi modifiche, poi allenamenti, brick e circuiti.
 Per un piano nuovo, che sostituisce il calendario da quella data in poi (al massimo $settimaneMaxPiano settimane), usa:
 ```
 $apri
@@ -467,7 +477,8 @@ $chiudi
 ${formatoArrampicata(apri, chiudi)}
 ${formatoForza(apri, chiudi)}
 ${formatoBrick(apri, chiudi)}
-Regole: solo date da oggi in poi; sport tra Corsa, Nuoto, Bici, Forza e Mobilità; tipi di corsa: Lento, Lungo, Fartlek, Tempo run, Ripetute, Ritmo gara, Allunghi, Test FTP; nuoto: Tecnica, Soglia, Test (passo critico: 400 e 200 m al massimo); bici: Uscita, Intervalli, Uscita lunga, Test FTP (i passi del test li prepara l'app: non più di uno ogni 4 settimane, meglio dopo una settimana leggera, al posto di una seduta dura); fasce: Mattina, Pranzo, Pomeriggio, Sera; durata tra 10 e 300 minuti.
+${formatoCircuiti(apri, chiudi)}
+Regole: solo date da oggi in poi; sport tra Corsa, Camminata, Nuoto, Bici, Forza e Mobilità; tipi di corsa: Lento, Lungo, Fartlek, Tempo run, Ripetute, Ritmo gara, Allunghi, Test FTP; camminata: Passeggiata, Passo svelto, Camminata lunga; nuoto: Tecnica, Soglia, Test (passo critico: 400 e 200 m al massimo); bici: Uscita, Intervalli, Uscita lunga, Test FTP (i passi del test li prepara l'app: non più di uno ogni 4 settimane, meglio dopo una settimana leggera, al posto di una seduta dura); fasce: Mattina, Pranzo, Pomeriggio, Sera; durata tra 10 e 300 minuti.
 Ogni settimana (da lunedì) almeno un giorno di riposo; i minuti di una settimana al massimo il 10% in più della settimana più impegnativa fino a quel momento. Con {"piano"} i passi delle sedute li prepara l'app da tipo e durata; se vuoi passi precisi, per esempio con i passi gara della persona, manda quelle sedute con {"allenamenti"}.''';
 
 /// Quello che l'app ha trovato nella risposta dell'agente.
@@ -478,6 +489,7 @@ class RispostaAgente {
   final List<PropostaArrampicata>? arrampicata;
   final PropostaForza? forza;
   final List<PropostaBrick>? brick;
+  final List<PropostaCircuito>? circuiti;
   final String motivo; // perché l'assistente propone gli allenamenti
   const RispostaAgente({
     this.modifiche,
@@ -486,11 +498,12 @@ class RispostaAgente {
     this.arrampicata,
     this.forza,
     this.brick,
+    this.circuiti,
     this.motivo = '',
   });
 
   /// Quante cose diverse propone (modifiche, piano, allenamenti, arrampicata,
-  /// scheda di forza, brick): con più di una si applicano tutte insieme.
+  /// scheda di forza, brick, circuiti): con più di una si applicano tutte insieme.
   int get parti => [
     modifiche,
     piano,
@@ -498,6 +511,7 @@ class RispostaAgente {
     arrampicata,
     forza,
     brick,
+    circuiti,
   ].where((x) => x != null).length;
 }
 
@@ -520,6 +534,7 @@ RispostaAgente unisciRisposte(List<RispostaAgente> risposte) {
     arrampicata: somma(risposte.map((r) => r.arrampicata)),
     forza: risposte.map((r) => r.forza).nonNulls.lastOrNull,
     brick: somma(risposte.map((r) => r.brick)),
+    circuiti: somma(risposte.map((r) => r.circuiti)),
     motivo: motivi.join(' '),
   );
 }
@@ -543,6 +558,7 @@ RispostaAgente rispostaDaJson(
   final arrampicata = j['arrampicata'];
   final forza = j['forza'];
   final brick = j['brick'];
+  final circuiti = j['circuiti'];
   final allenamenti = j['allenamenti'];
   final piano = j['piano'];
   final listaModifiche = j['modifiche'];
@@ -604,6 +620,9 @@ RispostaAgente rispostaDaJson(
     brick: brick is List && brick.isNotEmpty
         ? proposteBrickDa(brick, DateTime.now(), catalogo: catalogo)
         : null,
+    circuiti: circuiti is List && circuiti.isNotEmpty
+        ? proposteCircuitiDa(circuiti, catalogo: catalogo)
+        : null,
     motivo: motivo,
   );
   if (r.parti == 0) throw FormatException(l10n.nelBloccoNonCi3);
@@ -660,7 +679,7 @@ class Modifica {
 
 final _blocco = RegExp(r'<proposta>([\s\S]*?)</proposta>');
 final _json = RegExp(
-  r'```(?:json)?\s*(\{[\s\S]*?"(?:modifiche|piano|allenamenti|arrampicata|forza|brick)"[\s\S]*\})\s*```',
+  r'```(?:json)?\s*(\{[\s\S]*?"(?:modifiche|piano|allenamenti|arrampicata|forza|brick|circuiti)"[\s\S]*\})\s*```',
 );
 
 /// Separa il testo della risposta dalle proposte: modifiche, piano nuovo,
@@ -710,7 +729,14 @@ Map<dynamic, dynamic> jsonBlocco(String interno) {
   return (r.testo, r.proposta?.modifiche);
 }
 
-const _sportPiano = {'Corsa', 'Nuoto', 'Bici', 'Forza', 'Mobilità'};
+const _sportPiano = {
+  'Corsa',
+  'Camminata',
+  'Nuoto',
+  'Bici',
+  'Forza',
+  'Mobilità',
+};
 
 /// Esito dei controlli: le modifiche accettate, quelle scartate con il
 /// motivo e il piano che risulterebbe.

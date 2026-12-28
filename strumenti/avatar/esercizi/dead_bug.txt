@@ -1,4 +1,4 @@
-# dead bug: braccio e gamba opposti si allungano
+# dead bug: braccio e gamba opposti si allungano, braccia tese
 # stessi muscoli della scheda (Dead_Bug)
 muscoli addominali obliqui
 durata 5.2
@@ -6,72 +6,629 @@ camera_yaw 66
 camera_altezza 14
 camera_centro 0 0.36 -0.05
 zoom 1.12
-gomiti 1 -0.2 0
-tempo 0
-bacino 0 0.12 0
-bacino_pitch -90
-schiena 2
-testa 6
-mani_mondo_dx 0.18 0.665 -0.46
-mani_mondo_sx -0.18 0.665 -0.46
-anca_dx 90 0 90
-anca_sx 90 0 90
-respiro 1
-tempo 0.6
-mani_mondo_dx 0.19 0.52 -0.84
-mani_mondo_sx -0.18 0.665 -0.46
-anca_dx 91 0 91
-anca_sx 48 0 48
-respiro 0.5
-tempo 1.1
-bacino 0 0.12 0.004
-mani_mondo_dx 0.2 0.2 -0.99
-mani_mondo_sx -0.18 0.665 -0.46
-anca_dx 92 0 92
-anca_sx 12 0 6
-respiro 0
-tempo 1.35
-mani_mondo_dx 0.2 0.19 -0.99
-mani_mondo_sx -0.18 0.665 -0.46
-anca_dx 92 0 92
-anca_sx 11 0 5
-tempo 2.0
-mani_mondo_dx 0.19 0.52 -0.84
-mani_mondo_sx -0.18 0.665 -0.46
-anca_dx 91 0 91
-anca_sx 50 0 52
-respiro 0.6
-tempo 2.6
-bacino 0 0.12 0
-bacino_pitch -90
-schiena 2
-testa 6
-mani_mondo_sx -0.18 0.665 -0.46
-mani_mondo_dx 0.18 0.665 -0.46
-anca_sx 90 0 90
-anca_dx 90 0 90
-respiro 1
-tempo 3.2
-mani_mondo_sx -0.19 0.52 -0.84
-mani_mondo_dx 0.18 0.665 -0.46
-anca_sx 91 0 91
-anca_dx 48 0 48
-respiro 0.5
-tempo 3.7
-bacino 0 0.12 0.004
-mani_mondo_sx -0.2 0.2 -0.99
-mani_mondo_dx 0.18 0.665 -0.46
-anca_sx 92 0 92
-anca_dx 12 0 6
-respiro 0
-tempo 3.95
-mani_mondo_sx -0.2 0.19 -0.99
-mani_mondo_dx 0.18 0.665 -0.46
-anca_sx 92 0 92
-anca_dx 11 0 5
-tempo 4.6
-mani_mondo_sx -0.19 0.52 -0.84
-mani_mondo_dx 0.18 0.665 -0.46
-anca_sx 91 0 91
-anca_dx 50 0 52
-respiro 0.6
+elastico 0
+morbido 0.04
+tempo 0.00
+bacino 0.0000 0.1200 0.0000
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7197 -0.5004
+mani_mondo_sx -0.1888 0.7197 -0.5007
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 90.0000 0.0000 90.0000
+anca_sx 90.0000 0.0000 90.0000
+respiro 1.0000
+tempo 0.10
+bacino 0.0000 0.1200 0.0000
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7206 -0.5026
+mani_mondo_sx -0.1888 0.7206 -0.5006
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 90.0115 0.0000 90.0115
+anca_sx 89.5460 0.0000 89.5115
+respiro 0.9943
+tempo 0.20
+bacino 0.0000 0.1200 0.0002
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7200 -0.5327
+mani_mondo_sx -0.1888 0.7214 -0.4999
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 90.0797 0.0000 90.0797
+anca_sx 86.8531 0.0000 86.6141
+respiro 0.9602
+tempo 0.30
+bacino 0.0000 0.1200 0.0005
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7117 -0.5993
+mani_mondo_sx -0.1888 0.7221 -0.4990
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 90.2306 0.0000 90.2306
+anca_sx 80.8905 0.0000 80.1986
+respiro 0.8847
+tempo 0.40
+bacino 0.0000 0.1200 0.0009
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.6834 -0.7003
+mani_mondo_sx -0.1888 0.7228 -0.4973
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 90.4636 0.0000 90.4636
+anca_sx 71.6875 0.0000 70.2967
+respiro 0.7682
+tempo 0.50
+bacino 0.0000 0.1200 0.0015
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.6220 -0.8178
+mani_mondo_sx -0.1888 0.7232 -0.4950
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 90.7582 0.0000 90.7582
+anca_sx 60.0513 0.0000 57.7767
+respiro 0.6209
+tempo 0.60
+bacino 0.0000 0.1200 0.0022
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.5259 -0.9266
+mani_mondo_sx -0.1888 0.7233 -0.4927
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 91.0814 0.0000 91.0814
+anca_sx 47.2839 0.0000 44.0397
+respiro 0.4593
+tempo 0.70
+bacino 0.0000 0.1200 0.0028
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.4096 -1.0056
+mani_mondo_sx -0.1888 0.7232 -0.4904
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 91.3949 0.0000 91.3949
+anca_sx 34.8995 0.0000 30.7147
+respiro 0.3025
+tempo 0.80
+bacino 0.0000 0.1200 0.0033
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.2978 -1.0484
+mani_mondo_sx -0.1888 0.7228 -0.4884
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 91.6622 0.0000 91.6622
+anca_sx 24.3415 0.0000 19.3548
+respiro 0.1689
+tempo 0.90
+bacino 0.0000 0.1200 0.0037
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.2127 -1.0642
+mani_mondo_sx -0.1888 0.7226 -0.4869
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 91.8557 0.0000 91.8557
+anca_sx 16.6998 0.0000 11.1327
+respiro 0.0721
+tempo 1.00
+bacino 0.0000 0.1200 0.0039
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.1646 -1.0675
+mani_mondo_sx -0.1888 0.7218 -0.4861
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 91.9638 0.0000 91.9638
+anca_sx 12.4280 0.0000 6.5365
+respiro 0.0181
+tempo 1.10
+bacino 0.0000 0.1200 0.0040
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.1502 -1.0677
+mani_mondo_sx -0.1888 0.7211 -0.4859
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 91.9985 0.0000 91.9985
+anca_sx 11.0608 0.0000 5.0654
+respiro 0.0008
+tempo 1.20
+bacino 0.0000 0.1200 0.0040
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.1505 -1.0677
+mani_mondo_sx -0.1888 0.7203 -0.4859
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 92.0000 0.0000 92.0000
+anca_sx 11.0000 0.0000 5.0000
+respiro 0.0000
+tempo 1.30
+bacino 0.0000 0.1200 0.0040
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.1496 -1.0677
+mani_mondo_sx -0.1888 0.7193 -0.4859
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 92.0000 0.0000 92.0000
+anca_sx 11.0000 0.0000 5.0000
+respiro 0.0000
+tempo 1.40
+bacino 0.0000 0.1200 0.0040
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.1474 -1.0678
+mani_mondo_sx -0.1888 0.7185 -0.4859
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 91.9985 0.0000 91.9985
+anca_sx 11.0608 0.0000 5.0654
+respiro 0.0008
+tempo 1.50
+bacino 0.0000 0.1200 0.0039
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.1601 -1.0675
+mani_mondo_sx -0.1888 0.7176 -0.4861
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 91.9638 0.0000 91.9638
+anca_sx 12.4280 0.0000 6.5365
+respiro 0.0181
+tempo 1.60
+bacino 0.0000 0.1200 0.0037
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.2069 -1.0643
+mani_mondo_sx -0.1888 0.7169 -0.4867
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 91.8557 0.0000 91.8557
+anca_sx 16.6998 0.0000 11.1327
+respiro 0.0721
+tempo 1.70
+bacino 0.0000 0.1200 0.0033
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.2908 -1.0485
+mani_mondo_sx -0.1888 0.7163 -0.4881
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 91.6622 0.0000 91.6622
+anca_sx 24.3415 0.0000 19.3548
+respiro 0.1689
+tempo 1.80
+bacino 0.0000 0.1200 0.0028
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.4019 -1.0055
+mani_mondo_sx -0.1888 0.7159 -0.4902
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 91.3949 0.0000 91.3949
+anca_sx 34.8995 0.0000 30.7147
+respiro 0.3025
+tempo 1.90
+bacino 0.0000 0.1200 0.0022
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.5182 -0.9266
+mani_mondo_sx -0.1888 0.7157 -0.4924
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 91.0814 0.0000 91.0814
+anca_sx 47.2839 0.0000 44.0397
+respiro 0.4593
+tempo 2.00
+bacino 0.0000 0.1200 0.0015
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.6145 -0.8177
+mani_mondo_sx -0.1888 0.7157 -0.4948
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 90.7582 0.0000 90.7582
+anca_sx 60.0513 0.0000 57.7767
+respiro 0.6209
+tempo 2.10
+bacino 0.0000 0.1200 0.0009
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.6765 -0.7002
+mani_mondo_sx -0.1888 0.7160 -0.4971
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 90.4636 0.0000 90.4636
+anca_sx 71.6875 0.0000 70.2967
+respiro 0.7682
+tempo 2.20
+bacino 0.0000 0.1200 0.0005
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7059 -0.5992
+mani_mondo_sx -0.1888 0.7164 -0.4987
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 90.2306 0.0000 90.2306
+anca_sx 80.8905 0.0000 80.1986
+respiro 0.8847
+tempo 2.30
+bacino 0.0000 0.1200 0.0002
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7155 -0.5326
+mani_mondo_sx -0.1888 0.7171 -0.4999
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 90.0797 0.0000 90.0797
+anca_sx 86.8531 0.0000 86.6141
+respiro 0.9602
+tempo 2.40
+bacino 0.0000 0.1200 0.0000
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7177 -0.5026
+mani_mondo_sx -0.1888 0.7179 -0.5004
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 90.0115 0.0000 90.0115
+anca_sx 89.5460 0.0000 89.5115
+respiro 0.9943
+tempo 2.50
+bacino 0.0000 0.1200 0.0000
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7186 -0.5003
+mani_mondo_sx -0.1888 0.7186 -0.5007
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 90.0000 0.0000 90.0000
+anca_sx 90.0000 0.0000 90.0000
+respiro 1.0000
+tempo 2.60
+bacino 0.0000 0.1200 0.0000
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7197 -0.5007
+mani_mondo_sx -0.1888 0.7197 -0.5004
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 90.0000 0.0000 90.0000
+anca_sx 90.0000 0.0000 90.0000
+respiro 1.0000
+tempo 2.70
+bacino 0.0000 0.1200 0.0000
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7206 -0.5006
+mani_mondo_sx -0.1888 0.7206 -0.5026
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 89.5460 0.0000 89.5115
+anca_sx 90.0115 0.0000 90.0115
+respiro 0.9943
+tempo 2.80
+bacino 0.0000 0.1200 0.0002
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7214 -0.4999
+mani_mondo_sx -0.1888 0.7200 -0.5327
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 86.8531 0.0000 86.6141
+anca_sx 90.0797 0.0000 90.0797
+respiro 0.9602
+tempo 2.90
+bacino 0.0000 0.1200 0.0005
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7221 -0.4990
+mani_mondo_sx -0.1888 0.7117 -0.5993
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 80.8905 0.0000 80.1986
+anca_sx 90.2306 0.0000 90.2306
+respiro 0.8847
+tempo 3.00
+bacino 0.0000 0.1200 0.0009
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7228 -0.4973
+mani_mondo_sx -0.1888 0.6834 -0.7003
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 71.6875 0.0000 70.2967
+anca_sx 90.4636 0.0000 90.4636
+respiro 0.7682
+tempo 3.10
+bacino 0.0000 0.1200 0.0015
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7232 -0.4950
+mani_mondo_sx -0.1888 0.6220 -0.8178
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 60.0513 0.0000 57.7767
+anca_sx 90.7582 0.0000 90.7582
+respiro 0.6209
+tempo 3.20
+bacino 0.0000 0.1200 0.0022
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7233 -0.4927
+mani_mondo_sx -0.1888 0.5259 -0.9266
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 47.2839 0.0000 44.0397
+anca_sx 91.0814 0.0000 91.0814
+respiro 0.4593
+tempo 3.30
+bacino 0.0000 0.1200 0.0028
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7232 -0.4904
+mani_mondo_sx -0.1888 0.4096 -1.0056
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 34.8995 0.0000 30.7147
+anca_sx 91.3949 0.0000 91.3949
+respiro 0.3025
+tempo 3.40
+bacino 0.0000 0.1200 0.0033
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7228 -0.4884
+mani_mondo_sx -0.1888 0.2978 -1.0484
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 24.3415 0.0000 19.3548
+anca_sx 91.6622 0.0000 91.6622
+respiro 0.1689
+tempo 3.50
+bacino 0.0000 0.1200 0.0037
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7226 -0.4869
+mani_mondo_sx -0.1888 0.2127 -1.0642
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 16.6998 0.0000 11.1327
+anca_sx 91.8557 0.0000 91.8557
+respiro 0.0721
+tempo 3.60
+bacino 0.0000 0.1200 0.0039
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7218 -0.4861
+mani_mondo_sx -0.1888 0.1646 -1.0675
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 12.4280 0.0000 6.5365
+anca_sx 91.9638 0.0000 91.9638
+respiro 0.0181
+tempo 3.70
+bacino 0.0000 0.1200 0.0040
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7211 -0.4859
+mani_mondo_sx -0.1888 0.1502 -1.0677
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 11.0608 0.0000 5.0654
+anca_sx 91.9985 0.0000 91.9985
+respiro 0.0008
+tempo 3.80
+bacino 0.0000 0.1200 0.0040
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7203 -0.4859
+mani_mondo_sx -0.1888 0.1505 -1.0677
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 11.0000 0.0000 5.0000
+anca_sx 92.0000 0.0000 92.0000
+respiro 0.0000
+tempo 3.90
+bacino 0.0000 0.1200 0.0040
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7193 -0.4859
+mani_mondo_sx -0.1888 0.1496 -1.0677
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 11.0000 0.0000 5.0000
+anca_sx 92.0000 0.0000 92.0000
+respiro 0.0000
+tempo 4.00
+bacino 0.0000 0.1200 0.0040
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7185 -0.4859
+mani_mondo_sx -0.1888 0.1474 -1.0678
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 11.0608 0.0000 5.0654
+anca_sx 91.9985 0.0000 91.9985
+respiro 0.0008
+tempo 4.10
+bacino 0.0000 0.1200 0.0039
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7176 -0.4861
+mani_mondo_sx -0.1888 0.1601 -1.0675
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 12.4280 0.0000 6.5365
+anca_sx 91.9638 0.0000 91.9638
+respiro 0.0181
+tempo 4.20
+bacino 0.0000 0.1200 0.0037
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7169 -0.4867
+mani_mondo_sx -0.1888 0.2069 -1.0643
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 16.6998 0.0000 11.1327
+anca_sx 91.8557 0.0000 91.8557
+respiro 0.0721
+tempo 4.30
+bacino 0.0000 0.1200 0.0033
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7163 -0.4881
+mani_mondo_sx -0.1888 0.2908 -1.0485
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 24.3415 0.0000 19.3548
+anca_sx 91.6622 0.0000 91.6622
+respiro 0.1689
+tempo 4.40
+bacino 0.0000 0.1200 0.0028
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7159 -0.4902
+mani_mondo_sx -0.1888 0.4019 -1.0055
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 34.8995 0.0000 30.7147
+anca_sx 91.3949 0.0000 91.3949
+respiro 0.3025
+tempo 4.50
+bacino 0.0000 0.1200 0.0022
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7157 -0.4924
+mani_mondo_sx -0.1888 0.5182 -0.9266
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 47.2839 0.0000 44.0397
+anca_sx 91.0814 0.0000 91.0814
+respiro 0.4593
+tempo 4.60
+bacino 0.0000 0.1200 0.0015
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7157 -0.4948
+mani_mondo_sx -0.1888 0.6145 -0.8177
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 60.0513 0.0000 57.7767
+anca_sx 90.7582 0.0000 90.7582
+respiro 0.6209
+tempo 4.70
+bacino 0.0000 0.1200 0.0009
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7160 -0.4971
+mani_mondo_sx -0.1888 0.6765 -0.7002
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 71.6875 0.0000 70.2967
+anca_sx 90.4636 0.0000 90.4636
+respiro 0.7682
+tempo 4.80
+bacino 0.0000 0.1200 0.0005
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7164 -0.4987
+mani_mondo_sx -0.1888 0.7059 -0.5992
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 80.8905 0.0000 80.1986
+anca_sx 90.2306 0.0000 90.2306
+respiro 0.8847
+tempo 4.90
+bacino 0.0000 0.1200 0.0002
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7171 -0.4999
+mani_mondo_sx -0.1888 0.7155 -0.5326
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 86.8531 0.0000 86.6141
+anca_sx 90.0797 0.0000 90.0797
+respiro 0.9602
+tempo 5.00
+bacino 0.0000 0.1200 0.0000
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7179 -0.5004
+mani_mondo_sx -0.1888 0.7177 -0.5026
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 89.5460 0.0000 89.5115
+anca_sx 90.0115 0.0000 90.0115
+respiro 0.9943
+tempo 5.10
+bacino 0.0000 0.1200 0.0000
+bacino_pitch -90.0000
+schiena 2.0000
+testa 6.0000
+mani_mondo_dx 0.1888 0.7186 -0.5007
+mani_mondo_sx -0.1888 0.7186 -0.5003
+gomiti_dx 0.6000 -0.2000 0.5000
+gomiti_sx -0.6000 -0.2000 0.5000
+anca_dx 90.0000 0.0000 90.0000
+anca_sx 90.0000 0.0000 90.0000
+respiro 1.0000

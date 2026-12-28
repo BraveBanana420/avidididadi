@@ -139,7 +139,7 @@ String fraseBlocco(Blocco b) {
     // Il nome del blocco è salvato in italiano: si dice nella lingua
     // della voce, se è tra quelli noti.
     l10nVoce.ora(gradiParlati(nomePerVoce(b.titolo))),
-    if (b.dettaglio.isNotEmpty) parlato(_latoPerVoce(b)),
+    if (b.dettaglio.isNotEmpty) parlato(_dettaglioPerVoce(b)),
     // Intensità e obiettivo sono scritti in italiano nei dati.
     if (b.intensita.isNotEmpty)
       versioneSemplice && sensazioneDi(b.intensita, l10nVoce) != null
@@ -148,6 +148,25 @@ String fraseBlocco(Blocco b) {
     if (b.obiettivo2.isNotEmpty) parlato(testoPerVoce(b.obiettivo2)),
   ];
   return '${pezzi.map((p) => p.trim().replaceAll(RegExp(r'[.\s]+$'), '')).join('. ')}.';
+}
+
+/// AMRAP ed EMOM si ricostruiscono nella lingua della voce; dell'AMRAP si
+/// dicono anche i minuti, che sullo schermo sono nel timer.
+String _dettaglioPerVoce(Blocco b) {
+  if (b.amrap.isNotEmpty) {
+    return [
+      '${b.secondi! ~/ 60} min',
+      for (final s in b.amrap)
+        '${nomePerVoce(s.descrizione)} ${testoPerVoce(quantitaPasso(s))}',
+    ].join('. ');
+  }
+  if (b.emom) {
+    final minuto = RegExp(l10n.crcMinuto(r'(\d+)', r'(\d+)'));
+    final m = minuto.firstMatch(b.dettaglio)!;
+    return '${l10nVoce.crcMinuto(m[1]!, m[2]!)}. '
+        '${testoPerVoce(quantitaRipetizioni(b.ripetizioni))}';
+  }
+  return _latoPerVoce(b);
 }
 
 /// Il dettaglio del blocco con "Lato destro" o "Lato sinistro" nella lingua

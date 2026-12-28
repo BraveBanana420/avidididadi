@@ -3,6 +3,7 @@
 muscoli dorsali
 muscoli_secondari bicipiti trapezi
 durata 3.0
+tre_d si
 elastico 0.8
 morbido 0.06
 pugno 1

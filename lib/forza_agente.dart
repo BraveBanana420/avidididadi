@@ -1,3 +1,4 @@
+import 'circuito.dart';
 import 'esercizi.dart';
 import 'models.dart';
 import 'registro_forza.dart';
@@ -105,6 +106,83 @@ EsercizioScheda esercizioForzaDa(
   );
 }
 
+/// Un circuito dentro la scheda, con il suo [numero]: giri e recuperi, oppure
+/// AMRAP o EMOM. Lancia [FormatException].
+List<EsercizioScheda> circuitoForzaDa(
+  Map<dynamic, dynamic> m,
+  String dove,
+  List<Esercizio> catalogo, {
+  int numero = 1,
+}) {
+  Never errore() => throw FormatException(l10n.crcAgNonValido(dove));
+  final lista = m['esercizi'];
+  final scritto = _testo(m['modo'], 20).toLowerCase();
+  final modo = ModoCircuito.da(scritto);
+  if (scritto.isNotEmpty && modo.name != scritto) errore();
+  if (lista is! List ||
+      lista.isEmpty ||
+      lista.length > 20 ||
+      lista.any((e) => e is! Map || e['circuito'] != null)) {
+    errore();
+  }
+  final minuti = _intero(m['minuti']) ?? 0;
+  // Nell'EMOM i minuti bastano: un minuto per esercizio.
+  final giri =
+      _intero(m['giri']) ??
+      (modo == ModoCircuito.emom && minuti > 0
+          ? (minuti / lista.length).ceil()
+          : 3);
+  final recupero = _intero(m['recupero_s']) ?? 15;
+  final traGiri =
+      _intero(m['recupero_giri_s']) ?? (modo == ModoCircuito.giri ? 60 : 0);
+  if (giri < 1 ||
+      giri > giriMax ||
+      recupero < 0 ||
+      recupero > 300 ||
+      traGiri < 0 ||
+      traGiri > 600 ||
+      (modo == ModoCircuito.amrap && (minuti < 1 || minuti > minutiMaxAmrap))) {
+    errore();
+  }
+  return comeCircuito(
+    [
+      for (final (i, e) in lista.indexed)
+        esercizioForzaDa(e as Map, '$dove.${i + 1}', catalogo),
+    ],
+    numero: numero,
+    giri: giri,
+    recuperoS: recupero,
+    recuperoGiriS: traGiri,
+    modo: modo,
+    minuti: minuti,
+  );
+}
+
+/// Un elenco di esercizi dell'assistente, in cui una voce {"circuito": {…}}
+/// è un circuito intero.
+List<EsercizioScheda> eserciziForzaDa(
+  List<dynamic> lista,
+  String dove,
+  List<Esercizio> catalogo,
+) {
+  final out = <EsercizioScheda>[];
+  for (final (i, e) in lista.indexed) {
+    if (e is! Map) continue;
+    final qui = '$dove${i + 1}';
+    out.addAll(
+      e['circuito'] is Map
+          ? circuitoForzaDa(
+              e['circuito'] as Map,
+              qui,
+              catalogo,
+              numero: circuitoNuovo(out),
+            )
+          : [esercizioForzaDa(e, qui, catalogo)],
+    );
+  }
+  return out;
+}
+
 GiornoScheda _giorno(
   Map<dynamic, dynamic> m,
   String fase,
@@ -127,10 +205,7 @@ GiornoScheda _giorno(
   return GiornoScheda(
     nome: nome,
     giorni: giorni,
-    esercizi: [
-      for (final (i, e) in lista.indexed)
-        if (e is Map) esercizioForzaDa(e, '$dove, ${i + 1}', catalogo),
-    ],
+    esercizi: eserciziForzaDa(lista, '$dove, ', catalogo),
   );
 }
 
@@ -301,7 +376,7 @@ List<String> righeForzaAssistente({
     righe.add(
       'Scheda di forza "${s.nome}" dal ${isoData(s.inizio)}'
       '${s.fine == null ? '' : ' al ${isoData(s.fine!)}'}: '
-      '${[for (final g in s.giorni) '${g.nome} (${(g.giorni.toList()..sort()).map(_giornoBreve).join(', ')}): ${g.esercizi.map((e) => '${e.esercizio.isEmpty ? e.nome : e.esercizio} ${e.riassunto}').join('; ')}'].join(' | ')}',
+      '${[for (final g in s.giorni) '${g.nome} (${(g.giorni.toList()..sort()).map(_giornoBreve).join(', ')}): ${g.esercizi.map((e) => '${e.esercizio.isEmpty ? e.nome : e.esercizio} ${e.riassuntoCompleto}').join('; ')}'].join(' | ')}',
     );
   }
 
@@ -373,4 +448,4 @@ $apri
 ]}}
 $chiudi
 ```
-"esercizio" è l'id di un esercizio della lista nei miei dati (usa solo quelli); per uno che non c'è scrivi solo "nome". "giorni_settimana": 1 = lunedì … 7 = domenica, meglio quelli in cui ho già la forza nella settimana tipo. "ripetizioni" un numero, un intervallo ("8-10") o un tempo ("30 s"); "kg" uno per tutte le serie o uno per serie (lascialo fuori a corpo libero). "settimane" da 1 a $settimaneMaxForza; senza "inizio" una fase comincia il giorno dopo la fine di quella prima. Al massimo $fasiMaxForza fasi e $settimaneMaxForza settimane in tutto. Parti dalle serie che ho fatto davvero e aumenta poco per volta (ripetizioni, serie o kg). La scheda prende il posto delle schede di forza in quei giorni e delle sedute di forza preparate dall'app.''';
+"esercizio" è l'id di un esercizio della lista nei miei dati (usa solo quelli); per uno che non c'è scrivi solo "nome". "giorni_settimana": 1 = lunedì … 7 = domenica, meglio quelli in cui ho già la forza nella settimana tipo. "ripetizioni" un numero, un intervallo ("8-10") o un tempo ("30 s"); "kg" uno per tutte le serie o uno per serie (lascialo fuori a corpo libero). Tra gli esercizi puoi mettere anche un circuito (HIIT, cardio, corpo libero), con le chiavi spiegate più sotto: {"circuito": {"modo": "giri", "giri": 4, "recupero_s": 15, "recupero_giri_s": 60, "esercizi": [...]}}. Se nei miei dati una scheda ha un circuito e la riscrivi, tienilo come circuito. "settimane" da 1 a $settimaneMaxForza; senza "inizio" una fase comincia il giorno dopo la fine di quella prima. Al massimo $fasiMaxForza fasi e $settimaneMaxForza settimane in tutto. Parti dalle serie che ho fatto davvero e aumenta poco per volta (ripetizioni, serie o kg). La scheda prende il posto delle schede di forza in quei giorni e delle sedute di forza preparate dall'app.''';

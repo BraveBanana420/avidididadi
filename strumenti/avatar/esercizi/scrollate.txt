@@ -2,6 +2,7 @@
 # stessi muscoli della scheda (Dumbbell_Shrug)
 muscoli trapezi
 durata 2.6
+tre_d si
 elastico 0.8
 morbido 0.06
 pugno 1

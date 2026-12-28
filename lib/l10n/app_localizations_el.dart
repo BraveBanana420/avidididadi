@@ -151,7 +151,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String allenamento(Object p0) {
-    return 'Προπόνηση $p0';
+    return 'Προπόνηση: $p0';
   }
 
   @override
@@ -1028,8 +1028,9 @@ class AppLocalizationsEl extends AppLocalizations {
       'Ελαφρύ τρέξιμο εναλλάξ με περπάτημα';
 
   @override
-  String get dopo2MinutiCorsa =>
-      'Μετά από 2 λεπτά τρέξιμο, περπάτα για 1 λεπτό. Αν λαχανιάζεις, περπάτα περισσότερο: είναι απολύτως φυσιολογικό, έτσι ξεκινούν όλοι.';
+  String dopoMinutiCorsa(Object p0) {
+    return 'Μετά από $p0 λεπτά τρέξιμο, περπάτα για 1 λεπτό. Αν λαχανιάζεις, περπάτα περισσότερο: είναι απολύτως φυσιολογικό, έτσι ξεκινούν όλοι.';
+  }
 
   @override
   String lungoMin(Object p0) {
@@ -3414,18 +3415,8 @@ class AppLocalizationsEl extends AppLocalizations {
       'Το ημερολόγιο είναι κενό: επέκτεινέ το για να ξέρεις τι να κάνεις κάθε μέρα.';
 
   @override
-  String calendarioFinitoAllungaloProssimi(Object p0) {
-    return 'Το ημερολόγιο τελείωσε στις $p0. Επέκτεινέ το για τους επόμενους μήνες.';
-  }
-
-  @override
   String traGiorni(Object p0) {
     return 'σε $p0 μέρες';
-  }
-
-  @override
-  String calendarioFinisceVuoiAllungarlo(Object p0, Object p1) {
-    return 'Το ημερολόγιο τελειώνει $p0 ($p1). Θέλεις να το επεκτείνεις;';
   }
 
   @override
@@ -3436,7 +3427,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String scheda(Object p0) {
-    return 'Το πρόγραμμα του/της $p0';
+    return 'Το πρόγραμμα ($p0)';
   }
 
   @override
@@ -3718,7 +3709,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get ultimaCorsaOUscita =>
-      'Το τελευταίο τρέξιμο ή η τελευταία διαδρομή της εβδομάδας διαρκεί περισσότερο και μεγαλώνει με τον καιρό. Κλειστό: όλες διαρκούν όσο διάλεξες.';
+      'Το τελευταίο τρέξιμο ή περπάτημα ή η τελευταία διαδρομή της εβδομάδας διαρκεί περισσότερο και μεγαλώνει με τον καιρό. Κλειστό: όλες διαρκούν όσο διάλεξες.';
 
   @override
   String get preparaSedute => 'Ετοίμασε τις προπονήσεις';
@@ -5495,7 +5486,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String prendePostoSedutaQuel(Object p0) {
-    return 'Παίρνει τη θέση της προπόνησης $p0 εκείνης της μέρας.';
+    return 'Παίρνει τη θέση της προπόνησης ($p0) εκείνης της μέρας.';
   }
 
   @override
@@ -5633,7 +5624,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String scheda3(Object p0) {
-    return 'Πρόγραμμα $p0';
+    return 'Πρόγραμμα: $p0';
   }
 
   @override
@@ -5829,7 +5820,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String passo2(Object p0) {
-    return 'Βήμα $p0';
+    return 'Βήμα: $p0';
   }
 
   @override
@@ -6382,7 +6373,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String faiPreparareAllApp2(Object p0) {
-    return 'Άφησε την εφαρμογή να ετοιμάσει τις προπονήσεις $p0: καθεμία με τις δικές της οδηγίες βήμα βήμα.';
+    return 'Άφησε την εφαρμογή να ετοιμάσει τις προπονήσεις ($p0): καθεμία με τις δικές της οδηγίες βήμα βήμα.';
   }
 
   @override
@@ -6395,7 +6386,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String preparaSedute2(Object p0) {
-    return 'Ετοίμασε τις προπονήσεις $p0';
+    return 'Ετοίμασε τις προπονήσεις ($p0)';
   }
 
   @override
@@ -8164,9 +8155,6 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get brkTogliDalGiorno => 'Αφαίρεση από αυτή την ημέρα';
-
-  @override
   String brkEliminare(Object p0) {
     return 'Διαγραφή του «$p0»;';
   }
@@ -8270,4 +8258,244 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get vista3dTrascina => 'Σύρε για να γυρίσεις';
+
+  @override
+  String get camminareAlTuoPasso =>
+      'Στον ρυθμό σου, έξω. Ιδανικό αν ξεκινάς από το μηδέν.';
+
+  @override
+  String get camminateTranquilleSvelte =>
+      'Χαλαρά περπατήματα, ένα με γρήγορο βήμα και ένα πιο μεγάλο.';
+
+  @override
+  String get camminataPassoComodo => 'Περπάτημα με άνετο βήμα';
+
+  @override
+  String get passoComodoChiacchiera =>
+      'Πρέπει να μπορείς να κουβεντιάζεις χωρίς να λαχανιάζεις.';
+
+  @override
+  String get camminataPassoSvelto => 'Περπάτημα με γρήγορο βήμα';
+
+  @override
+  String get comeSeFossiInRitardo =>
+      'Περπάτα σαν να έχεις αργήσει: η αναπνοή επιταχύνεται, αλλά μπορείς ακόμα να μιλάς.';
+
+  @override
+  String get camminataLungaCostante => 'Μεγάλο περπάτημα με σταθερό βήμα';
+
+  @override
+  String get finalePassoSvelto => 'Γρήγορο βήμα στο τέλος';
+
+  @override
+  String get spiegaPasseggiata =>
+      'Περπάτημα με άνετο βήμα: συνηθίζει το σώμα στην κίνηση και βοηθά στην αποκατάσταση.';
+
+  @override
+  String get spiegaPassoSvelto =>
+      'Εναλλάσσεις γρήγορο και άνετο βήμα: γυμνάζει την αντοχή σου χωρίς τρέξιμο.';
+
+  @override
+  String get spiegaCamminataLunga =>
+      'Το πιο μεγάλο περπάτημα της εβδομάδας, με σταθερό βήμα: χτίζει αντοχή.';
+
+  @override
+  String get es110120Ppm => 'π.χ. 110-120 βήματα/λεπτό';
+
+  @override
+  String get durataPianoSettimane => 'Εβδομάδες προγράμματος';
+
+  @override
+  String get durataPianoAiuto =>
+      '4 εβδομάδες είναι περίπου ένας μήνας. Στο τέλος διαλέγεις αν θα συνεχίσεις από εκεί που έφτασες ή αν θα φτιάξεις νέο πρόγραμμα.';
+
+  @override
+  String pianoDuraFinoA(Object p0, Object p1) {
+    return 'Το πρόγραμμα διαρκεί $p0 εβδομάδες, έως $p1.';
+  }
+
+  @override
+  String get pianoNuovoSostituisce =>
+      'Αντικαθιστά τις προπονήσεις από σήμερα και μετά. Ό,τι έχεις ήδη κάνει μένει.';
+
+  @override
+  String get livelloPianoNuovo =>
+      'Με το «Ποτέ ή σχεδόν ποτέ» ξεκινάς πάλι εναλλάσσοντας τρέξιμο και περπάτημα.';
+
+  @override
+  String pianoFinisceScegli(Object p0, Object p1) {
+    return 'Το πρόγραμμά σου τελειώνει $p0 ($p1). Μπορείς να συνεχίσεις από εκεί που έφτασες, το ίδιο σταδιακά, ή να φτιάξεις νέο.';
+  }
+
+  @override
+  String pianoFinitoScegli(Object p0) {
+    return 'Το πρόγραμμά σου τελείωσε στις $p0. Μπορείς να συνεχίσεις από εκεί που έφτασες, το ίδιο σταδιακά, ή να φτιάξεις νέο.';
+  }
+
+  @override
+  String continuaAltreSettimane(Object p0) {
+    return 'Συνέχεια: άλλες $p0 εβδομάδες';
+  }
+
+  @override
+  String pianoContinuaFinoA(Object p0) {
+    return 'Έγινε: το πρόγραμμα συνεχίζεται έως $p0.';
+  }
+
+  @override
+  String get creaPianoNuovo => 'Νέο πρόγραμμα';
+
+  @override
+  String get pianoNuovoSpiega =>
+      'Απάντησε ξανά στις ερωτήσεις: αθλήματα, μέρες, διάρκεια και επίπεδο.';
+
+  @override
+  String get crcTitolo => 'Κυκλικές προπονήσεις';
+
+  @override
+  String get crcSpiegazione =>
+      'Πολλές ασκήσεις η μία μετά την άλλη, που επαναλαμβάνονται για μερικούς γύρους: για HIIT, καρδιο και ασκήσεις με το βάρος του σώματος.';
+
+  @override
+  String get crcCrea => 'Δημιούργησε ένα κύκλωμα';
+
+  @override
+  String get crcAggiungi => 'Προσθήκη κυκλώματος';
+
+  @override
+  String get crcEsNome => 'Π.χ. Πρωινό HIIT';
+
+  @override
+  String get crcEliminareTesto =>
+      'Εξαφανίζεται και από το ημερολόγιο. Οι προπονήσεις που έγιναν μένουν στο ιστορικό.';
+
+  @override
+  String get crcGiri => 'Γύροι';
+
+  @override
+  String get crcTraEsercizi => 'Διάλειμμα μεταξύ ασκήσεων';
+
+  @override
+  String get crcTraGiri => 'Διάλειμμα μεταξύ γύρων';
+
+  @override
+  String get crcVuoto => 'Πρόσθεσε τις ασκήσεις κάθε γύρου.';
+
+  @override
+  String get crcTempiPronti => 'Ίδιος χρόνος για όλες';
+
+  @override
+  String get crcTempiProntiSpiega =>
+      'Δευτερόλεπτα άσκησης και διαλείμματος. Για επαναλήψεις πάτησε μια άσκηση.';
+
+  @override
+  String get crcFine => 'Μετά το κύκλωμα';
+
+  @override
+  String crcQuantiGiri(Object p0) {
+    return '$p0 γύροι';
+  }
+
+  @override
+  String crcCirca(Object p0) {
+    return 'περίπου $p0 λεπ.';
+  }
+
+  @override
+  String crcRecuperoGiri(Object p0) {
+    return '$p0 δευτ. μεταξύ γύρων';
+  }
+
+  @override
+  String crcGiro(Object p0, Object p1) {
+    return 'Γύρος $p0 από $p1';
+  }
+
+  @override
+  String crcPoiGiro(Object p0, Object p1) {
+    return 'Μετά γύρος $p0 από $p1';
+  }
+
+  @override
+  String crcMeno(Object p0) {
+    return '$p0: λιγότερο';
+  }
+
+  @override
+  String crcPiu(Object p0) {
+    return '$p0: περισσότερο';
+  }
+
+  @override
+  String get crcUnGiro => '1 γύρος';
+
+  @override
+  String crcMinuto(Object p0, Object p1) {
+    return 'Λεπτό $p0 από $p1';
+  }
+
+  @override
+  String get crcGiroFatto => 'Γύρος ολοκληρώθηκε';
+
+  @override
+  String get crcGiriFatti => 'γύροι';
+
+  @override
+  String get crcTogliGiro => 'Αφαίρεση ενός γύρου';
+
+  @override
+  String get crcAGiri => 'Με γύρους';
+
+  @override
+  String get crcAGiriSpiega => 'Σταθερός αριθμός γύρων, με διαλείμματα.';
+
+  @override
+  String get crcAmrapSpiega =>
+      'Όσους περισσότερους γύρους μπορείς στον χρόνο που διαλέγεις: σε κάθε γύρο πάτησε «Γύρος ολοκληρώθηκε».';
+
+  @override
+  String get crcEmomSpiega =>
+      'Μία άσκηση στην αρχή κάθε λεπτού: μόλις τελειώσεις, ξεκουράζεσαι μέχρι το επόμενο λεπτό.';
+
+  @override
+  String get crcMinuti => 'Λεπτά';
+
+  @override
+  String get crcAllaFine => 'Διάλειμμα στο τέλος';
+
+  @override
+  String crcAgNonValido(Object p0) {
+    return 'Κύκλωμα «$p0»: μη έγκυρος τρόπος, γύροι, λεπτά ή ασκήσεις.';
+  }
+
+  @override
+  String crcAgDataNonValida(Object p0) {
+    return 'Κύκλωμα «$p0»: η ημερομηνία δεν είναι έγκυρη.';
+  }
+
+  @override
+  String crcAgParte(Object p0) {
+    return 'κυκλώματα: $p0';
+  }
+
+  @override
+  String get crcAgTraSalvati => 'Στα αποθηκευμένα κυκλώματα';
+
+  @override
+  String get crcAgSostituisce =>
+      'Αντικαθιστά το αποθηκευμένο κύκλωμα με το ίδιο όνομα.';
+
+  @override
+  String crcAgFatto(Object p0, Object p1) {
+    return 'Αποθηκευμένα κυκλώματα: $p0. Στο ημερολόγιο: $p1.';
+  }
+
+  @override
+  String sostituireSalvati(Object p0) {
+    return 'Αντικατάσταση: $p0;';
+  }
+
+  @override
+  String get sostituireSalvatiTesto =>
+      'Η αποθηκευμένη έκδοση αντικαθίσταται από αυτή του βοηθού, και στις ημέρες που είναι ήδη στο ημερολόγιο.';
 }

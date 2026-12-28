@@ -3,6 +3,7 @@
 muscoli quadricipiti
 muscoli_secondari polpacci glutei femorali
 durata 3.4
+tre_d si
 camera_yaw 72
 camera_altezza 9
 camera_centro 0 0.72 0.22

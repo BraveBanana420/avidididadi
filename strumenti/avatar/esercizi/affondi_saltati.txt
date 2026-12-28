@@ -1,4 +1,4 @@
-# affondi saltati: le gambe si scambiano in volo
+# affondi saltati: gambe distese nella spinta, si scambiano in volo
 # stessi muscoli della scheda (Split_Jump)
 muscoli quadricipiti
 muscoli_secondari polpacci glutei femorali
@@ -203,9 +203,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 3.38 0.47
 mani_arco_sx -0.28 58.74 0.47
-piedi_dx 0.10 0.2968 0.4335
+piedi_dx 0.1000 0.2808 0.4352
 piedi_pitch_dx 44.07
-piedi_sx -0.10 0.3123 -0.2867
+piedi_sx -0.1000 0.2798 -0.2858
 piedi_pitch_sx 61.69
 respiro 0.30
 tempo 0.56
@@ -217,9 +217,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 8.20 0.47
 mani_arco_sx -0.28 55.97 0.47
-piedi_dx 0.10 0.3871 0.4015
+piedi_dx 0.1000 0.2868 0.4068
 piedi_pitch_dx 44.50
-piedi_sx -0.10 0.3873 -0.2581
+piedi_sx -0.1000 0.2404 -0.2608
 piedi_pitch_sx 59.91
 respiro 0.30
 tempo 0.60
@@ -231,9 +231,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 14.84 0.47
 mani_arco_sx -0.28 51.13 0.47
-piedi_dx 0.10 0.4586 0.3321
+piedi_dx 0.1000 0.2661 0.3446
 piedi_pitch_dx 45.42
-piedi_sx -0.10 0.4402 -0.1963
+piedi_sx -0.1000 0.2199 -0.2062
 piedi_pitch_sx 56.03
 respiro 0.31
 tempo 0.64
@@ -245,9 +245,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 22.84 0.47
 mani_arco_sx -0.28 44.45 0.47
-piedi_dx 0.10 0.5091 0.2280
+piedi_dx 0.1000 0.2560 0.2500
 piedi_pitch_dx 46.80
-piedi_sx -0.10 0.4697 -0.1037
+piedi_sx -0.1000 0.2281 -0.1231
 piedi_pitch_sx 50.22
 respiro 0.32
 tempo 0.68
@@ -259,9 +259,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 31.50 0.47
 mani_arco_sx -0.28 36.46 0.47
-piedi_dx 0.10 0.5358 0.1012
+piedi_dx 0.1000 0.2382 0.1327
 piedi_pitch_dx 48.49
-piedi_sx -0.10 0.4756 0.0093
+piedi_sx -0.1000 0.2282 -0.0201
 piedi_pitch_sx 43.15
 respiro 0.33
 tempo 0.72
@@ -273,9 +273,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 39.53 0.47
 mani_arco_sx -0.28 27.39 0.47
-piedi_dx 0.10 0.5369 -0.0310
+piedi_dx 0.1000 0.2209 0.0073
 piedi_pitch_dx 50.24
-piedi_sx -0.10 0.4585 0.1270
+piedi_sx -0.1000 0.2256 0.0901
 piedi_pitch_sx 35.77
 respiro 0.34
 tempo 0.76
@@ -287,9 +287,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 45.30 0.47
 mani_arco_sx -0.28 17.18 0.47
-piedi_dx 0.10 0.5109 -0.1501
+piedi_dx 0.1000 0.2051 -0.1100
 piedi_pitch_dx 51.83
-piedi_sx -0.10 0.4196 0.2330
+piedi_sx -0.1000 0.2198 0.1931
 piedi_pitch_sx 29.12
 respiro 0.35
 tempo 0.80
@@ -301,9 +301,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 48.77 0.47
 mani_arco_sx -0.28 7.20 0.47
-piedi_dx 0.10 0.4578 -0.2406
+piedi_dx 0.1000 0.1839 -0.2046
 piedi_pitch_dx 53.03
-piedi_sx -0.10 0.3608 0.3136
+piedi_sx -0.1000 0.2045 0.2762
 piedi_pitch_sx 24.07
 respiro 0.36
 tempo 0.84
@@ -315,9 +315,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 50.16 0.47
 mani_arco_sx -0.28 -1.30 0.47
-piedi_dx 0.10 0.3788 -0.2939
+piedi_dx 0.1000 0.1852 -0.2668
 piedi_pitch_dx 53.74
-piedi_sx -0.10 0.2839 0.3610
+piedi_sx -0.1000 0.1892 0.3308
 piedi_pitch_sx 21.10
 respiro 0.38
 tempo 0.88
@@ -329,9 +329,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 49.99 0.47
 mani_arco_sx -0.28 -7.38 0.47
-piedi_dx 0.10 0.2767 -0.3125
+piedi_dx 0.1000 0.2322 -0.2952
 piedi_pitch_dx 53.98
-piedi_sx -0.10 0.1903 0.3776
+piedi_sx -0.1000 0.1718 0.3558
 piedi_pitch_sx 20.06
 respiro 0.39
 tempo 0.92
@@ -693,9 +693,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 58.74 0.47
 mani_arco_sx -0.28 3.38 0.47
-piedi_dx 0.10 0.3123 -0.2867
+piedi_dx 0.1000 0.2798 -0.2858
 piedi_pitch_dx 61.69
-piedi_sx -0.10 0.2968 0.4335
+piedi_sx -0.1000 0.2808 0.4352
 piedi_pitch_sx 44.07
 respiro 0.30
 tempo 1.96
@@ -707,9 +707,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 55.97 0.47
 mani_arco_sx -0.28 8.20 0.47
-piedi_dx 0.10 0.3873 -0.2581
+piedi_dx 0.1000 0.2404 -0.2608
 piedi_pitch_dx 59.91
-piedi_sx -0.10 0.3871 0.4015
+piedi_sx -0.1000 0.2868 0.4068
 piedi_pitch_sx 44.50
 respiro 0.30
 tempo 2.00
@@ -721,9 +721,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 51.13 0.47
 mani_arco_sx -0.28 14.84 0.47
-piedi_dx 0.10 0.4402 -0.1963
+piedi_dx 0.1000 0.2199 -0.2062
 piedi_pitch_dx 56.03
-piedi_sx -0.10 0.4586 0.3321
+piedi_sx -0.1000 0.2661 0.3446
 piedi_pitch_sx 45.42
 respiro 0.31
 tempo 2.04
@@ -735,9 +735,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 44.45 0.47
 mani_arco_sx -0.28 22.84 0.47
-piedi_dx 0.10 0.4697 -0.1037
+piedi_dx 0.1000 0.2281 -0.1231
 piedi_pitch_dx 50.22
-piedi_sx -0.10 0.5091 0.2280
+piedi_sx -0.1000 0.2560 0.2500
 piedi_pitch_sx 46.80
 respiro 0.32
 tempo 2.08
@@ -749,9 +749,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 36.46 0.47
 mani_arco_sx -0.28 31.50 0.47
-piedi_dx 0.10 0.4756 0.0093
+piedi_dx 0.1000 0.2282 -0.0201
 piedi_pitch_dx 43.15
-piedi_sx -0.10 0.5358 0.1012
+piedi_sx -0.1000 0.2382 0.1327
 piedi_pitch_sx 48.49
 respiro 0.33
 tempo 2.12
@@ -763,9 +763,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 27.39 0.47
 mani_arco_sx -0.28 39.53 0.47
-piedi_dx 0.10 0.4585 0.1270
+piedi_dx 0.1000 0.2256 0.0901
 piedi_pitch_dx 35.77
-piedi_sx -0.10 0.5369 -0.0310
+piedi_sx -0.1000 0.2209 0.0073
 piedi_pitch_sx 50.24
 respiro 0.34
 tempo 2.16
@@ -777,9 +777,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 17.18 0.47
 mani_arco_sx -0.28 45.30 0.47
-piedi_dx 0.10 0.4196 0.2330
+piedi_dx 0.1000 0.2198 0.1931
 piedi_pitch_dx 29.12
-piedi_sx -0.10 0.5109 -0.1501
+piedi_sx -0.1000 0.2051 -0.1100
 piedi_pitch_sx 51.83
 respiro 0.35
 tempo 2.20
@@ -791,9 +791,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 7.20 0.47
 mani_arco_sx -0.28 48.77 0.47
-piedi_dx 0.10 0.3608 0.3136
+piedi_dx 0.1000 0.2045 0.2762
 piedi_pitch_dx 24.07
-piedi_sx -0.10 0.4578 -0.2406
+piedi_sx -0.1000 0.1839 -0.2046
 piedi_pitch_sx 53.03
 respiro 0.36
 tempo 2.24
@@ -805,9 +805,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 -1.30 0.47
 mani_arco_sx -0.28 50.16 0.47
-piedi_dx 0.10 0.2839 0.3610
+piedi_dx 0.1000 0.1892 0.3308
 piedi_pitch_dx 21.10
-piedi_sx -0.10 0.3788 -0.2939
+piedi_sx -0.1000 0.1852 -0.2668
 piedi_pitch_sx 53.74
 respiro 0.38
 tempo 2.28
@@ -819,9 +819,9 @@ schiena 2
 testa -6
 mani_arco_dx 0.28 -7.38 0.47
 mani_arco_sx -0.28 49.99 0.47
-piedi_dx 0.10 0.1903 0.3776
+piedi_dx 0.1000 0.1718 0.3558
 piedi_pitch_dx 20.06
-piedi_sx -0.10 0.2767 -0.3125
+piedi_sx -0.1000 0.2322 -0.2952
 piedi_pitch_sx 53.98
 respiro 0.39
 tempo 2.32

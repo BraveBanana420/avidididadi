@@ -9,6 +9,9 @@ import '../app_state.dart';
 import '../assistente.dart';
 import '../brick.dart';
 import '../brick_agente.dart';
+import '../circuito.dart';
+import '../circuito_agente.dart';
+import '../esercizi.dart';
 import '../esecuzione.dart';
 import '../forza_agente.dart';
 import '../models.dart';
@@ -16,6 +19,7 @@ import '../potenza.dart';
 import '../scheda.dart';
 import '../dati_live.dart';
 import '../widgets.dart';
+import 'circuito_screen.dart';
 import 'allenamenti_arrampicata_screen.dart';
 import 'profilo_allenamento.dart';
 import '../l10n/lingua.dart';
@@ -90,7 +94,7 @@ class SchedaAllenamenti extends StatelessWidget {
                     !a.data.isBefore(oggi),
               ))
                 Text(
-                  l10n.prendePostoSedutaQuel(a.sport.toLowerCase()),
+                  l10n.prendePostoSedutaQuel(mostra(a.sport).toLowerCase()),
                   style: t.bodySmall,
                 ),
             ],
@@ -411,6 +415,14 @@ class SchedaApplicaTutto extends StatelessWidget {
               FilledButton.icon(
                 onPressed: () async {
                   final messenger = ScaffoldMessenger.of(context);
+                  if (!await confermaSostituzione(
+                    context,
+                    state,
+                    brick: risposta.brick ?? const [],
+                    circuiti: risposta.circuiti ?? const [],
+                  )) {
+                    return;
+                  }
                   final fatto = await state.applicaTutto(
                     risposta,
                     da: messaggio,
@@ -495,12 +507,8 @@ class SchedaForza extends StatelessWidget {
               ),
               for (final g in f.giorni) ...[
                 Text('${g.nome} · ${giorni(g.giorni)}', style: t.labelLarge),
-                for (final e in g.esercizi)
-                  Text(
-                    '• ${perId[e.esercizio]?.nome ?? mostra(e.nome)}: '
-                    '${e.riassunto}',
-                    style: t.bodySmall,
-                  ),
+                for (final r in righeEserciziForza(g.esercizi, perId))
+                  Text(r, style: t.bodySmall),
               ],
             ],
             if (cambi.accorciate.isNotEmpty)
@@ -528,6 +536,152 @@ class SchedaForza extends StatelessWidget {
                 },
                 icon: const Icon(Icons.save_alt_rounded),
                 label: Text(l10n.salvaScheda),
+              ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Se la proposta prende il posto di brick o circuiti già salvati (stesso
+/// nome) chiede prima conferma: quelli vecchi non si recuperano. Vero se si
+/// può salvare.
+Future<bool> confermaSostituzione(
+  BuildContext context,
+  AppState state, {
+  List<PropostaBrick> brick = const [],
+  List<PropostaCircuito> circuiti = const [],
+}) async {
+  final nomiBrick = {for (final p in brick) p.brick.nome.toLowerCase()};
+  final nomiCircuiti = {
+    for (final p in circuiti) p.circuito.nome.toLowerCase(),
+  };
+  final sostituiti = [
+    for (final b in state.brick)
+      if (nomiBrick.contains(b.nome.toLowerCase())) b.nome,
+    for (final c in state.circuiti)
+      if (nomiCircuiti.contains(c.nome.toLowerCase())) c.nome,
+  ];
+  if (sostituiti.isEmpty) return true;
+  final si = await showDialog<bool>(
+    context: context,
+    builder: (c) => AlertDialog(
+      title: Text(l10n.sostituireSalvati(sostituiti.join(', '))),
+      content: Text(l10n.sostituireSalvatiTesto),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(c, false),
+          child: Text(l10n.annulla),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(c, true),
+          child: Text(l10n.sostituisci),
+        ),
+      ],
+    ),
+  );
+  return si ?? false;
+}
+
+/// Gli esercizi di forza uno per riga; un circuito ha il suo titolo con giri
+/// e recuperi, e sotto i suoi esercizi.
+List<String> righeEserciziForza(
+  List<EsercizioScheda> esercizi,
+  Map<String, Esercizio> perId,
+) => [
+  for (final g in gruppiCircuito(esercizi, (e) => e.circuito)) ...[
+    if (g.first.circuito > 0) '${l10n.circuito} · ${descriviCircuito(g)}',
+    for (final e in g)
+      '${e.circuito > 0 ? '   ' : ''}• '
+          '${perId[e.esercizio]?.nome ?? mostra(e.nome)}: ${e.riassunto}',
+  ],
+];
+
+/// Anteprima dei circuiti dell'assistente. Vanno tra quelli salvati e, quelli
+/// con la data, nel calendario.
+class SchedaCircuiti extends StatelessWidget {
+  final AppState state;
+  final List<PropostaCircuito> proposte;
+  final MessaggioChat?
+  messaggio; // dalla chat del coach; null: assistente esterno
+  /// Falso quando la risposta cambia più cose: si applica tutto insieme.
+  final bool conPulsante;
+  const SchedaCircuiti({
+    super.key,
+    this.conPulsante = true,
+    required this.state,
+    required this.proposte,
+    this.messaggio,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final oggi = soloData(DateTime.now());
+    final perId = {for (final e in state.esercizi) e.id: e};
+    final applicata = messaggio?.applicata ?? state.rispostaApplicata;
+    bool passata(PropostaCircuito p) => p.data?.isBefore(oggi) ?? false;
+    final conData = proposte.any((p) => p.data != null && !passata(p));
+    return Card(
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.all(14),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          spacing: 8,
+          children: [
+            for (final p in proposte) ...[
+              Row(
+                children: [
+                  const Icon(Icons.loop_rounded),
+                  const SizedBox(width: 8),
+                  Expanded(child: Text(p.circuito.nome, style: t.titleSmall)),
+                ],
+              ),
+              Text(
+                p.data == null
+                    ? l10n.crcAgTraSalvati
+                    : l10n.nelCalendario2(dataLunga(p.data!)),
+                style: t.bodySmall,
+              ),
+              if (p.motivo.isNotEmpty) Text(p.motivo, style: t.bodySmall),
+              for (final r in righeEserciziForza(p.circuito.esercizi, perId))
+                Text(r, style: t.bodySmall),
+              if (!applicata &&
+                  state.circuiti.any(
+                    (c) =>
+                        c.nome.toLowerCase() == p.circuito.nome.toLowerCase(),
+                  ))
+                Text(l10n.crcAgSostituisce, style: t.bodySmall),
+            ],
+            if (proposte.any(passata))
+              Text(l10n.datePassateNonVanno, style: t.bodySmall),
+            if (applicata)
+              Text(l10n.salvato)
+            else if (conPulsante)
+              FilledButton.icon(
+                onPressed: () async {
+                  final messenger = ScaffoldMessenger.of(context);
+                  if (!await confermaSostituzione(
+                    context,
+                    state,
+                    circuiti: proposte,
+                  )) {
+                    return;
+                  }
+                  final (salvati, messi) = await state.applicaProposteCircuiti(
+                    proposte,
+                    da: messaggio,
+                  );
+                  messenger.showSnackBar(
+                    avviso(content: Text(l10n.crcAgFatto(salvati, messi))),
+                  );
+                },
+                icon: const Icon(Icons.save_alt_rounded),
+                label: Text(
+                  conData ? l10n.salvaMettiNelCalendario : l10n.salva,
+                ),
               ),
           ],
         ),
@@ -568,10 +722,13 @@ class SchedaBrick extends StatelessWidget {
         : p.libera
         ? l10n.brkLibera
         : '';
-    String riga(ParteBrick p, EsercizioScheda e) =>
-        stessoSport(p.sport, 'Forza')
-        ? '${perId[e.esercizio]?.nome ?? mostra(e.nome)}: ${e.riassunto}'
-        : '${e.nome}: ${intensitaCon(e.riassunto, p.sport, zp, state.zone)}';
+    List<String> righe(ParteBrick p) => stessoSport(p.sport, 'Forza')
+        ? righeEserciziForza(p.esercizi, perId)
+        : [
+            for (final e in p.esercizi)
+              '• ${e.nome}: '
+                  '${intensitaCon(e.riassunto, p.sport, zp, state.zone)}',
+          ];
 
     // Le sedute di quel giorno che il brick non toglie: meglio saperlo.
     List<String> restano(PropostaBrick p) => [
@@ -632,8 +789,7 @@ class SchedaBrick extends StatelessWidget {
                     ),
                   ],
                 ),
-                for (final e in x.esercizi)
-                  Text('• ${riga(x, e)}', style: t.bodySmall),
+                for (final r in righe(x)) Text(r, style: t.bodySmall),
               ],
               if (!applicata &&
                   state.brick.any(
@@ -651,6 +807,13 @@ class SchedaBrick extends StatelessWidget {
               FilledButton.icon(
                 onPressed: () async {
                   final messenger = ScaffoldMessenger.of(context);
+                  if (!await confermaSostituzione(
+                    context,
+                    state,
+                    brick: proposte,
+                  )) {
+                    return;
+                  }
                   final (salvati, messi) = await state.applicaProposteBrick(
                     proposte,
                     da: messaggio,

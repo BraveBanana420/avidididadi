@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:allenamenti_app/app_state.dart';
 import 'package:allenamenti_app/assistente.dart';
 import 'package:allenamenti_app/esercizi.dart';
 import 'package:allenamenti_app/glossario.dart';
@@ -10,6 +11,7 @@ import 'package:allenamenti_app/models.dart';
 import 'package:allenamenti_app/navigazione.dart';
 import 'package:allenamenti_app/voce.dart';
 import 'package:allenamenti_app/screens/lingua_screen.dart';
+import 'package:allenamenti_app/screens/schede_screen.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -45,6 +47,32 @@ void main() {
       }
     },
   );
+
+  test('nelle schermate lo sport non si scrive senza tradurlo', () {
+    // Come in "Le mie schede", dove in greco si leggeva "Forza".
+    final grezzo = RegExp(
+      r'l10n\.\w+\([^()]*\b_?(sport|fascia)\.toLowerCase\(\)|'
+      r'\bText\((\w+\.)?(sport|sp|fascia)\)',
+    );
+    for (final f in Directory('lib/screens').listSync().whereType<File>()) {
+      expect(
+        grezzo.firstMatch(f.readAsStringSync())?[0],
+        isNull,
+        reason: '${f.path}: usa mostra(sport)',
+      );
+    }
+  });
+
+  testWidgets('una scheda nuova: gli sport nella lingua scelta', (t) async {
+    usaLingua('el');
+    await t.pumpWidget(MaterialApp(home: SchedeScreen(state: AppState())));
+    await t.tap(find.text(l10n.nuovaScheda));
+    await t.pumpAndSettle();
+    expect(find.text('Δύναμη'), findsOneWidget);
+    expect(find.text('Τρέξιμο'), findsOneWidget);
+    expect(find.text('Forza'), findsNothing);
+    expect(find.text('Corsa'), findsNothing);
+  });
 
   test('in inglese tipo, sport e fascia della seduta si traducono', () {
     usaLingua('en');

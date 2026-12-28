@@ -2,6 +2,7 @@
 # stessi muscoli della scheda (Standing_Biceps_Cable_Curl)
 muscoli bicipiti
 durata 3.0
+tre_d si
 elastico 0.8
 morbido 0.06
 pugno 1

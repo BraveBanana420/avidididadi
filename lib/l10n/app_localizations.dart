@@ -1735,8 +1735,8 @@ abstract class AppLocalizations {
   /// generatore_endurance.dart
   ///
   /// In it, this message translates to:
-  /// **'Dopo 2 minuti di corsa cammina 1 minuto. Se ti manca il fiato, cammina di più: va benissimo, è così che si comincia.'**
-  String get dopo2MinutiCorsa;
+  /// **'Dopo {p0} minuti di corsa cammina 1 minuto. Se ti manca il fiato, cammina di più: va benissimo, è così che si comincia.'**
+  String dopoMinutiCorsa(Object p0);
 
   /// generatore_endurance.dart
   ///
@@ -5653,20 +5653,8 @@ abstract class AppLocalizations {
   /// screens/calendar_screen.dart
   ///
   /// In it, this message translates to:
-  /// **'Il calendario è finito il {p0}. Allungalo per i prossimi mesi.'**
-  String calendarioFinitoAllungaloProssimi(Object p0);
-
-  /// screens/calendar_screen.dart
-  ///
-  /// In it, this message translates to:
   /// **'tra {p0} giorni'**
   String traGiorni(Object p0);
-
-  /// screens/calendar_screen.dart
-  ///
-  /// In it, this message translates to:
-  /// **'Il calendario finisce {p0} ({p1}). Vuoi allungarlo?'**
-  String calendarioFinisceVuoiAllungarlo(Object p0, Object p1);
 
   /// screens/calendar_screen.dart
   ///
@@ -6139,7 +6127,7 @@ abstract class AppLocalizations {
   /// screens/crea_piano_screen.dart
   ///
   /// In it, this message translates to:
-  /// **'L\'ultima corsa o uscita in bici della settimana dura di più e cresce col tempo. Spenta, durano tutte quanto hai scelto.'**
+  /// **'L\'ultima corsa, camminata o uscita in bici della settimana dura di più e cresce col tempo. Spenta, durano tutte quanto hai scelto.'**
   String get ultimaCorsaOUscita;
 
   /// screens/crea_piano_screen.dart
@@ -13373,12 +13361,6 @@ abstract class AppLocalizations {
   /// brick
   ///
   /// In it, this message translates to:
-  /// **'Togli da questo giorno'**
-  String get brkTogliDalGiorno;
-
-  /// brick
-  ///
-  /// In it, this message translates to:
   /// **'Eliminare \"{p0}\"?'**
   String brkEliminare(Object p0);
 
@@ -13525,6 +13507,378 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Trascina per girare'**
   String get vista3dTrascina;
+
+  /// benvenuto.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Al tuo passo, all\'aperto. Perfetta se parti da zero.'**
+  String get camminareAlTuoPasso;
+
+  /// screens/crea_piano_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Camminate tranquille, una a passo svelto e una più lunga.'**
+  String get camminateTranquilleSvelte;
+
+  /// generatore_endurance.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Camminata a passo comodo'**
+  String get camminataPassoComodo;
+
+  /// generatore_endurance.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Devi riuscire a chiacchierare senza fiatone.'**
+  String get passoComodoChiacchiera;
+
+  /// generatore_endurance.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Camminata a passo svelto'**
+  String get camminataPassoSvelto;
+
+  /// generatore_endurance.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Cammina come se fossi in ritardo: il respiro accelera, ma riesci ancora a parlare.'**
+  String get comeSeFossiInRitardo;
+
+  /// generatore_endurance.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Camminata lunga a passo costante'**
+  String get camminataLungaCostante;
+
+  /// generatore_endurance.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Finale a passo svelto'**
+  String get finalePassoSvelto;
+
+  /// glossario.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Camminata a passo comodo: abitua il corpo a muoversi e fa recuperare.'**
+  String get spiegaPasseggiata;
+
+  /// glossario.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Alterni tratti a passo svelto e tratti comodi: allena il fiato senza correre.'**
+  String get spiegaPassoSvelto;
+
+  /// glossario.dart
+  ///
+  /// In it, this message translates to:
+  /// **'La camminata più lunga della settimana, a passo costante: costruisce la resistenza.'**
+  String get spiegaCamminataLunga;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'es. 110-120 passi/min'**
+  String get es110120Ppm;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Settimane di piano'**
+  String get durataPianoSettimane;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'4 settimane sono circa un mese. Alla fine scegli se continuare da dove sei arrivato o creare un piano nuovo.'**
+  String get durataPianoAiuto;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Il piano dura {p0} settimane, fino a {p1}.'**
+  String pianoDuraFinoA(Object p0, Object p1);
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Prende il posto delle sedute da oggi in poi. Quello che hai già fatto resta.'**
+  String get pianoNuovoSostituisce;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Con \"Mai o quasi mai\" si riparte alternando corsa e camminata.'**
+  String get livelloPianoNuovo;
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Il tuo piano finisce {p0} ({p1}). Puoi continuare da dove sei arrivato, con la stessa gradualità, o crearne uno nuovo.'**
+  String pianoFinisceScegli(Object p0, Object p1);
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Il tuo piano è finito il {p0}. Puoi continuare da dove sei arrivato, con la stessa gradualità, o crearne uno nuovo.'**
+  String pianoFinitoScegli(Object p0);
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Continua: altre {p0} settimane'**
+  String continuaAltreSettimane(Object p0);
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Fatto: il piano continua fino a {p0}.'**
+  String pianoContinuaFinoA(Object p0);
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Piano nuovo'**
+  String get creaPianoNuovo;
+
+  /// screens/crea_piano_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Rispondi di nuovo alle domande: sport, giorni, durata e livello.'**
+  String get pianoNuovoSpiega;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Circuiti'**
+  String get crcTitolo;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Più esercizi uno dopo l\'altro, da ripetere per un certo numero di giri: per HIIT, cardio e corpo libero.'**
+  String get crcSpiegazione;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Crea un circuito'**
+  String get crcCrea;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi circuito'**
+  String get crcAggiungi;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Es. HIIT del mattino'**
+  String get crcEsNome;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Sparisce anche dal calendario. Gli allenamenti già fatti restano nello storico.'**
+  String get crcEliminareTesto;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Giri'**
+  String get crcGiri;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Recupero tra gli esercizi'**
+  String get crcTraEsercizi;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Recupero tra i giri'**
+  String get crcTraGiri;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi gli esercizi da fare in ogni giro.'**
+  String get crcVuoto;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Stesso tempo per tutti'**
+  String get crcTempiPronti;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Secondi di lavoro e di recupero. Per le ripetizioni tocca un esercizio.'**
+  String get crcTempiProntiSpiega;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Dopo il circuito'**
+  String get crcFine;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} giri'**
+  String crcQuantiGiri(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'circa {p0} min'**
+  String crcCirca(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} s tra i giri'**
+  String crcRecuperoGiri(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Giro {p0} di {p1}'**
+  String crcGiro(Object p0, Object p1);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Poi giro {p0} di {p1}'**
+  String crcPoiGiro(Object p0, Object p1);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}: meno'**
+  String crcMeno(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}: più'**
+  String crcPiu(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'1 giro'**
+  String get crcUnGiro;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Minuto {p0} di {p1}'**
+  String crcMinuto(Object p0, Object p1);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Giro fatto'**
+  String get crcGiroFatto;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'giri fatti'**
+  String get crcGiriFatti;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Togli un giro'**
+  String get crcTogliGiro;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'A giri'**
+  String get crcAGiri;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Un numero fisso di giri, con i recuperi.'**
+  String get crcAGiriSpiega;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Più giri possibili nel tempo che scegli: a ogni giro tocchi \"Giro fatto\".'**
+  String get crcAmrapSpiega;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Un esercizio all\'inizio di ogni minuto: quando hai finito, riposi fino al minuto dopo.'**
+  String get crcEmomSpiega;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Minuti'**
+  String get crcMinuti;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Recupero alla fine'**
+  String get crcAllaFine;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Circuito \"{p0}\": modo, giri, minuti o esercizi non validi.'**
+  String crcAgNonValido(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Circuito \"{p0}\": la data non è valida.'**
+  String crcAgDataNonValida(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'circuiti: {p0}'**
+  String crcAgParte(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Tra i circuiti salvati'**
+  String get crcAgTraSalvati;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Prende il posto del circuito salvato con lo stesso nome.'**
+  String get crcAgSostituisce;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Circuiti salvati: {p0}. Nel calendario: {p1}.'**
+  String crcAgFatto(Object p0, Object p1);
+
+  /// schede_proposte.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Sostituire {p0}?'**
+  String sostituireSalvati(Object p0);
+
+  /// schede_proposte.dart
+  ///
+  /// In it, this message translates to:
+  /// **'La versione salvata viene sostituita da quella dell\'assistente, anche nei giorni in cui è già in calendario.'**
+  String get sostituireSalvatiTesto;
 }
 
 class _AppLocalizationsDelegate

@@ -16,7 +16,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # https://developer.apple.com/library/archive/documentation/General/Reference/InfoPlistKeyReference/Articles/CoreFoundationKeys.html
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
-version: 1.6.1+43
+version: 1.7.0+44
 
 environment:
   sdk: ^3.13.5
@@ -55,6 +55,8 @@ dependencies:
   workmanager: ^0.10.10
   # Solo per la vista 3D degli esercizi: apre una pagina dentro l'app.
   webview_flutter: ^4.14.1
+  # I video degli esercizi (lib/video_avatar.dart), dentro l'app.
+  video_player: ^2.14.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -66,6 +68,7 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   webview_flutter_platform_interface: ^2.15.1
+  video_player_platform_interface: ^6.9.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -84,7 +87,7 @@ flutter:
     - assets/esercizi.json
     # Animazioni WebP degli esercizi (vedi lib/animazioni_esercizi.dart).
     - assets/exercises/animated/
-    # Animazioni del kit dell'avatar (strumenti/avatar) e la loro vista 3D,
+    # Video del kit dell'avatar (strumenti/avatar) e la loro vista 3D,
     # tutta dentro l'app (lib/animazione_avatar.dart).
     - assets/avatar/
     - assets/avatar/3d/

@@ -6,6 +6,7 @@ import 'package:flutter/material.dart';
 import '../avviso.dart';
 import '../adattamento.dart';
 import '../app_state.dart';
+import '../circuito.dart';
 import '../arrampicata.dart';
 import '../attivita.dart';
 import '../dati_live.dart';
@@ -340,6 +341,30 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
           faseCorrente = s.fase;
           if (s.fase.isNotEmpty) children.add(_TitoloFase(mostra(s.fase)));
         }
+        // Giri e recuperi del circuito una volta sola, sopra i suoi esercizi.
+        if (s.circuito > 0 && (k == 0 || steps[k - 1].circuito != s.circuito)) {
+          children.add(
+            _TitoloFase(
+              [
+                l10n.circuito,
+                formulaCircuito(
+                  s.modoCircuito,
+                  giri: int.tryParse(s.serie) ?? 1,
+                  minuti: s.minutiCircuito,
+                  esercizi: steps
+                      .skip(k)
+                      .takeWhile((x) => x.circuito == s.circuito)
+                      .length,
+                ),
+                if (s.recuperoS.isNotEmpty) l10n.recuperoS(s.recuperoS),
+                if (s.recuperoGiriS > 0 && s.modoCircuito == ModoCircuito.giri)
+                  l10n.crcRecuperoGiri(s.recuperoGiriS),
+              ].join(' · '),
+            ),
+          );
+        } else if (s.circuito == 0 && k > 0 && steps[k - 1].circuito > 0) {
+          children.add(_TitoloFase(l10n.crcFine));
+        }
         final esercizio = perId[s.esercizio];
         final scelto = selezionato == s.ordine;
         final testo = Column(
@@ -623,9 +648,11 @@ class _SenzaEsercizi extends StatelessWidget {
               daCreare
                   ? (forza
                         ? l10n.faiPreparareAllApp
-                        : l10n.faiPreparareAllApp2(sport.toLowerCase()))
+                        : l10n.faiPreparareAllApp2(mostra(sport).toLowerCase()))
                   : l10n.muovitiRitmoFacileDevi(
-                      durataMin > 0 ? '$durataMin minuti' : l10n.tempoHai,
+                      durataMin > 0
+                          ? l10n.quantiMinuti(durataMin)
+                          : l10n.tempoHai,
                     ),
             ),
             if (daCreare) ...[
@@ -638,7 +665,7 @@ class _SenzaEsercizi extends StatelessWidget {
                   ),
                 ),
                 icon: const Icon(Icons.auto_awesome_rounded),
-                label: Text(l10n.preparaSedute2(sport.toLowerCase())),
+                label: Text(l10n.preparaSedute2(mostra(sport).toLowerCase())),
               ),
             ],
           ],

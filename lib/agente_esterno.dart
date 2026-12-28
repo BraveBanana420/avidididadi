@@ -29,7 +29,7 @@ String nuovoCodiceAgente([Random? r]) {
   return 'AVD-${List.generate(6, (_) => _lettere[g.nextInt(_lettere.length)]).join()}';
 }
 
-const _sport = {'Corsa', 'Nuoto', 'Bici', 'Forza', 'Mobilità'};
+const _sport = {'Corsa', 'Camminata', 'Nuoto', 'Bici', 'Forza', 'Mobilità'};
 
 String _formato(String codice) =>
     '''Quando vuoi cambiare il piano, metti IN FONDO alla risposta un blocco di codice con dentro solo questo (JSON valido), che io copio nell'app:
@@ -37,7 +37,7 @@ ${formatoProposte('<avidididadi codice="$codice">', '</avidididadi>')}
 Usa sempre esattamente il codice $codice. Se non serve cambiare il piano, non aggiungere il blocco.''';
 
 String get _ruolo =>
-    '''Da adesso sei il mio allenatore personale. Io seguo gli allenamenti nell'app Avidididadi (corsa, nuoto, bici, forza, mobilità); tu mi aiuti a capire come vanno e prepari o cambi il piano.
+    '''Da adesso sei il mio allenatore personale. Io seguo gli allenamenti nell'app Avidididadi (corsa, camminata, nuoto, bici, forza, mobilità); tu mi aiuti a capire come vanno e prepari o cambi il piano.
 Rispondi in $linguaRisposta, in modo breve e concreto, basandoti sui miei dati più recenti. Non fare diagnosi mediche: se segnalo un dolore che continua, consigliami di fermarmi e sentire un medico.''';
 
 /// Primo messaggio: il ruolo, i dati e il formato delle risposte (una volta

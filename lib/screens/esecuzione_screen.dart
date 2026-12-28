@@ -54,6 +54,7 @@ import 'vista_bici.dart';
 import 'opzioni_allenamento_screen.dart';
 import '../l10n/lingua.dart';
 import '../brick.dart';
+import '../circuito.dart';
 import '../l10n/vocabolario.dart';
 
 const _canale = MethodChannel('avidididadi/avvio');
@@ -193,7 +194,6 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
   static const _preparazione = 5; // secondi prima del primo esercizio
 
   late final List<Blocco> blocchi = blocchiDa(widget.passi);
-  late final int nPassi = blocchi.isEmpty ? 0 : blocchi.last.passo + 1;
   final totale = Stopwatch();
   final blocco = Stopwatch();
 
@@ -292,7 +292,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
   /// Quando è partito davvero (dopo "Preparati").
   DateTime? _partenza;
   late bool registra =
-      widget.libera ||
+      _fuoriPiano ||
       widget.tappa != null ||
       !widget.state.sessioni.any(
         (s) =>
@@ -1053,10 +1053,40 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
   bool _daRegistrare(int k) {
     final x = blocchi[k];
     return x.tipo == TipoBlocco.lavoro &&
-        !x.aTempo &&
+        (!x.aTempo || x.emom) &&
         stessoSport(widget.sport, 'Forza') &&
         ripetizioniPreviste(x.ripetizioni) != null;
   }
+
+  /// AMRAP: i giri completi stanno al posto delle ripetizioni in [fatte], così
+  /// si ritrovano anche riprendendo una seduta interrotta.
+  int get _giriAmrap => fatte[i]?.$1 ?? 0;
+
+  void _contaGiro(int quanti) {
+    setState(() => fatte[i] = ((_giriAmrap + quanti).clamp(0, 999), 0));
+    _salvaInCorso();
+  }
+
+  /// Le serie segnate nel blocco [k].
+  List<SerieFatta> _serieDi(int k, DateTime data) {
+    final f = fatte[k];
+    final x = blocchi[k];
+    if (f == null) return const [];
+    if (x.amrap.isNotEmpty) return serieAmrap(x, f.$1, data);
+    return [
+      SerieFatta(
+        data: data,
+        esercizio: x.esercizio,
+        nome: x.titolo,
+        serie: x.serie,
+        ripetizioni: f.$1,
+        kg: f.$2,
+      ),
+    ];
+  }
+
+  /// Un circuito dal "+" non è la seduta del piano: si aggiunge al resto.
+  bool get _fuoriPiano => widget.libera || idCircuitoDi(widget.passi) != null;
 
   String _chiave(Blocco x) => x.esercizio.isEmpty ? x.titolo : x.esercizio;
 
@@ -1077,7 +1107,8 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
     // La serie prima dello stesso esercizio, in questa seduta.
     (int, double)? precedente;
     for (var j = k - 1; j >= 0; j--) {
-      if (blocchi[j].passo != x.passo) break;
+      // Nei circuiti in mezzo ci sono gli altri esercizi del giro.
+      if (blocchi[j].passo != x.passo) continue;
       if (blocchi[j].tipo != TipoBlocco.lavoro) continue;
       precedente = fatte[j] ?? _valori[j];
       break;
@@ -1534,7 +1565,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
     if (widget.tappa case final t?) {
       return idTappa(inizio, widget.sport, t.numero);
     }
-    return widget.libera
+    return _fuoriPiano
         ? idLibera(inizio, widget.sport)
         : 'app-${isoData(soloData(inizio))}-${widget.sport.toLowerCase()}';
   }
@@ -1596,16 +1627,11 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
       );
     }
     await widget.state.salvaSerie(oggi, [
-      for (final e in fatte.entries)
-        SerieFatta(
-          data: oggi,
-          esercizio: blocchi[e.key].esercizio,
-          nome: blocchi[e.key].titolo,
-          serie: blocchi[e.key].serie,
-          ripetizioni: e.value.$1,
-          kg: e.value.$2,
-        ),
+      for (final k in fatte.keys) ..._serieDi(k, oggi),
     ]);
+    if (idCircuitoDi(widget.passi) case final id?) {
+      await widget.state.segnaCircuitoFatto(id, oggi);
+    }
     if (registra) {
       final fatta = _sessioneFatta();
       final id = fatta.id;
@@ -1756,6 +1782,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
     required Esercizio? esercizioPoi,
     required bool aTempo,
   }) {
+    final inAmrap = !preparati && b.amrap.isNotEmpty;
     final t = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     // Sugli schermi stretti (360 punti) le icone in alto si stringono un
@@ -1887,21 +1914,24 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                           // Un segmento per esercizio: pieni quelli fatti, mezzo quello in corso.
                           Row(
                             children: [
-                              for (var k = 0; k < nPassi; k++) ...[
+                              for (final (k, stato) in statoPassi(
+                                blocchi,
+                                preparati ? -1 : i,
+                              ).indexed) ...[
                                 if (k > 0) const SizedBox(width: 4),
                                 Expanded(
                                   child: Container(
                                     height: 6,
                                     decoration: BoxDecoration(
                                       borderRadius: BorderRadius.circular(6),
-                                      color: !preparati && k < b.passo
+                                      color: stato == StatoPasso.fatto
                                           ? null
-                                          : !preparati && k == b.passo
+                                          : stato == StatoPasso.iniziato
                                           ? scheme.primary.withValues(
                                               alpha: 0.5,
                                             )
                                           : scheme.surfaceContainerHigh,
-                                      gradient: !preparati && k < b.passo
+                                      gradient: stato == StatoPasso.fatto
                                           ? LinearGradient(
                                               colors: Pulse.di(context).anello,
                                             )
@@ -2004,7 +2034,8 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                                             mostra(b.titolo),
                                             style: t.titleSmall,
                                           ),
-                                          if (dettaglioBreve(b).isNotEmpty)
+                                          if (b.amrap.isEmpty &&
+                                              dettaglioBreve(b).isNotEmpty)
                                             Text(
                                               dettaglioBreve(b),
                                               style: t.bodySmall,
@@ -2053,6 +2084,16 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                               ],
                             ),
                           ),
+                          if (b.amrap.isNotEmpty) ...[
+                            const SizedBox(height: 8),
+                            _GiroAmrap(
+                              blocco: b,
+                              giri: _giriAmrap,
+                              togli: _giriAmrap > 0
+                                  ? () => _contaGiro(-1)
+                                  : null,
+                            ),
+                          ],
                           if (_daRegistrare(i)) ...[
                             const SizedBox(height: 16),
                             RegistroSerie(
@@ -2179,15 +2220,25 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
               Expanded(
                 child: PulsantePrincipale(
                   altezza: 64,
-                  onPressed: pausa ? null : _avanti,
-                  icona: preparati
+                  // AMRAP: il tasto grande conta i giri; si passa avanti
+                  // allo scadere del tempo o con il tasto piccolo.
+                  onPressed: pausa
+                      ? null
+                      : inAmrap
+                      ? () => _contaGiro(1)
+                      : _avanti,
+                  icona: inAmrap
+                      ? Icons.check_rounded
+                      : preparati
                       ? Icons.play_arrow_rounded
                       : recupero
                       ? Icons.fast_forward_rounded
                       : b.aTempo
                       ? Icons.skip_next_rounded
                       : Icons.check_rounded,
-                  testo: _aspettaIlVia
+                  testo: inAmrap
+                      ? l10n.crcGiroFatto
+                      : _aspettaIlVia
                       ? l10n.inizia2
                       : preparati
                       ? l10n.iniziaSubito
@@ -2243,7 +2294,8 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
             style: Theme.of(context).textTheme.bodySmall,
           ),
         ),
-        if (!preparati && i < blocchi.length - 1)
+        if (!preparati &&
+            (i < blocchi.length - 1 || blocchi[i].amrap.isNotEmpty))
           TextButton.icon(
             onPressed: _cambiaSport,
             icon: const Icon(Icons.swap_horiz_rounded),
@@ -2274,7 +2326,10 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
               TestoUnaRiga(
                 widget.libera || !contaEsercizi(widget.sport)
                     ? mostra(widget.nome)
-                    : l10n.esercizi2(mostra(widget.nome), nPassi),
+                    : l10n.esercizi2(
+                        mostra(widget.nome),
+                        blocchi.last.ultimoPasso + 1,
+                      ),
                 style: t.bodySmall,
                 textAlign: TextAlign.center,
               ),
@@ -2602,24 +2657,17 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
     // Tempo per esercizio: somma dei blocchi di lavoro di ogni passo.
     final perPasso = <int, (String, Duration)>{};
     final seriePasso = <int, List<SerieFatta>>{};
+    final giriAmrap = <int, int>{};
+    final esercizi = <int>{};
     for (var k = 0; k < blocchi.length; k++) {
       final x = blocchi[k];
       if (x.tipo != TipoBlocco.lavoro || tempi[k] == null) continue;
       final prima = perPasso[x.passo]?.$2 ?? Duration.zero;
       perPasso[x.passo] = (x.titolo, prima + tempi[k]!);
-      final f = fatte[k];
-      if (f != null) {
-        (seriePasso[x.passo] ??= []).add(
-          SerieFatta(
-            data: DateTime.now(),
-            esercizio: x.esercizio,
-            nome: x.titolo,
-            serie: x.serie,
-            ripetizioni: f.$1,
-            kg: f.$2,
-          ),
-        );
-      }
+      final s = _serieDi(k, DateTime.now());
+      if (s.isNotEmpty) (seriePasso[x.passo] ??= []).addAll(s);
+      if (x.amrap.isNotEmpty) giriAmrap[x.passo] = fatte[k]?.$1 ?? 0;
+      esercizi.addAll([for (var p = x.passo; p <= x.ultimoPasso; p++) p]);
     }
     return ListView(
       padding: const EdgeInsets.all(20),
@@ -2647,7 +2695,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
         Text(
           widget.libera
               ? fmtTimer(_tempoTotale)
-              : '${fmtTimer(_tempoTotale)} · ${quantiEsercizi(perPasso.length)}',
+              : '${fmtTimer(_tempoTotale)} · ${quantiEsercizi(esercizi.length)}',
           style: t.titleLarge,
           textAlign: TextAlign.center,
         ),
@@ -2760,7 +2808,9 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                   in perPasso.entries.map((x) => (x.key, x.value)).indexed)
                 RigaPulse(
                   titolo: e.$1,
-                  sottotitolo: seriePasso[passo] == null
+                  sottotitolo: giriAmrap[passo] != null
+                      ? quantiGiri(giriAmrap[passo]!)
+                      : seriePasso[passo] == null
                       ? null
                       : fmtSerie(seriePasso[passo]!),
                   linea: k < perPasso.length - 1,
@@ -3519,6 +3569,50 @@ class _AnteprimaEsercizio extends StatelessWidget {
             ),
           ),
         ),
+      ),
+    );
+  }
+}
+
+/// AMRAP: gli esercizi del giro e quanti giri si sono finiti.
+class _GiroAmrap extends StatelessWidget {
+  final Blocco blocco;
+  final int giri;
+  final VoidCallback? togli;
+  const _GiroAmrap({
+    required this.blocco,
+    required this.giri,
+    required this.togli,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return SuperficiePulse(
+      child: Row(
+        children: [
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                for (final riga in blocco.dettaglio.split(' · '))
+                  Text(riga, style: t.titleSmall),
+              ],
+            ),
+          ),
+          const SizedBox(width: 12),
+          Column(
+            children: [
+              Text('$giri', style: t.displaySmall?.cifreFisse),
+              Text(l10n.crcGiriFatti, style: t.bodySmall),
+            ],
+          ),
+          IconButton(
+            tooltip: l10n.crcTogliGiro,
+            onPressed: togli,
+            icon: const Icon(Icons.undo_rounded),
+          ),
+        ],
       ),
     );
   }

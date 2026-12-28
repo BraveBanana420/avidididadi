@@ -34,6 +34,9 @@ tracciamento. L'app è in italiano, inglese e greco.
   voce; GPS per corsa, camminata e bici (anche a schermo spento); percorsi da
   seguire con le indicazioni a voce. La voce può parlare una lingua diversa
   da quella dell'app (italiano, inglese o greco).
+- **Circuiti**: più esercizi di fila da ripetere a giri (HIIT, cardio, corpo
+  libero), a tempo o a ripetizioni, con recuperi tra gli esercizi e tra i giri;
+  da soli, dentro una scheda o in un brick.
 - **Brick**: più sport di fila in un allenamento solo (es. rullo smart e poi
   corsa), con un tocco per cambiare e il tempo di ogni cambio (T1, T2…).
 - **Rullo smart** (FTMS, es. Tacx Flux S): modalità ERG con i watt di ogni
@@ -181,9 +184,6 @@ Segnalazioni, idee e pull request sono benvenute: leggi
 [CONTRIBUTING.md](CONTRIBUTING.md) e il
 [Codice di condotta](CODE_OF_CONDUCT.md). Problemi di sicurezza: vedi
 [SECURITY.md](SECURITY.md).
-
-Anche senza programmare puoi aiutare con le
-[animazioni degli esercizi](docs/animazioni/README.it.md).
 
 ## Sostieni il progetto
 

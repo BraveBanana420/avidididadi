@@ -1564,9 +1564,14 @@
   "@corsaLeggeraAlternataCamminata": {
     "description": "generatore_endurance.dart"
   },
-  "dopo2MinutiCorsa": "Dopo 2 minuti di corsa cammina 1 minuto. Se ti manca il fiato, cammina di più: va benissimo, è così che si comincia.",
-  "@dopo2MinutiCorsa": {
-    "description": "generatore_endurance.dart"
+  "dopoMinutiCorsa": "Dopo {p0} minuti di corsa cammina 1 minuto. Se ti manca il fiato, cammina di più: va benissimo, è così che si comincia.",
+  "@dopoMinutiCorsa": {
+    "description": "generatore_endurance.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
   },
   "lungoMin": "Lungo · {p0} min",
   "@lungoMin": {
@@ -4947,32 +4952,11 @@
   "@calendarioVuotoAllungaloSapere": {
     "description": "screens/calendar_screen.dart"
   },
-  "calendarioFinitoAllungaloProssimi": "Il calendario è finito il {p0}. Allungalo per i prossimi mesi.",
-  "@calendarioFinitoAllungaloProssimi": {
-    "description": "screens/calendar_screen.dart",
-    "placeholders": {
-      "p0": {
-        "type": "Object"
-      }
-    }
-  },
   "traGiorni": "tra {p0} giorni",
   "@traGiorni": {
     "description": "screens/calendar_screen.dart",
     "placeholders": {
       "p0": {
-        "type": "Object"
-      }
-    }
-  },
-  "calendarioFinisceVuoiAllungarlo": "Il calendario finisce {p0} ({p1}). Vuoi allungarlo?",
-  "@calendarioFinisceVuoiAllungarlo": {
-    "description": "screens/calendar_screen.dart",
-    "placeholders": {
-      "p0": {
-        "type": "Object"
-      },
-      "p1": {
         "type": "Object"
       }
     }
@@ -5391,7 +5375,7 @@
   "@sedutaLunga": {
     "description": "screens/crea_piano_screen.dart"
   },
-  "ultimaCorsaOUscita": "L'ultima corsa o uscita in bici della settimana dura di più e cresce col tempo. Spenta, durano tutte quanto hai scelto.",
+  "ultimaCorsaOUscita": "L'ultima corsa, camminata o uscita in bici della settimana dura di più e cresce col tempo. Spenta, durano tutte quanto hai scelto.",
   "@ultimaCorsaOUscita": {
     "description": "screens/crea_piano_screen.dart"
   },
@@ -11861,10 +11845,6 @@
       }
     }
   },
-  "brkTogliDalGiorno": "Togli da questo giorno",
-  "@brkTogliDalGiorno": {
-    "description": "brick"
-  },
   "brkEliminare": "Eliminare \"{p0}\"?",
   "@brkEliminare": {
     "description": "brick",
@@ -12041,5 +12021,361 @@
   "vista3dTrascina": "Trascina per girare",
   "@vista3dTrascina": {
     "description": "animazione_avatar.dart"
+  },
+  "camminareAlTuoPasso": "Al tuo passo, all'aperto. Perfetta se parti da zero.",
+  "@camminareAlTuoPasso": {
+    "description": "benvenuto.dart"
+  },
+  "camminateTranquilleSvelte": "Camminate tranquille, una a passo svelto e una più lunga.",
+  "@camminateTranquilleSvelte": {
+    "description": "screens/crea_piano_screen.dart"
+  },
+  "camminataPassoComodo": "Camminata a passo comodo",
+  "@camminataPassoComodo": {
+    "description": "generatore_endurance.dart"
+  },
+  "passoComodoChiacchiera": "Devi riuscire a chiacchierare senza fiatone.",
+  "@passoComodoChiacchiera": {
+    "description": "generatore_endurance.dart"
+  },
+  "camminataPassoSvelto": "Camminata a passo svelto",
+  "@camminataPassoSvelto": {
+    "description": "generatore_endurance.dart"
+  },
+  "comeSeFossiInRitardo": "Cammina come se fossi in ritardo: il respiro accelera, ma riesci ancora a parlare.",
+  "@comeSeFossiInRitardo": {
+    "description": "generatore_endurance.dart"
+  },
+  "camminataLungaCostante": "Camminata lunga a passo costante",
+  "@camminataLungaCostante": {
+    "description": "generatore_endurance.dart"
+  },
+  "finalePassoSvelto": "Finale a passo svelto",
+  "@finalePassoSvelto": {
+    "description": "generatore_endurance.dart"
+  },
+  "spiegaPasseggiata": "Camminata a passo comodo: abitua il corpo a muoversi e fa recuperare.",
+  "@spiegaPasseggiata": {
+    "description": "glossario.dart"
+  },
+  "spiegaPassoSvelto": "Alterni tratti a passo svelto e tratti comodi: allena il fiato senza correre.",
+  "@spiegaPassoSvelto": {
+    "description": "glossario.dart"
+  },
+  "spiegaCamminataLunga": "La camminata più lunga della settimana, a passo costante: costruisce la resistenza.",
+  "@spiegaCamminataLunga": {
+    "description": "glossario.dart"
+  },
+  "es110120Ppm": "es. 110-120 passi/min",
+  "@es110120Ppm": {
+    "description": "screens/schede_screen.dart"
+  },
+  "durataPianoSettimane": "Settimane di piano",
+  "@durataPianoSettimane": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "durataPianoAiuto": "4 settimane sono circa un mese. Alla fine scegli se continuare da dove sei arrivato o creare un piano nuovo.",
+  "@durataPianoAiuto": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "pianoDuraFinoA": "Il piano dura {p0} settimane, fino a {p1}.",
+  "@pianoDuraFinoA": {
+    "description": "screens/benvenuto_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "pianoNuovoSostituisce": "Prende il posto delle sedute da oggi in poi. Quello che hai già fatto resta.",
+  "@pianoNuovoSostituisce": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "livelloPianoNuovo": "Con \"Mai o quasi mai\" si riparte alternando corsa e camminata.",
+  "@livelloPianoNuovo": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "pianoFinisceScegli": "Il tuo piano finisce {p0} ({p1}). Puoi continuare da dove sei arrivato, con la stessa gradualità, o crearne uno nuovo.",
+  "@pianoFinisceScegli": {
+    "description": "screens/calendar_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "pianoFinitoScegli": "Il tuo piano è finito il {p0}. Puoi continuare da dove sei arrivato, con la stessa gradualità, o crearne uno nuovo.",
+  "@pianoFinitoScegli": {
+    "description": "screens/calendar_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "continuaAltreSettimane": "Continua: altre {p0} settimane",
+  "@continuaAltreSettimane": {
+    "description": "screens/calendar_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "pianoContinuaFinoA": "Fatto: il piano continua fino a {p0}.",
+  "@pianoContinuaFinoA": {
+    "description": "screens/calendar_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "creaPianoNuovo": "Piano nuovo",
+  "@creaPianoNuovo": {
+    "description": "screens/calendar_screen.dart"
+  },
+  "pianoNuovoSpiega": "Rispondi di nuovo alle domande: sport, giorni, durata e livello.",
+  "@pianoNuovoSpiega": {
+    "description": "screens/crea_piano_screen.dart"
+  },
+  "crcTitolo": "Circuiti",
+  "@crcTitolo": {
+    "description": "circuito"
+  },
+  "crcSpiegazione": "Più esercizi uno dopo l'altro, da ripetere per un certo numero di giri: per HIIT, cardio e corpo libero.",
+  "@crcSpiegazione": {
+    "description": "circuito"
+  },
+  "crcCrea": "Crea un circuito",
+  "@crcCrea": {
+    "description": "circuito"
+  },
+  "crcAggiungi": "Aggiungi circuito",
+  "@crcAggiungi": {
+    "description": "circuito"
+  },
+  "crcEsNome": "Es. HIIT del mattino",
+  "@crcEsNome": {
+    "description": "circuito"
+  },
+  "crcEliminareTesto": "Sparisce anche dal calendario. Gli allenamenti già fatti restano nello storico.",
+  "@crcEliminareTesto": {
+    "description": "circuito"
+  },
+  "crcGiri": "Giri",
+  "@crcGiri": {
+    "description": "circuito"
+  },
+  "crcTraEsercizi": "Recupero tra gli esercizi",
+  "@crcTraEsercizi": {
+    "description": "circuito"
+  },
+  "crcTraGiri": "Recupero tra i giri",
+  "@crcTraGiri": {
+    "description": "circuito"
+  },
+  "crcVuoto": "Aggiungi gli esercizi da fare in ogni giro.",
+  "@crcVuoto": {
+    "description": "circuito"
+  },
+  "crcTempiPronti": "Stesso tempo per tutti",
+  "@crcTempiPronti": {
+    "description": "circuito"
+  },
+  "crcTempiProntiSpiega": "Secondi di lavoro e di recupero. Per le ripetizioni tocca un esercizio.",
+  "@crcTempiProntiSpiega": {
+    "description": "circuito"
+  },
+  "crcFine": "Dopo il circuito",
+  "@crcFine": {
+    "description": "circuito"
+  },
+  "crcQuantiGiri": "{p0} giri",
+  "@crcQuantiGiri": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcCirca": "circa {p0} min",
+  "@crcCirca": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcRecuperoGiri": "{p0} s tra i giri",
+  "@crcRecuperoGiri": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcGiro": "Giro {p0} di {p1}",
+  "@crcGiro": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcPoiGiro": "Poi giro {p0} di {p1}",
+  "@crcPoiGiro": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcMeno": "{p0}: meno",
+  "@crcMeno": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcPiu": "{p0}: più",
+  "@crcPiu": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcUnGiro": "1 giro",
+  "@crcUnGiro": {
+    "description": "circuito"
+  },
+  "crcMinuto": "Minuto {p0} di {p1}",
+  "@crcMinuto": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcGiroFatto": "Giro fatto",
+  "@crcGiroFatto": {
+    "description": "circuito"
+  },
+  "crcGiriFatti": "giri fatti",
+  "@crcGiriFatti": {
+    "description": "circuito"
+  },
+  "crcTogliGiro": "Togli un giro",
+  "@crcTogliGiro": {
+    "description": "circuito"
+  },
+  "crcAGiri": "A giri",
+  "@crcAGiri": {
+    "description": "circuito"
+  },
+  "crcAGiriSpiega": "Un numero fisso di giri, con i recuperi.",
+  "@crcAGiriSpiega": {
+    "description": "circuito"
+  },
+  "crcAmrapSpiega": "Più giri possibili nel tempo che scegli: a ogni giro tocchi \"Giro fatto\".",
+  "@crcAmrapSpiega": {
+    "description": "circuito"
+  },
+  "crcEmomSpiega": "Un esercizio all'inizio di ogni minuto: quando hai finito, riposi fino al minuto dopo.",
+  "@crcEmomSpiega": {
+    "description": "circuito"
+  },
+  "crcMinuti": "Minuti",
+  "@crcMinuti": {
+    "description": "circuito"
+  },
+  "crcAllaFine": "Recupero alla fine",
+  "@crcAllaFine": {
+    "description": "circuito"
+  },
+  "crcAgNonValido": "Circuito \"{p0}\": modo, giri, minuti o esercizi non validi.",
+  "@crcAgNonValido": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcAgDataNonValida": "Circuito \"{p0}\": la data non è valida.",
+  "@crcAgDataNonValida": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcAgParte": "circuiti: {p0}",
+  "@crcAgParte": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcAgTraSalvati": "Tra i circuiti salvati",
+  "@crcAgTraSalvati": {
+    "description": "circuito"
+  },
+  "crcAgSostituisce": "Prende il posto del circuito salvato con lo stesso nome.",
+  "@crcAgSostituisce": {
+    "description": "circuito"
+  },
+  "crcAgFatto": "Circuiti salvati: {p0}. Nel calendario: {p1}.",
+  "@crcAgFatto": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "sostituireSalvati": "Sostituire {p0}?",
+  "@sostituireSalvati": {
+    "description": "schede_proposte.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "sostituireSalvatiTesto": "La versione salvata viene sostituita da quella dell'assistente, anche nei giorni in cui è già in calendario.",
+  "@sostituireSalvatiTesto": {
+    "description": "schede_proposte.dart"
   }
 }

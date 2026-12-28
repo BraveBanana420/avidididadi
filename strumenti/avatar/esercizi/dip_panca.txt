@@ -13,46 +13,47 @@ pezzo fermo tubo -0.42 0.34 -0.16 -0.42 0 -0.16 0.02
 pezzo fermo tubo 0.42 0.34 -0.16 0.42 0 -0.16 0.02
 pezzo fermo tubo -0.42 0.34 -0.44 -0.42 0 -0.44 0.02
 pezzo fermo tubo 0.42 0.34 -0.44 0.42 0 -0.44 0.02
-mani_mondo 0.22 0.465 -0.19
 palmo 0 -1 0
 gomiti 0.25 0.2 -1
 piedi 0.10 0.10 0.88
 piedi_pitch -26
 piedi_yaw 6
 ginocchia 0 1 0.2
+mani_mondo 0.22 0.445 -0.17
+elastico 0.4
 tempo 0
-bacino 0 0.49 0.1113
+bacino 0.0000 0.4400 0.1113
 bacino_pitch 4
 schiena 0
 testa -4
 scapole 0 0
 respiro 0.3
 tempo 0.7
-bacino 0 0.38 0.0647
+bacino 0.0000 0.3600 0.0647
 bacino_pitch 6
 schiena 1
 testa -7
 scapole 0.012 0
 respiro 0.8
 tempo 1.25
-bacino 0 0.27 0.0349
+bacino 0.0000 0.2500 0.0349
 bacino_pitch 8
 schiena 2
 testa -10
 scapole 0.022 0
 respiro 1
 tempo 1.4
-bacino 0 0.268 0.0345
+bacino 0.0000 0.2480 0.0345
 bacino_pitch 8
 tempo 1.85
-bacino 0 0.385 0.0665
+bacino 0.0000 0.3650 0.0665
 bacino_pitch 6
 schiena 1
 testa -7
 scapole 0.008 0
 respiro 0.4
 tempo 2.3
-bacino 0 0.492 0.1123
+bacino 0.0000 0.4420 0.1123
 bacino_pitch 4
 schiena 0
 testa -4

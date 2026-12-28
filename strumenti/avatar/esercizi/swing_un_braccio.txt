@@ -3,6 +3,7 @@
 muscoli femorali
 muscoli_secondari polpacci glutei lombari spalle
 durata 1.9
+tre_d si
 elastico 1
 morbido 0.06
 pugno 1

@@ -2,6 +2,18 @@
 
 English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points, one line each. Greek: [CHANGELOG.el.md](CHANGELOG.el.md).
 
+## 1.7.0
+
+- Circuits: from the + you repeat several exercises in rounds, for HIIT, cardio and bodyweight, also as AMRAP and EMOM.
+- Circuits: you can save them, add them to the calendar and use them in strength plans and bricks; the assistant can suggest them too.
+- Exercises: turn the figure 360 degrees with your finger in all 154, including those with equipment and machines.
+- Exercises: dozens of animations corrected, with more accurate grips, support points and movements.
+- Plan from scratch: more gradual, from the first running intervals alternated with walking up to continuous running.
+- Plan: choose how long it lasts (4, 8, 12 or 24 weeks) and at the end you can continue from where you got to.
+- Walking: it can now be chosen among the sports of the plan.
+- Assistant: it asks for confirmation before replacing a brick or a circuit with the same name.
+- English and Greek: translated the sport names that were still in Italian.
+
 ## 1.6.1
 
 - Exercises: sharper videos, with realistic lights, shadows and reflections.

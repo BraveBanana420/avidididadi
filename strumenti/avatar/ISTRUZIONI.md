@@ -1,12 +1,12 @@
 # avatar per le animazioni degli esercizi
 
-Figura 3D con i colori dell'avatar di Avidididadi, disegnata in più stili. Ogni esercizio è un file di testo con poche pose chiave: il programma calcola i movimenti intermedi e produce le WebP in loop. Il fondo è sempre chiaro, in qualsiasi tema dell'app. Non servono Blender né servizi a pagamento.
+Figura 3D con i colori dell'avatar di Avidididadi, disegnata in più stili. Ogni esercizio è un file di testo con poche pose chiave: il programma calcola i movimenti intermedi e produce i video MP4 in loop. Il fondo è sempre chiaro, in qualsiasi tema dell'app. Non servono Blender né servizi a pagamento.
 
 ## dove metterlo
-Copia questa cartella in `strumenti/avatar/`. Le WebP finiscono in `webp/` e la vista 3D in `3d/`: da lì vanno copiate negli asset dell'app. `figura` (il programma compilato) e i file `prova_*.png` non vanno nel commit.
+Copia questa cartella in `strumenti/avatar/`. I video finiscono in `video/` (`NOME_stile.mp4` e, fermo, il primo fotogramma `NOME_stile.webp`) e la vista 3D in `3d/`: da lì vanno copiate negli asset dell'app. `figura` (il programma compilato) e i file `prova_*.png` non vanno nel commit.
 
 ## cosa serve
-Linux, macOS o WSL con `gcc`, Python 3, Pillow e numpy (`pip install pillow numpy`), e Chromium o Chrome: i video li disegna il visore 3D (`3d/avatar3d.js`) aperto di nascosto nel browser. Se non lo trova, metti il percorso nella variabile `CHROMIUM`. Senza scheda grafica servono circa 2 secondi a fotogramma per processore; con una scheda grafica prova `CHROMIUM_OPZIONI=--use-angle=default`.
+Linux, macOS o WSL con `gcc`, Python 3, Pillow e numpy (`pip install pillow numpy`), `ffmpeg` con libx264, e Chromium o Chrome: i video li disegna il visore 3D (`3d/avatar3d.js`) aperto di nascosto nel browser. Se non lo trova, metti il percorso nella variabile `CHROMIUM`. Senza scheda grafica servono circa 2 secondi a fotogramma per processore; con una scheda grafica prova `CHROMIUM_OPZIONI=--use-angle=default`.
 
     python3 genera.py                  # tutti gli esercizi
     python3 genera.py squat            # solo uno
@@ -14,16 +14,16 @@ Linux, macOS o WSL con `gcc`, Python 3, Pillow e numpy (`pip install pillow nump
     python3 genera.py --prova squat    # foglio PNG con 8 fotogrammi, veloce
     python3 genera.py --verifica       # controlla le collisioni di tutti gli esercizi
 
-Formato: 1440x720 (2:1, quattro campioni per punto), 25 fotogrammi al secondo. Dimensioni e qualità si cambiano in cima a `genera.py`.
+Formato: 1440x720 (2:1, quattro campioni per punto), 25 fotogrammi al secondo, H.264 senza audio (lo legge ogni Android e pesa circa un terzo della WebP animata). Dimensioni e qualità si cambiano in cima a `genera.py`.
 
 ## metodo per un esercizio nuovo (per Claude Code)
 1. Copia in `esercizi/` il file più simile e cambia nome.
 2. Scrivi solo le pose chiave: inizio, punto più basso o più alto, ritorno. L'ultima posa deve portare di nuovo alla prima, così il loop non scatta.
 3. Lancia `--prova` e **guarda il PNG**. Controlla: piedi e mani fermi quando sono appoggiati, niente arti che attraversano il corpo, ginocchia e gomiti piegati dal lato giusto, figura tutta dentro l'inquadratura.
 4. Lancia `--verifica`: segnala attrezzo, mani o braccia dentro il corpo, piedi fuori posto e scatti, con il secondo in cui succede.
-5. Correggi e ripeti. Genera le WebP solo quando il foglio è a posto e la verifica non segnala nulla.
+5. Correggi e ripeti. Genera il video solo quando il foglio è a posto e la verifica non segnala nulla.
 6. Non cambiare `figura.c` per sistemare un singolo esercizio: quasi sempre basta il file di testo. Se lo modifichi, rigenera e ricontrolla tutti gli esercizi.
-7. Mostra le WebP al proprietario del progetto prima di sostituire quelle dell'app.
+7. Mostra i video al proprietario del progetto prima di sostituire quelle dell'app.
 
 ## il file di un esercizio
 Unità: metri e gradi. `x` = destra della figura, `y` = alto, `z` = davanti. Il pavimento è `y 0`. Un valore resta valido finché una posa successiva non lo cambia. Le righe che iniziano con `#` sono commenti.
@@ -51,7 +51,7 @@ Impostazioni generali, prima della prima posa:
 - `piede_gamba si` (o `_dx`, `_sx`): il piede segue lo stinco ad angolo retto invece degli assi del mondo; serve a gamba accavallata
 - legame `tra_mani`: attrezzo tenuto ai due lati (disco), x = linea tra le mani, z = davanti al busto: resta sempre in tutte e due le mani
 - legame `presa` + `passaggio p x z`: attrezzo che passa di mano (0 = destra, 1 = sinistra); x e z inclinano il peso che pende. Durante il passaggio le due mani devono stare vicine
-- `tre_d si`: prepara la vista 3D anche se ci sono dei `pezzo`, quando l'attrezzo è solo un appoggio (sedia, muro)
+- `tre_d si`: prepara la vista 3D anche se ci sono dei `pezzo` o un `attrezzo`; va messo sempre, perché nell'app si girano tutti gli esercizi
 - Al massimo 160 pose e 96 pezzi per esercizio
 - Mani su un muro: `mani_mondo` con `palmo 0 0 1` appoggia il palmo e gira le dita in su
 
@@ -143,9 +143,9 @@ Per misurare: `TRACCIA=1 ./figura esercizi/NOME.txt verifica` stampa a ogni foto
 
 ## Vista 3D da girare col dito
 
-Solo per gli esercizi a corpo libero: con attrezzi e macchine (`pezzo`, `attrezzo`) `genera.py` non prepara il 3D, perche' la posizione e' obbligata. La freccia circolare sull'animazione apre la stessa figura in 3D vero (WebGL2, nessuna libreria): l'esercizio continua, il dito la gira, e resta ferma dove la lasci. Orizzontale = giro completo, verticale = altezza della camera.
+Per tutti gli esercizi. Con attrezzi e macchine (`pezzo`, `attrezzo`) `genera.py` prepara il 3D solo se nel file c'e' `tre_d si`: l'app lo vuole per ogni esercizio, quindi va sempre messo. La freccia circolare sull'animazione apre la stessa figura in 3D vero (WebGL2, nessuna libreria): l'esercizio continua, il dito la gira, e resta ferma dove la lasci. Orizzontale = giro completo, verticale = altezza della camera. Un muro (scatola alta almeno 1,5 m, larga 0,8 m e sottile) sfuma da solo quando finisce davanti al corpo, e torna quando non lo copre piu'; nei video resta sempre.
 
-`genera.py` prepara tutto insieme alle WebP. In `3d/`:
+`genera.py` prepara tutto insieme ai video. In `3d/`:
 - `avatar3d.js` il visore, `avatar3d.html` la pagina per la WebView dell'app
 - `dati/NOME.js` movimento e forma dell'esercizio (circa 250 KB), uguale per tutti gli stili
 - `pelle/STILE.js` colori (circa 40 KB): `manichino`, `anatomico`, e `NOME_muscoli` per la mappa dei muscoli di ogni esercizio
@@ -153,7 +153,7 @@ Solo per gli esercizi a corpo libero: con attrezzi e macchine (`pezzo`, `attrezz
 I dati sono `.js` e non `.json` apposta: una WebView che apre file locali blocca `fetch`, ma carica gli script. Non convertirli.
 
 Nell'app Flutter:
-1. Le WebP restano l'immagine normale (elenchi, widget Home, inquadratura fissa). Il 3D si crea **solo al tocco della freccia** e si distrugge quando si chiude.
+1. I video restano l'immagine normale (elenchi, widget Home, inquadratura fissa). Il 3D si crea **solo al tocco della freccia** e si distrugge quando si chiude.
 2. Dipendenza: `webview_flutter`. In `pubspec.yaml` vanno elencate tutte e tre le cartelle: `assets/avatar/3d/`, `assets/avatar/3d/dati/`, `assets/avatar/3d/pelle/`.
 3. Traccia, da adattare e provare su un telefono vero:
 
@@ -161,18 +161,18 @@ Nell'app Flutter:
          ..setJavaScriptMode(JavaScriptMode.unrestricted)
          ..setBackgroundColor(const Color(0xFFDBDCDF))
          ..addJavaScriptChannel('Avatar', onMessageReceived: (m) {
-           if (m.message == 'pronto') setState(() => pronto = true);   // ora copri la WebP
-           if (m.message.startsWith('errore')) chiudi();               // resta la WebP
+           if (m.message == 'pronto') setState(() => pronto = true);   // ora copri il video
+           if (m.message.startsWith('errore')) chiudi();               // resta il video
          })
          ..loadFlutterAsset('assets/avatar/3d/avatar3d.html');
        // a pagina caricata (NavigationDelegate.onPageFinished):
        c.runJavaScript("apri('squat','manichino')");
 
 4. Dentro una pagina che scorre, passa a `WebViewWidget` `gestureRecognizers: {Factory(() => EagerGestureRecognizer())}`, altrimenti lo scorrimento ruba il trascinamento.
-5. Tieni la WebP sotto finche' non arriva `pronto`. Se arriva `errore` (WebGL2 assente, telefoni molto vecchi) resta la WebP e la freccia si nasconde.
+5. Tieni il video sotto finche' non arriva `pronto`. Se arriva `errore` (WebGL2 assente, telefoni molto vecchi) resta il video e la freccia si nasconde.
 6. Al primo uso mostra "Trascina per girare", che sparisce al primo tocco. Freccia almeno 44x44, etichetta "Vista 3D: gira la figura". Secondo tocco = torna all'inquadratura fissa.
 7. App in secondo piano o animazione fuori schermo: `pausa(true)`.
 
-Se si modifica la figura (`figura.c`) o un esercizio, rilancia `genera.py`: WebP e 3D escono dalla stessa fonte e restano uguali. La luce del visore e' la copia di quella in `figura.c` (dove si calcola `O3[o]`): se cambi una, cambia anche l'altra.
+Se si modifica la figura (`figura.c`) o un esercizio, rilancia `genera.py`: video e 3D escono dalla stessa fonte e restano uguali. La luce del visore e' la copia di quella in `figura.c` (dove si calcola `O3[o]`): se cambi una, cambia anche l'altra.
 
-`--senza-3d` salta questa parte. `--giro` crea in piu' una WebP con la camera che gira da sola, utile per video e social.
+`--senza-3d` salta questa parte. `--giro` crea in piu' una WebP (in `webp/`) con la camera che gira da sola, utile per video e social.

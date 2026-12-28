@@ -20,6 +20,8 @@ import 'backup.dart';
 import 'backup_auto.dart';
 import 'brick.dart';
 import 'brick_agente.dart';
+import 'circuito.dart';
+import 'circuito_agente.dart';
 import 'benvenuto.dart';
 import 'condivisione.dart';
 import 'contapassi.dart';
@@ -306,7 +308,14 @@ class AppState extends ChangeNotifier {
       await Storage.readTabella('schede_esercizi.csv'),
     );
     await _caricaBrick();
-    profilo = Profilo.da(await Storage.readTabella('profilo.csv'));
+    await _caricaCircuiti();
+    final tabProfilo = await Storage.readTabella('profilo.csv');
+    profilo = Profilo.da(tabProfilo);
+    if (tabProfilo != null &&
+        !tabProfilo.righe.any((r) => tabProfilo.v(r, 'chiave') == 'da_zero')) {
+      profilo.daZero = daZeroDaiVecchi(profilo, soloData(DateTime.now()));
+      await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
+    }
     // FTP e passo scritti con una versione senza le date: valgono come
     // confermati adesso, altrimenti l'app proporrebbe subito un altro test.
     if (datePerSoglieVecchie(profilo, soloData(DateTime.now()))) {
@@ -407,7 +416,8 @@ class AppState extends ChangeNotifier {
       piano,
       slot,
       oggi,
-      u != null && u.isAfter(minimo) ? u : minimo,
+      // Fino alla fine del piano, che così finisce insieme per tutti.
+      u == null || pianoInScadenza ? minimo : u,
     );
     await Storage.writePiano(piano);
     // La settimana tipo è facoltativa: non nasce da sola per un solo sport.
@@ -544,10 +554,44 @@ class AppState extends ChangeNotifier {
   }
 
   /// Sostituisce le sessioni dalla data [inizio] in poi; le precedenti restano.
-  Future<void> genera(DateTime inizio, int mesi) async {
+  Future<void> genera(DateTime inizio, int mesi) {
     final ini = soloData(inizio);
+    profilo.pianoSettimane = mesi * 4;
+    return _generaFino(ini, DateTime(ini.year, ini.month + mesi, ini.day));
+  }
+
+  /// Il piano da [inizio] per [settimane] settimane intere: finisce di
+  /// domenica, dopo la settimana leggera.
+  Future<void> _generaSettimane(DateTime inizio, int settimane) {
+    profilo.pianoSettimane = settimane;
+    return _generaFino(inizio, finePiano(inizio, settimane));
+  }
+
+  /// Al termine del piano: altrettante settimane, partendo da dove si è
+  /// arrivati. Dopo una pausa si riprende da lì, non da dove si sarebbe
+  /// adesso. Restituisce l'ultimo giorno.
+  Future<DateTime> continuaPiano() async {
+    final oggi = soloData(DateTime.now());
+    final ultimo = ultimoGiornoPiano;
+    final da = ultimo == null || ultimo.isBefore(oggi)
+        ? oggi
+        : DateTime(ultimo.year, ultimo.month, ultimo.day + 1);
+    if (ultimo != null) {
+      DateTime? dopo(DateTime? inizio) =>
+          inizio == null ? null : inizioDopoPausa(inizio, ultimo, da);
+      profilo
+        ..inizioEndurance = dopo(profilo.inizioEndurance)
+        ..inizioForza = dopo(profilo.inizioForza);
+    }
+    await _generaSettimane(da, profilo.pianoSettimane);
+    final fine = finePiano(da, profilo.pianoSettimane);
+    return DateTime(fine.year, fine.month, fine.day - 1);
+  }
+
+  Future<void> _generaFino(DateTime ini, DateTime fine) async {
+    await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
     final passate = piano.where((r) => r.data.isBefore(ini));
-    piano = [...passate, ...generaPiano(settimana, ini, mesi)];
+    piano = [...passate, ...generaPianoFino(settimana, ini, fine)];
     await Storage.writePiano(piano);
     _ricombina(); // il tipo delle corse svolte può venire dal piano
     await _aggiornaForza();
@@ -727,13 +771,13 @@ class AppState extends ChangeNotifier {
     return nuovo.programma.length;
   }
 
-  /// Sceglie quali sport tra corsa, nuoto e bici generare e prepara le sedute
+  /// Sceglie quali sport tra corsa, camminata, nuoto e bici generare e prepara le sedute
   /// da oggi in poi. Restituisce quante sedute sono state preparate.
   Future<int> creaPianoEndurance(Set<String> scelti) async {
     final oggi = soloData(DateTime.now());
     final tolti = profilo.sportGenerati.difference(scelti);
     if (profilo.inizioEndurance == null || profilo.sportGenerati.isEmpty) {
-      profilo.inizioEndurance = oggi;
+      profilo.inizioEndurance = inizioBlocchi(oggi);
     }
     profilo.sportGenerati = scelti;
     if (scelti.isEmpty) profilo.inizioEndurance = null;
@@ -942,10 +986,11 @@ class AppState extends ChangeNotifier {
     await salvaProfilo();
   }
 
-  /// Configurazione guidata: settimana tipo, piano di 3 mesi e sedute pronte
-  /// per gli sport scelti. Restituisce quante sedute ci sono da oggi.
+  /// Configurazione guidata: settimana tipo, piano di [settimane] settimane e
+  /// sedute pronte per gli sport scelti. Restituisce quante sedute ci sono da oggi.
   /// Con [daOggi] ("Inizia oggi") i giorni sono dal lunedì al venerdì e la
-  /// prima seduta è anticipata a oggi.
+  /// prima seduta è anticipata a oggi. Con [nuovo] (piano nuovo al posto di
+  /// quello di prima) la progressione riparte e le preferenze restano.
   Future<int> configuraDaZero({
     required String nome,
     required List<String> sport,
@@ -954,15 +999,25 @@ class AppState extends ChangeNotifier {
     required String livello,
     bool daOggi = false,
     bool avanzata = false,
+    int settimane = settimanePianoPredefinite,
+    bool nuovo = false,
   }) async {
     final oggi = soloData(DateTime.now());
     if (nome.trim().isNotEmpty) profilo.nome = nome.trim();
     profilo.benvenuto = true;
     profilo.attivita = sport.toSet();
-    // "Inizia oggi": sedute tutte uguali, senza quella lunga che cresce.
-    profilo.senzaLungo = daOggi;
-    // Chi comincia vede l'app semplice; con un orologio, tutto.
-    profilo.avanzata = avanzata ? 'si' : 'no';
+    profilo.daZero = livello == 'principiante';
+    if (nuovo) {
+      profilo
+        ..inizioEndurance = null
+        ..inizioForza = null
+        ..regolazioneEndurance = {};
+    } else {
+      // "Inizia oggi": sedute tutte uguali, senza quella lunga che cresce.
+      profilo.senzaLungo = daOggi;
+      // Chi comincia vede l'app semplice; con un orologio, tutto.
+      profilo.avanzata = avanzata ? 'si' : 'no';
+    }
     await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
     settimana = settimanaDa(
       sport: sport,
@@ -971,12 +1026,23 @@ class AppState extends ChangeNotifier {
       feriali: daOggi,
     );
     await Storage.writeSettimana(settimana);
-    await genera(oggi, 3);
+    await _generaSettimane(oggi, settimane);
     if (daOggi) {
       piano = conPrimaSedutaOggi(piano, oggi);
       await Storage.writePiano(piano);
     }
-    if (sport.contains('Forza')) await creaPianoForza('generale', livello);
+    if (sport.contains('Forza')) {
+      await creaPianoForza(
+        profilo.obiettivo.isEmpty ? 'generale' : profilo.obiettivo,
+        livello,
+      );
+    } else {
+      if (profilo.obiettivo.isNotEmpty) await disattivaForza();
+      // Il livello conta anche senza forza: chi parte da zero comincia
+      // alternando corsa e camminata.
+      profilo.livello = livello;
+      await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
+    }
     final resistenza = {
       for (final s in sport)
         if (sportEndurance.contains(s) || s == sportMobilita) s,
@@ -1141,7 +1207,7 @@ class AppState extends ChangeNotifier {
     );
   }
 
-  /// Rigenera le sedute di corsa, nuoto e bici scelte da oggi in poi; i giorni
+  /// Rigenera le sedute di corsa, camminata, nuoto e bici scelte da oggi in poi; i giorni
   /// in cui lo sport è già stato svolto restano come sono.
   Future<int> _aggiornaResistenza() async {
     final inizio = profilo.inizioEndurance;
@@ -1167,7 +1233,7 @@ class AppState extends ChangeNotifier {
             esiti: esitiEndurance,
             regolazione: profilo.regolazioneEndurance,
             progressione: profilo.progressione,
-            principiante: profilo.livello == 'principiante',
+            principiante: profilo.daZero,
             lungo: !profilo.senzaLungo,
             ftpBici: ftpBici,
             rampaBici: usaRullo,
@@ -1339,7 +1405,7 @@ class AppState extends ChangeNotifier {
       if (profilo.eta != null) '${profilo.eta} anni',
       if (profilo.altezzaCm > 0) '${fmtNum(profilo.altezzaCm)} cm',
       if (peso != null) '${fmtNum(peso.$1)} kg',
-      if (profilo.livello.isNotEmpty) 'livello forza ${profilo.livello}',
+      if (profilo.livello.isNotEmpty) 'livello ${profilo.livello}',
     ].join(', ');
   }
 
@@ -1365,6 +1431,11 @@ class AppState extends ChangeNotifier {
       salvati: brick,
       previsti: brickPiano,
       fatti: brickFatti,
+    ),
+    circuiti: righeCircuitiAssistente(
+      oggi: DateTime.now(),
+      salvati: circuiti,
+      previsti: circuitiPiano,
     ),
     forza: attivitaScelta('Forza')
         ? righeForzaAssistente(
@@ -1478,6 +1549,7 @@ class AppState extends ChangeNotifier {
           arrampicata: p?.arrampicata,
           forza: p?.forza,
           brick: p?.brick,
+          circuiti: p?.circuiti,
           motivo: p?.motivo ?? '',
           errore: r.errore,
         ),
@@ -1755,7 +1827,7 @@ class AppState extends ChangeNotifier {
     final nuovi = sportDaAttivare(piano, profilo.sportGenerati, oggi);
     if (nuovi.isEmpty) return;
     if (profilo.inizioEndurance == null || profilo.sportGenerati.isEmpty) {
-      profilo.inizioEndurance = oggi;
+      profilo.inizioEndurance = inizioBlocchi(oggi);
     }
     profilo.sportGenerati = {...profilo.sportGenerati, ...nuovi};
     await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
@@ -1834,6 +1906,31 @@ class AppState extends ChangeNotifier {
     return (salvati.length, messi);
   }
 
+  /// I circuiti dell'assistente, come i brick: (salvati, nel calendario).
+  Future<(int, int)> applicaProposteCircuiti(
+    List<PropostaCircuito> proposte, {
+    MessaggioChat? da,
+  }) async {
+    final oggi = soloData(DateTime.now());
+    var messi = 0;
+    final salvati = <String>{};
+    for (final (c, data) in circuitiDaSalvare(
+      proposte,
+      circuiti,
+      DateTime.now(),
+    )) {
+      await salvaCircuito(c);
+      salvati.add(c.id);
+      if (data != null && !data.isBefore(oggi)) {
+        await programmaCircuito(c.id, data);
+        messi++;
+      }
+    }
+    _segnaApplicata(da);
+    notifyListeners();
+    return (salvati.length, messi);
+  }
+
   /// Una risposta che cambia più cose insieme, applicata con un tocco solo:
   /// prima il piano nuovo, poi le modifiche, poi gli allenamenti precisi e
   /// l'arrampicata. Ogni parte si ricontrolla sul piano di quel momento.
@@ -1863,6 +1960,10 @@ class AppState extends ChangeNotifier {
     if (r.brick case final b?) {
       final (salvati, _) = await applicaProposteBrick(b, da: da);
       if (salvati > 0) fatto.add(l10n.brkAgParteBrick(salvati));
+    }
+    if (r.circuiti case final c?) {
+      final (salvati, _) = await applicaProposteCircuiti(c, da: da);
+      if (salvati > 0) fatto.add(l10n.crcAgParte(salvati));
     }
     _segnaApplicata(da);
     if (da == null) propostaAgente?.applicata = true;
@@ -3289,6 +3390,101 @@ class AppState extends ChangeNotifier {
       serieFatte.map((s) => s.toRow()).toList(),
     );
     notifyListeners();
+  }
+
+  // ---------------------------------------------------------------------
+  // Circuiti salvati, da rifare quando si vuole
+
+  List<Circuito> circuiti = [];
+  List<CircuitoPrevisto> circuitiPiano = [];
+
+  Future<void> _caricaCircuiti() async {
+    circuiti = circuitiDa(
+      await Storage.readTabella('circuiti.csv'),
+      await Storage.readTabella('circuiti_esercizi.csv'),
+    );
+    circuitiPiano = circuitiPianoDa(
+      await Storage.readTabella('circuiti_piano.csv'),
+    );
+  }
+
+  Future<void> _salvaCircuiti() async {
+    await Storage.write(
+      'circuiti.csv',
+      circuitiHeader,
+      righeCircuiti(circuiti),
+    );
+    await Storage.write(
+      'circuiti_esercizi.csv',
+      schedeEserciziHeader,
+      righeEserciziCircuiti(circuiti),
+    );
+  }
+
+  Future<void> salvaCircuito(Circuito c) async {
+    final i = circuiti.indexWhere((x) => x.id == c.id);
+    circuiti = i < 0 ? [...circuiti, c] : ([...circuiti]..[i] = c);
+    await _salvaCircuiti();
+    notifyListeners();
+  }
+
+  /// Toglie il circuito anche dal calendario; le sessioni fatte restano.
+  Future<void> eliminaCircuito(String id) async {
+    circuiti = circuiti.where((c) => c.id != id).toList();
+    await _salvaCircuiti();
+    await _scriviCircuitiPiano([
+      for (final p in circuitiPiano)
+        if (p.idCircuito != id) p,
+    ]);
+  }
+
+  Future<void> _scriviCircuitiPiano(List<CircuitoPrevisto> nuovo) async {
+    circuitiPiano = nuovo;
+    await Storage.write(
+      'circuiti_piano.csv',
+      circuitiPianoHeader,
+      righeCircuitiPiano(circuitiPiano),
+    );
+    notifyListeners();
+  }
+
+  /// Mette il circuito in calendario; se quel giorno era già fatto, si rifà.
+  Future<void> programmaCircuito(String id, DateTime giorno) async {
+    final d = soloData(giorno);
+    await _scriviCircuitiPiano([
+      for (final p in circuitiPiano)
+        if (p.data != d || p.idCircuito != id) p,
+      (data: d, idCircuito: id, fatto: false),
+    ]);
+  }
+
+  Future<void> togliCircuitoDal(String id, DateTime giorno) async {
+    final d = soloData(giorno);
+    await _scriviCircuitiPiano([
+      for (final p in circuitiPiano)
+        if (p.data != d || p.idCircuito != id) p,
+    ]);
+  }
+
+  /// Finito un circuito: se era in programma quel giorno, è fatto.
+  Future<void> segnaCircuitoFatto(String id, DateTime giorno) async {
+    final d = soloData(giorno);
+    bool suo(CircuitoPrevisto p) => p.data == d && p.idCircuito == id;
+    if (!circuitiPiano.any(suo)) return;
+    await _scriviCircuitiPiano([
+      for (final p in circuitiPiano)
+        suo(p) ? (data: d, idCircuito: id, fatto: true) : p,
+    ]);
+  }
+
+  /// I circuiti in programma quel giorno e non ancora fatti.
+  List<Circuito> circuitiPrevistiIl(DateTime giorno) {
+    final d = soloData(giorno);
+    return [
+      for (final p in circuitiPiano)
+        if (p.data == d && !p.fatto)
+          ...circuiti.where((c) => c.id == p.idCircuito),
+    ];
   }
 
   // ---------------------------------------------------------------------
