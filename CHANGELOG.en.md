@@ -2,7 +2,7 @@
 
 English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points, one line each. Greek: [CHANGELOG.el.md](CHANGELOG.el.md).
 
-## 1.7.0
+## 1.7.1
 
 - Circuits: from the + you repeat several exercises in rounds, for HIIT, cardio and bodyweight, also as AMRAP and EMOM.
 - Circuits: you can save them, add them to the calendar and use them in strength plans and bricks; the assistant can suggest them too.
