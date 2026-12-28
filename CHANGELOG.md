@@ -2,6 +2,18 @@
 
 Una sezione per ogni versione distribuita: novità rispetto alla precedente, molto in breve, una riga per punto senza a capo interni (il testo va anche sul Desktop come `Avidididadi-<versione>-novita.txt`).
 
+## 1.7.0
+
+- Circuiti: dal + ripeti più esercizi a giri, per HIIT, cardio e corpo libero, anche come AMRAP ed EMOM.
+- Circuiti: si salvano, vanno in calendario e si usano nelle schede di forza e nei brick; li propone anche l'assistente.
+- Esercizi: la figura si gira con il dito a 360 gradi in tutti i 154, anche con attrezzi e macchine.
+- Esercizi: decine di animazioni corrette, con prese, appoggi e movimenti più precisi.
+- Piano da zero: più graduale, dai primi tratti di corsa alternati alla camminata fino alla corsa continua.
+- Piano: scegli la durata (4, 8, 12 o 24 settimane) e alla fine puoi continuare da dove sei arrivato.
+- Camminata: ora si sceglie tra gli sport del piano.
+- Assistente: chiede conferma prima di sostituire un brick o un circuito con lo stesso nome.
+- Inglese e greco: tradotti i nomi degli sport che restavano in italiano.
+
 ## 1.6.1
 
 - Esercizi: video più nitidi, con luci, ombre e riflessi realistici.
