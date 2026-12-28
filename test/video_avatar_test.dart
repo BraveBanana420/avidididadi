@@ -1,9 +1,6 @@
 import 'dart:async';
-import 'dart:io';
 
-import 'package:allenamenti_app/animazioni_esercizi.dart';
 import 'package:allenamenti_app/immagini.dart';
-import 'package:allenamenti_app/video_avatar.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -87,15 +84,6 @@ void main() {
     await t.pump();
   }
 
-  test('gli esercizi in prova hanno video, primo fotogramma e WebP', () {
-    for (final n in videoInProva) {
-      for (final f in ['video/$n.mp4', 'video/$n.webp', '${n}_muscoli.webp']) {
-        expect(File('$cartellaAvatar$f').existsSync(), isTrue, reason: f);
-      }
-      expect(avatarEsercizi.values.map((a) => a.nome), contains(n));
-    }
-  });
-
   testWidgets('il video si ripete muto, senza fermare la musica', (t) async {
     await mostra(t, 'Bodyweight_Squat');
     expect(find.byKey(const Key('video')), findsOneWidget);
@@ -104,7 +92,7 @@ void main() {
       containsAll([
         'musica true',
         'schermo acceso false',
-        'apri assets/avatar/video/squat.mp4',
+        'apri assets/avatar/squat_muscoli.mp4',
         'ripeti true',
         'volume 0.0',
         'via',
@@ -122,7 +110,7 @@ void main() {
     expect(lettore.comandi.last, 'chiudi');
   });
 
-  testWidgets('se il video non si legge resta la WebP animata', (t) async {
+  testWidgets('se il video non si legge resta il primo fotogramma', (t) async {
     lettore.rotto = true;
     await mostra(t, 'Bodyweight_Squat');
     expect(find.byKey(const Key('video')), findsNothing);
@@ -131,11 +119,5 @@ void main() {
       (img.image as AssetImage).assetName,
       'assets/avatar/squat_muscoli.webp',
     );
-  });
-
-  testWidgets('gli altri esercizi usano ancora la WebP', (t) async {
-    await mostra(t, 'Superman');
-    expect(find.byType(VideoAvatar), findsNothing);
-    expect(lettore.comandi, isEmpty);
   });
 }

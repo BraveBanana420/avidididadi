@@ -44,11 +44,11 @@ Future<void> _segnaSuggerimento() async {
   }
 }
 
-/// L'animazione di un esercizio fatta con il kit dell'avatar: la WebP e, sopra,
+/// L'animazione di un esercizio fatta con il kit dell'avatar: il video e, sopra,
 /// la freccia che apre la stessa figura in 3D, da girare col dito.
 ///
 /// Il 3D nasce solo al tocco della freccia e sparisce quando si chiude. Finché
-/// non è pronto, o se non parte, si vede la WebP.
+/// non è pronto, o se non parte, si vede il video.
 class AnimazioneAvatar extends StatefulWidget {
   final AvatarEsercizio avatar;
 
@@ -220,16 +220,6 @@ class _AnimazioneAvatarState extends State<AnimazioneAvatar> {
     _segnaSuggerimento();
   }
 
-  Widget _webp(ColorScheme scheme) => Image.asset(
-    widget.avatar.webp,
-    fit: BoxFit.contain,
-    gaplessPlayback: true,
-    filterQuality: FilterQuality.medium,
-    errorBuilder: (c, e, s) => Center(
-      child: Icon(Icons.broken_image_rounded, color: scheme.onSurfaceVariant),
-    ),
-  );
-
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -265,19 +255,16 @@ class _AnimazioneAvatarState extends State<AnimazioneAvatar> {
               // Sopra il 3D finché non è pronto; poi si ferma e lascia passare
               // il dito.
               IgnorePointer(
-                key: const ValueKey('webp'),
+                key: const ValueKey('video'),
                 child: AnimatedOpacity(
                   opacity: _pronto ? 0 : 1,
                   duration: durataMovimento(context),
                   child: TickerMode(
                     enabled: !_pronto,
-                    child: videoInProva.contains(widget.avatar.nome)
-                        ? VideoAvatar(
-                            widget.avatar,
-                            key: ValueKey(widget.avatar.nome),
-                            webp: _webp(scheme),
-                          )
-                        : _webp(scheme),
+                    child: VideoAvatar(
+                      widget.avatar,
+                      key: ValueKey(widget.avatar.video),
+                    ),
                   ),
                 ),
               ),
