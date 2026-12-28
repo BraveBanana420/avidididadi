@@ -3,6 +3,7 @@
 muscoli addominali obliqui
 muscoli_secondari glutei femorali spalle tricipiti
 durata 4.0
+tre_d si
 elastico 0.8
 morbido 0.06
 pugno 1

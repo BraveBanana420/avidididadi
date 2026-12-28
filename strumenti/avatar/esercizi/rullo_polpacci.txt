@@ -2,6 +2,7 @@
 # stessi muscoli della scheda (Calves-SMR)
 muscoli polpacci
 durata 4.4
+tre_d si
 elastico 0.8
 morbido 0.06
 pugno 1
@@ -17,110 +18,371 @@ mani_mondo 0.24 0.023 -0.36
 palmo 0 -1 0
 gomiti 0.4 0 -1
 tempo 0.000
-bacino 0 0.1500 -0.0200
-bacino_pitch -34.00
-schiena 4
-testa 12
-piedi 0.10 0.205 0.8450
-piedi_pitch -66
-mobile 0 0.075 0.6000
-respiro 1.00
-tempo 0.380
-bacino 0 0.1500 0.0008
-bacino_pitch -34.83
-schiena 4
-testa 12
-piedi 0.10 0.205 0.8658
-piedi_pitch -66
-mobile 0 0.075 0.6104
-respiro 0.90
-tempo 0.760
-bacino 0 0.1500 0.0504
-bacino_pitch -36.82
-schiena 4
-testa 12
-piedi 0.10 0.205 0.9154
-piedi_pitch -66
-mobile 0 0.075 0.6352
-respiro 0.65
-tempo 1.140
-bacino 0 0.1500 0.1096
-bacino_pitch -39.18
-schiena 4
-testa 12
-piedi 0.10 0.205 0.9746
-piedi_pitch -66
-mobile 0 0.075 0.6648
-respiro 0.35
-tempo 1.520
-bacino 0 0.1500 0.1592
-bacino_pitch -41.17
-schiena 4
-testa 12
-piedi 0.10 0.205 1.0242
-piedi_pitch -66
-mobile 0 0.075 0.6896
-respiro 0.10
+bacino 0.0000 0.1500 -0.0200
+bacino_pitch -34.0000
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1703 0.8450
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6000
+respiro 1.0000
+tempo 0.100
+bacino 0.0000 0.1500 -0.0170
+bacino_pitch -34.1181
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1735 0.8480
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6015
+respiro 0.9866
+tempo 0.200
+bacino 0.0000 0.1500 -0.0119
+bacino_pitch -34.3235
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1746 0.8531
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6041
+respiro 0.9618
+tempo 0.300
+bacino 0.0000 0.1500 -0.0052
+bacino_pitch -34.5902
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1767 0.8598
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6074
+respiro 0.9293
+tempo 0.400
+bacino 0.0000 0.1500 0.0024
+bacino_pitch -34.8956
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1787 0.8674
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6112
+respiro 0.8920
+tempo 0.500
+bacino 0.0000 0.1500 0.0132
+bacino_pitch -35.3259
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1850 0.8782
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6166
+respiro 0.8384
+tempo 0.600
+bacino 0.0000 0.1500 0.0268
+bacino_pitch -35.8742
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1903 0.8918
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6234
+respiro 0.7695
+tempo 0.700
+bacino 0.0000 0.1500 0.0417
+bacino_pitch -36.4697
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1934 0.9067
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6308
+respiro 0.6943
+tempo 0.800
+bacino 0.0000 0.1500 0.0562
+bacino_pitch -37.0535
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1976 0.9212
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6381
+respiro 0.6204
+tempo 0.900
+bacino 0.0000 0.1500 0.0719
+bacino_pitch -37.6772
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.2008 0.9369
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6459
+respiro 0.5411
+tempo 1.000
+bacino 0.0000 0.1500 0.0881
+bacino_pitch -38.3228
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.2039 0.9531
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6541
+respiro 0.4589
+tempo 1.100
+bacino 0.0000 0.1500 0.1038
+bacino_pitch -38.9465
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.2039 0.9688
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6619
+respiro 0.3796
+tempo 1.200
+bacino 0.0000 0.1500 0.1183
+bacino_pitch -39.5303
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.2029 0.9833
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6692
+respiro 0.3057
+tempo 1.300
+bacino 0.0000 0.1500 0.1332
+bacino_pitch -40.1258
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.2029 0.9982
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6766
+respiro 0.2305
+tempo 1.400
+bacino 0.0000 0.1500 0.1468
+bacino_pitch -40.6741
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1997 1.0118
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6834
+respiro 0.1616
+tempo 1.500
+bacino 0.0000 0.1500 0.1576
+bacino_pitch -41.1044
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1924 1.0226
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6888
+respiro 0.1080
+tempo 1.600
+bacino 0.0000 0.1500 0.1654
+bacino_pitch -41.4186
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1882 1.0304
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6927
+respiro 0.0698
+tempo 1.700
+bacino 0.0000 0.1500 0.1726
+bacino_pitch -41.7060
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1861 1.0376
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6963
+respiro 0.0352
+tempo 1.800
+bacino 0.0000 0.1500 0.1779
+bacino_pitch -41.9176
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1808 1.0429
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6990
+respiro 0.0098
 tempo 1.900
-bacino 0 0.1500 0.1800
-bacino_pitch -42.00
-schiena 4
-testa 12
-piedi 0.10 0.205 1.0450
-piedi_pitch -66
-mobile 0 0.075 0.7000
-respiro 0.00
+bacino 0.0000 0.1500 0.1800
+bacino_pitch -42.0000
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1766 1.0450
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.7000
+respiro 0.0000
+tempo 2.000
+bacino 0.0000 0.1500 0.1800
+bacino_pitch -42.0000
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1745 1.0450
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.7000
+respiro 0.0000
 tempo 2.100
-bacino 0 0.1500 0.1800
-bacino_pitch -42.00
-schiena 4
-testa 12
-piedi 0.10 0.205 1.0450
-piedi_pitch -66
-mobile 0 0.075 0.7000
-respiro 0.00
-tempo 2.480
-bacino 0 0.1500 0.1592
-bacino_pitch -41.17
-schiena 4
-testa 12
-piedi 0.10 0.205 1.0242
-piedi_pitch -66
-mobile 0 0.075 0.6896
-respiro 0.10
-tempo 2.860
-bacino 0 0.1500 0.1096
-bacino_pitch -39.18
-schiena 4
-testa 12
-piedi 0.10 0.205 0.9746
-piedi_pitch -66
-mobile 0 0.075 0.6648
-respiro 0.35
-tempo 3.240
-bacino 0 0.1500 0.0504
-bacino_pitch -36.82
-schiena 4
-testa 12
-piedi 0.10 0.205 0.9154
-piedi_pitch -66
-mobile 0 0.075 0.6352
-respiro 0.65
-tempo 3.620
-bacino 0 0.1500 0.0008
-bacino_pitch -34.83
-schiena 4
-testa 12
-piedi 0.10 0.205 0.8658
-piedi_pitch -66
-mobile 0 0.075 0.6104
-respiro 0.90
+bacino 0.0000 0.1500 0.1800
+bacino_pitch -42.0000
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1745 1.0450
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.7000
+respiro 0.0000
+tempo 2.200
+bacino 0.0000 0.1500 0.1779
+bacino_pitch -41.9176
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1724 1.0429
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6990
+respiro 0.0098
+tempo 2.300
+bacino 0.0000 0.1500 0.1726
+bacino_pitch -41.7060
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1693 1.0376
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6963
+respiro 0.0352
+tempo 2.400
+bacino 0.0000 0.1500 0.1654
+bacino_pitch -41.4186
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1693 1.0304
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6927
+respiro 0.0698
+tempo 2.500
+bacino 0.0000 0.1500 0.1576
+bacino_pitch -41.1044
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1693 1.0226
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6888
+respiro 0.1080
+tempo 2.600
+bacino 0.0000 0.1500 0.1468
+bacino_pitch -40.6741
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1661 1.0118
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6834
+respiro 0.1616
+tempo 2.700
+bacino 0.0000 0.1500 0.1332
+bacino_pitch -40.1258
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1640 0.9982
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6766
+respiro 0.2305
+tempo 2.800
+bacino 0.0000 0.1500 0.1183
+bacino_pitch -39.5303
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1651 0.9833
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6692
+respiro 0.3057
+tempo 2.900
+bacino 0.0000 0.1500 0.1038
+bacino_pitch -38.9465
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1640 0.9688
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6619
+respiro 0.3796
+tempo 3.000
+bacino 0.0000 0.1500 0.0881
+bacino_pitch -38.3228
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1630 0.9531
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6541
+respiro 0.4589
+tempo 3.100
+bacino 0.0000 0.1500 0.0719
+bacino_pitch -37.6772
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1619 0.9369
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6459
+respiro 0.5411
+tempo 3.200
+bacino 0.0000 0.1500 0.0562
+bacino_pitch -37.0535
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1609 0.9212
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6381
+respiro 0.6204
+tempo 3.300
+bacino 0.0000 0.1500 0.0417
+bacino_pitch -36.4697
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1619 0.9067
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6308
+respiro 0.6943
+tempo 3.400
+bacino 0.0000 0.1500 0.0268
+bacino_pitch -35.8742
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1598 0.8918
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6234
+respiro 0.7695
+tempo 3.500
+bacino 0.0000 0.1500 0.0132
+bacino_pitch -35.3259
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1609 0.8782
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6166
+respiro 0.8384
+tempo 3.600
+bacino 0.0000 0.1500 0.0024
+bacino_pitch -34.8956
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1619 0.8674
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6112
+respiro 0.8920
+tempo 3.700
+bacino 0.0000 0.1500 -0.0054
+bacino_pitch -34.5814
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1640 0.8596
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6073
+respiro 0.9302
+tempo 3.800
+bacino 0.0000 0.1500 -0.0126
+bacino_pitch -34.2940
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1640 0.8524
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6037
+respiro 0.9648
+tempo 3.900
+bacino 0.0000 0.1500 -0.0179
+bacino_pitch -34.0824
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1651 0.8471
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6010
+respiro 0.9902
 tempo 4.000
-bacino 0 0.1500 -0.0200
-bacino_pitch -34.00
-schiena 4
-testa 12
-piedi 0.10 0.205 0.8450
-piedi_pitch -66
-mobile 0 0.075 0.6000
-respiro 1.00
+bacino 0.0000 0.1500 -0.0200
+bacino_pitch -34.0000
+schiena 4.0000
+testa 12.0000
+piedi 0.1000 0.1693 0.8450
+piedi_pitch -66.0000
+mobile 0.0000 0.0750 0.6000
+respiro 1.0000

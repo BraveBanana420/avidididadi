@@ -2,6 +2,7 @@
 # stessi muscoli della scheda (Standing_Calf_Raises)
 muscoli polpacci
 durata 2.8
+tre_d si
 elastico 0.8
 morbido 0.06
 pugno 1

@@ -2,6 +2,7 @@
 # stessi muscoli della scheda (Hamstring-SMR)
 muscoli femorali
 durata 4.4
+tre_d si
 elastico 0.8
 morbido 0.06
 pugno 1

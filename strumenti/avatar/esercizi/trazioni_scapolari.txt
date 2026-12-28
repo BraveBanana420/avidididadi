@@ -3,6 +3,7 @@
 muscoli trapezi
 muscoli_secondari dorsali
 durata 2.8
+tre_d si
 elastico 0
 morbido 0.06
 pugno 1

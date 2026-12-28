@@ -18,6 +18,7 @@ palmo_sx 0.5 0 0
 pugno_sx 0.4
 pezzo mano_dx kettlebell
 durata 3.2
+tre_d si
 elastico 0.25
 morbido 0.05
 tempo 0.00

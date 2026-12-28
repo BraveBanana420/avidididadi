@@ -3,6 +3,7 @@
 muscoli quadricipiti
 muscoli_secondari polpacci glutei femorali lombari
 durata 3.2
+tre_d si
 elastico 0.8
 morbido 0.06
 pugno 1

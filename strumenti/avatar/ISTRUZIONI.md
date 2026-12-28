@@ -51,7 +51,7 @@ Impostazioni generali, prima della prima posa:
 - `piede_gamba si` (o `_dx`, `_sx`): il piede segue lo stinco ad angolo retto invece degli assi del mondo; serve a gamba accavallata
 - legame `tra_mani`: attrezzo tenuto ai due lati (disco), x = linea tra le mani, z = davanti al busto: resta sempre in tutte e due le mani
 - legame `presa` + `passaggio p x z`: attrezzo che passa di mano (0 = destra, 1 = sinistra); x e z inclinano il peso che pende. Durante il passaggio le due mani devono stare vicine
-- `tre_d si`: prepara la vista 3D anche se ci sono dei `pezzo`, quando l'attrezzo è solo un appoggio (sedia, muro)
+- `tre_d si`: prepara la vista 3D anche se ci sono dei `pezzo` o un `attrezzo`; va messo sempre, perché nell'app si girano tutti gli esercizi
 - Al massimo 160 pose e 96 pezzi per esercizio
 - Mani su un muro: `mani_mondo` con `palmo 0 0 1` appoggia il palmo e gira le dita in su
 
@@ -143,7 +143,7 @@ Per misurare: `TRACCIA=1 ./figura esercizi/NOME.txt verifica` stampa a ogni foto
 
 ## Vista 3D da girare col dito
 
-Solo per gli esercizi a corpo libero: con attrezzi e macchine (`pezzo`, `attrezzo`) `genera.py` non prepara il 3D, perche' la posizione e' obbligata. La freccia circolare sull'animazione apre la stessa figura in 3D vero (WebGL2, nessuna libreria): l'esercizio continua, il dito la gira, e resta ferma dove la lasci. Orizzontale = giro completo, verticale = altezza della camera.
+Per tutti gli esercizi. Con attrezzi e macchine (`pezzo`, `attrezzo`) `genera.py` prepara il 3D solo se nel file c'e' `tre_d si`: l'app lo vuole per ogni esercizio, quindi va sempre messo. La freccia circolare sull'animazione apre la stessa figura in 3D vero (WebGL2, nessuna libreria): l'esercizio continua, il dito la gira, e resta ferma dove la lasci. Orizzontale = giro completo, verticale = altezza della camera.
 
 `genera.py` prepara tutto insieme ai video. In `3d/`:
 - `avatar3d.js` il visore, `avatar3d.html` la pagina per la WebView dell'app

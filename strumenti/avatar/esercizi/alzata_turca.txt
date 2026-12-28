@@ -4,6 +4,7 @@
 muscoli spalle
 muscoli_secondari addominali obliqui polpacci femorali quadricipiti tricipiti
 durata 12.4
+tre_d si
 elastico 0.8
 morbido 0.06
 pugno 1

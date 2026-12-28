@@ -3,6 +3,7 @@
 muscoli glutei
 muscoli_secondari femorali quadricipiti
 durata 6.2
+tre_d si
 elastico 0.6
 morbido 0.05
 pugno 1

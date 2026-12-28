@@ -61,7 +61,6 @@ void main() {
       expect(animazioniEsercizi.keys, isNot(contains(key)));
       uguale(a.video, 'video/${a.nome}_${a.stile}.mp4');
       uguale(a.fermo, 'video/${a.nome}_${a.stile}.webp');
-      if (!a.gira) continue;
       uguale(a.dati, '3d/dati/${a.nome}.js');
       uguale(a.pelle, a.pelle.replaceFirst(cartellaAvatar, ''));
     }
@@ -91,14 +90,15 @@ void main() {
     expect(presenti, attesi);
   });
 
-  test('si girano in 3D solo gli esercizi a corpo libero', () {
-    final esercizi = (jsonDecode(
-      File('assets/esercizi.json').readAsStringSync(),
-    ) as List).cast<Map<String, dynamic>>();
-    for (final MapEntry(:key, value: a) in avatarEsercizi.entries) {
-      final e = esercizi.firstWhere((x) => x['id'] == key);
-      expect(a.gira, (e['attrezzi'] as List).isEmpty, reason: key);
-    }
+  test('si girano in 3D tutti gli esercizi, senza file rimasti da prima', () {
+    Set<String> file(String cartella) =>
+        Directory('${cartellaAvatar}3d/$cartella')
+            .listSync()
+            .map((f) => f.path.replaceAll('\\', '/'))
+            .toSet();
+    final tutti = avatarEsercizi.values;
+    expect(file('dati'), {for (final a in tutti) a.dati});
+    expect(file('pelle'), {for (final a in tutti) a.pelle});
   });
 
   test('i muscoli colorati sono quelli della scheda', () {

@@ -1,35 +1,36 @@
-# crunch al cavo in ginocchio: mani staccate dalla fronte, si arrotonda la schiena
+# crunch al cavo in ginocchio: vicino alla macchina, il cavo tira dall'alto; mani staccate dalla fronte, si arrotonda la schiena
 # stessi muscoli della scheda (Cable_Crunch)
 muscoli addominali obliqui
 durata 3.0
+tre_d si
 elastico 0.8
 morbido 0.06
 pugno 1
 camera_yaw 66
 camera_altezza 7
-camera_centro 0 0.92 0.26
-zoom 0.86
+camera_centro 0 0.95 0.08
+zoom 0.90
 piedi 0.10 0.08 -0.49
 piedi_pitch 150
 ginocchia 0.05 -1 0.6
-pezzo fermo tubo -0.17 0 1.1099999999999999 -0.17 1.9 1.1099999999999999 0.025 
-pezzo fermo tubo 0.17 0 1.1099999999999999 0.17 1.9 1.1099999999999999 0.025 
-pezzo fermo tubo -0.17 1.9 1.1099999999999999 0.17 1.9 1.1099999999999999 0.025 
-pezzo fermo tubo -0.3 0.03 1.1099999999999999 0.3 0.03 1.1099999999999999 0.03 
-pezzo fermo scatola 0 0.14 1.14 0.135 0.027 0.07 0 nero
-pezzo fermo scatola 0 0.202 1.14 0.135 0.027 0.07 0 nero
-pezzo fermo scatola 0 0.264 1.14 0.135 0.027 0.07 0 nero
-pezzo fermo scatola 0 0.326 1.14 0.135 0.027 0.07 0 nero
-pezzo fermo scatola 0 0.388 1.14 0.135 0.027 0.07 0 nero
-pezzo fermo scatola 0 0.45 1.14 0.135 0.027 0.07 0 nero
-pezzo fermo scatola 0 0.512 1.14 0.135 0.027 0.07 0 nero
-pezzo fermo scatola 0 0.5740000000000001 1.14 0.135 0.027 0.07 0 rosso
-pezzo fermo tubo -0.17 1.8 1.1099999999999999 0.17 1.8 1.1099999999999999 0.018 
-pezzo fermo tubo 0 1.8 1.1099999999999999 0 1.8 0.98 0.018 
-pezzo fermo tubo -0.02 1.8 0.98 0.02 1.8 0.98 0.05 nero
-pezzo mano_dx cavo 0 0 0 0 1.8 0.98 0.011 nero
+pezzo fermo tubo -0.17 0 0.87 -0.17 1.9 0.87 0.025
+pezzo fermo tubo 0.17 0 0.87 0.17 1.9 0.87 0.025
+pezzo fermo tubo -0.17 1.9 0.87 0.17 1.9 0.87 0.025
+pezzo fermo tubo -0.3 0.03 0.87 0.3 0.03 0.87 0.03
+pezzo fermo scatola 0 0.14 0.9 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.202 0.9 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.264 0.9 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.326 0.9 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.388 0.9 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.45 0.9 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.512 0.9 0.135 0.027 0.07 0 nero
+pezzo fermo scatola 0 0.574 0.9 0.135 0.027 0.07 0 rosso
+pezzo fermo tubo -0.17 1.8 0.87 0.17 1.8 0.87 0.018
+pezzo fermo tubo 0 1.8 0.87 0 1.8 0.60 0.018
+pezzo fermo tubo -0.02 1.8 0.60 0.02 1.8 0.60 0.05 nero
+pezzo mano_dx cavo 0 0 0 0 1.8 0.60 0.011 nero
 pezzo mano_dx palla 0 0 0 0.030 nero
-pezzo mano_sx cavo 0 0 0 0 1.8 0.98 0.011 nero
+pezzo mano_sx cavo 0 0 0 0 1.8 0.60 0.011 nero
 pezzo mano_sx palla 0 0 0 0.030 nero
 gomiti 0.5 -1 0.3
 palmo -0.5 0 0

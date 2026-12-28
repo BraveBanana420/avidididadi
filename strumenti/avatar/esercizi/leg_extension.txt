@@ -2,6 +2,7 @@
 # stessi muscoli della scheda (Leg_Extensions)
 muscoli quadricipiti
 durata 3.0
+tre_d si
 camera_yaw 58
 camera_altezza 9
 camera_centro 0 0.70 0.08

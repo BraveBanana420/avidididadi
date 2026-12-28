@@ -3,6 +3,7 @@
 muscoli lombari
 muscoli_secondari polpacci avambracci glutei femorali dorsali quadricipiti trapezi
 durata 3.4
+tre_d si
 elastico 0.8
 morbido 0.06
 pugno 1
