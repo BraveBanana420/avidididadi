@@ -29,112 +29,123 @@ pezzo fermo tubo 0 2.02 1.08 0 2.02 0.95 0.018
 pezzo fermo tubo -0.02 2.02 0.95 0.02 2.02 0.95 0.05 nero
 pezzo mani tubo -0.3 0 0 0.3 0 0 0.015
 pezzo mani cavo 0 0 0 0 2.02 0.95 0.007 nero
-gomiti 1 0.2 -0.2
 tempo 0.000
 bacino 0 0.945 -0.05
 bacino_pitch 20.00
 schiena 1
 testa -10.00
-mani_mondo 0.20 1.7187 0.5334
+mani_mondo 0.2000 1.7674 0.6002
 palmo 0 -0.394 0.308
 scapole 0.0200 0
 respiro 1.00
+gomiti 0.2000 -0.8074 0.5900
 tempo 0.190
 bacino 0 0.945 -0.05
 bacino_pitch 19.38
 schiena 1
 testa -9.69
-mani_mondo 0.20 1.6295 0.5854
+mani_mondo 0.2000 1.6617 0.6566
 palmo 0 -0.449 0.220
 scapole 0.0169 0
 respiro 0.90
+gomiti 0.2000 -0.9101 0.4143
 tempo 0.380
 bacino 0 0.945 -0.05
 bacino_pitch 17.89
 schiena 1
 testa -8.94
-mani_mondo 0.20 1.3853 0.6261
+mani_mondo 0.2000 1.3811 0.6964
 palmo 0 -0.500 -0.019
 scapole 0.0094 0
 respiro 0.65
+gomiti 0.2000 -0.9984 -0.0572
 tempo 0.570
 bacino 0 0.945 -0.05
 bacino_pitch 16.11
 schiena 1
 testa -8.06
-mani_mondo 0.20 1.1045 0.5132
+mani_mondo 0.2000 1.0637 0.5709
 palmo 0 -0.405 -0.293
 scapole 0.0006 0
 respiro 0.35
+gomiti 0.2000 -0.8147 -0.5799
 tempo 0.760
 bacino 0 0.945 -0.05
 bacino_pitch 14.62
 schiena 1
 testa -7.31
-mani_mondo 0.20 0.9448 0.3062
+mani_mondo 0.2000 0.8824 0.3369
 palmo 0 -0.218 -0.450
 scapole -0.0069 0
 respiro 0.10
+gomiti 0.2000 -0.4350 -0.9005
 tempo 0.950
 bacino 0 0.945 -0.05
 bacino_pitch 14.00
 schiena 1
 testa -7.00
-mani_mondo 0.20 0.9096 0.2000
+mani_mondo 0.2000 0.8413 0.2175
 palmo 0 -0.121 -0.485
 scapole -0.0100 0
 respiro 0.00
+gomiti 0.2000 -0.2414 -0.9704
 tempo 1.150
 bacino 0 0.945 -0.05
 bacino_pitch 14.00
 schiena 1
 testa -7.00
-mani_mondo 0.20 0.9096 0.2000
+mani_mondo 0.2000 0.8408 0.2181
 palmo 0 -0.121 -0.485
 scapole -0.0100 0
 respiro 0.00
+gomiti 0.2000 -0.2475 -0.9689
 tempo 1.400
 bacino 0 0.945 -0.05
 bacino_pitch 14.62
 schiena 1
 testa -7.31
-mani_mondo 0.20 0.9448 0.3062
+mani_mondo 0.2000 0.8826 0.3380
 palmo 0 -0.218 -0.450
 scapole -0.0069 0
 respiro 0.10
+gomiti 0.2000 -0.4494 -0.8933
 tempo 1.650
 bacino 0 0.945 -0.05
 bacino_pitch 16.11
 schiena 1
 testa -8.06
-mani_mondo 0.20 1.1045 0.5132
+mani_mondo 0.2000 1.0695 0.5654
 palmo 0 -0.405 -0.293
 scapole 0.0006 0
 respiro 0.35
+gomiti 0.2000 -0.8289 -0.5594
 tempo 1.900
 bacino 0 0.945 -0.05
 bacino_pitch 17.89
 schiena 1
 testa -8.94
-mani_mondo 0.20 1.3853 0.6261
+mani_mondo 0.2000 1.3830 0.6824
 palmo 0 -0.500 -0.019
 scapole 0.0094 0
 respiro 0.65
+gomiti 0.2000 -0.9992 -0.0402
 tempo 2.150
 bacino 0 0.945 -0.05
 bacino_pitch 19.38
 schiena 1
 testa -9.69
-mani_mondo 0.20 1.6295 0.5854
+mani_mondo 0.2000 1.6572 0.6469
 palmo 0 -0.449 0.220
 scapole 0.0169 0
 respiro 0.90
+gomiti 0.2000 -0.9117 0.4109
 tempo 2.400
 bacino 0 0.945 -0.05
 bacino_pitch 20.00
 schiena 1
 testa -10.00
-mani_mondo 0.20 1.7187 0.5334
+mani_mondo 0.2000 1.7649 0.5976
 palmo 0 -0.394 0.308
 scapole 0.0200 0
 respiro 1.00
+gomiti 0.2000 -0.8113 0.5846

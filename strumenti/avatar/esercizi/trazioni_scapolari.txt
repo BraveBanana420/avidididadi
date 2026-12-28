@@ -3,7 +3,7 @@
 muscoli trapezi
 muscoli_secondari dorsali
 durata 2.8
-elastico 0.8
+elastico 0
 morbido 0.06
 pugno 1
 camera_yaw 160
@@ -18,122 +18,123 @@ pezzo fermo tubo 0.7 0.03 -0.4 0.7 0.03 0.4 0.03
 gomiti 1 -0.8 0.1
 piedi_pitch 40
 palmo 0 0 0.5
+vivo 0
 tempo 0.000
-bacino 0 1.0900 -0.0200
+bacino 0.0000 1.0967 -0.0200
 bacino_pitch -0.00
 schiena -0.00
 testa -0.00
-mani_mondo 0.30 2.22 -0.02
+mani_mondo 0.3053 2.2217 -0.0246
 scapole 0.0550 -0.0000
 anca_dx 4 0 42
 anca_sx 0 0 30
 respiro 1.00
 tempo 0.160
-bacino 0 1.0999 -0.0231
+bacino 0.0000 1.1087 -0.0231
 bacino_pitch -0.52
 schiena -0.52
 testa -0.42
-mani_mondo 0.30 2.22 -0.02
+mani_mondo 0.3055 2.2220 -0.0257
 scapole 0.0446 -0.0021
 anca_dx 4 0 42
 anca_sx 0 0 30
 respiro 0.90
 tempo 0.320
-bacino 0 1.1234 -0.0306
+bacino 0.0000 1.1379 -0.0306
 bacino_pitch -1.76
 schiena -1.76
 testa -1.41
-mani_mondo 0.30 2.22 -0.02
+mani_mondo 0.3049 2.2232 -0.0289
 scapole 0.0198 -0.0070
 anca_dx 4 0 42
 anca_sx 0 0 30
 respiro 0.65
 tempo 0.480
-bacino 0 1.1516 -0.0394
+bacino 0.0000 1.1777 -0.0394
 bacino_pitch -3.24
 schiena -3.24
 testa -2.59
-mani_mondo 0.30 2.22 -0.02
+mani_mondo 0.3062 2.2244 -0.0321
 scapole -0.0098 -0.0130
 anca_dx 4 0 42
 anca_sx 0 0 30
 respiro 0.35
 tempo 0.640
-bacino 0 1.1751 -0.0469
+bacino 0.0000 1.2109 -0.0469
 bacino_pitch -4.48
 schiena -4.48
 testa -3.58
-mani_mondo 0.30 2.22 -0.02
+mani_mondo 0.3058 2.2255 -0.0346
 scapole -0.0346 -0.0179
 anca_dx 4 0 42
 anca_sx 0 0 30
 respiro 0.10
 tempo 0.800
-bacino 0 1.1850 -0.0500
+bacino 0.0000 1.2274 -0.0500
 bacino_pitch -5.00
 schiena -5.00
 testa -4.00
-mani_mondo 0.30 2.22 -0.02
+mani_mondo 0.3074 2.2258 -0.0353
 scapole -0.0450 -0.0200
 anca_dx 4 0 42
 anca_sx 0 0 30
 respiro 0.00
 tempo 1.250
-bacino 0 1.1850 -0.0500
+bacino 0.0000 1.2280 -0.0500
 bacino_pitch -5.00
 schiena -5.00
 testa -4.00
-mani_mondo 0.30 2.22 -0.02
+mani_mondo 0.3071 2.2259 -0.0355
 scapole -0.0450 -0.0200
 anca_dx 4 0 42
 anca_sx 0 0 30
 respiro 0.00
 tempo 1.450
-bacino 0 1.1751 -0.0469
+bacino 0.0000 1.2124 -0.0469
 bacino_pitch -4.48
 schiena -4.48
 testa -3.58
-mani_mondo 0.30 2.22 -0.02
+mani_mondo 0.3058 2.2257 -0.0350
 scapole -0.0346 -0.0179
 anca_dx 4 0 42
 anca_sx 0 0 30
 respiro 0.10
 tempo 1.650
-bacino 0 1.1516 -0.0394
+bacino 0.0000 1.1786 -0.0394
 bacino_pitch -3.24
 schiena -3.24
 testa -2.59
-mani_mondo 0.30 2.22 -0.02
+mani_mondo 0.3055 2.2247 -0.0327
 scapole -0.0098 -0.0130
 anca_dx 4 0 42
 anca_sx 0 0 30
 respiro 0.35
 tempo 1.850
-bacino 0 1.1234 -0.0306
+bacino 0.0000 1.1398 -0.0306
 bacino_pitch -1.76
 schiena -1.76
 testa -1.41
-mani_mondo 0.30 2.22 -0.02
+mani_mondo 0.3055 2.2234 -0.0295
 scapole 0.0198 -0.0070
 anca_dx 4 0 42
 anca_sx 0 0 30
 respiro 0.65
 tempo 2.050
-bacino 0 1.0999 -0.0231
+bacino 0.0000 1.1090 -0.0231
 bacino_pitch -0.52
 schiena -0.52
 testa -0.42
-mani_mondo 0.30 2.22 -0.02
+mani_mondo 0.3053 2.2223 -0.0265
 scapole 0.0446 -0.0021
 anca_dx 4 0 42
 anca_sx 0 0 30
 respiro 0.90
 tempo 2.250
-bacino 0 1.0900 -0.0200
+bacino 0.0000 1.0969 -0.0200
 bacino_pitch -0.00
 schiena -0.00
 testa -0.00
-mani_mondo 0.30 2.22 -0.02
+mani_mondo 0.3054 2.2218 -0.0251
 scapole 0.0550 -0.0000
 anca_dx 4 0 42
 anca_sx 0 0 30
