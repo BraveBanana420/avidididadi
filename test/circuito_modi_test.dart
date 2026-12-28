@@ -306,6 +306,7 @@ void main() {
       ]) {
         expect('REGOLE PER GLI ESERCIZI'.allMatches(m), hasLength(1));
         expect(m, contains('mai il totale'));
+        expect(m, contains('sono solo esempi'));
       }
       final righe = righeForzaAssistente(
         oggi: oggi,
