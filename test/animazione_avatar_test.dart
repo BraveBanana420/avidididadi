@@ -129,7 +129,7 @@ void main() {
     await t.pump();
   }
 
-  testWidgets('il 3D nasce al tocco, copre la WebP da pronto e si chiude', (
+  testWidgets('il 3D nasce al tocco, copre il video da pronto e si chiude', (
     t,
   ) async {
     await mostra(t);
@@ -168,7 +168,7 @@ void main() {
     expect(freccia, findsOneWidget);
   });
 
-  testWidgets('se il 3D dà errore resta la WebP, senza freccia', (t) async {
+  testWidgets('se il 3D dà errore resta il video, senza freccia', (t) async {
     await mostra(t);
     await apri(t);
     web.create.single.messaggio('errore: WebGL2 non disponibile');
@@ -179,7 +179,7 @@ void main() {
     expect(find.byType(IconButton), findsNothing);
   });
 
-  testWidgets('se il 3D non risponde mai si torna alla WebP', (t) async {
+  testWidgets('se il 3D non risponde mai si torna al video', (t) async {
     await mostra(t);
     await apri(t);
     await t.pump(attesaAvatar3d);

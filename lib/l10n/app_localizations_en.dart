@@ -3396,7 +3396,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String scheda(Object p0) {
-    return '$p0\'s plan';
+    return 'The $p0 plan';
   }
 
   @override

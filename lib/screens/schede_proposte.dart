@@ -90,7 +90,7 @@ class SchedaAllenamenti extends StatelessWidget {
                     !a.data.isBefore(oggi),
               ))
                 Text(
-                  l10n.prendePostoSedutaQuel(a.sport.toLowerCase()),
+                  l10n.prendePostoSedutaQuel(mostra(a.sport).toLowerCase()),
                   style: t.bodySmall,
                 ),
             ],

@@ -1,4 +1,5 @@
 import 'esecuzione.dart';
+import 'l10n/vocabolario.dart';
 import 'models.dart';
 import 'potenza.dart';
 import 'l10n/lingua.dart';
@@ -79,7 +80,7 @@ AllenamentoAgente allenamentoDa(Map<String, dynamic> m) {
     throw FormatException(l10n.allenamentoServono140(isoData(data)));
   }
   final nome = _testo(m['nome'], 60).isEmpty
-      ? l10n.allenamento(sport.toLowerCase())
+      ? maiuscola(l10n.allenamento(mostra(sport).toLowerCase()))
       : _testo(m['nome'], 60);
   final id = idAllenamentoAgente(data, sport);
   final passi = <WorkoutStep>[];

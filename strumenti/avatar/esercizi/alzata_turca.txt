@@ -1,4 +1,5 @@
 # alzata turca: da terra in piedi con il kettlebell sempre in alto a destra
+# braccio destro sempre teso: il bersaglio della mano sta 80 cm sopra la spalla, piu' della lunghezza del braccio, cosi' il gomito non si piega mai
 # stessi muscoli della scheda (Kettlebell_Turkish_Get-Up_Squat_style)
 muscoli spalle
 muscoli_secondari addominali obliqui polpacci femorali quadricipiti tricipiti
@@ -27,7 +28,7 @@ torsione 0
 laterale 0
 schiena 2
 testa 10
-mani_mondo_dx 0.1900 0.7600 -0.4800
+mani_mondo_dx 0.1994 0.9644 -0.4904
 mani_mondo_sx -0.6200 0.0500 -0.3000
 palmo_sx 0 -1 0
 piedi_sx -0.1600 0.0800 0.8400
@@ -40,7 +41,7 @@ torsione 14
 laterale 10
 schiena 10
 testa 0
-mani_mondo_dx 0.1400 1.0600 -0.3400
+mani_mondo_dx 0.1554 1.2849 -0.4231
 mani_mondo_sx -0.4200 0.0500 -0.2000
 palmo_sx 0 -1 0
 piedi_sx -0.1700 0.0800 0.8400
@@ -53,7 +54,7 @@ torsione 10
 laterale 6
 schiena 6
 testa 0
-mani_mondo_dx 0.1300 1.2200 -0.1700
+mani_mondo_dx 0.1711 1.4449 -0.2494
 mani_mondo_sx -0.3700 0.023 -0.3400
 palmo_sx 0 -1 0
 piedi_sx -0.1800 0.0800 0.8400
@@ -66,7 +67,7 @@ torsione 8
 laterale 16
 schiena 2
 testa 0
-mani_mondo_dx 0.1200 1.4500 -0.1200
+mani_mondo_dx 0.1441 1.7288 -0.1870
 mani_mondo_sx -0.3800 0.023 -0.3200
 palmo_sx 0 -1 0
 piedi_sx -0.2400 0.1300 0.4600
@@ -79,7 +80,7 @@ torsione 10
 laterale 16
 schiena 2
 testa 0
-mani_mondo_dx 0.1300 1.5600 0.0200
+mani_mondo_dx 0.1401 1.8452 0.0188
 mani_mondo_sx -0.4000 0.3000 -0.1000
 palmo_sx 0 -0.4 0.1
 piedi_sx -0.1200 0.1900 -0.4000
@@ -92,7 +93,7 @@ torsione 0
 laterale 0
 schiena 1
 testa 0
-mani_mondo_dx 0.2000 1.6600 0.0300
+mani_mondo_dx 0.1977 1.8326 0.0622
 mani_mondo_sx -0.2900 0.5200 0.0600
 palmo_sx 0 -0.4 0.1
 piedi_sx -0.1200 0.1780 -0.4400
@@ -105,7 +106,7 @@ torsione 0
 laterale 0
 schiena 2
 testa 0
-mani_mondo_dx 0.2000 1.9400 0.3000
+mani_mondo_dx 0.2000 2.1093 0.3586
 mani_mondo_sx -0.2900 0.8000 0.3000
 palmo_sx 0 -0.4 0.1
 piedi_sx -0.1200 0.2000 -0.1000
@@ -118,7 +119,7 @@ torsione 0
 laterale 0
 schiena 1
 testa 0
-mani_mondo_dx 0.2000 2.1200 0.4000
+mani_mondo_dx 0.2000 2.2850 0.4121
 mani_mondo_sx -0.2800 0.8800 0.4200
 palmo_sx 0 -0.4 0.1
 piedi_sx -0.1300 0.0900 0.4000
@@ -131,7 +132,7 @@ torsione 0
 laterale 0
 schiena 1
 testa 0
-mani_mondo_dx 0.2000 2.1200 0.4000
+mani_mondo_dx 0.2000 2.2871 0.4152
 mani_mondo_sx -0.2800 0.8800 0.4200
 palmo_sx 0 -0.4 0.1
 piedi_sx -0.1300 0.0900 0.4000
@@ -144,7 +145,7 @@ torsione 0
 laterale 0
 schiena 2
 testa 0
-mani_mondo_dx 0.2000 1.9400 0.3000
+mani_mondo_dx 0.2000 2.1291 0.3834
 mani_mondo_sx -0.2900 0.8000 0.3000
 palmo_sx 0 -0.4 0.1
 piedi_sx -0.1200 0.2000 -0.1000
@@ -157,7 +158,7 @@ torsione 0
 laterale 0
 schiena 1
 testa 0
-mani_mondo_dx 0.2000 1.6600 0.0300
+mani_mondo_dx 0.1999 1.8381 0.0656
 mani_mondo_sx -0.2900 0.5200 0.0600
 palmo_sx 0 -0.4 0.1
 piedi_sx -0.1200 0.1780 -0.4400
@@ -170,7 +171,7 @@ torsione 10
 laterale 16
 schiena 2
 testa 0
-mani_mondo_dx 0.1300 1.5600 0.0200
+mani_mondo_dx 0.1430 1.8474 0.0129
 mani_mondo_sx -0.4000 0.3000 -0.1000
 palmo_sx 0 -0.4 0.1
 piedi_sx -0.1200 0.1900 -0.4000
@@ -183,7 +184,7 @@ torsione 8
 laterale 16
 schiena 2
 testa 0
-mani_mondo_dx 0.1200 1.4500 -0.1200
+mani_mondo_dx 0.1429 1.7455 -0.1736
 mani_mondo_sx -0.3800 0.023 -0.3200
 palmo_sx 0 -1 0
 piedi_sx -0.2400 0.1300 0.4600
@@ -196,7 +197,7 @@ torsione 10
 laterale 6
 schiena 6
 testa 0
-mani_mondo_dx 0.1300 1.2200 -0.1700
+mani_mondo_dx 0.1708 1.4563 -0.2381
 mani_mondo_sx -0.3700 0.023 -0.3400
 palmo_sx 0 -1 0
 piedi_sx -0.1800 0.0800 0.8400
@@ -209,7 +210,7 @@ torsione 14
 laterale 10
 schiena 10
 testa 0
-mani_mondo_dx 0.1400 1.0600 -0.3400
+mani_mondo_dx 0.1547 1.2984 -0.4138
 mani_mondo_sx -0.4200 0.0500 -0.2000
 palmo_sx 0 -1 0
 piedi_sx -0.1700 0.0800 0.8400

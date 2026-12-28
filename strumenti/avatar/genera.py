@@ -1,12 +1,13 @@
 #!/usr/bin/env python3
-"""Genera le animazioni WebP degli esercizi.
+"""Genera i video MP4 degli esercizi.
 uso: python3 genera.py [--stile STILE] [nome ...]     senza nomi: tutti gli esercizi
      python3 genera.py --prova nome [--stile STILE]    foglio PNG con 8 fotogrammi, per controllare in fretta
      python3 genera.py --verifica [nome ...]           controlla collisioni, pavimento e scatti
 stili: anatomico (pelle color carne, predefinito), manichino (pelle grigia), muscoli (mappa con i muscoli che lavorano in rosso), lowpoly, tutti
-per ogni esercizio escono: webp/nome_stile.webp (inquadratura fissa) e i dati per la vista 3D da girare a mano (3d/dati, 3d/pelle).
+per ogni esercizio escono: video/nome_stile.mp4 (inquadratura fissa), video/nome_stile.webp (il primo fotogramma, fermo) e i dati per la vista 3D da girare a mano (3d/dati, 3d/pelle).
 I video, tranne lowpoly, si disegnano con il visore 3D (3d/avatar3d.js) dentro Chromium: luci da studio, ombre morbide, riflesso sul pavimento.
---senza-3d salta i dati della vista 3D; --giro aggiunge nome_stile_giro.webp, con la camera che gira da sola di 360 gradi"""
+--senza-3d salta i dati della vista 3D; --giro aggiunge webp/nome_stile_giro.webp, con la camera che gira da sola di 360 gradi
+Serve ffmpeg con libx264 (oppure il percorso nella variabile FFMPEG)."""
 import base64, gzip, io, json, os, queue, re, shutil, subprocess, sys, pathlib, tempfile, threading
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
@@ -14,12 +15,12 @@ import numpy as np
 from concurrent.futures import ThreadPoolExecutor
 from PIL import Image
 QUI = pathlib.Path(__file__).resolve().parent
-L, A, FPS, QUALITA = 1728, 864, 25, 75
-WEBP = (1440, 720)   # nitide a tutta larghezza anche sugli schermi Quad HD; si disegna piu' grande e si riduce: bordi piu' puliti
+L, A, FPS, QUALITA = 1728, 864, 25, 20   # QUALITA: crf di H.264, piu' basso = piu' bello e piu' pesante
+MISURA = (1440, 720)   # nitide a tutta larghezza anche sugli schermi Quad HD; si disegna piu' grande e si riduce: bordi piu' puliti
 GIRO_SECONDI, GIRO_QUALITA = 8, 70   # durata indicativa del giro: si arrotonda a ripetizioni intere
 STILI = ('anatomico', 'manichino', 'muscoli', 'lowpoly')
 subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-w', '-o', QUI/'figura', QUI/'figura.c', '-lm'], check=True)
-(QUI/'webp').mkdir(exist_ok=True)
+(QUI/'video').mkdir(exist_ok=True)
 arg = sys.argv[1:]
 giri = (False, True) if '--giro' in arg else (False,)
 tre_d = '--senza-3d' not in arg
@@ -42,11 +43,21 @@ def disegna(nome, st, l=L, a=A, fps=FPS, giro=False):
     k = l*a*3
     return [Image.frombytes('RGB', (l, a), b[i:i+k]) for i in range(0, len(b), k)]
 
-def animazione(x, fr=None):
-    nome, st, giro = x
-    if fr is None: fr = [f.resize(WEBP, Image.LANCZOS) for f in disegna(nome, st, giro=giro)]
-    f = QUI/'webp'/f"{nome}_{st}{'_giro' if giro else ''}.webp"
-    fr[0].save(f, save_all=True, append_images=fr[1:], duration=round(1000/FPS), loop=0, quality=GIRO_QUALITA if giro else QUALITA, method=4)
+def video(nome, st, fr):
+    """H.264, che ogni Android sa leggere: pesa circa un terzo della WebP animata. Accanto, il primo fotogramma fermo."""
+    f = QUI/'video'/f'{nome}_{st}.mp4'; tmp = f.with_suffix('.tmp.mp4')
+    subprocess.run([os.environ.get('FFMPEG', 'ffmpeg'), '-y', '-loglevel', 'error', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', '%dx%d' % fr[0].size, '-r', str(FPS), '-i', '-',
+                    '-vf', 'scale=out_color_matrix=bt709:out_range=tv', '-c:v', 'libx264', '-profile:v', 'high', '-crf', str(QUALITA), '-preset', 'slow', '-pix_fmt', 'yuv420p',
+                    '-colorspace', 'bt709', '-color_primaries', 'bt709', '-color_trc', 'bt709', '-color_range', 'tv', '-movflags', '+faststart', '-map_metadata', '-1', '-an', tmp],
+                   input=b''.join(x.tobytes() for x in fr), check=True)
+    fr[0].save(f.with_suffix('.webp'), quality=80, method=6)
+    tmp.replace(f)   # alla fine: un video a meta' non resta mai
+    return f'{f.name}: {len(fr)} fotogrammi, {f.stat().st_size//1024} KB'
+
+def giro_webp(nome, st):
+    fr = [f.resize(MISURA, Image.LANCZOS) for f in disegna(nome, st, giro=True)]
+    (QUI/'webp').mkdir(exist_ok=True); f = QUI/'webp'/f'{nome}_{st}_giro.webp'
+    fr[0].save(f, save_all=True, append_images=fr[1:], duration=round(1000/FPS), loop=0, quality=GIRO_QUALITA, method=4)
     return f'{f.name}: {len(fr)} fotogrammi, {f.stat().st_size//1024} KB'
 
 # ---------- vista 3D: i file sono .js con i dati in base64, cosi' si aprono anche da file locale (WebView) senza server
@@ -108,7 +119,7 @@ def chromium():
         if c and shutil.which(c): return shutil.which(c)
     sys.exit('serve Chromium o Chrome: metti il percorso nella variabile CHROMIUM')
 
-def fotografa(lavori, finito, misura=WEBP):
+def fotografa(lavori, finito, misura=MISURA):
     """lavori: [(nome, stile)] oppure [(nome, stile, quanti fotogrammi)]. Chiama finito(nome, stile, immagini) in un altro filo."""
     errori, coda, aperti, posto = [], queue.Queue(), {}, threading.Semaphore((os.cpu_count() or 2) + 3)
     with tempfile.TemporaryDirectory(ignore_cleanup_errors=True) as tmp, ThreadPoolExecutor(2) as pool:
@@ -174,9 +185,11 @@ elif arg[:1] == ['--verifica']:
     for n in elenco(arg[1:]):
         print(n, flush=True); subprocess.run([QUI/'figura', QUI/'esercizi'/f'{n}.txt', 'verifica'])
 else:
-    fotografa([(n, s) for n in elenco(arg) for s in stili if s != 'lowpoly'], lambda n, s, fr: print(animazione((n, s, False), fr), flush=True))
-    with ThreadPoolExecutor(os.cpu_count() or 2) as ex:   # il giro della camera e lo stile lowpoly restano al disegno classico
-        for r in ex.map(animazione, [(n, s, g) for n in elenco(arg) for s in stili for g in giri if g or s == 'lowpoly']): print(r, flush=True)
+    fotografa([(n, s) for n in elenco(arg) for s in stili if s != 'lowpoly'], lambda n, s, fr: print(video(n, s, fr), flush=True))
+    for n in elenco(arg):   # il giro della camera e lo stile lowpoly restano al disegno classico
+        for st in stili:
+            if st == 'lowpoly': print(video(n, st, [f.resize(MISURA, Image.LANCZOS) for f in disegna(n, st)]), flush=True)
+            if len(giri) == 2: print(giro_webp(n, st), flush=True)
     if tre_d:
         # niente 3D con attrezzi e macchine: li' la posizione e' obbligata e girarla non serve
         testo = {n: (QUI/'esercizi'/f'{n}.txt').read_text() for n in elenco(arg)}

@@ -623,9 +623,11 @@ class _SenzaEsercizi extends StatelessWidget {
               daCreare
                   ? (forza
                         ? l10n.faiPreparareAllApp
-                        : l10n.faiPreparareAllApp2(sport.toLowerCase()))
+                        : l10n.faiPreparareAllApp2(mostra(sport).toLowerCase()))
                   : l10n.muovitiRitmoFacileDevi(
-                      durataMin > 0 ? '$durataMin minuti' : l10n.tempoHai,
+                      durataMin > 0
+                          ? l10n.quantiMinuti(durataMin)
+                          : l10n.tempoHai,
                     ),
             ),
             if (daCreare) ...[
@@ -638,7 +640,7 @@ class _SenzaEsercizi extends StatelessWidget {
                   ),
                 ),
                 icon: const Icon(Icons.auto_awesome_rounded),
-                label: Text(l10n.preparaSedute2(sport.toLowerCase())),
+                label: Text(l10n.preparaSedute2(mostra(sport).toLowerCase())),
               ),
             ],
           ],
