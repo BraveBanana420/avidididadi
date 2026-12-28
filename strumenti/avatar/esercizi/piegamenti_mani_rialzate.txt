@@ -13,7 +13,7 @@ ginocchia 0 -1 0.1
 tre_d si
 camera_centro 0 0.58 -0.45
 zoom 1.15
-mani_mondo 0.25 0.465 0.0
+mani_mondo 0.25 0.443 0.0
 pezzo fermo scatola 0 0.38 0.12 0.45 0.04 0.18 imbottito
 pezzo fermo tubo -0.38 0.34 0 -0.38 0 0 0.02
 pezzo fermo tubo 0.38 0.34 0 0.38 0 0 0.02
