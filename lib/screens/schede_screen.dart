@@ -30,27 +30,30 @@ class SchedeScreen extends StatelessWidget {
     final sport = await showModalBottomSheet<String>(
       context: context,
       showDragHandle: true,
+      isScrollControlled: true, // con i caratteri grandi serve più spazio
       builder: (c) => SafeArea(
         child: Material(
           type: MaterialType.transparency,
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
-            children: [
-              for (final (sp, testo) in [
-                ('Forza', l10n.eserciziSerieRipetizioniKg),
-                ('Corsa', l10n.passiTempoODistanza),
-                ('Camminata', l10n.passiTempoODistanza),
-                ('Bici', l10n.passiTempoODistanza2),
-                ('Nuoto', l10n.vaschePasso100M),
-              ])
-                if (state.attivitaScelta(sp))
-                  ListTile(
-                    leading: Icon(iconaSport(sp), color: coloreSport(sp)),
-                    title: Text(sp),
-                    subtitle: Text(testo),
-                    onTap: () => Navigator.pop(c, sp),
-                  ),
-            ],
+          child: SingleChildScrollView(
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                for (final (sp, testo) in [
+                  ('Forza', l10n.eserciziSerieRipetizioniKg),
+                  ('Corsa', l10n.passiTempoODistanza),
+                  ('Camminata', l10n.passiTempoODistanza),
+                  ('Bici', l10n.passiTempoODistanza2),
+                  ('Nuoto', l10n.vaschePasso100M),
+                ])
+                  if (state.attivitaScelta(sp))
+                    ListTile(
+                      leading: Icon(iconaSport(sp), color: coloreSport(sp)),
+                      title: Text(mostra(sp)),
+                      subtitle: Text(testo),
+                      onTap: () => Navigator.pop(c, sp),
+                    ),
+              ],
+            ),
           ),
         ),
       ),
@@ -80,7 +83,7 @@ class SchedeScreen extends StatelessWidget {
           Widget riga(Scheda s, bool linea) => RigaPulse(
             segno: IconaQuadrata(iconaSport(s.sport), evidenza: s.valida(oggi)),
             titolo: s.nome.isEmpty
-                ? l10n.scheda3(s.sport.toLowerCase())
+                ? maiuscola(l10n.scheda3(mostra(s.sport).toLowerCase()))
                 : s.nome,
             sottotitolo: [
               descriviValidita(s),
@@ -259,7 +262,7 @@ class _SchedaScreenState extends State<SchedaScreen> {
   Future<bool?> _conferma(int giorno, List<Slot> tolti, Slot aggiunto) {
     String descrivi(Slot x) => [
       titoloSessione(x.sport, x.tipo),
-      x.fascia.toLowerCase(),
+      mostra(x.fascia).toLowerCase(),
       '${x.durataMin} min',
     ].join(' · ');
     final nome = giorniSettimana[giorno - 1];
@@ -445,7 +448,7 @@ class _SchedaScreenState extends State<SchedaScreen> {
             Text(
               _forza
                   ? l10n.ogniGiornoSchedaBusto
-                  : l10n.ogniSedutaSchedaRipetute(_sport.toLowerCase()),
+                  : l10n.ogniSedutaSchedaRipetute(mostra(_sport).toLowerCase()),
               style: t.bodySmall,
             ),
             if (senzaForza.isNotEmpty)
@@ -454,7 +457,7 @@ class _SchedaScreenState extends State<SchedaScreen> {
                 child: Text(
                   l10n.nellaSettimanaTipoNon(
                     senzaForza.map((d) => giorniSettimana[d - 1]).join(', '),
-                    _sport.toLowerCase(),
+                    mostra(_sport).toLowerCase(),
                   ),
                   style: t.bodySmall?.copyWith(
                     color: Theme.of(context).colorScheme.error,
@@ -1037,7 +1040,10 @@ Future<EsercizioScheda?> modificaPasso(
               crossAxisAlignment: CrossAxisAlignment.stretch,
               spacing: 12,
               children: [
-                Text(l10n.passo2(sport.toLowerCase()), style: t.titleLarge),
+                Text(
+                  maiuscola(l10n.passo2(mostra(sport).toLowerCase())),
+                  style: t.titleLarge,
+                ),
                 Wrap(
                   spacing: 8,
                   children: [

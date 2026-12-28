@@ -151,7 +151,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String allenamento(Object p0) {
-    return 'Προπόνηση $p0';
+    return 'Προπόνηση: $p0';
   }
 
   @override
@@ -3427,7 +3427,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String scheda(Object p0) {
-    return 'Το πρόγραμμα του/της $p0';
+    return 'Το πρόγραμμα ($p0)';
   }
 
   @override
@@ -5486,7 +5486,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String prendePostoSedutaQuel(Object p0) {
-    return 'Παίρνει τη θέση της προπόνησης $p0 εκείνης της μέρας.';
+    return 'Παίρνει τη θέση της προπόνησης ($p0) εκείνης της μέρας.';
   }
 
   @override
@@ -5624,7 +5624,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String scheda3(Object p0) {
-    return 'Πρόγραμμα $p0';
+    return 'Πρόγραμμα: $p0';
   }
 
   @override
@@ -5820,7 +5820,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String passo2(Object p0) {
-    return 'Βήμα $p0';
+    return 'Βήμα: $p0';
   }
 
   @override
@@ -6373,7 +6373,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String faiPreparareAllApp2(Object p0) {
-    return 'Άφησε την εφαρμογή να ετοιμάσει τις προπονήσεις $p0: καθεμία με τις δικές της οδηγίες βήμα βήμα.';
+    return 'Άφησε την εφαρμογή να ετοιμάσει τις προπονήσεις ($p0): καθεμία με τις δικές της οδηγίες βήμα βήμα.';
   }
 
   @override
@@ -6386,7 +6386,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String preparaSedute2(Object p0) {
-    return 'Ετοίμασε τις προπονήσεις $p0';
+    return 'Ετοίμασε τις προπονήσεις ($p0)';
   }
 
   @override

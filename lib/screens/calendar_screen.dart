@@ -1902,7 +1902,7 @@ class PromemoriaScheda extends StatelessWidget {
     final scheme = Theme.of(context).colorScheme;
     final durata = s.durataGiorni ?? 15;
     final nome = s.nome.isEmpty
-        ? l10n.scheda(s.sport.toLowerCase())
+        ? l10n.scheda(mostra(s.sport).toLowerCase())
         : l10n.scheda2(s.nome);
     return Card(
       color: scheme.primaryContainer,

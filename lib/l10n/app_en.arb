@@ -928,7 +928,7 @@
   "traGiorni": "in {p0} days",
   "allunga": "Extend",
   "piuTardi": "Later",
-  "scheda": "{p0}'s plan",
+  "scheda": "The {p0} plan",
   "scheda2": "The plan \"{p0}\"",
   "finitaIntantoSeduteSono": "{p0} ended on {p1}. Meanwhile the sessions are the ones prepared by the app.",
   "rinnovaGiorni": "Renew for {p0} days",
