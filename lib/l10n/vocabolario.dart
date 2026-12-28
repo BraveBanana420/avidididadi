@@ -99,6 +99,7 @@ const _inglese = {
   'Riscaldamento': 'Warm-up',
   'Principale': 'Main set',
   'Defaticamento': 'Cool-down',
+  'Più giri possibili': 'As many rounds as possible',
 };
 
 /// Gli stessi nomi in greco. Nomi d'uso comune tra chi si allena in Grecia
@@ -198,6 +199,7 @@ const _greco = {
   'Riscaldamento': 'Ζέσταμα',
   'Principale': 'Κύριο μέρος',
   'Defaticamento': 'Αποθεραπεία',
+  'Più giri possibili': 'Όσους περισσότερους γύρους μπορείς',
 };
 
 /// I nomi tradotti, per lingua (in italiano restano come sono).

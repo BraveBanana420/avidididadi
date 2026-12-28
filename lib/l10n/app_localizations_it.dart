@@ -8339,20 +8339,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String get crcGiri => 'Giri';
 
   @override
-  String get crcTraEsercizi => 'Recupero tra gli esercizi';
+  String get crcTraEsercizi => 'Riposo tra un esercizio e l\'altro';
 
   @override
-  String get crcTraGiri => 'Recupero tra i giri';
+  String get crcTraGiri => 'Riposo tra un giro e l\'altro';
 
   @override
   String get crcVuoto => 'Aggiungi gli esercizi da fare in ogni giro.';
-
-  @override
-  String get crcTempiPronti => 'Stesso tempo per tutti';
-
-  @override
-  String get crcTempiProntiSpiega =>
-      'Secondi di lavoro e di recupero. Per le ripetizioni tocca un esercizio.';
 
   @override
   String get crcFine => 'Dopo il circuito';
@@ -8410,24 +8403,25 @@ class AppLocalizationsIt extends AppLocalizations {
   String get crcTogliGiro => 'Togli un giro';
 
   @override
-  String get crcAGiri => 'A giri';
+  String get crcAGiri => 'Giri fissi';
 
   @override
-  String get crcAGiriSpiega => 'Un numero fisso di giri, con i recuperi.';
+  String get crcAGiriSpiega =>
+      'Fai tutti gli esercizi in fila, riposi e ricominci, per il numero di giri che scegli. Il più semplice per iniziare.';
 
   @override
   String get crcAmrapSpiega =>
-      'Più giri possibili nel tempo che scegli: a ogni giro tocchi \"Giro fatto\".';
+      'Scegli quanti minuti: ripeti gli esercizi in fila finché il tempo non finisce, al tuo ritmo, e a ogni giro tocchi \"Giro fatto\". Si chiama anche AMRAP.';
 
   @override
   String get crcEmomSpiega =>
-      'Un esercizio all\'inizio di ogni minuto: quando hai finito, riposi fino al minuto dopo.';
+      'Ogni minuto parte un esercizio: lo fai e riposi fino al minuto dopo. Prima finisci, più riposi. Si chiama anche EMOM.';
 
   @override
   String get crcMinuti => 'Minuti';
 
   @override
-  String get crcAllaFine => 'Recupero alla fine';
+  String get crcAllaFine => 'Riposo alla fine';
 
   @override
   String crcAgNonValido(Object p0) {
@@ -8464,4 +8458,42 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get sostituireSalvatiTesto =>
       'La versione salvata viene sostituita da quella dell\'assistente, anche nei giorni in cui è già in calendario.';
+
+  @override
+  String crcInTutto(Object p0) {
+    return 'circa $p0 min in tutto';
+  }
+
+  @override
+  String get crcRiscaldamento => 'Riscaldamento';
+
+  @override
+  String get crcOgniGiro => 'Quanto farne in ogni giro.';
+
+  @override
+  String get crcPerLato => 'Per lato';
+
+  @override
+  String get crcPerLatoSpiega =>
+      'Il numero vale per ogni lato: 12 sono 12 a destra e 12 a sinistra.';
+
+  @override
+  String get crcAgContorno =>
+      'Riscaldamento e defaticamento li aggiunge l\'app.';
+
+  @override
+  String get crcPiuGiri => 'Più giri possibili';
+
+  @override
+  String get crcUnoAlMinuto => 'Uno al minuto';
+
+  @override
+  String crcPiuGiriIn(Object p0) {
+    return 'più giri possibili in $p0 min';
+  }
+
+  @override
+  String crcOgniMinutoPer(Object p0) {
+    return 'un esercizio al minuto per $p0 min';
+  }
 }

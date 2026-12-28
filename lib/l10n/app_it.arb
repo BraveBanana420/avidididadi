@@ -12173,24 +12173,16 @@
   "@crcGiri": {
     "description": "circuito"
   },
-  "crcTraEsercizi": "Recupero tra gli esercizi",
+  "crcTraEsercizi": "Riposo tra un esercizio e l'altro",
   "@crcTraEsercizi": {
     "description": "circuito"
   },
-  "crcTraGiri": "Recupero tra i giri",
+  "crcTraGiri": "Riposo tra un giro e l'altro",
   "@crcTraGiri": {
     "description": "circuito"
   },
   "crcVuoto": "Aggiungi gli esercizi da fare in ogni giro.",
   "@crcVuoto": {
-    "description": "circuito"
-  },
-  "crcTempiPronti": "Stesso tempo per tutti",
-  "@crcTempiPronti": {
-    "description": "circuito"
-  },
-  "crcTempiProntiSpiega": "Secondi di lavoro e di recupero. Per le ripetizioni tocca un esercizio.",
-  "@crcTempiProntiSpiega": {
     "description": "circuito"
   },
   "crcFine": "Dopo il circuito",
@@ -12294,19 +12286,19 @@
   "@crcTogliGiro": {
     "description": "circuito"
   },
-  "crcAGiri": "A giri",
+  "crcAGiri": "Giri fissi",
   "@crcAGiri": {
     "description": "circuito"
   },
-  "crcAGiriSpiega": "Un numero fisso di giri, con i recuperi.",
+  "crcAGiriSpiega": "Fai tutti gli esercizi in fila, riposi e ricominci, per il numero di giri che scegli. Il più semplice per iniziare.",
   "@crcAGiriSpiega": {
     "description": "circuito"
   },
-  "crcAmrapSpiega": "Più giri possibili nel tempo che scegli: a ogni giro tocchi \"Giro fatto\".",
+  "crcAmrapSpiega": "Scegli quanti minuti: ripeti gli esercizi in fila finché il tempo non finisce, al tuo ritmo, e a ogni giro tocchi \"Giro fatto\". Si chiama anche AMRAP.",
   "@crcAmrapSpiega": {
     "description": "circuito"
   },
-  "crcEmomSpiega": "Un esercizio all'inizio di ogni minuto: quando hai finito, riposi fino al minuto dopo.",
+  "crcEmomSpiega": "Ogni minuto parte un esercizio: lo fai e riposi fino al minuto dopo. Prima finisci, più riposi. Si chiama anche EMOM.",
   "@crcEmomSpiega": {
     "description": "circuito"
   },
@@ -12314,7 +12306,7 @@
   "@crcMinuti": {
     "description": "circuito"
   },
-  "crcAllaFine": "Recupero alla fine",
+  "crcAllaFine": "Riposo alla fine",
   "@crcAllaFine": {
     "description": "circuito"
   },
@@ -12377,5 +12369,60 @@
   "sostituireSalvatiTesto": "La versione salvata viene sostituita da quella dell'assistente, anche nei giorni in cui è già in calendario.",
   "@sostituireSalvatiTesto": {
     "description": "schede_proposte.dart"
+  },
+  "crcInTutto": "circa {p0} min in tutto",
+  "@crcInTutto": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcRiscaldamento": "Riscaldamento",
+  "@crcRiscaldamento": {
+    "description": "circuito"
+  },
+  "crcOgniGiro": "Quanto farne in ogni giro.",
+  "@crcOgniGiro": {
+    "description": "circuito"
+  },
+  "crcPerLato": "Per lato",
+  "@crcPerLato": {
+    "description": "circuito"
+  },
+  "crcPerLatoSpiega": "Il numero vale per ogni lato: 12 sono 12 a destra e 12 a sinistra.",
+  "@crcPerLatoSpiega": {
+    "description": "circuito"
+  },
+  "crcAgContorno": "Riscaldamento e defaticamento li aggiunge l'app.",
+  "@crcAgContorno": {
+    "description": "circuito"
+  },
+  "crcPiuGiri": "Più giri possibili",
+  "@crcPiuGiri": {
+    "description": "circuito"
+  },
+  "crcUnoAlMinuto": "Uno al minuto",
+  "@crcUnoAlMinuto": {
+    "description": "circuito"
+  },
+  "crcPiuGiriIn": "più giri possibili in {p0} min",
+  "@crcPiuGiriIn": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcOgniMinutoPer": "un esercizio al minuto per {p0} min",
+  "@crcOgniMinutoPer": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
   }
 }

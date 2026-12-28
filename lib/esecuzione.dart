@@ -209,7 +209,7 @@ List<Blocco> blocchiDa(List<WorkoutStep> passi) {
 /// AMRAP: un conto alla rovescia solo, e i giri si contano con un tasto.
 Blocco _amrap(List<WorkoutStep> giro, int p) => Blocco(
   tipo: TipoBlocco.lavoro,
-  titolo: 'AMRAP',
+  titolo: 'Più giri possibili',
   // Prima il nome: così la voce lo legge bene e non sembra una durata.
   dettaglio: [
     for (final s in giro)

@@ -593,12 +593,13 @@ class WorkoutStep {
   });
 
   /// Lo stesso passo sotto un altro id (es. la seduta spostata a un altro giorno).
-  WorkoutStep conId(String nuovo) => WorkoutStep(
+  /// [ordine] se cambia anche il suo posto nella seduta.
+  WorkoutStep conId(String nuovo, {int? ordine}) => WorkoutStep(
     id: nuovo,
     sport: sport,
     nome: nome,
     durataTot: durataTot,
-    ordine: ordine,
+    ordine: ordine ?? this.ordine,
     fase: fase,
     descrizione: descrizione,
     serie: serie,

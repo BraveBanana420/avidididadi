@@ -1,5 +1,8 @@
 import 'csv.dart';
 import 'esecuzione.dart';
+import 'esercizi.dart';
+import 'generatore_forza.dart';
+import 'generatore_mobilita.dart';
 import 'l10n/lingua.dart';
 import 'models.dart';
 import 'registro_forza.dart';
@@ -17,10 +20,6 @@ const sceltaCircuito = 'Circuito';
 
 const giriMax = 30;
 const minutiMaxAmrap = 60;
-
-/// Lavoro e recupero (secondi) degli schemi più usati, da scegliere con un
-/// tocco. 20/10 è il Tabata.
-const tempiPronti = [(20, 10), (30, 15), (30, 30), (40, 20), (45, 15)];
 
 /// Divide un elenco in gruppi: ogni circuito intero, gli altri da soli.
 List<List<T>> gruppiCircuito<T>(List<T> elenco, int Function(T) circuito) {
@@ -66,7 +65,8 @@ List<EsercizioScheda> comeCircuito(
 /// "1 giro", "4 giri".
 String quantiGiri(int n) => n == 1 ? l10n.crcUnGiro : l10n.crcQuantiGiri(n);
 
-/// "4 giri", "AMRAP 12 min" o "EMOM 12 min", per un circuito di [esercizi]
+/// "4 giri", "più giri possibili in 12 min" o "uno al minuto per 12 min": chi
+/// inizia non sa cosa vogliono dire AMRAP ed EMOM. Per un circuito di [esercizi]
 /// esercizi.
 String formulaCircuito(
   ModoCircuito modo, {
@@ -75,8 +75,8 @@ String formulaCircuito(
   required int esercizi,
 }) => switch (modo) {
   ModoCircuito.giri => quantiGiri(giri),
-  ModoCircuito.amrap => 'AMRAP $minuti min',
-  ModoCircuito.emom => 'EMOM ${giri * esercizi} min',
+  ModoCircuito.amrap => l10n.crcPiuGiriIn(minuti),
+  ModoCircuito.emom => l10n.crcOgniMinutoPer(giri * esercizi),
 };
 
 /// Le serie fatte in un AMRAP: a ogni giro completo, tutti gli esercizi a
@@ -96,17 +96,45 @@ List<SerieFatta> serieAmrap(Blocco b, int giri, DateTime data) => [
         ),
 ];
 
-/// Le ripetizioni con un tempo nuovo: "30 s" → "40 s". Chi è "per lato" lo
-/// resta: "10 per lato" → "40 s per lato".
-String conTempo(String ripetizioni, int secondi) =>
-    '$secondi s${perLato(ripetizioni) ? ' per lato' : ''}';
+/// Quanto fare di un esercizio: ripetizioni, oppure secondi per le tenute; con
+/// [lato] vale per ogni lato ("12 per lato" sono 12 a destra e 12 a sinistra).
+typedef Quanto = ({int numero, bool secondi, bool lato});
 
-/// Quanto dura, se è tutto a tempo. Con esercizi a ripetizioni dipende da chi
-/// si allena: null.
-Duration? durataCircuito(List<EsercizioScheda> esercizi) {
-  final b = blocchiDa(passiCircuito('', esercizi));
-  if (b.isEmpty || b.any((x) => !x.aTempo)) return null;
-  return Duration(seconds: b.fold(0, (t, x) => t + x.secondi!));
+/// Legge "12", "8-10", "30 s", "12 per lato".
+Quanto quantoDa(String ripetizioni) {
+  final n = RegExp(r'\d+').firstMatch(ripetizioni);
+  return (
+    numero: n == null ? 12 : int.parse(n[0]!),
+    secondi: RegExp(r'^\s*\d+\s*(?:s\b|δευτ)').hasMatch(ripetizioni),
+    lato: perLato(ripetizioni),
+  );
+}
+
+/// Come si scrive nei dati: "12", "30 s", "12 per lato".
+String scriviQuanto(Quanto q) =>
+    '${q.numero}${q.secondi ? ' s' : ''}${q.lato ? ' per lato' : ''}';
+
+/// Da dove si parte con un esercizio appena scelto: ripetizioni per i
+/// movimenti, secondi solo per le tenute, e per lato se si fa un lato alla
+/// volta.
+String quantoIniziale(Esercizio? e) {
+  final tenuta = e != null && aTenuta(e.id);
+  return scriviQuanto((
+    numero: tenuta ? 30 : 12,
+    secondi: tenuta,
+    lato: e?.lati ?? false,
+  ));
+}
+
+/// Quanto dura più o meno: i blocchi a ripetizioni si stimano, circa 3 secondi
+/// per ognuna.
+Duration durataStimata(List<WorkoutStep> passi) {
+  var s = 0;
+  for (final b in blocchiDa(passi)) {
+    final (_, rip) = ripetizioniPreviste(b.ripetizioni) ?? (10, 10);
+    s += b.secondi ?? rip * 3 * (perLato(b.ripetizioni) ? 2 : 1);
+  }
+  return Duration(seconds: s);
 }
 
 const _prefisso = 'circuito-';
@@ -128,6 +156,68 @@ List<WorkoutStep> passiCircuito(
   DateTime(2000),
   0,
 ).map((p) => p.conId('$_prefisso$id')).toList();
+
+/// Un circuito fatto da solo, dal riscaldamento al defaticamento, come le
+/// sedute di forza preparate dall'app: movimenti leggeri prima e allungamenti
+/// dei muscoli usati alla fine. Nelle schede e nei brick no: lì il circuito è
+/// solo un pezzo dell'allenamento.
+List<WorkoutStep> passiCircuitoInteri(
+  String nome,
+  List<EsercizioScheda> esercizi, {
+  String id = '',
+  required List<Esercizio> catalogo,
+  required Attrezzatura attrezzatura,
+}) {
+  final perId = {for (final e in catalogo) e.id: e};
+  final prima = riscaldamentoForza(perId);
+  final dopo = mobilitaFinale(
+    catalogo,
+    attrezzatura,
+    {
+      for (final x in esercizi)
+        if (perId[x.esercizio] case final e?) ...{
+          ...e.muscoli,
+          ...e.muscoliSecondari,
+        },
+    },
+    0,
+    _allungamenti,
+  );
+  WorkoutStep passo(
+    String fase,
+    Esercizio e,
+    String ripetizioni, {
+    bool recupero = false,
+  }) => WorkoutStep(
+    id: '',
+    sport: 'Forza',
+    nome: nome,
+    durataTot: 0,
+    ordine: 0,
+    fase: fase,
+    descrizione: e.nome,
+    serie: '',
+    ripetizioni: ripetizioni,
+    distanzaM: '',
+    durataMin: '',
+    intensita: '',
+    recuperoS: recupero ? '$_primaDelVia' : '',
+    note: '',
+    esercizio: e.id,
+  );
+  final tutti = [
+    for (final (i, (e, rip)) in prima.indexed)
+      passo('riscaldamento', e, rip, recupero: i == prima.length - 1),
+    ...passiCircuito(nome, esercizi),
+    for (final e in dopo) passo('mobilità', e, durataMobilita(e)),
+  ];
+  return [
+    for (final (i, p) in tutti.indexed) p.conId('$_prefisso$id', ordine: i + 1),
+  ];
+}
+
+const _allungamenti = 4; // circa un minuto l'uno
+const _primaDelVia = 20; // secondi tra il riscaldamento e il primo giro
 
 /// Un circuito salvato, da rifare quando si vuole.
 class Circuito {

@@ -8319,13 +8319,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crcVuoto => 'Add the exercises to do in each round.';
 
   @override
-  String get crcTempiPronti => 'Same time for all';
-
-  @override
-  String get crcTempiProntiSpiega =>
-      'Seconds of work and rest. For reps, tap an exercise.';
-
-  @override
   String get crcFine => 'After the circuit';
 
   @override
@@ -8381,18 +8374,19 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crcTogliGiro => 'Remove a round';
 
   @override
-  String get crcAGiri => 'Rounds';
+  String get crcAGiri => 'Fixed rounds';
 
   @override
-  String get crcAGiriSpiega => 'A fixed number of rounds, with rests.';
+  String get crcAGiriSpiega =>
+      'Do all the exercises in a row, rest and start again, for the number of rounds you choose. The easiest way to start.';
 
   @override
   String get crcAmrapSpiega =>
-      'As many rounds as possible in the time you choose: tap \"Round done\" after each one.';
+      'Choose how many minutes: repeat the exercises in a row until time runs out, at your own pace, and tap \"Round done\" after each round. Also called AMRAP.';
 
   @override
   String get crcEmomSpiega =>
-      'One exercise at the start of every minute: once done, rest until the next minute.';
+      'An exercise starts every minute: do it, then rest until the next minute. The sooner you finish, the longer you rest. Also called EMOM.';
 
   @override
   String get crcMinuti => 'Minutes';
@@ -8435,4 +8429,41 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sostituireSalvatiTesto =>
       'The saved version is replaced by the assistant\'s one, also on the days it is already in the calendar.';
+
+  @override
+  String crcInTutto(Object p0) {
+    return 'about $p0 min in total';
+  }
+
+  @override
+  String get crcRiscaldamento => 'Warm-up';
+
+  @override
+  String get crcOgniGiro => 'How much to do in each round.';
+
+  @override
+  String get crcPerLato => 'Per side';
+
+  @override
+  String get crcPerLatoSpiega =>
+      'The number is for each side: 12 means 12 right and 12 left.';
+
+  @override
+  String get crcAgContorno => 'The app adds the warm-up and cool-down.';
+
+  @override
+  String get crcPiuGiri => 'As many rounds as possible';
+
+  @override
+  String get crcUnoAlMinuto => 'One per minute';
+
+  @override
+  String crcPiuGiriIn(Object p0) {
+    return 'as many rounds as possible in $p0 min';
+  }
+
+  @override
+  String crcOgniMinutoPer(Object p0) {
+    return 'one exercise per minute for $p0 min';
+  }
 }

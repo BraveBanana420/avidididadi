@@ -75,7 +75,10 @@ void main() {
       expect(b.dettaglio, contains('Piegamenti 10 ripetizioni'));
       expect(statoPassi([b], -1).length, 3);
       expect(statoPassi([b], 0).toSet().length, 1);
-      expect(durataCircuito(_amrap), const Duration(minutes: 12));
+      expect(
+        durataStimata(passiCircuito('', _amrap)),
+        const Duration(minutes: 12),
+      );
     });
 
     test('EMOM: un minuto per esercizio, senza recuperi', () {
@@ -86,7 +89,10 @@ void main() {
       expect(b[3].dettaglio, 'Minuto 4 di 12 · 10 ripetizioni');
       // I 40 s di lavoro restano scritti: il timer mostra il minuto.
       expect(dettaglioBreve(b[2]), 'Minuto 3 di 12 · 40 s');
-      expect(durataCircuito(_emom), const Duration(minutes: 12));
+      expect(
+        durataStimata(passiCircuito('', _emom)),
+        const Duration(minutes: 12),
+      );
     });
 
     test('in una scheda si recupera solo se dopo c\'è altro', () {

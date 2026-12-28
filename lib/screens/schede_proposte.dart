@@ -648,6 +648,7 @@ class SchedaCircuiti extends StatelessWidget {
               if (p.motivo.isNotEmpty) Text(p.motivo, style: t.bodySmall),
               for (final r in righeEserciziForza(p.circuito.esercizi, perId))
                 Text(r, style: t.bodySmall),
+              Text(l10n.crcAgContorno, style: t.bodySmall),
               if (!applicata &&
                   state.circuiti.any(
                     (c) =>

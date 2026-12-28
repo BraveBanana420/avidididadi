@@ -8373,20 +8373,13 @@ class AppLocalizationsEl extends AppLocalizations {
   String get crcGiri => 'Γύροι';
 
   @override
-  String get crcTraEsercizi => 'Διάλειμμα μεταξύ ασκήσεων';
+  String get crcTraEsercizi => 'Ξεκούραση ανάμεσα στις ασκήσεις';
 
   @override
-  String get crcTraGiri => 'Διάλειμμα μεταξύ γύρων';
+  String get crcTraGiri => 'Ξεκούραση ανάμεσα στους γύρους';
 
   @override
   String get crcVuoto => 'Πρόσθεσε τις ασκήσεις κάθε γύρου.';
-
-  @override
-  String get crcTempiPronti => 'Ίδιος χρόνος για όλες';
-
-  @override
-  String get crcTempiProntiSpiega =>
-      'Δευτερόλεπτα άσκησης και διαλείμματος. Για επαναλήψεις πάτησε μια άσκηση.';
 
   @override
   String get crcFine => 'Μετά το κύκλωμα';
@@ -8444,24 +8437,25 @@ class AppLocalizationsEl extends AppLocalizations {
   String get crcTogliGiro => 'Αφαίρεση ενός γύρου';
 
   @override
-  String get crcAGiri => 'Με γύρους';
+  String get crcAGiri => 'Σταθεροί γύροι';
 
   @override
-  String get crcAGiriSpiega => 'Σταθερός αριθμός γύρων, με διαλείμματα.';
+  String get crcAGiriSpiega =>
+      'Κάνεις όλες τις ασκήσεις στη σειρά, ξεκουράζεσαι και ξαναρχίζεις, για όσους γύρους διαλέξεις. Ο πιο απλός τρόπος για να ξεκινήσεις.';
 
   @override
   String get crcAmrapSpiega =>
-      'Όσους περισσότερους γύρους μπορείς στον χρόνο που διαλέγεις: σε κάθε γύρο πάτησε «Γύρος ολοκληρώθηκε».';
+      'Διαλέγεις πόσα λεπτά: επαναλαμβάνεις τις ασκήσεις στη σειρά μέχρι να τελειώσει ο χρόνος, στον ρυθμό σου, και σε κάθε γύρο πατάς «Γύρος ολοκληρώθηκε». Λέγεται και AMRAP.';
 
   @override
   String get crcEmomSpiega =>
-      'Μία άσκηση στην αρχή κάθε λεπτού: μόλις τελειώσεις, ξεκουράζεσαι μέχρι το επόμενο λεπτό.';
+      'Κάθε λεπτό ξεκινά μία άσκηση: την κάνεις και ξεκουράζεσαι μέχρι το επόμενο λεπτό. Όσο πιο γρήγορα τελειώσεις, τόσο περισσότερο ξεκουράζεσαι. Λέγεται και EMOM.';
 
   @override
   String get crcMinuti => 'Λεπτά';
 
   @override
-  String get crcAllaFine => 'Διάλειμμα στο τέλος';
+  String get crcAllaFine => 'Ξεκούραση στο τέλος';
 
   @override
   String crcAgNonValido(Object p0) {
@@ -8498,4 +8492,42 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get sostituireSalvatiTesto =>
       'Η αποθηκευμένη έκδοση αντικαθίσταται από αυτή του βοηθού, και στις ημέρες που είναι ήδη στο ημερολόγιο.';
+
+  @override
+  String crcInTutto(Object p0) {
+    return 'περίπου $p0 λεπτά συνολικά';
+  }
+
+  @override
+  String get crcRiscaldamento => 'Ζέσταμα';
+
+  @override
+  String get crcOgniGiro => 'Πόσο θα κάνεις σε κάθε γύρο.';
+
+  @override
+  String get crcPerLato => 'Ανά πλευρά';
+
+  @override
+  String get crcPerLatoSpiega =>
+      'Ο αριθμός ισχύει για κάθε πλευρά: 12 σημαίνει 12 δεξιά και 12 αριστερά.';
+
+  @override
+  String get crcAgContorno =>
+      'Το ζέσταμα και την αποθεραπεία τα προσθέτει η εφαρμογή.';
+
+  @override
+  String get crcPiuGiri => 'Όσους γύρους μπορείς';
+
+  @override
+  String get crcUnoAlMinuto => 'Μία ανά λεπτό';
+
+  @override
+  String crcPiuGiriIn(Object p0) {
+    return 'όσους γύρους μπορείς σε $p0 λεπτά';
+  }
+
+  @override
+  String crcOgniMinutoPer(Object p0) {
+    return 'μία άσκηση ανά λεπτό για $p0 λεπτά';
+  }
 }

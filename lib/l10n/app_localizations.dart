@@ -13691,13 +13691,13 @@ abstract class AppLocalizations {
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'Recupero tra gli esercizi'**
+  /// **'Riposo tra un esercizio e l\'altro'**
   String get crcTraEsercizi;
 
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'Recupero tra i giri'**
+  /// **'Riposo tra un giro e l\'altro'**
   String get crcTraGiri;
 
   /// circuito
@@ -13705,18 +13705,6 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Aggiungi gli esercizi da fare in ogni giro.'**
   String get crcVuoto;
-
-  /// circuito
-  ///
-  /// In it, this message translates to:
-  /// **'Stesso tempo per tutti'**
-  String get crcTempiPronti;
-
-  /// circuito
-  ///
-  /// In it, this message translates to:
-  /// **'Secondi di lavoro e di recupero. Per le ripetizioni tocca un esercizio.'**
-  String get crcTempiProntiSpiega;
 
   /// circuito
   ///
@@ -13799,25 +13787,25 @@ abstract class AppLocalizations {
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'A giri'**
+  /// **'Giri fissi'**
   String get crcAGiri;
 
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'Un numero fisso di giri, con i recuperi.'**
+  /// **'Fai tutti gli esercizi in fila, riposi e ricominci, per il numero di giri che scegli. Il più semplice per iniziare.'**
   String get crcAGiriSpiega;
 
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'Più giri possibili nel tempo che scegli: a ogni giro tocchi \"Giro fatto\".'**
+  /// **'Scegli quanti minuti: ripeti gli esercizi in fila finché il tempo non finisce, al tuo ritmo, e a ogni giro tocchi \"Giro fatto\". Si chiama anche AMRAP.'**
   String get crcAmrapSpiega;
 
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'Un esercizio all\'inizio di ogni minuto: quando hai finito, riposi fino al minuto dopo.'**
+  /// **'Ogni minuto parte un esercizio: lo fai e riposi fino al minuto dopo. Prima finisci, più riposi. Si chiama anche EMOM.'**
   String get crcEmomSpiega;
 
   /// circuito
@@ -13829,7 +13817,7 @@ abstract class AppLocalizations {
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'Recupero alla fine'**
+  /// **'Riposo alla fine'**
   String get crcAllaFine;
 
   /// circuito
@@ -13879,6 +13867,66 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'La versione salvata viene sostituita da quella dell\'assistente, anche nei giorni in cui è già in calendario.'**
   String get sostituireSalvatiTesto;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'circa {p0} min in tutto'**
+  String crcInTutto(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Riscaldamento'**
+  String get crcRiscaldamento;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Quanto farne in ogni giro.'**
+  String get crcOgniGiro;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Per lato'**
+  String get crcPerLato;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Il numero vale per ogni lato: 12 sono 12 a destra e 12 a sinistra.'**
+  String get crcPerLatoSpiega;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Riscaldamento e defaticamento li aggiunge l\'app.'**
+  String get crcAgContorno;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Più giri possibili'**
+  String get crcPiuGiri;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Uno al minuto'**
+  String get crcUnoAlMinuto;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'più giri possibili in {p0} min'**
+  String crcPiuGiriIn(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'un esercizio al minuto per {p0} min'**
+  String crcOgniMinutoPer(Object p0);
 }
 
 class _AppLocalizationsDelegate

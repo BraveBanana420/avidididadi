@@ -1593,7 +1593,9 @@ class _GiornoSheetState extends State<GiornoSheet> {
                 child: ListTile(
                   leading: const Icon(Icons.loop_rounded),
                   title: Text(x.nome),
-                  subtitle: Text(descriviCircuito(x.esercizi)),
+                  subtitle: Text(
+                    descriviCircuito(x.esercizi, state: widget.state),
+                  ),
                   trailing: IconButton(
                     tooltip: l10n.rimuovi,
                     icon: const Icon(Icons.delete_outline_rounded),
