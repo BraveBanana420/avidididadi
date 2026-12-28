@@ -290,6 +290,7 @@ class _Fumetto extends StatelessWidget {
       arrampicata: m.arrampicata,
       forza: m.forza,
       brick: m.brick,
+      circuiti: m.circuiti,
       motivo: m.motivo,
     );
     return Align(
@@ -362,6 +363,16 @@ class _Fumetto extends StatelessWidget {
                 child: SchedaBrick(
                   state: state,
                   proposte: b,
+                  messaggio: m,
+                  conPulsante: tutta.parti < 2,
+                ),
+              ),
+            if (m.circuiti case final c?)
+              Padding(
+                padding: const EdgeInsets.only(top: 4),
+                child: SchedaCircuiti(
+                  state: state,
+                  proposte: c,
                   messaggio: m,
                   conPulsante: tutta.parti < 2,
                 ),

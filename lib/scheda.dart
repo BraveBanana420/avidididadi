@@ -31,7 +31,9 @@ class EsercizioScheda {
   // Forza: esercizi vicini con lo stesso numero (da 1) sono un circuito, e
   // [serie] sono i giri. 0: esercizio normale.
   final int circuito;
-  final int recuperoGiriS; // riposo tra un giro e l'altro
+  final int recuperoGiriS; // riposo tra un giro e l'altro (e dopo l'ultimo)
+  final ModoCircuito modoCircuito;
+  final int minutiCircuito; // AMRAP: quanto dura
   const EsercizioScheda({
     this.esercizio = '',
     required this.nome,
@@ -47,6 +49,8 @@ class EsercizioScheda {
     this.obiettivo2 = '',
     this.circuito = 0,
     this.recuperoGiriS = 0,
+    this.modoCircuito = ModoCircuito.giri,
+    this.minutiCircuito = 0,
   });
 
   /// Un passo a tempo o a distanza (corsa, bici, nuoto).
@@ -71,6 +75,8 @@ class EsercizioScheda {
     String? obiettivo2,
     int? circuito,
     int? recuperoGiriS,
+    ModoCircuito? modoCircuito,
+    int? minutiCircuito,
   }) => EsercizioScheda(
     esercizio: esercizio ?? this.esercizio,
     nome: nome ?? this.nome,
@@ -86,13 +92,18 @@ class EsercizioScheda {
     obiettivo2: obiettivo2 ?? this.obiettivo2,
     circuito: circuito ?? this.circuito,
     recuperoGiriS: recuperoGiriS ?? this.recuperoGiriS,
+    modoCircuito: modoCircuito ?? this.modoCircuito,
+    minutiCircuito: minutiCircuito ?? this.minutiCircuito,
   );
 
   /// Il riassunto per l'assistente, che non vede il titolo del circuito: i giri
   /// vanno detti su ogni esercizio.
   String get riassuntoCompleto => circuito > 0
-      ? '$riassunto (circuito $circuito: $serie giri, recupero $recuperoS s, '
-            '$recuperoGiriS s tra i giri)'
+      ? '$riassunto (circuito $circuito: ${switch (modoCircuito) {
+          ModoCircuito.amrap => 'AMRAP $minutiCircuito min',
+          ModoCircuito.emom => 'EMOM, $serie giri',
+          ModoCircuito.giri => '$serie giri, recupero $recuperoS s, $recuperoGiriS s tra i giri',
+        }})'
       : riassunto;
 
   /// Forza: "3 × 10 · 90 s · 20 kg" oppure "3 × 10 · 20, 22,5, 25 kg".
@@ -258,6 +269,8 @@ const schedeEserciziHeader = [
   // Circuiti di forza.
   'circuito',
   'recupero_giri_s',
+  'modo_circuito',
+  'minuti_circuito',
 ];
 
 String _kgTesto(List<double> kg) => kg.map(fmtKg).join(';');
@@ -307,6 +320,8 @@ List<List<String>> righeEserciziSchede(List<Scheda> schede) => [
           e.obiettivo2,
           e.circuito > 0 ? '${e.circuito}' : '',
           e.recuperoGiriS > 0 ? '${e.recuperoGiriS}' : '',
+          e.modoCircuito.csv,
+          e.minutiCircuito > 0 ? '${e.minutiCircuito}' : '',
         ],
 ];
 
@@ -350,6 +365,8 @@ List<Scheda> schedeDa(Tabella? schede, Tabella? esercizi) {
           obiettivo2: esercizi.v(r, 'obiettivo_2'),
           circuito: int.tryParse(esercizi.v(r, 'circuito')) ?? 0,
           recuperoGiriS: int.tryParse(esercizi.v(r, 'recupero_giri_s')) ?? 0,
+          modoCircuito: ModoCircuito.da(esercizi.v(r, 'modo_circuito')),
+          minutiCircuito: int.tryParse(esercizi.v(r, 'minuti_circuito')) ?? 0,
         ),
       ));
     }
@@ -423,6 +440,8 @@ List<WorkoutStep> passiScheda(
         obiettivo2: forza ? '' : e.obiettivo2,
         circuito: forza ? e.circuito : 0,
         recuperoGiriS: forza ? e.recuperoGiriS : 0,
+        modoCircuito: forza ? e.modoCircuito : ModoCircuito.giri,
+        minutiCircuito: forza ? e.minutiCircuito : 0,
       ),
   ];
 }

@@ -36,7 +36,8 @@ The app is available in Italian, English and Greek.
   language from the app (Italian, English or Greek).
 - **Circuits**: several exercises in a row repeated for a number of rounds
   (HIIT, cardio, bodyweight), timed or by reps, with rests between exercises
-  and between rounds; on their own, inside a training plan or in a brick.
+  and between rounds, or as AMRAP and EMOM; on their own (also planned in the
+  calendar), inside a training plan or in a brick.
 - **Brick**: any sports back to back in a single workout (e.g. smart trainer,
   then a run), with a tap to switch and the time of each transition (T1, T2…).
 - **Smart trainer** (FTMS, e.g. Tacx Flux S): ERG mode with the watts of each

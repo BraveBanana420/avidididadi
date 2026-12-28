@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../avviso.dart';
 import '../circuito.dart';
 import '../esercizi.dart';
+import '../models.dart';
 import '../l10n/lingua.dart';
 import '../l10n/vocabolario.dart';
 import '../pulse.dart';
@@ -14,10 +16,18 @@ import 'esecuzione_screen.dart';
 /// "4 giri · 5 esercizi · circa 12 min": un circuito in una riga.
 String descriviCircuito(List<EsercizioScheda> esercizi) {
   final durata = durataCircuito(esercizi);
+  final primo = esercizi.first;
   return [
-    quantiGiri(esercizi.first.serie),
+    formulaCircuito(
+      primo.modoCircuito,
+      giri: primo.serie,
+      minuti: primo.minutiCircuito,
+      esercizi: esercizi.length,
+    ),
     quantiEsercizi(esercizi.length),
-    if (durata != null) l10n.crcCirca((durata.inSeconds / 60).ceil()),
+    // AMRAP ed EMOM dicono già i minuti.
+    if (durata != null && primo.modoCircuito == ModoCircuito.giri)
+      l10n.crcCirca((durata.inSeconds / 60).ceil()),
   ].join(' · ');
 }
 
@@ -31,6 +41,22 @@ class CircuitiScreen extends StatelessWidget {
       builder: (_) => EditorCircuitoScreen(state: state, circuito: c),
     ),
   );
+
+  Future<void> _programma(BuildContext context, Circuito c) async {
+    final messenger = ScaffoldMessenger.of(context);
+    final oggi = soloData(DateTime.now());
+    final d = await showDatePicker(
+      context: context,
+      initialDate: oggi,
+      firstDate: oggi,
+      lastDate: oggi.add(const Duration(days: 365)),
+    );
+    if (d == null) return;
+    await state.programmaCircuito(c.id, d);
+    messenger.showSnackBar(
+      avviso(content: Text(l10n.brkInCalendario(c.nome, dataLunga(d)))),
+    );
+  }
 
   Future<void> _elimina(BuildContext context, Circuito c) async {
     final si = await showDialog<bool>(
@@ -86,10 +112,16 @@ class CircuitiScreen extends StatelessWidget {
                       ),
                       PopupMenuButton<String>(
                         tooltip: mostra('Altro'),
-                        onSelected: (v) => v == 'modifica'
-                            ? _apri(context, c)
-                            : _elimina(context, c),
+                        onSelected: (v) => switch (v) {
+                          'data' => _programma(context, c),
+                          'modifica' => _apri(context, c),
+                          _ => _elimina(context, c),
+                        },
                         itemBuilder: (_) => [
+                          PopupMenuItem(
+                            value: 'data',
+                            child: Text(l10n.brkMettiInCalendario),
+                          ),
                           PopupMenuItem(
                             value: 'modifica',
                             child: Text(l10n.modifica),
@@ -126,8 +158,57 @@ void avviaCircuito(BuildContext context, AppState state, Circuito c) =>
       sport: 'Forza',
       tipo: sceltaCircuito,
       nome: c.nome,
-      passi: passiCircuito(c.nome, c.esercizi),
+      passi: passiCircuito(c.nome, c.esercizi, id: c.id),
     );
+
+/// Nella scheda del giorno: il circuito in programma.
+class RigaCircuitoPrevisto extends StatelessWidget {
+  final AppState state;
+  final Circuito circuito;
+  final DateTime giorno;
+  const RigaCircuitoPrevisto({
+    super.key,
+    required this.state,
+    required this.circuito,
+    required this.giorno,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final passato = giorno.isBefore(soloData(DateTime.now()));
+    return RigaPulse(
+      segno: const IconaQuadrata(Icons.loop_rounded),
+      titolo: circuito.nome,
+      sottotitolo: [
+        descriviCircuito(circuito.esercizi),
+        if (passato) l10n.nonFatto,
+      ].join(' · '),
+      linea: false,
+      onTap: () => Navigator.of(context).push(
+        MaterialPageRoute<void>(
+          builder: (_) =>
+              EditorCircuitoScreen(state: state, circuito: circuito),
+        ),
+      ),
+      fine: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          IconButton(
+            tooltip: l10n.brkTogliDalGiorno,
+            onPressed: () => state.togliCircuitoDal(circuito.id, giorno),
+            icon: const Icon(Icons.close_rounded),
+          ),
+          if (!passato)
+            IconButton.filledTonal(
+              tooltip: l10n.inizia2,
+              onPressed: () => avviaCircuito(context, state, circuito),
+              icon: const Icon(Icons.play_arrow_rounded),
+            ),
+        ],
+      ),
+    );
+  }
+}
 
 /// Crea o cambia un circuito: giri, recuperi ed esercizi. Con [parte] è un
 /// pezzo di una scheda o di un brick: niente nome, e restituisce gli esercizi
@@ -152,8 +233,19 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
   late List<EsercizioScheda> _esercizi = [
     ...?widget.parte ?? widget.circuito?.esercizi,
   ];
-  late int _giri = _esercizi.firstOrNull?.serie ?? 3;
-  late int _recupero = _esercizi.firstOrNull?.recuperoS ?? 15;
+  late ModoCircuito _modo =
+      _esercizi.firstOrNull?.modoCircuito ?? ModoCircuito.giri;
+  // Un AMRAP non ha giri né recuperi suoi: se si cambia modo si parte dai
+  // valori di sempre.
+  late int _giri = _modo == ModoCircuito.amrap
+      ? 3
+      : _esercizi.firstOrNull?.serie ?? 3;
+  late int _minuti = _modo == ModoCircuito.amrap
+      ? _esercizi.first.minutiCircuito
+      : 12;
+  late int _recupero = _modo == ModoCircuito.giri
+      ? _esercizi.firstOrNull?.recuperoS ?? 15
+      : 15;
   late int _recuperoGiri = _esercizi.firstOrNull?.recuperoGiriS ?? 60;
   late final String _id =
       widget.circuito?.id ?? 'c${DateTime.now().millisecondsSinceEpoch}';
@@ -179,6 +271,8 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
     giri: _giri,
     recuperoS: _recupero,
     recuperoGiriS: _recuperoGiri,
+    modo: _modo,
+    minuti: _minuti,
   );
 
   /// Un esercizio nuovo fa come l'ultimo: di solito in un circuito il tempo è
@@ -194,7 +288,9 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
       () => _esercizi = [
         ..._esercizi,
         scelto.copyWith(
-          ripetizioni: _esercizi.lastOrNull?.ripetizioni ?? '30 s',
+          ripetizioni:
+              _esercizi.lastOrNull?.ripetizioni ??
+              (_modo == ModoCircuito.giri ? '30 s' : '10'),
           circuito: _esercizi.firstOrNull?.circuito ?? 1,
         ),
       ],
@@ -294,44 +390,85 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
               ),
               const SizedBox(height: 16),
             ],
+            Wrap(
+              spacing: 8,
+              runSpacing: 4,
+              children: [
+                for (final (m, testo) in [
+                  (ModoCircuito.giri, l10n.crcAGiri),
+                  (ModoCircuito.amrap, 'AMRAP'),
+                  (ModoCircuito.emom, 'EMOM'),
+                ])
+                  ChoiceChip(
+                    label: Text(testo),
+                    selected: _modo == m,
+                    onSelected: (_) {
+                      if (_modo != m) _cambia(() => _modo = m);
+                    },
+                  ),
+              ],
+            ),
+            const SizedBox(height: 4),
+            Text(switch (_modo) {
+              ModoCircuito.giri => l10n.crcAGiriSpiega,
+              ModoCircuito.amrap => l10n.crcAmrapSpiega,
+              ModoCircuito.emom => l10n.crcEmomSpiega,
+            }, style: t.bodySmall),
+            const SizedBox(height: 12),
             SuperficiePulse(
               child: Column(
+                spacing: 8,
                 children: [
-                  _Passetti(
-                    testo: l10n.crcGiri,
-                    valore: '$_giri',
-                    meno: _giri > 1 ? () => _cambia(() => _giri--) : null,
-                    piu: _giri < giriMax ? () => _cambia(() => _giri++) : null,
-                  ),
-                  const SizedBox(height: 8),
-                  _Passetti(
-                    testo: l10n.crcTraEsercizi,
-                    valore: '$_recupero s',
-                    meno: _recupero > 0
-                        ? () => _cambia(
-                            () => _recupero = (_recupero - 5).clamp(0, 300),
-                          )
-                        : null,
-                    piu: _recupero < 300
-                        ? () => _cambia(() => _recupero += 5)
-                        : null,
-                  ),
-                  const SizedBox(height: 8),
-                  _Passetti(
-                    testo: l10n.crcTraGiri,
-                    valore: '$_recuperoGiri s',
-                    meno: _recuperoGiri > 0
-                        ? () => _cambia(
-                            () => _recuperoGiri = (_recuperoGiri - 10).clamp(
-                              0,
-                              600,
-                            ),
-                          )
-                        : null,
-                    piu: _recuperoGiri < 600
-                        ? () => _cambia(() => _recuperoGiri += 10)
-                        : null,
-                  ),
+                  if (_modo == ModoCircuito.amrap)
+                    _Passetti(
+                      testo: l10n.crcMinuti,
+                      valore: '$_minuti',
+                      meno: _minuti > 1 ? () => _cambia(() => _minuti--) : null,
+                      piu: _minuti < minutiMaxAmrap
+                          ? () => _cambia(() => _minuti++)
+                          : null,
+                    )
+                  else
+                    _Passetti(
+                      testo: l10n.crcGiri,
+                      valore: '$_giri',
+                      meno: _giri > 1 ? () => _cambia(() => _giri--) : null,
+                      piu: _giri < giriMax
+                          ? () => _cambia(() => _giri++)
+                          : null,
+                    ),
+                  if (_modo == ModoCircuito.giri)
+                    _Passetti(
+                      testo: l10n.crcTraEsercizi,
+                      valore: '$_recupero s',
+                      meno: _recupero > 0
+                          ? () => _cambia(
+                              () => _recupero = (_recupero - 5).clamp(0, 300),
+                            )
+                          : null,
+                      piu: _recupero < 300
+                          ? () => _cambia(() => _recupero += 5)
+                          : null,
+                    ),
+                  // Da solo, dopo un AMRAP o un EMOM non viene più niente.
+                  if (_modo == ModoCircuito.giri || _inElenco)
+                    _Passetti(
+                      testo: _modo == ModoCircuito.giri
+                          ? l10n.crcTraGiri
+                          : l10n.crcAllaFine,
+                      valore: '$_recuperoGiri s',
+                      meno: _recuperoGiri > 0
+                          ? () => _cambia(
+                              () => _recuperoGiri = (_recuperoGiri - 10).clamp(
+                                0,
+                                600,
+                              ),
+                            )
+                          : null,
+                      piu: _recuperoGiri < 600
+                          ? () => _cambia(() => _recuperoGiri += 10)
+                          : null,
+                    ),
                 ],
               ),
             ),
@@ -390,7 +527,7 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
               icon: const Icon(Icons.add_rounded),
               label: Text(l10n.aggiungiEsercizio2),
             ),
-            if (!vuoto) ...[
+            if (!vuoto && _modo == ModoCircuito.giri) ...[
               TitoloSezione(l10n.crcTempiPronti),
               Text(l10n.crcTempiProntiSpiega, style: t.bodySmall),
               const SizedBox(height: 8),
@@ -416,6 +553,8 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
                     ),
                 ],
               ),
+            ],
+            if (!vuoto) ...[
               const SizedBox(height: 16),
               Text(
                 descriviCircuito(_pronti),

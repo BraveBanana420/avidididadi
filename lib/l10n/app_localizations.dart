@@ -13685,7 +13685,7 @@ abstract class AppLocalizations {
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'Gli allenamenti già fatti restano nello storico.'**
+  /// **'Sparisce anche dal calendario. Gli allenamenti già fatti restano nello storico.'**
   String get crcEliminareTesto;
 
   /// circuito
@@ -13777,6 +13777,102 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'1 giro'**
   String get crcUnGiro;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Minuto {p0} di {p1}'**
+  String crcMinuto(Object p0, Object p1);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Giro fatto'**
+  String get crcGiroFatto;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'giri fatti'**
+  String get crcGiriFatti;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Togli un giro'**
+  String get crcTogliGiro;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'A giri'**
+  String get crcAGiri;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Un numero fisso di giri, con i recuperi.'**
+  String get crcAGiriSpiega;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Più giri possibili nel tempo che scegli: a ogni giro tocchi \"Giro fatto\".'**
+  String get crcAmrapSpiega;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Un esercizio all\'inizio di ogni minuto: quando hai finito, riposi fino al minuto dopo.'**
+  String get crcEmomSpiega;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Minuti'**
+  String get crcMinuti;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Recupero alla fine'**
+  String get crcAllaFine;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Circuito \"{p0}\": modo, giri, minuti o esercizi non validi.'**
+  String crcAgNonValido(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Circuito \"{p0}\": la data non è valida.'**
+  String crcAgDataNonValida(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'circuiti: {p0}'**
+  String crcAgParte(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Tra i circuiti salvati'**
+  String get crcAgTraSalvati;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Prende il posto del circuito salvato con lo stesso nome.'**
+  String get crcAgSostituisce;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Circuiti salvati: {p0}. Nel calendario: {p1}.'**
+  String crcAgFatto(Object p0, Object p1);
 }
 
 class _AppLocalizationsDelegate

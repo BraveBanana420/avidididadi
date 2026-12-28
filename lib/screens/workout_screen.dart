@@ -347,9 +347,18 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
             _TitoloFase(
               [
                 l10n.circuito,
-                quantiGiri(int.tryParse(s.serie) ?? 1),
+                formulaCircuito(
+                  s.modoCircuito,
+                  giri: int.tryParse(s.serie) ?? 1,
+                  minuti: s.minutiCircuito,
+                  esercizi: steps
+                      .skip(k)
+                      .takeWhile((x) => x.circuito == s.circuito)
+                      .length,
+                ),
                 if (s.recuperoS.isNotEmpty) l10n.recuperoS(s.recuperoS),
-                if (s.recuperoGiriS > 0) l10n.crcRecuperoGiri(s.recuperoGiriS),
+                if (s.recuperoGiriS > 0 && s.modoCircuito == ModoCircuito.giri)
+                  l10n.crcRecuperoGiri(s.recuperoGiriS),
               ].join(' · '),
             ),
           );

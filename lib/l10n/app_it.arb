@@ -12169,7 +12169,7 @@
   "@crcEsNome": {
     "description": "circuito"
   },
-  "crcEliminareTesto": "Gli allenamenti già fatti restano nello storico.",
+  "crcEliminareTesto": "Sparisce anche dal calendario. Gli allenamenti già fatti restano nello storico.",
   "@crcEliminareTesto": {
     "description": "circuito"
   },
@@ -12273,5 +12273,100 @@
   "crcUnGiro": "1 giro",
   "@crcUnGiro": {
     "description": "circuito"
+  },
+  "crcMinuto": "Minuto {p0} di {p1}",
+  "@crcMinuto": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcGiroFatto": "Giro fatto",
+  "@crcGiroFatto": {
+    "description": "circuito"
+  },
+  "crcGiriFatti": "giri fatti",
+  "@crcGiriFatti": {
+    "description": "circuito"
+  },
+  "crcTogliGiro": "Togli un giro",
+  "@crcTogliGiro": {
+    "description": "circuito"
+  },
+  "crcAGiri": "A giri",
+  "@crcAGiri": {
+    "description": "circuito"
+  },
+  "crcAGiriSpiega": "Un numero fisso di giri, con i recuperi.",
+  "@crcAGiriSpiega": {
+    "description": "circuito"
+  },
+  "crcAmrapSpiega": "Più giri possibili nel tempo che scegli: a ogni giro tocchi \"Giro fatto\".",
+  "@crcAmrapSpiega": {
+    "description": "circuito"
+  },
+  "crcEmomSpiega": "Un esercizio all'inizio di ogni minuto: quando hai finito, riposi fino al minuto dopo.",
+  "@crcEmomSpiega": {
+    "description": "circuito"
+  },
+  "crcMinuti": "Minuti",
+  "@crcMinuti": {
+    "description": "circuito"
+  },
+  "crcAllaFine": "Recupero alla fine",
+  "@crcAllaFine": {
+    "description": "circuito"
+  },
+  "crcAgNonValido": "Circuito \"{p0}\": modo, giri, minuti o esercizi non validi.",
+  "@crcAgNonValido": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcAgDataNonValida": "Circuito \"{p0}\": la data non è valida.",
+  "@crcAgDataNonValida": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcAgParte": "circuiti: {p0}",
+  "@crcAgParte": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcAgTraSalvati": "Tra i circuiti salvati",
+  "@crcAgTraSalvati": {
+    "description": "circuito"
+  },
+  "crcAgSostituisce": "Prende il posto del circuito salvato con lo stesso nome.",
+  "@crcAgSostituisce": {
+    "description": "circuito"
+  },
+  "crcAgFatto": "Circuiti salvati: {p0}. Nel calendario: {p1}.",
+  "@crcAgFatto": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
   }
 }

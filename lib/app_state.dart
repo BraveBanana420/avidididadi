@@ -21,6 +21,7 @@ import 'backup_auto.dart';
 import 'brick.dart';
 import 'brick_agente.dart';
 import 'circuito.dart';
+import 'circuito_agente.dart';
 import 'benvenuto.dart';
 import 'condivisione.dart';
 import 'contapassi.dart';
@@ -1431,6 +1432,11 @@ class AppState extends ChangeNotifier {
       previsti: brickPiano,
       fatti: brickFatti,
     ),
+    circuiti: righeCircuitiAssistente(
+      oggi: DateTime.now(),
+      salvati: circuiti,
+      previsti: circuitiPiano,
+    ),
     forza: attivitaScelta('Forza')
         ? righeForzaAssistente(
             oggi: DateTime.now(),
@@ -1543,6 +1549,7 @@ class AppState extends ChangeNotifier {
           arrampicata: p?.arrampicata,
           forza: p?.forza,
           brick: p?.brick,
+          circuiti: p?.circuiti,
           motivo: p?.motivo ?? '',
           errore: r.errore,
         ),
@@ -1899,6 +1906,31 @@ class AppState extends ChangeNotifier {
     return (salvati.length, messi);
   }
 
+  /// I circuiti dell'assistente, come i brick: (salvati, nel calendario).
+  Future<(int, int)> applicaProposteCircuiti(
+    List<PropostaCircuito> proposte, {
+    MessaggioChat? da,
+  }) async {
+    final oggi = soloData(DateTime.now());
+    var messi = 0;
+    final salvati = <String>{};
+    for (final (c, data) in circuitiDaSalvare(
+      proposte,
+      circuiti,
+      DateTime.now(),
+    )) {
+      await salvaCircuito(c);
+      salvati.add(c.id);
+      if (data != null && !data.isBefore(oggi)) {
+        await programmaCircuito(c.id, data);
+        messi++;
+      }
+    }
+    _segnaApplicata(da);
+    notifyListeners();
+    return (salvati.length, messi);
+  }
+
   /// Una risposta che cambia più cose insieme, applicata con un tocco solo:
   /// prima il piano nuovo, poi le modifiche, poi gli allenamenti precisi e
   /// l'arrampicata. Ogni parte si ricontrolla sul piano di quel momento.
@@ -1928,6 +1960,10 @@ class AppState extends ChangeNotifier {
     if (r.brick case final b?) {
       final (salvati, _) = await applicaProposteBrick(b, da: da);
       if (salvati > 0) fatto.add(l10n.brkAgParteBrick(salvati));
+    }
+    if (r.circuiti case final c?) {
+      final (salvati, _) = await applicaProposteCircuiti(c, da: da);
+      if (salvati > 0) fatto.add(l10n.crcAgParte(salvati));
     }
     _segnaApplicata(da);
     if (da == null) propostaAgente?.applicata = true;
@@ -3360,11 +3396,15 @@ class AppState extends ChangeNotifier {
   // Circuiti salvati, da rifare quando si vuole
 
   List<Circuito> circuiti = [];
+  List<CircuitoPrevisto> circuitiPiano = [];
 
   Future<void> _caricaCircuiti() async {
     circuiti = circuitiDa(
       await Storage.readTabella('circuiti.csv'),
       await Storage.readTabella('circuiti_esercizi.csv'),
+    );
+    circuitiPiano = circuitiPianoDa(
+      await Storage.readTabella('circuiti_piano.csv'),
     );
   }
 
@@ -3388,10 +3428,63 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
+  /// Toglie il circuito anche dal calendario; le sessioni fatte restano.
   Future<void> eliminaCircuito(String id) async {
     circuiti = circuiti.where((c) => c.id != id).toList();
     await _salvaCircuiti();
+    await _scriviCircuitiPiano([
+      for (final p in circuitiPiano)
+        if (p.idCircuito != id) p,
+    ]);
+  }
+
+  Future<void> _scriviCircuitiPiano(List<CircuitoPrevisto> nuovo) async {
+    circuitiPiano = nuovo;
+    await Storage.write(
+      'circuiti_piano.csv',
+      circuitiPianoHeader,
+      righeCircuitiPiano(circuitiPiano),
+    );
     notifyListeners();
+  }
+
+  /// Mette il circuito in calendario; se quel giorno era già fatto, si rifà.
+  Future<void> programmaCircuito(String id, DateTime giorno) async {
+    final d = soloData(giorno);
+    await _scriviCircuitiPiano([
+      for (final p in circuitiPiano)
+        if (p.data != d || p.idCircuito != id) p,
+      (data: d, idCircuito: id, fatto: false),
+    ]);
+  }
+
+  Future<void> togliCircuitoDal(String id, DateTime giorno) async {
+    final d = soloData(giorno);
+    await _scriviCircuitiPiano([
+      for (final p in circuitiPiano)
+        if (p.data != d || p.idCircuito != id) p,
+    ]);
+  }
+
+  /// Finito un circuito: se era in programma quel giorno, è fatto.
+  Future<void> segnaCircuitoFatto(String id, DateTime giorno) async {
+    final d = soloData(giorno);
+    bool suo(CircuitoPrevisto p) => p.data == d && p.idCircuito == id;
+    if (!circuitiPiano.any(suo)) return;
+    await _scriviCircuitiPiano([
+      for (final p in circuitiPiano)
+        suo(p) ? (data: d, idCircuito: id, fatto: true) : p,
+    ]);
+  }
+
+  /// I circuiti in programma quel giorno e non ancora fatti.
+  List<Circuito> circuitiPrevistiIl(DateTime giorno) {
+    final d = soloData(giorno);
+    return [
+      for (final p in circuitiPiano)
+        if (p.data == d && !p.fatto)
+          ...circuiti.where((c) => c.id == p.idCircuito),
+    ];
   }
 
   // ---------------------------------------------------------------------

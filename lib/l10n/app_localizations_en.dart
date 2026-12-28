@@ -8306,7 +8306,8 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crcEsNome => 'E.g. Morning HIIT';
 
   @override
-  String get crcEliminareTesto => 'Workouts already done stay in your history.';
+  String get crcEliminareTesto =>
+      'It also disappears from the calendar. Workouts already done stay in your history.';
 
   @override
   String get crcGiri => 'Rounds';
@@ -8367,4 +8368,65 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get crcUnGiro => '1 round';
+
+  @override
+  String crcMinuto(Object p0, Object p1) {
+    return 'Minute $p0 of $p1';
+  }
+
+  @override
+  String get crcGiroFatto => 'Round done';
+
+  @override
+  String get crcGiriFatti => 'rounds done';
+
+  @override
+  String get crcTogliGiro => 'Remove a round';
+
+  @override
+  String get crcAGiri => 'Rounds';
+
+  @override
+  String get crcAGiriSpiega => 'A fixed number of rounds, with rests.';
+
+  @override
+  String get crcAmrapSpiega =>
+      'As many rounds as possible in the time you choose: tap \"Round done\" after each one.';
+
+  @override
+  String get crcEmomSpiega =>
+      'One exercise at the start of every minute: once done, rest until the next minute.';
+
+  @override
+  String get crcMinuti => 'Minutes';
+
+  @override
+  String get crcAllaFine => 'Rest at the end';
+
+  @override
+  String crcAgNonValido(Object p0) {
+    return 'Circuit \"$p0\": invalid mode, rounds, minutes or exercises.';
+  }
+
+  @override
+  String crcAgDataNonValida(Object p0) {
+    return 'Circuit \"$p0\": the date is not valid.';
+  }
+
+  @override
+  String crcAgParte(Object p0) {
+    return 'circuits: $p0';
+  }
+
+  @override
+  String get crcAgTraSalvati => 'In your saved circuits';
+
+  @override
+  String get crcAgSostituisce =>
+      'It replaces the saved circuit with the same name.';
+
+  @override
+  String crcAgFatto(Object p0, Object p1) {
+    return 'Circuits saved: $p0. In the calendar: $p1.';
+  }
 }

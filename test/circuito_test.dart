@@ -203,7 +203,7 @@ void main() {
   });
 
   testWidgets('editor: giri e tempi pronti, poi si salva', (t) async {
-    t.view.physicalSize = const Size(1080, 3600);
+    t.view.physicalSize = const Size(1080, 4500);
     t.view.devicePixelRatio = 3;
     addTearDown(t.view.reset);
     final state = AppState();

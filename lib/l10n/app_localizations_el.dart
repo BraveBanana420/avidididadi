@@ -8370,7 +8370,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get crcEliminareTesto =>
-      'Οι προπονήσεις που έγιναν μένουν στο ιστορικό.';
+      'Εξαφανίζεται και από το ημερολόγιο. Οι προπονήσεις που έγιναν μένουν στο ιστορικό.';
 
   @override
   String get crcGiri => 'Γύροι';
@@ -8431,4 +8431,65 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get crcUnGiro => '1 γύρος';
+
+  @override
+  String crcMinuto(Object p0, Object p1) {
+    return 'Λεπτό $p0 από $p1';
+  }
+
+  @override
+  String get crcGiroFatto => 'Γύρος ολοκληρώθηκε';
+
+  @override
+  String get crcGiriFatti => 'γύροι';
+
+  @override
+  String get crcTogliGiro => 'Αφαίρεση ενός γύρου';
+
+  @override
+  String get crcAGiri => 'Με γύρους';
+
+  @override
+  String get crcAGiriSpiega => 'Σταθερός αριθμός γύρων, με διαλείμματα.';
+
+  @override
+  String get crcAmrapSpiega =>
+      'Όσους περισσότερους γύρους μπορείς στον χρόνο που διαλέγεις: σε κάθε γύρο πάτησε «Γύρος ολοκληρώθηκε».';
+
+  @override
+  String get crcEmomSpiega =>
+      'Μία άσκηση στην αρχή κάθε λεπτού: μόλις τελειώσεις, ξεκουράζεσαι μέχρι το επόμενο λεπτό.';
+
+  @override
+  String get crcMinuti => 'Λεπτά';
+
+  @override
+  String get crcAllaFine => 'Διάλειμμα στο τέλος';
+
+  @override
+  String crcAgNonValido(Object p0) {
+    return 'Κύκλωμα «$p0»: μη έγκυρος τρόπος, γύροι, λεπτά ή ασκήσεις.';
+  }
+
+  @override
+  String crcAgDataNonValida(Object p0) {
+    return 'Κύκλωμα «$p0»: η ημερομηνία δεν είναι έγκυρη.';
+  }
+
+  @override
+  String crcAgParte(Object p0) {
+    return 'κυκλώματα: $p0';
+  }
+
+  @override
+  String get crcAgTraSalvati => 'Στα αποθηκευμένα κυκλώματα';
+
+  @override
+  String get crcAgSostituisce =>
+      'Αντικαθιστά το αποθηκευμένο κύκλωμα με το ίδιο όνομα.';
+
+  @override
+  String crcAgFatto(Object p0, Object p1) {
+    return 'Αποθηκευμένα κυκλώματα: $p0. Στο ημερολόγιο: $p1.';
+  }
 }

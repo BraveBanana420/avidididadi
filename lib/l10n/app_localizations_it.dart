@@ -8336,7 +8336,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get crcEliminareTesto =>
-      'Gli allenamenti già fatti restano nello storico.';
+      'Sparisce anche dal calendario. Gli allenamenti già fatti restano nello storico.';
 
   @override
   String get crcGiri => 'Giri';
@@ -8397,4 +8397,65 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get crcUnGiro => '1 giro';
+
+  @override
+  String crcMinuto(Object p0, Object p1) {
+    return 'Minuto $p0 di $p1';
+  }
+
+  @override
+  String get crcGiroFatto => 'Giro fatto';
+
+  @override
+  String get crcGiriFatti => 'giri fatti';
+
+  @override
+  String get crcTogliGiro => 'Togli un giro';
+
+  @override
+  String get crcAGiri => 'A giri';
+
+  @override
+  String get crcAGiriSpiega => 'Un numero fisso di giri, con i recuperi.';
+
+  @override
+  String get crcAmrapSpiega =>
+      'Più giri possibili nel tempo che scegli: a ogni giro tocchi \"Giro fatto\".';
+
+  @override
+  String get crcEmomSpiega =>
+      'Un esercizio all\'inizio di ogni minuto: quando hai finito, riposi fino al minuto dopo.';
+
+  @override
+  String get crcMinuti => 'Minuti';
+
+  @override
+  String get crcAllaFine => 'Recupero alla fine';
+
+  @override
+  String crcAgNonValido(Object p0) {
+    return 'Circuito \"$p0\": modo, giri, minuti o esercizi non validi.';
+  }
+
+  @override
+  String crcAgDataNonValida(Object p0) {
+    return 'Circuito \"$p0\": la data non è valida.';
+  }
+
+  @override
+  String crcAgParte(Object p0) {
+    return 'circuiti: $p0';
+  }
+
+  @override
+  String get crcAgTraSalvati => 'Tra i circuiti salvati';
+
+  @override
+  String get crcAgSostituisce =>
+      'Prende il posto del circuito salvato con lo stesso nome.';
+
+  @override
+  String crcAgFatto(Object p0, Object p1) {
+    return 'Circuiti salvati: $p0. Nel calendario: $p1.';
+  }
 }

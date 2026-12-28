@@ -138,6 +138,8 @@ const workoutHeader = [
   'obiettivo_2', // aggiunta: obiettivo secondario, es. "85-90 rpm"
   'circuito', // aggiunte: passi vicini con lo stesso numero, fatti a giri
   'recupero_giri_s',
+  'modo_circuito', // vuoto (a giri), amrap o emom
+  'minuti_circuito', // AMRAP
 ];
 const programmaHeader = ['data', 'sport', 'id_workout'];
 
@@ -524,6 +526,22 @@ class Sessione {
   }
 }
 
+/// Come si fa un circuito: un certo numero di giri con i recuperi; AMRAP, più
+/// giri possibili in un tempo dato; EMOM, un esercizio all'inizio di ogni
+/// minuto e si riposa per quello che resta.
+enum ModoCircuito {
+  giri,
+  amrap,
+  emom;
+
+  static ModoCircuito da(String testo) =>
+      values.where((m) => m.name == testo.trim().toLowerCase()).firstOrNull ??
+      giri;
+
+  /// Nei CSV: vuoto se è a giri.
+  String get csv => this == giri ? '' : name;
+}
+
 /// Un passaggio di un workout (riscaldamento, serie principale, ...).
 class WorkoutStep {
   final String id;
@@ -547,6 +565,8 @@ class WorkoutStep {
   /// sono i giri. 0: passo normale.
   final int circuito;
   final int recuperoGiriS; // riposo tra un giro e l'altro
+  final ModoCircuito modoCircuito;
+  final int minutiCircuito; // AMRAP: quanto dura
 
   const WorkoutStep({
     required this.id,
@@ -568,6 +588,8 @@ class WorkoutStep {
     this.obiettivo2 = '',
     this.circuito = 0,
     this.recuperoGiriS = 0,
+    this.modoCircuito = ModoCircuito.giri,
+    this.minutiCircuito = 0,
   });
 
   /// Lo stesso passo sotto un altro id (es. la seduta spostata a un altro giorno).
@@ -591,6 +613,8 @@ class WorkoutStep {
     obiettivo2: obiettivo2,
     circuito: circuito,
     recuperoGiriS: recuperoGiriS,
+    modoCircuito: modoCircuito,
+    minutiCircuito: minutiCircuito,
   );
 
   List<String> toRow() => [
@@ -613,6 +637,8 @@ class WorkoutStep {
     obiettivo2,
     circuito > 0 ? '$circuito' : '',
     recuperoGiriS > 0 ? '$recuperoGiriS' : '',
+    modoCircuito.csv,
+    minutiCircuito > 0 ? '$minutiCircuito' : '',
   ];
 
   static WorkoutStep? da(Tabella t, List<String> r) {
@@ -638,6 +664,8 @@ class WorkoutStep {
       obiettivo2: t.v(r, 'obiettivo_2'),
       circuito: numero(t.v(r, 'circuito')).round(),
       recuperoGiriS: numero(t.v(r, 'recupero_giri_s')).round(),
+      modoCircuito: ModoCircuito.da(t.v(r, 'modo_circuito')),
+      minutiCircuito: numero(t.v(r, 'minuti_circuito')).round(),
     );
   }
 
