@@ -2208,7 +2208,6 @@
   "brkCopiaSeduta": "Copy from a ready session",
   "brkMettiInCalendario": "Add to calendar",
   "brkInCalendario": "{p0}: planned for {p1}.",
-  "brkTogliDalGiorno": "Remove from this day",
   "brkEliminare": "Delete \"{p0}\"?",
   "brkEliminareTesto": "It also disappears from the calendar. The ones already done stay in your history.",
   "brkEliminareFattoTesto": "All its parts are removed from your history.",
@@ -2293,5 +2292,7 @@
   "crcAgParte": "circuits: {p0}",
   "crcAgTraSalvati": "In your saved circuits",
   "crcAgSostituisce": "It replaces the saved circuit with the same name.",
-  "crcAgFatto": "Circuits saved: {p0}. In the calendar: {p1}."
+  "crcAgFatto": "Circuits saved: {p0}. In the calendar: {p1}.",
+  "sostituireSalvati": "Replace {p0}?",
+  "sostituireSalvatiTesto": "The saved version is replaced by the assistant's one, also on the days it is already in the calendar."
 }

@@ -190,22 +190,14 @@ class RigaCircuitoPrevisto extends StatelessWidget {
               EditorCircuitoScreen(state: state, circuito: circuito),
         ),
       ),
-      fine: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          IconButton(
-            tooltip: l10n.brkTogliDalGiorno,
-            onPressed: () => state.togliCircuitoDal(circuito.id, giorno),
-            icon: const Icon(Icons.close_rounded),
-          ),
-          if (!passato)
-            IconButton.filledTonal(
+      // Si toglie da "Cambia gli allenamenti", come le altre sessioni.
+      fine: passato
+          ? null
+          : IconButton.filledTonal(
               tooltip: l10n.inizia2,
               onPressed: () => avviaCircuito(context, state, circuito),
               icon: const Icon(Icons.play_arrow_rounded),
             ),
-        ],
-      ),
     );
   }
 }

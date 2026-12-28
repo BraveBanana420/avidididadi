@@ -11845,10 +11845,6 @@
       }
     }
   },
-  "brkTogliDalGiorno": "Togli da questo giorno",
-  "@brkTogliDalGiorno": {
-    "description": "brick"
-  },
   "brkEliminare": "Eliminare \"{p0}\"?",
   "@brkEliminare": {
     "description": "brick",
@@ -12368,5 +12364,18 @@
         "type": "Object"
       }
     }
+  },
+  "sostituireSalvati": "Sostituire {p0}?",
+  "@sostituireSalvati": {
+    "description": "schede_proposte.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "sostituireSalvatiTesto": "La versione salvata viene sostituita da quella dell'assistente, anche nei giorni in cui è già in calendario.",
+  "@sostituireSalvatiTesto": {
+    "description": "schede_proposte.dart"
   }
 }

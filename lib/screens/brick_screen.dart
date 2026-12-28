@@ -718,22 +718,14 @@ class RigaBrickPrevisto extends StatelessWidget {
           builder: (_) => EditorBrickScreen(state: state, brick: brick),
         ),
       ),
-      fine: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          IconButton(
-            tooltip: l10n.brkTogliDalGiorno,
-            onPressed: () => state.togliBrickDal(brick.id, giorno),
-            icon: const Icon(Icons.close_rounded),
-          ),
-          if (!passato)
-            IconButton.filledTonal(
+      // Si toglie da "Cambia gli allenamenti", come le altre sessioni.
+      fine: passato
+          ? null
+          : IconButton.filledTonal(
               tooltip: l10n.inizia2,
               onPressed: () => avviaBrick(context, state, brick),
               icon: const Icon(Icons.play_arrow_rounded),
             ),
-        ],
-      ),
     );
   }
 }

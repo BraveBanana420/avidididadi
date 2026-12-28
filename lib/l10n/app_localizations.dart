@@ -13361,12 +13361,6 @@ abstract class AppLocalizations {
   /// brick
   ///
   /// In it, this message translates to:
-  /// **'Togli da questo giorno'**
-  String get brkTogliDalGiorno;
-
-  /// brick
-  ///
-  /// In it, this message translates to:
   /// **'Eliminare \"{p0}\"?'**
   String brkEliminare(Object p0);
 
@@ -13873,6 +13867,18 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Circuiti salvati: {p0}. Nel calendario: {p1}.'**
   String crcAgFatto(Object p0, Object p1);
+
+  /// schede_proposte.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Sostituire {p0}?'**
+  String sostituireSalvati(Object p0);
+
+  /// schede_proposte.dart
+  ///
+  /// In it, this message translates to:
+  /// **'La versione salvata viene sostituita da quella dell\'assistente, anche nei giorni in cui è già in calendario.'**
+  String get sostituireSalvatiTesto;
 }
 
 class _AppLocalizationsDelegate

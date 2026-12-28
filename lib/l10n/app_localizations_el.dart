@@ -8155,9 +8155,6 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get brkTogliDalGiorno => 'Αφαίρεση από αυτή την ημέρα';
-
-  @override
   String brkEliminare(Object p0) {
     return 'Διαγραφή του «$p0»;';
   }
@@ -8492,4 +8489,13 @@ class AppLocalizationsEl extends AppLocalizations {
   String crcAgFatto(Object p0, Object p1) {
     return 'Αποθηκευμένα κυκλώματα: $p0. Στο ημερολόγιο: $p1.';
   }
+
+  @override
+  String sostituireSalvati(Object p0) {
+    return 'Αντικατάσταση: $p0;';
+  }
+
+  @override
+  String get sostituireSalvatiTesto =>
+      'Η αποθηκευμένη έκδοση αντικαθίσταται από αυτή του βοηθού, και στις ημέρες που είναι ήδη στο ημερολόγιο.';
 }

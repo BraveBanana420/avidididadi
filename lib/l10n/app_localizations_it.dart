@@ -8121,9 +8121,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get brkTogliDalGiorno => 'Togli da questo giorno';
-
-  @override
   String brkEliminare(Object p0) {
     return 'Eliminare \"$p0\"?';
   }
@@ -8458,4 +8455,13 @@ class AppLocalizationsIt extends AppLocalizations {
   String crcAgFatto(Object p0, Object p1) {
     return 'Circuiti salvati: $p0. Nel calendario: $p1.';
   }
+
+  @override
+  String sostituireSalvati(Object p0) {
+    return 'Sostituire $p0?';
+  }
+
+  @override
+  String get sostituireSalvatiTesto =>
+      'La versione salvata viene sostituita da quella dell\'assistente, anche nei giorni in cui è già in calendario.';
 }

@@ -415,6 +415,14 @@ class SchedaApplicaTutto extends StatelessWidget {
               FilledButton.icon(
                 onPressed: () async {
                   final messenger = ScaffoldMessenger.of(context);
+                  if (!await confermaSostituzione(
+                    context,
+                    state,
+                    brick: risposta.brick ?? const [],
+                    circuiti: risposta.circuiti ?? const [],
+                  )) {
+                    return;
+                  }
                   final fatto = await state.applicaTutto(
                     risposta,
                     da: messaggio,
@@ -536,6 +544,46 @@ class SchedaForza extends StatelessWidget {
   }
 }
 
+/// Se la proposta prende il posto di brick o circuiti già salvati (stesso
+/// nome) chiede prima conferma: quelli vecchi non si recuperano. Vero se si
+/// può salvare.
+Future<bool> confermaSostituzione(
+  BuildContext context,
+  AppState state, {
+  List<PropostaBrick> brick = const [],
+  List<PropostaCircuito> circuiti = const [],
+}) async {
+  final nomiBrick = {for (final p in brick) p.brick.nome.toLowerCase()};
+  final nomiCircuiti = {
+    for (final p in circuiti) p.circuito.nome.toLowerCase(),
+  };
+  final sostituiti = [
+    for (final b in state.brick)
+      if (nomiBrick.contains(b.nome.toLowerCase())) b.nome,
+    for (final c in state.circuiti)
+      if (nomiCircuiti.contains(c.nome.toLowerCase())) c.nome,
+  ];
+  if (sostituiti.isEmpty) return true;
+  final si = await showDialog<bool>(
+    context: context,
+    builder: (c) => AlertDialog(
+      title: Text(l10n.sostituireSalvati(sostituiti.join(', '))),
+      content: Text(l10n.sostituireSalvatiTesto),
+      actions: [
+        TextButton(
+          onPressed: () => Navigator.pop(c, false),
+          child: Text(l10n.annulla),
+        ),
+        FilledButton(
+          onPressed: () => Navigator.pop(c, true),
+          child: Text(l10n.sostituisci),
+        ),
+      ],
+    ),
+  );
+  return si ?? false;
+}
+
 /// Gli esercizi di forza uno per riga; un circuito ha il suo titolo con giri
 /// e recuperi, e sotto i suoi esercizi.
 List<String> righeEserciziForza(
@@ -615,6 +663,13 @@ class SchedaCircuiti extends StatelessWidget {
               FilledButton.icon(
                 onPressed: () async {
                   final messenger = ScaffoldMessenger.of(context);
+                  if (!await confermaSostituzione(
+                    context,
+                    state,
+                    circuiti: proposte,
+                  )) {
+                    return;
+                  }
                   final (salvati, messi) = await state.applicaProposteCircuiti(
                     proposte,
                     da: messaggio,
@@ -752,6 +807,13 @@ class SchedaBrick extends StatelessWidget {
               FilledButton.icon(
                 onPressed: () async {
                   final messenger = ScaffoldMessenger.of(context);
+                  if (!await confermaSostituzione(
+                    context,
+                    state,
+                    brick: proposte,
+                  )) {
+                    return;
+                  }
                   final (salvati, messi) = await state.applicaProposteBrick(
                     proposte,
                     da: messaggio,
