@@ -2,7 +2,7 @@
 
 Una sezione per ogni versione distribuita: novità rispetto alla precedente, molto in breve, una riga per punto senza a capo interni (il testo va anche sul Desktop come `Avidididadi-<versione>-novita.txt`).
 
-## 1.7.0
+## 1.7.1
 
 - Circuiti: dal + ripeti più esercizi a giri, per HIIT, cardio e corpo libero, anche come AMRAP ed EMOM.
 - Circuiti: si salvano, vanno in calendario e si usano nelle schede di forza e nei brick; li propone anche l'assistente.
