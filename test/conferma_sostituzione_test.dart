@@ -1,0 +1,160 @@
+import 'dart:io';
+
+import 'package:allenamenti_app/app_state.dart';
+import 'package:allenamenti_app/assistente.dart';
+import 'package:allenamenti_app/brick.dart';
+import 'package:allenamenti_app/brick_agente.dart';
+import 'package:allenamenti_app/circuito.dart';
+import 'package:allenamenti_app/circuito_agente.dart';
+import 'package:allenamenti_app/models.dart';
+import 'package:allenamenti_app/scheda.dart';
+import 'package:allenamenti_app/screens/brick_screen.dart';
+import 'package:allenamenti_app/screens/circuito_screen.dart';
+import 'package:allenamenti_app/screens/schede_proposte.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+// L'assistente non sostituisce brick e circuiti salvati senza una conferma, e
+// dal calendario si tolgono solo da "Cambia gli allenamenti".
+
+Circuito _circuito(String id, String nome, String ripetizioni) => Circuito(
+  id: id,
+  nome: nome,
+  esercizi: comeCircuito(
+    [EsercizioScheda(nome: 'Piegamenti', ripetizioni: ripetizioni)],
+    numero: 1,
+    giri: 3,
+    recuperoS: 15,
+    recuperoGiriS: 60,
+  ),
+);
+
+Brick _brick(String id, String nome, int minuti) => Brick(
+  id: id,
+  nome: nome,
+  parti: [
+    ParteBrick(sport: 'Bici', tipo: 'Uscita', nome: '', durataMin: minuti),
+    const ParteBrick(sport: 'Corsa', tipo: 'Lento', nome: '', durataMin: 20),
+  ],
+);
+
+void main() {
+  late Directory dati;
+  setUp(() {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    dati = Directory.systemTemp.createTempSync('conferma_test');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (_) async => dati.path,
+        );
+  });
+  tearDown(() => dati.deleteSync(recursive: true));
+
+  Future<AppState> salvati(WidgetTester t) async {
+    final s = AppState();
+    await t.runAsync(() async {
+      await s.salvaCircuito(_circuito('c1', 'HIIT', '10'));
+      await s.salvaBrick(_brick('b1', 'Duathlon', 30));
+    });
+    return s;
+  }
+
+  Future<void> mostra(WidgetTester t, Widget w) => t.pumpWidget(
+    MaterialApp(
+      home: Scaffold(body: SingleChildScrollView(child: w)),
+    ),
+  );
+
+  Future<void> tocca(WidgetTester t, String testo) async {
+    await t.runAsync(() async {
+      await t.tap(find.text(testo));
+      await Future<void>.delayed(const Duration(milliseconds: 300));
+    });
+    await t.pumpAndSettle();
+  }
+
+  final circuiti = [PropostaCircuito(_circuito('', 'hiit', '20'))];
+  final brick = [PropostaBrick(_brick('', 'Duathlon', 45))];
+  String ripetizioni(AppState s) =>
+      s.circuiti.single.esercizi.single.ripetizioni;
+
+  testWidgets('circuito: Annulla non cambia niente, Sostituisci sì', (t) async {
+    final s = await salvati(t);
+    final m = MessaggioChat(false, '', circuiti: circuiti);
+    await mostra(t, SchedaCircuiti(state: s, proposte: circuiti, messaggio: m));
+    await tocca(t, 'Salva');
+    expect(find.text('Sostituire HIIT?'), findsOneWidget);
+    await tocca(t, 'Annulla');
+    expect((ripetizioni(s), m.applicata), ('10', false));
+    await tocca(t, 'Salva');
+    await tocca(t, 'Sostituisci');
+    expect((ripetizioni(s), m.applicata), ('20', true));
+    await t.pump(const Duration(seconds: 10));
+  });
+
+  testWidgets('brick: Annulla non cambia niente, Sostituisci sì', (t) async {
+    final s = await salvati(t);
+    final m = MessaggioChat(false, '', brick: brick);
+    await mostra(t, SchedaBrick(state: s, proposte: brick, messaggio: m));
+    await tocca(t, 'Salva');
+    expect(find.text('Sostituire Duathlon?'), findsOneWidget);
+    await tocca(t, 'Annulla');
+    expect(s.brick.single.parti.first.durataMin, 30);
+    await tocca(t, 'Salva');
+    await tocca(t, 'Sostituisci');
+    expect(s.brick.single.parti.first.durataMin, 45);
+    await t.pump(const Duration(seconds: 10));
+  });
+
+  testWidgets('"Applica tutto" chiede una volta sola, per tutti e due', (
+    t,
+  ) async {
+    final s = await salvati(t);
+    final m = MessaggioChat(false, '', brick: brick, circuiti: circuiti);
+    await mostra(
+      t,
+      SchedaApplicaTutto(
+        state: s,
+        risposta: RispostaAgente(brick: brick, circuiti: circuiti),
+        messaggio: m,
+      ),
+    );
+    await tocca(t, 'Applica tutto');
+    expect(find.text('Sostituire Duathlon, HIIT?'), findsOneWidget);
+    await tocca(t, 'Annulla');
+    expect((ripetizioni(s), s.brick.single.parti.first.durataMin), ('10', 30));
+    await tocca(t, 'Applica tutto');
+    await tocca(t, 'Sostituisci');
+    expect((ripetizioni(s), s.brick.single.parti.first.durataMin), ('20', 45));
+    await t.pump(const Duration(seconds: 10));
+  });
+
+  testWidgets('nome nuovo: si salva senza domande', (t) async {
+    final s = await salvati(t);
+    final p = [PropostaCircuito(_circuito('', 'Nuovo', '5'))];
+    final m = MessaggioChat(false, '', circuiti: p);
+    await mostra(t, SchedaCircuiti(state: s, proposte: p, messaggio: m));
+    await tocca(t, 'Salva');
+    expect(s.circuiti, hasLength(2));
+    await t.pump(const Duration(seconds: 10));
+  });
+
+  testWidgets('nel giorno c\'è il tasto per iniziare ma non la X', (t) async {
+    final s = await salvati(t);
+    final oggi = soloData(DateTime.now());
+    final ieri = DateTime(oggi.year, oggi.month, oggi.day - 1);
+    Widget righe(DateTime g) => Column(
+      children: [
+        RigaCircuitoPrevisto(state: s, circuito: s.circuiti.single, giorno: g),
+        RigaBrickPrevisto(state: s, brick: s.brick.single, giorno: g),
+      ],
+    );
+    await mostra(t, righe(oggi));
+    expect(find.byIcon(Icons.play_arrow_rounded), findsNWidgets(2));
+    expect(find.byIcon(Icons.close_rounded), findsNothing);
+    await mostra(t, righe(ieri));
+    expect(find.byType(IconButton), findsNothing);
+  });
+}

@@ -13361,12 +13361,6 @@ abstract class AppLocalizations {
   /// brick
   ///
   /// In it, this message translates to:
-  /// **'Togli da questo giorno'**
-  String get brkTogliDalGiorno;
-
-  /// brick
-  ///
-  /// In it, this message translates to:
   /// **'Eliminare \"{p0}\"?'**
   String brkEliminare(Object p0);
 
@@ -13651,6 +13645,240 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Rispondi di nuovo alle domande: sport, giorni, durata e livello.'**
   String get pianoNuovoSpiega;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Circuiti'**
+  String get crcTitolo;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Più esercizi uno dopo l\'altro, da ripetere per un certo numero di giri: per HIIT, cardio e corpo libero.'**
+  String get crcSpiegazione;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Crea un circuito'**
+  String get crcCrea;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi circuito'**
+  String get crcAggiungi;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Es. HIIT del mattino'**
+  String get crcEsNome;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Sparisce anche dal calendario. Gli allenamenti già fatti restano nello storico.'**
+  String get crcEliminareTesto;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Giri'**
+  String get crcGiri;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Recupero tra gli esercizi'**
+  String get crcTraEsercizi;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Recupero tra i giri'**
+  String get crcTraGiri;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi gli esercizi da fare in ogni giro.'**
+  String get crcVuoto;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Stesso tempo per tutti'**
+  String get crcTempiPronti;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Secondi di lavoro e di recupero. Per le ripetizioni tocca un esercizio.'**
+  String get crcTempiProntiSpiega;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Dopo il circuito'**
+  String get crcFine;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} giri'**
+  String crcQuantiGiri(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'circa {p0} min'**
+  String crcCirca(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} s tra i giri'**
+  String crcRecuperoGiri(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Giro {p0} di {p1}'**
+  String crcGiro(Object p0, Object p1);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Poi giro {p0} di {p1}'**
+  String crcPoiGiro(Object p0, Object p1);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}: meno'**
+  String crcMeno(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}: più'**
+  String crcPiu(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'1 giro'**
+  String get crcUnGiro;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Minuto {p0} di {p1}'**
+  String crcMinuto(Object p0, Object p1);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Giro fatto'**
+  String get crcGiroFatto;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'giri fatti'**
+  String get crcGiriFatti;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Togli un giro'**
+  String get crcTogliGiro;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'A giri'**
+  String get crcAGiri;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Un numero fisso di giri, con i recuperi.'**
+  String get crcAGiriSpiega;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Più giri possibili nel tempo che scegli: a ogni giro tocchi \"Giro fatto\".'**
+  String get crcAmrapSpiega;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Un esercizio all\'inizio di ogni minuto: quando hai finito, riposi fino al minuto dopo.'**
+  String get crcEmomSpiega;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Minuti'**
+  String get crcMinuti;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Recupero alla fine'**
+  String get crcAllaFine;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Circuito \"{p0}\": modo, giri, minuti o esercizi non validi.'**
+  String crcAgNonValido(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Circuito \"{p0}\": la data non è valida.'**
+  String crcAgDataNonValida(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'circuiti: {p0}'**
+  String crcAgParte(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Tra i circuiti salvati'**
+  String get crcAgTraSalvati;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Prende il posto del circuito salvato con lo stesso nome.'**
+  String get crcAgSostituisce;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Circuiti salvati: {p0}. Nel calendario: {p1}.'**
+  String crcAgFatto(Object p0, Object p1);
+
+  /// schede_proposte.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Sostituire {p0}?'**
+  String sostituireSalvati(Object p0);
+
+  /// schede_proposte.dart
+  ///
+  /// In it, this message translates to:
+  /// **'La versione salvata viene sostituita da quella dell\'assistente, anche nei giorni in cui è già in calendario.'**
+  String get sostituireSalvatiTesto;
 }
 
 class _AppLocalizationsDelegate

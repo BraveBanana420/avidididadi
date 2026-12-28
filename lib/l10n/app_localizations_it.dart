@@ -8121,9 +8121,6 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
-  String get brkTogliDalGiorno => 'Togli da questo giorno';
-
-  @override
   String brkEliminare(Object p0) {
     return 'Eliminare \"$p0\"?';
   }
@@ -8317,4 +8314,154 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get pianoNuovoSpiega =>
       'Rispondi di nuovo alle domande: sport, giorni, durata e livello.';
+
+  @override
+  String get crcTitolo => 'Circuiti';
+
+  @override
+  String get crcSpiegazione =>
+      'Più esercizi uno dopo l\'altro, da ripetere per un certo numero di giri: per HIIT, cardio e corpo libero.';
+
+  @override
+  String get crcCrea => 'Crea un circuito';
+
+  @override
+  String get crcAggiungi => 'Aggiungi circuito';
+
+  @override
+  String get crcEsNome => 'Es. HIIT del mattino';
+
+  @override
+  String get crcEliminareTesto =>
+      'Sparisce anche dal calendario. Gli allenamenti già fatti restano nello storico.';
+
+  @override
+  String get crcGiri => 'Giri';
+
+  @override
+  String get crcTraEsercizi => 'Recupero tra gli esercizi';
+
+  @override
+  String get crcTraGiri => 'Recupero tra i giri';
+
+  @override
+  String get crcVuoto => 'Aggiungi gli esercizi da fare in ogni giro.';
+
+  @override
+  String get crcTempiPronti => 'Stesso tempo per tutti';
+
+  @override
+  String get crcTempiProntiSpiega =>
+      'Secondi di lavoro e di recupero. Per le ripetizioni tocca un esercizio.';
+
+  @override
+  String get crcFine => 'Dopo il circuito';
+
+  @override
+  String crcQuantiGiri(Object p0) {
+    return '$p0 giri';
+  }
+
+  @override
+  String crcCirca(Object p0) {
+    return 'circa $p0 min';
+  }
+
+  @override
+  String crcRecuperoGiri(Object p0) {
+    return '$p0 s tra i giri';
+  }
+
+  @override
+  String crcGiro(Object p0, Object p1) {
+    return 'Giro $p0 di $p1';
+  }
+
+  @override
+  String crcPoiGiro(Object p0, Object p1) {
+    return 'Poi giro $p0 di $p1';
+  }
+
+  @override
+  String crcMeno(Object p0) {
+    return '$p0: meno';
+  }
+
+  @override
+  String crcPiu(Object p0) {
+    return '$p0: più';
+  }
+
+  @override
+  String get crcUnGiro => '1 giro';
+
+  @override
+  String crcMinuto(Object p0, Object p1) {
+    return 'Minuto $p0 di $p1';
+  }
+
+  @override
+  String get crcGiroFatto => 'Giro fatto';
+
+  @override
+  String get crcGiriFatti => 'giri fatti';
+
+  @override
+  String get crcTogliGiro => 'Togli un giro';
+
+  @override
+  String get crcAGiri => 'A giri';
+
+  @override
+  String get crcAGiriSpiega => 'Un numero fisso di giri, con i recuperi.';
+
+  @override
+  String get crcAmrapSpiega =>
+      'Più giri possibili nel tempo che scegli: a ogni giro tocchi \"Giro fatto\".';
+
+  @override
+  String get crcEmomSpiega =>
+      'Un esercizio all\'inizio di ogni minuto: quando hai finito, riposi fino al minuto dopo.';
+
+  @override
+  String get crcMinuti => 'Minuti';
+
+  @override
+  String get crcAllaFine => 'Recupero alla fine';
+
+  @override
+  String crcAgNonValido(Object p0) {
+    return 'Circuito \"$p0\": modo, giri, minuti o esercizi non validi.';
+  }
+
+  @override
+  String crcAgDataNonValida(Object p0) {
+    return 'Circuito \"$p0\": la data non è valida.';
+  }
+
+  @override
+  String crcAgParte(Object p0) {
+    return 'circuiti: $p0';
+  }
+
+  @override
+  String get crcAgTraSalvati => 'Tra i circuiti salvati';
+
+  @override
+  String get crcAgSostituisce =>
+      'Prende il posto del circuito salvato con lo stesso nome.';
+
+  @override
+  String crcAgFatto(Object p0, Object p1) {
+    return 'Circuiti salvati: $p0. Nel calendario: $p1.';
+  }
+
+  @override
+  String sostituireSalvati(Object p0) {
+    return 'Sostituire $p0?';
+  }
+
+  @override
+  String get sostituireSalvatiTesto =>
+      'La versione salvata viene sostituita da quella dell\'assistente, anche nei giorni in cui è già in calendario.';
 }

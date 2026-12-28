@@ -11845,10 +11845,6 @@
       }
     }
   },
-  "brkTogliDalGiorno": "Togli da questo giorno",
-  "@brkTogliDalGiorno": {
-    "description": "brick"
-  },
   "brkEliminare": "Eliminare \"{p0}\"?",
   "@brkEliminare": {
     "description": "brick",
@@ -12148,5 +12144,238 @@
   "pianoNuovoSpiega": "Rispondi di nuovo alle domande: sport, giorni, durata e livello.",
   "@pianoNuovoSpiega": {
     "description": "screens/crea_piano_screen.dart"
+  },
+  "crcTitolo": "Circuiti",
+  "@crcTitolo": {
+    "description": "circuito"
+  },
+  "crcSpiegazione": "Più esercizi uno dopo l'altro, da ripetere per un certo numero di giri: per HIIT, cardio e corpo libero.",
+  "@crcSpiegazione": {
+    "description": "circuito"
+  },
+  "crcCrea": "Crea un circuito",
+  "@crcCrea": {
+    "description": "circuito"
+  },
+  "crcAggiungi": "Aggiungi circuito",
+  "@crcAggiungi": {
+    "description": "circuito"
+  },
+  "crcEsNome": "Es. HIIT del mattino",
+  "@crcEsNome": {
+    "description": "circuito"
+  },
+  "crcEliminareTesto": "Sparisce anche dal calendario. Gli allenamenti già fatti restano nello storico.",
+  "@crcEliminareTesto": {
+    "description": "circuito"
+  },
+  "crcGiri": "Giri",
+  "@crcGiri": {
+    "description": "circuito"
+  },
+  "crcTraEsercizi": "Recupero tra gli esercizi",
+  "@crcTraEsercizi": {
+    "description": "circuito"
+  },
+  "crcTraGiri": "Recupero tra i giri",
+  "@crcTraGiri": {
+    "description": "circuito"
+  },
+  "crcVuoto": "Aggiungi gli esercizi da fare in ogni giro.",
+  "@crcVuoto": {
+    "description": "circuito"
+  },
+  "crcTempiPronti": "Stesso tempo per tutti",
+  "@crcTempiPronti": {
+    "description": "circuito"
+  },
+  "crcTempiProntiSpiega": "Secondi di lavoro e di recupero. Per le ripetizioni tocca un esercizio.",
+  "@crcTempiProntiSpiega": {
+    "description": "circuito"
+  },
+  "crcFine": "Dopo il circuito",
+  "@crcFine": {
+    "description": "circuito"
+  },
+  "crcQuantiGiri": "{p0} giri",
+  "@crcQuantiGiri": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcCirca": "circa {p0} min",
+  "@crcCirca": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcRecuperoGiri": "{p0} s tra i giri",
+  "@crcRecuperoGiri": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcGiro": "Giro {p0} di {p1}",
+  "@crcGiro": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcPoiGiro": "Poi giro {p0} di {p1}",
+  "@crcPoiGiro": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcMeno": "{p0}: meno",
+  "@crcMeno": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcPiu": "{p0}: più",
+  "@crcPiu": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcUnGiro": "1 giro",
+  "@crcUnGiro": {
+    "description": "circuito"
+  },
+  "crcMinuto": "Minuto {p0} di {p1}",
+  "@crcMinuto": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcGiroFatto": "Giro fatto",
+  "@crcGiroFatto": {
+    "description": "circuito"
+  },
+  "crcGiriFatti": "giri fatti",
+  "@crcGiriFatti": {
+    "description": "circuito"
+  },
+  "crcTogliGiro": "Togli un giro",
+  "@crcTogliGiro": {
+    "description": "circuito"
+  },
+  "crcAGiri": "A giri",
+  "@crcAGiri": {
+    "description": "circuito"
+  },
+  "crcAGiriSpiega": "Un numero fisso di giri, con i recuperi.",
+  "@crcAGiriSpiega": {
+    "description": "circuito"
+  },
+  "crcAmrapSpiega": "Più giri possibili nel tempo che scegli: a ogni giro tocchi \"Giro fatto\".",
+  "@crcAmrapSpiega": {
+    "description": "circuito"
+  },
+  "crcEmomSpiega": "Un esercizio all'inizio di ogni minuto: quando hai finito, riposi fino al minuto dopo.",
+  "@crcEmomSpiega": {
+    "description": "circuito"
+  },
+  "crcMinuti": "Minuti",
+  "@crcMinuti": {
+    "description": "circuito"
+  },
+  "crcAllaFine": "Recupero alla fine",
+  "@crcAllaFine": {
+    "description": "circuito"
+  },
+  "crcAgNonValido": "Circuito \"{p0}\": modo, giri, minuti o esercizi non validi.",
+  "@crcAgNonValido": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcAgDataNonValida": "Circuito \"{p0}\": la data non è valida.",
+  "@crcAgDataNonValida": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcAgParte": "circuiti: {p0}",
+  "@crcAgParte": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcAgTraSalvati": "Tra i circuiti salvati",
+  "@crcAgTraSalvati": {
+    "description": "circuito"
+  },
+  "crcAgSostituisce": "Prende il posto del circuito salvato con lo stesso nome.",
+  "@crcAgSostituisce": {
+    "description": "circuito"
+  },
+  "crcAgFatto": "Circuiti salvati: {p0}. Nel calendario: {p1}.",
+  "@crcAgFatto": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "sostituireSalvati": "Sostituire {p0}?",
+  "@sostituireSalvati": {
+    "description": "schede_proposte.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "sostituireSalvatiTesto": "La versione salvata viene sostituita da quella dell'assistente, anche nei giorni in cui è già in calendario.",
+  "@sostituireSalvatiTesto": {
+    "description": "schede_proposte.dart"
   }
 }

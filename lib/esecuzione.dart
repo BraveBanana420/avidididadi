@@ -1,3 +1,5 @@
+import 'circuito.dart';
+import 'l10n/vocabolario.dart';
 import 'models.dart';
 import 'l10n/lingua.dart';
 
@@ -30,6 +32,13 @@ class Blocco {
   /// [latoDestro] o [latoSinistro]; 0 se si fa con tutti e due insieme.
   /// In un recupero, [latoSinistro] è la pausa per girarsi ([cambioLato]).
   final int lato;
+
+  /// EMOM: dura il minuto intero, esercizio e riposo insieme.
+  final bool emom;
+
+  /// AMRAP: gli esercizi del giro, da ripetere fino allo scadere del tempo.
+  /// Vuoto negli altri blocchi.
+  final List<WorkoutStep> amrap;
   const Blocco({
     required this.tipo,
     required this.titolo,
@@ -47,9 +56,14 @@ class Blocco {
     this.kgPerSerie = false,
     this.metri,
     this.lato = 0,
+    this.emom = false,
+    this.amrap = const [],
   });
 
   bool get aTempo => secondi != null;
+
+  /// Un AMRAP è un blocco solo per più passi.
+  int get ultimoPasso => amrap.isEmpty ? passo : passo + amrap.length - 1;
 
   /// La pausa breve tra lato destro e lato sinistro.
   bool get cambioLato => tipo == TipoBlocco.recupero && lato != 0;
@@ -94,15 +108,20 @@ int? _secondiPerLato(WorkoutStep s) {
   return int.parse(m.group(1)!);
 }
 
-String _quantita(WorkoutStep s) {
+/// "10 ripetizioni", "30 s", "400 m": quanto fare, com'è scritto nei dati.
+String quantitaPasso(WorkoutStep s) {
   if (s.distanzaM.isNotEmpty) return '${s.distanzaM} m';
-  final r = s.ripetizioni.trim();
-  if (r.isNotEmpty) {
-    if (_secondi.hasMatch(r)) return r;
-    return RegExp(r'[a-zA-Z]').hasMatch(r) ? r : '$r ripetizioni';
-  }
+  final r = quantitaRipetizioni(s.ripetizioni);
+  if (r.isNotEmpty) return r;
   final min = s.durataMin.trim();
   return min.isEmpty ? '' : '$min min';
+}
+
+/// "10" → "10 ripetizioni"; "30 s" e "10 per lato" restano così.
+String quantitaRipetizioni(String ripetizioni) {
+  final r = ripetizioni.trim();
+  if (r.isEmpty || _secondi.hasMatch(r)) return r;
+  return RegExp(r'[a-zA-Z]').hasMatch(r) ? r : '$r ripetizioni';
 }
 
 /// I kg della serie [n] da "20;22,5;25": l'ultimo vale per le serie dopo.
@@ -119,80 +138,61 @@ double? _metriPrevisti(String testo) {
   return m != null && m > 0 ? m : null;
 }
 
-/// I blocchi da eseguire, nell'ordine dei passi.
+/// I blocchi da eseguire, nell'ordine dei passi. I passi di un circuito si
+/// alternano: un giro di tutti, poi il giro dopo.
 List<Blocco> blocchiDa(List<WorkoutStep> passi) {
   final ordinati = [...passi]..sort((a, b) => a.ordine.compareTo(b.ordine));
   final out = <Blocco>[];
-  for (var p = 0; p < ordinati.length; p++) {
-    final s = ordinati[p];
-    final n = (int.tryParse(s.serie.trim()) ?? 1).clamp(1, 50).toInt();
-    final rec = int.tryParse(s.recuperoS.trim()) ?? 0;
-    final quanti = _quantita(s);
-    final titolo = s.descrizione.isEmpty ? s.nome : s.descrizione;
-    // "30 s per lato": due blocchi da 30 s, prima a destra e poi a sinistra,
-    // ognuno con il suo conto alla rovescia e la voce che dice il lato, con
-    // in mezzo qualche secondo per girarsi.
-    final perLatoS = _secondiPerLato(s);
-    for (var i = 1; i <= n; i++) {
-      Blocco lavoro({int lato = 0}) => Blocco(
-        tipo: TipoBlocco.lavoro,
-        titolo: titolo,
-        dettaglio: [
-          // Nell'arrampicata le "serie" di un passo sono le ripetizioni.
-          if (n > 1)
-            s.sport == 'Arrampicata'
-                ? l10n.ripetizione(i, n)
-                : l10n.serie(i, n),
-          if (lato == latoDestro) l10n.latoDestro,
-          if (lato == latoSinistro) l10n.latoSinistro,
-          if (lato != 0) '$perLatoS s' else if (quanti.isNotEmpty) quanti,
-        ].join(' · '),
-        intensita: s.intensita,
-        obiettivo2: s.obiettivo2,
-        // Il consiglio del passo una volta sola, sul primo lato.
-        note: lato == latoSinistro ? '' : s.note,
-        fase: s.fase,
-        esercizio: s.esercizio,
-        secondi: lato != 0 ? perLatoS : secondiDi(s),
-        passo: p,
-        serie: i,
-        ripetizioni: s.ripetizioni,
-        kg: kgDellaSerie(s.kg, i),
-        kgPerSerie: s.kg.split(';').toSet().length > 1,
-        metri: _metriPrevisti(s.distanzaM),
-        lato: lato,
+  final indici = [for (var p = 0; p < ordinati.length; p++) p];
+  for (final g in gruppiCircuito(indici, (p) => ordinati[p].circuito)) {
+    final primo = ordinati[g.first];
+    final n = (int.tryParse(primo.serie.trim()) ?? 1).clamp(1, 50).toInt();
+    final circuito = primo.circuito > 0;
+    if (circuito && primo.modoCircuito != ModoCircuito.giri) {
+      final passiGiro = [for (final p in g) ordinati[p]];
+      out.addAll(
+        primo.modoCircuito == ModoCircuito.amrap
+            ? [_amrap(passiGiro, g.first)]
+            : _emom(passiGiro, g.first, n),
       );
-      if (perLatoS != null) {
-        out
-          ..add(lavoro(lato: latoDestro))
-          ..add(
-            Blocco(
-              tipo: TipoBlocco.recupero,
-              titolo: 'Cambia lato',
-              fase: s.fase,
-              secondi: pausaCambioLato,
-              passo: p,
-              serie: i,
-              lato: latoSinistro,
-            ),
-          )
-          ..add(lavoro(lato: latoSinistro));
-      } else {
-        out.add(lavoro());
-      }
-      // Recupero tra le serie, e dopo l'ultima se c'è un altro passo.
-      final ultimoDelWorkout = i == n && p == ordinati.length - 1;
-      if (rec > 0 && !ultimoDelWorkout) {
+      if (primo.recuperoGiriS > 0 && g.last < ordinati.length - 1) {
         out.add(
           Blocco(
             tipo: TipoBlocco.recupero,
             titolo: 'Recupero',
-            dettaglio: i < n
-                ? s.sport == 'Arrampicata'
-                      ? l10n.poiRipetizione(i + 1, n)
-                      : l10n.poiSerie(i + 1, n)
-                : '',
-            note: siCammina(s.sport) || s.sport == 'Bici'
+            note: l10n.respiraBeviSorsoAcqua,
+            fase: primo.fase,
+            secondi: primo.recuperoGiriS,
+            passo: g.last,
+          ),
+        );
+      }
+      continue;
+    }
+    for (var i = 1; i <= n; i++) {
+      for (final p in g) {
+        final s = ordinati[p];
+        out.addAll(_lavoro(s, p, i, n));
+        // Recupero tra le serie (o i giri), e dopo l'ultima se c'è un altro
+        // passo.
+        final fineGiro = p == g.last;
+        final rec = circuito && fineGiro
+            ? s.recuperoGiriS
+            : int.tryParse(s.recuperoS.trim()) ?? 0;
+        final ultimoDelWorkout = i == n && fineGiro && p == ordinati.length - 1;
+        if (rec <= 0 || ultimoDelWorkout) continue;
+        out.add(
+          Blocco(
+            tipo: TipoBlocco.recupero,
+            titolo: 'Recupero',
+            dettaglio: i == n || !fineGiro
+                ? ''
+                : circuito
+                ? l10n.crcPoiGiro(i + 1, n)
+                : s.sport == 'Arrampicata'
+                ? l10n.poiRipetizione(i + 1, n)
+                : l10n.poiSerie(i + 1, n),
+            note: s.sport == 'Corsa' || s.sport == 'Bici'
                 ? l10n.continuaPianoSenzaFermarti
                 : l10n.respiraBeviSorsoAcqua,
             fase: s.fase,
@@ -206,6 +206,120 @@ List<Blocco> blocchiDa(List<WorkoutStep> passi) {
   return out;
 }
 
+/// AMRAP: un conto alla rovescia solo, e i giri si contano con un tasto.
+Blocco _amrap(List<WorkoutStep> giro, int p) => Blocco(
+  tipo: TipoBlocco.lavoro,
+  titolo: 'AMRAP',
+  // Prima il nome: così la voce lo legge bene e non sembra una durata.
+  dettaglio: [
+    for (final s in giro)
+      '${mostra(s.descrizione)} ${mostraTesto(quantitaPasso(s))}',
+  ].join(' · '),
+  fase: giro.first.fase,
+  secondi: giro.first.minutiCircuito.clamp(1, 600) * 60,
+  passo: p,
+  amrap: giro,
+);
+
+/// EMOM: un blocco da un minuto per ogni esercizio, a rotazione per [n] giri.
+/// Chi finisce prima riposa fino al minuto dopo, che parte da solo.
+List<Blocco> _emom(List<WorkoutStep> giro, int p, int n) => [
+  for (var i = 1; i <= n; i++)
+    for (final (k, s) in giro.indexed)
+      Blocco(
+        tipo: TipoBlocco.lavoro,
+        titolo: s.descrizione.isEmpty ? s.nome : s.descrizione,
+        dettaglio: [
+          l10n.crcMinuto((i - 1) * giro.length + k + 1, n * giro.length),
+          mostraTesto(quantitaPasso(s)),
+        ].join(' · '),
+        note: s.note,
+        fase: s.fase,
+        esercizio: s.esercizio,
+        secondi: 60,
+        passo: p + k,
+        serie: i,
+        ripetizioni: s.ripetizioni,
+        kg: kgDellaSerie(s.kg, i),
+        kgPerSerie: s.kg.split(';').toSet().length > 1,
+        emom: true,
+      ),
+];
+
+/// La serie (o il giro) [i] di [n] del passo [s]. "30 s per lato": due blocchi
+/// da 30 s, prima a destra e poi a sinistra, ognuno con il suo conto alla
+/// rovescia e la voce che dice il lato, con in mezzo qualche secondo per
+/// girarsi.
+List<Blocco> _lavoro(WorkoutStep s, int p, int i, int n) {
+  final quanti = quantitaPasso(s);
+  final perLatoS = _secondiPerLato(s);
+  Blocco lavoro({int lato = 0}) => Blocco(
+    tipo: TipoBlocco.lavoro,
+    titolo: s.descrizione.isEmpty ? s.nome : s.descrizione,
+    dettaglio: [
+      // Nell'arrampicata le "serie" di un passo sono le ripetizioni.
+      if (n > 1)
+        s.circuito > 0
+            ? l10n.crcGiro(i, n)
+            : s.sport == 'Arrampicata'
+            ? l10n.ripetizione(i, n)
+            : l10n.serie(i, n),
+      if (lato == latoDestro) l10n.latoDestro,
+      if (lato == latoSinistro) l10n.latoSinistro,
+      if (lato != 0) '$perLatoS s' else if (quanti.isNotEmpty) quanti,
+    ].join(' · '),
+    intensita: s.intensita,
+    obiettivo2: s.obiettivo2,
+    // Il consiglio del passo una volta sola, sul primo lato.
+    note: lato == latoSinistro ? '' : s.note,
+    fase: s.fase,
+    esercizio: s.esercizio,
+    secondi: lato != 0 ? perLatoS : secondiDi(s),
+    passo: p,
+    serie: i,
+    ripetizioni: s.ripetizioni,
+    kg: kgDellaSerie(s.kg, i),
+    kgPerSerie: s.kg.split(';').toSet().length > 1,
+    metri: _metriPrevisti(s.distanzaM),
+    lato: lato,
+  );
+  if (perLatoS == null) return [lavoro()];
+  return [
+    lavoro(lato: latoDestro),
+    Blocco(
+      tipo: TipoBlocco.recupero,
+      titolo: 'Cambia lato',
+      fase: s.fase,
+      secondi: pausaCambioLato,
+      passo: p,
+      serie: i,
+      lato: latoSinistro,
+    ),
+    lavoro(lato: latoSinistro),
+  ];
+}
+
+enum StatoPasso { daFare, iniziato, fatto }
+
+/// A che punto è ogni passo quando si è al blocco [i], per la barra in alto.
+/// In un circuito si torna sugli stessi passi a ogni giro: un passo è fatto
+/// solo dopo l'ultimo. Con [i] a -1 non si è ancora partiti.
+List<StatoPasso> statoPassi(List<Blocco> blocchi, int i) {
+  final n = blocchi.isEmpty ? 0 : blocchi.last.ultimoPasso + 1;
+  final out = List.filled(n, StatoPasso.fatto);
+  for (var k = blocchi.length - 1; k >= i && k >= 0; k--) {
+    for (var p = blocchi[k].passo; p <= blocchi[k].ultimoPasso; p++) {
+      out[p] = StatoPasso.daFare;
+    }
+  }
+  for (var k = 0; k <= i && k < blocchi.length; k++) {
+    for (var p = blocchi[k].passo; p <= blocchi[k].ultimoPasso; p++) {
+      if (out[p] == StatoPasso.daFare) out[p] = StatoPasso.iniziato;
+    }
+  }
+  return out;
+}
+
 /// Il dettaglio da mostrare durante il blocco: "Serie 2 di 5" resta, "10 min"
 /// no, perché nei blocchi a tempo lo dice già il timer.
 String dettaglioBreve(Blocco b) => b.dettaglio
@@ -213,7 +327,9 @@ String dettaglioBreve(Blocco b) => b.dettaglio
     .where(
       (x) =>
           x.isNotEmpty &&
+          // Nell'EMOM il timer è il minuto: "40 s" di lavoro va detto.
           !(b.aTempo &&
+              !b.emom &&
               RegExp(r'^\d+([.,]\d+)?\s*(min\b|s\b|δευτ|λεπ)').hasMatch(x)),
     )
     .join(' · ');

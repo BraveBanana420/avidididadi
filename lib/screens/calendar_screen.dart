@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../generatore_endurance.dart';
 import '../avviso.dart';
 import '../brick.dart';
+import '../circuito.dart';
 import '../app_state.dart';
 import '../contapassi.dart';
 import '../attivita.dart';
@@ -23,6 +24,7 @@ import 'altra_attivita_sheet.dart';
 import 'backup_card.dart';
 import 'benvenuto_screen.dart';
 import 'brick_screen.dart';
+import 'circuito_screen.dart';
 import 'consiglio_card.dart';
 import 'energia.dart';
 import 'esecuzione_screen.dart';
@@ -187,12 +189,20 @@ class _CalendarScreenState extends State<CalendarScreen> {
             )
             .toList();
         List<Sessione> fattiDi(DateTime d) => svolte[isoData(d)] ?? [];
-        // Per le icone della settimana e del mese: anche gli sport dei brick.
+        // Per le icone della settimana e del mese: anche gli sport dei brick
+        // e i circuiti.
         List<PianoRiga> conBrick(DateTime d) => [
           ...previstiDi(d),
           for (final b in state.brickPrevistiIl(d))
             for (final p in b.parti)
               PianoRiga(data: d, fascia: '', sport: p.sport, tipo: p.tipo),
+          for (final _ in state.circuitiPrevistiIl(d))
+            PianoRiga(
+              data: d,
+              fascia: '',
+              sport: 'Forza',
+              tipo: sceltaCircuito,
+            ),
         ];
 
         // I prossimi giorni con qualcosa in programma, dopo quello scelto.
@@ -933,12 +943,16 @@ class SchedaGiorno extends StatelessWidget {
     // Un brick è un allenamento solo: le sue sessioni non si ripetono sotto.
     final brickFatti = state.brickFattiIl(giorno);
     final brickPrevisti = state.brickPrevistiIl(giorno);
+    final circuiti = state.circuitiPrevistiIl(giorno);
     final nelBrick = {
       for (final f in brickFatti)
         for (final s in state.sessioniDelBrick(f)) s.id,
     };
     final elenco = <Widget>[
-      if (fatti.isEmpty && previsti.isEmpty && brickPrevisti.isEmpty)
+      if (fatti.isEmpty &&
+          previsti.isEmpty &&
+          brickPrevisti.isEmpty &&
+          circuiti.isEmpty)
         _Riposo(
           passato: passato,
           // Solo oggi: un invito facoltativo, non cambia il piano.
@@ -948,6 +962,8 @@ class SchedaGiorno extends StatelessWidget {
         ),
       for (final b in brickPrevisti)
         RigaBrickPrevisto(state: state, brick: b, giorno: giorno),
+      for (final c in circuiti)
+        RigaCircuitoPrevisto(state: state, circuito: c, giorno: giorno),
       for (final f in brickFatti) RigaBrickFatto(state: state, fatto: f),
       for (final s in fatti)
         if (!nelBrick.contains(s.id)) _Fatto(state: state, sessione: s),
@@ -1454,6 +1470,11 @@ class _GiornoSheetState extends State<GiornoSheet> {
   late final List<Brick> brick = widget.state.brickPrevistiIl(widget.data);
   final _brickTolti = <String>[];
 
+  late final List<Circuito> circuiti = widget.state.circuitiPrevistiIl(
+    widget.data,
+  );
+  final _circuitiTolti = <String>[];
+
   Slot _slot(PianoRiga r) => Slot(
     giorno: r.data.weekday,
     fascia: r.fascia,
@@ -1520,6 +1541,9 @@ class _GiornoSheetState extends State<GiornoSheet> {
     for (final id in _brickTolti) {
       await widget.state.togliBrickDal(id, widget.data);
     }
+    for (final id in _circuitiTolti) {
+      await widget.state.togliCircuitoDal(id, widget.data);
+    }
     if (!mounted) return;
     Navigator.pop(context);
     messenger.showSnackBar(
@@ -1541,7 +1565,7 @@ class _GiornoSheetState extends State<GiornoSheet> {
             const SizedBox(height: 4),
             Text(l10n.cambiaSoloQuestoGiorno),
             const SizedBox(height: 12),
-            if (righe.isEmpty && brick.isEmpty)
+            if (righe.isEmpty && brick.isEmpty && circuiti.isEmpty)
               Padding(
                 padding: EdgeInsets.symmetric(vertical: 8),
                 child: Text(l10n.nessunaAttivitaProgrammaGiorno),
@@ -1559,6 +1583,23 @@ class _GiornoSheetState extends State<GiornoSheet> {
                     onPressed: () => setState(() {
                       brick.remove(b);
                       _brickTolti.add(b.id);
+                    }),
+                  ),
+                ),
+              ),
+            for (final x in circuiti)
+              Card(
+                margin: const EdgeInsets.symmetric(vertical: 4),
+                child: ListTile(
+                  leading: const Icon(Icons.loop_rounded),
+                  title: Text(x.nome),
+                  subtitle: Text(descriviCircuito(x.esercizi)),
+                  trailing: IconButton(
+                    tooltip: l10n.rimuovi,
+                    icon: const Icon(Icons.delete_outline_rounded),
+                    onPressed: () => setState(() {
+                      circuiti.remove(x);
+                      _circuitiTolti.add(x.id);
                     }),
                   ),
                 ),
@@ -1955,7 +1996,7 @@ Future<(String, String, String)?> scegliAttivitaLibera(
   BuildContext context, {
   required String titolo,
   required String sottotitolo,
-  bool conBrick = false, // anche "Brick": più sport di fila
+  bool conBrick = false, // anche "Circuito" e "Brick"
 }) => showModalBottomSheet<(String, String, String)>(
   context: context,
   showDragHandle: true,
@@ -1987,7 +2028,14 @@ Future<(String, String, String)?> scegliAttivitaLibera(
                     nome: mostra(a.$3),
                     onTap: () => Navigator.pop(c, a),
                   ),
-                if (conBrick)
+                if (conBrick) ...[
+                  _Scelta(
+                    sport: sceltaCircuito,
+                    icona: Icons.loop_rounded,
+                    nome: l10n.circuito,
+                    onTap: () =>
+                        Navigator.pop(c, (sceltaCircuito, '', sceltaCircuito)),
+                  ),
                   _Scelta(
                     sport: sceltaBrick,
                     icona: Icons.swap_horiz_rounded,
@@ -1995,6 +2043,7 @@ Future<(String, String, String)?> scegliAttivitaLibera(
                     onTap: () =>
                         Navigator.pop(c, (sceltaBrick, '', sceltaBrick)),
                   ),
+                ],
               ],
             ),
           ],
@@ -2018,6 +2067,12 @@ class PulsanteLibera extends StatelessWidget {
       conBrick: true,
     );
     if (scelta == null || !context.mounted) return;
+    if (scelta.$1 == sceltaCircuito) {
+      await Navigator.of(context).push(
+        MaterialPageRoute<void>(builder: (_) => CircuitiScreen(state: state)),
+      );
+      return;
+    }
     if (scelta.$1 == sceltaBrick) {
       await Navigator.of(context).push(
         MaterialPageRoute<void>(builder: (_) => BrickScreen(state: state)),

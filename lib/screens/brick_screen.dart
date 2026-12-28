@@ -366,7 +366,7 @@ class _ParteCardState extends State<_ParteCard> {
   }
 
   /// Le sedute già pronte di questo sport: il piano dei prossimi giorni e i
-  /// giorni delle schede.
+  /// giorni delle schede; per la forza anche i circuiti salvati.
   List<(String, List<EsercizioScheda>)> get _pronte {
     final oggi = soloData(DateTime.now());
     final fine = oggi.add(const Duration(days: 14));
@@ -386,6 +386,9 @@ class _ParteCardState extends State<_ParteCard> {
         if (stessoSport(s.sport, p.sport) && !s.archiviata)
           for (final g in s.giorni)
             if (g.esercizi.isNotEmpty) ('${s.nome} · ${g.nome}', g.esercizi),
+      if (stessoSport(p.sport, 'Forza'))
+        for (final c in widget.state.circuiti)
+          ('${l10n.circuito} · ${c.nome}', c.esercizi),
     ];
   }
 
@@ -715,22 +718,14 @@ class RigaBrickPrevisto extends StatelessWidget {
           builder: (_) => EditorBrickScreen(state: state, brick: brick),
         ),
       ),
-      fine: Row(
-        mainAxisSize: MainAxisSize.min,
-        children: [
-          IconButton(
-            tooltip: l10n.brkTogliDalGiorno,
-            onPressed: () => state.togliBrickDal(brick.id, giorno),
-            icon: const Icon(Icons.close_rounded),
-          ),
-          if (!passato)
-            IconButton.filledTonal(
+      // Si toglie da "Cambia gli allenamenti", come le altre sessioni.
+      fine: passato
+          ? null
+          : IconButton.filledTonal(
               tooltip: l10n.inizia2,
               onPressed: () => avviaBrick(context, state, brick),
               icon: const Icon(Icons.play_arrow_rounded),
             ),
-        ],
-      ),
     );
   }
 }

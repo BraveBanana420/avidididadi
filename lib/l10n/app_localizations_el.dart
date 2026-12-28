@@ -8155,9 +8155,6 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
-  String get brkTogliDalGiorno => 'Αφαίρεση από αυτή την ημέρα';
-
-  @override
   String brkEliminare(Object p0) {
     return 'Διαγραφή του «$p0»;';
   }
@@ -8351,4 +8348,154 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get pianoNuovoSpiega =>
       'Απάντησε ξανά στις ερωτήσεις: αθλήματα, μέρες, διάρκεια και επίπεδο.';
+
+  @override
+  String get crcTitolo => 'Κυκλικές προπονήσεις';
+
+  @override
+  String get crcSpiegazione =>
+      'Πολλές ασκήσεις η μία μετά την άλλη, που επαναλαμβάνονται για μερικούς γύρους: για HIIT, καρδιο και ασκήσεις με το βάρος του σώματος.';
+
+  @override
+  String get crcCrea => 'Δημιούργησε ένα κύκλωμα';
+
+  @override
+  String get crcAggiungi => 'Προσθήκη κυκλώματος';
+
+  @override
+  String get crcEsNome => 'Π.χ. Πρωινό HIIT';
+
+  @override
+  String get crcEliminareTesto =>
+      'Εξαφανίζεται και από το ημερολόγιο. Οι προπονήσεις που έγιναν μένουν στο ιστορικό.';
+
+  @override
+  String get crcGiri => 'Γύροι';
+
+  @override
+  String get crcTraEsercizi => 'Διάλειμμα μεταξύ ασκήσεων';
+
+  @override
+  String get crcTraGiri => 'Διάλειμμα μεταξύ γύρων';
+
+  @override
+  String get crcVuoto => 'Πρόσθεσε τις ασκήσεις κάθε γύρου.';
+
+  @override
+  String get crcTempiPronti => 'Ίδιος χρόνος για όλες';
+
+  @override
+  String get crcTempiProntiSpiega =>
+      'Δευτερόλεπτα άσκησης και διαλείμματος. Για επαναλήψεις πάτησε μια άσκηση.';
+
+  @override
+  String get crcFine => 'Μετά το κύκλωμα';
+
+  @override
+  String crcQuantiGiri(Object p0) {
+    return '$p0 γύροι';
+  }
+
+  @override
+  String crcCirca(Object p0) {
+    return 'περίπου $p0 λεπ.';
+  }
+
+  @override
+  String crcRecuperoGiri(Object p0) {
+    return '$p0 δευτ. μεταξύ γύρων';
+  }
+
+  @override
+  String crcGiro(Object p0, Object p1) {
+    return 'Γύρος $p0 από $p1';
+  }
+
+  @override
+  String crcPoiGiro(Object p0, Object p1) {
+    return 'Μετά γύρος $p0 από $p1';
+  }
+
+  @override
+  String crcMeno(Object p0) {
+    return '$p0: λιγότερο';
+  }
+
+  @override
+  String crcPiu(Object p0) {
+    return '$p0: περισσότερο';
+  }
+
+  @override
+  String get crcUnGiro => '1 γύρος';
+
+  @override
+  String crcMinuto(Object p0, Object p1) {
+    return 'Λεπτό $p0 από $p1';
+  }
+
+  @override
+  String get crcGiroFatto => 'Γύρος ολοκληρώθηκε';
+
+  @override
+  String get crcGiriFatti => 'γύροι';
+
+  @override
+  String get crcTogliGiro => 'Αφαίρεση ενός γύρου';
+
+  @override
+  String get crcAGiri => 'Με γύρους';
+
+  @override
+  String get crcAGiriSpiega => 'Σταθερός αριθμός γύρων, με διαλείμματα.';
+
+  @override
+  String get crcAmrapSpiega =>
+      'Όσους περισσότερους γύρους μπορείς στον χρόνο που διαλέγεις: σε κάθε γύρο πάτησε «Γύρος ολοκληρώθηκε».';
+
+  @override
+  String get crcEmomSpiega =>
+      'Μία άσκηση στην αρχή κάθε λεπτού: μόλις τελειώσεις, ξεκουράζεσαι μέχρι το επόμενο λεπτό.';
+
+  @override
+  String get crcMinuti => 'Λεπτά';
+
+  @override
+  String get crcAllaFine => 'Διάλειμμα στο τέλος';
+
+  @override
+  String crcAgNonValido(Object p0) {
+    return 'Κύκλωμα «$p0»: μη έγκυρος τρόπος, γύροι, λεπτά ή ασκήσεις.';
+  }
+
+  @override
+  String crcAgDataNonValida(Object p0) {
+    return 'Κύκλωμα «$p0»: η ημερομηνία δεν είναι έγκυρη.';
+  }
+
+  @override
+  String crcAgParte(Object p0) {
+    return 'κυκλώματα: $p0';
+  }
+
+  @override
+  String get crcAgTraSalvati => 'Στα αποθηκευμένα κυκλώματα';
+
+  @override
+  String get crcAgSostituisce =>
+      'Αντικαθιστά το αποθηκευμένο κύκλωμα με το ίδιο όνομα.';
+
+  @override
+  String crcAgFatto(Object p0, Object p1) {
+    return 'Αποθηκευμένα κυκλώματα: $p0. Στο ημερολόγιο: $p1.';
+  }
+
+  @override
+  String sostituireSalvati(Object p0) {
+    return 'Αντικατάσταση: $p0;';
+  }
+
+  @override
+  String get sostituireSalvatiTesto =>
+      'Η αποθηκευμένη έκδοση αντικαθίσταται από αυτή του βοηθού, και στις ημέρες που είναι ήδη στο ημερολόγιο.';
 }
