@@ -9,16 +9,25 @@ import '../models.dart';
 import '../obiettivo.dart';
 import '../widgets.dart';
 import 'attrezzatura_screen.dart';
+import 'benvenuto_screen.dart';
 import 'calendar_screen.dart';
 import 'week_screen.dart';
 import '../l10n/lingua.dart';
 import '../l10n/vocabolario.dart';
 
-const _sportPreparabili = ['Forza', 'Corsa', 'Nuoto', 'Bici', 'Mobilità'];
+const _sportPreparabili = [
+  'Forza',
+  'Corsa',
+  'Camminata',
+  'Nuoto',
+  'Bici',
+  'Mobilità',
+];
 
 Map<String, String> get _descrizioni => {
   'Forza': l10n.eserciziSceltiTeTua,
   'Corsa': l10n.corseFaciliSedutaPiu,
+  'Camminata': l10n.camminateTranquilleSvelte,
   'Nuoto': l10n.tecnicaSerieAlTuo,
   'Bici': l10n.usciteFaciliIntervalliUscita,
   'Mobilità': l10n.stretchingMovimentiLentiTempo,
@@ -212,7 +221,7 @@ class _CreaPianoScreenState extends State<CreaPianoScreen> {
     );
   }
 
-  /// Corsa, nuoto e bici: come crescere quando le sedute sono facili.
+  /// Corsa, camminata, nuoto e bici: come crescere quando le sedute sono facili.
   Widget _opzioniResistenza(List<String> sport) {
     final t = Theme.of(context).textTheme;
     return Card(
@@ -225,7 +234,7 @@ class _CreaPianoScreenState extends State<CreaPianoScreen> {
         childrenPadding: const EdgeInsets.fromLTRB(16, 0, 16, 16),
         expandedCrossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (sport.contains('Corsa') || sport.contains('Bici'))
+          if (sport.any((s) => siCammina(s) || s == 'Bici'))
             SwitchListTile(
               contentPadding: EdgeInsets.zero,
               title: Text(l10n.sedutaLunga),
@@ -465,6 +474,20 @@ class _CreaPianoScreenState extends State<CreaPianoScreen> {
                       ? l10n.aggiornaSedute
                       : l10n.prepara(scelti.join(', ').toLowerCase()),
                   style: const TextStyle(fontSize: 16),
+                ),
+              ),
+            ),
+            const SizedBox(height: 16),
+            Card(
+              child: ListTile(
+                leading: const Icon(Icons.restart_alt_rounded),
+                title: Text(l10n.creaPianoNuovo),
+                subtitle: Text(l10n.pianoNuovoSpiega),
+                trailing: const Icon(Icons.chevron_right_rounded),
+                onTap: () => Navigator.of(context).pushReplacement(
+                  MaterialPageRoute<void>(
+                    builder: (_) => BenvenutoScreen(state: state, nuovo: true),
+                  ),
                 ),
               ),
             ),

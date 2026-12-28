@@ -4,6 +4,9 @@ import 'obiettivo.dart';
 
 const sessi = ['Uomo', 'Donna'];
 
+/// Durata del piano se non la si sceglie.
+const settimanePianoPredefinite = 12;
+
 const profiloHeader = ['chiave', 'valore'];
 
 /// Dati anagrafici, salvati in profilo.csv come coppie chiave/valore.
@@ -25,6 +28,11 @@ class Profilo {
   // Le attività scelte: si vedono solo queste (vuoto = non ancora scelte, tutte).
   Set<String> attivita = {};
   DateTime? inizioEndurance; // da qui si contano i blocchi di 4 settimane
+  // Chi parte da zero: corsa e camminata alternate, poi pian piano il resto.
+  // Separato da [livello], che cambia con i feedback della forza.
+  bool daZero = false;
+  // Quante settimane dura il piano: "Continua" ne aggiunge altrettante.
+  int pianoSettimane = settimanePianoPredefinite;
   Map<String, int> regolazioneEndurance = {}; // per sport, dai feedback
   Map<String, String> progressione = {}; // per sport: durata, intensita, auto
   bool benvenuto = false; // configurazione guidata già fatta (o saltata)
@@ -142,6 +150,8 @@ class Profilo {
     ],
     ['consigli', consigli ? '' : 'no'],
     ['consigli_chiusi', consigliChiusi == null ? '' : isoData(consigliChiusi!)],
+    ['da_zero', daZero ? 'si' : 'no'],
+    ['piano_settimane', '$pianoSettimane'],
   ];
 
   static Profilo da(Tabella? t) {
@@ -203,9 +213,20 @@ class Profilo {
     }
     p.consigli = m['consigli'] != 'no';
     p.consigliChiusi = parseData(m['consigli_chiusi'] ?? '');
+    p.daZero = m['da_zero'] == 'si';
+    p.pianoSettimane =
+        int.tryParse(m['piano_settimane'] ?? '') ?? settimanePianoPredefinite;
     return p;
   }
 }
+
+/// Per i profili salvati prima di [Profilo.daZero]: vale per i principianti nel
+/// primo mese di piano. Chi è più avanti corre già di continuo e non deve
+/// tornare a camminare.
+bool daZeroDaiVecchi(Profilo p, DateTime oggi) =>
+    p.livello == 'principiante' &&
+    p.inizioEndurance != null &&
+    oggi.difference(p.inizioEndurance!).inDays < 28;
 
 /// Dà una data all'FTP e al passo critico scritti prima che l'app salvasse
 /// quando sono stati confermati. Vero se ha cambiato qualcosa.

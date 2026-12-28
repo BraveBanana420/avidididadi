@@ -1020,8 +1020,9 @@ class AppLocalizationsIt extends AppLocalizations {
       'Corsa leggera alternata a camminata';
 
   @override
-  String get dopo2MinutiCorsa =>
-      'Dopo 2 minuti di corsa cammina 1 minuto. Se ti manca il fiato, cammina di più: va benissimo, è così che si comincia.';
+  String dopoMinutiCorsa(Object p0) {
+    return 'Dopo $p0 minuti di corsa cammina 1 minuto. Se ti manca il fiato, cammina di più: va benissimo, è così che si comincia.';
+  }
 
   @override
   String lungoMin(Object p0) {
@@ -3393,18 +3394,8 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il calendario è vuoto: allungalo per sapere cosa fare ogni giorno.';
 
   @override
-  String calendarioFinitoAllungaloProssimi(Object p0) {
-    return 'Il calendario è finito il $p0. Allungalo per i prossimi mesi.';
-  }
-
-  @override
   String traGiorni(Object p0) {
     return 'tra $p0 giorni';
-  }
-
-  @override
-  String calendarioFinisceVuoiAllungarlo(Object p0, Object p1) {
-    return 'Il calendario finisce $p0 ($p1). Vuoi allungarlo?';
   }
 
   @override
@@ -3696,7 +3687,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get ultimaCorsaOUscita =>
-      'L\'ultima corsa o uscita in bici della settimana dura di più e cresce col tempo. Spenta, durano tutte quanto hai scelto.';
+      'L\'ultima corsa, camminata o uscita in bici della settimana dura di più e cresce col tempo. Spenta, durano tutte quanto hai scelto.';
 
   @override
   String get preparaSedute => 'Prepara le sedute';
@@ -8236,4 +8227,94 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get vista3dTrascina => 'Trascina per girare';
+
+  @override
+  String get camminareAlTuoPasso =>
+      'Al tuo passo, all\'aperto. Perfetta se parti da zero.';
+
+  @override
+  String get camminateTranquilleSvelte =>
+      'Camminate tranquille, una a passo svelto e una più lunga.';
+
+  @override
+  String get camminataPassoComodo => 'Camminata a passo comodo';
+
+  @override
+  String get passoComodoChiacchiera =>
+      'Devi riuscire a chiacchierare senza fiatone.';
+
+  @override
+  String get camminataPassoSvelto => 'Camminata a passo svelto';
+
+  @override
+  String get comeSeFossiInRitardo =>
+      'Cammina come se fossi in ritardo: il respiro accelera, ma riesci ancora a parlare.';
+
+  @override
+  String get camminataLungaCostante => 'Camminata lunga a passo costante';
+
+  @override
+  String get finalePassoSvelto => 'Finale a passo svelto';
+
+  @override
+  String get spiegaPasseggiata =>
+      'Camminata a passo comodo: abitua il corpo a muoversi e fa recuperare.';
+
+  @override
+  String get spiegaPassoSvelto =>
+      'Alterni tratti a passo svelto e tratti comodi: allena il fiato senza correre.';
+
+  @override
+  String get spiegaCamminataLunga =>
+      'La camminata più lunga della settimana, a passo costante: costruisce la resistenza.';
+
+  @override
+  String get es110120Ppm => 'es. 110-120 passi/min';
+
+  @override
+  String get durataPianoSettimane => 'Settimane di piano';
+
+  @override
+  String get durataPianoAiuto =>
+      '4 settimane sono circa un mese. Alla fine scegli se continuare da dove sei arrivato o creare un piano nuovo.';
+
+  @override
+  String pianoDuraFinoA(Object p0, Object p1) {
+    return 'Il piano dura $p0 settimane, fino a $p1.';
+  }
+
+  @override
+  String get pianoNuovoSostituisce =>
+      'Prende il posto delle sedute da oggi in poi. Quello che hai già fatto resta.';
+
+  @override
+  String get livelloPianoNuovo =>
+      'Con \"Mai o quasi mai\" si riparte alternando corsa e camminata.';
+
+  @override
+  String pianoFinisceScegli(Object p0, Object p1) {
+    return 'Il tuo piano finisce $p0 ($p1). Puoi continuare da dove sei arrivato, con la stessa gradualità, o crearne uno nuovo.';
+  }
+
+  @override
+  String pianoFinitoScegli(Object p0) {
+    return 'Il tuo piano è finito il $p0. Puoi continuare da dove sei arrivato, con la stessa gradualità, o crearne uno nuovo.';
+  }
+
+  @override
+  String continuaAltreSettimane(Object p0) {
+    return 'Continua: altre $p0 settimane';
+  }
+
+  @override
+  String pianoContinuaFinoA(Object p0) {
+    return 'Fatto: il piano continua fino a $p0.';
+  }
+
+  @override
+  String get creaPianoNuovo => 'Piano nuovo';
+
+  @override
+  String get pianoNuovoSpiega =>
+      'Rispondi di nuovo alle domande: sport, giorni, durata e livello.';
 }

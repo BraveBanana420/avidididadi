@@ -179,7 +179,9 @@ class _FeedbackSheetState extends State<_FeedbackSheet> {
               forza
                   ? l10n.tuoObiettivoFaticaGiusta(obiettivo)
                   : l10n.sedutaFaticaPrevistaCirca(
-                      tipo.isEmpty ? l10n.comeQuesta : tipo.toLowerCase(),
+                      tipo.isEmpty
+                          ? l10n.comeQuesta
+                          : mostra(tipo).toLowerCase(),
                       obiettivo,
                     ),
               style: t.bodySmall,

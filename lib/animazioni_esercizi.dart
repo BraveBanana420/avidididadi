@@ -1,24 +1,20 @@
 import 'package:flutter/material.dart';
 
 /// Animazioni WebP degli esercizi, al posto dei due fotogrammi alternati.
-/// Si fanno solo con la ricetta unica (agents/animazione.mjs e
-/// docs/animazioni/richieste.json): il suo comando "integra" copia il .webp in
-/// assets/exercises/animated/ e aggiunge qui la riga "id dell'esercizio: nome
-/// del file" (guida in docs/animazioni/README.md). Solo quelle fatte con gli
-/// avatar del progetto e con licenza CC0; da dove viene ognuna è scritto in
-/// docs/animazioni/FONTI.md.
+/// Il .webp va in assets/exercises/animated/ e qui la riga "id dell'esercizio:
+/// nome del file". Solo quelle con licenza CC0; da dove viene ognuna è scritto
+/// in docs/animazioni/FONTI.md. Quelle del kit 3D stanno in [avatarEsercizi].
 const animazioniEsercizi = <String, String>{
   // Per ora vuota: tutte le animazioni vengono dal kit dell'avatar 3D.
 };
 
 /// Esercizi della mappa che hanno un'immagine ferma invece di un video: gli
-/// allungamenti in cui si resta fermi ("tipo": "posizione" in richieste.json).
-/// Anche questo elenco lo aggiorna "integra".
+/// allungamenti in cui si resta fermi.
 const posizioniFerme = <String>{};
 
 /// L'animazione di un esercizio fatta con il kit dell'avatar 3D (guida in
 /// strumenti/avatar/ISTRUZIONI.md): [nome] è l'esercizio nel kit, [stile] il
-/// disegno della figura. Se [gira], oltre alla WebP ha i dati per girarla col dito.
+/// disegno della figura. Se [gira], oltre al video ha i dati per girarla col dito.
 class AvatarEsercizio {
   final String nome;
   final String stile;
@@ -28,7 +24,10 @@ class AvatarEsercizio {
   final bool gira;
   const AvatarEsercizio(this.nome, this.stile, {this.gira = true});
 
-  String get webp => '$cartellaAvatar${nome}_$stile.webp';
+  String get video => '$cartellaAvatar${nome}_$stile.mp4';
+
+  /// Il primo fotogramma del video: si vede finché non parte.
+  String get fermo => '$cartellaAvatar${nome}_$stile.webp';
   String get dati => '${cartellaAvatar}3d/dati/$nome.js';
 
   /// I colori della figura: la mappa dei muscoli è diversa per ogni esercizio.
@@ -518,7 +517,7 @@ const baseAnimazioniRemote = '';
 /// una base remota, il suo indirizzo. Null se l'esercizio non ne ha una.
 String? animazioneDi(String idEsercizio) {
   final avatar = avatarEsercizi[idEsercizio];
-  if (avatar != null) return avatar.webp;
+  if (avatar != null) return avatar.fermo;
   final file = animazioniEsercizi[idEsercizio];
   if (file == null) return null;
   return baseAnimazioniRemote.isEmpty

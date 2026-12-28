@@ -10,6 +10,7 @@ import 'animazioni_esercizi.dart';
 import 'l10n/lingua.dart';
 import 'pulse.dart';
 import 'storage.dart';
+import 'video_avatar.dart';
 
 /// La pagina del visore 3D, uguale per tutti gli esercizi (copiata dal kit in
 /// strumenti/avatar/3d: non modificarla qui).
@@ -43,11 +44,11 @@ Future<void> _segnaSuggerimento() async {
   }
 }
 
-/// L'animazione di un esercizio fatta con il kit dell'avatar: la WebP e, sopra,
+/// L'animazione di un esercizio fatta con il kit dell'avatar: il video e, sopra,
 /// la freccia che apre la stessa figura in 3D, da girare col dito.
 ///
 /// Il 3D nasce solo al tocco della freccia e sparisce quando si chiude. Finché
-/// non è pronto, o se non parte, si vede la WebP.
+/// non è pronto, o se non parte, si vede il video.
 class AnimazioneAvatar extends StatefulWidget {
   final AvatarEsercizio avatar;
 
@@ -254,23 +255,15 @@ class _AnimazioneAvatarState extends State<AnimazioneAvatar> {
               // Sopra il 3D finché non è pronto; poi si ferma e lascia passare
               // il dito.
               IgnorePointer(
-                key: const ValueKey('webp'),
+                key: const ValueKey('video'),
                 child: AnimatedOpacity(
                   opacity: _pronto ? 0 : 1,
                   duration: durataMovimento(context),
                   child: TickerMode(
                     enabled: !_pronto,
-                    child: Image.asset(
-                      widget.avatar.webp,
-                      fit: BoxFit.contain,
-                      gaplessPlayback: true,
-                      filterQuality: FilterQuality.medium,
-                      errorBuilder: (c, e, s) => Center(
-                        child: Icon(
-                          Icons.broken_image_rounded,
-                          color: scheme.onSurfaceVariant,
-                        ),
-                      ),
+                    child: VideoAvatar(
+                      widget.avatar,
+                      key: ValueKey(widget.avatar.video),
                     ),
                   ),
                 ),

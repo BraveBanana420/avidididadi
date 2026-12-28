@@ -5,7 +5,7 @@ import 'l10n/lingua.dart';
 // Attività libera: si parte subito, fuori dal piano, e si aggiunge a quello
 // che c'è già nel calendario (per esempio una camminata la sera).
 
-/// Sport della camminata: con GPS e fatica bassa, non generato dal piano.
+/// Sport della camminata: con GPS e fatica bassa.
 const sportCamminata = 'Camminata';
 
 /// Forza fuori dal piano: alla fine si scrivono esercizi, serie e kg.

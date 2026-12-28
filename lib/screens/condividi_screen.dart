@@ -2666,7 +2666,9 @@ class ImmagineSettimana extends StatelessWidget {
                     const SizedBox(width: 10),
                     Expanded(
                       child: Text(
-                        x.sedute == 1 ? x.sport : '${x.sport} ×${x.sedute}',
+                        x.sedute == 1
+                            ? mostra(x.sport)
+                            : '${mostra(x.sport)} ×${x.sedute}',
                         style: t.bodyMedium?.copyWith(
                           fontWeight: FontWeight.w700,
                         ),

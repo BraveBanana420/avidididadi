@@ -192,7 +192,7 @@ List<Blocco> blocchiDa(List<WorkoutStep> passi) {
                       ? l10n.poiRipetizione(i + 1, n)
                       : l10n.poiSerie(i + 1, n)
                 : '',
-            note: s.sport == 'Corsa' || s.sport == 'Bici'
+            note: siCammina(s.sport) || s.sport == 'Bici'
                 ? l10n.continuaPianoSenzaFermarti
                 : l10n.respiraBeviSorsoAcqua,
             fase: s.fase,

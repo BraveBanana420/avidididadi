@@ -7,6 +7,7 @@ import 'l10n/lingua.dart';
 /// Sport proposti, con una frase per chi non li conosce.
 Map<String, String> get sportBenvenuto => {
   'Corsa': l10n.bastaPaioScarpeSi,
+  'Camminata': l10n.camminareAlTuoPasso,
   'Forza': l10n.casaOPalestraAnche,
   'Nuoto': l10n.piscinaDelicatoSulleArticolazioni,
   'Bici': l10n.allApertoOSui,

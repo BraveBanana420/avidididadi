@@ -10,6 +10,7 @@ import 'l10n/lingua.dart';
 const attivitaDaScegliere = [
   'Forza',
   'Corsa',
+  'Camminata',
   'Nuoto',
   'Bici',
   'Mobilità',

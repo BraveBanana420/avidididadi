@@ -3,7 +3,9 @@ import 'package:flutter/material.dart';
 import '../avviso.dart';
 import '../app_state.dart';
 import '../benvenuto.dart';
+import '../generatore_endurance.dart';
 import '../models.dart';
+import '../profilo.dart';
 import '../pulse.dart';
 import '../tema.dart';
 import '../widgets.dart';
@@ -15,7 +17,11 @@ import '../l10n/vocabolario.dart';
 /// Pensata per chi non si è mai allenato e non ha mai usato un'app così.
 class BenvenutoScreen extends StatefulWidget {
   final AppState state;
-  const BenvenutoScreen({super.key, required this.state});
+
+  /// Piano nuovo per chi usa già l'app: si parte dagli sport, con le risposte
+  /// di adesso già segnate, senza nome né orologio.
+  final bool nuovo;
+  const BenvenutoScreen({super.key, required this.state, this.nuovo = false});
 
   @override
   State<BenvenutoScreen> createState() => _BenvenutoScreenState();
@@ -23,15 +29,41 @@ class BenvenutoScreen extends StatefulWidget {
 
 class _BenvenutoScreenState extends State<BenvenutoScreen> {
   static const _passi = 7;
-  final _pagine = PageController();
+  late final _pagine = PageController(initialPage: passo);
   late final _nome = TextEditingController(text: widget.state.profilo.nome);
-  int passo = 0;
-  final sport = <String>{};
-  int giorni = 3;
+  late int passo = widget.nuovo ? 2 : 0;
+  late final sport = <String>{
+    if (widget.nuovo)
+      for (final s in sportBenvenuto.keys)
+        if (widget.state.profilo.attivita.contains(s)) s,
+  };
+  late int giorni = _giorniAdesso ?? 3;
   int minuti = 30;
-  String livello = 'principiante';
+  late int settimane = widget.nuovo
+      ? widget.state.profilo.pianoSettimane
+      : settimanePianoPredefinite;
+  late String livello = widget.nuovo && widget.state.profilo.livello.isNotEmpty
+      ? widget.state.profilo.livello
+      : 'principiante';
   bool? orologio; // ha un orologio o una fascia? null = non ancora detto
   bool inCorso = false;
+
+  /// Quanti giorni ci si allena adesso, per il piano nuovo.
+  int? get _giorniAdesso {
+    if (!widget.nuovo) return null;
+    final n = {for (final s in widget.state.settimana) s.giorno}.length;
+    return n == 0 ? null : n.clamp(2, 6);
+  }
+
+  /// La pagina dopo o prima di questa; null se prima non ce n'è.
+  int get _dopo => widget.nuovo && passo == 4 ? 6 : passo + 1;
+  int? get _prima => !widget.nuovo
+      ? passo - 1
+      : passo == 2
+      ? null
+      : passo == 6
+      ? 4
+      : passo - 1;
 
   @override
   void dispose() {
@@ -39,6 +71,10 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
     _nome.dispose();
     super.dispose();
   }
+
+  /// L'ultimo sport dell'elenco, quando resta senza un vicino di riga.
+  static bool _daSolo(String s) =>
+      sportBenvenuto.length.isOdd && s == sportBenvenuto.keys.last;
 
   bool get _puoiAndare => switch (passo) {
     2 => sport.isNotEmpty,
@@ -81,6 +117,8 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
       daOggi: subito,
       // Con un orologio o una fascia servono zone, sensori e collegamenti.
       avanzata: !subito && orologio == true,
+      settimane: settimane,
+      nuovo: widget.nuovo,
     );
     navigator.pop();
     messenger.showSnackBar(
@@ -108,7 +146,12 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                   children: [
                     IconButton(
                       tooltip: l10n.indietro,
-                      onPressed: inCorso ? null : () => _vai(passo - 1),
+                      onPressed: inCorso
+                          ? null
+                          : () {
+                              final p = _prima;
+                              p == null ? Navigator.pop(context) : _vai(p);
+                            },
                       icon: const Icon(Icons.arrow_back_rounded),
                     ),
                     Expanded(
@@ -149,9 +192,11 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                   _domanda(
                     t,
                     l10n.cosaTiPiacerebbeFare,
-                    l10n.puoiScegliernePiuUno,
-                    // Riquadri grandi da toccare, due per riga; la mobilità
-                    // (l'opzione più dolce) da sola, in fondo.
+                    widget.nuovo
+                        ? l10n.pianoNuovoSostituisce
+                        : l10n.puoiScegliernePiuUno,
+                    // Riquadri grandi da toccare, due per riga; se sono
+                    // dispari l'ultimo occupa tutta la riga.
                     LayoutBuilder(
                       builder: (context, v) => Wrap(
                         spacing: 12,
@@ -159,11 +204,13 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                         children: [
                           for (final e in sportBenvenuto.entries)
                             SizedBox(
-                              width: (v.maxWidth - 12) / 2,
+                              width: _daSolo(e.key)
+                                  ? v.maxWidth
+                                  : (v.maxWidth - 12) / 2,
                               child: _TesseraSport(
                                 sport: e.key,
                                 testo: e.value,
-                                largo: false,
+                                largo: _daSolo(e.key),
                                 scelta: sport.contains(e.key),
                                 onTap: () => setState(
                                   () => sport.contains(e.key)
@@ -200,6 +247,17 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                           testo: (v) => '$v',
                           onScelta: (v) => setState(() => minuti = v),
                         ),
+                        const SizedBox(height: 24),
+                        Text(l10n.durataPianoSettimane, style: t.titleMedium),
+                        const SizedBox(height: 8),
+                        _Pulsanti(
+                          valori: const [4, 8, 12, 24],
+                          scelto: settimane,
+                          testo: (v) => '$v',
+                          onScelta: (v) => setState(() => settimane = v),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(l10n.durataPianoAiuto, style: t.bodySmall),
                         if (sport.length > giorni)
                           Padding(
                             padding: const EdgeInsets.only(top: 16),
@@ -214,7 +272,9 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                   _domanda(
                     t,
                     l10n.quantoTiAlleniSolito,
-                    l10n.rispondiSinceramentePianoParte,
+                    widget.nuovo
+                        ? l10n.livelloPianoNuovo
+                        : l10n.rispondiSinceramentePianoParte,
                     Column(
                       children: [
                         for (final e in livelliBenvenuto.entries)
@@ -240,7 +300,7 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                         height: 60,
                         child: Center(child: CircularProgressIndicator()),
                       )
-                    : passo == 2 && sport.isNotEmpty
+                    : passo == 2 && sport.isNotEmpty && !widget.nuovo
                     // Scelti gli sport si può partire subito: le altre
                     // domande restano per chi vuole decidere tutto.
                     ? Column(
@@ -264,7 +324,7 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                             ? null
                             : ultimo
                             ? _crea
-                            : () => _vai(passo + 1),
+                            : () => _vai(_dopo),
                         icona: ultimo
                             ? Icons.auto_awesome_rounded
                             : Icons.arrow_forward_rounded,
@@ -404,10 +464,15 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
       minuti: minuti,
     );
     final nome = _nome.text.trim();
+    final fine = finePiano(soloData(DateTime.now()), settimane);
+    final dura = l10n.pianoDuraFinoA(
+      settimane,
+      dataLunga(DateTime(fine.year, fine.month, fine.day - 1)).toLowerCase(),
+    );
     return _domanda(
       t,
       nome.isEmpty ? l10n.eccoTuaSettimana : l10n.eccoTuaSettimana2(nome),
-      l10n.ogniGiornoNellaPagina,
+      '$dura ${widget.nuovo ? l10n.pianoNuovoSostituisce : l10n.ogniGiornoNellaPagina}',
       Card(
         child: Column(
           children: [

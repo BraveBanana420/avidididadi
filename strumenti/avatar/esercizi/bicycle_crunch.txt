@@ -1,59 +1,236 @@
 # bicycle crunch: gomito verso il ginocchio opposto
+# le dita sfiorano la testa senza entrarci; il busto gira appena e il gomito che sale va incontro al ginocchio
+# le dita sfiorano la testa senza entrarci; il busto gira appena e il gomito che sale va incontro al ginocchio
 # stessi muscoli della scheda (Air_Bike)
 muscoli addominali obliqui
 durata 2.4
 camera_yaw 58
 camera_altezza 16
-camera_centro 0 0.30 0.10
-zoom 1.25
-gomiti 1 0.25 -0.35
-mani_tronco 0.125 0.20 0.0
 piedi_pitch 40
-tempo 0
-bacino 0 0.123 0
-bacino_pitch -93
-schiena 34
-torsione 30
+camera_centro 0 0.30 0.02
+zoom 1.18
+elastico 0.3
+tempo 0.00
+bacino 0 0.1230 0
+bacino_pitch -93.00
+bacino_roll 2.00
+schiena 40.00
+torsione -19.00
 testa 12
-anca_dx 14 0 8
-anca_sx 108 0 112
-respiro 0
-bacino_roll -2
-tempo 0.22
-torsione 29
-anca_dx 15 0 10
-anca_sx 107 0 112
-bacino 0 0.123 0
-tempo 0.6
-bacino 0 0.122 0
-bacino_pitch -92
-schiena 31
-torsione 0
-anca_dx 66 0 82
-anca_sx 60 0 66
-respiro 0.7
-bacino_roll 0
-tempo 1.2
-bacino 0 0.123 0
-bacino_pitch -93
-schiena 34
-torsione -30
+respiro 0.00
+anca_dx 14.0 0 8.0
+anca_sx 123.0 0 120.0
+mani_tronco_dx 0.119 0.216 0.011
+gomiti_dx -0.104 0.947 0.592
+mani_tronco_sx -0.157 0.218 -0.035
+gomiti_sx -1.010 -0.054 -0.132
+tempo 0.15
+bacino 0 0.1229 0
+bacino_pitch -92.94
+bacino_roll 1.88
+schiena 39.57
+torsione -17.83
 testa 12
-anca_sx 14 0 8
-anca_dx 108 0 112
-respiro 0
-bacino_roll 2
-tempo 1.42
-torsione -29
-anca_sx 15 0 10
-anca_dx 107 0 112
-bacino 0 0.123 0
-tempo 1.7999999999999998
-bacino 0 0.122 0
-bacino_pitch -92
-schiena 31
-torsione 0
-anca_sx 66 0 82
-anca_dx 60 0 66
-respiro 0.7
-bacino_roll 0
+respiro 0.05
+anca_dx 17.3 0 12.2
+anca_sx 119.6 0 117.3
+mani_tronco_dx 0.120 0.217 0.010
+gomiti_dx -0.038 0.954 0.586
+mani_tronco_sx -0.156 0.218 -0.032
+gomiti_sx -1.019 -0.014 -0.103
+tempo 0.30
+bacino 0 0.1228 0
+bacino_pitch -92.76
+bacino_roll 1.52
+schiena 38.31
+torsione -14.40
+testa 12
+respiro 0.18
+anca_dx 26.8 0 24.5
+anca_sx 109.4 0 109.3
+mani_tronco_dx 0.123 0.219 0.008
+gomiti_dx 0.156 0.954 0.555
+mani_tronco_sx -0.154 0.221 -0.025
+gomiti_sx -1.029 0.110 -0.018
+tempo 0.45
+bacino 0 0.1225 0
+bacino_pitch -92.46
+bacino_roll 0.93
+schiena 36.25
+torsione -8.81
+testa 12
+respiro 0.40
+anca_dx 42.4 0 44.5
+anca_sx 93.0 0 96.4
+mani_tronco_dx 0.130 0.221 0.005
+gomiti_dx 0.455 0.890 0.468
+mani_tronco_sx -0.151 0.224 -0.014
+gomiti_sx -0.997 0.317 0.108
+tempo 0.60
+bacino 0 0.1220 0
+bacino_pitch -92.00
+bacino_roll 0.00
+schiena 33.00
+torsione -0.00
+testa 12
+respiro 0.75
+anca_dx 67.0 0 76.0
+anca_sx 67.0 0 76.0
+mani_tronco_dx 0.143 0.223 -0.002
+gomiti_dx 0.829 0.634 0.264
+mani_tronco_sx -0.143 0.223 -0.002
+gomiti_sx -0.829 0.634 0.264
+tempo 0.75
+bacino 0 0.1225 0
+bacino_pitch -92.46
+bacino_roll -0.93
+schiena 36.25
+torsione 8.81
+testa 12
+respiro 0.40
+anca_dx 93.0 0 96.4
+anca_sx 42.4 0 44.5
+mani_tronco_dx 0.151 0.224 -0.014
+gomiti_dx 0.997 0.317 0.108
+mani_tronco_sx -0.130 0.221 0.005
+gomiti_sx -0.455 0.890 0.468
+tempo 0.90
+bacino 0 0.1228 0
+bacino_pitch -92.76
+bacino_roll -1.52
+schiena 38.31
+torsione 14.40
+testa 12
+respiro 0.18
+anca_dx 109.4 0 109.3
+anca_sx 26.8 0 24.5
+mani_tronco_dx 0.154 0.221 -0.025
+gomiti_dx 1.029 0.110 -0.018
+mani_tronco_sx -0.123 0.219 0.008
+gomiti_sx -0.156 0.954 0.555
+tempo 1.05
+bacino 0 0.1229 0
+bacino_pitch -92.94
+bacino_roll -1.88
+schiena 39.57
+torsione 17.83
+testa 12
+respiro 0.05
+anca_dx 119.6 0 117.3
+anca_sx 17.3 0 12.2
+mani_tronco_dx 0.156 0.218 -0.032
+gomiti_dx 1.019 -0.014 -0.103
+mani_tronco_sx -0.120 0.217 0.010
+gomiti_sx 0.038 0.954 0.586
+tempo 1.20
+bacino 0 0.1230 0
+bacino_pitch -93.00
+bacino_roll -2.00
+schiena 40.00
+torsione 19.00
+testa 12
+respiro 0.00
+anca_dx 123.0 0 120.0
+anca_sx 14.0 0 8.0
+mani_tronco_dx 0.157 0.218 -0.035
+gomiti_dx 1.010 -0.054 -0.132
+mani_tronco_sx -0.119 0.216 0.011
+gomiti_sx 0.104 0.947 0.592
+tempo 1.35
+bacino 0 0.1229 0
+bacino_pitch -92.94
+bacino_roll -1.88
+schiena 39.57
+torsione 17.83
+testa 12
+respiro 0.05
+anca_dx 119.6 0 117.3
+anca_sx 17.3 0 12.2
+mani_tronco_dx 0.156 0.218 -0.032
+gomiti_dx 1.019 -0.014 -0.103
+mani_tronco_sx -0.120 0.217 0.010
+gomiti_sx 0.038 0.954 0.586
+tempo 1.50
+bacino 0 0.1228 0
+bacino_pitch -92.76
+bacino_roll -1.52
+schiena 38.31
+torsione 14.40
+testa 12
+respiro 0.18
+anca_dx 109.4 0 109.3
+anca_sx 26.8 0 24.5
+mani_tronco_dx 0.154 0.221 -0.025
+gomiti_dx 1.029 0.110 -0.018
+mani_tronco_sx -0.123 0.219 0.008
+gomiti_sx -0.156 0.954 0.555
+tempo 1.65
+bacino 0 0.1225 0
+bacino_pitch -92.46
+bacino_roll -0.93
+schiena 36.25
+torsione 8.81
+testa 12
+respiro 0.40
+anca_dx 93.0 0 96.4
+anca_sx 42.4 0 44.5
+mani_tronco_dx 0.151 0.224 -0.014
+gomiti_dx 0.997 0.317 0.108
+mani_tronco_sx -0.130 0.221 0.005
+gomiti_sx -0.455 0.890 0.468
+tempo 1.80
+bacino 0 0.1220 0
+bacino_pitch -92.00
+bacino_roll -0.00
+schiena 33.00
+torsione 0.00
+testa 12
+respiro 0.75
+anca_dx 67.0 0 76.0
+anca_sx 67.0 0 76.0
+mani_tronco_dx 0.143 0.223 -0.002
+gomiti_dx 0.829 0.634 0.264
+mani_tronco_sx -0.143 0.223 -0.002
+gomiti_sx -0.829 0.634 0.264
+tempo 1.95
+bacino 0 0.1225 0
+bacino_pitch -92.46
+bacino_roll 0.93
+schiena 36.25
+torsione -8.81
+testa 12
+respiro 0.40
+anca_dx 42.4 0 44.5
+anca_sx 93.0 0 96.4
+mani_tronco_dx 0.130 0.221 0.005
+gomiti_dx 0.455 0.890 0.468
+mani_tronco_sx -0.151 0.224 -0.014
+gomiti_sx -0.997 0.317 0.108
+tempo 2.10
+bacino 0 0.1228 0
+bacino_pitch -92.76
+bacino_roll 1.52
+schiena 38.31
+torsione -14.40
+testa 12
+respiro 0.18
+anca_dx 26.8 0 24.5
+anca_sx 109.4 0 109.3
+mani_tronco_dx 0.123 0.219 0.008
+gomiti_dx 0.156 0.954 0.555
+mani_tronco_sx -0.154 0.221 -0.025
+gomiti_sx -1.029 0.110 -0.018
+tempo 2.25
+bacino 0 0.1229 0
+bacino_pitch -92.94
+bacino_roll 1.88
+schiena 39.57
+torsione -17.83
+testa 12
+respiro 0.05
+anca_dx 17.3 0 12.2
+anca_sx 119.6 0 117.3
+mani_tronco_dx 0.120 0.217 0.010
+gomiti_dx -0.038 0.954 0.586
+mani_tronco_sx -0.156 0.218 -0.032
+gomiti_sx -1.019 -0.014 -0.103

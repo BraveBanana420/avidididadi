@@ -181,9 +181,6 @@ Bug reports, ideas and pull requests are welcome: read
 [Code of Conduct](CODE_OF_CONDUCT.md). Security issues: see
 [SECURITY.md](SECURITY.md).
 
-No coding needed to help with the
-[exercise animations](docs/animazioni/README.md).
-
 ## Support
 
 Avidididadi is free and always will be: a donation doesn't unlock anything, it

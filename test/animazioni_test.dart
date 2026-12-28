@@ -39,7 +39,7 @@ void main() {
     );
   });
 
-  test('le animazioni del kit hanno WebP e dati 3D, uguali al kit', () {
+  test('le animazioni del kit hanno video e dati 3D, uguali al kit', () {
     final pubspec = File('pubspec.yaml').readAsStringSync();
     const kit = 'strumenti/avatar/';
     void uguale(String asset, String originale) {
@@ -59,11 +59,36 @@ void main() {
     uguale('${cartellaAvatar}3d/avatar3d.js', '3d/avatar3d.js');
     for (final MapEntry(:key, value: a) in avatarEsercizi.entries) {
       expect(animazioniEsercizi.keys, isNot(contains(key)));
-      uguale(a.webp, 'webp/${a.nome}_${a.stile}.webp');
+      uguale(a.video, 'video/${a.nome}_${a.stile}.mp4');
+      uguale(a.fermo, 'video/${a.nome}_${a.stile}.webp');
       if (!a.gira) continue;
       uguale(a.dati, '3d/dati/${a.nome}.js');
       uguale(a.pelle, a.pelle.replaceFirst(cartellaAvatar, ''));
     }
+  });
+
+  test('i video sono H.264, partono subito e non pesano troppo', () {
+    final attesi = <String>{};
+    for (final a in avatarEsercizi.values) {
+      attesi.addAll([a.video, a.fermo]);
+      final dati = File(a.video).readAsBytesSync();
+      final testo = latin1.decode(dati);
+      expect(testo.substring(4, 8), 'ftyp', reason: a.video);
+      expect(testo, contains('avc1'), reason: a.video);
+      // L'indice prima delle immagini: il video parte senza leggerlo tutto.
+      expect(testo.indexOf('moov'), lessThan(testo.indexOf('mdat')));
+      expect(dati.length, lessThan(1024 * 1024), reason: a.video);
+      // Il primo fotogramma è fermo, non una WebP animata.
+      final fermo = latin1.decode(File(a.fermo).readAsBytesSync());
+      expect(fermo, isNot(contains('ANIM')), reason: a.fermo);
+    }
+    // Un file rimasto da prima peserebbe nell'APK senza servire a niente.
+    final presenti = Directory(cartellaAvatar)
+        .listSync()
+        .whereType<File>()
+        .map((f) => f.path.replaceAll('\\', '/'))
+        .toSet();
+    expect(presenti, attesi);
   });
 
   test('si girano in 3D solo gli esercizi a corpo libero', () {
@@ -165,53 +190,5 @@ void main() {
       File('pubspec.yaml').readAsStringSync(),
       contains('- $cartellaAnimazioni'),
     );
-  });
-
-  test('le richieste approvate sono complete e di esercizi del catalogo', () {
-    // agents/animazione.mjs prende vista, partenza, posa e movimento solo da
-    // qui: una voce sbagliata fermerebbe chi fa l'animazione.
-    final esercizi = (jsonDecode(
-      File('assets/esercizi.json').readAsStringSync(),
-    ) as List).cast<Map<String, dynamic>>();
-    final ids = esercizi.map((e) => e['id']).toSet();
-    final richieste =
-        (jsonDecode(File('docs/animazioni/richieste.json').readAsStringSync())
-                as Map<String, dynamic>)['esercizi']
-            as Map<String, dynamic>;
-    for (final MapEntry(:key, :value) in richieste.entries) {
-      final r = value as Map<String, dynamic>;
-      expect(ids, contains(key));
-      expect(['tre_quarti', 'lato', 'fronte'], contains(r['vista']));
-      expect(['avatar', 'genera'], contains(r['partenza']), reason: key);
-      // "posizione" = immagine ferma: il movimento serve solo se c'è un video.
-      expect([null, 'animazione', 'posizione'], contains(r['tipo']));
-      if (r['tipo'] != 'posizione' || r['movimento'] != null) {
-        expect(r['movimento'], matches(RegExp(r'\bhe\b')), reason: key);
-      }
-      // L'app scrive "Immagine" o "Animazione" secondo posizioniFerme.
-      if (animazioniEsercizi.containsKey(key)) {
-        expect(
-          posizioniFerme.contains(key),
-          r['tipo'] == 'posizione',
-          reason: key,
-        );
-      }
-      expect(
-        r['approvata'],
-        matches(RegExp(r'^\d{4}-\d{2}-\d{2}$')),
-        reason: key,
-      );
-      if (r['partenza'] == 'genera') {
-        expect(r['posa'], startsWith('He '), reason: key);
-      } else {
-        // L'avatar è a corpo libero: con un attrezzo l'immagine va generata.
-        final e = esercizi.firstWhere((x) => x['id'] == key);
-        expect(e['attrezzi'], isEmpty, reason: key);
-      }
-    }
-    // Ogni animazione nell'app si può rifare con la stessa ricetta.
-    for (final id in animazioniEsercizi.keys) {
-      expect(richieste.keys, contains(id));
-    }
   });
 }
