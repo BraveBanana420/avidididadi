@@ -12173,11 +12173,11 @@
   "@crcGiri": {
     "description": "circuito"
   },
-  "crcTraEsercizi": "Riposo tra un esercizio e l'altro",
+  "crcTraEsercizi": "Recupero tra gli esercizi",
   "@crcTraEsercizi": {
     "description": "circuito"
   },
-  "crcTraGiri": "Riposo tra un giro e l'altro",
+  "crcTraGiri": "Recupero tra i giri",
   "@crcTraGiri": {
     "description": "circuito"
   },
@@ -12290,15 +12290,15 @@
   "@crcAGiri": {
     "description": "circuito"
   },
-  "crcAGiriSpiega": "Fai tutti gli esercizi in fila, riposi e ricominci, per il numero di giri che scegli. Il più semplice per iniziare.",
+  "crcAGiriSpiega": "Un numero fisso di giri, con i recuperi. Il più semplice per iniziare.",
   "@crcAGiriSpiega": {
     "description": "circuito"
   },
-  "crcAmrapSpiega": "Scegli quanti minuti: ripeti gli esercizi in fila finché il tempo non finisce, al tuo ritmo, e a ogni giro tocchi \"Giro fatto\". Si chiama anche AMRAP.",
+  "crcAmrapSpiega": "Più giri possibili nel tempo che scegli: a ogni giro tocchi \"Giro fatto\".",
   "@crcAmrapSpiega": {
     "description": "circuito"
   },
-  "crcEmomSpiega": "Ogni minuto parte un esercizio: lo fai e riposi fino al minuto dopo. Prima finisci, più riposi. Si chiama anche EMOM.",
+  "crcEmomSpiega": "Un esercizio all'inizio di ogni minuto: quando hai finito, recuperi fino al minuto dopo.",
   "@crcEmomSpiega": {
     "description": "circuito"
   },
@@ -12306,7 +12306,7 @@
   "@crcMinuti": {
     "description": "circuito"
   },
-  "crcAllaFine": "Riposo alla fine",
+  "crcAllaFine": "Recupero alla fine",
   "@crcAllaFine": {
     "description": "circuito"
   },
@@ -12399,30 +12399,24 @@
   "@crcAgContorno": {
     "description": "circuito"
   },
-  "crcPiuGiri": "Più giri possibili",
-  "@crcPiuGiri": {
-    "description": "circuito"
+  "crcGlossarioCircuito": "Più esercizi fatti in fila, uno dopo l'altro: finita la fila hai fatto un giro. Poi recuperi e ricominci. \"Giri fissi\" vuol dire che decidi prima quanti giri fare: è il modo più semplice per iniziare.",
+  "@crcGlossarioCircuito": {
+    "description": "glossario"
   },
-  "crcUnoAlMinuto": "Uno al minuto",
-  "@crcUnoAlMinuto": {
-    "description": "circuito"
+  "crcGlossarioAmrap": "Dall'inglese \"più giri possibili\". Scegli quanti minuti e ripeti gli esercizi in fila, al tuo ritmo, finché il tempo non finisce. Per esempio: in 12 minuti, 10 squat e 10 piegamenti quante più volte riesci. La volta dopo provi a fare un giro in più.",
+  "@crcGlossarioAmrap": {
+    "description": "glossario"
   },
-  "crcPiuGiriIn": "più giri possibili in {p0} min",
-  "@crcPiuGiriIn": {
-    "description": "circuito",
-    "placeholders": {
-      "p0": {
-        "type": "Object"
-      }
-    }
+  "crcGlossarioEmom": "Dall'inglese \"ogni minuto, allo scoccare del minuto\". A ogni minuto parte un esercizio: lo fai e recuperi con i secondi che restano. Per esempio: 10 squat in 25 secondi, poi 35 secondi di recupero. Se non ti resta tempo per recuperare, fai meno ripetizioni.",
+  "@crcGlossarioEmom": {
+    "description": "glossario"
   },
-  "crcOgniMinutoPer": "un esercizio al minuto per {p0} min",
-  "@crcOgniMinutoPer": {
-    "description": "circuito",
-    "placeholders": {
-      "p0": {
-        "type": "Object"
-      }
-    }
+  "crcGlossarioRecuperoTitolo": "Recupero tra esercizi e giri",
+  "@crcGlossarioRecuperoTitolo": {
+    "description": "glossario"
+  },
+  "crcGlossarioRecupero": "La pausa per riprendere fiato prima di continuare. Tra un esercizio e l'altro è breve, tra un giro e l'altro più lunga. Se arrivi all'esercizio dopo ancora senza fiato, allungala.",
+  "@crcGlossarioRecupero": {
+    "description": "glossario"
   }
 }

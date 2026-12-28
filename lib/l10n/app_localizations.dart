@@ -13691,13 +13691,13 @@ abstract class AppLocalizations {
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'Riposo tra un esercizio e l\'altro'**
+  /// **'Recupero tra gli esercizi'**
   String get crcTraEsercizi;
 
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'Riposo tra un giro e l\'altro'**
+  /// **'Recupero tra i giri'**
   String get crcTraGiri;
 
   /// circuito
@@ -13793,19 +13793,19 @@ abstract class AppLocalizations {
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'Fai tutti gli esercizi in fila, riposi e ricominci, per il numero di giri che scegli. Il più semplice per iniziare.'**
+  /// **'Un numero fisso di giri, con i recuperi. Il più semplice per iniziare.'**
   String get crcAGiriSpiega;
 
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'Scegli quanti minuti: ripeti gli esercizi in fila finché il tempo non finisce, al tuo ritmo, e a ogni giro tocchi \"Giro fatto\". Si chiama anche AMRAP.'**
+  /// **'Più giri possibili nel tempo che scegli: a ogni giro tocchi \"Giro fatto\".'**
   String get crcAmrapSpiega;
 
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'Ogni minuto parte un esercizio: lo fai e riposi fino al minuto dopo. Prima finisci, più riposi. Si chiama anche EMOM.'**
+  /// **'Un esercizio all\'inizio di ogni minuto: quando hai finito, recuperi fino al minuto dopo.'**
   String get crcEmomSpiega;
 
   /// circuito
@@ -13817,7 +13817,7 @@ abstract class AppLocalizations {
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'Riposo alla fine'**
+  /// **'Recupero alla fine'**
   String get crcAllaFine;
 
   /// circuito
@@ -13904,29 +13904,35 @@ abstract class AppLocalizations {
   /// **'Riscaldamento e defaticamento li aggiunge l\'app.'**
   String get crcAgContorno;
 
-  /// circuito
+  /// glossario
   ///
   /// In it, this message translates to:
-  /// **'Più giri possibili'**
-  String get crcPiuGiri;
+  /// **'Più esercizi fatti in fila, uno dopo l\'altro: finita la fila hai fatto un giro. Poi recuperi e ricominci. \"Giri fissi\" vuol dire che decidi prima quanti giri fare: è il modo più semplice per iniziare.'**
+  String get crcGlossarioCircuito;
 
-  /// circuito
+  /// glossario
   ///
   /// In it, this message translates to:
-  /// **'Uno al minuto'**
-  String get crcUnoAlMinuto;
+  /// **'Dall\'inglese \"più giri possibili\". Scegli quanti minuti e ripeti gli esercizi in fila, al tuo ritmo, finché il tempo non finisce. Per esempio: in 12 minuti, 10 squat e 10 piegamenti quante più volte riesci. La volta dopo provi a fare un giro in più.'**
+  String get crcGlossarioAmrap;
 
-  /// circuito
+  /// glossario
   ///
   /// In it, this message translates to:
-  /// **'più giri possibili in {p0} min'**
-  String crcPiuGiriIn(Object p0);
+  /// **'Dall\'inglese \"ogni minuto, allo scoccare del minuto\". A ogni minuto parte un esercizio: lo fai e recuperi con i secondi che restano. Per esempio: 10 squat in 25 secondi, poi 35 secondi di recupero. Se non ti resta tempo per recuperare, fai meno ripetizioni.'**
+  String get crcGlossarioEmom;
 
-  /// circuito
+  /// glossario
   ///
   /// In it, this message translates to:
-  /// **'un esercizio al minuto per {p0} min'**
-  String crcOgniMinutoPer(Object p0);
+  /// **'Recupero tra esercizi e giri'**
+  String get crcGlossarioRecuperoTitolo;
+
+  /// glossario
+  ///
+  /// In it, this message translates to:
+  /// **'La pausa per riprendere fiato prima di continuare. Tra un esercizio e l\'altro è breve, tra un giro e l\'altro più lunga. Se arrivi all\'esercizio dopo ancora senza fiato, allungala.'**
+  String get crcGlossarioRecupero;
 }
 
 class _AppLocalizationsDelegate

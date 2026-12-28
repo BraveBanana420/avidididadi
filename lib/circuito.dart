@@ -65,8 +65,7 @@ List<EsercizioScheda> comeCircuito(
 /// "1 giro", "4 giri".
 String quantiGiri(int n) => n == 1 ? l10n.crcUnGiro : l10n.crcQuantiGiri(n);
 
-/// "4 giri", "più giri possibili in 12 min" o "uno al minuto per 12 min": chi
-/// inizia non sa cosa vogliono dire AMRAP ed EMOM. Per un circuito di [esercizi]
+/// "4 giri", "AMRAP 12 min" o "EMOM 12 min", per un circuito di [esercizi]
 /// esercizi.
 String formulaCircuito(
   ModoCircuito modo, {
@@ -75,8 +74,8 @@ String formulaCircuito(
   required int esercizi,
 }) => switch (modo) {
   ModoCircuito.giri => quantiGiri(giri),
-  ModoCircuito.amrap => l10n.crcPiuGiriIn(minuti),
-  ModoCircuito.emom => l10n.crcOgniMinutoPer(giri * esercizi),
+  ModoCircuito.amrap => 'AMRAP $minuti min',
+  ModoCircuito.emom => 'EMOM ${giri * esercizi} min',
 };
 
 /// Le serie fatte in un AMRAP: a ogni giro completo, tutti gli esercizi a

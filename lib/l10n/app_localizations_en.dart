@@ -8378,15 +8378,15 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get crcAGiriSpiega =>
-      'Do all the exercises in a row, rest and start again, for the number of rounds you choose. The easiest way to start.';
+      'A fixed number of rounds, with rests. The easiest way to start.';
 
   @override
   String get crcAmrapSpiega =>
-      'Choose how many minutes: repeat the exercises in a row until time runs out, at your own pace, and tap \"Round done\" after each round. Also called AMRAP.';
+      'As many rounds as possible in the time you choose: tap \"Round done\" after each one.';
 
   @override
   String get crcEmomSpiega =>
-      'An exercise starts every minute: do it, then rest until the next minute. The sooner you finish, the longer you rest. Also called EMOM.';
+      'One exercise at the start of every minute: once done, rest until the next minute.';
 
   @override
   String get crcMinuti => 'Minutes';
@@ -8452,18 +8452,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crcAgContorno => 'The app adds the warm-up and cool-down.';
 
   @override
-  String get crcPiuGiri => 'As many rounds as possible';
+  String get crcGlossarioCircuito =>
+      'Several exercises done one after the other: once you finish them all, you have done a round. Then you rest and start again. \"Fixed rounds\" means you decide beforehand how many rounds to do: it is the easiest way to start.';
 
   @override
-  String get crcUnoAlMinuto => 'One per minute';
+  String get crcGlossarioAmrap =>
+      'It stands for \"as many rounds as possible\". Choose how many minutes and repeat the exercises in a row, at your own pace, until time runs out. For example: in 12 minutes, 10 squats and 10 push-ups as many times as you can. Next time, try one more round.';
 
   @override
-  String crcPiuGiriIn(Object p0) {
-    return 'as many rounds as possible in $p0 min';
-  }
+  String get crcGlossarioEmom =>
+      'It stands for \"every minute on the minute\". An exercise starts every minute: do it and rest for the seconds left. For example: 10 squats in 25 seconds, then 35 seconds of rest. If there is no time left to rest, do fewer reps.';
 
   @override
-  String crcOgniMinutoPer(Object p0) {
-    return 'one exercise per minute for $p0 min';
-  }
+  String get crcGlossarioRecuperoTitolo => 'Rest between exercises and rounds';
+
+  @override
+  String get crcGlossarioRecupero =>
+      'The pause to catch your breath before going on. It is short between exercises and longer between rounds. If you are still out of breath at the next exercise, make it longer.';
 }

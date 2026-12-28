@@ -2280,9 +2280,9 @@
   "crcGiriFatti": "rounds done",
   "crcTogliGiro": "Remove a round",
   "crcAGiri": "Fixed rounds",
-  "crcAGiriSpiega": "Do all the exercises in a row, rest and start again, for the number of rounds you choose. The easiest way to start.",
-  "crcAmrapSpiega": "Choose how many minutes: repeat the exercises in a row until time runs out, at your own pace, and tap \"Round done\" after each round. Also called AMRAP.",
-  "crcEmomSpiega": "An exercise starts every minute: do it, then rest until the next minute. The sooner you finish, the longer you rest. Also called EMOM.",
+  "crcAGiriSpiega": "A fixed number of rounds, with rests. The easiest way to start.",
+  "crcAmrapSpiega": "As many rounds as possible in the time you choose: tap \"Round done\" after each one.",
+  "crcEmomSpiega": "One exercise at the start of every minute: once done, rest until the next minute.",
   "crcMinuti": "Minutes",
   "crcAllaFine": "Rest at the end",
   "crcAgNonValido": "Circuit \"{p0}\": invalid mode, rounds, minutes or exercises.",
@@ -2299,8 +2299,9 @@
   "crcPerLato": "Per side",
   "crcPerLatoSpiega": "The number is for each side: 12 means 12 right and 12 left.",
   "crcAgContorno": "The app adds the warm-up and cool-down.",
-  "crcPiuGiri": "As many rounds as possible",
-  "crcUnoAlMinuto": "One per minute",
-  "crcPiuGiriIn": "as many rounds as possible in {p0} min",
-  "crcOgniMinutoPer": "one exercise per minute for {p0} min"
+  "crcGlossarioCircuito": "Several exercises done one after the other: once you finish them all, you have done a round. Then you rest and start again. \"Fixed rounds\" means you decide beforehand how many rounds to do: it is the easiest way to start.",
+  "crcGlossarioAmrap": "It stands for \"as many rounds as possible\". Choose how many minutes and repeat the exercises in a row, at your own pace, until time runs out. For example: in 12 minutes, 10 squats and 10 push-ups as many times as you can. Next time, try one more round.",
+  "crcGlossarioEmom": "It stands for \"every minute on the minute\". An exercise starts every minute: do it and rest for the seconds left. For example: 10 squats in 25 seconds, then 35 seconds of rest. If there is no time left to rest, do fewer reps.",
+  "crcGlossarioRecuperoTitolo": "Rest between exercises and rounds",
+  "crcGlossarioRecupero": "The pause to catch your breath before going on. It is short between exercises and longer between rounds. If you are still out of breath at the next exercise, make it longer."
 }

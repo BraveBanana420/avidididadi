@@ -13,6 +13,7 @@ import '../registro_forza.dart';
 import '../scheda.dart';
 import '../widgets.dart';
 import 'schede_screen.dart';
+import 'altre_pagine.dart';
 import 'esecuzione_screen.dart';
 
 /// "4 giri · 5 esercizi · circa 12 min": un circuito in una riga. Con [state]
@@ -411,8 +412,8 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
               children: [
                 for (final (m, testo) in [
                   (ModoCircuito.giri, l10n.crcAGiri),
-                  (ModoCircuito.amrap, l10n.crcPiuGiri),
-                  (ModoCircuito.emom, l10n.crcUnoAlMinuto),
+                  (ModoCircuito.amrap, 'AMRAP'),
+                  (ModoCircuito.emom, 'EMOM'),
                 ])
                   ChoiceChip(
                     label: Text(testo),
@@ -429,6 +430,18 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
               ModoCircuito.amrap => l10n.crcAmrapSpiega,
               ModoCircuito.emom => l10n.crcEmomSpiega,
             }, style: t.bodySmall),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const GlossarioScreen(),
+                  ),
+                ),
+                icon: const Icon(Icons.menu_book_rounded),
+                label: Text(l10n.paroleDellAllenamento),
+              ),
+            ),
             const SizedBox(height: 12),
             SuperficiePulse(
               child: Column(

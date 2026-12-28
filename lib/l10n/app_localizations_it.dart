@@ -8339,10 +8339,10 @@ class AppLocalizationsIt extends AppLocalizations {
   String get crcGiri => 'Giri';
 
   @override
-  String get crcTraEsercizi => 'Riposo tra un esercizio e l\'altro';
+  String get crcTraEsercizi => 'Recupero tra gli esercizi';
 
   @override
-  String get crcTraGiri => 'Riposo tra un giro e l\'altro';
+  String get crcTraGiri => 'Recupero tra i giri';
 
   @override
   String get crcVuoto => 'Aggiungi gli esercizi da fare in ogni giro.';
@@ -8407,21 +8407,21 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get crcAGiriSpiega =>
-      'Fai tutti gli esercizi in fila, riposi e ricominci, per il numero di giri che scegli. Il più semplice per iniziare.';
+      'Un numero fisso di giri, con i recuperi. Il più semplice per iniziare.';
 
   @override
   String get crcAmrapSpiega =>
-      'Scegli quanti minuti: ripeti gli esercizi in fila finché il tempo non finisce, al tuo ritmo, e a ogni giro tocchi \"Giro fatto\". Si chiama anche AMRAP.';
+      'Più giri possibili nel tempo che scegli: a ogni giro tocchi \"Giro fatto\".';
 
   @override
   String get crcEmomSpiega =>
-      'Ogni minuto parte un esercizio: lo fai e riposi fino al minuto dopo. Prima finisci, più riposi. Si chiama anche EMOM.';
+      'Un esercizio all\'inizio di ogni minuto: quando hai finito, recuperi fino al minuto dopo.';
 
   @override
   String get crcMinuti => 'Minuti';
 
   @override
-  String get crcAllaFine => 'Riposo alla fine';
+  String get crcAllaFine => 'Recupero alla fine';
 
   @override
   String crcAgNonValido(Object p0) {
@@ -8482,18 +8482,21 @@ class AppLocalizationsIt extends AppLocalizations {
       'Riscaldamento e defaticamento li aggiunge l\'app.';
 
   @override
-  String get crcPiuGiri => 'Più giri possibili';
+  String get crcGlossarioCircuito =>
+      'Più esercizi fatti in fila, uno dopo l\'altro: finita la fila hai fatto un giro. Poi recuperi e ricominci. \"Giri fissi\" vuol dire che decidi prima quanti giri fare: è il modo più semplice per iniziare.';
 
   @override
-  String get crcUnoAlMinuto => 'Uno al minuto';
+  String get crcGlossarioAmrap =>
+      'Dall\'inglese \"più giri possibili\". Scegli quanti minuti e ripeti gli esercizi in fila, al tuo ritmo, finché il tempo non finisce. Per esempio: in 12 minuti, 10 squat e 10 piegamenti quante più volte riesci. La volta dopo provi a fare un giro in più.';
 
   @override
-  String crcPiuGiriIn(Object p0) {
-    return 'più giri possibili in $p0 min';
-  }
+  String get crcGlossarioEmom =>
+      'Dall\'inglese \"ogni minuto, allo scoccare del minuto\". A ogni minuto parte un esercizio: lo fai e recuperi con i secondi che restano. Per esempio: 10 squat in 25 secondi, poi 35 secondi di recupero. Se non ti resta tempo per recuperare, fai meno ripetizioni.';
 
   @override
-  String crcOgniMinutoPer(Object p0) {
-    return 'un esercizio al minuto per $p0 min';
-  }
+  String get crcGlossarioRecuperoTitolo => 'Recupero tra esercizi e giri';
+
+  @override
+  String get crcGlossarioRecupero =>
+      'La pausa per riprendere fiato prima di continuare. Tra un esercizio e l\'altro è breve, tra un giro e l\'altro più lunga. Se arrivi all\'esercizio dopo ancora senza fiato, allungala.';
 }

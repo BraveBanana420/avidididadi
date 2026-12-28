@@ -478,6 +478,7 @@ ${formatoArrampicata(apri, chiudi)}
 ${formatoForza(apri, chiudi)}
 ${formatoBrick(apri, chiudi)}
 ${formatoCircuiti(apri, chiudi)}
+$regoleEsercizi
 Regole: solo date da oggi in poi; sport tra Corsa, Camminata, Nuoto, Bici, Forza e Mobilità; tipi di corsa: Lento, Lungo, Fartlek, Tempo run, Ripetute, Ritmo gara, Allunghi, Test FTP; camminata: Passeggiata, Passo svelto, Camminata lunga; nuoto: Tecnica, Soglia, Test (passo critico: 400 e 200 m al massimo); bici: Uscita, Intervalli, Uscita lunga, Test FTP (i passi del test li prepara l'app: non più di uno ogni 4 settimane, meglio dopo una settimana leggera, al posto di una seduta dura); fasce: Mattina, Pranzo, Pomeriggio, Sera; durata tra 10 e 300 minuti.
 Ogni settimana (da lunedì) almeno un giorno di riposo; i minuti di una settimana al massimo il 10% in più della settimana più impegnativa fino a quel momento. Con {"piano"} i passi delle sedute li prepara l'app da tipo e durata; se vuoi passi precisi, per esempio con i passi gara della persona, manda quelle sedute con {"allenamenti"}.''';
 

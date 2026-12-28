@@ -1,6 +1,7 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:allenamenti_app/agente_esterno.dart';
 import 'package:allenamenti_app/app_state.dart';
 import 'package:allenamenti_app/assistente.dart';
 import 'package:allenamenti_app/circuito.dart';
@@ -8,6 +9,7 @@ import 'package:allenamenti_app/circuito_agente.dart';
 import 'package:allenamenti_app/csv.dart';
 import 'package:allenamenti_app/esecuzione.dart';
 import 'package:allenamenti_app/esercizi.dart';
+import 'package:allenamenti_app/forza_agente.dart';
 import 'package:allenamenti_app/l10n/lingua.dart';
 import 'package:allenamenti_app/models.dart';
 import 'package:allenamenti_app/scheda.dart';
@@ -292,6 +294,39 @@ void main() {
       expect(e.map((x) => x.circuito), [0, 1, 1, 2, 2]);
       expect((e[1].serie, e[1].recuperoS, e[1].recuperoGiriS), (5, 20, 60));
       expect((e[3].serie, e[3].modoCircuito), (5, ModoCircuito.emom));
+    });
+
+    test('le regole degli esercizi vanno in ogni messaggio', () {
+      final oggi = DateTime(2026, 12, 28);
+      for (final m in [
+        messaggioInizialeAgente(codice: 'AVD-1', contesto: '', oggi: oggi),
+        datiAgente(codice: 'AVD-1', contesto: '', oggi: oggi),
+        istruzioniAgente('AVD-1'),
+        istruzioniAssistente(''),
+      ]) {
+        expect('REGOLE PER GLI ESERCIZI'.allMatches(m), hasLength(1));
+        expect(m, contains('mai il totale'));
+      }
+      final righe = righeForzaAssistente(
+        oggi: oggi,
+        catalogo: [
+          for (final j in jsonDecode(
+            File('assets/esercizi.json').readAsStringSync(),
+          ) as List)
+            Esercizio.da(j as Map<String, dynamic>),
+        ],
+        attrezzatura: const {},
+        serie: const [],
+      ).join('\n');
+      expect(
+        righe,
+        matches(RegExp(r'- Single_Leg_Glute_Bridge: .*, per lato\n')),
+      );
+      expect(
+        righe,
+        matches(RegExp(r'- Bodyweight_Squat: [^\n]*(?<!per lato)\n')),
+      );
+      expect(righe, contains('- Childs_Pose: '));
     });
 
     test('valori sbagliati: un messaggio, non un circuito a caso', () {
