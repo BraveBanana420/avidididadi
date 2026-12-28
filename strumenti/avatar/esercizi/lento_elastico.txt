@@ -13,115 +13,103 @@ zoom 0.82
 piedi 0.14 0.09 0
 piedi_yaw 12
 ginocchia 0.25 0 1
-gomiti 1 -0.7 0.25
+gomiti 1 -0.7 -0.1
 palmo 0 0 0.5
-pezzo mano_dx cavo 0 0 0 0.21 0.03 0.03 0.007 rosso
-pezzo mano_sx cavo 0 0 0 -0.21 0.03 0.03 0.007 rosso
+pezzo mano_dx cavo 0 0 0 0.20 0.02 0.15 0.007 rosso
+pezzo mano_sx cavo 0 0 0 -0.20 0.02 0.15 0.007 rosso
 tempo 0.000
 bacino 0 0.9570 -0.0000
 bacino_pitch 1.00
-schiena 1.00
+schiena 1.0000
 testa 0
 scapole 0.0000 0
-mani_mondo 0.3300 1.5000 0.0700
-scapole 0.0000 0
+mani_mondo 0.3000 1.5000 0.1700
 respiro 1.00
 tempo 0.190
 bacino 0 0.9572 -0.0000
 bacino_pitch 1.00
-schiena 1.00
+schiena 1.1560
 testa 0
-scapole 0.0006 0
-mani_mondo 0.3269 1.5572 0.0638
 scapole 0.0036 0
+mani_mondo 0.2943 1.5560 0.1669
 respiro 0.90
 tempo 0.380
 bacino 0 0.9577 -0.0000
 bacino_pitch 1.00
-schiena 1.00
+schiena 1.5280
 testa 0
-scapole 0.0021 0
-mani_mondo 0.3084 1.6936 0.0489
 scapole 0.0123 0
+mani_mondo 0.2806 1.6894 0.1594
 respiro 0.65
 tempo 0.570
 bacino 0 0.9583 -0.0000
 bacino_pitch 1.00
-schiena 1.00
+schiena 1.9720
 testa 0
-scapole 0.0039 0
-mani_mondo 0.2726 1.8564 0.0311
 scapole 0.0227 0
+mani_mondo 0.2644 1.8486 0.1506
 respiro 0.35
 tempo 0.760
 bacino 0 0.9588 -0.0000
 bacino_pitch 1.00
-schiena 1.00
+schiena 2.3440
 testa 0
-scapole 0.0054 0
-mani_mondo 0.2335 1.9928 0.0162
 scapole 0.0314 0
+mani_mondo 0.2507 1.9820 0.1431
 respiro 0.10
 tempo 0.950
 bacino 0 0.9590 -0.0000
 bacino_pitch 1.00
-schiena 1.00
+schiena 2.5000
 testa 0
-scapole 0.0060 0
-mani_mondo 0.2150 2.0500 0.0100
 scapole 0.0350 0
+mani_mondo 0.2450 2.0380 0.1400
 respiro 0.00
 tempo 1.150
 bacino 0 0.9590 -0.0000
 bacino_pitch 1.00
-schiena 1.00
+schiena 2.5000
 testa 0
-scapole 0.0060 0
-mani_mondo 0.2150 2.0500 0.0100
 scapole 0.0350 0
+mani_mondo 0.2450 2.0380 0.1400
 respiro 0.00
 tempo 1.400
 bacino 0 0.9588 -0.0000
 bacino_pitch 1.00
-schiena 1.00
+schiena 2.3440
 testa 0
-scapole 0.0054 0
-mani_mondo 0.2335 1.9928 0.0162
 scapole 0.0314 0
+mani_mondo 0.2507 1.9820 0.1431
 respiro 0.10
 tempo 1.650
 bacino 0 0.9583 -0.0000
 bacino_pitch 1.00
-schiena 1.00
+schiena 1.9720
 testa 0
-scapole 0.0039 0
-mani_mondo 0.2726 1.8564 0.0311
 scapole 0.0227 0
+mani_mondo 0.2644 1.8486 0.1506
 respiro 0.35
 tempo 1.900
 bacino 0 0.9577 -0.0000
 bacino_pitch 1.00
-schiena 1.00
+schiena 1.5280
 testa 0
-scapole 0.0021 0
-mani_mondo 0.3084 1.6936 0.0489
 scapole 0.0123 0
+mani_mondo 0.2806 1.6894 0.1594
 respiro 0.65
 tempo 2.150
 bacino 0 0.9572 -0.0000
 bacino_pitch 1.00
-schiena 1.00
+schiena 1.1560
 testa 0
-scapole 0.0006 0
-mani_mondo 0.3269 1.5572 0.0638
 scapole 0.0036 0
+mani_mondo 0.2943 1.5560 0.1669
 respiro 0.90
 tempo 2.400
 bacino 0 0.9570 -0.0000
 bacino_pitch 1.00
-schiena 1.00
+schiena 1.0000
 testa 0
 scapole 0.0000 0
-mani_mondo 0.3300 1.5000 0.0700
-scapole 0.0000 0
+mani_mondo 0.3000 1.5000 0.1700
 respiro 1.00
