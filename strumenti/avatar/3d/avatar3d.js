@@ -131,13 +131,27 @@ function spigoli(D) {
   return { ...D, uv: Uint16Array.from(U), col: Uint8Array.from(C), ip: Uint32Array.from(I), ig: Uint32Array.from(G), gruppi, tr: T2, vertici: I.length };
 }
 
+// Il muro degli allungamenti: l'unico attrezzo che e' una lastra alta e larga. Girando finirebbe davanti al corpo, percio' i suoi triangoli
+// vanno in fondo all'elenco: si disegnano a parte e si possono far sparire. Restituisce null se non c'e'
+function trovaMuro(D) {
+  const { tr, ip, uv, pos } = D, attrezzo = v => uv[v*2] > 24575 && uv[v*2+1] > 16383, padre = new Map(), capo = i => { while (padre.get(i) !== i) i = padre.get(i); return i; };
+  for (let f = 0; f < tr.length; f += 3) { if (!attrezzo(tr[f])) continue; const q = [0, 1, 2].map(k => ip[tr[f+k]]); for (const p of q) padre.has(p) || padre.set(p, p); padre.set(capo(q[1]), capo(q[0])); padre.set(capo(q[2]), capo(q[0])); }
+  const scatole = new Map(); for (const p of padre.keys()) { const c = capo(p), b = scatole.get(c) || { min: [9, 9, 9], max: [-9, -9, -9] }; scatole.set(c, b); for (let j = 0; j < 3; j++) { b.min[j] = Math.min(b.min[j], pos[p*3+j]); b.max[j] = Math.max(b.max[j], pos[p*3+j]); } }
+  for (const [c, { min, max }] of scatole) { const l = max.map((x, j) => x - min[j]), a = l[0] < l[2] ? 0 : 2; if (l[1] < 1.5 || l[2-a] < .8 || l[a] > .2) continue;
+    let pieni = 0; for (const p of padre.keys()) if (capo(p) === c) pieni++; if (pieni !== 8) continue; // un telaio ha molti piu' punti di una lastra
+    const suo = f => attrezzo(tr[f]) && capo(ip[tr[f]]) === c, prima = [], dopo = []; for (let f = 0; f < tr.length; f += 3) (suo(f) ? dopo : prima).push(tr[f], tr[f+1], tr[f+2]);
+    const corpo = new Set(); for (let v = 0; v < ip.length; v++) if (!attrezzo(v) && ip[v] % 40 === 0) corpo.add(ip[v]);
+    D.tr = Uint32Array.from([...prima, ...dopo]); return { min, max, asse: a, inizio: prima.length, corpo: [...corpo] }; }
+  return null;
+}
+
 // dal vivo: [punti per pixel, occlusione e riflesso]. Si parte dal meglio e si scende solo se il telefono non ce la fa
 const LIVELLI = [[3, true], [2, true], [1.5, false]]; let livello = 0;
 
 window.apriAvatar3D = async (canvas, { nome, stile = 'manichino', base = '3d/', yaw, altezza, foto = false } = {}) => {
   const gl = canvas.getContext('webgl2', { antialias: !foto, alpha: false, powerPreference: foto ? 'high-performance' : 'low-power' }); if (!gl) throw Error('WebGL2 non disponibile');
   const mezzi = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'); if (foto && !mezzi) throw Error('servono le texture a virgola mobile');
-  const D = await leggi(nome, base);
+  const D = await leggi(nome, base), muro = foto ? null : trovaMuro(D);
   const prog = ([a, b]) => { const p = gl.createProgram(); [[gl.VERTEX_SHADER, a], [gl.FRAGMENT_SHADER, b]].forEach(([t, s]) => { const h = gl.createShader(t); gl.shaderSource(h, s); gl.compileShader(h); if (!gl.getShaderParameter(h, gl.COMPILE_STATUS)) throw Error(gl.getShaderInfoLog(h)); gl.attachShader(p, h); });
     ['p', 'n', 'uv', 'col'].forEach((n, i) => gl.bindAttribLocation(p, i, n)); gl.linkProgram(p); if (!gl.getProgramParameter(p, gl.LINK_STATUS)) throw Error(gl.getProgramInfoLog(p)); const u = {}; for (let i = gl.getProgramParameter(p, gl.ACTIVE_UNIFORMS) - 1; i >= 0; i--) { const n = gl.getActiveUniform(p, i).name; u[n] = gl.getUniformLocation(p, n); } return { p, u }; };
   const SH = shader(foto), PR = {}, V = D.vertici, P = D.punti; for (const k in SH) if (foto || k !== 'foto') PR[k] = prog(SH[k]);
@@ -174,17 +188,21 @@ window.apriAvatar3D = async (canvas, { nome, stile = 'manichino', base = '3d/', 
     gl.bindBuffer(gl.ARRAY_BUFFER, bm); gl.bufferSubData(gl.ARRAY_BUFFER, 0, mosso); };
 
   let gy = yaw ?? D.yaw, ga = altezza ?? D.altezza, t0 = performance.now(), fermo = false, tf = 0, vivo = true, raf = 0;
+  // quanta parte del corpo sta dietro il muro, vista da CP: sopra il 12% il muro sfuma via, sotto il 6% torna
+  let velo = 1, coperto = false, oraMuro = 0; const guardaMuro = CP => { const { min, max, asse: a, corpo } = muro, m = (min[a] + max[a])/2, b = 2 - a; let n = 0;
+    for (const p of corpo) { const d = punti[p*3+a] - CP[a], k = (m - CP[a])/d; if (!(k > 0 && k < 1)) continue; const x = CP[b] + (punti[p*3+b] - CP[b])*k, y = CP[1] + (punti[p*3+1] - CP[1])*k; if (x > min[b] && x < max[b] && y > min[1] && y < max[1]) n++; }
+    const c = n/corpo.length, ora = performance.now(), dt = oraMuro ? Math.min(100, ora - oraMuro) : 1e3; oraMuro = ora; coperto = coperto ? c > .06 : c > .12; velo = Math.max(0, Math.min(1, velo + (coperto ? -dt : dt)/220)); };
   const disegna = () => {
     const dpr = foto ? 1 : Math.min(devicePixelRatio || 1, LIVELLI[livello][0]), w = Math.max(2, Math.round(canvas.clientWidth*dpr)), h = Math.max(2, Math.round(canvas.clientHeight*dpr)); if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
     muovi(tf); const y = gy*Math.PI/180, e = ga*Math.PI/180, cd = [Math.sin(y)*Math.cos(e), Math.sin(e), Math.cos(y)*Math.cos(e)], CP = comb([D.centro, 1], [cd, 6.2]), CZ = cd.map(x => -x), CX = N(X(CZ, [0, 1, 0])), CY = X(CX, CZ);
-    const kl = N(comb([CX, -.55], [CY, .75], [CZ, -.62])), rl = N(comb([CX, .75], [CY, .35], [CZ, .55])), zz = D.zoom*Math.min(1, w/h/1.25), F = [zz*6.2/1.02*h/w, zz*6.2/1.02];
+    if (muro) guardaMuro(CP); const kl = N(comb([CX, -.55], [CY, .75], [CZ, -.62])), rl = N(comb([CX, .75], [CY, .35], [CZ, .55])), zz = D.zoom*Math.min(1, w/h/1.25), F = [zz*6.2/1.02*h/w, zz*6.2/1.02];
     const effetti = !!mezzi && (foto || LIVELLI[livello][1]); tele(w, h, effetti); const { W, H } = B;
     const TL = N(comb([CX, .10], [[0, 1, 0], 1], [CZ, .12])), KL = N([kl[0], Math.max(.62, kl[1]*1.35), kl[2]]), assi = l => { const x = N(X([0, 1, .01], l)), y = X(l, x); return [x[0], y[0], l[0], x[1], y[1], l[1], x[2], y[2], l[2]]; }, L0 = assi(KL), L1 = assi(TL);
     // k = programma, t = texture, x = numeri
     const uni = (k, t = {}, x = {}) => { const { p, u } = PR[k]; gl.useProgram(p); const v3 = { uCP: CP, uCX: CX, uCY: CY, uCZ: CZ, uC: D.centro, uKl: KL, uRl: rl, uTl: TL }; for (const n in v3) u[n] && gl.uniform3fv(u[n], v3[n]); u.uF && gl.uniform2fv(u.uF, F); u.uL0 && gl.uniformMatrix3fv(u.uL0, false, L0); u.uL1 && gl.uniformMatrix3fv(u.uL1, false, L1);
       let i = 0; for (const [n, q] of Object.entries({ ...t, uO0: om[0].t, uO1: om[1].t, uS0: om[0].t, uS1: om[1].t })) { if (!u[n]) continue; gl.activeTexture(gl.TEXTURE0+i); gl.bindTexture(gl.TEXTURE_2D, q); gl.bindSampler(i, n[1] === 'S' ? confronta : null); gl.uniform1i(u[n], i++); }
       for (const n in x) u[n] && (Array.isArray(x[n]) ? gl.uniform2fv(u[n], x[n]) : gl.uniform1f(u[n], x[n])); return u; };
-    const tri = () => { gl.bindVertexArray(vao); gl.drawElements(gl.TRIANGLES, D.tr.length, gl.UNSIGNED_INT, 0); }, pieno = () => { gl.bindVertexArray(vuoto); gl.drawArrays(gl.TRIANGLES, 0, 3); };
+    const tri = () => { gl.bindVertexArray(vao); gl.drawElements(gl.TRIANGLES, velo < 1 ? muro.inizio : D.tr.length, gl.UNSIGNED_INT, 0); }, pieno = () => { gl.bindVertexArray(vuoto); gl.drawArrays(gl.TRIANGLES, 0, 3); };
     const su = (f, a, b, pulisci) => { for (let i = 0; i < 8; i++) { gl.activeTexture(gl.TEXTURE0+i); gl.bindTexture(gl.TEXTURE_2D, null); gl.bindSampler(i, null); } gl.bindFramebuffer(gl.FRAMEBUFFER, f); gl.viewport(0, 0, a, b); if (pulisci) gl.clear(pulisci); }, TUTTO = gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT;
     gl.enable(gl.DEPTH_TEST); gl.depthFunc(gl.LEQUAL); gl.disable(gl.CULL_FACE); gl.clearColor(0, 0, 0, 0);
     [L0, L1].forEach((l, i) => { su(om[i].f, LO, LO, gl.DEPTH_BUFFER_BIT); const u = uni('ombra'); gl.uniformMatrix3fv(u.uLb, false, l); tri(); });
@@ -193,7 +211,9 @@ window.apriAvatar3D = async (canvas, { nome, stile = 'manichino', base = '3d/', 
       gl.disable(gl.DEPTH_TEST); su(B.fa, B.aw, B.ah); uni('ao', { uG: B.g }); pieno(); su(B.fb, B.aw, B.ah); uni('sfoca', { uG: B.g, uT: B.a }, { uD: [1/B.aw, 0] }); pieno(); su(B.fa, B.aw, B.ah); uni('sfoca', { uG: B.g, uT: B.b }, { uD: [0, 1/B.ah] }); pieno(); gl.enable(gl.DEPTH_TEST);
       su(B.fr_, B.rw, B.rh, TUTTO); uni('specchio', { uPelle: tp, uAO: bianco }, { uMir: 1, uRis: [B.rw, B.rh] }); tri(); }
     const ao = effetti ? B.a : bianco, fondo = () => { uni('fondo', { uRifl: effetti ? B.r : bianco, uRiflH: effetti ? B.rq : bianco, uAO: ao }, { uForza: effetti ? .42 : 0 }); pieno(); }, corpo = () => { uni('corpo', { uPelle: tp, uAO: ao }, { uMir: 0, uRis: [W, H] }); tri(); };
-    if (!foto) { su(null, w, h, TUTTO); corpo(); fondo(); return; }
+    if (!foto) { su(null, w, h, TUTTO); corpo(); fondo();
+      if (velo > 0 && velo < 1) { uni('corpo', { uPelle: tp, uAO: bianco }, { uMir: 0, uRis: [W, H] }); gl.enable(gl.BLEND); gl.blendColor(0, 0, 0, velo); gl.blendFunc(gl.CONSTANT_ALPHA, gl.ONE_MINUS_CONSTANT_ALPHA); gl.bindVertexArray(vao); gl.drawElements(gl.TRIANGLES, D.tr.length - muro.inizio, gl.UNSIGNED_INT, muro.inizio*4); gl.disable(gl.BLEND); }
+      return; }
     su(B.fc, W, H, gl.COLOR_BUFFER_BIT); corpo(); gl.disable(gl.DEPTH_TEST); su(B.fs, w, h); fondo(); su(null, w, h); uni('foto', { uT: B.c, uB: B.s }, { uRis: [w, h] }); pieno(); };
   // se in media un fotogramma dura troppo si scende di un livello; i primi non contano, il telefono sta ancora preparando
   let prima = 0, conta = -20, somma = 0; const misura = ora => { const d = ora - prima; prima = ora; if (fermo || d > 400) return; if (++conta > 0) somma += d; if (conta < 45) return; if (somma/conta > 26 && livello < LIVELLI.length - 1) livello++; conta = -10; somma = 0; };
