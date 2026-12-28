@@ -1,19 +1,15 @@
 import 'package:flutter/material.dart';
 
 /// Animazioni WebP degli esercizi, al posto dei due fotogrammi alternati.
-/// Si fanno solo con la ricetta unica (agents/animazione.mjs e
-/// docs/animazioni/richieste.json): il suo comando "integra" copia il .webp in
-/// assets/exercises/animated/ e aggiunge qui la riga "id dell'esercizio: nome
-/// del file" (guida in docs/animazioni/README.md). Solo quelle fatte con gli
-/// avatar del progetto e con licenza CC0; da dove viene ognuna è scritto in
-/// docs/animazioni/FONTI.md.
+/// Il .webp va in assets/exercises/animated/ e qui la riga "id dell'esercizio:
+/// nome del file". Solo quelle con licenza CC0; da dove viene ognuna è scritto
+/// in docs/animazioni/FONTI.md. Quelle del kit 3D stanno in [avatarEsercizi].
 const animazioniEsercizi = <String, String>{
   // Per ora vuota: tutte le animazioni vengono dal kit dell'avatar 3D.
 };
 
 /// Esercizi della mappa che hanno un'immagine ferma invece di un video: gli
-/// allungamenti in cui si resta fermi ("tipo": "posizione" in richieste.json).
-/// Anche questo elenco lo aggiorna "integra".
+/// allungamenti in cui si resta fermi.
 const posizioniFerme = <String>{};
 
 /// L'animazione di un esercizio fatta con il kit dell'avatar 3D (guida in
