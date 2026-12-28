@@ -10,6 +10,7 @@ import 'animazioni_esercizi.dart';
 import 'l10n/lingua.dart';
 import 'pulse.dart';
 import 'storage.dart';
+import 'video_avatar.dart';
 
 /// La pagina del visore 3D, uguale per tutti gli esercizi (copiata dal kit in
 /// strumenti/avatar/3d: non modificarla qui).
@@ -219,6 +220,16 @@ class _AnimazioneAvatarState extends State<AnimazioneAvatar> {
     _segnaSuggerimento();
   }
 
+  Widget _webp(ColorScheme scheme) => Image.asset(
+    widget.avatar.webp,
+    fit: BoxFit.contain,
+    gaplessPlayback: true,
+    filterQuality: FilterQuality.medium,
+    errorBuilder: (c, e, s) => Center(
+      child: Icon(Icons.broken_image_rounded, color: scheme.onSurfaceVariant),
+    ),
+  );
+
   @override
   Widget build(BuildContext context) {
     final scheme = Theme.of(context).colorScheme;
@@ -260,18 +271,13 @@ class _AnimazioneAvatarState extends State<AnimazioneAvatar> {
                   duration: durataMovimento(context),
                   child: TickerMode(
                     enabled: !_pronto,
-                    child: Image.asset(
-                      widget.avatar.webp,
-                      fit: BoxFit.contain,
-                      gaplessPlayback: true,
-                      filterQuality: FilterQuality.medium,
-                      errorBuilder: (c, e, s) => Center(
-                        child: Icon(
-                          Icons.broken_image_rounded,
-                          color: scheme.onSurfaceVariant,
-                        ),
-                      ),
-                    ),
+                    child: videoInProva.contains(widget.avatar.nome)
+                        ? VideoAvatar(
+                            widget.avatar,
+                            key: ValueKey(widget.avatar.nome),
+                            webp: _webp(scheme),
+                          )
+                        : _webp(scheme),
                   ),
                 ),
               ),

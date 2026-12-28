@@ -55,6 +55,7 @@ dependencies:
   workmanager: ^0.10.10
   # Solo per la vista 3D degli esercizi: apre una pagina dentro l'app.
   webview_flutter: ^4.14.1
+  video_player: ^2.14.1
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -66,6 +67,7 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^6.0.0
   webview_flutter_platform_interface: ^2.15.1
+  video_player_platform_interface: ^6.9.0
 
 # For information on the generic Dart part of this file, see the
 # following page: https://dart.dev/tools/pub/pubspec
@@ -87,6 +89,8 @@ flutter:
     # Animazioni del kit dell'avatar (strumenti/avatar) e la loro vista 3D,
     # tutta dentro l'app (lib/animazione_avatar.dart).
     - assets/avatar/
+    # Prova: cinque esercizi anche in MP4 (lib/video_avatar.dart).
+    - assets/avatar/video/
     - assets/avatar/3d/
     - assets/avatar/3d/dati/
     - assets/avatar/3d/pelle/
