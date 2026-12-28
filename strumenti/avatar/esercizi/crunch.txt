@@ -1,4 +1,5 @@
 # crunch: si staccano solo le spalle
+# gli addominali si accorciano: le costole vanno verso il bacino, che si arrotola appena; le dita sfiorano la testa
 # stessi muscoli della scheda (Crunches)
 muscoli addominali obliqui
 durata 2.8
@@ -7,41 +8,146 @@ camera_altezza 14
 zoom 1.35
 camera_centro 0 0.3 0.0
 ginocchia 0.05 1 0.25
-gomiti 1 0.25 -0.35
 piedi_yaw 4
 piedi 0.13 0.09 0.42
-mani_tronco 0.125 0.20 0.0
-tempo 0
-bacino 0 0.12 0
-bacino_pitch -90
-schiena 2
-testa 8
-respiro 1
-tempo 0.55
-bacino 0 0.12 0
-bacino_pitch -91
-schiena 22
-testa 10
-respiro 0.4
-tempo 0.95
-bacino 0 0.121 0
-bacino_pitch -92
-schiena 38
-testa 12
-respiro 0
-tempo 1.25
-schiena 39
-testa 12
-bacino 0 0.121 0
-tempo 1.9
-bacino 0 0.12 0
-bacino_pitch -91
-schiena 20
-testa 10
-respiro 0.5
-tempo 2.5
-bacino_pitch -90
-schiena 2
-testa 8
-respiro 1
-bacino 0 0.12 0
+elastico 0.3
+tempo 0.00
+bacino 0 0.1200 0
+bacino_pitch -90.00
+schiena 2.00
+testa 10.00
+respiro 1.00
+mani_tronco_dx 0.1531 0.2216 -0.0218
+gomiti_dx 0.9703 0.3652 -0.0873
+mani_tronco_sx -0.1531 0.2216 -0.0218
+gomiti_sx -0.9703 0.3652 -0.0873
+tempo 0.20
+bacino 0 0.1201 0
+bacino_pitch -90.21
+schiena 4.01
+testa 10.13
+respiro 0.96
+mani_tronco_dx 0.1529 0.2218 -0.0210
+gomiti_dx 0.9677 0.3779 -0.0751
+mani_tronco_sx -0.1529 0.2218 -0.0210
+gomiti_sx -0.9677 0.3779 -0.0751
+tempo 0.40
+bacino 0 0.1207 0
+bacino_pitch -91.23
+schiena 13.58
+testa 10.74
+respiro 0.75
+mani_tronco_dx 0.1519 0.2230 -0.0173
+gomiti_dx 0.9540 0.4315 -0.0079
+mani_tronco_sx -0.1519 0.2230 -0.0173
+gomiti_sx -0.9540 0.4315 -0.0079
+tempo 0.60
+bacino 0 0.1217 0
+bacino_pitch -92.83
+schiena 28.64
+testa 11.70
+respiro 0.43
+mani_tronco_dx 0.1498 0.2239 -0.0124
+gomiti_dx 0.9276 0.4879 0.1248
+mani_tronco_sx -0.1498 0.2239 -0.0124
+gomiti_sx -0.9276 0.4879 0.1248
+tempo 0.80
+bacino 0 0.1226 0
+bacino_pitch -94.28
+schiena 42.20
+testa 12.57
+respiro 0.14
+mani_tronco_dx 0.1474 0.2237 -0.0089
+gomiti_dx 0.8990 0.5016 0.2640
+mani_tronco_sx -0.1474 0.2237 -0.0089
+gomiti_sx -0.8990 0.5016 0.2640
+tempo 1.00
+bacino 0 0.1230 0
+bacino_pitch -94.95
+schiena 48.51
+testa 12.97
+respiro 0.01
+mani_tronco_dx 0.1463 0.2236 -0.0073
+gomiti_dx 0.8841 0.4944 0.3322
+mani_tronco_sx -0.1463 0.2236 -0.0073
+gomiti_sx -0.8841 0.4944 0.3322
+tempo 1.20
+bacino 0 0.1230 0
+bacino_pitch -95.00
+schiena 49.00
+testa 13.00
+respiro 0.00
+mani_tronco_dx 0.1462 0.2236 -0.0072
+gomiti_dx 0.8829 0.4935 0.3375
+mani_tronco_sx -0.1462 0.2236 -0.0072
+gomiti_sx -0.8829 0.4935 0.3375
+tempo 1.40
+bacino 0 0.1230 0
+bacino_pitch -94.98
+schiena 48.83
+testa 12.99
+respiro 0.00
+mani_tronco_dx 0.1462 0.2236 -0.0072
+gomiti_dx 0.8834 0.4938 0.3357
+mani_tronco_sx -0.1462 0.2236 -0.0072
+gomiti_sx -0.8834 0.4938 0.3357
+tempo 1.60
+bacino 0 0.1228 0
+bacino_pitch -94.62
+schiena 45.41
+testa 12.77
+respiro 0.08
+mani_tronco_dx 0.1468 0.2237 -0.0081
+gomiti_dx 0.8916 0.4991 0.2986
+mani_tronco_sx -0.1468 0.2237 -0.0081
+gomiti_sx -0.8916 0.4991 0.2986
+tempo 1.80
+bacino 0 0.1222 0
+bacino_pitch -93.66
+schiena 36.42
+testa 12.20
+respiro 0.27
+mani_tronco_dx 0.1484 0.2238 -0.0104
+gomiti_dx 0.9117 0.5005 0.2031
+mani_tronco_sx -0.1484 0.2238 -0.0104
+gomiti_sx -0.9117 0.5005 0.2031
+tempo 2.00
+bacino 0 0.1214 0
+bacino_pitch -92.33
+schiena 23.87
+testa 11.40
+respiro 0.53
+mani_tronco_dx 0.1507 0.2240 -0.0136
+gomiti_dx 0.9366 0.4743 0.0797
+mani_tronco_sx -0.1507 0.2240 -0.0136
+gomiti_sx -0.9366 0.4743 0.0797
+tempo 2.20
+bacino 0 0.1206 0
+bacino_pitch -91.05
+schiena 11.86
+testa 10.63
+respiro 0.79
+mani_tronco_dx 0.1521 0.2228 -0.0180
+gomiti_dx 0.9566 0.4228 -0.0210
+mani_tronco_sx -0.1521 0.2228 -0.0180
+gomiti_sx -0.9566 0.4228 -0.0210
+tempo 2.40
+bacino 0 0.1201 0
+bacino_pitch -90.24
+schiena 4.22
+testa 10.14
+respiro 0.95
+mani_tronco_dx 0.1529 0.2219 -0.0209
+gomiti_dx 0.9674 0.3791 -0.0739
+mani_tronco_sx -0.1529 0.2219 -0.0209
+gomiti_sx -0.9674 0.3791 -0.0739
+tempo 2.60
+bacino 0 0.1200 0
+bacino_pitch -90.00
+schiena 2.02
+testa 10.00
+respiro 1.00
+mani_tronco_dx 0.1531 0.2216 -0.0218
+gomiti_dx 0.9703 0.3653 -0.0872
+mani_tronco_sx -0.1531 0.2216 -0.0218
+gomiti_sx -0.9703 0.3653 -0.0872
