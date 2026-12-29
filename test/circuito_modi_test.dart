@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -569,10 +570,19 @@ void main() {
       );
       expect(find.textContaining('4 giri'), findsOneWidget);
       await t.runAsync(() async {
-        await t.tap(find.byType(FilledButton));
-        for (var k = 0; k < 40 && state.circuitiPiano.isEmpty; k++) {
-          await Future<void>.delayed(const Duration(milliseconds: 25));
+        // Avvisa dopo aver scritto il calendario: finire prima lascerebbe un
+        // salvataggio a metà.
+        final salvato = Completer<void>();
+        void fatto() {
+          if (state.circuitiPiano.isNotEmpty && !salvato.isCompleted) {
+            salvato.complete();
+          }
         }
+
+        state.addListener(fatto);
+        await t.tap(find.byType(FilledButton));
+        await salvato.future.timeout(const Duration(seconds: 20));
+        state.removeListener(fatto);
       });
       await t.pump(const Duration(seconds: 1));
       expect(state.circuitiPrevistiIl(domani).single.nome, 'HIIT');

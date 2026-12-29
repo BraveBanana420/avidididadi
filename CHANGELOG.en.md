@@ -11,7 +11,7 @@ English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points,
 - Exercises: many animations redone, with more natural movements and support points.
 - Circuits: easier to create, with warm-up and cool-down already prepared.
 - Strength workout: split into warm-up, exercises or circuit, and cool-down.
-- Workout: 10 seconds to get ready before a timed exercise, if there is no rest already.
+- Workout: 5 seconds to get ready before a timed exercise, if there is no rest already.
 - Workout: with your heart rate connected, time is shown as a bar and the animation stays large.
 - End of workout: you go back to Today, so it doesn't restart by mistake.
 - Today: a circuit now looks like a strength session.
