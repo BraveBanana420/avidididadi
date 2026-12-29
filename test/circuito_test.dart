@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -10,8 +11,10 @@ import 'package:allenamenti_app/esercizi.dart';
 import 'package:allenamenti_app/l10n/lingua.dart';
 import 'package:allenamenti_app/models.dart';
 import 'package:allenamenti_app/scheda.dart';
+import 'package:allenamenti_app/screens/catalogo_screen.dart';
 import 'package:allenamenti_app/screens/circuito_screen.dart';
 import 'package:allenamenti_app/screens/schede_screen.dart';
+import 'package:allenamenti_app/screens/sezioni_seduta.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -223,6 +226,20 @@ void main() {
     final fine = b.indexWhere((x) => x.passo == 5);
     expect(b[fine - 1].secondi, 60);
     expect(statoPassi(b, -1), hasLength(9));
+    expect(sezioniDi(p), [
+      (tipo: TipoSezione.riscaldamento, primo: 0, quanti: 3),
+      (tipo: TipoSezione.circuito, primo: 3, quanti: 2),
+      (tipo: TipoSezione.defaticamento, primo: 5, quanti: 4),
+    ]);
+    // Un pezzo solo, o parti mescolate: niente sezioni.
+    expect(sezioniDi(passiCircuito('Gambe', esercizi)), isEmpty);
+    expect(
+      sezioniDi([
+        for (final (i, x) in [p[0], p[5], p[3]].indexed)
+          x.conId('x', ordine: i),
+      ]),
+      isEmpty,
+    );
     expect(passiCircuito('Gambe', esercizi), hasLength(2));
   });
 
@@ -335,8 +352,14 @@ void main() {
     await t.pumpAndSettle();
 
     await t.runAsync(() async {
+      // Avvisa quando ha finito di scrivere: rileggere prima rovinerebbe il
+      // salvataggio a metà.
+      final salvato = Completer<void>();
+      void fatto() => salvato.isCompleted ? null : salvato.complete();
+      state.addListener(fatto);
       await t.tap(find.text('Salva'));
-      await Future<void>.delayed(const Duration(milliseconds: 200));
+      await salvato.future.timeout(const Duration(seconds: 20));
+      state.removeListener(fatto);
     });
     await t.pumpAndSettle();
     await t.runAsync(() async {
@@ -347,6 +370,52 @@ void main() {
         [(4, '40'), (4, '12 per lato')],
       );
     });
+  });
+
+  testWidgets('sessione: tre sezioni con le figure, che si chiudono', (
+    t,
+  ) async {
+    t.view.physicalSize = const Size(1080, 6000);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    await t.pumpWidget(
+      MaterialApp(
+        home: SessioneCircuitoScreen(
+          state: AppState()..esercizi = _catalogo,
+          circuito: Circuito(
+            id: 'c1',
+            nome: 'Gambe',
+            esercizi: comeCircuito(
+              const [
+                EsercizioScheda(
+                  esercizio: 'Bodyweight_Squat',
+                  nome: 'Squat a corpo libero',
+                  ripetizioni: '40',
+                ),
+                EsercizioScheda(nome: 'Mio esercizio', ripetizioni: '30 s'),
+              ],
+              numero: 1,
+              giri: 3,
+              recuperoS: 15,
+              recuperoGiriS: 60,
+            ),
+          ),
+        ),
+      ),
+    );
+    expect(find.text('Riscaldamento'), findsOneWidget);
+    expect(find.text('Defaticamento'), findsOneWidget);
+    expect(find.text('40×'), findsOneWidget);
+    expect(find.text('30 s'), findsOneWidget);
+    expect(find.byType(FiguraEsercizio), findsNWidgets(3 + 2 + 4));
+    await t.tap(find.text('Riscaldamento'));
+    await t.pumpAndSettle();
+    expect(find.byType(FiguraEsercizio), findsNWidgets(2 + 4));
+    // Dalla figura si apre l'esercizio con l'animazione.
+    await t.tap(find.byType(FiguraEsercizio).first);
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    expect(find.byType(EsercizioScreen), findsOneWidget);
   });
 
   testWidgets('in una scheda il circuito è una riga sola e si sposta intero', (

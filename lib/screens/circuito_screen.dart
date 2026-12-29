@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import '../app_state.dart';
 import '../avviso.dart';
 import '../circuito.dart';
+import '../esecuzione.dart';
 import '../esercizi.dart';
 import '../models.dart';
 import '../l10n/lingua.dart';
@@ -15,6 +16,7 @@ import '../widgets.dart';
 import 'schede_screen.dart';
 import 'altre_pagine.dart';
 import 'esecuzione_screen.dart';
+import 'sezioni_seduta.dart';
 
 /// "4 giri · 5 esercizi · circa 12 min": un circuito in una riga. Con [state]
 /// si fa da solo, e la durata conta anche riscaldamento e defaticamento.
@@ -127,7 +129,7 @@ class CircuitiScreen extends StatelessWidget {
                   titolo: c.nome,
                   sottotitolo: descriviCircuito(c.esercizi, state: state),
                   linea: false,
-                  onTap: () => _apri(context, c),
+                  onTap: () => _guarda(context, state, c),
                   fine: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -187,6 +189,106 @@ void avviaCircuito(BuildContext context, AppState state, Circuito c) =>
       passi: _interi(state, c.nome, c.id, c.esercizi),
     );
 
+void _guarda(BuildContext context, AppState state, Circuito c) =>
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SessioneCircuitoScreen(state: state, circuito: c),
+      ),
+    );
+
+/// Il circuito com'è da fare: riscaldamento, giri e defaticamento, ognuno con
+/// le figure dei suoi esercizi. Da qui si parte o si cambia.
+class SessioneCircuitoScreen extends StatelessWidget {
+  final AppState state;
+  final Circuito circuito;
+  const SessioneCircuitoScreen({
+    super.key,
+    required this.state,
+    required this.circuito,
+  });
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: state,
+    builder: (context, _) {
+      // Dopo "Modifica" vale quello appena salvato.
+      final c =
+          state.circuiti.where((x) => x.id == circuito.id).firstOrNull ??
+          circuito;
+      final primo = c.esercizi.first;
+      final passi = _interi(state, c.nome, c.id, c.esercizi);
+      final aGiri = primo.modoCircuito == ModoCircuito.giri;
+      return Scaffold(
+        appBar: AppBar(title: Text(c.nome)),
+        bottomNavigationBar: Padding(
+          padding: EdgeInsets.fromLTRB(
+            20,
+            12,
+            20,
+            16 + MediaQuery.paddingOf(context).bottom,
+          ),
+          child: Row(
+            spacing: 12,
+            children: [
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(minimumSize: const Size(0, 60)),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        EditorCircuitoScreen(state: state, circuito: c),
+                  ),
+                ),
+                icon: const Icon(Icons.edit_rounded),
+                label: Text(l10n.modifica),
+              ),
+              Expanded(
+                child: PulsantePrincipale(
+                  icona: Icons.play_arrow_rounded,
+                  testo: l10n.inizia2,
+                  onPressed: () => avviaCircuito(context, state, c),
+                ),
+              ),
+            ],
+          ),
+        ),
+        body: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+          children: [
+            Text(
+              l10n.crcInTutto((durataStimata(passi).inSeconds / 60).ceil()),
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            SezioneContorno(
+              state: state,
+              passi: passi,
+              tipo: TipoSezione.riscaldamento,
+            ),
+            SezioneSeduta(
+              titolo: l10n.circuito,
+              sottotitolo: [
+                descriviCircuito(c.esercizi),
+                if (aGiri && primo.recuperoS > 0)
+                  l10n.recuperoS(primo.recuperoS),
+                if (aGiri && primo.recuperoGiriS > 0)
+                  l10n.crcRecuperoGiri(primo.recuperoGiriS),
+              ].join(' · '),
+              child: GrigliaEsercizi(
+                state: state,
+                passi: passiCircuito(c.nome, c.esercizi),
+              ),
+            ),
+            SezioneContorno(
+              state: state,
+              passi: passi,
+              tipo: TipoSezione.defaticamento,
+            ),
+          ],
+        ),
+      );
+    },
+  );
+}
+
 /// Nella scheda del giorno: il circuito in programma.
 class RigaCircuitoPrevisto extends StatelessWidget {
   final AppState state;
@@ -210,12 +312,7 @@ class RigaCircuitoPrevisto extends StatelessWidget {
         if (passato) l10n.nonFatto,
       ].join(' · '),
       linea: false,
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) =>
-              EditorCircuitoScreen(state: state, circuito: circuito),
-        ),
-      ),
+      onTap: () => _guarda(context, state, circuito),
       // Si toglie da "Cambia gli allenamenti", come le altre sessioni.
       fine: passato
           ? null
@@ -500,13 +597,19 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
                 ],
               ),
             ),
-            TitoloSezione(l10n.esercizi),
-            if (!vuoto && !_inElenco) _Contorno(interi, prima: true),
+            if (!vuoto && !_inElenco)
+              SezioneContorno(
+                state: widget.state,
+                passi: interi,
+                tipo: TipoSezione.riscaldamento,
+                aperta: false,
+              ),
+            TitoloSezione(_inElenco ? l10n.esercizi : l10n.circuito),
             if (vuoto)
               Text(l10n.crcVuoto, style: t.bodySmall)
             else
               SuperficiePulse(
-                padding: const EdgeInsets.fromLTRB(16, 4, 4, 4),
+                padding: const EdgeInsets.fromLTRB(8, 4, 4, 4),
                 child: Material(
                   type: MaterialType.transparency,
                   child: Column(
@@ -514,6 +617,13 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
                       for (final (i, e) in _esercizi.indexed)
                         ListTile(
                           contentPadding: EdgeInsets.zero,
+                          leading: SizedBox(
+                            width: 72,
+                            child: FiguraEsercizio(
+                              state: widget.state,
+                              esercizio: _perId[e.esercizio],
+                            ),
+                          ),
                           title: Text(e.nome),
                           subtitle: Text(
                             mostraTesto(e.copyWith(circuito: 1).riassunto),
@@ -550,13 +660,19 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
                   ),
                 ),
               ),
-            if (!vuoto && !_inElenco) _Contorno(interi, prima: false),
             const SizedBox(height: 8),
             OutlinedButton.icon(
               onPressed: _aggiungi,
               icon: const Icon(Icons.add_rounded),
               label: Text(l10n.aggiungiEsercizio2),
             ),
+            if (!vuoto && !_inElenco)
+              SezioneContorno(
+                state: widget.state,
+                passi: interi,
+                tipo: TipoSezione.defaticamento,
+                aperta: false,
+              ),
             if (!vuoto) ...[
               const SizedBox(height: 16),
               Text(
@@ -589,38 +705,6 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
             ],
           ],
         ),
-      ),
-    );
-  }
-}
-
-/// Riscaldamento o defaticamento che l'app mette attorno al circuito.
-class _Contorno extends StatelessWidget {
-  final List<WorkoutStep> passi;
-  final bool prima;
-  const _Contorno(this.passi, {required this.prima});
-
-  @override
-  Widget build(BuildContext context) {
-    final suoi = passi.where(
-      (p) => p.fase == (prima ? 'riscaldamento' : 'mobilità'),
-    );
-    if (suoi.isEmpty) return const SizedBox.shrink();
-    final t = Theme.of(context).textTheme;
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 8),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            prima ? l10n.crcRiscaldamento : l10n.defaticamento,
-            style: t.titleSmall,
-          ),
-          Text(
-            suoi.map((p) => mostra(p.descrizione)).join(', '),
-            style: t.bodySmall,
-          ),
-        ],
       ),
     );
   }

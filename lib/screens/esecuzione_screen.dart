@@ -384,6 +384,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
   int _pagina = 0;
 
   Blocco get b => blocchi[i];
+  late final List<Sezione> _sezioni = sezioniDi(widget.passi);
 
   @override
   void initState() {
@@ -1912,35 +1913,11 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // Un segmento per esercizio: pieni quelli fatti, mezzo quello in corso.
-                          Row(
-                            children: [
-                              for (final (k, stato) in statoPassi(
-                                blocchi,
-                                preparati ? -1 : i,
-                              ).indexed) ...[
-                                if (k > 0) const SizedBox(width: 4),
-                                Expanded(
-                                  child: Container(
-                                    height: 6,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(6),
-                                      color: stato == StatoPasso.fatto
-                                          ? null
-                                          : stato == StatoPasso.iniziato
-                                          ? scheme.primary.withValues(
-                                              alpha: 0.5,
-                                            )
-                                          : scheme.surfaceContainerHigh,
-                                      gradient: stato == StatoPasso.fatto
-                                          ? LinearGradient(
-                                              colors: Pulse.di(context).anello,
-                                            )
-                                          : null,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ],
+                          // Nella forza divisi per sezione, con il nome sopra.
+                          _BarraPassi(
+                            stati: statoPassi(blocchi, preparati ? -1 : i),
+                            sezioni: _sezioni,
+                            corrente: preparati ? -1 : b.passo,
                           ),
                           // Durante la seduta il GPS si nomina solo se non va.
                           if (gps != null && gps!.stato != StatoGps.pronto) ...[
@@ -3570,6 +3547,81 @@ class _AnteprimaEsercizio extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// I passi della seduta in alto: un segmento per passo. Con le [sezioni], una
+/// colonna per ognuna con il suo nome, più forte quella in corso.
+class _BarraPassi extends StatelessWidget {
+  final List<StatoPasso> stati;
+  final List<Sezione> sezioni;
+  final int corrente;
+  const _BarraPassi({
+    required this.stati,
+    required this.sezioni,
+    required this.corrente,
+  });
+
+  Widget _segmenti(BuildContext context, Iterable<StatoPasso> quali) {
+    final scheme = Theme.of(context).colorScheme;
+    return Row(
+      children: [
+        for (final (k, stato) in quali.indexed) ...[
+          if (k > 0) const SizedBox(width: 4),
+          Expanded(
+            child: Container(
+              height: 6,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(6),
+                color: switch (stato) {
+                  StatoPasso.fatto => null,
+                  StatoPasso.iniziato => scheme.primary.withValues(alpha: 0.5),
+                  StatoPasso.daFare => scheme.surfaceContainerHigh,
+                },
+                gradient: stato == StatoPasso.fatto
+                    ? LinearGradient(colors: Pulse.di(context).anello)
+                    : null,
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (sezioni.isEmpty) return _segmenti(context, stati);
+    final t = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    return Row(
+      spacing: 12,
+      children: [
+        for (final s in sezioni)
+          Expanded(
+            child: () {
+              final qui = corrente >= s.primo && corrente < s.primo + s.quanti;
+              return Semantics(
+                selected: qui,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 6,
+                  children: [
+                    TestoUnaRiga(
+                      titoloSezione(s.tipo),
+                      style: t.labelMedium?.copyWith(
+                        fontWeight: qui ? FontWeight.w800 : FontWeight.w500,
+                        color: qui ? scheme.onSurface : scheme.onSurfaceVariant,
+                      ),
+                    ),
+                    _segmenti(context, stati.skip(s.primo).take(s.quanti)),
+                  ],
+                ),
+              );
+            }(),
+          ),
+      ],
     );
   }
 }
