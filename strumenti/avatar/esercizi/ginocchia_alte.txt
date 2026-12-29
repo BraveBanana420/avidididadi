@@ -1,699 +1,813 @@
 # ginocchia alte: corsa sul posto, il ginocchio sale fino all'anca e il braccio opposto va avanti
 muscoli quadricipiti
 muscoli_secondari polpacci addominali glutei
-durata 0.72
+durata 0.84
 tre_d si
 elastico 0
 morbido 0.015
 camera_yaw 52
 camera_altezza 5
-camera_centro 0 0.95 0.05
-zoom 1.0
+camera_centro 0 0.97 0.05
+zoom 0.95
 piedi_yaw 4
 pugno 0.55
 # contatto voluto: piede_dx pavimento
 # contatto voluto: piede_sx pavimento
 tempo 0.000
-bacino 0 1.0305 0
+bacino 0 1.0425 0
 bacino_pitch 4
 schiena 3
 testa -4
-torsione -7.00
-piedi_dx 0.095 0.6432 0.2916
-piedi_pitch_dx 37.46
+torsione -0.00
+piedi_dx 0.095 0.1654 -0.0018
+piedi_pitch_dx 32.00
 ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2890 -0.3167 0.1859
-gomiti_dx 0.1200 -0.5577 -0.8301
+mani_tronco_dx 0.2700 -0.2353 0.3053
+gomiti_dx 0.1200 -0.8424 -0.5389
 palmo_dx -1 0 0.1
-piedi_sx -0.095 0.1580 -0.0100
-piedi_pitch_sx 30.00
+piedi_sx -0.095 0.3969 0.0575
+piedi_pitch_sx 48.37
 ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2510 -0.1024 0.3850
-gomiti_sx -0.1200 -0.9871 -0.1600
+mani_tronco_sx -0.2700 -0.2353 0.3053
+gomiti_sx -0.1200 -0.8424 -0.5389
 palmo_sx 1 0 0.1
 respiro 0.5
 tempo 0.020
-bacino 0 1.0325 0
+bacino 0 1.0216 0
 bacino_pitch 4
 schiena 3
 testa -4
-torsione -6.89
-piedi_dx 0.095 0.6710 0.3142
-piedi_pitch_dx 37.89
+torsione -1.04
+piedi_dx 0.095 0.1614 -0.0084
+piedi_pitch_dx 29.68
 ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2898 -0.3187 0.1805
-gomiti_dx 0.1200 -0.5435 -0.8394
+mani_tronco_dx 0.2670 -0.2175 0.3211
+gomiti_dx 0.1200 -0.8752 -0.4838
 palmo_dx -1 0 0.1
-piedi_sx -0.095 0.1580 -0.0100
-piedi_pitch_sx 30.00
+piedi_sx -0.095 0.4215 0.0867
+piedi_pitch_sx 49.01
 ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2502 -0.0961 0.3870
-gomiti_sx -0.1200 -0.9897 -0.1434
+mani_tronco_sx -0.2730 -0.2518 0.2886
+gomiti_sx -0.1200 -0.8061 -0.5918
 palmo_sx 1 0 0.1
 respiro 0.5
 tempo 0.040
-bacino 0 1.0330 0
+bacino 0 1.0059 0
 bacino_pitch 4
 schiena 3
 testa -4
-torsione -6.58
-piedi_dx 0.095 0.6776 0.3198
-piedi_pitch_dx 37.99
+torsione -2.06
+piedi_dx 0.095 0.1501 -0.0244
+piedi_pitch_dx 23.80
 ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2900 -0.3192 0.1792
-gomiti_dx 0.1200 -0.5402 -0.8415
+mani_tronco_dx 0.2641 -0.1989 0.3354
+gomiti_dx 0.1200 -0.9037 -0.4281
 palmo_dx -1 0 0.1
-piedi_sx -0.095 0.1580 -0.0100
-piedi_pitch_sx 30.00
+piedi_sx -0.095 0.4510 0.1228
+piedi_pitch_sx 49.49
 ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2500 -0.0946 0.3875
-gomiti_sx -0.1200 -0.9902 -0.1395
+mani_tronco_sx -0.2759 -0.2667 0.2713
+gomiti_sx -0.1200 -0.7674 -0.6412
 palmo_sx 1 0 0.1
 respiro 0.5
 tempo 0.060
-bacino 0 1.0319 0
+bacino 0 0.9955 0
 bacino_pitch 4
 schiena 3
 testa -4
-torsione -6.06
-piedi_dx 0.095 0.6623 0.3112
-piedi_pitch_dx 37.76
+torsione -3.04
+piedi_dx 0.095 0.1355 -0.0411
+piedi_pitch_dx 17.12
 ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2896 -0.3181 0.1822
-gomiti_dx 0.1200 -0.5479 -0.8365
+mani_tronco_dx 0.2613 -0.1801 0.3481
+gomiti_dx 0.1200 -0.9277 -0.3733
 palmo_dx -1 0 0.1
-piedi_sx -0.095 0.1580 -0.0100
-piedi_pitch_sx 30.00
+piedi_sx -0.095 0.4842 0.1642
+piedi_pitch_sx 49.82
 ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2504 -0.0980 0.3864
-gomiti_sx -0.1200 -0.9889 -0.1485
+mani_tronco_sx -0.2787 -0.2796 0.2542
+gomiti_sx -0.1200 -0.7276 -0.6860
 palmo_sx 1 0 0.1
 respiro 0.5
 tempo 0.080
-bacino 0 1.0294 0
+bacino 0 0.9902 0
 bacino_pitch 4
 schiena 3
 testa -4
-torsione -5.36
-piedi_dx 0.095 0.6266 0.2909
-piedi_pitch_dx 37.21
+torsione -3.94
+piedi_dx 0.095 0.1249 -0.0510
+piedi_pitch_dx 12.76
 ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2885 -0.3153 0.1891
-gomiti_dx 0.1200 -0.5662 -0.8243
+mani_tronco_dx 0.2587 -0.1617 0.3589
+gomiti_dx 0.1200 -0.9470 -0.3212
 palmo_dx -1 0 0.1
-piedi_sx -0.095 0.1580 -0.0100
-piedi_pitch_sx 30.00
+piedi_sx -0.095 0.5200 0.2080
+piedi_pitch_sx 49.98
 ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2515 -0.1062 0.3836
-gomiti_sx -0.1200 -0.9854 -0.1701
+mani_tronco_sx -0.2813 -0.2906 0.2377
+gomiti_sx -0.1200 -0.6882 -0.7255
 palmo_sx 1 0 0.1
 respiro 0.5
 tempo 0.100
-bacino 0 1.0257 0
+bacino 0 0.9902 0
 bacino_pitch 4
 schiena 3
 testa -4
-torsione -4.50
-piedi_dx 0.095 0.5733 0.2600
-piedi_pitch_dx 36.39
+torsione -4.76
+piedi_dx 0.095 0.1249 -0.0510
+piedi_pitch_dx 12.76
 ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2870 -0.3107 0.1999
-gomiti_dx 0.1200 -0.5941 -0.8044
+mani_tronco_dx 0.2564 -0.1445 0.3677
+gomiti_dx 0.1200 -0.9619 -0.2733
 palmo_dx -1 0 0.1
-piedi_sx -0.095 0.1580 -0.0100
-piedi_pitch_sx 30.00
+piedi_sx -0.095 0.5570 0.2510
+piedi_pitch_sx 49.98
 ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2530 -0.1187 0.3790
-gomiti_sx -0.1200 -0.9791 -0.2034
+mani_tronco_sx -0.2836 -0.2995 0.2224
+gomiti_sx -0.1200 -0.6508 -0.7593
 palmo_sx 1 0 0.1
 respiro 0.5
 tempo 0.120
-bacino 0 1.0214 0
+bacino 0 0.9955 0
 bacino_pitch 4
 schiena 3
 testa -4
-torsione -3.50
-piedi_dx 0.095 0.5069 0.2203
-piedi_pitch_dx 35.37
+torsione -5.47
+piedi_dx 0.095 0.1355 -0.0411
+piedi_pitch_dx 17.12
 ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2849 -0.3039 0.2140
-gomiti_dx 0.1200 -0.6299 -0.7767
+mani_tronco_dx 0.2544 -0.1290 0.3748
+gomiti_dx 0.1200 -0.9729 -0.2312
 palmo_dx -1 0 0.1
-piedi_sx -0.095 0.1580 -0.0100
-piedi_pitch_sx 30.00
+piedi_sx -0.095 0.5942 0.2900
+piedi_pitch_sx 49.82
 ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2551 -0.1350 0.3722
-gomiti_sx -0.1200 -0.9689 -0.2473
+mani_tronco_sx -0.2856 -0.3065 0.2089
+gomiti_sx -0.1200 -0.6168 -0.7871
 palmo_sx 1 0 0.1
 respiro 0.5
 tempo 0.140
-bacino 0 1.0169 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione -2.39
-piedi_dx 0.095 0.4331 0.1746
-piedi_pitch_dx 34.23
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2823 -0.2947 0.2309
-gomiti_dx 0.1200 -0.6717 -0.7409
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.1580 -0.0100
-piedi_pitch_sx 30.00
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2577 -0.1541 0.3629
-gomiti_sx -0.1200 -0.9540 -0.2999
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.160
-bacino 0 1.0127 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione -1.22
-piedi_dx 0.095 0.3580 0.1264
-piedi_pitch_dx 33.08
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2794 -0.2827 0.2497
-gomiti_dx 0.1200 -0.7170 -0.6971
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.1580 -0.0100
-piedi_pitch_sx 30.00
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2606 -0.1751 0.3511
-gomiti_sx -0.1200 -0.9333 -0.3591
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.180
-bacino 0 1.0095 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione 0.00
-piedi_dx 0.095 0.2880 0.0800
-piedi_pitch_dx 32.00
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2762 -0.2681 0.2696
-gomiti_dx 0.1200 -0.7635 -0.6459
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.1580 -0.0100
-piedi_pitch_sx 30.00
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2638 -0.1970 0.3368
-gomiti_sx -0.1200 -0.9063 -0.4225
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.200
-bacino 0 1.0075 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione 1.22
-piedi_dx 0.095 0.2289 0.0397
-piedi_pitch_dx 31.09
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2728 -0.2508 0.2897
-gomiti_dx 0.1200 -0.8086 -0.5883
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.1689 -0.0051
-piedi_pitch_sx 30.17
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2672 -0.2187 0.3200
-gomiti_sx -0.1200 -0.8731 -0.4875
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.220
-bacino 0 1.0070 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione 2.39
-piedi_dx 0.095 0.1857 0.0096
-piedi_pitch_dx 30.43
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2693 -0.2312 0.3091
-gomiti_dx 0.1200 -0.8504 -0.5262
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.2008 0.0096
-piedi_pitch_sx 30.66
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2707 -0.2393 0.3015
-gomiti_sx -0.1200 -0.8342 -0.5515
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.240
-bacino 0 1.0081 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione 3.50
-piedi_dx 0.095 0.1619 -0.0072
-piedi_pitch_dx 30.06
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2658 -0.2101 0.3270
-gomiti_dx 0.1200 -0.8871 -0.4615
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.2509 0.0343
-piedi_pitch_sx 31.43
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2742 -0.2580 0.2817
-gomiti_sx -0.1200 -0.7909 -0.6120
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.260
-bacino 0 1.0106 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione 4.50
-piedi_dx 0.095 0.1580 -0.0100
-piedi_pitch_dx 30.00
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2625 -0.1882 0.3428
-gomiti_dx 0.1200 -0.9179 -0.3968
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.3150 0.0686
-piedi_pitch_sx 32.42
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2775 -0.2743 0.2616
-gomiti_sx -0.1200 -0.7449 -0.6672
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.280
-bacino 0 1.0143 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione 5.36
-piedi_dx 0.095 0.1580 -0.0100
-piedi_pitch_dx 30.00
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2594 -0.1665 0.3562
-gomiti_dx 0.1200 -0.9423 -0.3348
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.3878 0.1112
-piedi_pitch_sx 33.54
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2806 -0.2878 0.2420
-gomiti_sx -0.1200 -0.6986 -0.7155
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.300
-bacino 0 1.0186 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione 6.06
-piedi_dx 0.095 0.1580 -0.0100
-piedi_pitch_dx 30.00
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2566 -0.1462 0.3669
-gomiti_dx 0.1200 -0.9606 -0.2779
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.4631 0.1594
-piedi_pitch_sx 34.69
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2834 -0.2987 0.2239
-gomiti_sx -0.1200 -0.6544 -0.7562
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.320
-bacino 0 1.0231 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione 6.58
-piedi_dx 0.095 0.1580 -0.0100
-piedi_pitch_dx 30.00
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2542 -0.1281 0.3752
-gomiti_dx 0.1200 -0.9735 -0.2286
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.5347 0.2091
-piedi_pitch_sx 35.80
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2858 -0.3069 0.2080
-gomiti_sx -0.1200 -0.6147 -0.7887
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.340
-bacino 0 1.0273 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione 6.89
-piedi_dx 0.095 0.1580 -0.0100
-piedi_pitch_dx 30.00
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2523 -0.1132 0.3811
-gomiti_dx 0.1200 -0.9820 -0.1888
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.5964 0.2550
-piedi_pitch_sx 36.74
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2877 -0.3128 0.1952
-gomiti_sx -0.1200 -0.5819 -0.8133
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.360
-bacino 0 1.0305 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione 7.00
-piedi_dx 0.095 0.1580 -0.0100
-piedi_pitch_dx 30.00
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2510 -0.1024 0.3850
-gomiti_dx 0.1200 -0.9871 -0.1600
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.6432 0.2916
-piedi_pitch_sx 37.46
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2890 -0.3167 0.1859
-gomiti_sx -0.1200 -0.5577 -0.8301
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.380
-bacino 0 1.0325 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione 6.89
-piedi_dx 0.095 0.1580 -0.0100
-piedi_pitch_dx 30.00
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2502 -0.0961 0.3870
-gomiti_dx 0.1200 -0.9897 -0.1434
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.6710 0.3142
-piedi_pitch_sx 37.89
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2898 -0.3187 0.1805
-gomiti_sx -0.1200 -0.5435 -0.8394
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.400
-bacino 0 1.0330 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione 6.58
-piedi_dx 0.095 0.1580 -0.0100
-piedi_pitch_dx 30.00
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2500 -0.0946 0.3875
-gomiti_dx 0.1200 -0.9902 -0.1395
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.6776 0.3198
-piedi_pitch_sx 37.99
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2900 -0.3192 0.1792
-gomiti_sx -0.1200 -0.5402 -0.8415
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.420
-bacino 0 1.0319 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione 6.06
-piedi_dx 0.095 0.1580 -0.0100
-piedi_pitch_dx 30.00
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2504 -0.0980 0.3864
-gomiti_dx 0.1200 -0.9889 -0.1485
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.6623 0.3112
-piedi_pitch_sx 37.76
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2896 -0.3181 0.1822
-gomiti_sx -0.1200 -0.5479 -0.8365
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.440
-bacino 0 1.0294 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione 5.36
-piedi_dx 0.095 0.1580 -0.0100
-piedi_pitch_dx 30.00
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2515 -0.1062 0.3836
-gomiti_dx 0.1200 -0.9854 -0.1701
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.6266 0.2909
-piedi_pitch_sx 37.21
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2885 -0.3153 0.1891
-gomiti_sx -0.1200 -0.5662 -0.8243
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.460
-bacino 0 1.0257 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione 4.50
-piedi_dx 0.095 0.1580 -0.0100
-piedi_pitch_dx 30.00
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2530 -0.1187 0.3790
-gomiti_dx 0.1200 -0.9791 -0.2034
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.5733 0.2600
-piedi_pitch_sx 36.39
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2870 -0.3107 0.1999
-gomiti_sx -0.1200 -0.5941 -0.8044
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.480
-bacino 0 1.0214 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione 3.50
-piedi_dx 0.095 0.1580 -0.0100
-piedi_pitch_dx 30.00
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2551 -0.1350 0.3722
-gomiti_dx 0.1200 -0.9689 -0.2473
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.5069 0.2203
-piedi_pitch_sx 35.37
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2849 -0.3039 0.2140
-gomiti_sx -0.1200 -0.6299 -0.7767
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.500
-bacino 0 1.0169 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione 2.39
-piedi_dx 0.095 0.1580 -0.0100
-piedi_pitch_dx 30.00
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2577 -0.1541 0.3629
-gomiti_dx 0.1200 -0.9540 -0.2999
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.4331 0.1746
-piedi_pitch_sx 34.23
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2823 -0.2947 0.2309
-gomiti_sx -0.1200 -0.6717 -0.7409
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.520
-bacino 0 1.0127 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione 1.22
-piedi_dx 0.095 0.1580 -0.0100
-piedi_pitch_dx 30.00
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2606 -0.1751 0.3511
-gomiti_dx 0.1200 -0.9333 -0.3591
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.3580 0.1264
-piedi_pitch_sx 33.08
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2794 -0.2827 0.2497
-gomiti_sx -0.1200 -0.7170 -0.6971
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.540
-bacino 0 1.0095 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione 0.00
-piedi_dx 0.095 0.1580 -0.0100
-piedi_pitch_dx 30.00
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2638 -0.1970 0.3368
-gomiti_dx 0.1200 -0.9063 -0.4225
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.2880 0.0800
-piedi_pitch_sx 32.00
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2762 -0.2681 0.2696
-gomiti_sx -0.1200 -0.7635 -0.6459
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.560
-bacino 0 1.0075 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione -1.22
-piedi_dx 0.095 0.1689 -0.0051
-piedi_pitch_dx 30.17
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2672 -0.2187 0.3200
-gomiti_dx 0.1200 -0.8731 -0.4875
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.2289 0.0397
-piedi_pitch_sx 31.09
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2728 -0.2508 0.2897
-gomiti_sx -0.1200 -0.8086 -0.5883
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.580
-bacino 0 1.0070 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione -2.39
-piedi_dx 0.095 0.2008 0.0096
-piedi_pitch_dx 30.66
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2707 -0.2393 0.3015
-gomiti_dx 0.1200 -0.8342 -0.5515
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.1857 0.0096
-piedi_pitch_sx 30.43
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2693 -0.2312 0.3091
-gomiti_sx -0.1200 -0.8504 -0.5262
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.600
-bacino 0 1.0081 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione -3.50
-piedi_dx 0.095 0.2509 0.0343
-piedi_pitch_dx 31.43
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2742 -0.2580 0.2817
-gomiti_dx 0.1200 -0.7909 -0.6120
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.1619 -0.0072
-piedi_pitch_sx 30.06
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2658 -0.2101 0.3270
-gomiti_sx -0.1200 -0.8871 -0.4615
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.620
-bacino 0 1.0106 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione -4.50
-piedi_dx 0.095 0.3150 0.0686
-piedi_pitch_dx 32.42
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2775 -0.2743 0.2616
-gomiti_dx 0.1200 -0.7449 -0.6672
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.1580 -0.0100
-piedi_pitch_sx 30.00
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2625 -0.1882 0.3428
-gomiti_sx -0.1200 -0.9179 -0.3968
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.640
-bacino 0 1.0143 0
-bacino_pitch 4
-schiena 3
-testa -4
-torsione -5.36
-piedi_dx 0.095 0.3878 0.1112
-piedi_pitch_dx 33.54
-ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2806 -0.2878 0.2420
-gomiti_dx 0.1200 -0.6986 -0.7155
-palmo_dx -1 0 0.1
-piedi_sx -0.095 0.1580 -0.0100
-piedi_pitch_sx 30.00
-ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2594 -0.1665 0.3562
-gomiti_sx -0.1200 -0.9423 -0.3348
-palmo_sx 1 0 0.1
-respiro 0.5
-tempo 0.660
-bacino 0 1.0186 0
+bacino 0 1.0059 0
 bacino_pitch 4
 schiena 3
 testa -4
 torsione -6.06
-piedi_dx 0.095 0.4631 0.1594
-piedi_pitch_dx 34.69
+piedi_dx 0.095 0.1501 -0.0244
+piedi_pitch_dx 23.80
 ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2834 -0.2987 0.2239
-gomiti_dx 0.1200 -0.6544 -0.7562
+mani_tronco_dx 0.2527 -0.1159 0.3801
+gomiti_dx 0.1200 -0.9806 -0.1959
 palmo_dx -1 0 0.1
-piedi_sx -0.095 0.1580 -0.0100
-piedi_pitch_sx 30.00
+piedi_sx -0.095 0.6303 0.3221
+piedi_pitch_sx 49.49
 ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2566 -0.1462 0.3669
-gomiti_sx -0.1200 -0.9606 -0.2779
+mani_tronco_sx -0.2873 -0.3118 0.1975
+gomiti_sx -0.1200 -0.5878 -0.8090
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.160
+bacino 0 1.0216 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione -6.52
+piedi_dx 0.095 0.1614 -0.0084
+piedi_pitch_dx 29.68
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2514 -0.1056 0.3838
+gomiti_dx 0.1200 -0.9857 -0.1685
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.6640 0.3450
+piedi_pitch_sx 49.01
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2886 -0.3155 0.1886
+gomiti_sx -0.1200 -0.5649 -0.8252
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.180
+bacino 0 1.0425 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione -6.82
+piedi_dx 0.095 0.1654 -0.0018
+piedi_pitch_dx 32.00
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2505 -0.0986 0.3862
+gomiti_dx 0.1200 -0.9887 -0.1499
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.6943 0.3569
+piedi_pitch_sx 48.37
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2895 -0.3179 0.1826
+gomiti_sx -0.1200 -0.5491 -0.8358
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.200
+bacino 0 1.0641 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione -6.98
+piedi_dx 0.095 0.1869 -0.0018
+piedi_pitch_dx 33.71
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2501 -0.0950 0.3874
+gomiti_dx 0.1200 -0.9901 -0.1404
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.7169 0.3582
+piedi_pitch_sx 47.59
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2899 -0.3191 0.1795
+gomiti_sx -0.1200 -0.5410 -0.8410
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.220
+bacino 0 1.0818 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione -6.98
+piedi_dx 0.095 0.2046 -0.0018
+piedi_pitch_dx 35.41
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2501 -0.0950 0.3874
+gomiti_dx 0.1200 -0.9901 -0.1404
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.7311 0.3558
+piedi_pitch_sx 46.66
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2899 -0.3191 0.1795
+gomiti_sx -0.1200 -0.5410 -0.8410
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.240
+bacino 0 1.0955 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione -6.82
+piedi_dx 0.095 0.2183 -0.0018
+piedi_pitch_dx 37.07
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2505 -0.0986 0.3862
+gomiti_dx 0.1200 -0.9887 -0.1499
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.7190 0.3383
+piedi_pitch_sx 45.60
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2895 -0.3179 0.1826
+gomiti_sx -0.1200 -0.5491 -0.8358
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.260
+bacino 0 1.1053 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione -6.52
+piedi_dx 0.095 0.2281 -0.0018
+piedi_pitch_dx 38.69
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2514 -0.1056 0.3838
+gomiti_dx 0.1200 -0.9857 -0.1685
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.6823 0.3067
+piedi_pitch_sx 44.42
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2886 -0.3155 0.1886
+gomiti_sx -0.1200 -0.5649 -0.8252
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.280
+bacino 0 1.1112 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione -6.06
+piedi_dx 0.095 0.2389 -0.0014
+piedi_pitch_dx 40.25
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2527 -0.1159 0.3801
+gomiti_dx 0.1200 -0.9806 -0.1959
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.6266 0.2649
+piedi_pitch_sx 43.13
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2873 -0.3118 0.1975
+gomiti_sx -0.1200 -0.5878 -0.8090
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.300
+bacino 0 1.1132 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione -5.47
+piedi_dx 0.095 0.2549 -0.0001
+piedi_pitch_dx 41.73
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2544 -0.1290 0.3748
+gomiti_dx 0.1200 -0.9729 -0.2312
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.5574 0.2165
+piedi_pitch_sx 41.73
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2856 -0.3065 0.2089
+gomiti_sx -0.1200 -0.6168 -0.7871
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.320
+bacino 0 1.1112 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione -4.76
+piedi_dx 0.095 0.2752 0.0020
+piedi_pitch_dx 43.13
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2564 -0.1445 0.3677
+gomiti_dx 0.1200 -0.9619 -0.2733
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.4801 0.1654
+piedi_pitch_sx 40.25
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2836 -0.2995 0.2224
+gomiti_sx -0.1200 -0.6508 -0.7593
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.340
+bacino 0 1.1053 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione -3.94
+piedi_dx 0.095 0.2984 0.0055
+piedi_pitch_dx 44.42
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2587 -0.1617 0.3589
+gomiti_dx 0.1200 -0.9470 -0.3212
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.4003 0.1151
+piedi_pitch_sx 38.69
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2813 -0.2906 0.2377
+gomiti_sx -0.1200 -0.6882 -0.7255
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.360
+bacino 0 1.0955 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione -3.04
+piedi_dx 0.095 0.3234 0.0113
+piedi_pitch_dx 45.60
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2613 -0.1801 0.3481
+gomiti_dx 0.1200 -0.9277 -0.3733
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.3234 0.0696
+piedi_pitch_sx 37.07
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2787 -0.2796 0.2542
+gomiti_sx -0.1200 -0.7276 -0.6860
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.380
+bacino 0 1.0818 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione -2.06
+piedi_dx 0.095 0.3489 0.0208
+piedi_pitch_dx 46.66
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2641 -0.1989 0.3354
+gomiti_dx 0.1200 -0.9037 -0.4281
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.2550 0.0324
+piedi_pitch_sx 35.41
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2759 -0.2667 0.2713
+gomiti_sx -0.1200 -0.7674 -0.6412
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.400
+bacino 0 1.0641 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione -1.04
+piedi_dx 0.095 0.3738 0.0357
+piedi_pitch_dx 47.59
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2670 -0.2175 0.3211
+gomiti_dx 0.1200 -0.8752 -0.4838
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.2004 0.0074
+piedi_pitch_sx 33.71
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2730 -0.2518 0.2886
+gomiti_sx -0.1200 -0.8061 -0.5918
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.420
+bacino 0 1.0425 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione 0.00
+piedi_dx 0.095 0.3969 0.0575
+piedi_pitch_dx 48.37
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2700 -0.2353 0.3053
+gomiti_dx 0.1200 -0.8424 -0.5389
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.1654 -0.0018
+piedi_pitch_sx 32.00
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2700 -0.2353 0.3053
+gomiti_sx -0.1200 -0.8424 -0.5389
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.440
+bacino 0 1.0216 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione 1.04
+piedi_dx 0.095 0.4215 0.0867
+piedi_pitch_dx 49.01
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2730 -0.2518 0.2886
+gomiti_dx 0.1200 -0.8061 -0.5918
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.1614 -0.0084
+piedi_pitch_sx 29.68
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2670 -0.2175 0.3211
+gomiti_sx -0.1200 -0.8752 -0.4838
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.460
+bacino 0 1.0059 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione 2.06
+piedi_dx 0.095 0.4510 0.1228
+piedi_pitch_dx 49.49
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2759 -0.2667 0.2713
+gomiti_dx 0.1200 -0.7674 -0.6412
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.1501 -0.0244
+piedi_pitch_sx 23.80
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2641 -0.1989 0.3354
+gomiti_sx -0.1200 -0.9037 -0.4281
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.480
+bacino 0 0.9955 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione 3.04
+piedi_dx 0.095 0.4842 0.1642
+piedi_pitch_dx 49.82
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2787 -0.2796 0.2542
+gomiti_dx 0.1200 -0.7276 -0.6860
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.1355 -0.0411
+piedi_pitch_sx 17.12
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2613 -0.1801 0.3481
+gomiti_sx -0.1200 -0.9277 -0.3733
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.500
+bacino 0 0.9902 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione 3.94
+piedi_dx 0.095 0.5200 0.2080
+piedi_pitch_dx 49.98
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2813 -0.2906 0.2377
+gomiti_dx 0.1200 -0.6882 -0.7255
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.1249 -0.0510
+piedi_pitch_sx 12.76
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2587 -0.1617 0.3589
+gomiti_sx -0.1200 -0.9470 -0.3212
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.520
+bacino 0 0.9902 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione 4.76
+piedi_dx 0.095 0.5570 0.2510
+piedi_pitch_dx 49.98
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2836 -0.2995 0.2224
+gomiti_dx 0.1200 -0.6508 -0.7593
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.1249 -0.0510
+piedi_pitch_sx 12.76
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2564 -0.1445 0.3677
+gomiti_sx -0.1200 -0.9619 -0.2733
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.540
+bacino 0 0.9955 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione 5.47
+piedi_dx 0.095 0.5942 0.2900
+piedi_pitch_dx 49.82
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2856 -0.3065 0.2089
+gomiti_dx 0.1200 -0.6168 -0.7871
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.1355 -0.0411
+piedi_pitch_sx 17.12
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2544 -0.1290 0.3748
+gomiti_sx -0.1200 -0.9729 -0.2312
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.560
+bacino 0 1.0059 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione 6.06
+piedi_dx 0.095 0.6303 0.3221
+piedi_pitch_dx 49.49
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2873 -0.3118 0.1975
+gomiti_dx 0.1200 -0.5878 -0.8090
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.1501 -0.0244
+piedi_pitch_sx 23.80
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2527 -0.1159 0.3801
+gomiti_sx -0.1200 -0.9806 -0.1959
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.580
+bacino 0 1.0216 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione 6.52
+piedi_dx 0.095 0.6640 0.3450
+piedi_pitch_dx 49.01
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2886 -0.3155 0.1886
+gomiti_dx 0.1200 -0.5649 -0.8252
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.1614 -0.0084
+piedi_pitch_sx 29.68
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2514 -0.1056 0.3838
+gomiti_sx -0.1200 -0.9857 -0.1685
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.600
+bacino 0 1.0425 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione 6.82
+piedi_dx 0.095 0.6943 0.3569
+piedi_pitch_dx 48.37
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2895 -0.3179 0.1826
+gomiti_dx 0.1200 -0.5491 -0.8358
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.1654 -0.0018
+piedi_pitch_sx 32.00
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2505 -0.0986 0.3862
+gomiti_sx -0.1200 -0.9887 -0.1499
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.620
+bacino 0 1.0641 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione 6.98
+piedi_dx 0.095 0.7169 0.3582
+piedi_pitch_dx 47.59
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2899 -0.3191 0.1795
+gomiti_dx 0.1200 -0.5410 -0.8410
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.1869 -0.0018
+piedi_pitch_sx 33.71
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2501 -0.0950 0.3874
+gomiti_sx -0.1200 -0.9901 -0.1404
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.640
+bacino 0 1.0818 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione 6.98
+piedi_dx 0.095 0.7311 0.3558
+piedi_pitch_dx 46.66
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2899 -0.3191 0.1795
+gomiti_dx 0.1200 -0.5410 -0.8410
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.2046 -0.0018
+piedi_pitch_sx 35.41
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2501 -0.0950 0.3874
+gomiti_sx -0.1200 -0.9901 -0.1404
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.660
+bacino 0 1.0955 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione 6.82
+piedi_dx 0.095 0.7190 0.3383
+piedi_pitch_dx 45.60
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2895 -0.3179 0.1826
+gomiti_dx 0.1200 -0.5491 -0.8358
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.2183 -0.0018
+piedi_pitch_sx 37.07
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2505 -0.0986 0.3862
+gomiti_sx -0.1200 -0.9887 -0.1499
 palmo_sx 1 0 0.1
 respiro 0.5
 tempo 0.680
-bacino 0 1.0231 0
+bacino 0 1.1053 0
 bacino_pitch 4
 schiena 3
 testa -4
-torsione -6.58
-piedi_dx 0.095 0.5347 0.2091
-piedi_pitch_dx 35.80
+torsione 6.52
+piedi_dx 0.095 0.6823 0.3067
+piedi_pitch_dx 44.42
 ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2858 -0.3069 0.2080
-gomiti_dx 0.1200 -0.6147 -0.7887
+mani_tronco_dx 0.2886 -0.3155 0.1886
+gomiti_dx 0.1200 -0.5649 -0.8252
 palmo_dx -1 0 0.1
-piedi_sx -0.095 0.1580 -0.0100
-piedi_pitch_sx 30.00
+piedi_sx -0.095 0.2281 -0.0018
+piedi_pitch_sx 38.69
 ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2542 -0.1281 0.3752
-gomiti_sx -0.1200 -0.9735 -0.2286
+mani_tronco_sx -0.2514 -0.1056 0.3838
+gomiti_sx -0.1200 -0.9857 -0.1685
 palmo_sx 1 0 0.1
 respiro 0.5
 tempo 0.700
-bacino 0 1.0273 0
+bacino 0 1.1112 0
 bacino_pitch 4
 schiena 3
 testa -4
-torsione -6.89
-piedi_dx 0.095 0.5964 0.2550
-piedi_pitch_dx 36.74
+torsione 6.06
+piedi_dx 0.095 0.6266 0.2649
+piedi_pitch_dx 43.13
 ginocchia_dx 0.12 0 1
-mani_tronco_dx 0.2877 -0.3128 0.1952
-gomiti_dx 0.1200 -0.5819 -0.8133
+mani_tronco_dx 0.2873 -0.3118 0.1975
+gomiti_dx 0.1200 -0.5878 -0.8090
 palmo_dx -1 0 0.1
-piedi_sx -0.095 0.1580 -0.0100
-piedi_pitch_sx 30.00
+piedi_sx -0.095 0.2389 -0.0014
+piedi_pitch_sx 40.25
 ginocchia_sx -0.12 0 1
-mani_tronco_sx -0.2523 -0.1132 0.3811
-gomiti_sx -0.1200 -0.9820 -0.1888
+mani_tronco_sx -0.2527 -0.1159 0.3801
+gomiti_sx -0.1200 -0.9806 -0.1959
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.720
+bacino 0 1.1132 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione 5.47
+piedi_dx 0.095 0.5574 0.2165
+piedi_pitch_dx 41.73
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2856 -0.3065 0.2089
+gomiti_dx 0.1200 -0.6168 -0.7871
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.2549 -0.0001
+piedi_pitch_sx 41.73
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2544 -0.1290 0.3748
+gomiti_sx -0.1200 -0.9729 -0.2312
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.740
+bacino 0 1.1112 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione 4.76
+piedi_dx 0.095 0.4801 0.1654
+piedi_pitch_dx 40.25
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2836 -0.2995 0.2224
+gomiti_dx 0.1200 -0.6508 -0.7593
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.2752 0.0020
+piedi_pitch_sx 43.13
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2564 -0.1445 0.3677
+gomiti_sx -0.1200 -0.9619 -0.2733
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.760
+bacino 0 1.1053 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione 3.94
+piedi_dx 0.095 0.4003 0.1151
+piedi_pitch_dx 38.69
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2813 -0.2906 0.2377
+gomiti_dx 0.1200 -0.6882 -0.7255
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.2984 0.0055
+piedi_pitch_sx 44.42
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2587 -0.1617 0.3589
+gomiti_sx -0.1200 -0.9470 -0.3212
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.780
+bacino 0 1.0955 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione 3.04
+piedi_dx 0.095 0.3234 0.0696
+piedi_pitch_dx 37.07
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2787 -0.2796 0.2542
+gomiti_dx 0.1200 -0.7276 -0.6860
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.3234 0.0113
+piedi_pitch_sx 45.60
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2613 -0.1801 0.3481
+gomiti_sx -0.1200 -0.9277 -0.3733
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.800
+bacino 0 1.0818 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione 2.06
+piedi_dx 0.095 0.2550 0.0324
+piedi_pitch_dx 35.41
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2759 -0.2667 0.2713
+gomiti_dx 0.1200 -0.7674 -0.6412
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.3489 0.0208
+piedi_pitch_sx 46.66
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2641 -0.1989 0.3354
+gomiti_sx -0.1200 -0.9037 -0.4281
+palmo_sx 1 0 0.1
+respiro 0.5
+tempo 0.820
+bacino 0 1.0641 0
+bacino_pitch 4
+schiena 3
+testa -4
+torsione 1.04
+piedi_dx 0.095 0.2004 0.0074
+piedi_pitch_dx 33.71
+ginocchia_dx 0.12 0 1
+mani_tronco_dx 0.2730 -0.2518 0.2886
+gomiti_dx 0.1200 -0.8061 -0.5918
+palmo_dx -1 0 0.1
+piedi_sx -0.095 0.3738 0.0357
+piedi_pitch_sx 47.59
+ginocchia_sx -0.12 0 1
+mani_tronco_sx -0.2670 -0.2175 0.3211
+gomiti_sx -0.1200 -0.8752 -0.4838
 palmo_sx 1 0 0.1
 respiro 0.5

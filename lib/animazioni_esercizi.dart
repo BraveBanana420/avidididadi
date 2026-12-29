@@ -1,4 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+
+import 'catalogo_nuovo.dart';
 
 /// Animazioni WebP degli esercizi, al posto dei due fotogrammi alternati.
 /// Il .webp va in assets/exercises/animated/ e qui la riga "id dell'esercizio:
@@ -24,15 +28,28 @@ class AvatarEsercizio {
   /// Il nome dell'animazione in animazioni_pacchetti.dart.
   String get chiave => '${nome}_$stile';
 
-  /// Il primo fotogramma del video: si vede finché non parte.
-  String get fermo => '$cartellaAvatar$chiave.webp';
+  /// Il primo fotogramma del video: si vede finché non parte. È un file del
+  /// telefono se è arrivato con un catalogo più nuovo dell'app.
+  String get fermo =>
+      catalogoNuovo?.fermo(chiave) ?? '$cartellaAvatar$chiave.webp';
 
   /// I colori della figura: la mappa dei muscoli è diversa per ogni esercizio.
   String get pelle => stile == 'muscoli' ? '${nome}_muscoli' : stile;
 }
 
 /// Gli esercizi con l'animazione del kit: vince su [animazioniEsercizi].
-const avatarEsercizi = <String, AvatarEsercizio>{
+Map<String, AvatarEsercizio> get avatarEsercizi {
+  final n = catalogoNuovo;
+  return n == null ? avatarNellApp : {...avatarNellApp, ...n.avatar};
+}
+
+/// L'immagine di [percorso]: compresa nell'app o scaricata.
+ImageProvider immagineFerma(String percorso) => percorso.startsWith('assets/')
+    ? AssetImage(percorso)
+    : FileImage(File(percorso));
+
+/// Quelli compresi in questa versione dell'app.
+const avatarNellApp = <String, AvatarEsercizio>{
   'Bodyweight_Squat': AvatarEsercizio('squat', 'muscoli'),
   'Arm_Circles': AvatarEsercizio('cerchi_braccia', 'muscoli'),
   'Crunches': AvatarEsercizio('crunch', 'muscoli'),
@@ -354,12 +371,11 @@ class AnimazioneWebp extends StatelessWidget {
                   cacheWidth: 640,
                   errorBuilder: errore,
                 )
-              : Image.asset(
-                  sorgente,
+              : Image(
+                  image: ResizeImage(immagineFerma(sorgente), width: 640),
                   fit: BoxFit.contain,
                   gaplessPlayback: true,
                   filterQuality: FilterQuality.medium,
-                  cacheWidth: 640,
                   errorBuilder: errore,
                 ),
         ),

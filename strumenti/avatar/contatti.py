@@ -83,7 +83,9 @@ def controlla(nome):
         for j, nn in corpo.items():
             if i >= 40 and j == 30+lato: continue     # la sua gamba
             gruppi[nn] = tri[j]
-        if i < 40: gruppi['altra_mano'] = tri[20+1-lato]
+        if i < 40:
+            k = tri[11-lato]; gruppi['altro_braccio'] = k[:len(k)*11//20]; gruppi['altra_mano'] = tri[21-lato]   # il braccio fino al gomito
+            gruppi['piedi'] = np.concatenate([tri[40], tri[41]])
         for g, idx in gruppi.items():
             dd = [vicini(V[f, ::2], P[f, idx]) for f in range(n)]
             sup[g] = (np.array([d.min() for d in dd]), np.array([np.sort(d)[len(d)//25] for d in dd]), np.array([np.sort(d)[len(d)//8 if i < 40 else 0] for d in dd]))   # 4% dei punti: non basta uno solo
@@ -92,7 +94,7 @@ def controlla(nome):
         impugna = i < 40 and any(z[1] in ('mani', 'mano_dx', 'mano_sx', 'tra_mani', 'presa') for z in pezzi)
         for g, (d, fondo, area) in sup.items():
             f = int(fondo.argmin())
-            lim = .008 if g == 'pavimento' else .030 if g in ('attrezzo', 'altra_mano') else ENTRA+.010*(i < 40)
+            lim = .008 if g == 'pavimento' else .030 if g == 'attrezzo' else .012 if g in ('altra_mano', 'altro_braccio') else ENTRA
             if fondo[f] < -lim and not (g == 'altra_mano' and impugna): nota(chi, g, f'entra di {-fondo[f]*100:.1f} cm: {g}', f)
             su = d < .008
             if su.mean() > .5 and not su.all() and g in ('pavimento', 'attrezzo'):

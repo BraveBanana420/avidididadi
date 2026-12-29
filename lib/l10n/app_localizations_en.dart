@@ -5020,7 +5020,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fotoDegliEserciziVengono =>
-      'Exercise photos are downloaded, when needed, from the public free-exercise-db collection on GitHub. GitHub receives the phone\'s IP address and which image is requested, nothing else. Exercise animations are also downloaded from GitHub, the first time they\'re needed, in advance for your upcoming workouts, or all together if you ask for it from the Profile, and they stay on your phone: GitHub receives the IP address and which animation is requested.';
+      'Exercise photos are downloaded, when needed, from the public free-exercise-db collection on GitHub. GitHub receives the phone\'s IP address and which image is requested, nothing else. Exercise animations are also downloaded from GitHub, the first time they\'re needed, in advance for your upcoming workouts, or all together if you ask for it from the Profile, and they stay on your phone: GitHub receives the IP address and which animation is requested. Once a day the app also asks GitHub whether there are new exercises and, if so, downloads the updated list. If you turn off app updates in the Profile, it stops asking.';
 
   @override
   String get assistenteFacoltativo2 => 'Assistant (optional)';

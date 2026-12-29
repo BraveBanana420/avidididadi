@@ -17,7 +17,8 @@ piedi_yaw_dx 88
 ginocchia_dx 1 0 0.30
 palmo -1 0 0
 gomiti 0.35 0 1
-mani_arco 0.035 176 0.535
+dita 0 1 0
+mani_arco 0.0185 176 0.535
 tempo 0
 bacino -0.045 0.965 -0.005
 bacino_pitch 0

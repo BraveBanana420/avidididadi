@@ -9,7 +9,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/services.dart';
 
 import 'animazioni_esercizi.dart';
-import 'animazioni_pacchetti.dart';
+import 'catalogo_nuovo.dart';
 import 'config.dart';
 import 'rete.dart';
 import 'storage.dart';
@@ -21,8 +21,7 @@ import 'storage.dart';
 
 const _canale = MethodChannel('avidididadi/avvio');
 
-/// Da dove si scaricano i pacchetti. Si cambia solo nei test.
-@visibleForTesting
+/// Da dove si scaricano i pacchetti e il catalogo. Si cambia solo nei test.
 String baseAnimazioni = '$urlRepository/releases/download/animazioni/';
 
 /// Un pacchetto pesa circa mezzo MB, e aperto meno del doppio: più di così non
@@ -61,9 +60,8 @@ class AnimazioneScaricata {
 String nomePacchetto(String chiave, String impronta) =>
     '$chiave-${impronta.substring(0, 12)}.bin';
 
-/// Le tre parti di un pacchetto (video, dati 3D, colori 3D), o null se non è
-/// quello con questa [impronta].
-List<Uint8List>? apriPacchetto(Uint8List pacchetto, String impronta) {
+/// Il contenuto di un gzip, o null se non è quello con questa [impronta].
+Uint8List? apriGzip(Uint8List pacchetto, String impronta) {
   try {
     final aperto = BytesBuilder(copy: false);
     final uscita = ByteConversionSink.withCallback((_) {});
@@ -75,7 +73,18 @@ List<Uint8List>? apriPacchetto(Uint8List pacchetto, String impronta) {
     }
     gz.close();
     final dati = aperto.takeBytes();
-    if (sha256.convert(dati).toString() != impronta) return null;
+    return sha256.convert(dati).toString() == impronta ? dati : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+/// Le tre parti di un pacchetto (video, dati 3D, colori 3D), o null se non è
+/// quello con questa [impronta].
+List<Uint8List>? apriPacchetto(Uint8List pacchetto, String impronta) {
+  final dati = apriGzip(pacchetto, impronta);
+  if (dati == null) return null;
+  try {
     final riga = dati.indexOf(10);
     final lunghezze = (jsonDecode(utf8.decode(dati.sublist(0, riga))) as List)
         .cast<int>();
@@ -182,10 +191,10 @@ Future<AnimazioneScaricata?> _scarica(AvatarEsercizio a) async {
       File('$d/pelle/${a.pelle}.js'),
     ];
     for (final (i, f) in file.indexed) {
-      await _scrivi(f, parti[i]);
+      await scriviFile(f, parti[i]);
     }
     await _pagina(d);
-    await _scrivi(segno, utf8.encode(impronta));
+    await scriviFile(segno, utf8.encode(impronta));
     return AnimazioneScaricata(d, a);
   } catch (_) {
     return null; // di solito memoria piena
@@ -196,7 +205,7 @@ Future<List<Uint8List>?> _apriAParte(Uint8List dati, String impronta) =>
     Isolate.run(() => apriPacchetto(dati, impronta));
 
 /// Prima su un file temporaneo: se l'app si chiude non resta un file a metà.
-Future<void> _scrivi(File f, List<int> dati) async {
+Future<void> scriviFile(File f, List<int> dati) async {
   await f.parent.create(recursive: true);
   final tmp = File('${f.path}.tmp');
   await tmp.writeAsBytes(dati, flush: true);
@@ -211,7 +220,7 @@ Future<void> _pagina(String cartella) => _paginaCopiata ??= () async {
   try {
     for (final n in ['avatar3d.js', 'avatar3d.html']) {
       final dati = await rootBundle.load('${cartellaAvatar}3d/$n');
-      await _scrivi(File('$cartella/$n'), Uint8List.sublistView(dati));
+      await scriviFile(File('$cartella/$n'), Uint8List.sublistView(dati));
     }
   } catch (_) {
     _paginaCopiata = null;
@@ -220,7 +229,7 @@ Future<void> _pagina(String cartella) => _paginaCopiata ??= () async {
 }();
 
 /// Se la rete di adesso è a consumo (dati mobili). Nel dubbio sì.
-Future<bool> _reteAConsumo() async {
+Future<bool> reteAConsumo() async {
   try {
     return await _canale.invokeMethod<bool>('reteAConsumo') ?? true;
   } catch (_) {
@@ -245,7 +254,7 @@ Future<void> preparaAnimazioni(
       if (await animazionePronta(a) == null) a,
   ];
   if (mancano.isEmpty) return;
-  if (!subito && soloWifi.value && await _reteAConsumo()) return;
+  if (!subito && soloWifi.value && await reteAConsumo()) return;
   for (final a in mancano) {
     if (await scaricaAnimazione(a) == null) return;
   }
@@ -267,7 +276,7 @@ Future<EsitoTutte> scaricaTutte() async {
   final tutte = _di(avatarEsercizi.keys).toList();
   scaricoTutte.value = (0, tutte.length);
   try {
-    if (soloWifi.value && await _reteAConsumo()) return EsitoTutte.soloWifi;
+    if (soloWifi.value && await reteAConsumo()) return EsitoTutte.soloWifi;
     var fatte = 0, prossima = 0;
     var errore = false;
     Future<void> lavora() async {

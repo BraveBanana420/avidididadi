@@ -30,7 +30,7 @@ Formato: 1440x720 (2:1, quattro campioni per punto), 25 fotogrammi al secondo, H
    - salendo di lato le braccia girano i palmi in avanti.
    - con le braccia tese in alto o in avanti il gomito resta un filo piegato verso il davanti del corpo, mai all'indietro (direzione di `gomiti` perpendicolare al braccio: con `mani_arco` ad angolo a, `0.25 -sen(a) -cos(a)`);
    - nei salti niente scatti: bacino con velocità continua tra spinta, volo e atterraggio, braccia che oscillano senza fermarsi;
-   - **gambe tese quando devono esserlo**: in piedi, nei salti (volo e stacco), nei plank e negli allungamenti dei femorali il ginocchio sta sopra i 165° (distanza anca-caviglia circa 0.877; l'anca è a `bacino` ± 0.094 in x). Se le mani non arrivano a terra o al piede, restano sospese: non si piegano le gambe per arrivarci;
+   - **gambe tese quando devono esserlo**: in piedi, nei salti (volo e stacco), nei plank e negli allungamenti dei femorali il ginocchio sta sopra i 165° (distanza anca-caviglia circa 0.877; l'anca è a `bacino` ± 0.094 in x). Le mani arrivano a terra o al piede piegando di piu' il busto (`bacino_pitch` e `schiena`), mai le gambe;
    - i video da controllare si mandano all'utente in chat, uno per uno.
 5. Correggi e ripeti. Genera il video solo quando il foglio è a posto e la verifica non segnala nulla.
 6. Non cambiare `figura.c` per sistemare un singolo esercizio: quasi sempre basta il file di testo. Se lo modifichi, rigenera e ricontrolla tutti gli esercizi.
@@ -64,6 +64,7 @@ Impostazioni generali, prima della prima posa:
 - legame `presa` + `passaggio p x z`: attrezzo che passa di mano (0 = destra, 1 = sinistra); x e z inclinano il peso che pende. Durante il passaggio le due mani devono stare vicine
 - `tre_d si`: prepara la vista 3D anche se ci sono dei `pezzo` o un `attrezzo`; va messo sempre, perché nell'app si girano tutti gli esercizi
 - Al massimo 160 pose e 96 pezzi per esercizio
+- Mani che si toccano o toccano il corpo: `dita x y z` (assi del mondo) orienta le dita e il polso si piega, invece di seguire l'avambraccio; la lunghezza da 0 a 1 dice quanto (0 = segue l'avambraccio). Palmi uniti: `dita 0 1 0`, `palmo -1 0 0`
 - Mani su un muro: `mani_mondo` con `palmo 0 0 1` appoggia il palmo e gira le dita in su
 
 Salti e movimenti esplosivi: le molle e lo smussamento falsano la gravita'. Usa `elastico 0`, `morbido 0.015` e una posa ogni 0,04 s, con il bacino in volo su una parabola (`y = y0 + v t - 4,9 t^2`) e i piedi che lo seguono (vedi `squat_jump.txt`).

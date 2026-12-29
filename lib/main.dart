@@ -9,6 +9,7 @@ import 'condivisione.dart';
 import 'health_connect.dart';
 import 'in_corso.dart';
 import 'brick.dart';
+import 'catalogo_nuovo.dart';
 import 'screens/brick_in_corso_screen.dart';
 import 'intro_avvio.dart';
 import 'models.dart';
@@ -41,6 +42,7 @@ Future<void> main() async {
   // L'APK di un aggiornamento non installato non resta sul telefono.
   unawaited(pulisciAggiornamenti());
   await caricaSoloWifi();
+  await caricaCatalogoNuovo();
   unawaited(pulisciAnimazioni());
   // Per mandare la coda del webhook anche ad app chiusa, quando torna la rete.
   await preparaSfondoWebhook();
@@ -211,6 +213,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     await state.backupAutomatico();
     // Le animazioni dei prossimi giorni, per averle anche senza rete.
     unawaited(preparaAnimazioni(state.eserciziInArrivo(giorniInAnticipo)));
+    // Esercizi e animazioni aggiunti dopo questa versione dell'app.
+    unawaited(state.cercaEserciziNuovi());
     // Versione nuova su GitHub: un avviso che si chiude, non al primo avvio
     // e non sopra un'altra pagina (es. l'allenamento partito dal widget).
     if (!state.primaVolta && mounted) {

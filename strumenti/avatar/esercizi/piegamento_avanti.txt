@@ -1,9 +1,9 @@
-# piegamento in avanti: in piedi, si scende srotolando la schiena a gambe tese, con le mani che pendono verso terra, si resta e si risale
+# piegamento in avanti: in piedi, si scende srotolando la schiena a gambe tese finche' le dita toccano terra, si resta e si risale
 muscoli femorali
 muscoli_secondari polpacci lombari glutei
 durata 7
 tre_d si
-elastico 0.3
+elastico 0.1
 camera_yaw 68
 camera_altezza 6
 camera_centro 0 0.85 0
@@ -12,6 +12,9 @@ piedi 0.10 0.09 0
 ginocchia 0.1 0 1
 gomiti 0.25 -0.3 -1
 palmo -0.4 0 -1
+# arrivano a terra solo le punte delle dita
+# contatto voluto: mano_dx pavimento
+# contatto voluto: mano_sx pavimento
 tempo 0
 bacino 0 0.966 0
 bacino_pitch 1
@@ -27,26 +30,26 @@ testa 14
 mani_arco 0.20 12 0.55
 respiro 0.5
 tempo 2.4
-bacino 0 0.962 -0.075
-bacino_pitch 76
-schiena 42
+bacino 0 0.962 -0.08
+bacino_pitch 92.2
+schiena 47
 testa 16
-mani_arco 0.17 4 0.55
-respiro 0
+mani_arco 0.17 3 0.55
+respiro 0.45
 tempo 3.4
 bacino 0 0.962 -0.08
-bacino_pitch 80
-schiena 43
+bacino_pitch 92.2
+schiena 47
 testa 16
 mani_arco 0.17 3 0.55
-respiro 0.7
+respiro 0.45
 tempo 4.4
 bacino 0 0.962 -0.08
-bacino_pitch 82
-schiena 44
+bacino_pitch 92.2
+schiena 47
 testa 16
 mani_arco 0.17 3 0.55
-respiro 0.1
+respiro 0.45
 tempo 5.6
 bacino 0 0.964 -0.04
 bacino_pitch 36

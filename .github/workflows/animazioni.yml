@@ -4,6 +4,8 @@
 #
 # Aggiunge solo i pacchetti che mancano e non ne toglie mai: il nome contiene
 # l'impronta, quindi le versioni vecchie dell'app trovano ancora i loro.
+# Il catalogo (catalogo-1.txt) si pubblica solo da main: è quello che fa vedere
+# gli esercizi nuovi a chi ha già l'app, senza aggiornarla.
 # È una pre-release: "ultima versione" resta quella dell'app.
 name: Animazioni
 
@@ -12,6 +14,7 @@ on:
     branches: [main, staging]
     paths:
       - "lib/animazioni_pacchetti.dart"
+      - "assets/esercizi.json"
       - "strumenti/avatar/**"
       - ".github/workflows/animazioni.yml"
   workflow_dispatch:
@@ -46,6 +49,14 @@ jobs:
               --notes "I file che l'app scarica da sola quando servono. Non vanno scaricati a mano."
           gh release view animazioni --json assets \
             --jq '.assets[] | select(.state == "uploaded") | .name' | sort > presenti.txt
-          ls pacchetti | sort | comm -23 - presenti.txt > mancanti.txt
+          ls pacchetti | grep -v '^catalogo-' | sort | comm -23 - presenti.txt > mancanti.txt
           echo "Da caricare: $(wc -l < mancanti.txt)"
           (cd pacchetti && xargs -r -n 20 gh release upload animazioni --clobber < ../mancanti.txt)
+
+      # Per ultimo e in quest'ordine: quando il numero sale, tutto il resto c'è.
+      - name: Pubblica il catalogo
+        if: github.ref == 'refs/heads/main'
+        run: |
+          cd pacchetti
+          gh release upload animazioni --clobber catalogo-1-*.bin
+          gh release upload animazioni --clobber catalogo-1.txt

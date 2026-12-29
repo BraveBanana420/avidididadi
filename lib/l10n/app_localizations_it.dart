@@ -5036,7 +5036,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get fotoDegliEserciziVengono =>
-      'Le foto degli esercizi vengono scaricate, quando servono, dalla raccolta pubblica free-exercise-db su GitHub. GitHub riceve l\'indirizzo IP del telefono e quale immagine viene chiesta, nient\'altro. Anche le animazioni degli esercizi si scaricano da GitHub, la prima volta che servono, in anticipo per i prossimi allenamenti o tutte insieme se lo chiedi dal Profilo, e restano sul telefono: GitHub riceve l\'indirizzo IP e quale animazione viene chiesta.';
+      'Le foto degli esercizi vengono scaricate, quando servono, dalla raccolta pubblica free-exercise-db su GitHub. GitHub riceve l\'indirizzo IP del telefono e quale immagine viene chiesta, nient\'altro. Anche le animazioni degli esercizi si scaricano da GitHub, la prima volta che servono, in anticipo per i prossimi allenamenti o tutte insieme se lo chiedi dal Profilo, e restano sul telefono: GitHub riceve l\'indirizzo IP e quale animazione viene chiesta. Una volta al giorno l\'app chiede a GitHub anche se ci sono esercizi nuovi e, se ci sono, scarica l\'elenco aggiornato. Se spegni gli aggiornamenti dell\'app dal Profilo, non lo chiede più.';
 
   @override
   String get assistenteFacoltativo2 => 'Assistente (facoltativo)';

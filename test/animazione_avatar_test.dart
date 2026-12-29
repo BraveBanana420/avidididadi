@@ -2,7 +2,7 @@ import 'dart:io';
 
 import 'package:allenamenti_app/animazione_avatar.dart';
 import 'package:allenamenti_app/animazioni_esercizi.dart';
-import 'package:allenamenti_app/animazioni_pacchetti.dart';
+import 'package:allenamenti_app/catalogo_nuovo.dart';
 import 'package:allenamenti_app/scarica_animazioni.dart';
 import 'package:allenamenti_app/immagini.dart';
 import 'package:allenamenti_app/tema.dart';

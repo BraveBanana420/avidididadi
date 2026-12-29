@@ -444,12 +444,8 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
             child: esercizio == null
                 ? riga(testo)
                 : () {
-                    void dettaglio() => Navigator.of(context).push(
-                      MaterialPageRoute(
-                        builder: (_) =>
-                            EsercizioScreen(state: state, esercizio: esercizio),
-                      ),
-                    );
+                    void dettaglio() =>
+                        apriEsercizio(context, state, esercizio);
                     return InkWell(
                       borderRadius: BorderRadius.circular(16),
                       onTap: conFigura

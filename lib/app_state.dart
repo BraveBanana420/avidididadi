@@ -8,6 +8,7 @@ import 'package:package_info_plus/package_info_plus.dart';
 
 import 'adattamento.dart';
 import 'arrampicata.dart';
+import 'catalogo_nuovo.dart';
 import 'consigli.dart';
 import 'pronto_gara.dart' as pronto_gara;
 import 'pronto_gara.dart' show ProntoGara;
@@ -28,6 +29,7 @@ import 'contapassi.dart';
 import 'csv.dart';
 import 'dati_live.dart';
 import 'esercizi.dart';
+import 'esercizi_nuovi.dart';
 import 'esporta.dart';
 import 'feedback.dart';
 import 'forza_agente.dart';
@@ -105,7 +107,8 @@ class AppState extends ChangeNotifier {
   Profilo profilo = Profilo();
   List<Misura> misure = []; // in ordine di data
   String cartella = ''; // cartella privata dell'app (per la foto)
-  List<Esercizio> esercizi = []; // catalogo, dagli asset dell'app
+  List<Esercizio> esercizi = []; // catalogo, dagli asset o scaricato
+  EserciziVisti eserciziVisti = {}; // per l'etichetta "Nuovo"
   Attrezzatura attrezzatura = {};
   List<FeedbackSessione> feedback = []; // in ordine di data
   List<SerieFatta> serieFatte = []; // ripetizioni e kg della forza
@@ -346,6 +349,8 @@ class AppState extends ChangeNotifier {
         await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
       }
     }
+
+    await _segnaArrivati(primaVolta: primaVolta);
 
     // Le sedute future seguono sempre i feedback e i dati più recenti.
     await _aggiornaEndurance();
@@ -2329,6 +2334,44 @@ class AppState extends ChangeNotifier {
   /// Gli step della seduta di [sport] di quel giorno, anche passata.
   List<WorkoutStep> passiDel(DateTime d, String sport) =>
       passiSeduta(soloData(d), sport, tipoDel(d, sport));
+
+  /// Se [e] è arrivato da poco e non è ancora stato aperto.
+  bool esercizioNuovo(Esercizio e) =>
+      eNuovo(eserciziVisti, e.id, DateTime.now());
+
+  /// Segna gli esercizi arrivati con questa versione o con questo catalogo.
+  Future<void> _segnaArrivati({required bool primaVolta}) async {
+    final prima = eserciziVistiDa(await Storage.readTabella(fileEserciziVisti));
+    eserciziVisti = aggiornaVisti(
+      prima,
+      esercizi,
+      DateTime.now(),
+      primaVolta: primaVolta,
+    );
+    if (eserciziVisti.length != prima?.length) await _salvaVisti();
+  }
+
+  Future<void> _salvaVisti() => Storage.write(
+    fileEserciziVisti,
+    eserciziVistiHeader,
+    eserciziVistiRighe(eserciziVisti),
+  );
+
+  /// Aperto: non è più nuovo.
+  Future<void> vistoEsercizio(String id) async {
+    if (eserciziVisti[id] == null) return;
+    eserciziVisti = {...eserciziVisti, id: null};
+    await _salvaVisti();
+    notifyListeners();
+  }
+
+  /// Cerca un catalogo più nuovo e, se c'è, lo mostra subito.
+  Future<void> cercaEserciziNuovi() async {
+    if (!await aggiornaCatalogo()) return;
+    esercizi = await caricaEsercizi();
+    await _segnaArrivati(primaVolta: false);
+    notifyListeners();
+  }
 
   /// Gli esercizi del catalogo nelle sedute dei prossimi [giorni], oggi
   /// compreso, dalle più vicine.

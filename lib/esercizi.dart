@@ -4,6 +4,7 @@ import 'dart:math' as math;
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
+import 'catalogo_nuovo.dart';
 import 'csv.dart';
 import 'models.dart';
 import 'l10n/lingua.dart';
@@ -261,6 +262,9 @@ class Esercizio {
   /// Si fa prima su un lato e poi sull'altro (non alternato): in
   /// allenamento il tempo si divide tra lato destro e lato sinistro.
   final bool lati;
+
+  /// Aggiunto dopo la 1.7.1, l'ultima versione senza l'etichetta "Nuovo".
+  final bool aggiunto;
   final List<List<String>>
   attrezzi; // basta uno dei gruppi; vuoto = corpo libero
   final List<String> muscoli;
@@ -291,6 +295,7 @@ class Esercizio {
       schema = j['schema'],
       livello = j['livello'],
       lati = j['lati'] == true,
+      aggiunto = j['nuovo'] == true,
       attrezzi = [
         for (final g in j['attrezzi'] as List)
           [for (final a in g as List) a as String],
@@ -316,12 +321,33 @@ class Esercizio {
             .join(l10n.oppure);
 }
 
+/// Un esercizio del catalogo scaricato, o null se questa versione dell'app non
+/// sa mostrarlo (per esempio usa un attrezzo aggiunto dopo).
+Esercizio? _esercizioScaricato(Map<String, dynamic> j) {
+  try {
+    final e = Esercizio.da(j);
+    final chiari =
+        nomiSchemi.containsKey(e.schema) &&
+        [...e.muscoli, ...e.muscoliSecondari].every(nomiMuscoli.containsKey) &&
+        e.attrezzi.every((g) => g.every((a) => attrezzoDa(a) != null)) &&
+        const {'forza', 'mobilita'}.contains(e.tipo);
+    return chiari ? e : null;
+  } catch (_) {
+    return null;
+  }
+}
+
+/// Gli esercizi compresi nell'app, con sopra quelli del catalogo scaricato.
 Future<List<Esercizio>> caricaEsercizi() async {
   final testo = await rootBundle.loadString('assets/esercizi.json');
-  final lista = [
+  final perId = {
     for (final j in jsonDecode(testo) as List)
-      Esercizio.da(j as Map<String, dynamic>),
-  ];
+      (j as Map<String, dynamic>)['id'] as String: Esercizio.da(j),
+  };
+  for (final j in catalogoNuovo?.esercizi ?? const <Map<String, dynamic>>[]) {
+    if (_esercizioScaricato(j) case final e?) perId[e.id] = e;
+  }
+  final lista = perId.values.toList();
   // I passi salvano il nome in italiano: così si vedono nella lingua scelta.
   for (final e in lista) {
     registraNomeEsercizio(e.nomeIt, {'en': e.nomeEn, 'el': e.nomeEl});

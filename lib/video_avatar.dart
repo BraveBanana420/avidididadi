@@ -113,8 +113,8 @@ class _VideoAvatarState extends State<VideoAvatar> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        Image.asset(
-          widget.avatar.fermo,
+        Image(
+          image: immagineFerma(widget.avatar.fermo),
           fit: BoxFit.contain,
           gaplessPlayback: true,
           filterQuality: FilterQuality.medium,

@@ -418,8 +418,8 @@ E = [
         'Spingi l\'anca in avanti e il piede contro la mano: tieni 15-30 secondi e cambia lato.']),
     ('Runners_Stretch', 'Allungamento del corridore', '', 'mobilita', [
         'In piedi, porta un piede un passo avanti con il tallone a terra e la punta in su.',
-        'Con le gambe tese, piegati dalle anche verso la punta del piede, a schiena lunga.',
-        'Fermati dove senti tirare dietro la coscia, anche se le mani non arrivano al piede: non piegare il ginocchio per arrivarci. Tieni 15-30 secondi, poi cambia lato.']),
+        'Con le gambe tese, piegati dalle anche e porta le mani verso la punta del piede.',
+        'Se non arrivi al piede, fermati dove senti tirare dietro la coscia: non piegare il ginocchio per arrivarci. Tieni 15-30 secondi, poi cambia lato.']),
     ('Hip_Circles_prone', 'Circonduzioni dell\'anca a quattro zampe', '', 'mobilita', [
         'A quattro zampe, solleva da terra un ginocchio piegato.',
         'Disegna con il ginocchio un cerchio ampio e lento.',
@@ -1006,7 +1006,7 @@ def main():
             'attrezzi': [g.split('+') for g in attrezzi.split('|')] if attrezzi else [],
             'muscoli': primari, 'muscoli_secondari': secondari,
             'istruzioni': it, 'istruzioni_en': en, 'istruzioni_el': el,
-            'immagini': [],
+            'immagini': [], 'nuovo': True,
         })
     sconosciuti = LATI - visti
     if sconosciuti:

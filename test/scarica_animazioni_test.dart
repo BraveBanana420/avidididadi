@@ -2,7 +2,7 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:allenamenti_app/animazioni_esercizi.dart';
-import 'package:allenamenti_app/animazioni_pacchetti.dart';
+import 'package:allenamenti_app/catalogo_nuovo.dart';
 import 'package:allenamenti_app/scarica_animazioni.dart';
 import 'package:crypto/crypto.dart';
 import 'package:flutter/services.dart';

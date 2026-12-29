@@ -13,6 +13,13 @@ video, dati 3D e colori 3D uno dopo l'altro. L'impronta è quella del contenuto,
 non del gzip, così non dipende dalla versione di zlib. Sta anche nel nome: un
 pacchetto pubblicato non cambia mai e le versioni vecchie dell'app continuano a
 trovare i loro. Li pubblica .github/workflows/animazioni.yml.
+
+Con --in scrive anche il catalogo (testi degli esercizi e animazioni), così gli
+esercizi nuovi arrivano senza aggiornare l'app (lib/catalogo_nuovo.dart):
+  catalogo-1.txt            numero e impronta dell'ultimo, l'unico che cambia
+  catalogo-1-IMPRONTA.bin   il catalogo, un gzip di JSON
+  CHIAVE-IMPRONTA.webp      le immagini ferme
+Il numero sale da solo ogni volta che il contenuto cambia.
 """
 import gzip
 import hashlib
@@ -30,7 +37,7 @@ TESTA = '''// Generato da tool/pacchetti_animazioni.py: non modificarlo a mano.
 
 /// I pacchetti delle animazioni pubblicati su GitHub: impronta SHA-256 del
 /// contenuto e peso del download in KB.
-const pacchettiAnimazioni = <String, (String, int)>{
+const pacchettiNellApp = <String, (String, int)>{
 '''
 
 
@@ -38,6 +45,25 @@ def esercizi():
     testo = (RADICE / 'lib/animazioni_esercizi.dart').read_text('utf-8')
     trovati = re.findall(r"AvatarEsercizio\(\s*'(\w+)',\s*'(\w+)',?\s*\)", testo)
     return sorted(set(trovati))
+
+
+def catalogo(righe, fermi):
+    """Il catalogo senza il numero, sempre scritto allo stesso modo."""
+    dart = (RADICE / 'lib/animazioni_esercizi.dart').read_text('utf-8')
+    forza = (RADICE / 'lib/generatore_forza.dart').read_text('utf-8')
+    tenute = re.search(r'const _aTenuta = \{(.*?)\};', forza, re.S)[1]
+    return {
+        'esercizi': json.loads((RADICE / 'assets/esercizi.json').read_text('utf-8')),
+        'avatar': {i: [n, s] for i, n, s in re.findall(
+            r"'([^']+)':\s*AvatarEsercizio\(\s*'(\w+)',\s*'(\w+)',?\s*\)", dart)},
+        'animazioni': {c: [i, k, hashlib.sha256(fermi[f'{c}.webp']).hexdigest()]
+                       for c, i, k in righe},
+        'tenute': re.findall(r"'([^']+)'", tenute),
+    }
+
+
+def compatto(dati):
+    return json.dumps(dati, ensure_ascii=False, separators=(',', ':')).encode()
 
 
 def contenuto(nome, stile):
@@ -63,15 +89,40 @@ def main():
         fermi[f'{chiave}.webp'] = (KIT / f'video/{chiave}.webp').read_bytes()
         if uscita:
             (uscita / f'{chiave}-{impronta[:12]}.bin').write_bytes(pacchetto)
+    vecchio = ELENCO.read_text('utf-8')
+    dati = catalogo(righe, fermi)
+    # Il peso in KB dipende dalla versione di zlib: non conta come un cambio.
+    improntacat = hashlib.sha256(compatto({**dati, 'animazioni': {
+        c: [i, f] for c, (i, _, f) in dati['animazioni'].items()}})).hexdigest()
+    n = re.search(r'const numeroCatalogo = (\d+);', vecchio)
+    i = re.search(r"const _improntaCatalogo =\s*'(\w+)';", vecchio)
+    numero = int(n[1]) if n else 0
+    stesso = bool(i) and i[1] == improntacat
+    if '--controlla' not in args and not stesso:
+        numero += 1
+    if uscita:
+        testo = compatto({'formato': 1, 'numero': numero, **dati})
+        impronta = hashlib.sha256(testo).hexdigest()
+        (uscita / f'catalogo-1-{impronta[:12]}.bin').write_bytes(gzip.compress(testo, 9, mtime=0))
+        (uscita / 'catalogo-1.txt').write_text(f'{numero} {impronta}\n')
+        for c, (_, _, f) in dati['animazioni'].items():
+            (uscita / f'{c}-{f[:12]}.webp').write_bytes(fermi[f'{c}.webp'])
     if '--controlla' in args:
-        testo = ELENCO.read_text('utf-8')
+        testo = vecchio
         scritti = re.findall(r"'(\w+)': \('(\w+)'", testo)
         presenti = {f.name: f.read_bytes() for f in FERMI.glob('*.*')}
-        if scritti != [(c, i) for c, i, _ in righe] or presenti != fermi:
+        if scritti != [(c, i) for c, i, _ in righe] or presenti != fermi or not stesso:
             sys.exit('Animazioni cambiate: lancia python3 tool/pacchetti_animazioni.py')
         return
     ELENCO.write_text(TESTA + ''.join(
-        f"  '{c}': ('{i}', {k}),\n" for c, i, k in righe) + '};\n', 'utf-8')
+        f"  '{c}': ('{i}', {k}),\n" for c, i, k in righe) + '};\n' + f'''
+/// Il numero del catalogo (esercizi e animazioni) compreso nell'app: ne vale
+/// uno scaricato solo se è più alto. Sale quando cambia l'impronta.
+const numeroCatalogo = {numero};
+// ignore: unused_element
+const _improntaCatalogo =
+    '{improntacat}';
+''', 'utf-8')
     for f in FERMI.glob('*.*'):
         f.unlink()
     for nome, dati in fermi.items():
