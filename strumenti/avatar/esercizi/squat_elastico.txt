@@ -13,8 +13,8 @@ zoom 0.95
 piedi 0.20 0.09 0
 piedi_yaw 14
 ginocchia 0.20 0 1
-gomiti 0.25 -1 0.45
-palmo -0.5 0 0.3
+gomiti 0.12 -1 -1
+palmo -1 0 0.1
 pezzo fermo tubo -0.31 0.008 0.03 0.31 0.008 0.03 0.008 rosso
 pezzo mano_dx cavo 0 0 0 0.31 0.010 0.03 0.007 rosso
 pezzo mano_sx cavo 0 0 0 -0.31 0.010 0.03 0.007 rosso
@@ -23,236 +23,236 @@ bacino 0 0.9570 0.0000
 bacino_pitch 1.00
 schiena 1.00
 testa 0.00
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.00
 tempo 0.100
 bacino 0 0.9570 0.0000
 bacino_pitch 1.00
 schiena 1.00
 testa 0.00
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.00
 tempo 0.200
 bacino 0 0.9508 -0.0083
 bacino_pitch 2.03
 schiena 1.07
 testa -0.29
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.01
 tempo 0.300
 bacino 0 0.9333 -0.0317
 bacino_pitch 4.90
 schiena 1.28
 testa -1.11
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.06
 tempo 0.400
 bacino 0 0.9066 -0.0630
 bacino_pitch 8.92
 schiena 1.59
 testa -2.36
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.12
 tempo 0.500
 bacino 0 0.8723 -0.1012
 bacino_pitch 13.90
 schiena 1.99
 testa -3.97
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.20
 tempo 0.600
 bacino 0 0.8325 -0.1335
 bacino_pitch 17.91
 schiena 2.46
 testa -5.83
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.29
 tempo 0.700
 bacino 0 0.7889 -0.1534
 bacino_pitch 20.06
 schiena 2.97
 testa -7.87
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.39
 tempo 0.800
 bacino 0 0.7435 -0.1742
 bacino_pitch 22.30
 schiena 3.50
 testa -10.00
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.50
 tempo 0.900
 bacino 0 0.6981 -0.1921
 bacino_pitch 24.25
 schiena 4.03
 testa -12.13
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.61
 tempo 1.000
 bacino 0 0.6545 -0.2003
 bacino_pitch 25.23
 schiena 4.54
 testa -14.17
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.71
 tempo 1.100
 bacino 0 0.6147 -0.2078
 bacino_pitch 26.13
 schiena 5.01
 testa -16.03
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.80
 tempo 1.200
 bacino 0 0.5804 -0.2142
 bacino_pitch 26.90
 schiena 5.41
 testa -17.64
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.88
 tempo 1.300
 bacino 0 0.5537 -0.2199
 bacino_pitch 27.49
 schiena 5.72
 testa -18.89
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.94
 tempo 1.400
 bacino 0 0.5362 -0.2237
 bacino_pitch 27.87
 schiena 5.93
 testa -19.71
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.99
 tempo 1.500
 bacino 0 0.5300 -0.2250
 bacino_pitch 28.00
 schiena 6.00
 testa -20.00
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 1.00
 tempo 1.600
 bacino 0 0.5300 -0.2250
 bacino_pitch 28.00
 schiena 6.00
 testa -20.00
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 1.00
 tempo 1.700
 bacino 0 0.5300 -0.2250
 bacino_pitch 28.00
 schiena 6.00
 testa -20.00
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 1.00
 tempo 1.800
 bacino 0 0.5384 -0.2232
 bacino_pitch 27.82
 schiena 5.90
 testa -19.61
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.98
 tempo 1.900
 bacino 0 0.5616 -0.2182
 bacino_pitch 27.32
 schiena 5.63
 testa -18.52
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.93
 tempo 2.000
 bacino 0 0.5967 -0.2111
 bacino_pitch 26.54
 schiena 5.22
 testa -16.88
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.84
 tempo 2.100
 bacino 0 0.6407 -0.2029
 bacino_pitch 25.54
 schiena 4.70
 testa -14.81
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.74
 tempo 2.200
 bacino 0 0.6906 -0.1935
 bacino_pitch 24.42
 schiena 4.12
 testa -12.48
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.62
 tempo 2.300
 bacino 0 0.7435 -0.1742
 bacino_pitch 22.30
 schiena 3.50
 testa -10.00
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.50
 tempo 2.400
 bacino 0 0.7964 -0.1500
 bacino_pitch 19.69
 schiena 2.88
 testa -7.52
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.38
 tempo 2.500
 bacino 0 0.8463 -0.1272
 bacino_pitch 17.23
 schiena 2.30
 testa -5.19
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.26
 tempo 2.600
 bacino 0 0.8903 -0.0812
 bacino_pitch 11.29
 schiena 1.78
 testa -3.12
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.16
 tempo 2.700
 bacino 0 0.9254 -0.0421
 bacino_pitch 6.19
 schiena 1.37
 testa -1.48
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.07
 tempo 2.800
 bacino 0 0.9486 -0.0113
 bacino_pitch 2.39
 schiena 1.10
 testa -0.39
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.02
 tempo 2.900
 bacino 0 0.9570 0.0000
 bacino_pitch 1.00
 schiena 1.00
 testa 0.00
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.00
 tempo 3.000
 bacino 0 0.9570 0.0000
 bacino_pitch 1.00
 schiena 1.00
 testa 0.00
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.00
 tempo 3.100
 bacino 0 0.9570 0.0000
 bacino_pitch 1.00
 schiena 1.00
 testa 0.00
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.00
 tempo 3.200
 bacino 0 0.9570 0.0000
 bacino_pitch 1.00
 schiena 1.00
 testa 0.00
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.00
 tempo 3.300
 bacino 0 0.9570 0.0000
 bacino_pitch 1.00
 schiena 1.00
 testa 0.00
-mani_tronco 0.275 0.0 0.125
+mani_tronco 0.265 -0.03 0.235
 respiro 0.00

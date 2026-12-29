@@ -29,6 +29,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.50
 tempo 0.100
@@ -44,6 +45,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.58
 tempo 0.200
@@ -59,6 +61,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.65
 tempo 0.300
@@ -74,6 +77,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.73
 tempo 0.400
@@ -89,6 +93,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.79
 tempo 0.500
@@ -104,6 +109,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.85
 tempo 0.600
@@ -119,6 +125,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.90
 tempo 0.700
@@ -134,6 +141,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.95
 tempo 0.800
@@ -149,6 +157,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.98
 tempo 0.900
@@ -164,6 +173,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.99
 tempo 1.000
@@ -179,6 +189,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 1.00
 tempo 1.100
@@ -194,6 +205,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.99
 tempo 1.200
@@ -209,6 +221,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 -0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.98
 tempo 1.300
@@ -217,13 +230,14 @@ bacino_pitch 1
 schiena -0.30
 testa 1.73
 mani_tronco_dx 0.2115 0.3090 0.5128
-mani_tronco_sx -0.3521 -0.4453 -0.1505
+mani_tronco_sx -0.3516 -0.4453 -0.1505
 gomiti_dx 0.3000 -0.6630 0.1111
-gomiti_sx -0.3559 -0.0126 -0.9907
+gomiti_sx -0.3482 -0.0168 -0.9770
 palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 0.9832 0.0000 -0.0168
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0020 0.0167 0.0000
+scapole_sx -0.0003 -0.0005
 pugno 0.20
 respiro 0.95
 tempo 1.400
@@ -232,13 +246,14 @@ bacino_pitch 1
 schiena -0.50
 testa 2.00
 mani_tronco_dx 0.2086 0.4062 0.4398
-mani_tronco_sx -0.3311 -0.4319 -0.1607
+mani_tronco_sx -0.3293 -0.4322 -0.1607
 gomiti_dx 0.3000 -0.6902 0.1764
-gomiti_sx -0.3723 -0.0478 -0.9650
+gomiti_sx -0.3434 -0.0637 -0.9130
 palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 0.9363 0.0000 -0.0637
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0076 0.0633 0.0000
+scapole_sx -0.0011 -0.0019
 pugno 0.20
 respiro 0.90
 tempo 1.500
@@ -247,13 +262,14 @@ bacino_pitch 1
 schiena -0.70
 testa 2.27
 mani_tronco_dx 0.2063 0.4984 0.3263
-mani_tronco_sx -0.3010 -0.4193 -0.1700
+mani_tronco_sx -0.2978 -0.4198 -0.1700
 gomiti_dx 0.3000 -0.7000 0.2000
-gomiti_sx -0.3973 -0.1014 -0.9256
+gomiti_sx -0.3359 -0.1352 -0.8155
 palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 0.8648 0.0000 -0.1352
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0161 0.1342 0.0000
+scapole_sx -0.0023 -0.0041
 pugno 0.20
 respiro 0.85
 tempo 1.600
@@ -262,13 +278,14 @@ bacino_pitch 1
 schiena -0.90
 testa 2.54
 mani_tronco_dx 0.2038 0.5707 0.2004
-mani_tronco_sx -0.2659 -0.4065 -0.1781
+mani_tronco_sx -0.2616 -0.4072 -0.1781
 gomiti_dx 0.3000 -0.7000 0.2000
-gomiti_sx -0.4290 -0.1693 -0.8758
+gomiti_sx -0.3265 -0.2258 -0.6918
 palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 0.7742 0.0000 -0.2258
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0269 0.2242 0.0000
+scapole_sx -0.0038 -0.0068
 pugno 0.20
 respiro 0.79
 tempo 1.700
@@ -277,13 +294,14 @@ bacino_pitch 1
 schiena -1.10
 testa 2.80
 mani_tronco_dx 0.2000 0.6000 0.1000
-mani_tronco_sx -0.2296 -0.3929 -0.1844
+mani_tronco_sx -0.2252 -0.3935 -0.1844
 gomiti_dx 0.2913 -0.6174 0.1976
-gomiti_sx -0.4655 -0.2475 -0.8185
+gomiti_sx -0.3157 -0.3300 -0.5496
 palmo_dx -0.9514 0.0000 0.0486
 palmo_sx 0.6700 0.0000 -0.3300
 dita_dx -0.0117 -0.0469 -0.0047
 dita_sx 0.0393 0.3276 0.0000
+scapole_sx -0.0056 -0.0099
 pugno 0.21
 respiro 0.73
 tempo 1.800
@@ -291,14 +309,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -1.28
 testa 3.04
-mani_tronco_dx 0.1912 0.5722 0.0264
-mani_tronco_sx -0.1964 -0.3776 -0.1885
+mani_tronco_dx 0.1916 0.5719 0.0260
+mani_tronco_sx -0.1931 -0.3781 -0.1885
 gomiti_dx 0.2684 -0.4018 0.1912
-gomiti_sx -0.5048 -0.3318 -0.7567
+gomiti_sx -0.3040 -0.4424 -0.3961
 palmo_dx -0.8246 0.0000 0.1754
 palmo_sx 0.5576 0.0000 -0.4424
 dita_dx -0.0423 -0.1694 -0.0169
 dita_sx 0.0527 0.4393 0.0000
+scapole_sx -0.0075 -0.0133
 pugno 0.23
 respiro 0.65
 tempo 1.900
@@ -306,14 +325,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -1.45
 testa 3.27
-mani_tronco_dx 0.1764 0.5071 -0.0387
+mani_tronco_dx 0.1773 0.5064 -0.0395
 mani_tronco_sx -0.1700 -0.3600 -0.1900
 gomiti_dx 0.2366 -0.1016 0.1824
-gomiti_sx -0.5452 -0.4182 -0.6933
+gomiti_sx -0.2920 -0.5576 -0.2389
 palmo_dx -0.6480 0.0000 0.3520
 palmo_sx 0.4424 0.0000 -0.5576
 dita_dx -0.0850 -0.3399 -0.0340
 dita_sx 0.0664 0.5536 0.0000
+scapole_sx -0.0095 -0.0167
 pugno 0.25
 respiro 0.58
 tempo 2.000
@@ -321,14 +341,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -1.61
 testa 3.47
-mani_tronco_dx 0.1589 0.4324 -0.0859
-mani_tronco_sx -0.1472 -0.3349 -0.1872
+mani_tronco_dx 0.1595 0.4319 -0.0866
+mani_tronco_sx -0.1525 -0.3332 -0.1871
 gomiti_dx 0.2010 0.2349 0.1725
-gomiti_sx -0.5845 -0.5025 -0.6315
+gomiti_sx -0.2803 -0.6700 -0.0854
 palmo_dx -0.4501 0.0000 0.5499
 palmo_sx 0.3300 0.0000 -0.6700
 dita_dx -0.1328 -0.5310 -0.0531
 dita_sx 0.0798 0.6652 0.0000
+scapole_sx -0.0114 -0.0201
 pugno 0.28
 respiro 0.50
 tempo 2.100
@@ -336,14 +357,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -1.74
 testa 3.65
-mani_tronco_dx 0.1397 0.3682 -0.1100
-mani_tronco_sx -0.1232 -0.3009 -0.1801
+mani_tronco_dx 0.1379 0.3692 -0.1092
+mani_tronco_sx -0.1350 -0.2957 -0.1797
 gomiti_dx 0.1667 0.5593 0.1630
-gomiti_sx -0.6210 -0.5807 -0.5742
+gomiti_sx -0.2695 -0.7742 0.0568
 palmo_dx -0.2593 0.0000 0.7407
 palmo_sx 0.2258 0.0000 -0.7742
 dita_dx -0.1788 -0.7153 -0.0715
 dita_sx 0.0922 0.7687 0.0000
+scapole_sx -0.0132 -0.0232
 pugno 0.31
 respiro 0.42
 tempo 2.200
@@ -351,14 +373,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -1.85
 testa 3.80
-mani_tronco_dx 0.1124 0.2936 -0.1281
-mani_tronco_sx -0.0997 -0.2626 -0.1703
+mani_tronco_dx 0.1025 0.2979 -0.1256
+mani_tronco_sx -0.1185 -0.2529 -0.1695
 gomiti_dx 0.1387 0.8232 0.1552
-gomiti_sx -0.6527 -0.6486 -0.5244
+gomiti_sx -0.2601 -0.8648 0.1805
 palmo_dx -0.1040 0.0000 0.8960
 palmo_sx 0.1352 0.0000 -0.8648
 dita_dx -0.2163 -0.8652 -0.0865
 dita_sx 0.1030 0.8587 0.0000
+scapole_sx -0.0147 -0.0259
 pugno 0.33
 respiro 0.35
 tempo 2.300
@@ -366,14 +389,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -1.93
 testa 3.91
-mani_tronco_dx 0.0816 0.2162 -0.1429
-mani_tronco_sx -0.0784 -0.2247 -0.1597
+mani_tronco_dx 0.0605 0.2246 -0.1388
+mani_tronco_sx -0.1040 -0.2103 -0.1585
 gomiti_dx 0.1223 0.9783 0.1506
-gomiti_sx -0.6777 -0.7022 -0.4850
+gomiti_sx -0.2526 -0.9363 0.2780
 palmo_dx -0.0127 0.0000 0.9873
 palmo_sx 0.0637 0.0000 -0.9363
 dita_dx -0.2383 -0.9533 -0.0953
 dita_sx 0.1116 0.9296 0.0000
+scapole_sx -0.0159 -0.0281
 pugno 0.34
 respiro 0.27
 tempo 2.400
@@ -381,14 +405,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -1.98
 testa 3.98
-mani_tronco_dx 0.0544 0.1504 -0.1535
-mani_tronco_sx -0.0610 -0.1919 -0.1499
+mani_tronco_dx 0.0225 0.1627 -0.1483
+mani_tronco_sx -0.0924 -0.1732 -0.1483
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.6941 -0.7374 -0.4593
+gomiti_sx -0.2478 -0.9832 0.3420
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0168 0.0000 -0.9832
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1171 0.9762 0.0000
+scapole_sx -0.0167 -0.0295
 pugno 0.35
 respiro 0.21
 tempo 2.500
@@ -396,14 +421,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0374 0.1106 -0.1592
-mani_tronco_sx -0.0493 -0.1687 -0.1428
+mani_tronco_dx -0.0015 0.1253 -0.1533
+mani_tronco_sx -0.0848 -0.1469 -0.1409
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.15
 tempo 2.600
@@ -411,14 +437,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.10
 tempo 2.700
@@ -426,14 +453,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.05
 tempo 2.800
@@ -441,14 +469,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.02
 tempo 2.900
@@ -456,14 +485,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.01
 tempo 3.000
@@ -471,14 +501,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.00
 tempo 3.100
@@ -486,14 +517,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.01
 tempo 3.200
@@ -501,14 +533,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.02
 tempo 3.300
@@ -516,14 +549,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.05
 tempo 3.400
@@ -531,14 +565,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.10
 tempo 3.500
@@ -546,14 +581,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.15
 tempo 3.600
@@ -561,14 +597,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.21
 tempo 3.700
@@ -576,14 +613,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.27
 tempo 3.800
@@ -591,14 +629,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.35
 tempo 3.900
@@ -606,14 +645,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.42
 tempo 4.000
@@ -621,14 +661,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.50
 tempo 4.100
@@ -636,14 +677,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.42
 tempo 4.200
@@ -651,14 +693,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.35
 tempo 4.300
@@ -666,14 +709,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.27
 tempo 4.400
@@ -681,14 +725,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.21
 tempo 4.500
@@ -696,14 +741,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.15
 tempo 4.600
@@ -711,14 +757,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.10
 tempo 4.700
@@ -726,14 +773,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.05
 tempo 4.800
@@ -741,14 +789,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.02
 tempo 4.900
@@ -756,14 +805,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.01
 tempo 5.000
@@ -771,14 +821,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.00
 tempo 5.100
@@ -786,14 +837,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.01
 tempo 5.200
@@ -801,14 +853,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.02
 tempo 5.300
@@ -816,14 +869,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.05
 tempo 5.400
@@ -831,14 +885,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0350 0.1050 -0.1600
-mani_tronco_sx -0.0450 -0.1600 -0.1400
+mani_tronco_dx -0.0050 0.1200 -0.1540
+mani_tronco_sx -0.0820 -0.1370 -0.1380
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.10
 tempo 5.500
@@ -846,14 +901,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -2.00
 testa 4.00
-mani_tronco_dx 0.0374 0.1106 -0.1592
-mani_tronco_sx -0.0493 -0.1687 -0.1428
+mani_tronco_dx -0.0015 0.1253 -0.1533
+mani_tronco_sx -0.0848 -0.1469 -0.1409
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.7000 -0.7500 -0.4500
+gomiti_sx -0.2460 -1.0000 0.3650
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0000 0.0000 -1.0000
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1191 0.9929 0.0000
+scapole_sx -0.0170 -0.0300
 pugno 0.35
 respiro 0.15
 tempo 5.600
@@ -861,14 +917,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -1.98
 testa 3.98
-mani_tronco_dx 0.0544 0.1504 -0.1535
-mani_tronco_sx -0.0610 -0.1919 -0.1499
+mani_tronco_dx 0.0225 0.1627 -0.1483
+mani_tronco_sx -0.0924 -0.1732 -0.1483
 gomiti_dx 0.1200 1.0000 0.1500
-gomiti_sx -0.6941 -0.7374 -0.4593
+gomiti_sx -0.2478 -0.9832 0.3420
 palmo_dx 0.0000 0.0000 1.0000
 palmo_sx 0.0168 0.0000 -0.9832
 dita_dx -0.2414 -0.9656 -0.0966
 dita_sx 0.1171 0.9762 0.0000
+scapole_sx -0.0167 -0.0295
 pugno 0.35
 respiro 0.21
 tempo 5.700
@@ -876,14 +933,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -1.93
 testa 3.91
-mani_tronco_dx 0.0816 0.2162 -0.1429
-mani_tronco_sx -0.0784 -0.2247 -0.1597
+mani_tronco_dx 0.0605 0.2246 -0.1388
+mani_tronco_sx -0.1040 -0.2103 -0.1585
 gomiti_dx 0.1223 0.9783 0.1506
-gomiti_sx -0.6777 -0.7022 -0.4850
+gomiti_sx -0.2526 -0.9363 0.2780
 palmo_dx -0.0127 0.0000 0.9873
 palmo_sx 0.0637 0.0000 -0.9363
 dita_dx -0.2383 -0.9533 -0.0953
 dita_sx 0.1116 0.9296 0.0000
+scapole_sx -0.0159 -0.0281
 pugno 0.34
 respiro 0.27
 tempo 5.800
@@ -891,14 +949,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -1.85
 testa 3.80
-mani_tronco_dx 0.1124 0.2936 -0.1281
-mani_tronco_sx -0.0997 -0.2626 -0.1703
+mani_tronco_dx 0.1025 0.2979 -0.1256
+mani_tronco_sx -0.1185 -0.2529 -0.1695
 gomiti_dx 0.1387 0.8232 0.1552
-gomiti_sx -0.6527 -0.6486 -0.5244
+gomiti_sx -0.2601 -0.8648 0.1805
 palmo_dx -0.1040 0.0000 0.8960
 palmo_sx 0.1352 0.0000 -0.8648
 dita_dx -0.2163 -0.8652 -0.0865
 dita_sx 0.1030 0.8587 0.0000
+scapole_sx -0.0147 -0.0259
 pugno 0.33
 respiro 0.35
 tempo 5.900
@@ -906,14 +965,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -1.74
 testa 3.65
-mani_tronco_dx 0.1397 0.3682 -0.1100
-mani_tronco_sx -0.1232 -0.3009 -0.1801
+mani_tronco_dx 0.1379 0.3692 -0.1092
+mani_tronco_sx -0.1350 -0.2957 -0.1797
 gomiti_dx 0.1667 0.5593 0.1630
-gomiti_sx -0.6210 -0.5807 -0.5742
+gomiti_sx -0.2695 -0.7742 0.0568
 palmo_dx -0.2593 0.0000 0.7407
 palmo_sx 0.2258 0.0000 -0.7742
 dita_dx -0.1788 -0.7153 -0.0715
 dita_sx 0.0922 0.7687 0.0000
+scapole_sx -0.0132 -0.0232
 pugno 0.31
 respiro 0.42
 tempo 6.000
@@ -921,14 +981,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -1.61
 testa 3.47
-mani_tronco_dx 0.1589 0.4324 -0.0859
-mani_tronco_sx -0.1472 -0.3349 -0.1872
+mani_tronco_dx 0.1595 0.4319 -0.0866
+mani_tronco_sx -0.1525 -0.3332 -0.1871
 gomiti_dx 0.2010 0.2349 0.1725
-gomiti_sx -0.5845 -0.5025 -0.6315
+gomiti_sx -0.2803 -0.6700 -0.0854
 palmo_dx -0.4501 0.0000 0.5499
 palmo_sx 0.3300 0.0000 -0.6700
 dita_dx -0.1328 -0.5310 -0.0531
 dita_sx 0.0798 0.6652 0.0000
+scapole_sx -0.0114 -0.0201
 pugno 0.28
 respiro 0.50
 tempo 6.100
@@ -936,14 +997,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -1.45
 testa 3.27
-mani_tronco_dx 0.1764 0.5071 -0.0387
+mani_tronco_dx 0.1773 0.5064 -0.0395
 mani_tronco_sx -0.1700 -0.3600 -0.1900
 gomiti_dx 0.2366 -0.1016 0.1824
-gomiti_sx -0.5452 -0.4182 -0.6933
+gomiti_sx -0.2920 -0.5576 -0.2389
 palmo_dx -0.6480 0.0000 0.3520
 palmo_sx 0.4424 0.0000 -0.5576
 dita_dx -0.0850 -0.3399 -0.0340
 dita_sx 0.0664 0.5536 0.0000
+scapole_sx -0.0095 -0.0167
 pugno 0.25
 respiro 0.58
 tempo 6.200
@@ -951,14 +1013,15 @@ bacino 0 0.962 0
 bacino_pitch 1
 schiena -1.28
 testa 3.04
-mani_tronco_dx 0.1912 0.5722 0.0264
-mani_tronco_sx -0.1964 -0.3776 -0.1885
+mani_tronco_dx 0.1916 0.5719 0.0260
+mani_tronco_sx -0.1931 -0.3781 -0.1885
 gomiti_dx 0.2684 -0.4018 0.1912
-gomiti_sx -0.5048 -0.3318 -0.7567
+gomiti_sx -0.3040 -0.4424 -0.3961
 palmo_dx -0.8246 0.0000 0.1754
 palmo_sx 0.5576 0.0000 -0.4424
 dita_dx -0.0423 -0.1694 -0.0169
 dita_sx 0.0527 0.4393 0.0000
+scapole_sx -0.0075 -0.0133
 pugno 0.23
 respiro 0.65
 tempo 6.300
@@ -967,13 +1030,14 @@ bacino_pitch 1
 schiena -1.10
 testa 2.80
 mani_tronco_dx 0.2000 0.6000 0.1000
-mani_tronco_sx -0.2296 -0.3929 -0.1844
+mani_tronco_sx -0.2252 -0.3935 -0.1844
 gomiti_dx 0.2913 -0.6174 0.1976
-gomiti_sx -0.4655 -0.2475 -0.8185
+gomiti_sx -0.3157 -0.3300 -0.5496
 palmo_dx -0.9514 0.0000 0.0486
 palmo_sx 0.6700 0.0000 -0.3300
 dita_dx -0.0117 -0.0469 -0.0047
 dita_sx 0.0393 0.3276 0.0000
+scapole_sx -0.0056 -0.0099
 pugno 0.21
 respiro 0.73
 tempo 6.400
@@ -982,13 +1046,14 @@ bacino_pitch 1
 schiena -0.90
 testa 2.54
 mani_tronco_dx 0.2038 0.5707 0.2004
-mani_tronco_sx -0.2659 -0.4065 -0.1781
+mani_tronco_sx -0.2616 -0.4072 -0.1781
 gomiti_dx 0.3000 -0.7000 0.2000
-gomiti_sx -0.4290 -0.1693 -0.8758
+gomiti_sx -0.3265 -0.2258 -0.6918
 palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 0.7742 0.0000 -0.2258
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0269 0.2242 0.0000
+scapole_sx -0.0038 -0.0068
 pugno 0.20
 respiro 0.79
 tempo 6.500
@@ -997,13 +1062,14 @@ bacino_pitch 1
 schiena -0.70
 testa 2.27
 mani_tronco_dx 0.2063 0.4984 0.3263
-mani_tronco_sx -0.3010 -0.4193 -0.1700
+mani_tronco_sx -0.2978 -0.4198 -0.1700
 gomiti_dx 0.3000 -0.7000 0.2000
-gomiti_sx -0.3973 -0.1014 -0.9256
+gomiti_sx -0.3359 -0.1352 -0.8155
 palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 0.8648 0.0000 -0.1352
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0161 0.1342 0.0000
+scapole_sx -0.0023 -0.0041
 pugno 0.20
 respiro 0.85
 tempo 6.600
@@ -1012,13 +1078,14 @@ bacino_pitch 1
 schiena -0.50
 testa 2.00
 mani_tronco_dx 0.2086 0.4062 0.4398
-mani_tronco_sx -0.3311 -0.4319 -0.1607
+mani_tronco_sx -0.3293 -0.4322 -0.1607
 gomiti_dx 0.3000 -0.6902 0.1764
-gomiti_sx -0.3723 -0.0478 -0.9650
+gomiti_sx -0.3434 -0.0637 -0.9130
 palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 0.9363 0.0000 -0.0637
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0076 0.0633 0.0000
+scapole_sx -0.0011 -0.0019
 pugno 0.20
 respiro 0.90
 tempo 6.700
@@ -1027,13 +1094,14 @@ bacino_pitch 1
 schiena -0.30
 testa 1.73
 mani_tronco_dx 0.2115 0.3090 0.5128
-mani_tronco_sx -0.3521 -0.4453 -0.1505
+mani_tronco_sx -0.3516 -0.4453 -0.1505
 gomiti_dx 0.3000 -0.6630 0.1111
-gomiti_sx -0.3559 -0.0126 -0.9907
+gomiti_sx -0.3482 -0.0168 -0.9770
 palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 0.9832 0.0000 -0.0168
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0020 0.0167 0.0000
+scapole_sx -0.0003 -0.0005
 pugno 0.20
 respiro 0.95
 tempo 6.800
@@ -1049,6 +1117,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.98
 tempo 6.900
@@ -1064,6 +1133,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.99
 tempo 7.000
@@ -1079,6 +1149,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 1.00
 tempo 7.100
@@ -1094,6 +1165,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.99
 tempo 7.200
@@ -1109,6 +1181,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.98
 tempo 7.300
@@ -1124,6 +1197,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.95
 tempo 7.400
@@ -1139,6 +1213,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.90
 tempo 7.500
@@ -1154,6 +1229,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.85
 tempo 7.600
@@ -1169,6 +1245,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.79
 tempo 7.700
@@ -1184,6 +1261,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.73
 tempo 7.800
@@ -1199,6 +1277,7 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.65
 tempo 7.900
@@ -1214,5 +1293,6 @@ palmo_dx -1.0000 0.0000 0.0000
 palmo_sx 1.0000 0.0000 0.0000
 dita_dx -0.0000 -0.0000 -0.0000
 dita_sx 0.0000 0.0000 0.0000
+scapole_sx -0.0000 -0.0000
 pugno 0.20
 respiro 0.58
