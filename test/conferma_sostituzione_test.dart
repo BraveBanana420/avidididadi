@@ -191,6 +191,38 @@ void main() {
     expect(find.textContaining('Giri fissi'), findsOneWidget);
   });
 
+  testWidgets('il giorno non si ripete nel riquadro sotto il titolo', (
+    t,
+  ) async {
+    final s = await salvati(t);
+    final oggi = soloData(DateTime.now());
+    final giorno = DateTime(oggi.year, oggi.month, oggi.day + 1);
+    await t.runAsync(() => s.programmaCircuito('c1', giorno));
+    Widget scheda(DateTime g, List<PianoRiga> previsti) => SchedaGiorno(
+      state: s,
+      giorno: g,
+      fatti: const [],
+      previsti: previsti,
+      onModifica: () {},
+      onOggi: g == oggi ? null : () {},
+    );
+    PianoRiga corsa(DateTime g) =>
+        PianoRiga(data: g, fascia: 'Mattina', sport: 'Corsa');
+    // Un altro giorno: il titolo dice quando, il riquadro solo il momento.
+    await mostra(t, scheda(giorno, [corsa(giorno)]));
+    expect(find.text('Domani'), findsOneWidget);
+    expect(find.text('MATTINA'), findsOneWidget);
+    expect(find.textContaining('DOMANI'), findsNothing);
+    // Il circuito non ha un momento: nessuna riga.
+    await mostra(t, scheda(giorno, const []));
+    expect(find.byType(HeroCircuito), findsOneWidget);
+    expect(find.text('Domani'), findsOneWidget);
+    expect(find.textContaining('DOMANI'), findsNothing);
+    // Oggi il titolo non c'è: il giorno resta nel riquadro.
+    await mostra(t, scheda(oggi, [corsa(oggi)]));
+    expect(find.text('OGGI · MATTINA'), findsOneWidget);
+  });
+
   testWidgets('nel giorno c\'è il tasto per iniziare ma non la X', (t) async {
     final s = await salvati(t);
     final oggi = soloData(DateTime.now());
