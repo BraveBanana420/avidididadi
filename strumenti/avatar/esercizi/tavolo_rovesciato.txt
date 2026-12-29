@@ -1,0 +1,52 @@
+# tavolo rovesciato: da seduti, mani dietro e piedi a terra, il bacino sale finche' busto e cosce sono in linea
+muscoli glutei
+muscoli_secondari tricipiti spalle femorali
+durata 4.4
+tre_d si
+elastico 0.3
+camera_yaw 74
+camera_altezza 8
+camera_centro 0 0.36 0
+zoom 1.3
+piedi 0.14 0.09 0.44
+piedi_yaw 4
+ginocchia 0.06 1 0.3
+mani_mondo 0.21 0.023 -0.455
+palmo 0 -1 0
+gomiti 0.25 0 -1
+tempo 0
+bacino 0 0.145 0.02
+bacino_pitch -34
+schiena 6
+testa 8
+respiro 1
+tempo 0.9
+bacino 0 0.33 0.015
+bacino_pitch -62
+schiena 2
+testa 10
+respiro 0.5
+tempo 1.7
+bacino 0 0.565 0.02
+bacino_pitch -84
+schiena -1
+testa 4
+respiro 0
+tempo 2.4
+bacino 0 0.575 0.02
+bacino_pitch -84
+schiena -1
+testa 3
+respiro 0.5
+tempo 3.3
+bacino 0 0.33 0.015
+bacino_pitch -62
+schiena 2
+testa 10
+respiro 0.8
+tempo 4.2
+bacino 0 0.145 0.02
+bacino_pitch -34
+schiena 6
+testa 8
+respiro 1

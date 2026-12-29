@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:video_player/video_player.dart';
@@ -8,19 +9,21 @@ import 'animazioni_esercizi.dart';
 /// Il video di un esercizio, muto e ripetuto all'infinito.
 ///
 /// Sotto c'è il suo primo fotogramma, che si vede finché il video non parte.
+/// Finché [file] è null (da scaricare, o senza rete) c'è solo quello.
 /// Se il telefono non riesce a leggerlo resta quello. Il video si ferma quando
 /// è coperto da un'altra pagina o dal 3D (TickerMode) e, da solo,
 /// quando l'app va in secondo piano.
 class VideoAvatar extends StatefulWidget {
   final AvatarEsercizio avatar;
-  const VideoAvatar(this.avatar, {super.key});
+  final File? file;
+  const VideoAvatar(this.avatar, {super.key, required this.file});
 
   @override
   State<VideoAvatar> createState() => _VideoAvatarState();
 }
 
 class _VideoAvatarState extends State<VideoAvatar> {
-  late final VideoPlayerController _video;
+  VideoPlayerController? _video;
   bool _pronto = false;
   bool _guasto = false;
   bool _attivo = true;
@@ -28,8 +31,23 @@ class _VideoAvatarState extends State<VideoAvatar> {
   @override
   void initState() {
     super.initState();
-    _video = VideoPlayerController.asset(
-      widget.avatar.video,
+    _apri();
+  }
+
+  @override
+  void didUpdateWidget(VideoAvatar vecchio) {
+    super.didUpdateWidget(vecchio);
+    if (vecchio.file?.path == widget.file?.path) return;
+    _chiudi();
+    _pronto = _guasto = false;
+    _apri();
+  }
+
+  void _apri() {
+    final file = widget.file;
+    if (file == null) return;
+    final video = _video = VideoPlayerController.file(
+      file,
       // Il video è muto: la musica di chi si allena non si deve fermare. E lo
       // schermo resta acceso solo se lo chiede l'allenamento, non per il video.
       videoPlayerOptions: VideoPlayerOptions(
@@ -37,26 +55,28 @@ class _VideoAvatarState extends State<VideoAvatar> {
         preventsDisplaySleepDuringVideoPlayback: false,
       ),
     )..addListener(_controlla);
-    unawaited(_prepara());
+    unawaited(_prepara(video));
   }
 
-  Future<void> _prepara() async {
+  Future<void> _prepara(VideoPlayerController video) async {
+    // Cambiato o chiuso mentre si preparava.
+    bool vecchio() => !mounted || _video != video;
     try {
-      await _video.initialize();
-      if (!mounted) return;
-      await _video.setLooping(true);
-      await _video.setVolume(0);
-      if (!mounted) return;
+      await video.initialize();
+      if (vecchio()) return;
+      await video.setLooping(true);
+      await video.setVolume(0);
+      if (vecchio()) return;
       setState(() => _pronto = true);
       _aggiorna();
     } catch (_) {
-      if (mounted) setState(() => _guasto = true);
+      if (!vecchio()) setState(() => _guasto = true);
     }
   }
 
   /// Un errore può arrivare anche a video già partito.
   void _controlla() {
-    if (_video.value.hasError && !_guasto && mounted) {
+    if ((_video?.value.hasError ?? false) && !_guasto && mounted) {
       setState(() => _guasto = true);
     }
   }
@@ -69,14 +89,21 @@ class _VideoAvatarState extends State<VideoAvatar> {
   }
 
   void _aggiorna() {
-    if (!_pronto || _guasto) return;
-    unawaited(_attivo ? _video.play() : _video.pause());
+    final video = _video;
+    if (video == null || !_pronto || _guasto) return;
+    unawaited(_attivo ? video.play() : video.pause());
+  }
+
+  void _chiudi() {
+    final video = _video;
+    _video = null;
+    video?.removeListener(_controlla);
+    if (video != null) unawaited(video.dispose());
   }
 
   @override
   void dispose() {
-    _video.removeListener(_controlla);
-    unawaited(_video.dispose());
+    _chiudi();
     super.dispose();
   }
 
@@ -86,8 +113,8 @@ class _VideoAvatarState extends State<VideoAvatar> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        Image.asset(
-          widget.avatar.fermo,
+        Image(
+          image: immagineFerma(widget.avatar.fermo),
           fit: BoxFit.contain,
           gaplessPlayback: true,
           filterQuality: FilterQuality.medium,
@@ -98,7 +125,8 @@ class _VideoAvatarState extends State<VideoAvatar> {
             ),
           ),
         ),
-        if (_pronto && !_guasto) VideoPlayer(_video),
+        if (_video case final video? when _pronto && !_guasto)
+          VideoPlayer(video),
       ],
     );
   }

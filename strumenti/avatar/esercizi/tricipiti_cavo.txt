@@ -76,7 +76,7 @@ bacino 0 0.955 -0.03
 bacino_pitch 7
 schiena 1
 testa -4
-mani_mondo 0.1700 0.8844 0.1024
+mani_mondo 0.1700 0.8844 0.1280
 palmo 0 -0.052 -0.497
 respiro 0.00
 tempo 1.150
@@ -84,7 +84,7 @@ bacino 0 0.955 -0.03
 bacino_pitch 7
 schiena 1
 testa -4
-mani_mondo 0.1700 0.8844 0.1024
+mani_mondo 0.1700 0.8844 0.1280
 palmo 0 -0.052 -0.497
 respiro 0.00
 tempo 1.400

@@ -3,6 +3,7 @@
 muscoli petto
 muscoli_secondari spalle tricipiti
 durata 3.2
+gomiti_max 44
 tre_d si
 elastico 0.8
 morbido 0.06

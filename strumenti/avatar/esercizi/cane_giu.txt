@@ -1,0 +1,55 @@
+# cane a testa in giu': dal plank il bacino sale, poi si spingono i talloni verso terra
+muscoli femorali
+muscoli_secondari polpacci spalle dorsali
+durata 6
+tre_d si
+camera_yaw 76
+camera_altezza 8
+camera_centro 0 0.48 0.12
+zoom 1.2
+palmo 0 -1 0
+gomiti 0.3 0.4 -1
+mani_mondo 0.20 0.023 0.665
+ginocchia 0.05 0 1
+tempo 0
+bacino 0 0.80 0.02
+bacino_pitch 137
+schiena 4
+testa 6
+piedi 0.11 0.165 -0.455
+piedi_pitch 32
+respiro 0
+scapole 0.01 0.01
+tempo 1.5
+bacino 0 0.865 -0.02
+bacino_pitch 143
+schiena -2
+testa 2
+piedi 0.11 0.115 -0.455
+piedi_pitch 9
+respiro 0.6
+scapole 0.02 0
+tempo 2.7
+bacino 0 0.875 -0.03
+bacino_pitch 144
+schiena -4
+testa 0
+piedi 0.11 0.108 -0.455
+piedi_pitch 6
+respiro 1
+scapole 0.022 0
+tempo 4.2
+bacino 0 0.872 -0.028
+bacino_pitch 144
+schiena -4
+testa 1
+respiro 0.2
+tempo 5.4
+bacino 0 0.81 0.012
+bacino_pitch 138
+schiena 3
+testa 5
+piedi 0.11 0.160 -0.455
+piedi_pitch 30
+respiro 0.1
+scapole 0.01 0.01

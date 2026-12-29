@@ -9,12 +9,9 @@ import 'package:webview_flutter/webview_flutter.dart';
 import 'animazioni_esercizi.dart';
 import 'l10n/lingua.dart';
 import 'pulse.dart';
+import 'scarica_animazioni.dart';
 import 'storage.dart';
 import 'video_avatar.dart';
-
-/// La pagina del visore 3D, uguale per tutti gli esercizi (copiata dal kit in
-/// strumenti/avatar/3d: non modificarla qui).
-const paginaAvatar3d = 'assets/avatar/3d/avatar3d.html';
 
 /// Quanto si aspetta il 3D: una WebView troppo vecchia per leggere la pagina
 /// non manda nemmeno l'errore.
@@ -47,6 +44,9 @@ Future<void> _segnaSuggerimento() async {
 /// L'animazione di un esercizio fatta con il kit dell'avatar: il video e, sopra,
 /// la freccia che apre la stessa figura in 3D, da girare col dito.
 ///
+/// La prima volta si scarica: intanto, e se non c'è rete, si vede l'immagine
+/// ferma. Con la rete assente al posto della freccia c'è il tasto per riprovare.
+///
 /// Il 3D nasce solo al tocco della freccia e sparisce quando si chiude. Finché
 /// non è pronto, o se non parte, si vede il video.
 class AnimazioneAvatar extends StatefulWidget {
@@ -61,6 +61,10 @@ class AnimazioneAvatar extends StatefulWidget {
 }
 
 class _AnimazioneAvatarState extends State<AnimazioneAvatar> {
+  AnimazioneScaricata? _scaricata;
+  bool _scaricando = false;
+  bool _mancante = false; // non si è riusciti a scaricarla
+
   WebViewController? _web;
   bool _pronto = false;
   bool _guasto = false; // qui il 3D non funziona: via la freccia
@@ -84,6 +88,37 @@ class _AnimazioneAvatarState extends State<AnimazioneAvatar> {
         _aggiornaPausa();
       },
     );
+    animazioniCancellate.addListener(_cancellata);
+    unawaited(_scarica());
+  }
+
+  Future<void> _scarica() async {
+    final a = widget.avatar;
+    bool vecchio() => !mounted || widget.avatar != a;
+    _scaricata = null;
+    _mancante = _scaricando = false;
+    var pronta = await animazionePronta(a);
+    if (vecchio()) return;
+    if (pronta == null) {
+      setState(() => _scaricando = true);
+      pronta = await scaricaAnimazione(a) ?? await animazioneVecchia(a);
+      if (vecchio()) return;
+    }
+    setState(() {
+      _scaricata = pronta;
+      _scaricando = false;
+      _mancante = pronta == null;
+    });
+  }
+
+  /// Cancellata dal Profilo: si torna all'immagine ferma.
+  void _cancellata() {
+    if (!mounted) return;
+    setState(() {
+      _spegni();
+      _scaricata = null;
+      _mancante = true;
+    });
   }
 
   @override
@@ -106,10 +141,12 @@ class _AnimazioneAvatarState extends State<AnimazioneAvatar> {
       _spegni();
       _guasto = false;
     }
+    if (vecchio.avatar != widget.avatar) unawaited(_scarica());
   }
 
   @override
   void dispose() {
+    animazioniCancellate.removeListener(_cancellata);
     _spegni();
     _vitaApp.dispose();
     _scorrimento?.removeListener(_scorre);
@@ -151,6 +188,8 @@ class _AnimazioneAvatarState extends State<AnimazioneAvatar> {
 
   Future<void> _apri() async {
     final a = widget.avatar;
+    final scaricata = _scaricata;
+    if (scaricata == null) return;
     try {
       final web = WebViewController();
       setState(() => _web = web);
@@ -169,7 +208,7 @@ class _AnimazioneAvatarState extends State<AnimazioneAvatar> {
         ),
       );
       // Chiuso mentre si preparava: non si carica più niente.
-      if (_web == web) await web.loadFlutterAsset(paginaAvatar3d);
+      if (_web == web) await web.loadFile(scaricata.pagina3d);
     } catch (_) {
       _fallito(_web);
     }
@@ -263,7 +302,8 @@ class _AnimazioneAvatarState extends State<AnimazioneAvatar> {
                     enabled: !_pronto,
                     child: VideoAvatar(
                       widget.avatar,
-                      key: ValueKey(widget.avatar.video),
+                      key: ValueKey(widget.avatar.chiave),
+                      file: _scaricata?.video,
                     ),
                   ),
                 ),
@@ -291,7 +331,23 @@ class _AnimazioneAvatarState extends State<AnimazioneAvatar> {
                     ),
                   ),
                 ),
-              if (widget.con3d && !_guasto)
+              if (_scaricando || (_mancante && widget.con3d))
+                Align(
+                  alignment: Alignment.topRight,
+                  child: IconButton.filledTonal(
+                    tooltip: _scaricando
+                        ? l10n.animazioneScarico
+                        : l10n.animazioneScarica,
+                    onPressed: _scaricando ? null : _scarica,
+                    icon: _scaricando
+                        ? const SizedBox.square(
+                            dimension: 20,
+                            child: CircularProgressIndicator(strokeWidth: 2),
+                          )
+                        : const Icon(Icons.download_rounded),
+                  ),
+                ),
+              if (widget.con3d && !_guasto && _scaricata != null)
                 Align(
                   alignment: Alignment.topRight,
                   child: IconButton.filledTonal(

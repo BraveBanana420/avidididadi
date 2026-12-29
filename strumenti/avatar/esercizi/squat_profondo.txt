@@ -1,0 +1,31 @@
+# squat profondo tenuto: talloni a terra, gomiti all'interno delle ginocchia, palmi uniti
+muscoli adduttori glutei
+muscoli_secondari quadricipiti polpacci
+durata 4
+tre_d si
+vivo 0.4
+camera_yaw 40
+camera_altezza 7
+camera_centro 0 0.50 0
+zoom 1.35
+piedi 0.21 0.09 0
+piedi_yaw 26
+ginocchia 0.85 0.1 1
+palmo -1 0 0
+pugno 0.75
+gomiti 0.45 -1 0
+# contatto voluto: mano_dx altra_mano
+# contatto voluto: mano_sx altra_mano
+mani_tronco 0.086 0.0 0.30
+tempo 0
+bacino 0 0.335 -0.175
+bacino_pitch 26
+schiena 10
+testa -18
+respiro 0
+tempo 2
+bacino 0 0.330 -0.172
+bacino_pitch 24
+schiena 7
+testa -16
+respiro 1

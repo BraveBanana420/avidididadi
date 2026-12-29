@@ -1,3 +1,4 @@
+import 'package:allenamenti_app/animazioni_esercizi.dart';
 import 'package:allenamenti_app/esercizi.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -47,7 +48,12 @@ void main() {
       for (final e in esercizi) {
         expect(nomiSchemi, contains(e.schema), reason: e.id);
         expect(e.istruzioni, isNotEmpty, reason: e.id);
-        expect(e.immagini, isNotEmpty, reason: e.id);
+        // Quelli nuovi non hanno foto: hanno l'animazione.
+        expect(
+          e.immagini.isNotEmpty || avatarEsercizi.containsKey(e.id),
+          isTrue,
+          reason: e.id,
+        );
         for (final g in e.attrezzi) {
           expect(chiavi, containsAll(g), reason: e.id);
         }

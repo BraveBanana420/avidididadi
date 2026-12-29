@@ -1,4 +1,8 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
+
+import 'catalogo_nuovo.dart';
 
 /// Animazioni WebP degli esercizi, al posto dei due fotogrammi alternati.
 /// Il .webp va in assets/exercises/animated/ e qui la riga "id dell'esercizio:
@@ -14,26 +18,38 @@ const posizioniFerme = <String>{};
 
 /// L'animazione di un esercizio fatta con il kit dell'avatar 3D (guida in
 /// strumenti/avatar/ISTRUZIONI.md): [nome] è l'esercizio nel kit, [stile] il
-/// disegno della figura. Oltre al video ci sono i dati per girarla col dito.
+/// disegno della figura. Nell'app c'è solo l'immagine ferma: il video e i dati
+/// per girarla col dito si scaricano (scarica_animazioni.dart).
 class AvatarEsercizio {
   final String nome;
   final String stile;
   const AvatarEsercizio(this.nome, this.stile);
 
-  String get video => '$cartellaAvatar${nome}_$stile.mp4';
+  /// Il nome dell'animazione in animazioni_pacchetti.dart.
+  String get chiave => '${nome}_$stile';
 
-  /// Il primo fotogramma del video: si vede finché non parte.
-  String get fermo => '$cartellaAvatar${nome}_$stile.webp';
-  String get dati => '${cartellaAvatar}3d/dati/$nome.js';
+  /// Il primo fotogramma del video: si vede finché non parte. È un file del
+  /// telefono se è arrivato con un catalogo più nuovo dell'app.
+  String get fermo =>
+      catalogoNuovo?.fermo(chiave) ?? '$cartellaAvatar$chiave.webp';
 
   /// I colori della figura: la mappa dei muscoli è diversa per ogni esercizio.
-  String get pelle => stile == 'muscoli'
-      ? '${cartellaAvatar}3d/pelle/${nome}_muscoli.js'
-      : '${cartellaAvatar}3d/pelle/$stile.js';
+  String get pelle => stile == 'muscoli' ? '${nome}_muscoli' : stile;
 }
 
 /// Gli esercizi con l'animazione del kit: vince su [animazioniEsercizi].
-const avatarEsercizi = <String, AvatarEsercizio>{
+Map<String, AvatarEsercizio> get avatarEsercizi {
+  final n = catalogoNuovo;
+  return n == null ? avatarNellApp : {...avatarNellApp, ...n.avatar};
+}
+
+/// L'immagine di [percorso]: compresa nell'app o scaricata.
+ImageProvider immagineFerma(String percorso) => percorso.startsWith('assets/')
+    ? AssetImage(percorso)
+    : FileImage(File(percorso));
+
+/// Quelli compresi in questa versione dell'app.
+const avatarNellApp = <String, AvatarEsercizio>{
   'Bodyweight_Squat': AvatarEsercizio('squat', 'muscoli'),
   'Arm_Circles': AvatarEsercizio('cerchi_braccia', 'muscoli'),
   'Crunches': AvatarEsercizio('crunch', 'muscoli'),
@@ -48,6 +64,27 @@ const avatarEsercizi = <String, AvatarEsercizio>{
     'muscoli',
   ),
   'Plank': AvatarEsercizio('plank', 'muscoli'),
+  'High_Plank': AvatarEsercizio('plank_alto', 'muscoli'),
+  'Sit_Ups': AvatarEsercizio('sit_up', 'muscoli'),
+  'Lying_Leg_Raise': AvatarEsercizio('sollevamento_gambe', 'muscoli'),
+  'Hollow_Hold': AvatarEsercizio('hollow', 'muscoli'),
+  'Bird_Dog': AvatarEsercizio('bird_dog', 'muscoli'),
+  'Wall_Sit': AvatarEsercizio('sedia_muro', 'muscoli'),
+  'Jumping_Jack': AvatarEsercizio('jumping_jack', 'muscoli'),
+  'Cobra_Pose': AvatarEsercizio('cobra', 'muscoli'),
+  'Downward_Dog': AvatarEsercizio('cane_giu', 'muscoli'),
+  'Chair_Pose': AvatarEsercizio('sedia_yoga', 'muscoli'),
+  'Warrior_2': AvatarEsercizio('guerriero_2', 'muscoli'),
+  'Hip_90_90': AvatarEsercizio('passaggi_90_90', 'muscoli'),
+  'High_Knees': AvatarEsercizio('ginocchia_alte', 'muscoli'),
+  'Deep_Squat_Hold': AvatarEsercizio('squat_profondo', 'muscoli'),
+  'Forward_Fold': AvatarEsercizio('piegamento_avanti', 'muscoli'),
+  'Plank_Shoulder_Taps': AvatarEsercizio('plank_tocchi_spalla', 'muscoli'),
+  'Tree_Pose': AvatarEsercizio('albero', 'muscoli'),
+  'Reverse_Table': AvatarEsercizio('tavolo_rovesciato', 'muscoli'),
+  'Jackknife_Sit-Up': AvatarEsercizio('v_up', 'muscoli'),
+  'Butterfly_Hold': AvatarEsercizio('farfalla', 'muscoli'),
+  'Archer_Push-Up': AvatarEsercizio('piegamenti_arciere', 'muscoli'),
   'Butt_Lift_Bridge': AvatarEsercizio('ponte_glutei', 'muscoli'),
   'Single_Leg_Glute_Bridge': AvatarEsercizio('ponte_una_gamba', 'muscoli'),
   'Hip_Circles_prone': AvatarEsercizio('rotazione_anca', 'muscoli'),
@@ -84,10 +121,7 @@ const avatarEsercizi = <String, AvatarEsercizio>{
     'muscoli',
   ),
   'Standing_Soleus_And_Achilles_Stretch': AvatarEsercizio('soleo', 'muscoli'),
-  'On_Your_Side_Quad_Stretch': AvatarEsercizio(
-    'quadricipiti_fianco',
-    'muscoli',
-  ),
+  'On_Your_Side_Quad_Stretch': AvatarEsercizio('quadricipiti_piedi', 'muscoli'),
   'Runners_Stretch': AvatarEsercizio('allungamento_corridore', 'muscoli'),
   'Pelvic_Tilt_Into_Bridge': AvatarEsercizio('retroversione_ponte', 'muscoli'),
   'Spinal_Stretch': AvatarEsercizio('torsione_seduto', 'muscoli'),
@@ -272,6 +306,52 @@ const avatarEsercizi = <String, AvatarEsercizio>{
   'Iliotibial_Tract-SMR': AvatarEsercizio('rullo_bandelletta', 'muscoli'),
   'Piriformis-SMR': AvatarEsercizio('rullo_piriforme', 'muscoli'),
   'Rhomboids-SMR': AvatarEsercizio('rullo_schiena', 'muscoli'),
+  'Band_Clamshell': AvatarEsercizio('conchiglia', 'muscoli'),
+  'Band_Fire_Hydrant': AvatarEsercizio('idrante', 'muscoli'),
+  'Band_Standing_Hip_Abduction': AvatarEsercizio('abduzioni_piedi', 'muscoli'),
+  'Skipping_Jump': AvatarEsercizio('saltelli_corda', 'muscoli'),
+  'Shoulder_Bridge_Leg_Raise': AvatarEsercizio('ponte_gamba_sale', 'muscoli'),
+  'Bodyweight_Reverse_Lunge': AvatarEsercizio(
+    'affondi_indietro_libero',
+    'muscoli',
+  ),
+  'Warrior_1': AvatarEsercizio('guerriero_1', 'muscoli'),
+  'Warrior_3': AvatarEsercizio('guerriero_3', 'muscoli'),
+  'Bodyweight_Forward_Lunge': AvatarEsercizio('affondi_avanti', 'muscoli'),
+  'Bodyweight_Side_Lunge': AvatarEsercizio('affondi_laterali', 'muscoli'),
+  'Hollow_Rocks': AvatarEsercizio('dondolio_hollow', 'muscoli'),
+  'Spiderman_Push-Up': AvatarEsercizio('piegamenti_spiderman', 'muscoli'),
+  'Camel_Pose': AvatarEsercizio('cammello', 'muscoli'),
+  'Triangle_Pose': AvatarEsercizio('triangolo', 'muscoli'),
+  'Extended_Side_Angle_Pose': AvatarEsercizio('angolo_laterale', 'muscoli'),
+  'Happy_Baby_Pose': AvatarEsercizio('happy_baby', 'muscoli'),
+  'Leg_Wipers': AvatarEsercizio('tergicristalli', 'muscoli'),
+  'Corkscrew_Reverse_Crunch': AvatarEsercizio('crunch_cavatappi', 'muscoli'),
+  'Plank_Knee_To_Elbow': AvatarEsercizio('plank_ginocchia_gomiti', 'muscoli'),
+  'Lying_Toe_Reach': AvatarEsercizio('tocchi_punte', 'muscoli'),
+  'Side_Plank_Twist': AvatarEsercizio('plank_laterale_torsione', 'muscoli'),
+  'Weighted_Hip_Raise': AvatarEsercizio('ponte_peso', 'muscoli'),
+  'Seated_Forward_Bend': AvatarEsercizio('avanti_seduto', 'muscoli'),
+  'Relaxation_Pose': AvatarEsercizio('rilassamento', 'muscoli'),
+  'Sprawl': AvatarEsercizio('sprawl', 'muscoli'),
+  'Frogger': AvatarEsercizio('frogger', 'muscoli'),
+  'Frogstand': AvatarEsercizio('rana_equilibrio', 'muscoli'),
+  'Half_Moon_Pose': AvatarEsercizio('mezzaluna', 'muscoli'),
+  'Plank_Up_Down': AvatarEsercizio('plank_alto_basso', 'muscoli'),
+  'Shrimp_Squat': AvatarEsercizio('shrimp_squat', 'muscoli'),
+  'Kettlebell_Sumo_Deadlift': AvatarEsercizio(
+    'stacco_sumo_kettlebell',
+    'muscoli',
+  ),
+  'Goblet_Lunge': AvatarEsercizio('affondi_goblet', 'muscoli'),
+  'Burpee': AvatarEsercizio('burpee', 'muscoli'),
+  'Cossack_Squat': AvatarEsercizio('squat_cosacco', 'muscoli'),
+  'Speed_Skater': AvatarEsercizio('pattinatore', 'muscoli'),
+  'Clapping_Pushup': AvatarEsercizio('piegamenti_battuti', 'muscoli'),
+  'Kettlebell_Halo': AvatarEsercizio('halo', 'muscoli'),
+  'Kettlebell_Around_The_World': AvatarEsercizio('giro_kettlebell', 'muscoli'),
+  'Pigeon_Pose': AvatarEsercizio('piccione', 'muscoli'),
+  'Advanced_Quad_Stretch': AvatarEsercizio('quadricipite_avanzato', 'muscoli'),
 };
 
 /// Cartella delle animazioni del kit negli asset dell'app.
@@ -334,12 +414,11 @@ class AnimazioneWebp extends StatelessWidget {
                   cacheWidth: 640,
                   errorBuilder: errore,
                 )
-              : Image.asset(
-                  sorgente,
+              : Image(
+                  image: ResizeImage(immagineFerma(sorgente), width: 640),
                   fit: BoxFit.contain,
                   gaplessPlayback: true,
                   filterQuality: FilterQuality.medium,
-                  cacheWidth: 640,
                   errorBuilder: errore,
                 ),
         ),

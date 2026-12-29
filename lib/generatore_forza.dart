@@ -1,5 +1,6 @@
 import 'dart:math' as math;
 
+import 'catalogo_nuovo.dart';
 import 'esercizi.dart';
 import 'generatore_mobilita.dart';
 import 'models.dart';
@@ -45,7 +46,13 @@ const _parametri = {
 };
 
 /// Esercizi a tenuta: si misurano in secondi.
-const _aTenuta = {'Plank', 'Side_Bridge'};
+const _aTenuta = {
+  'Plank',
+  'Side_Bridge',
+  'High_Plank',
+  'Hollow_Hold',
+  'Wall_Sit',
+};
 
 const _gambe = {'squat', 'affondo', 'cerniera', 'polpacci', 'pliometria'};
 
@@ -349,7 +356,9 @@ List<(Esercizio, String)> riscaldamentoForza(Map<String, Esercizio> perId) => [
 
 /// Vero per gli esercizi in cui si resta fermi: vanno a secondi, gli altri a
 /// ripetizioni.
-bool aTenuta(String esercizio) => _aTenuta.contains(esercizio);
+bool aTenuta(String esercizio) =>
+    _aTenuta.contains(esercizio) ||
+    (catalogoNuovo?.tenute.contains(esercizio) ?? false);
 
 String _nomeCorsa(String? tipo) => switch (tipo) {
   'lungo' => l10n.lungo,

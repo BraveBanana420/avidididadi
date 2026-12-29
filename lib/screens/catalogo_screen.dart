@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 
 import '../animazioni_esercizi.dart';
@@ -27,7 +29,12 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
   Esercizio? selezionato; // i suoi muscoli si vedono nella figura in alto
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: widget.state,
+    builder: (context, _) => _pagina(context),
+  );
+
+  Widget _pagina(BuildContext context) {
     final state = widget.state;
     final t = Theme.of(context).textTheme;
     final q = cerca.trim().toLowerCase();
@@ -108,10 +115,16 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
                       child: ExpansionTile(
                         key: ValueKey('$schema-${q.isNotEmpty}'),
                         initiallyExpanded: q.isNotEmpty,
-                        title: Text(
-                          nomiSchemi[schema]!,
-                          style: t.titleMedium?.copyWith(
-                            fontWeight: FontWeight.bold,
+                        title: _ConNuovo(
+                          nuovo: lista.any(
+                            (e) =>
+                                e.schema == schema && state.esercizioNuovo(e),
+                          ),
+                          testo: Text(
+                            nomiSchemi[schema]!,
+                            style: t.titleMedium?.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
                         subtitle: Text(
@@ -132,7 +145,10 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
                               onTap: () => setState(
                                 () => selezionato = selezionato == e ? null : e,
                               ),
-                              title: Text(e.nome),
+                              title: _ConNuovo(
+                                nuovo: state.esercizioNuovo(e),
+                                testo: Text(e.nome),
+                              ),
                               subtitle: Text(
                                 e.fattibile(state.attrezzatura)
                                     ? '${e.descrizioneAttrezzi} · ${e.livello}'
@@ -141,14 +157,8 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
                               trailing: IconButton(
                                 tooltip: l10n.immaginiIstruzioni,
                                 icon: const Icon(Icons.chevron_right_rounded),
-                                onPressed: () => Navigator.of(context).push(
-                                  MaterialPageRoute(
-                                    builder: (_) => EsercizioScreen(
-                                      state: state,
-                                      esercizio: e,
-                                    ),
-                                  ),
-                                ),
+                                onPressed: () =>
+                                    apriEsercizio(context, state, e),
                               ),
                             ),
                         ],
@@ -159,6 +169,40 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
           ),
         ],
       ),
+    );
+  }
+}
+
+/// Apre il dettaglio di [e], che da quel momento non è più nuovo.
+void apriEsercizio(BuildContext context, AppState state, Esercizio e) {
+  unawaited(state.vistoEsercizio(e.id));
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => EsercizioScreen(state: state, esercizio: e),
+    ),
+  );
+}
+
+/// L'etichetta degli esercizi arrivati da poco, accanto al nome.
+class _ConNuovo extends StatelessWidget {
+  final Widget testo;
+  final bool nuovo;
+  const _ConNuovo({required this.testo, required this.nuovo});
+
+  @override
+  Widget build(BuildContext context) {
+    if (!nuovo) return testo;
+    final scheme = Theme.of(context).colorScheme;
+    return Row(
+      children: [
+        Flexible(child: testo),
+        const SizedBox(width: 8),
+        PillolaPulse(
+          l10n.nuovo,
+          sfondo: scheme.primary,
+          colore: scheme.onPrimary,
+        ),
+      ],
     );
   }
 }

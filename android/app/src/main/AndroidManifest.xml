@@ -1,6 +1,8 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <!-- Immagini degli esercizi scaricate al bisogno. -->
     <uses-permission android:name="android.permission.INTERNET"/>
+    <!-- Wi-Fi o dati mobili: per scaricare le animazioni in anticipo. -->
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE"/>
 
     <!-- Aggiornamenti dall'app: passa l'APK della release all'installatore di
          Android, che chiede sempre conferma. -->

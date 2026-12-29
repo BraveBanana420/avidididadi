@@ -1204,6 +1204,8 @@
   "@pesoPalla": {
     "description": "esercizi.dart"
   },
+  "miniBand": "Mini band (elastico ad anello)",
+  "@miniBand": {},
   "elastici": "Elastici",
   "@elastici": {
     "description": "esercizi.dart"
@@ -7316,7 +7318,7 @@
   "@immaginiDegliEsercizi": {
     "description": "screens/privacy_screen.dart"
   },
-  "fotoDegliEserciziVengono": "Le foto degli esercizi vengono scaricate, quando servono, dalla raccolta pubblica free-exercise-db su GitHub. GitHub riceve l'indirizzo IP del telefono e quale immagine viene chiesta, nient'altro.",
+  "fotoDegliEserciziVengono": "Le foto degli esercizi vengono scaricate, quando servono, dalla raccolta pubblica free-exercise-db su GitHub. GitHub riceve l'indirizzo IP del telefono e quale immagine viene chiesta, nient'altro. Anche le animazioni degli esercizi si scaricano da GitHub, la prima volta che servono, in anticipo per i prossimi allenamenti o tutte insieme se lo chiedi dal Profilo, e restano sul telefono: GitHub riceve l'indirizzo IP e quale animazione viene chiesta. Una volta al giorno l'app chiede a GitHub anche se ci sono esercizi nuovi e, se ci sono, scarica l'elenco aggiornato. Se spegni gli aggiornamenti dell'app dal Profilo, non lo chiede più.",
   "@fotoDegliEserciziVengono": {
     "description": "screens/privacy_screen.dart"
   },
@@ -7360,7 +7362,7 @@
   "@permessiTelefono": {
     "description": "screens/privacy_screen.dart"
   },
-  "healthConnectLetturaDei": "Health Connect (lettura dei dati elencati sopra), posizione precisa (solo durante corsa, camminata e bici), dispositivi nelle vicinanze (solo per il sensore del battito), attività fisica (solo per i passi in corsa e camminata), internet (mappe, immagini, assistente, aggiornamenti), installazione di app (solo per gli aggiornamenti dell'app, che confermi ogni volta), notifiche (solo quella dell'allenamento in corso, con tempo e dati, visibile anche a schermo bloccato). Puoi negare ognuno di questi permessi: l'app continua a funzionare senza la parte che ne ha bisogno.",
+  "healthConnectLetturaDei": "Health Connect (lettura dei dati elencati sopra), posizione precisa (solo durante corsa, camminata e bici), dispositivi nelle vicinanze (solo per il sensore del battito), attività fisica (solo per i passi in corsa e camminata), internet e stato della rete (mappe, immagini, animazioni, assistente, aggiornamenti), installazione di app (solo per gli aggiornamenti dell'app, che confermi ogni volta), notifiche (solo quella dell'allenamento in corso, con tempo e dati, visibile anche a schermo bloccato). Puoi negare ognuno di questi permessi: l'app continua a funzionare senza la parte che ne ha bisogno.",
   "@healthConnectLetturaDei": {
     "description": "screens/privacy_screen.dart"
   },
@@ -7412,7 +7414,7 @@
   "@serviziTerzi": {
     "description": "screens/privacy_screen.dart"
   },
-  "alcuneFunzioniUsanoServizi": "Alcune funzioni usano servizi di altri: Health Connect e le app che vi scrivono (es. Garmin Connect), OpenFreeMap e OpenStreetMap per le mappe, GitHub per le immagini degli esercizi e gli aggiornamenti dell'app e, se lo attivi, il servizio di intelligenza artificiale che scegli. Questi servizi hanno condizioni proprie, possono cambiare o non essere disponibili. Chiave API e costi del servizio di intelligenza artificiale sono a tuo carico.",
+  "alcuneFunzioniUsanoServizi": "Alcune funzioni usano servizi di altri: Health Connect e le app che vi scrivono (es. Garmin Connect), OpenFreeMap e OpenStreetMap per le mappe, GitHub per le immagini e le animazioni degli esercizi e gli aggiornamenti dell'app e, se lo attivi, il servizio di intelligenza artificiale che scegli. Questi servizi hanno condizioni proprie, possono cambiare o non essere disponibili. Chiave API e costi del servizio di intelligenza artificiale sono a tuo carico.",
   "@alcuneFunzioniUsanoServizi": {
     "description": "screens/privacy_screen.dart"
   },
@@ -12432,6 +12434,79 @@
         "type": "Object"
       }
     }
+  },
+  "animazioneScarico": "Scarico l'animazione",
+  "@animazioneScarico": {
+    "description": "animazione_avatar.dart"
+  },
+  "animazioneScarica": "Scarica l'animazione",
+  "@animazioneScarica": {
+    "description": "animazione_avatar.dart"
+  },
+  "animazioniEserciziTitolo": "Animazioni degli esercizi",
+  "@animazioniEserciziTitolo": {
+    "description": "animazioni_dialog.dart"
+  },
+  "animazioniEserciziSotto": "Scaricale tutte per usarle senza rete",
+  "@animazioniEserciziSotto": {
+    "description": "profile_screen.dart"
+  },
+  "animazioniSpiegazione": "Ogni animazione si scarica la prima volta che serve e poi resta sul telefono, anche quando aggiorni l'app. Se le scarichi tutte ora, le hai anche dove non c'è rete.",
+  "@animazioniSpiegazione": {
+    "description": "animazioni_dialog.dart"
+  },
+  "animazioniSulTelefono": "Sul telefono: {p0} ({p1} MB)",
+  "@animazioniSulTelefono": {
+    "description": "animazioni_dialog.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "animazioniAvanzamento": "{p0} di {p1}",
+  "@animazioniAvanzamento": {
+    "description": "animazioni_dialog.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "animazioniSoloWifi": "In anticipo solo con il Wi-Fi",
+  "@animazioniSoloWifi": {
+    "description": "animazioni_dialog.dart"
+  },
+  "animazioniScaricaTutte": "Scarica tutte ({p0} MB)",
+  "@animazioniScaricaTutte": {
+    "description": "animazioni_dialog.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "animazioniCancella": "Togli dal telefono",
+  "@animazioniCancella": {
+    "description": "animazioni_dialog.dart"
+  },
+  "animazioniTutteScaricate": "Animazioni scaricate: ora funzionano anche senza rete.",
+  "@animazioniTutteScaricate": {
+    "description": "animazioni_dialog.dart"
+  },
+  "animazioniServeWifi": "Serve il Wi-Fi, oppure spegni \"In anticipo solo con il Wi-Fi\".",
+  "@animazioniServeWifi": {
+    "description": "animazioni_dialog.dart"
+  },
+  "animazioniErrore": "Scarico interrotto: controlla la connessione e riprova. Quelle già scaricate restano.",
+  "@animazioniErrore": {
+    "description": "animazioni_dialog.dart"
   },
   "crcGlossarioHiit": "Dall'inglese \"allenamento a intervalli ad alta intensità\": momenti in cui spingi forte alternati a recuperi brevi. È uno stile, non un modo preciso: puoi farlo a giri fissi, in AMRAP o in EMOM. Per esempio: 30 secondi forte, 30 di recupero, per 10 volte. Bastano poche volte a settimana, perché stanca molto.",
   "@crcGlossarioHiit": {

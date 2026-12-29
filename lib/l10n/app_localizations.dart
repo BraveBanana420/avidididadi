@@ -1264,6 +1264,12 @@ abstract class AppLocalizations {
   /// **'Il peso della palla.'**
   String get pesoPalla;
 
+  /// No description provided for @miniBand.
+  ///
+  /// In it, this message translates to:
+  /// **'Mini band (elastico ad anello)'**
+  String get miniBand;
+
   /// esercizi.dart
   ///
   /// In it, this message translates to:
@@ -8351,7 +8357,7 @@ abstract class AppLocalizations {
   /// screens/privacy_screen.dart
   ///
   /// In it, this message translates to:
-  /// **'Le foto degli esercizi vengono scaricate, quando servono, dalla raccolta pubblica free-exercise-db su GitHub. GitHub riceve l\'indirizzo IP del telefono e quale immagine viene chiesta, nient\'altro.'**
+  /// **'Le foto degli esercizi vengono scaricate, quando servono, dalla raccolta pubblica free-exercise-db su GitHub. GitHub riceve l\'indirizzo IP del telefono e quale immagine viene chiesta, nient\'altro. Anche le animazioni degli esercizi si scaricano da GitHub, la prima volta che servono, in anticipo per i prossimi allenamenti o tutte insieme se lo chiedi dal Profilo, e restano sul telefono: GitHub riceve l\'indirizzo IP e quale animazione viene chiesta. Una volta al giorno l\'app chiede a GitHub anche se ci sono esercizi nuovi e, se ci sono, scarica l\'elenco aggiornato. Se spegni gli aggiornamenti dell\'app dal Profilo, non lo chiede più.'**
   String get fotoDegliEserciziVengono;
 
   /// screens/privacy_screen.dart
@@ -8417,7 +8423,7 @@ abstract class AppLocalizations {
   /// screens/privacy_screen.dart
   ///
   /// In it, this message translates to:
-  /// **'Health Connect (lettura dei dati elencati sopra), posizione precisa (solo durante corsa, camminata e bici), dispositivi nelle vicinanze (solo per il sensore del battito), attività fisica (solo per i passi in corsa e camminata), internet (mappe, immagini, assistente, aggiornamenti), installazione di app (solo per gli aggiornamenti dell\'app, che confermi ogni volta), notifiche (solo quella dell\'allenamento in corso, con tempo e dati, visibile anche a schermo bloccato). Puoi negare ognuno di questi permessi: l\'app continua a funzionare senza la parte che ne ha bisogno.'**
+  /// **'Health Connect (lettura dei dati elencati sopra), posizione precisa (solo durante corsa, camminata e bici), dispositivi nelle vicinanze (solo per il sensore del battito), attività fisica (solo per i passi in corsa e camminata), internet e stato della rete (mappe, immagini, animazioni, assistente, aggiornamenti), installazione di app (solo per gli aggiornamenti dell\'app, che confermi ogni volta), notifiche (solo quella dell\'allenamento in corso, con tempo e dati, visibile anche a schermo bloccato). Puoi negare ognuno di questi permessi: l\'app continua a funzionare senza la parte che ne ha bisogno.'**
   String get healthConnectLetturaDei;
 
   /// screens/privacy_screen.dart
@@ -8495,7 +8501,7 @@ abstract class AppLocalizations {
   /// screens/privacy_screen.dart
   ///
   /// In it, this message translates to:
-  /// **'Alcune funzioni usano servizi di altri: Health Connect e le app che vi scrivono (es. Garmin Connect), OpenFreeMap e OpenStreetMap per le mappe, GitHub per le immagini degli esercizi e gli aggiornamenti dell\'app e, se lo attivi, il servizio di intelligenza artificiale che scegli. Questi servizi hanno condizioni proprie, possono cambiare o non essere disponibili. Chiave API e costi del servizio di intelligenza artificiale sono a tuo carico.'**
+  /// **'Alcune funzioni usano servizi di altri: Health Connect e le app che vi scrivono (es. Garmin Connect), OpenFreeMap e OpenStreetMap per le mappe, GitHub per le immagini e le animazioni degli esercizi e gli aggiornamenti dell\'app e, se lo attivi, il servizio di intelligenza artificiale che scegli. Questi servizi hanno condizioni proprie, possono cambiare o non essere disponibili. Chiave API e costi del servizio di intelligenza artificiale sono a tuo carico.'**
   String get alcuneFunzioniUsanoServizi;
 
   /// screens/privacy_screen.dart
@@ -13939,6 +13945,84 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'\"{p0}\": riscaldamento o defaticamento non validi.'**
   String crcAgContornoNonValido(Object p0);
+
+  /// animazione_avatar.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scarico l\'animazione'**
+  String get animazioneScarico;
+
+  /// animazione_avatar.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scarica l\'animazione'**
+  String get animazioneScarica;
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Animazioni degli esercizi'**
+  String get animazioniEserciziTitolo;
+
+  /// profile_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scaricale tutte per usarle senza rete'**
+  String get animazioniEserciziSotto;
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Ogni animazione si scarica la prima volta che serve e poi resta sul telefono, anche quando aggiorni l\'app. Se le scarichi tutte ora, le hai anche dove non c\'è rete.'**
+  String get animazioniSpiegazione;
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Sul telefono: {p0} ({p1} MB)'**
+  String animazioniSulTelefono(Object p0, Object p1);
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} di {p1}'**
+  String animazioniAvanzamento(Object p0, Object p1);
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'In anticipo solo con il Wi-Fi'**
+  String get animazioniSoloWifi;
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scarica tutte ({p0} MB)'**
+  String animazioniScaricaTutte(Object p0);
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Togli dal telefono'**
+  String get animazioniCancella;
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Animazioni scaricate: ora funzionano anche senza rete.'**
+  String get animazioniTutteScaricate;
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Serve il Wi-Fi, oppure spegni \"In anticipo solo con il Wi-Fi\".'**
+  String get animazioniServeWifi;
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scarico interrotto: controlla la connessione e riprova. Quelle già scaricate restano.'**
+  String get animazioniErrore;
 
   /// glossario
   ///

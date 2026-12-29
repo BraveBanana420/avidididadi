@@ -55,7 +55,7 @@ dependencies:
   workmanager: ^0.10.10
   # Solo per la vista 3D degli esercizi: apre una pagina dentro l'app.
   webview_flutter: ^4.14.1
-  # I video degli esercizi (lib/video_avatar.dart), dentro l'app.
+  # I video degli esercizi (lib/video_avatar.dart).
   video_player: ^2.14.1
 dev_dependencies:
   flutter_test:
@@ -87,12 +87,10 @@ flutter:
     - assets/esercizi.json
     # Animazioni WebP degli esercizi (vedi lib/animazioni_esercizi.dart).
     - assets/exercises/animated/
-    # Video del kit dell'avatar (strumenti/avatar) e la loro vista 3D,
-    # tutta dentro l'app (lib/animazione_avatar.dart).
+    # Immagini ferme del kit dell'avatar (strumenti/avatar) e la pagina della
+    # vista 3D. Video e dati 3D si scaricano (lib/scarica_animazioni.dart).
     - assets/avatar/
     - assets/avatar/3d/
-    - assets/avatar/3d/dati/
-    - assets/avatar/3d/pelle/
     # L'icona dell'app, per l'animazione all'avvio (lib/intro_avvio.dart).
     - assets/immagini/icona.png
 

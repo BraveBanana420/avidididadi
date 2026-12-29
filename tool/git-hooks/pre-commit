@@ -21,7 +21,9 @@ aggiunte() {
 
 # Chiavi API, password della firma, chiavi private, email, cartelle personali.
 segreti='\bsk-[A-Za-z0-9_-]{20,}|AIza[0-9A-Za-z_-]{30,}|^\+(store|key)Password=[^[:space:]]|BEGIN [A-Z ]*PRIVATE KEY|[A-Za-z0-9._%+-]+@(gmail|outlook|hotmail|yahoo|icloud)\.[a-z]+|[A-Za-z]:\\Users\\'
-trovati=$(aggiunte | grep -nE "$segreti")
+# I dati 3D generati del manichino sono testo compresso: per caso possono somigliare a una chiave.
+trovati=$(aggiunte ':(exclude)strumenti/avatar/3d/dati/*' ':(exclude)strumenti/avatar/3d/pelle/*' |
+  grep -nE "$segreti")
 if [ -n "$trovati" ]; then
   echo "BLOCCATO: sembrano segreti o dati personali:"
   echo "$trovati"

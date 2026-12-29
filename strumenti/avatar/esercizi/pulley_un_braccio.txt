@@ -49,7 +49,7 @@ torsione -10.00
 testa -6.00
 mani_mondo_dx 0.1200 0.9000 0.6700
 gomiti_dx 0.12 -1.000 -1
-mani_mondo_sx -0.15 0.70 0.30
+mani_mondo_sx -0.1500 0.7420 0.3000
 respiro 1.00
 tempo 0.190
 bacino 0 0.54 -0.03
@@ -59,7 +59,7 @@ torsione -7.92
 testa -5.38
 mani_mondo_dx 0.1262 0.8917 0.6076
 gomiti_dx 0.12 -0.948 -1
-mani_mondo_sx -0.15 0.70 0.30
+mani_mondo_sx -0.1500 0.7420 0.3000
 respiro 0.90
 tempo 0.380
 bacino 0 0.54 -0.03
@@ -69,7 +69,7 @@ torsione -2.96
 testa -3.89
 mani_mondo_dx 0.1411 0.8718 0.4588
 gomiti_dx 0.12 -0.824 -1
-mani_mondo_sx -0.15 0.70 0.30
+mani_mondo_sx -0.1500 0.7420 0.3000
 respiro 0.65
 tempo 0.570
 bacino 0 0.54 -0.03
@@ -79,7 +79,7 @@ torsione 2.96
 testa -2.11
 mani_mondo_dx 0.1589 0.8482 0.2812
 gomiti_dx 0.12 -0.676 -1
-mani_mondo_sx -0.15 0.70 0.30
+mani_mondo_sx -0.1500 0.7420 0.3000
 respiro 0.35
 tempo 0.760
 bacino 0 0.54 -0.03
@@ -89,7 +89,7 @@ torsione 7.92
 testa -0.62
 mani_mondo_dx 0.1738 0.8283 0.1324
 gomiti_dx 0.12 -0.552 -1
-mani_mondo_sx -0.15 0.70 0.30
+mani_mondo_sx -0.1500 0.7420 0.3000
 respiro 0.10
 tempo 0.950
 bacino 0 0.54 -0.03
@@ -99,7 +99,7 @@ torsione 10.00
 testa 0.00
 mani_mondo_dx 0.1800 0.8200 0.0700
 gomiti_dx 0.12 -0.500 -1
-mani_mondo_sx -0.15 0.70 0.30
+mani_mondo_sx -0.1500 0.7420 0.3000
 respiro 0.00
 tempo 1.150
 bacino 0 0.54 -0.03
@@ -109,7 +109,7 @@ torsione 10.00
 testa 0.00
 mani_mondo_dx 0.1800 0.8200 0.0700
 gomiti_dx 0.12 -0.500 -1
-mani_mondo_sx -0.15 0.70 0.30
+mani_mondo_sx -0.1500 0.7420 0.3000
 respiro 0.00
 tempo 1.400
 bacino 0 0.54 -0.03
@@ -119,7 +119,7 @@ torsione 7.92
 testa -0.62
 mani_mondo_dx 0.1738 0.8283 0.1324
 gomiti_dx 0.12 -0.552 -1
-mani_mondo_sx -0.15 0.70 0.30
+mani_mondo_sx -0.1500 0.7420 0.3000
 respiro 0.10
 tempo 1.650
 bacino 0 0.54 -0.03
@@ -129,7 +129,7 @@ torsione 2.96
 testa -2.11
 mani_mondo_dx 0.1589 0.8482 0.2812
 gomiti_dx 0.12 -0.676 -1
-mani_mondo_sx -0.15 0.70 0.30
+mani_mondo_sx -0.1500 0.7420 0.3000
 respiro 0.35
 tempo 1.900
 bacino 0 0.54 -0.03
@@ -139,7 +139,7 @@ torsione -2.96
 testa -3.89
 mani_mondo_dx 0.1411 0.8718 0.4588
 gomiti_dx 0.12 -0.824 -1
-mani_mondo_sx -0.15 0.70 0.30
+mani_mondo_sx -0.1500 0.7420 0.3000
 respiro 0.65
 tempo 2.150
 bacino 0 0.54 -0.03
@@ -149,7 +149,7 @@ torsione -7.92
 testa -5.38
 mani_mondo_dx 0.1262 0.8917 0.6076
 gomiti_dx 0.12 -0.948 -1
-mani_mondo_sx -0.15 0.70 0.30
+mani_mondo_sx -0.1500 0.7420 0.3000
 respiro 0.90
 tempo 2.400
 bacino 0 0.54 -0.03
@@ -159,5 +159,5 @@ torsione -10.00
 testa -6.00
 mani_mondo_dx 0.1200 0.9000 0.6700
 gomiti_dx 0.12 -1.000 -1
-mani_mondo_sx -0.15 0.70 0.30
+mani_mondo_sx -0.1500 0.7420 0.3000
 respiro 1.00

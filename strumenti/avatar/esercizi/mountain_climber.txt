@@ -20,10 +20,10 @@ bacino_roll 1.20
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.0850 0.1820 -1.2850
+piedi_dx 0.0850 0.1820 -1.2970
 piedi_pitch_dx 78.00
 ginocchia_dx 0.100 -0.6 1
-piedi_sx -0.1550 0.2000 -0.5300
+piedi_sx -0.1550 0.2000 -0.5420
 piedi_pitch_sx 58.00
 ginocchia_sx -0.850 -0.6 1
 respiro 0.20
@@ -34,10 +34,10 @@ bacino_roll 1.18
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.0856 0.1842 -1.2785
+piedi_dx 0.0856 0.1842 -1.2905
 piedi_pitch_dx 77.83
 ginocchia_dx 0.106 -0.6 1
-piedi_sx -0.1544 0.2019 -0.5365
+piedi_sx -0.1544 0.2019 -0.5485
 piedi_pitch_sx 58.17
 ginocchia_sx -0.844 -0.6 1
 respiro 0.23
@@ -48,10 +48,10 @@ bacino_roll 1.06
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.0891 0.1966 -1.2413
+piedi_dx 0.0891 0.1966 -1.2533
 piedi_pitch_dx 76.84
 ginocchia_dx 0.143 -0.6 1
-piedi_sx -0.1509 0.2125 -0.5737
+piedi_sx -0.1509 0.2125 -0.5857
 piedi_pitch_sx 59.16
 ginocchia_sx -0.807 -0.6 1
 respiro 0.30
@@ -62,10 +62,10 @@ bacino_roll 0.81
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.0964 0.2217 -1.1619
+piedi_dx 0.0964 0.2217 -1.1739
 piedi_pitch_dx 74.74
 ginocchia_dx 0.222 -0.6 1
-piedi_sx -0.1436 0.2338 -0.6531
+piedi_sx -0.1436 0.2338 -0.6651
 piedi_pitch_sx 61.26
 ginocchia_sx -0.728 -0.6 1
 respiro 0.41
@@ -76,10 +76,10 @@ bacino_roll 0.44
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.1072 0.2507 -1.0453
+piedi_dx 0.1072 0.2507 -1.0573
 piedi_pitch_dx 71.65
 ginocchia_dx 0.338 -0.6 1
-piedi_sx -0.1328 0.2573 -0.7697
+piedi_sx -0.1328 0.2573 -0.7817
 piedi_pitch_sx 64.35
 ginocchia_sx -0.612 -0.6 1
 respiro 0.53
@@ -90,10 +90,10 @@ bacino_roll 0.00
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.1200 0.2660 -0.9075
+piedi_dx 0.1200 0.2660 -0.9195
 piedi_pitch_dx 68.00
 ginocchia_dx 0.475 -0.6 1
-piedi_sx -0.1200 0.2660 -0.9075
+piedi_sx -0.1200 0.2660 -0.9195
 piedi_pitch_sx 68.00
 ginocchia_sx -0.475 -0.6 1
 respiro 0.65
@@ -104,10 +104,10 @@ bacino_roll -0.44
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.1328 0.2573 -0.7697
+piedi_dx 0.1328 0.2573 -0.7817
 piedi_pitch_dx 64.35
 ginocchia_dx 0.612 -0.6 1
-piedi_sx -0.1072 0.2507 -1.0453
+piedi_sx -0.1072 0.2507 -1.0573
 piedi_pitch_sx 71.65
 ginocchia_sx -0.338 -0.6 1
 respiro 0.74
@@ -118,10 +118,10 @@ bacino_roll -0.81
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.1436 0.2338 -0.6531
+piedi_dx 0.1436 0.2338 -0.6651
 piedi_pitch_dx 61.26
 ginocchia_dx 0.728 -0.6 1
-piedi_sx -0.0964 0.2217 -1.1619
+piedi_sx -0.0964 0.2217 -1.1739
 piedi_pitch_sx 74.74
 ginocchia_sx -0.222 -0.6 1
 respiro 0.79
@@ -132,10 +132,10 @@ bacino_roll -1.06
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.1509 0.2125 -0.5737
+piedi_dx 0.1509 0.2125 -0.5857
 piedi_pitch_dx 59.16
 ginocchia_dx 0.807 -0.6 1
-piedi_sx -0.0891 0.1966 -1.2413
+piedi_sx -0.0891 0.1966 -1.2533
 piedi_pitch_sx 76.84
 ginocchia_sx -0.143 -0.6 1
 respiro 0.79
@@ -146,10 +146,10 @@ bacino_roll -1.18
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.1544 0.2019 -0.5365
+piedi_dx 0.1544 0.2019 -0.5485
 piedi_pitch_dx 58.17
 ginocchia_dx 0.844 -0.6 1
-piedi_sx -0.0856 0.1842 -1.2785
+piedi_sx -0.0856 0.1842 -1.2905
 piedi_pitch_sx 77.83
 ginocchia_sx -0.106 -0.6 1
 respiro 0.74
@@ -160,10 +160,10 @@ bacino_roll -1.20
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.1550 0.2000 -0.5300
+piedi_dx 0.1550 0.2000 -0.5420
 piedi_pitch_dx 58.00
 ginocchia_dx 0.850 -0.6 1
-piedi_sx -0.0850 0.1820 -1.2850
+piedi_sx -0.0850 0.1820 -1.2970
 piedi_pitch_sx 78.00
 ginocchia_sx -0.100 -0.6 1
 respiro 0.65
@@ -174,10 +174,10 @@ bacino_roll -1.20
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.1550 0.2000 -0.5300
+piedi_dx 0.1550 0.2000 -0.5420
 piedi_pitch_dx 58.00
 ginocchia_dx 0.850 -0.6 1
-piedi_sx -0.0850 0.1820 -1.2850
+piedi_sx -0.0850 0.1820 -1.2970
 piedi_pitch_sx 78.00
 ginocchia_sx -0.100 -0.6 1
 respiro 0.53
@@ -188,10 +188,10 @@ bacino_roll -1.20
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.1550 0.2000 -0.5300
+piedi_dx 0.1550 0.2000 -0.5420
 piedi_pitch_dx 58.00
 ginocchia_dx 0.850 -0.6 1
-piedi_sx -0.0850 0.1820 -1.2850
+piedi_sx -0.0850 0.1820 -1.2970
 piedi_pitch_sx 78.00
 ginocchia_sx -0.100 -0.6 1
 respiro 0.41
@@ -202,10 +202,10 @@ bacino_roll -1.20
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.1550 0.2000 -0.5300
+piedi_dx 0.1550 0.2000 -0.5420
 piedi_pitch_dx 58.00
 ginocchia_dx 0.850 -0.6 1
-piedi_sx -0.0850 0.1820 -1.2850
+piedi_sx -0.0850 0.1820 -1.2970
 piedi_pitch_sx 78.00
 ginocchia_sx -0.100 -0.6 1
 respiro 0.30
@@ -216,10 +216,10 @@ bacino_roll -1.20
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.1550 0.2000 -0.5300
+piedi_dx 0.1550 0.2000 -0.5420
 piedi_pitch_dx 58.00
 ginocchia_dx 0.850 -0.6 1
-piedi_sx -0.0850 0.1820 -1.2850
+piedi_sx -0.0850 0.1820 -1.2970
 piedi_pitch_sx 78.00
 ginocchia_sx -0.100 -0.6 1
 respiro 0.23
@@ -230,10 +230,10 @@ bacino_roll -1.20
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.1550 0.2000 -0.5300
+piedi_dx 0.1550 0.2000 -0.5420
 piedi_pitch_dx 58.00
 ginocchia_dx 0.850 -0.6 1
-piedi_sx -0.0850 0.1820 -1.2850
+piedi_sx -0.0850 0.1820 -1.2970
 piedi_pitch_sx 78.00
 ginocchia_sx -0.100 -0.6 1
 respiro 0.20
@@ -244,10 +244,10 @@ bacino_roll -1.18
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.1544 0.2019 -0.5365
+piedi_dx 0.1544 0.2019 -0.5485
 piedi_pitch_dx 58.17
 ginocchia_dx 0.844 -0.6 1
-piedi_sx -0.0856 0.1842 -1.2785
+piedi_sx -0.0856 0.1842 -1.2905
 piedi_pitch_sx 77.83
 ginocchia_sx -0.106 -0.6 1
 respiro 0.23
@@ -258,10 +258,10 @@ bacino_roll -1.06
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.1509 0.2125 -0.5737
+piedi_dx 0.1509 0.2125 -0.5857
 piedi_pitch_dx 59.16
 ginocchia_dx 0.807 -0.6 1
-piedi_sx -0.0891 0.1966 -1.2413
+piedi_sx -0.0891 0.1966 -1.2533
 piedi_pitch_sx 76.84
 ginocchia_sx -0.143 -0.6 1
 respiro 0.30
@@ -272,10 +272,10 @@ bacino_roll -0.81
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.1436 0.2338 -0.6531
+piedi_dx 0.1436 0.2338 -0.6651
 piedi_pitch_dx 61.26
 ginocchia_dx 0.728 -0.6 1
-piedi_sx -0.0964 0.2217 -1.1619
+piedi_sx -0.0964 0.2217 -1.1739
 piedi_pitch_sx 74.74
 ginocchia_sx -0.222 -0.6 1
 respiro 0.41
@@ -286,10 +286,10 @@ bacino_roll -0.44
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.1328 0.2573 -0.7697
+piedi_dx 0.1328 0.2573 -0.7817
 piedi_pitch_dx 64.35
 ginocchia_dx 0.612 -0.6 1
-piedi_sx -0.1072 0.2507 -1.0453
+piedi_sx -0.1072 0.2507 -1.0573
 piedi_pitch_sx 71.65
 ginocchia_sx -0.338 -0.6 1
 respiro 0.53
@@ -300,10 +300,10 @@ bacino_roll 0.00
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.1200 0.2660 -0.9075
+piedi_dx 0.1200 0.2660 -0.9195
 piedi_pitch_dx 68.00
 ginocchia_dx 0.475 -0.6 1
-piedi_sx -0.1200 0.2660 -0.9075
+piedi_sx -0.1200 0.2660 -0.9195
 piedi_pitch_sx 68.00
 ginocchia_sx -0.475 -0.6 1
 respiro 0.65
@@ -314,10 +314,10 @@ bacino_roll 0.44
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.1072 0.2507 -1.0453
+piedi_dx 0.1072 0.2507 -1.0573
 piedi_pitch_dx 71.65
 ginocchia_dx 0.338 -0.6 1
-piedi_sx -0.1328 0.2573 -0.7697
+piedi_sx -0.1328 0.2573 -0.7817
 piedi_pitch_sx 64.35
 ginocchia_sx -0.612 -0.6 1
 respiro 0.74
@@ -328,10 +328,10 @@ bacino_roll 0.81
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.0964 0.2217 -1.1619
+piedi_dx 0.0964 0.2217 -1.1739
 piedi_pitch_dx 74.74
 ginocchia_dx 0.222 -0.6 1
-piedi_sx -0.1436 0.2338 -0.6531
+piedi_sx -0.1436 0.2338 -0.6651
 piedi_pitch_sx 61.26
 ginocchia_sx -0.728 -0.6 1
 respiro 0.79
@@ -342,10 +342,10 @@ bacino_roll 1.06
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.0891 0.1966 -1.2413
+piedi_dx 0.0891 0.1966 -1.2533
 piedi_pitch_dx 76.84
 ginocchia_dx 0.143 -0.6 1
-piedi_sx -0.1509 0.2125 -0.5737
+piedi_sx -0.1509 0.2125 -0.5857
 piedi_pitch_sx 59.16
 ginocchia_sx -0.807 -0.6 1
 respiro 0.79
@@ -356,10 +356,10 @@ bacino_roll 1.18
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.0856 0.1842 -1.2785
+piedi_dx 0.0856 0.1842 -1.2905
 piedi_pitch_dx 77.83
 ginocchia_dx 0.106 -0.6 1
-piedi_sx -0.1544 0.2019 -0.5365
+piedi_sx -0.1544 0.2019 -0.5485
 piedi_pitch_sx 58.17
 ginocchia_sx -0.844 -0.6 1
 respiro 0.74
@@ -370,10 +370,10 @@ bacino_roll 1.20
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.0850 0.1820 -1.2850
+piedi_dx 0.0850 0.1820 -1.2970
 piedi_pitch_dx 78.00
 ginocchia_dx 0.100 -0.6 1
-piedi_sx -0.1550 0.2000 -0.5300
+piedi_sx -0.1550 0.2000 -0.5420
 piedi_pitch_sx 58.00
 ginocchia_sx -0.850 -0.6 1
 respiro 0.65
@@ -384,10 +384,10 @@ bacino_roll 1.20
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.0850 0.1820 -1.2850
+piedi_dx 0.0850 0.1820 -1.2970
 piedi_pitch_dx 78.00
 ginocchia_dx 0.100 -0.6 1
-piedi_sx -0.1550 0.2000 -0.5300
+piedi_sx -0.1550 0.2000 -0.5420
 piedi_pitch_sx 58.00
 ginocchia_sx -0.850 -0.6 1
 respiro 0.53
@@ -398,10 +398,10 @@ bacino_roll 1.20
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.0850 0.1820 -1.2850
+piedi_dx 0.0850 0.1820 -1.2970
 piedi_pitch_dx 78.00
 ginocchia_dx 0.100 -0.6 1
-piedi_sx -0.1550 0.2000 -0.5300
+piedi_sx -0.1550 0.2000 -0.5420
 piedi_pitch_sx 58.00
 ginocchia_sx -0.850 -0.6 1
 respiro 0.41
@@ -412,10 +412,10 @@ bacino_roll 1.20
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.0850 0.1820 -1.2850
+piedi_dx 0.0850 0.1820 -1.2970
 piedi_pitch_dx 78.00
 ginocchia_dx 0.100 -0.6 1
-piedi_sx -0.1550 0.2000 -0.5300
+piedi_sx -0.1550 0.2000 -0.5420
 piedi_pitch_sx 58.00
 ginocchia_sx -0.850 -0.6 1
 respiro 0.30
@@ -426,10 +426,10 @@ bacino_roll 1.20
 schiena 10
 testa -21
 scapole 0 0.012
-piedi_dx 0.0850 0.1820 -1.2850
+piedi_dx 0.0850 0.1820 -1.2970
 piedi_pitch_dx 78.00
 ginocchia_dx 0.100 -0.6 1
-piedi_sx -0.1550 0.2000 -0.5300
+piedi_sx -0.1550 0.2000 -0.5420
 piedi_pitch_sx 58.00
 ginocchia_sx -0.850 -0.6 1
 respiro 0.23

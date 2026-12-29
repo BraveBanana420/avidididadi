@@ -3,7 +3,7 @@
 Figura 3D con i colori dell'avatar di Avidididadi, disegnata in più stili. Ogni esercizio è un file di testo con poche pose chiave: il programma calcola i movimenti intermedi e produce i video MP4 in loop. Il fondo è sempre chiaro, in qualsiasi tema dell'app. Non servono Blender né servizi a pagamento.
 
 ## dove metterlo
-Copia questa cartella in `strumenti/avatar/`. I video finiscono in `video/` (`NOME_stile.mp4` e, fermo, il primo fotogramma `NOME_stile.webp`) e la vista 3D in `3d/`: da lì vanno copiate negli asset dell'app. `figura` (il programma compilato) e i file `prova_*.png` non vanno nel commit.
+Copia questa cartella in `strumenti/avatar/`. I video finiscono in `video/` (`NOME_stile.mp4` e, fermo, il primo fotogramma `NOME_stile.webp`) e la vista 3D in `3d/`: poi `python3 tool/pacchetti_animazioni.py` copia le immagini ferme nell'app e prepara i pacchetti da scaricare. `figura` (il programma compilato) e i file `prova_*.png` non vanno nel commit.
 
 ## cosa serve
 Linux, macOS o WSL con `gcc`, Python 3, Pillow e numpy (`pip install pillow numpy`), `ffmpeg` con libx264, e Chromium o Chrome: i video li disegna il visore 3D (`3d/avatar3d.js`) aperto di nascosto nel browser. Se non lo trova, metti il percorso nella variabile `CHROMIUM`. Senza scheda grafica servono circa 2 secondi a fotogramma per processore; con una scheda grafica prova `CHROMIUM_OPZIONI=--use-angle=default`.
@@ -21,6 +21,17 @@ Formato: 1440x720 (2:1, quattro campioni per punto), 25 fotogrammi al secondo, H
 2. Scrivi solo le pose chiave: inizio, punto più basso o più alto, ritorno. L'ultima posa deve portare di nuovo alla prima, così il loop non scatta.
 3. Lancia `--prova` e **guarda il PNG**. Controlla: piedi e mani fermi quando sono appoggiati, niente arti che attraversano il corpo, ginocchia e gomiti piegati dal lato giusto, figura tutta dentro l'inquadratura.
 4. Lancia `--verifica`: segnala attrezzo, mani o braccia dentro il corpo, piedi fuori posto e scatti, con il secondo in cui succede.
+   Poi `python3 contatti.py NOME`: guarda la figura vera, fotogramma per fotogramma, e segnala mani e piedi che si staccano, scivolano, restano sospesi a un soffio da un appoggio o entrano nel pavimento, nel corpo o in un attrezzo. Lo lancia da solo anche `genera.py` prima dei video, e se trova qualcosa si ferma. Un contatto voluto si dichiara nel file dell'esercizio: `# contatto voluto: mano_dx busto`.
+   **Regole che valgono per ogni esercizio** (chieste dall'utente):
+   - il gomito piegato va in basso o indietro; in fuori al massimo di 45° rispetto al davanti. Fanno eccezione le mani dietro la nuca (mai comunque parallelo al torso) e i gesti che lo chiedono (`# contatto voluto: gomito_dx fuori`);
+   - quando il braccio è "disteso" deve esserlo davvero: distanza tra spalla e mano circa 0.555;
+   - braccia e gambe che lavorano insieme partono e arrivano nello stesso istante;
+   - se le mani si appoggiano (ginocchia, terra, sbarra) toccano davvero, e non si staccano;
+   - salendo di lato le braccia girano i palmi in avanti.
+   - con le braccia tese in alto o in avanti il gomito resta un filo piegato verso il davanti del corpo, mai all'indietro (direzione di `gomiti` perpendicolare al braccio: con `mani_arco` ad angolo a, `0.25 -sen(a) -cos(a)`);
+   - nei salti niente scatti: bacino con velocità continua tra spinta, volo e atterraggio, braccia che oscillano senza fermarsi;
+   - **gambe tese quando devono esserlo**: in piedi, nei salti (volo e stacco), nei plank e negli allungamenti dei femorali il ginocchio sta sopra i 165° (distanza anca-caviglia circa 0.877; l'anca è a `bacino` ± 0.094 in x). Le mani arrivano a terra o al piede piegando di piu' il busto (`bacino_pitch` e `schiena`), mai le gambe;
+   - i video da controllare si mandano all'utente in chat, uno per uno.
 5. Correggi e ripeti. Genera il video solo quando il foglio è a posto e la verifica non segnala nulla.
 6. Non cambiare `figura.c` per sistemare un singolo esercizio: quasi sempre basta il file di testo. Se lo modifichi, rigenera e ricontrolla tutti gli esercizi.
 7. Mostra i video al proprietario del progetto prima di sostituire quelle dell'app.
@@ -38,12 +49,13 @@ Impostazioni generali, prima della prima posa:
 - `equilibrio 1` sposta il bacino in automatico per tenere il baricentro sopra i piedi. Utile in piedi, quando si muovono solo le braccia
 
 - `elastico 1` quanto le parti del corpo arrivano in ritardo e oltrepassano leggermente la posa: 0 rigido, 1 normale, 1.5 molto morbido
+- `gomiti_max 44` limita da solo quanto i gomiti vanno in fuori (gradi rispetto al davanti): il gomito gira verso il basso, le mani non si spostano
 - `giro mani_arco 360` per i movimenti circolari: a ogni ciclo l'angolo aumenta di 360 e il loop non torna indietro. Scrivi gli angoli in ordine crescente (0, 90, 178, 222...). Vale anche `giro mani_arco_dx 360` o `giro bacino_yaw 360`; con -360 gira al contrario
 - `morbido 0.10` quanto si smussano partenze e arresti, in secondi: 0 secco, 0.15 molto dolce (riduce un po' l'ampiezza dei gesti veloci)
 
 - `pezzo LEGAME FORMA misure COLORE` costruisce attrezzi e macchine, un pezzo per riga (vedi `leg_press.txt`, `lat_machine_larga.txt`, `panca_piana.txt`):
-  - legame: `fermo` (coordinate del mondo), oppure segue il corpo: `mani` (punto medio delle prese, assi del mondo), `mano_dx` `mano_sx` (x = asse della presa, z = dita), `stinchi` (origine tra le caviglie, y verso le ginocchia, z davanti), `piedi` (y verso l'alto dalla suola, z = punta), `ginocchio_dx` `ginocchio_sx` (y verso l'anca, z davanti), `caviglia_dx` (assi del mondo), `busto` (origine tra le spalle, y verso la testa, z davanti), `mobile` (un oggetto libero: la posizione si anima con `mobile x y z` e la rotazione con `mobile_giro gradi`)
-  - `scatola` centro x y z, mezze misure x y z, inclinazione in gradi (positiva = la parte alta va indietro); `tubo` da x y z, a x y z, raggio (corto e largo = un disco); `cavo` da x y z nel legame, a x y z nel mondo, raggio; `palla` centro x y z, raggio; `kettlebell` senza misure (pende dalla mano, si appoggia sull'avambraccio quando sta in alto); `teso` x y z, raggio: un elastico tra le due mani (legame `mano_dx`)
+  - legame: `fermo` (coordinate del mondo), oppure segue il corpo: `mani` (punto medio delle prese, assi del mondo), `mano_dx` `mano_sx` (x = asse della presa, z = dita), `stinchi` (origine tra le caviglie, y verso le ginocchia, z davanti), `piedi` (y verso l'alto dalla suola, z = punta), `ginocchio_dx` `ginocchio_sx` (y verso l'anca, z davanti), `caviglia_dx` (assi del mondo), `busto` (origine tra le spalle, y verso la testa, z davanti), `mobile` (un oggetto libero: la posizione si anima con `mobile x y z` e la rotazione con `mobile_giro avanti [verticale] [lato]`, in gradi)
+  - `scatola` centro x y z, mezze misure x y z, inclinazione in gradi (positiva = la parte alta va indietro); `tubo` da x y z, a x y z, raggio (corto e largo = un disco); `cavo` da x y z nel legame, a x y z nel mondo, raggio; `palla` centro x y z, raggio; `kettlebell` senza misure (pende dalla mano, si appoggia sull'avambraccio quando sta in alto); `teso` x y z, raggio: un elastico tra le due mani (legame `mano_dx`); `fascia` quota, margine dalla pelle (0.006), altezza: una mini band attorno alle due gambe (legame `ginocchio_dx`; quota dal ginocchio, positiva verso l'anca, negativa verso la caviglia)
   - colori: `ferro` (se manca), `nero`, `rosso`, `imbottito`, `legno`, `blu`
   - `--verifica` controlla solo i pezzi che si muovono (legati alle mani e `mobile`) contro gambe, busto e testa: "pezzo dentro il corpo". Quelli fermi vanno guardati a occhio
 
@@ -53,6 +65,7 @@ Impostazioni generali, prima della prima posa:
 - legame `presa` + `passaggio p x z`: attrezzo che passa di mano (0 = destra, 1 = sinistra); x e z inclinano il peso che pende. Durante il passaggio le due mani devono stare vicine
 - `tre_d si`: prepara la vista 3D anche se ci sono dei `pezzo` o un `attrezzo`; va messo sempre, perché nell'app si girano tutti gli esercizi
 - Al massimo 160 pose e 96 pezzi per esercizio
+- Mani che si toccano o toccano il corpo: `dita x y z` (assi del mondo) orienta le dita e il polso si piega, invece di seguire l'avambraccio; la lunghezza da 0 a 1 dice quanto (0 = segue l'avambraccio). Palmi uniti: `dita 0 1 0`, `palmo -1 0 0`
 - Mani su un muro: `mani_mondo` con `palmo 0 0 1` appoggia il palmo e gira le dita in su
 
 Salti e movimenti esplosivi: le molle e lo smussamento falsano la gravita'. Usa `elastico 0`, `morbido 0.015` e una posa ogni 0,04 s, con il bacino in volo su una parabola (`y = y0 + v t - 4,9 t^2`) e i piedi che lo seguono (vedi `squat_jump.txt`).
@@ -65,7 +78,7 @@ Pose: `tempo 1.3` apre una posa. `tempo 0.85 scatto` rende esplosivo il moviment
 | `bacino_pitch` `bacino_yaw` `bacino_roll` | gradi | pitch positivo = busto in avanti |
 | `schiena` | gradi | flessione del petto rispetto al bacino |
 | `respiro` | 0-1 | 1 = torace pieno. Si inspira nella fase facile, si espira nello sforzo |
-| `scapole` | su, avanti (metri) | spalle che salgono (0.02) o si chiudono in avanti; negativo = indietro |
+| `scapole` | su, avanti (metri) | spalle che salgono (0.02) o si chiudono in avanti; negativo = indietro; `_dx` e `_sx` per una spalla sola |
 | `torsione` `laterale` | gradi | rotazione e inclinazione del busto |
 | `testa` `testa_yaw` | gradi | rispetto al petto; negativo = guarda in su |
 | `mani_arco` | x, angolo, distanza | 0 = braccia giù, 90 = avanti, 180 = in alto; distanza massima 0.56 |
@@ -78,6 +91,7 @@ Pose: `tempo 1.3` apre una posa. `tempo 0.85 scatto` rende esplosivo il moviment
 | `piedi` | x y z | posizione della caviglia; piede a terra: `y 0.09` |
 | `anca_dx` `anca_sx` | flessione, abduzione, ginocchio | guida la gamba dall'anca invece che dal piede, per una gamba sollevata; 0 0 0 = gamba dritta in linea col busto. Con questo parametro `piedi` e `ginocchia` di quel lato sono ignorati e `piedi_pitch` positivo = punta tesa |
 | `cerchio_dx` `cerchio_sx` | asse, fase, ampiezza | cerchi dell'anca a quattro zampe. Asse 45 = verso fuori e in basso. Fase: 0 ginocchio sotto l'anca, 90 dietro, 180 in alto di lato, 270 davanti. Ampiezza 40 = cerchio pieno, 25 = piccolo |
+| `apri_dx` `apri_sx` | gradi | con `anca`: il ginocchio ruota in fuori e la caviglia resta ferma (conchiglia, piccione) |
 | `piedi_pitch` `piedi_yaw` | gradi | pitch positivo = punta in basso |
 
 - I valori sono per il lato destro e il sinistro viene specchiato. Per un lato solo aggiungi `_dx` o `_sx`: `piedi_dx`, `mani_mondo_sx`. Con `_sx` le `x` vanno scritte negative.
@@ -154,7 +168,7 @@ I dati sono `.js` e non `.json` apposta: una WebView che apre file locali blocca
 
 Nell'app Flutter:
 1. I video restano l'immagine normale (elenchi, widget Home, inquadratura fissa). Il 3D si crea **solo al tocco della freccia** e si distrugge quando si chiude.
-2. Dipendenza: `webview_flutter`. In `pubspec.yaml` vanno elencate tutte e tre le cartelle: `assets/avatar/3d/`, `assets/avatar/3d/dati/`, `assets/avatar/3d/pelle/`.
+2. Dipendenza: `webview_flutter`. In `pubspec.yaml` c'è solo `assets/avatar/3d/`: `dati/` e `pelle/` si scaricano con il video (`lib/scarica_animazioni.dart`) e la pagina si copia accanto a loro.
 3. Traccia, da adattare e provare su un telefono vero:
 
        final c = WebViewController()
@@ -164,7 +178,7 @@ Nell'app Flutter:
            if (m.message == 'pronto') setState(() => pronto = true);   // ora copri il video
            if (m.message.startsWith('errore')) chiudi();               // resta il video
          })
-         ..loadFlutterAsset('assets/avatar/3d/avatar3d.html');
+         ..loadFile('CARTELLA/animazioni/avatar3d.html');
        // a pagina caricata (NavigationDelegate.onPageFinished):
        c.runJavaScript("apri('squat','manichino')");
 

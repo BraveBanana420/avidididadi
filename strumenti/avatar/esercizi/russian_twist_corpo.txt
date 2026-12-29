@@ -3,6 +3,7 @@
 muscoli addominali obliqui
 muscoli_secondari lombari
 durata 3.4
+gomiti_max 44
 camera_yaw 28
 camera_altezza 14
 camera_centro 0 0.45 0.25

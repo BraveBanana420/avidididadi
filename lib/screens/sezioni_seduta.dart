@@ -229,10 +229,9 @@ class FiguraEsercizio extends StatelessWidget {
         borderRadius: BorderRadius.circular(14),
         child: file == null || file.startsWith('https://')
             ? icona
-            : Image.asset(
-                file,
+            : Image(
+                image: ResizeImage(immagineFerma(file), height: 360),
                 fit: BoxFit.cover,
-                cacheHeight: 360,
                 filterQuality: FilterQuality.medium,
                 excludeFromSemantics: true,
                 errorBuilder: (_, _, _) => icona,
@@ -245,11 +244,7 @@ class FiguraEsercizio extends StatelessWidget {
       label: l10n.guardaMovimento(e.nome),
       child: GestureDetector(
         behavior: HitTestBehavior.opaque,
-        onTap: () => Navigator.of(context).push(
-          MaterialPageRoute<void>(
-            builder: (_) => EsercizioScreen(state: state, esercizio: e),
-          ),
-        ),
+        onTap: () => apriEsercizio(context, state, e),
         child: figura,
       ),
     );

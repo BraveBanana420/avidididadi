@@ -26,6 +26,7 @@ testa 4.00
 mani_mondo 0.2952 0.8778 -0.0772
 scapole 0 0.0200
 piedi_pitch -71.3000
+piedi 0.10 0.0952 0.94
 gomiti 0.700 -1.095 0.321
 respiro 1.00
 tempo 0.200
@@ -36,6 +37,7 @@ testa 4.21
 mani_mondo 0.3024 0.8744 -0.0704
 scapole 0 0.0148
 piedi_pitch -68.9695
+piedi 0.10 0.0976 0.94
 gomiti 0.664 -1.107 0.279
 respiro 0.90
 tempo 0.400
@@ -46,6 +48,7 @@ testa 4.70
 mani_mondo 0.3115 0.8720 -0.0615
 scapole 0 0.0024
 piedi_pitch -63.4298
+piedi 0.10 0.1029 0.94
 gomiti 0.577 -1.127 0.177
 respiro 0.65
 tempo 0.600
@@ -56,6 +59,7 @@ testa 5.30
 mani_mondo 0.3193 0.8718 -0.0534
 scapole 0 -0.0124
 piedi_pitch -56.8467
+piedi 0.10 0.1078 0.94
 gomiti 0.473 -1.140 0.054
 respiro 0.35
 tempo 0.800
@@ -66,6 +70,7 @@ testa 5.79
 mani_mondo 0.3185 0.8720 -0.0551
 scapole 0 -0.0248
 piedi_pitch -51.3683
+piedi 0.10 0.1109 0.94
 gomiti 0.386 -1.140 -0.050
 respiro 0.10
 tempo 1.000
@@ -76,6 +81,7 @@ testa 6.00
 mani_mondo 0.3122 0.8725 -0.0618
 scapole 0 -0.0300
 piedi_pitch -49.0800
+piedi 0.10 0.1118 0.94
 gomiti 0.350 -1.137 -0.093
 respiro 0.00
 tempo 1.200
@@ -86,6 +92,7 @@ testa 6.00
 mani_mondo 0.3121 0.8726 -0.0622
 scapole 0 -0.0300
 piedi_pitch -49.0800
+piedi 0.10 0.1118 0.94
 gomiti 0.350 -1.137 -0.093
 respiro 0.00
 tempo 1.450
@@ -96,6 +103,7 @@ testa 5.79
 mani_mondo 0.3173 0.8724 -0.0573
 scapole 0 -0.0248
 piedi_pitch -51.3683
+piedi 0.10 0.1109 0.94
 gomiti 0.386 -1.140 -0.050
 respiro 0.10
 tempo 1.700
@@ -106,6 +114,7 @@ testa 5.30
 mani_mondo 0.3201 0.8720 -0.0530
 scapole 0 -0.0124
 piedi_pitch -56.8467
+piedi 0.10 0.1078 0.94
 gomiti 0.473 -1.140 0.054
 respiro 0.35
 tempo 1.950
@@ -116,6 +125,7 @@ testa 4.70
 mani_mondo 0.3137 0.8718 -0.0592
 scapole 0 0.0024
 piedi_pitch -63.4298
+piedi 0.10 0.1029 0.94
 gomiti 0.577 -1.127 0.177
 respiro 0.65
 tempo 2.200
@@ -126,6 +136,7 @@ testa 4.21
 mani_mondo 0.3043 0.8737 -0.0687
 scapole 0 0.0148
 piedi_pitch -68.9695
+piedi 0.10 0.0976 0.94
 gomiti 0.664 -1.107 0.279
 respiro 0.90
 tempo 2.450
@@ -136,5 +147,6 @@ testa 4.00
 mani_mondo 0.2951 0.8779 -0.0773
 scapole 0 0.0200
 piedi_pitch -71.3000
+piedi 0.10 0.0952 0.94
 gomiti 0.700 -1.095 0.321
 respiro 1.00

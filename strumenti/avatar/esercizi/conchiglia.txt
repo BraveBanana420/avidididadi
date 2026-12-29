@@ -1,0 +1,279 @@
+# conchiglia: sul fianco sinistro, i piedi restano uniti e il ginocchio destro si apre contro la mini band
+muscoli glutei
+durata 3.2
+tre_d si
+assi_mondo 1
+elastico 0
+morbido 0.05
+camera_yaw 24
+camera_altezza 20
+camera_centro -0.18 0.22 0.05
+zoom 1.12
+bacino_roll 88
+laterale -8
+anca_sx 45 -1 90
+gomiti_dx 0.5 1 0.3
+gomiti_sx 0 0 1
+palmo_dx 0 -1 0
+palmo_sx 0 -0.6 0
+mani_mondo_dx -0.36 0.023 0.33
+mani_mondo_sx -1.08 0.026 0.084
+# contatto voluto: piede_dx gamba_sx
+# contatto voluto: piede_sx pavimento
+pezzo ginocchio_dx fascia 0.15 0.005 0.06 rosso
+tempo 0.000
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 0.00
+respiro 1.00
+tempo 0.100
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 1.30
+respiro 0.98
+tempo 0.200
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 4.88
+respiro 0.91
+tempo 0.300
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 10.22
+respiro 0.82
+tempo 0.400
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 16.83
+respiro 0.70
+tempo 0.500
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 24.19
+respiro 0.57
+tempo 0.600
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 31.81
+respiro 0.43
+tempo 0.700
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 39.17
+respiro 0.30
+tempo 0.800
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 45.78
+respiro 0.18
+tempo 0.900
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 51.12
+respiro 0.09
+tempo 1.000
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 54.70
+respiro 0.02
+tempo 1.100
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 56.00
+respiro 0.00
+tempo 1.200
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 56.00
+respiro 0.00
+tempo 1.300
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 56.00
+respiro 0.00
+tempo 1.400
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 56.00
+respiro 0.00
+tempo 1.500
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 56.00
+respiro 0.00
+tempo 1.600
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 55.18
+respiro 0.01
+tempo 1.700
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 52.90
+respiro 0.06
+tempo 1.800
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 49.39
+respiro 0.12
+tempo 1.900
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 44.90
+respiro 0.20
+tempo 2.000
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 39.67
+respiro 0.29
+tempo 2.100
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 33.96
+respiro 0.39
+tempo 2.200
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 28.00
+respiro 0.50
+tempo 2.300
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 22.04
+respiro 0.61
+tempo 2.400
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 16.33
+respiro 0.71
+tempo 2.500
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 11.10
+respiro 0.80
+tempo 2.600
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 6.61
+respiro 0.88
+tempo 2.700
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 3.10
+respiro 0.94
+tempo 2.800
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 0.82
+respiro 0.99
+tempo 2.900
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 0.00
+respiro 1.00
+tempo 3.000
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 0.00
+respiro 1.00
+tempo 3.100
+bacino 0 0.205 0
+bacino_pitch 0
+schiena 0
+testa 0
+anca_dx 45 -10 90
+apri_dx 0.00
+respiro 1.00
