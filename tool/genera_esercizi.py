@@ -652,6 +652,7 @@ E = [
 # Esercizi da fare prima su un lato e poi sull'altro (non alternati):
 # la modalità allenamento li divide in lato destro e lato sinistro.
 LATI = {
+    'Pigeon_Pose', 'Advanced_Quad_Stretch',
     'Side_Plank_Twist',
     'Triangle_Pose',
     'Extended_Side_Angle_Pose',
@@ -1239,6 +1240,94 @@ NUOVI = [
         'Ξάπλωσε ανάσκελα, πόδια λίγο ανοιχτά και χέρια μακριά από τα πλευρά, παλάμες προς τα πάνω.',
         'Άφησε τα πέλματα να πέσουν προς τα έξω και χαλάρωσε ώμους, χέρια και πρόσωπο.',
         'Ανάπνεε αργά από τη μύτη και μείνε έτσι από 1 έως 5 λεπτά.']),
+    ('Burpee', ('Burpee', 'Burpees', 'Burpees'), '', 'pliometria', 'intermedio',
+     ['quadriceps', 'chest'], ['gluteal', 'triceps', 'deltoids', 'abs'], [
+        'In piedi, scendi in accosciata e appoggia le mani a terra davanti ai piedi.',
+        'Salta indietro con i piedi fino al plank e scendi con il petto vicino a terra.',
+        'Spingi su, riporta i piedi vicino alle mani con un salto e salta in alto con le braccia sopra la testa.'], [
+        'From standing, squat down and place your hands on the floor in front of your feet.',
+        'Jump your feet back into a plank and lower your chest close to the floor.',
+        'Push up, jump your feet back towards your hands and jump up with your arms overhead.'], [
+        'Από όρθια στάση, κατέβα σε βαθύ κάθισμα και βάλε τις παλάμες στο πάτωμα μπροστά από τα πέλματα.',
+        'Πήδα με τα πόδια πίσω σε σανίδα και κατέβασε το στήθος κοντά στο πάτωμα.',
+        'Σπρώξε πάνω, φέρε με άλμα τα πόδια κοντά στα χέρια και πήδα ψηλά με τα χέρια πάνω από το κεφάλι.']),
+    ('Cossack_Squat', ('Squat cosacco', 'Cossack Squats', 'Κοζάκικο κάθισμα'), '', 'squat', 'intermedio',
+     ['quadriceps', 'adductors'], ['gluteal', 'hamstring'], [
+        "In piedi con i piedi molto larghi e le punte un po' in fuori.",
+        "Piega una gamba e scendi da quel lato con il tallone a terra; l'altra gamba resta tesa, con la punta verso l'alto. Porta le braccia avanti per l'equilibrio.",
+        'Spingi sul piede per tornare al centro e alterna i lati.'], [
+        'Stand with your feet very wide and your toes slightly out.',
+        'Bend one leg and lower to that side with your heel down; the other leg stays straight, toes pointing up. Reach your arms forward for balance.',
+        'Push through your foot to return to the centre and alternate sides.'], [
+        'Στάσου με τα πέλματα πολύ ανοιχτά και τις μύτες λίγο προς τα έξω.',
+        'Λύγισε το ένα πόδι και κατέβα προς εκείνη την πλευρά με τη φτέρνα κάτω· το άλλο πόδι μένει τεντωμένο, με τη μύτη προς τα πάνω. Τέντωσε τα χέρια μπροστά για ισορροπία.',
+        'Σπρώξε με το πέλμα για να γυρίσεις στο κέντρο και άλλαζε πλευρά.']),
+    ('Speed_Skater', ('Salti del pattinatore', 'Speed Skaters', 'Άλματα του παγοδρόμου'), '', 'pliometria', 'intermedio',
+     ['quadriceps', 'gluteal'], ['adductors', 'calves'], [
+        "In piedi su una gamba, ginocchio un po' piegato e busto inclinato in avanti.",
+        "Salta di lato e atterra morbido sull'altra gamba; il piede libero va dietro, senza appoggiarsi.",
+        "Accompagna con le braccia come nella corsa e salta subito dall'altra parte."], [
+        'Stand on one leg, knee slightly bent and torso leaning forward.',
+        'Jump sideways and land softly on the other leg; the free foot goes behind you without touching the floor.',
+        'Swing your arms as if running and jump straight back to the other side.'], [
+        'Στάσου στο ένα πόδι, γόνατο λίγο λυγισμένο και κορμός σκυμμένος μπροστά.',
+        'Πήδα στο πλάι και προσγειώσου μαλακά στο άλλο πόδι· το ελεύθερο πέλμα πάει πίσω, χωρίς να ακουμπήσει.',
+        'Κούνα τα χέρια όπως στο τρέξιμο και πήδα αμέσως από την άλλη μεριά.']),
+    ('Clapping_Pushup', ('Piegamenti con battuta di mani', 'Clapping Pushups', 'Κάμψεις με παλαμάκι'), '', 'spinta_orizzontale', 'avanzato',
+     ['chest', 'triceps'], ['deltoids', 'abs'], [
+        'Parti in plank a braccia tese, mani poco più larghe delle spalle e corpo in linea.',
+        'Scendi con il petto vicino a terra, poi spingi forte fino a staccare le mani e battile sotto il petto.',
+        'Riappoggia le mani e piega subito i gomiti per atterrare morbido.'], [
+        'Start in a high plank, hands slightly wider than your shoulders and body in a straight line.',
+        'Lower your chest close to the floor, then push hard until your hands leave the floor and clap them under your chest.',
+        'Put your hands back down and bend your elbows right away to land softly.'], [
+        'Ξεκίνα σε σανίδα με τεντωμένα χέρια, παλάμες λίγο πιο ανοιχτά από τους ώμους και σώμα σε ευθεία.',
+        'Κατέβασε το στήθος κοντά στο πάτωμα, μετά σπρώξε δυνατά ώστε να σηκωθούν τα χέρια και χτύπα παλαμάκι κάτω από το στήθος.',
+        'Ακούμπησε πάλι τις παλάμες και λύγισε αμέσως τους αγκώνες για μαλακή προσγείωση.']),
+    ('Kettlebell_Halo', ('Halo con kettlebell', 'Halos', 'Halo με kettlebell'), 'kettlebell', 'spalle', 'principiante',
+     ['deltoids'], ['triceps', 'trapezius', 'abs'], [
+        'In piedi, tieni la kettlebell capovolta davanti al petto, con le mani ai lati del manico.',
+        'Falla girare piano attorno alla testa, vicina ma senza toccarla, tenendo addome e glutei contratti.',
+        'Torna davanti al petto e alterna il verso a ogni giro.'], [
+        'Stand holding the kettlebell upside down in front of your chest, hands on the sides of the handle.',
+        'Slowly circle it around your head, close but without touching it, keeping your abs and glutes tight.',
+        'Return to the front of your chest and alternate direction with every circle.'], [
+        'Όρθιος, κράτα το kettlebell ανάποδα μπροστά στο στήθος, με τα χέρια στα πλάγια της λαβής.',
+        'Γύρισέ το αργά γύρω από το κεφάλι, κοντά αλλά χωρίς να το ακουμπήσεις, με σφιγμένους κοιλιακούς και γλουτούς.',
+        'Γύρνα μπροστά στο στήθος και άλλαζε φορά σε κάθε κύκλο.']),
+    ('Kettlebell_Around_The_World', ('Giro della kettlebell attorno al corpo', 'Around the Worlds', 'Κύκλος kettlebell γύρω από το σώμα'), 'kettlebell', 'core', 'principiante',
+     ['obliques', 'abs'], ['deltoids', 'forearm', 'gluteal'], [
+        'In piedi, piedi larghi come le spalle, kettlebell in una mano e braccia tese.',
+        'Fai girare il peso attorno ai fianchi, passandolo di mano davanti e dietro.',
+        'Tieni fermi busto e bacino. A metà serie inverti il verso.'], [
+        'Stand with your feet shoulder-width apart, kettlebell in one hand and arms straight.',
+        'Move the weight around your hips, passing it from hand to hand in front and behind you.',
+        'Keep your torso and hips still. Halfway through the set, reverse direction.'], [
+        'Στάσου με τα πέλματα στο άνοιγμα των ώμων, το kettlebell στο ένα χέρι και τα χέρια τεντωμένα.',
+        'Γύρισε το βάρος γύρω από τους γοφούς, αλλάζοντας χέρι μπροστά και πίσω.',
+        'Κράτα ακίνητους τον κορμό και τη λεκάνη. Στα μισά του σετ άλλαξε φορά.']),
+    ('Pigeon_Pose', ('Posizione del piccione', 'Pigeon', 'Στάση του περιστεριού'), '', 'mobilita', 'intermedio',
+     ['gluteal'], ['quadriceps', 'lower-back'], [
+        'Da quattro appoggi, porta il ginocchio destro avanti e appoggia lo stinco di traverso; stendi la gamba sinistra dietro.',
+        'Tieni il bacino dritto e le mani a terra davanti a te, poi scendi piano con il busto in avanti.',
+        'Resta 30 secondi respirando, senza forzare il ginocchio, poi cambia lato.'], [
+        'From all fours, bring your right knee forward and rest your shin across the floor; stretch your left leg out behind you.',
+        'Keep your hips square and your hands on the floor in front of you, then slowly lower your torso forward.',
+        'Hold for 30 seconds while breathing, without forcing your knee, then switch sides.'], [
+        'Από τα τέσσερα, φέρε το δεξί γόνατο μπροστά και ακούμπησε την κνήμη λοξά στο πάτωμα· τέντωσε το αριστερό πόδι πίσω.',
+        'Κράτα τη λεκάνη ίσια και τις παλάμες στο πάτωμα μπροστά σου, μετά κατέβασε αργά τον κορμό μπροστά.',
+        'Μείνε 30 δευτερόλεπτα αναπνέοντας, χωρίς να πιέζεις το γόνατο, μετά άλλαξε πλευρά.']),
+    ('Advanced_Quad_Stretch', ('Allungamento avanzato dei quadricipiti', 'Advanced Quad Stretch', 'Προχωρημένη διάταση τετρακεφάλων'), '', 'mobilita', 'avanzato',
+     ['quadriceps'], ['obliques'], [
+        'In affondo con il ginocchio destro a terra dietro, appoggia la mano destra a terra accanto al piede sinistro.',
+        'Gira il busto verso sinistra, prendi il piede destro con la mano sinistra e tiralo verso il gluteo.',
+        'Spingi piano il bacino in avanti e resta 20-30 secondi, poi cambia lato.'], [
+        'From a lunge with your right knee on the floor behind you, place your right hand on the floor next to your left foot.',
+        'Turn your torso to the left, grab your right foot with your left hand and pull it towards your glutes.',
+        'Gently push your hips forward and hold for 20-30 seconds, then switch sides.'], [
+        'Σε προβολή με το δεξί γόνατο στο πάτωμα πίσω, ακούμπησε τη δεξιά παλάμη στο πάτωμα δίπλα στο αριστερό πέλμα.',
+        'Στρίψε τον κορμό προς τα αριστερά, πιάσε το δεξί πέλμα με το αριστερό χέρι και τράβα το προς τον γλουτό.',
+        'Σπρώξε απαλά τη λεκάνη μπροστά και μείνε 20-30 δευτερόλεπτα, μετά άλλαξε πλευρά.']),
 ]
 
 

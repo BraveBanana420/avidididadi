@@ -7523,5 +7523,295 @@
   ],
   "immagini": [],
   "nuovo": true
+ },
+ {
+  "id": "Burpee",
+  "nome": "Burpee",
+  "nome_en": "Burpees",
+  "nome_el": "Burpees",
+  "tipo": "forza",
+  "schema": "pliometria",
+  "livello": "intermedio",
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps",
+   "chest"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "triceps",
+   "deltoids",
+   "abs"
+  ],
+  "istruzioni": [
+   "In piedi, scendi in accosciata e appoggia le mani a terra davanti ai piedi.",
+   "Salta indietro con i piedi fino al plank e scendi con il petto vicino a terra.",
+   "Spingi su, riporta i piedi vicino alle mani con un salto e salta in alto con le braccia sopra la testa."
+  ],
+  "istruzioni_en": [
+   "From standing, squat down and place your hands on the floor in front of your feet.",
+   "Jump your feet back into a plank and lower your chest close to the floor.",
+   "Push up, jump your feet back towards your hands and jump up with your arms overhead."
+  ],
+  "istruzioni_el": [
+   "Από όρθια στάση, κατέβα σε βαθύ κάθισμα και βάλε τις παλάμες στο πάτωμα μπροστά από τα πέλματα.",
+   "Πήδα με τα πόδια πίσω σε σανίδα και κατέβασε το στήθος κοντά στο πάτωμα.",
+   "Σπρώξε πάνω, φέρε με άλμα τα πόδια κοντά στα χέρια και πήδα ψηλά με τα χέρια πάνω από το κεφάλι."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Cossack_Squat",
+  "nome": "Squat cosacco",
+  "nome_en": "Cossack Squats",
+  "nome_el": "Κοζάκικο κάθισμα",
+  "tipo": "forza",
+  "schema": "squat",
+  "livello": "intermedio",
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps",
+   "adductors"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "hamstring"
+  ],
+  "istruzioni": [
+   "In piedi con i piedi molto larghi e le punte un po' in fuori.",
+   "Piega una gamba e scendi da quel lato con il tallone a terra; l'altra gamba resta tesa, con la punta verso l'alto. Porta le braccia avanti per l'equilibrio.",
+   "Spingi sul piede per tornare al centro e alterna i lati."
+  ],
+  "istruzioni_en": [
+   "Stand with your feet very wide and your toes slightly out.",
+   "Bend one leg and lower to that side with your heel down; the other leg stays straight, toes pointing up. Reach your arms forward for balance.",
+   "Push through your foot to return to the centre and alternate sides."
+  ],
+  "istruzioni_el": [
+   "Στάσου με τα πέλματα πολύ ανοιχτά και τις μύτες λίγο προς τα έξω.",
+   "Λύγισε το ένα πόδι και κατέβα προς εκείνη την πλευρά με τη φτέρνα κάτω· το άλλο πόδι μένει τεντωμένο, με τη μύτη προς τα πάνω. Τέντωσε τα χέρια μπροστά για ισορροπία.",
+   "Σπρώξε με το πέλμα για να γυρίσεις στο κέντρο και άλλαζε πλευρά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Speed_Skater",
+  "nome": "Salti del pattinatore",
+  "nome_en": "Speed Skaters",
+  "nome_el": "Άλματα του παγοδρόμου",
+  "tipo": "forza",
+  "schema": "pliometria",
+  "livello": "intermedio",
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps",
+   "gluteal"
+  ],
+  "muscoli_secondari": [
+   "adductors",
+   "calves"
+  ],
+  "istruzioni": [
+   "In piedi su una gamba, ginocchio un po' piegato e busto inclinato in avanti.",
+   "Salta di lato e atterra morbido sull'altra gamba; il piede libero va dietro, senza appoggiarsi.",
+   "Accompagna con le braccia come nella corsa e salta subito dall'altra parte."
+  ],
+  "istruzioni_en": [
+   "Stand on one leg, knee slightly bent and torso leaning forward.",
+   "Jump sideways and land softly on the other leg; the free foot goes behind you without touching the floor.",
+   "Swing your arms as if running and jump straight back to the other side."
+  ],
+  "istruzioni_el": [
+   "Στάσου στο ένα πόδι, γόνατο λίγο λυγισμένο και κορμός σκυμμένος μπροστά.",
+   "Πήδα στο πλάι και προσγειώσου μαλακά στο άλλο πόδι· το ελεύθερο πέλμα πάει πίσω, χωρίς να ακουμπήσει.",
+   "Κούνα τα χέρια όπως στο τρέξιμο και πήδα αμέσως από την άλλη μεριά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Clapping_Pushup",
+  "nome": "Piegamenti con battuta di mani",
+  "nome_en": "Clapping Pushups",
+  "nome_el": "Κάμψεις με παλαμάκι",
+  "tipo": "forza",
+  "schema": "spinta_orizzontale",
+  "livello": "avanzato",
+  "attrezzi": [],
+  "muscoli": [
+   "chest",
+   "triceps"
+  ],
+  "muscoli_secondari": [
+   "deltoids",
+   "abs"
+  ],
+  "istruzioni": [
+   "Parti in plank a braccia tese, mani poco più larghe delle spalle e corpo in linea.",
+   "Scendi con il petto vicino a terra, poi spingi forte fino a staccare le mani e battile sotto il petto.",
+   "Riappoggia le mani e piega subito i gomiti per atterrare morbido."
+  ],
+  "istruzioni_en": [
+   "Start in a high plank, hands slightly wider than your shoulders and body in a straight line.",
+   "Lower your chest close to the floor, then push hard until your hands leave the floor and clap them under your chest.",
+   "Put your hands back down and bend your elbows right away to land softly."
+  ],
+  "istruzioni_el": [
+   "Ξεκίνα σε σανίδα με τεντωμένα χέρια, παλάμες λίγο πιο ανοιχτά από τους ώμους και σώμα σε ευθεία.",
+   "Κατέβασε το στήθος κοντά στο πάτωμα, μετά σπρώξε δυνατά ώστε να σηκωθούν τα χέρια και χτύπα παλαμάκι κάτω από το στήθος.",
+   "Ακούμπησε πάλι τις παλάμες και λύγισε αμέσως τους αγκώνες για μαλακή προσγείωση."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Kettlebell_Halo",
+  "nome": "Halo con kettlebell",
+  "nome_en": "Halos",
+  "nome_el": "Halo με kettlebell",
+  "tipo": "forza",
+  "schema": "spalle",
+  "livello": "principiante",
+  "attrezzi": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "muscoli": [
+   "deltoids"
+  ],
+  "muscoli_secondari": [
+   "triceps",
+   "trapezius",
+   "abs"
+  ],
+  "istruzioni": [
+   "In piedi, tieni la kettlebell capovolta davanti al petto, con le mani ai lati del manico.",
+   "Falla girare piano attorno alla testa, vicina ma senza toccarla, tenendo addome e glutei contratti.",
+   "Torna davanti al petto e alterna il verso a ogni giro."
+  ],
+  "istruzioni_en": [
+   "Stand holding the kettlebell upside down in front of your chest, hands on the sides of the handle.",
+   "Slowly circle it around your head, close but without touching it, keeping your abs and glutes tight.",
+   "Return to the front of your chest and alternate direction with every circle."
+  ],
+  "istruzioni_el": [
+   "Όρθιος, κράτα το kettlebell ανάποδα μπροστά στο στήθος, με τα χέρια στα πλάγια της λαβής.",
+   "Γύρισέ το αργά γύρω από το κεφάλι, κοντά αλλά χωρίς να το ακουμπήσεις, με σφιγμένους κοιλιακούς και γλουτούς.",
+   "Γύρνα μπροστά στο στήθος και άλλαζε φορά σε κάθε κύκλο."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Kettlebell_Around_The_World",
+  "nome": "Giro della kettlebell attorno al corpo",
+  "nome_en": "Around the Worlds",
+  "nome_el": "Κύκλος kettlebell γύρω από το σώμα",
+  "tipo": "forza",
+  "schema": "core",
+  "livello": "principiante",
+  "attrezzi": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "muscoli": [
+   "obliques",
+   "abs"
+  ],
+  "muscoli_secondari": [
+   "deltoids",
+   "forearm",
+   "gluteal"
+  ],
+  "istruzioni": [
+   "In piedi, piedi larghi come le spalle, kettlebell in una mano e braccia tese.",
+   "Fai girare il peso attorno ai fianchi, passandolo di mano davanti e dietro.",
+   "Tieni fermi busto e bacino. A metà serie inverti il verso."
+  ],
+  "istruzioni_en": [
+   "Stand with your feet shoulder-width apart, kettlebell in one hand and arms straight.",
+   "Move the weight around your hips, passing it from hand to hand in front and behind you.",
+   "Keep your torso and hips still. Halfway through the set, reverse direction."
+  ],
+  "istruzioni_el": [
+   "Στάσου με τα πέλματα στο άνοιγμα των ώμων, το kettlebell στο ένα χέρι και τα χέρια τεντωμένα.",
+   "Γύρισε το βάρος γύρω από τους γοφούς, αλλάζοντας χέρι μπροστά και πίσω.",
+   "Κράτα ακίνητους τον κορμό και τη λεκάνη. Στα μισά του σετ άλλαξε φορά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Pigeon_Pose",
+  "nome": "Posizione del piccione",
+  "nome_en": "Pigeon",
+  "nome_el": "Στάση του περιστεριού",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "intermedio",
+  "lati": true,
+  "attrezzi": [],
+  "muscoli": [
+   "gluteal"
+  ],
+  "muscoli_secondari": [
+   "quadriceps",
+   "lower-back"
+  ],
+  "istruzioni": [
+   "Da quattro appoggi, porta il ginocchio destro avanti e appoggia lo stinco di traverso; stendi la gamba sinistra dietro.",
+   "Tieni il bacino dritto e le mani a terra davanti a te, poi scendi piano con il busto in avanti.",
+   "Resta 30 secondi respirando, senza forzare il ginocchio, poi cambia lato."
+  ],
+  "istruzioni_en": [
+   "From all fours, bring your right knee forward and rest your shin across the floor; stretch your left leg out behind you.",
+   "Keep your hips square and your hands on the floor in front of you, then slowly lower your torso forward.",
+   "Hold for 30 seconds while breathing, without forcing your knee, then switch sides."
+  ],
+  "istruzioni_el": [
+   "Από τα τέσσερα, φέρε το δεξί γόνατο μπροστά και ακούμπησε την κνήμη λοξά στο πάτωμα· τέντωσε το αριστερό πόδι πίσω.",
+   "Κράτα τη λεκάνη ίσια και τις παλάμες στο πάτωμα μπροστά σου, μετά κατέβασε αργά τον κορμό μπροστά.",
+   "Μείνε 30 δευτερόλεπτα αναπνέοντας, χωρίς να πιέζεις το γόνατο, μετά άλλαξε πλευρά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Advanced_Quad_Stretch",
+  "nome": "Allungamento avanzato dei quadricipiti",
+  "nome_en": "Advanced Quad Stretch",
+  "nome_el": "Προχωρημένη διάταση τετρακεφάλων",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "avanzato",
+  "lati": true,
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps"
+  ],
+  "muscoli_secondari": [
+   "obliques"
+  ],
+  "istruzioni": [
+   "In affondo con il ginocchio destro a terra dietro, appoggia la mano destra a terra accanto al piede sinistro.",
+   "Gira il busto verso sinistra, prendi il piede destro con la mano sinistra e tiralo verso il gluteo.",
+   "Spingi piano il bacino in avanti e resta 20-30 secondi, poi cambia lato."
+  ],
+  "istruzioni_en": [
+   "From a lunge with your right knee on the floor behind you, place your right hand on the floor next to your left foot.",
+   "Turn your torso to the left, grab your right foot with your left hand and pull it towards your glutes.",
+   "Gently push your hips forward and hold for 20-30 seconds, then switch sides."
+  ],
+  "istruzioni_el": [
+   "Σε προβολή με το δεξί γόνατο στο πάτωμα πίσω, ακούμπησε τη δεξιά παλάμη στο πάτωμα δίπλα στο αριστερό πέλμα.",
+   "Στρίψε τον κορμό προς τα αριστερά, πιάσε το δεξί πέλμα με το αριστερό χέρι και τράβα το προς τον γλουτό.",
+   "Σπρώξε απαλά τη λεκάνη μπροστά και μείνε 20-30 δευτερόλεπτα, μετά άλλαξε πλευρά."
+  ],
+  "immagini": [],
+  "nuovo": true
  }
 ]

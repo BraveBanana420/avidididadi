@@ -1,0 +1,1295 @@
+# salti del pattinatore: balzi laterali da una gamba all'altra, la gamba libera passa dietro
+muscoli glutei quadricipiti
+muscoli_secondari polpacci adduttori
+durata 2.4
+tre_d si
+elastico 0
+morbido 0.012
+camera_yaw 14
+camera_altezza 6
+camera_centro 0 0.85 0
+zoom 0.90
+ginocchia 0.10 0 1
+piedi_yaw 6
+palmo -1 0 0
+pugno 0.6
+tempo 0.000
+bacino 0.1800 0.9050 -0.0300
+bacino_pitch 24.00
+bacino_roll -1.53
+schiena 7
+torsione -2.80
+testa -18
+piedi_dx 0.5500 0.1016 0.0067
+piedi_pitch_dx 4.00
+mani_mondo_dx 0.4052 1.0314 0.3234
+gomiti_dx 0.4381 -0.4832 -0.7580
+piedi_sx -0.1116 0.3300 -0.3419
+piedi_pitch_sx 61.75
+mani_mondo_sx -0.1251 1.0023 0.0946
+gomiti_sx -0.4404 -0.2064 -0.8738
+respiro 0.50
+tempo 0.030
+bacino 0.2173 0.8677 -0.0466
+bacino_pitch 27.31
+bacino_roll -1.85
+schiena 7
+torsione -2.11
+testa -18
+piedi_dx 0.5500 0.0957 0.0031
+piedi_pitch_dx 1.94
+mani_mondo_dx 0.4539 0.9737 0.3039
+gomiti_dx 0.4405 -0.4522 -0.7756
+piedi_sx -0.0409 0.3300 -0.3653
+piedi_pitch_sx 61.55
+mani_mondo_sx -0.0800 0.9523 0.1306
+gomiti_sx -0.4422 -0.2409 -0.8639
+respiro 0.54
+tempo 0.060
+bacino 0.2521 0.8374 -0.0600
+bacino_pitch 30.00
+bacino_roll -2.15
+schiena 7
+torsione -1.17
+testa -18
+piedi_dx 0.5500 0.0911 0.0006
+piedi_pitch_dx 0.37
+mani_mondo_dx 0.5039 0.9238 0.2715
+gomiti_dx 0.4429 -0.4074 -0.7987
+piedi_sx 0.0267 0.3300 -0.3861
+piedi_pitch_sx 61.31
+mani_mondo_sx -0.0335 0.9121 0.1752
+gomiti_sx -0.4439 -0.2892 -0.8481
+respiro 0.58
+tempo 0.090
+bacino 0.2844 0.8133 -0.0707
+bacino_pitch 32.14
+bacino_roll -2.42
+schiena 7
+torsione -0.01
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.5537 0.8824 0.2282
+gomiti_dx 0.4443 -0.3498 -0.8248
+piedi_sx 0.0881 0.3300 -0.4043
+piedi_pitch_sx 61.03
+mani_mondo_sx 0.0147 0.8823 0.2270
+gomiti_sx -0.4443 -0.3484 -0.8254
+respiro 0.62
+tempo 0.120
+bacino 0.3142 0.7943 -0.0791
+bacino_pitch 33.82
+bacino_roll -2.67
+schiena 7
+torsione 1.31
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.6016 0.8504 0.1764
+gomiti_dx 0.4437 -0.2821 -0.8506
+piedi_sx 0.1400 0.3300 -0.4200
+piedi_pitch_sx 60.72
+mani_mondo_sx 0.0645 0.8630 0.2837
+gomiti_sx -0.4426 -0.4141 -0.7954
+respiro 0.65
+tempo 0.150
+bacino 0.3414 0.7798 -0.0856
+bacino_pitch 35.11
+bacino_roll -2.91
+schiena 7
+torsione 2.76
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.6460 0.8280 0.1191
+gomiti_dx 0.4405 -0.2085 -0.8732
+piedi_sx 0.1875 0.3283 -0.4346
+piedi_pitch_sx 60.39
+mani_mondo_sx 0.1155 0.8538 0.3424
+gomiti_sx -0.4383 -0.4813 -0.7591
+respiro 0.69
+tempo 0.180
+bacino 0.3661 0.7689 -0.0904
+bacino_pitch 36.08
+bacino_roll -3.12
+schiena 7
+torsione 4.28
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.6857 0.8149 0.0596
+gomiti_dx 0.4348 -0.1346 -0.8904
+piedi_sx 0.2365 0.3238 -0.4490
+piedi_pitch_sx 60.06
+mani_mondo_sx 0.1666 0.8536 0.4001
+gomiti_sx -0.4315 -0.5446 -0.7192
+respiro 0.73
+tempo 0.210
+bacino 0.3884 0.7610 -0.0939
+bacino_pitch 36.78
+bacino_roll -3.31
+schiena 7
+torsione 5.84
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.7200 0.8098 0.0019
+gomiti_dx 0.4274 -0.0660 -0.9017
+piedi_sx 0.2856 0.3170 -0.4629
+piedi_pitch_sx 59.72
+mani_mondo_sx 0.2159 0.8601 0.4537
+gomiti_sx -0.4232 -0.5997 -0.6791
+respiro 0.76
+tempo 0.240
+bacino 0.4081 0.7555 -0.0963
+bacino_pitch 37.27
+bacino_roll -3.47
+schiena 7
+torsione 7.38
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.7484 0.8108 -0.0504
+gomiti_dx 0.4194 -0.0071 -0.9078
+piedi_sx 0.3332 0.3089 -0.4761
+piedi_pitch_sx 59.39
+mani_mondo_sx 0.2615 0.8705 0.5006
+gomiti_sx -0.4146 -0.6445 -0.6425
+respiro 0.79
+tempo 0.270
+bacino 0.4253 0.7518 -0.0980
+bacino_pitch 37.59
+bacino_roll -3.62
+schiena 7
+torsione 8.87
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.7715 0.8153 -0.0945
+gomiti_dx 0.4120 0.0395 -0.9103
+piedi_sx 0.3777 0.3000 -0.4881
+piedi_pitch_sx 59.07
+mani_mondo_sx 0.3013 0.8818 0.5390
+gomiti_sx -0.4068 -0.6782 -0.6120
+respiro 0.82
+tempo 0.300
+bacino 0.4399 0.7495 -0.0990
+bacino_pitch 37.80
+bacino_roll -3.74
+schiena 7
+torsione 10.25
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.7896 0.8212 -0.1284
+gomiti_dx 0.4060 0.0733 -0.9109
+piedi_sx 0.4176 0.2911 -0.4987
+piedi_pitch_sx 58.78
+mani_mondo_sx 0.3338 0.8916 0.5680
+gomiti_sx -0.4006 -0.7018 -0.5891
+respiro 0.85
+tempo 0.330
+bacino 0.4521 0.7482 -0.0996
+bacino_pitch 37.91
+bacino_roll -3.85
+schiena 7
+torsione 11.48
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.8034 0.8267 -0.1519
+gomiti_dx 0.4019 0.0951 -0.9107
+piedi_sx 0.4513 0.2830 -0.5075
+piedi_pitch_sx 58.52
+mani_mondo_sx 0.3584 0.8982 0.5879
+gomiti_sx -0.3963 -0.7166 -0.5740
+respiro 0.88
+tempo 0.360
+bacino 0.4617 0.7476 -0.0998
+bacino_pitch 37.97
+bacino_roll -3.93
+schiena 7
+torsione 12.51
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.8136 0.8309 -0.1659
+gomiti_dx 0.3995 0.1072 -0.9104
+piedi_sx 0.4773 0.2762 -0.5142
+piedi_pitch_sx 58.31
+mani_mondo_sx 0.3754 0.9015 0.5997
+gomiti_sx -0.3939 -0.7246 -0.5655
+respiro 0.90
+tempo 0.390
+bacino 0.4689 0.7473 -0.1000
+bacino_pitch 37.99
+bacino_roll -3.99
+schiena 7
+torsione 13.31
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.8207 0.8336 -0.1727
+gomiti_dx 0.3985 0.1123 -0.9103
+piedi_sx 0.4941 0.2717 -0.5185
+piedi_pitch_sx 58.14
+mani_mondo_sx 0.3861 0.9022 0.6056
+gomiti_sx -0.3928 -0.7280 -0.5618
+respiro 0.93
+tempo 0.420
+bacino 0.4735 0.7472 -0.1000
+bacino_pitch 38.00
+bacino_roll -4.03
+schiena 7
+torsione 13.82
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.8251 0.8350 -0.1752
+gomiti_dx 0.3982 0.1137 -0.9102
+piedi_sx 0.5000 0.2700 -0.5200
+piedi_pitch_sx 58.04
+mani_mondo_sx 0.3918 0.9017 0.6078
+gomiti_sx -0.3926 -0.7289 -0.5608
+respiro 0.95
+tempo 0.450
+bacino 0.4756 0.7472 -0.1000
+bacino_pitch 38.00
+bacino_roll -4.05
+schiena 7
+torsione 14.00
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.8270 0.8354 -0.1757
+gomiti_dx 0.3982 0.1138 -0.9102
+piedi_sx 0.4993 0.2704 -0.5200
+piedi_pitch_sx 58.00
+mani_mondo_sx 0.3941 0.9014 0.6083
+gomiti_sx -0.3925 -0.7290 -0.5608
+respiro 0.96
+tempo 0.480
+bacino 0.4752 0.7472 -0.1000
+bacino_pitch 38.00
+bacino_roll -4.04
+schiena 7
+torsione 14.00
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.8266 0.8354 -0.1757
+gomiti_dx 0.3982 0.1138 -0.9102
+piedi_sx 0.4974 0.2716 -0.5200
+piedi_pitch_sx 58.00
+mani_mondo_sx 0.3937 0.9014 0.6083
+gomiti_sx -0.3925 -0.7290 -0.5608
+respiro 0.98
+tempo 0.510
+bacino 0.4722 0.7472 -0.1000
+bacino_pitch 38.00
+bacino_roll -4.02
+schiena 7
+torsione 14.00
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.8237 0.8354 -0.1757
+gomiti_dx 0.3982 0.1138 -0.9102
+piedi_sx 0.4943 0.2733 -0.5200
+piedi_pitch_sx 58.00
+mani_mondo_sx 0.3908 0.9014 0.6083
+gomiti_sx -0.3925 -0.7290 -0.5608
+respiro 0.99
+tempo 0.540
+bacino 0.4668 0.7474 -0.0999
+bacino_pitch 37.99
+bacino_roll -3.97
+schiena 7
+torsione 14.00
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.8182 0.8356 -0.1757
+gomiti_dx 0.3982 0.1138 -0.9102
+piedi_sx 0.4903 0.2754 -0.5200
+piedi_pitch_sx 58.00
+mani_mondo_sx 0.3853 0.9016 0.6083
+gomiti_sx -0.3925 -0.7290 -0.5608
+respiro 0.99
+tempo 0.570
+bacino 0.4588 0.7477 -0.0998
+bacino_pitch 37.95
+bacino_roll -3.90
+schiena 7
+torsione 14.00
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.8102 0.8361 -0.1757
+gomiti_dx 0.3982 0.1138 -0.9102
+piedi_sx 0.4855 0.2777 -0.5200
+piedi_pitch_sx 58.00
+mani_mondo_sx 0.3774 0.9022 0.6083
+gomiti_sx -0.3925 -0.7290 -0.5608
+respiro 1.00
+tempo 0.600
+bacino 0.4483 0.7486 -0.0994
+bacino_pitch 37.88
+bacino_roll -3.82
+schiena 7
+torsione 14.00
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.7998 0.8373 -0.1759
+gomiti_dx 0.3982 0.1138 -0.9102
+piedi_sx 0.4800 0.2800 -0.5200
+piedi_pitch_sx 58.00
+mani_mondo_sx 0.3669 0.9035 0.6082
+gomiti_sx -0.3925 -0.7290 -0.5608
+respiro 1.00
+tempo 0.630
+bacino 0.4353 0.7502 -0.0987
+bacino_pitch 37.74
+bacino_roll -3.70
+schiena 7
+torsione 13.88
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.7869 0.8393 -0.1758
+gomiti_dx 0.3982 0.1137 -0.9102
+piedi_sx 0.4675 0.2830 -0.5178
+piedi_pitch_sx 58.00
+mani_mondo_sx 0.3538 0.9062 0.6078
+gomiti_sx -0.3926 -0.7290 -0.5608
+respiro 1.00
+tempo 0.660
+bacino 0.4198 0.7529 -0.0975
+bacino_pitch 37.50
+bacino_roll -3.57
+schiena 7
+torsione 13.52
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.7716 0.8422 -0.1748
+gomiti_dx 0.3984 0.1131 -0.9102
+piedi_sx 0.4428 0.2871 -0.5115
+piedi_pitch_sx 57.96
+mani_mondo_sx 0.3376 0.9107 0.6063
+gomiti_sx -0.3927 -0.7285 -0.5613
+respiro 0.99
+tempo 0.690
+bacino 0.4018 0.7571 -0.0956
+bacino_pitch 37.12
+bacino_roll -3.42
+schiena 7
+torsione 12.98
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.7537 0.8465 -0.1718
+gomiti_dx 0.3988 0.1107 -0.9103
+piedi_sx 0.4077 0.2920 -0.5014
+piedi_pitch_sx 57.38
+mani_mondo_sx 0.3178 0.9170 0.6029
+gomiti_sx -0.3932 -0.7269 -0.5630
+respiro 0.99
+tempo 0.720
+bacino 0.3812 0.7633 -0.0929
+bacino_pitch 36.57
+bacino_roll -3.24
+schiena 7
+torsione 12.29
+testa -18
+piedi_dx 0.5500 0.0900 0.0000
+piedi_pitch_dx 0.00
+mani_mondo_dx 0.7331 0.8526 -0.1657
+gomiti_dx 0.4000 0.1050 -0.9105
+piedi_sx 0.3640 0.2974 -0.4880
+piedi_pitch_sx 56.17
+mani_mondo_sx 0.2936 0.9249 0.5964
+gomiti_sx -0.3943 -0.7232 -0.5670
+respiro 0.98
+tempo 0.750
+bacino 0.3582 0.7721 -0.0889
+bacino_pitch 35.79
+bacino_roll -3.05
+schiena 7
+torsione 11.47
+testa -18
+piedi_dx 0.5500 0.0909 0.0005
+piedi_pitch_dx 0.30
+mani_mondo_dx 0.7095 0.8611 -0.1555
+gomiti_dx 0.4019 0.0950 -0.9107
+piedi_sx 0.3134 0.3028 -0.4717
+piedi_pitch_sx 54.40
+mani_mondo_sx 0.2644 0.9346 0.5859
+gomiti_sx -0.3963 -0.7165 -0.5740
+respiro 0.96
+tempo 0.780
+bacino 0.3326 0.7842 -0.0836
+bacino_pitch 34.72
+bacino_roll -2.83
+schiena 7
+torsione 10.57
+testa -18
+piedi_dx 0.5500 0.1026 0.0073
+piedi_pitch_dx 4.33
+mani_mondo_dx 0.6828 0.8730 -0.1408
+gomiti_dx 0.4048 0.0798 -0.9109
+piedi_sx 0.2577 0.3081 -0.4528
+piedi_pitch_sx 52.14
+mani_mondo_sx 0.2301 0.9466 0.5708
+gomiti_sx -0.3993 -0.7062 -0.5846
+respiro 0.95
+tempo 0.810
+bacino 0.3045 0.8001 -0.0765
+bacino_pitch 33.31
+bacino_roll -2.59
+schiena 7
+torsione 9.62
+testa -18
+piedi_dx 0.5500 0.1228 0.0219
+piedi_pitch_dx 11.77
+mani_mondo_dx 0.6528 0.8894 -0.1220
+gomiti_dx 0.4086 0.0592 -0.9108
+piedi_sx 0.1987 0.3128 -0.4318
+piedi_pitch_sx 49.46
+mani_mondo_sx 0.1907 0.9619 0.5510
+gomiti_sx -0.4032 -0.6920 -0.5987
+respiro 0.93
+tempo 0.840
+bacino 0.2739 0.8207 -0.0674
+bacino_pitch 31.48
+bacino_roll -2.33
+schiena 7
+torsione 8.66
+testa -18
+piedi_dx 0.5500 0.1450 0.0436
+piedi_pitch_dx 21.00
+mani_mondo_dx 0.6194 0.9119 -0.1001
+gomiti_dx 0.4129 0.0337 -0.9101
+piedi_sx 0.1383 0.3166 -0.4091
+piedi_pitch_sx 46.43
+mani_mondo_sx 0.1469 0.9821 0.5268
+gomiti_sx -0.4078 -0.6741 -0.6159
+respiro 0.90
+tempo 0.870
+bacino 0.2408 0.8468 -0.0558
+bacino_pitch 29.16
+bacino_roll -2.05
+schiena 7
+torsione 7.72
+testa -18
+piedi_dx 0.5500 0.1637 0.0689
+piedi_pitch_dx 30.40
+mani_mondo_dx 0.5827 0.9419 -0.0769
+gomiti_dx 0.4176 0.0045 -0.9086
+piedi_sx 0.0781 0.3191 -0.3850
+piedi_pitch_sx 43.12
+mani_mondo_sx 0.0996 1.0089 0.4989
+gomiti_sx -0.4127 -0.6530 -0.6350
+respiro 0.88
+tempo 0.900
+bacino 0.2052 0.8793 -0.0414
+bacino_pitch 26.28
+bacino_roll -1.75
+schiena 7
+torsione 6.84
+testa -18
+piedi_dx 0.5500 0.1760 0.0925
+piedi_pitch_dx 38.33
+mani_mondo_dx 0.5428 0.9807 -0.0545
+gomiti_dx 0.4222 -0.0267 -0.9061
+piedi_sx 0.0200 0.3200 -0.3600
+piedi_pitch_sx 39.59
+mani_mondo_sx 0.0496 1.0439 0.4683
+gomiti_sx -0.4176 -0.6299 -0.6549
+respiro 0.85
+tempo 0.930
+bacino 0.1671 0.9182 -0.0300
+bacino_pitch 24.00
+bacino_roll -1.42
+schiena 7
+torsione 6.04
+testa -18
+piedi_dx 0.5487 0.1885 0.1010
+piedi_pitch_dx 43.42
+mani_mondo_dx 0.5001 1.0239 -0.0321
+gomiti_dx 0.4263 -0.0576 -0.9027
+piedi_sx -0.0437 0.3144 -0.3233
+piedi_pitch_sx 35.93
+mani_mondo_sx -0.0018 1.0826 0.4388
+gomiti_sx -0.4221 -0.6062 -0.6740
+respiro 0.82
+tempo 0.960
+bacino 0.1286 0.9520 -0.0300
+bacino_pitch 24.00
+bacino_roll -1.09
+schiena 7
+torsione 5.26
+testa -18
+piedi_dx 0.5315 0.2198 0.0624
+piedi_pitch_dx 47.69
+mani_mondo_dx 0.4561 1.0543 -0.0029
+gomiti_dx 0.4303 -0.0907 -0.8981
+piedi_sx -0.1178 0.2993 -0.2696
+piedi_pitch_sx 32.20
+mani_mondo_sx -0.0540 1.1065 0.4129
+gomiti_sx -0.4264 -0.5803 -0.6939
+respiro 0.79
+tempo 0.990
+bacino 0.0900 0.9770 -0.0300
+bacino_pitch 24.00
+bacino_roll -0.77
+schiena 7
+torsione 4.45
+testa -18
+piedi_dx 0.4983 0.2570 -0.0069
+piedi_pitch_dx 51.80
+mani_mondo_dx 0.4111 1.0767 0.0281
+gomiti_dx 0.4341 -0.1266 -0.8919
+piedi_sx -0.1965 0.2776 -0.2077
+piedi_pitch_sx 28.47
+mani_mondo_sx -0.1066 1.1217 0.3850
+gomiti_sx -0.4307 -0.5511 -0.7147
+respiro 0.76
+tempo 1.020
+bacino 0.0514 0.9932 -0.0300
+bacino_pitch 24.00
+bacino_roll -0.44
+schiena 7
+torsione 3.64
+testa -18
+piedi_dx 0.4549 0.2927 -0.0891
+piedi_pitch_dx 55.52
+mani_mondo_dx 0.3651 1.0911 0.0605
+gomiti_dx 0.4375 -0.1651 -0.8839
+piedi_sx -0.2737 0.2519 -0.1463
+piedi_pitch_sx 24.82
+mani_mondo_sx -0.1594 1.1284 0.3552
+gomiti_sx -0.4346 -0.5189 -0.7361
+respiro 0.73
+tempo 1.050
+bacino 0.0129 1.0006 -0.0300
+bacino_pitch 24.00
+bacino_roll -0.11
+schiena 7
+torsione 2.81
+testa -18
+piedi_dx 0.4070 0.3194 -0.1661
+piedi_pitch_dx 58.61
+mani_mondo_dx 0.3181 1.0978 0.0942
+gomiti_dx 0.4404 -0.2058 -0.8739
+piedi_sx -0.3435 0.2251 -0.0942
+piedi_pitch_sx 21.30
+mani_mondo_sx -0.2121 1.1270 0.3238
+gomiti_sx -0.4381 -0.4837 -0.7577
+respiro 0.69
+tempo 1.080
+bacino -0.0257 0.9991 -0.0300
+bacino_pitch 24.00
+bacino_roll 0.22
+schiena 7
+torsione 1.98
+testa -18
+piedi_dx 0.3600 0.3300 -0.2200
+piedi_pitch_dx 60.82
+mani_mondo_dx 0.2700 1.0970 0.1286
+gomiti_dx 0.4426 -0.2480 -0.8618
+piedi_sx -0.4000 0.2000 -0.0600
+piedi_pitch_sx 18.00
+mani_mondo_sx -0.2646 1.1177 0.2911
+gomiti_sx -0.4409 -0.4458 -0.7790
+respiro 0.65
+tempo 1.110
+bacino -0.0643 0.9888 -0.0300
+bacino_pitch 24.00
+bacino_roll 0.55
+schiena 7
+torsione 1.13
+testa -18
+piedi_dx 0.3094 0.3300 -0.2549
+piedi_pitch_dx 61.92
+mani_mondo_dx 0.2209 1.0886 0.1636
+gomiti_dx 0.4439 -0.2911 -0.8475
+piedi_sx -0.4504 0.1696 -0.0381
+piedi_pitch_sx 14.41
+mani_mondo_sx -0.3167 1.1006 0.2573
+gomiti_sx -0.4429 -0.4056 -0.7996
+respiro 0.62
+tempo 1.140
+bacino -0.1029 0.9697 -0.0300
+bacino_pitch 24.00
+bacino_roll 0.88
+schiena 7
+torsione 0.29
+testa -18
+piedi_dx 0.2490 0.3300 -0.2868
+piedi_pitch_dx 61.98
+mani_mondo_dx 0.1708 1.0728 0.1988
+gomiti_dx 0.4443 -0.3344 -0.8311
+piedi_sx -0.4937 0.1477 -0.0191
+piedi_pitch_sx 10.44
+mani_mondo_sx -0.3681 1.0759 0.2227
+gomiti_sx -0.4441 -0.3637 -0.8188
+respiro 0.58
+tempo 1.170
+bacino -0.1414 0.9418 -0.0300
+bacino_pitch 24.00
+bacino_roll 1.20
+schiena 7
+torsione -0.56
+testa -18
+piedi_dx 0.1820 0.3300 -0.3158
+piedi_pitch_dx 61.90
+mani_mondo_dx 0.1198 1.0496 0.2337
+gomiti_dx 0.4438 -0.3771 -0.8129
+piedi_sx -0.5297 0.1191 -0.0057
+piedi_pitch_sx 6.74
+mani_mondo_sx -0.4188 1.0437 0.1877
+gomiti_sx -0.4443 -0.3207 -0.8365
+respiro 0.54
+tempo 1.200
+bacino -0.1800 0.9050 -0.0300
+bacino_pitch 24.00
+bacino_roll 1.53
+schiena 7
+torsione -1.40
+testa -18
+piedi_dx 0.1116 0.3300 -0.3419
+piedi_pitch_dx 61.75
+mani_mondo_dx 0.0682 1.0188 0.2681
+gomiti_dx 0.4424 -0.4185 -0.7932
+piedi_sx -0.5500 0.1016 0.0067
+piedi_pitch_sx 4.00
+mani_mondo_sx -0.4686 1.0041 0.1525
+gomiti_sx -0.4436 -0.2774 -0.8522
+respiro 0.50
+tempo 1.230
+bacino -0.2173 0.8677 -0.0466
+bacino_pitch 27.31
+bacino_roll 1.85
+schiena 7
+torsione -2.24
+testa -18
+piedi_dx 0.0409 0.3300 -0.3653
+piedi_pitch_dx 61.55
+mani_mondo_dx 0.0172 0.9749 0.3089
+gomiti_dx 0.4401 -0.4581 -0.7723
+piedi_sx -0.5500 0.0957 0.0031
+piedi_pitch_sx 1.94
+mani_mondo_sx -0.5161 0.9522 0.1253
+gomiti_sx -0.4419 -0.2344 -0.8659
+respiro 0.46
+tempo 1.260
+bacino -0.2521 0.8374 -0.0600
+bacino_pitch 30.00
+bacino_roll 2.15
+schiena 7
+torsione -3.08
+testa -18
+piedi_dx -0.0267 0.3300 -0.3861
+piedi_pitch_dx 61.31
+mani_mondo_dx -0.0318 0.9405 0.3466
+gomiti_dx 0.4370 -0.4956 -0.7506
+piedi_sx -0.5500 0.0911 0.0006
+piedi_pitch_sx 0.37
+mani_mondo_sx -0.5602 0.9103 0.0965
+gomiti_sx -0.4395 -0.1922 -0.8774
+respiro 0.42
+tempo 1.290
+bacino -0.2844 0.8133 -0.0707
+bacino_pitch 32.14
+bacino_roll 2.42
+schiena 7
+torsione -4.01
+testa -18
+piedi_dx -0.0881 0.3300 -0.4043
+piedi_pitch_dx 61.03
+mani_mondo_dx -0.0801 0.9157 0.3848
+gomiti_dx 0.4328 -0.5341 -0.7263
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.6016 0.8779 0.0634
+gomiti_sx -0.4360 -0.1472 -0.8878
+respiro 0.38
+tempo 1.320
+bacino -0.3142 0.7943 -0.0791
+bacino_pitch 33.82
+bacino_roll 2.67
+schiena 7
+torsione -5.03
+testa -18
+piedi_dx -0.1400 0.3300 -0.4200
+piedi_pitch_dx 60.72
+mani_mondo_dx -0.1277 0.8998 0.4233
+gomiti_dx 0.4276 -0.5724 -0.6996
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.6400 0.8542 0.0269
+gomiti_sx -0.4314 -0.1005 -0.8966
+respiro 0.35
+tempo 1.350
+bacino -0.3414 0.7798 -0.0856
+bacino_pitch 35.11
+bacino_roll 2.91
+schiena 7
+torsione -6.11
+testa -18
+piedi_dx -0.1875 0.3283 -0.4346
+piedi_pitch_dx 60.39
+mani_mondo_dx -0.1736 0.8914 0.4605
+gomiti_dx 0.4217 -0.6084 -0.6723
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.6748 0.8384 -0.0107
+gomiti_sx -0.4260 -0.0548 -0.9031
+respiro 0.31
+tempo 1.380
+bacino -0.3661 0.7689 -0.0904
+bacino_pitch 36.08
+bacino_roll 3.12
+schiena 7
+torsione -7.23
+testa -18
+piedi_dx -0.2365 0.3238 -0.4490
+piedi_pitch_dx 60.06
+mani_mondo_dx -0.2170 0.8888 0.4950
+gomiti_dx 0.4155 -0.6404 -0.6460
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.7058 0.8292 -0.0473
+gomiti_sx -0.4202 -0.0126 -0.9074
+respiro 0.27
+tempo 1.410
+bacino -0.3884 0.7610 -0.0939
+bacino_pitch 36.78
+bacino_roll 3.31
+schiena 7
+torsione -8.34
+testa -18
+piedi_dx -0.2856 0.3170 -0.4629
+piedi_pitch_dx 59.72
+mani_mondo_dx -0.2567 0.8900 0.5256
+gomiti_dx 0.4094 -0.6674 -0.6221
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.7328 0.8251 -0.0809
+gomiti_sx -0.4145 0.0243 -0.9097
+respiro 0.24
+tempo 1.440
+bacino -0.4081 0.7555 -0.0963
+bacino_pitch 37.27
+bacino_roll 3.47
+schiena 7
+torsione -9.44
+testa -18
+piedi_dx -0.3332 0.3089 -0.4761
+piedi_pitch_dx 59.39
+mani_mondo_dx -0.2919 0.8932 0.5515
+gomiti_dx 0.4041 -0.6889 -0.6018
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.7559 0.8245 -0.1101
+gomiti_sx -0.4094 0.0546 -0.9107
+respiro 0.21
+tempo 1.470
+bacino -0.4253 0.7518 -0.0980
+bacino_pitch 37.59
+bacino_roll 3.62
+schiena 7
+torsione -10.47
+testa -18
+piedi_dx -0.3777 0.3000 -0.4881
+piedi_pitch_dx 59.07
+mani_mondo_dx -0.3217 0.8969 0.5720
+gomiti_dx 0.3997 -0.7050 -0.5859
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.7753 0.8260 -0.1337
+gomiti_sx -0.4051 0.0779 -0.9109
+respiro 0.18
+tempo 1.500
+bacino -0.4399 0.7495 -0.0990
+bacino_pitch 37.80
+bacino_roll 3.74
+schiena 7
+torsione -11.43
+testa -18
+piedi_dx -0.4176 0.2911 -0.4987
+piedi_pitch_dx 58.78
+mani_mondo_dx -0.3459 0.9000 0.5872
+gomiti_dx 0.3965 -0.7162 -0.5744
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.7912 0.8284 -0.1513
+gomiti_sx -0.4020 0.0945 -0.9107
+respiro 0.15
+tempo 1.530
+bacino -0.4521 0.7482 -0.0996
+bacino_pitch 37.91
+bacino_roll 3.85
+schiena 7
+torsione -12.28
+testa -18
+piedi_dx -0.4513 0.2830 -0.5075
+piedi_pitch_dx 58.52
+mani_mondo_dx -0.3644 0.9018 0.5974
+gomiti_dx 0.3943 -0.7232 -0.5670
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.8039 0.8308 -0.1633
+gomiti_sx -0.4000 0.1050 -0.9105
+respiro 0.12
+tempo 1.560
+bacino -0.4617 0.7476 -0.0998
+bacino_pitch 37.97
+bacino_roll 3.93
+schiena 7
+torsione -12.99
+testa -18
+piedi_dx -0.4773 0.2762 -0.5142
+piedi_pitch_dx 58.31
+mani_mondo_dx -0.3778 0.9024 0.6036
+gomiti_dx 0.3932 -0.7270 -0.5630
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.8136 0.8329 -0.1704
+gomiti_sx -0.3988 0.1107 -0.9103
+respiro 0.10
+tempo 1.590
+bacino -0.4689 0.7473 -0.1000
+bacino_pitch 37.99
+bacino_roll 3.99
+schiena 7
+torsione -13.53
+testa -18
+piedi_dx -0.4941 0.2717 -0.5185
+piedi_pitch_dx 58.14
+mani_mondo_dx -0.3867 0.9022 0.6067
+gomiti_dx 0.3927 -0.7286 -0.5612
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.8206 0.8343 -0.1740
+gomiti_sx -0.3984 0.1131 -0.9102
+respiro 0.07
+tempo 1.620
+bacino -0.4735 0.7472 -0.1000
+bacino_pitch 38.00
+bacino_roll 4.03
+schiena 7
+torsione -13.88
+testa -18
+piedi_dx -0.5000 0.2700 -0.5200
+piedi_pitch_dx 58.04
+mani_mondo_dx -0.3919 0.9016 0.6080
+gomiti_dx 0.3925 -0.7290 -0.5608
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.8250 0.8351 -0.1754
+gomiti_sx -0.3982 0.1137 -0.9102
+respiro 0.05
+tempo 1.650
+bacino -0.4756 0.7472 -0.1000
+bacino_pitch 38.00
+bacino_roll 4.05
+schiena 7
+torsione -14.00
+testa -18
+piedi_dx -0.4993 0.2704 -0.5200
+piedi_pitch_dx 58.00
+mani_mondo_dx -0.3941 0.9014 0.6083
+gomiti_dx 0.3925 -0.7290 -0.5608
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.8270 0.8354 -0.1757
+gomiti_sx -0.3982 0.1138 -0.9102
+respiro 0.04
+tempo 1.680
+bacino -0.4752 0.7472 -0.1000
+bacino_pitch 38.00
+bacino_roll 4.04
+schiena 7
+torsione -14.00
+testa -18
+piedi_dx -0.4974 0.2716 -0.5200
+piedi_pitch_dx 58.00
+mani_mondo_dx -0.3937 0.9014 0.6083
+gomiti_dx 0.3925 -0.7290 -0.5608
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.8266 0.8354 -0.1757
+gomiti_sx -0.3982 0.1138 -0.9102
+respiro 0.02
+tempo 1.710
+bacino -0.4722 0.7472 -0.1000
+bacino_pitch 38.00
+bacino_roll 4.02
+schiena 7
+torsione -14.00
+testa -18
+piedi_dx -0.4943 0.2733 -0.5200
+piedi_pitch_dx 58.00
+mani_mondo_dx -0.3908 0.9014 0.6083
+gomiti_dx 0.3925 -0.7290 -0.5608
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.8237 0.8354 -0.1757
+gomiti_sx -0.3982 0.1138 -0.9102
+respiro 0.01
+tempo 1.740
+bacino -0.4668 0.7474 -0.0999
+bacino_pitch 37.99
+bacino_roll 3.97
+schiena 7
+torsione -14.00
+testa -18
+piedi_dx -0.4903 0.2754 -0.5200
+piedi_pitch_dx 58.00
+mani_mondo_dx -0.3853 0.9016 0.6083
+gomiti_dx 0.3925 -0.7290 -0.5608
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.8182 0.8356 -0.1757
+gomiti_sx -0.3982 0.1138 -0.9102
+respiro 0.01
+tempo 1.770
+bacino -0.4588 0.7477 -0.0998
+bacino_pitch 37.95
+bacino_roll 3.90
+schiena 7
+torsione -14.00
+testa -18
+piedi_dx -0.4855 0.2777 -0.5200
+piedi_pitch_dx 58.00
+mani_mondo_dx -0.3774 0.9022 0.6083
+gomiti_dx 0.3925 -0.7290 -0.5608
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.8102 0.8361 -0.1757
+gomiti_sx -0.3982 0.1138 -0.9102
+respiro 0.00
+tempo 1.800
+bacino -0.4483 0.7486 -0.0994
+bacino_pitch 37.88
+bacino_roll 3.82
+schiena 7
+torsione -14.00
+testa -18
+piedi_dx -0.4800 0.2800 -0.5200
+piedi_pitch_dx 58.00
+mani_mondo_dx -0.3669 0.9035 0.6082
+gomiti_dx 0.3925 -0.7290 -0.5608
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.7998 0.8373 -0.1759
+gomiti_sx -0.3982 0.1138 -0.9102
+respiro 0.00
+tempo 1.830
+bacino -0.4353 0.7502 -0.0987
+bacino_pitch 37.74
+bacino_roll 3.70
+schiena 7
+torsione -13.85
+testa -18
+piedi_dx -0.4675 0.2830 -0.5178
+piedi_pitch_dx 58.00
+mani_mondo_dx -0.3537 0.9062 0.6077
+gomiti_dx 0.3926 -0.7290 -0.5608
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.7869 0.8393 -0.1757
+gomiti_sx -0.3982 0.1137 -0.9102
+respiro 0.00
+tempo 1.860
+bacino -0.4198 0.7529 -0.0975
+bacino_pitch 37.50
+bacino_roll 3.57
+schiena 7
+torsione -13.44
+testa -18
+piedi_dx -0.4428 0.2871 -0.5115
+piedi_pitch_dx 57.96
+mani_mondo_dx -0.3374 0.9108 0.6059
+gomiti_dx 0.3927 -0.7284 -0.5615
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.7716 0.8420 -0.1743
+gomiti_sx -0.3984 0.1128 -0.9102
+respiro 0.01
+tempo 1.890
+bacino -0.4018 0.7571 -0.0956
+bacino_pitch 37.13
+bacino_roll 3.42
+schiena 7
+torsione -12.81
+testa -18
+piedi_dx -0.4077 0.2920 -0.5014
+piedi_pitch_dx 57.38
+mani_mondo_dx -0.3170 0.9168 0.6016
+gomiti_dx 0.3934 -0.7262 -0.5638
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.7537 0.8459 -0.1704
+gomiti_sx -0.3991 0.1095 -0.9104
+respiro 0.01
+tempo 1.920
+bacino -0.3812 0.7633 -0.0929
+bacino_pitch 36.57
+bacino_roll 3.24
+schiena 7
+torsione -12.02
+testa -18
+piedi_dx -0.3640 0.2974 -0.4880
+piedi_pitch_dx 56.17
+mani_mondo_dx -0.2918 0.9239 0.5936
+gomiti_dx 0.3949 -0.7213 -0.5690
+piedi_sx -0.5500 0.0900 0.0000
+piedi_pitch_sx 0.00
+mani_mondo_sx -0.7330 0.8513 -0.1624
+gomiti_sx -0.4005 0.1022 -0.9106
+respiro 0.02
+tempo 1.950
+bacino -0.3582 0.7721 -0.0889
+bacino_pitch 35.79
+bacino_roll 3.05
+schiena 7
+torsione -11.12
+testa -18
+piedi_dx -0.3134 0.3028 -0.4717
+piedi_pitch_dx 54.40
+mani_mondo_dx -0.2613 0.9324 0.5809
+gomiti_dx 0.3974 -0.7129 -0.5778
+piedi_sx -0.5500 0.0909 0.0005
+piedi_pitch_sx 0.30
+mani_mondo_sx -0.7091 0.8591 -0.1495
+gomiti_sx -0.4030 0.0896 -0.9108
+respiro 0.04
+tempo 1.980
+bacino -0.3326 0.7842 -0.0836
+bacino_pitch 34.72
+bacino_roll 2.83
+schiena 7
+torsione -10.16
+testa -18
+piedi_dx -0.2577 0.3081 -0.4528
+piedi_pitch_dx 52.14
+mani_mondo_dx -0.2254 0.9431 0.5633
+gomiti_dx 0.4009 -0.7005 -0.5904
+piedi_sx -0.5500 0.1026 0.0073
+piedi_pitch_sx 4.33
+mani_mondo_sx -0.6821 0.8704 -0.1319
+gomiti_sx -0.4064 0.0714 -0.9109
+respiro 0.05
+tempo 2.010
+bacino -0.3045 0.8001 -0.0765
+bacino_pitch 33.31
+bacino_roll 2.59
+schiena 7
+torsione -9.18
+testa -18
+piedi_dx -0.1987 0.3128 -0.4318
+piedi_pitch_dx 49.46
+mani_mondo_dx -0.1849 0.9575 0.5414
+gomiti_dx 0.4053 -0.6842 -0.6063
+piedi_sx -0.5500 0.1228 0.0219
+piedi_pitch_sx 11.77
+mani_mondo_sx -0.6516 0.8865 -0.1106
+gomiti_sx -0.4105 0.0480 -0.9106
+respiro 0.07
+tempo 2.040
+bacino -0.2739 0.8207 -0.0674
+bacino_pitch 31.48
+bacino_roll 2.33
+schiena 7
+torsione -8.24
+testa -18
+piedi_dx -0.1383 0.3166 -0.4091
+piedi_pitch_dx 46.43
+mani_mondo_dx -0.1407 0.9773 0.5163
+gomiti_dx 0.4100 -0.6651 -0.6242
+piedi_sx -0.5500 0.1450 0.0436
+piedi_pitch_sx 21.00
+mani_mondo_sx -0.6179 0.9092 -0.0878
+gomiti_sx -0.4150 0.0211 -0.9096
+respiro 0.10
+tempo 2.070
+bacino -0.2408 0.8468 -0.0558
+bacino_pitch 29.16
+bacino_roll 2.05
+schiena 7
+torsione -7.39
+testa -18
+piedi_dx -0.0781 0.3191 -0.3850
+piedi_pitch_dx 43.12
+mani_mondo_dx -0.0943 1.0048 0.4896
+gomiti_dx 0.4146 -0.6446 -0.6423
+piedi_sx -0.5500 0.1637 0.0689
+piedi_pitch_sx 30.40
+mani_mondo_sx -0.5812 0.9399 -0.0662
+gomiti_sx -0.4193 -0.0069 -0.9078
+respiro 0.12
+tempo 2.100
+bacino -0.2052 0.8793 -0.0414
+bacino_pitch 26.28
+bacino_roll 1.75
+schiena 7
+torsione -6.67
+testa -18
+piedi_dx -0.0200 0.3200 -0.3600
+piedi_pitch_dx 39.59
+mani_mondo_dx -0.0469 1.0418 0.4633
+gomiti_dx 0.4185 -0.6252 -0.6587
+piedi_sx -0.5500 0.1760 0.0925
+piedi_pitch_sx 38.33
+mani_mondo_sx -0.5419 0.9798 -0.0488
+gomiti_sx -0.4231 -0.0328 -0.9055
+respiro 0.15
+tempo 2.130
+bacino -0.1671 0.9182 -0.0300
+bacino_pitch 24.00
+bacino_roll 1.42
+schiena 7
+torsione -6.14
+testa -18
+piedi_dx 0.0437 0.3144 -0.3233
+piedi_pitch_dx 35.93
+mani_mondo_dx 0.0001 1.0838 0.4420
+gomiti_dx 0.4215 -0.6093 -0.6716
+piedi_sx -0.5487 0.1885 0.1010
+piedi_pitch_sx 43.42
+mani_mondo_sx -0.5007 1.0244 -0.0356
+gomiti_sx -0.4258 -0.0536 -0.9032
+respiro 0.18
+tempo 2.160
+bacino -0.1286 0.9520 -0.0300
+bacino_pitch 24.00
+bacino_roll 1.09
+schiena 7
+torsione -5.71
+testa -18
+piedi_dx 0.1178 0.2993 -0.2696
+piedi_pitch_dx 32.20
+mani_mondo_dx 0.0461 1.1122 0.4282
+gomiti_dx 0.4239 -0.5957 -0.6822
+piedi_sx -0.5315 0.2198 0.0624
+piedi_pitch_sx 47.69
+mani_mondo_sx -0.4593 1.0562 -0.0201
+gomiti_sx -0.4280 -0.0711 -0.9010
+respiro 0.21
+tempo 2.190
+bacino -0.0900 0.9770 -0.0300
+bacino_pitch 24.00
+bacino_roll 0.77
+schiena 7
+torsione -5.35
+testa -18
+piedi_dx 0.1965 0.2776 -0.2077
+piedi_pitch_dx 28.47
+mani_mondo_dx 0.0910 1.1326 0.4160
+gomiti_dx 0.4259 -0.5834 -0.6915
+piedi_sx -0.4983 0.2570 -0.0069
+piedi_pitch_sx 51.80
+mani_mondo_sx -0.4182 1.0797 -0.0063
+gomiti_sx -0.4299 -0.0867 -0.8987
+respiro 0.24
+tempo 2.220
+bacino -0.0514 0.9932 -0.0300
+bacino_pitch 24.00
+bacino_roll 0.44
+schiena 7
+torsione -5.02
+testa -18
+piedi_dx 0.2737 0.2519 -0.1463
+piedi_pitch_dx 24.82
+mani_mondo_dx 0.1353 1.1447 0.4048
+gomiti_dx 0.4277 -0.5719 -0.7000
+piedi_sx -0.4549 0.2927 -0.0891
+piedi_pitch_sx 55.52
+mani_mondo_sx -0.3771 1.0946 0.0062
+gomiti_sx -0.4315 -0.1011 -0.8964
+respiro 0.27
+tempo 2.250
+bacino -0.0129 1.0006 -0.0300
+bacino_pitch 24.00
+bacino_roll 0.11
+schiena 7
+torsione -4.71
+testa -18
+piedi_dx 0.3435 0.2251 -0.0942
+piedi_pitch_dx 21.30
+mani_mondo_dx 0.1792 1.1483 0.3941
+gomiti_dx 0.4293 -0.5607 -0.7080
+piedi_sx -0.4070 0.3194 -0.1661
+piedi_pitch_sx 58.61
+mani_mondo_sx -0.3361 1.1010 0.0180
+gomiti_sx -0.4329 -0.1149 -0.8941
+respiro 0.31
+tempo 2.280
+bacino 0.0257 0.9991 -0.0300
+bacino_pitch 24.00
+bacino_roll -0.22
+schiena 7
+torsione -4.40
+testa -18
+piedi_dx 0.4000 0.2000 -0.0600
+piedi_pitch_dx 18.00
+mani_mondo_dx 0.2232 1.1431 0.3832
+gomiti_dx 0.4309 -0.5492 -0.7160
+piedi_sx -0.3600 0.3300 -0.2200
+piedi_pitch_sx 60.82
+mani_mondo_sx -0.2949 1.0986 0.0300
+gomiti_sx -0.4343 -0.1289 -0.8915
+respiro 0.35
+tempo 2.310
+bacino 0.0643 0.9888 -0.0300
+bacino_pitch 24.00
+bacino_roll -0.55
+schiena 7
+torsione -4.08
+testa -18
+piedi_dx 0.4504 0.1696 -0.0381
+piedi_pitch_dx 14.41
+mani_mondo_dx 0.2674 1.1290 0.3714
+gomiti_dx 0.4325 -0.5366 -0.7245
+piedi_sx -0.3094 0.3300 -0.2549
+piedi_pitch_sx 61.92
+mani_mondo_sx -0.2535 1.0875 0.0429
+gomiti_sx -0.4357 -0.1441 -0.8885
+respiro 0.38
+tempo 2.340
+bacino 0.1029 0.9697 -0.0300
+bacino_pitch 24.00
+bacino_roll -0.88
+schiena 7
+torsione -3.72
+testa -18
+piedi_dx 0.4937 0.1477 -0.0191
+piedi_pitch_dx 10.44
+mani_mondo_dx 0.3123 1.1058 0.3581
+gomiti_dx 0.4342 -0.5221 -0.7341
+piedi_sx -0.2490 0.3300 -0.2868
+piedi_pitch_sx 61.98
+mani_mondo_sx -0.2116 1.0677 0.0574
+gomiti_sx -0.4372 -0.1614 -0.8848
+respiro 0.42
+tempo 2.370
+bacino 0.1414 0.9418 -0.0300
+bacino_pitch 24.00
+bacino_roll -1.20
+schiena 7
+torsione -3.30
+testa -18
+piedi_dx 0.5297 0.1191 -0.0057
+piedi_pitch_dx 6.74
+mani_mondo_dx 0.3581 1.0733 0.3424
+gomiti_dx 0.4361 -0.5046 -0.7451
+piedi_sx -0.1820 0.3300 -0.3158
+piedi_pitch_sx 61.90
+mani_mondo_sx -0.1689 1.0393 0.0744
+gomiti_sx -0.4388 -0.1818 -0.8800
+respiro 0.46
