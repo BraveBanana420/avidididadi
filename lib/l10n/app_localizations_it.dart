@@ -8505,4 +8505,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String crcAgContornoNonValido(Object p0) {
     return '\"$p0\": riscaldamento o defaticamento non validi.';
   }
+
+  @override
+  String get crcGlossarioHiit =>
+      'Dall\'inglese \"allenamento a intervalli ad alta intensità\": momenti in cui spingi forte alternati a recuperi brevi. È uno stile, non un modo preciso: puoi farlo a giri fissi, in AMRAP o in EMOM. Per esempio: 30 secondi forte, 30 di recupero, per 10 volte. Bastano poche volte a settimana, perché stanca molto.';
+
+  @override
+  String get crcGlossarioTabata =>
+      'Un HIIT molto breve: 20 secondi al massimo e 10 di recupero, per 8 volte. Dura 4 minuti. Nell\'app si fa con \"Giri fissi\": esercizi da 20 secondi e recuperi da 10; con un esercizio solo i giri sono 8, con quattro ne bastano 2. È molto intenso: se inizi ora, fai meno giri o recupera di più.';
 }
