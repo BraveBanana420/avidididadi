@@ -1,0 +1,270 @@
+# bulgarian split squat con manubri: piede dietro sulla panca, un manubrio per mano
+muscoli quadricipiti glutei
+muscoli_secondari femorali adduttori avambracci
+durata 3.4
+tre_d si
+elastico 0.4
+morbido 0.06
+pugno 1
+camera_yaw 62
+camera_altezza 8
+camera_centro 0 0.88 -0.10
+zoom 0.95
+piedi_dx 0.11 0.09 0.34
+piedi_sx -0.11 0.507 -0.58
+piedi_pitch_sx 165
+piedi_yaw 3
+ginocchia 0.05 -0.15 1
+pezzo mano_dx tubo -0.065 0 0 0.065 0 0 0.014
+pezzo mano_dx tubo 0.060 0 0 0.125 0 0 0.052 nero
+pezzo mano_dx tubo -0.060 0 0 -0.125 0 0 0.052 nero
+pezzo mano_dx tubo 0.124 0 0 0.132 0 0 0.031 rosso
+pezzo mano_dx tubo -0.124 0 0 -0.132 0 0 0.031 rosso
+pezzo mano_sx tubo -0.065 0 0 0.065 0 0 0.014
+pezzo mano_sx tubo 0.060 0 0 0.125 0 0 0.052 nero
+pezzo mano_sx tubo -0.060 0 0 -0.125 0 0 0.052 nero
+pezzo mano_sx tubo 0.124 0 0 0.132 0 0 0.031 rosso
+pezzo mano_sx tubo -0.124 0 0 -0.132 0 0 0.031 rosso
+pezzo fermo scatola 0 0.360 -0.66 0.50 0.04 0.15 imbottito
+pezzo fermo tubo -0.42 0.320 -0.56 -0.42 0 -0.56 0.02
+pezzo fermo tubo 0.42 0.320 -0.56 0.42 0 -0.56 0.02
+pezzo fermo tubo -0.42 0.320 -0.76 -0.42 0 -0.76 0.02
+pezzo fermo tubo 0.42 0.320 -0.76 0.42 0 -0.76 0.02
+tempo 0.000
+bacino 0 0.8650 -0.0450
+bacino_pitch 4.00
+schiena 1.00
+testa 0.00
+mani_arco 0.29 3.00 0.555
+respiro 0.00
+tempo 0.100
+bacino 0 0.8650 -0.0450
+bacino_pitch 4.00
+schiena 1.00
+testa 0.00
+mani_arco 0.29 3.00 0.555
+respiro 0.00
+tempo 0.200
+bacino 0 0.8638 -0.0449
+bacino_pitch 4.04
+schiena 1.01
+testa -0.03
+mani_arco 0.29 2.98 0.555
+respiro 0.00
+tempo 0.300
+bacino 0 0.8546 -0.0444
+bacino_pitch 4.32
+schiena 1.06
+testa -0.26
+mani_arco 0.29 2.81 0.555
+respiro 0.03
+tempo 0.400
+bacino 0 0.8376 -0.0433
+bacino_pitch 4.84
+schiena 1.17
+testa -0.67
+mani_arco 0.29 2.49 0.555
+respiro 0.08
+tempo 0.500
+bacino 0 0.8142 -0.0419
+bacino_pitch 5.56
+schiena 1.31
+testa -1.25
+mani_arco 0.29 2.06 0.555
+respiro 0.16
+tempo 0.600
+bacino 0 0.7859 -0.0401
+bacino_pitch 6.44
+schiena 1.49
+testa -1.95
+mani_arco 0.29 1.54 0.555
+respiro 0.24
+tempo 0.700
+bacino 0 0.7539 -0.0382
+bacino_pitch 7.42
+schiena 1.68
+testa -2.73
+mani_arco 0.29 0.95 0.555
+respiro 0.34
+tempo 0.800
+bacino 0 0.7199 -0.0361
+bacino_pitch 8.47
+schiena 1.89
+testa -3.57
+mani_arco 0.29 0.32 0.555
+respiro 0.45
+tempo 0.900
+bacino 0 0.6851 -0.0339
+bacino_pitch 9.53
+schiena 2.11
+testa -4.43
+mani_arco 0.29 -0.32 0.555
+respiro 0.55
+tempo 1.000
+bacino 0 0.6511 -0.0318
+bacino_pitch 10.58
+schiena 2.32
+testa -5.27
+mani_arco 0.29 -0.95 0.555
+respiro 0.66
+tempo 1.100
+bacino 0 0.6191 -0.0299
+bacino_pitch 11.56
+schiena 2.51
+testa -6.05
+mani_arco 0.29 -1.54 0.555
+respiro 0.76
+tempo 1.200
+bacino 0 0.5908 -0.0281
+bacino_pitch 12.44
+schiena 2.69
+testa -6.75
+mani_arco 0.29 -2.06 0.555
+respiro 0.84
+tempo 1.300
+bacino 0 0.5674 -0.0267
+bacino_pitch 13.16
+schiena 2.83
+testa -7.33
+mani_arco 0.29 -2.49 0.555
+respiro 0.92
+tempo 1.400
+bacino 0 0.5504 -0.0256
+bacino_pitch 13.68
+schiena 2.94
+testa -7.74
+mani_arco 0.29 -2.81 0.555
+respiro 0.97
+tempo 1.500
+bacino 0 0.5412 -0.0251
+bacino_pitch 13.96
+schiena 2.99
+testa -7.97
+mani_arco 0.29 -2.98 0.555
+respiro 1.00
+tempo 1.600
+bacino 0 0.5400 -0.0250
+bacino_pitch 14.00
+schiena 3.00
+testa -8.00
+mani_arco 0.29 -3.00 0.555
+respiro 1.00
+tempo 1.700
+bacino 0 0.5400 -0.0250
+bacino_pitch 14.00
+schiena 3.00
+testa -8.00
+mani_arco 0.29 -3.00 0.555
+respiro 1.00
+tempo 1.800
+bacino 0 0.5414 -0.0251
+bacino_pitch 13.96
+schiena 2.99
+testa -7.97
+mani_arco 0.29 -2.97 0.555
+respiro 1.00
+tempo 1.900
+bacino 0 0.5520 -0.0257
+bacino_pitch 13.63
+schiena 2.93
+testa -7.71
+mani_arco 0.29 -2.78 0.555
+respiro 0.96
+tempo 2.000
+bacino 0 0.5714 -0.0269
+bacino_pitch 13.03
+schiena 2.81
+testa -7.23
+mani_arco 0.29 -2.42 0.555
+respiro 0.90
+tempo 2.100
+bacino 0 0.5980 -0.0286
+bacino_pitch 12.22
+schiena 2.64
+testa -6.57
+mani_arco 0.29 -1.93 0.555
+respiro 0.82
+tempo 2.200
+bacino 0 0.6299 -0.0305
+bacino_pitch 11.23
+schiena 2.45
+testa -5.79
+mani_arco 0.29 -1.34 0.555
+respiro 0.72
+tempo 2.300
+bacino 0 0.6653 -0.0327
+bacino_pitch 10.14
+schiena 2.23
+testa -4.92
+mani_arco 0.29 -0.69 0.555
+respiro 0.61
+tempo 2.400
+bacino 0 0.7025 -0.0350
+bacino_pitch 9.00
+schiena 2.00
+testa -4.00
+mani_arco 0.29 0.00 0.555
+respiro 0.50
+tempo 2.500
+bacino 0 0.7397 -0.0373
+bacino_pitch 7.86
+schiena 1.77
+testa -3.08
+mani_arco 0.29 0.69 0.555
+respiro 0.39
+tempo 2.600
+bacino 0 0.7751 -0.0395
+bacino_pitch 6.77
+schiena 1.55
+testa -2.21
+mani_arco 0.29 1.34 0.555
+respiro 0.28
+tempo 2.700
+bacino 0 0.8070 -0.0414
+bacino_pitch 5.78
+schiena 1.36
+testa -1.43
+mani_arco 0.29 1.93 0.555
+respiro 0.18
+tempo 2.800
+bacino 0 0.8336 -0.0431
+bacino_pitch 4.97
+schiena 1.19
+testa -0.77
+mani_arco 0.29 2.42 0.555
+respiro 0.10
+tempo 2.900
+bacino 0 0.8530 -0.0443
+bacino_pitch 4.37
+schiena 1.07
+testa -0.29
+mani_arco 0.29 2.78 0.555
+respiro 0.04
+tempo 3.000
+bacino 0 0.8636 -0.0449
+bacino_pitch 4.04
+schiena 1.01
+testa -0.03
+mani_arco 0.29 2.97 0.555
+respiro 0.00
+tempo 3.100
+bacino 0 0.8650 -0.0450
+bacino_pitch 4.00
+schiena 1.00
+testa 0.00
+mani_arco 0.29 3.00 0.555
+respiro 0.00
+tempo 3.200
+bacino 0 0.8650 -0.0450
+bacino_pitch 4.00
+schiena 1.00
+testa 0.00
+mani_arco 0.29 3.00 0.555
+respiro 0.00
+tempo 3.300
+bacino 0 0.8650 -0.0450
+bacino_pitch 4.00
+schiena 1.00
+testa 0.00
+mani_arco 0.29 3.00 0.555
+respiro 0.00
