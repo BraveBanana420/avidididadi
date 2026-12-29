@@ -32,7 +32,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'bicycle_crunch_muscoli': ('355e1c8035132dde60be9b42d7836b1efa62210d2328b7d454df61920c0f713c', 552),
   'bird_dog_muscoli': ('eb0a74b0f359b0f7a31def90c8e174c7a74a956c43dbcd07ac973c634fe86484', 599),
   'boscaiolo_cavo_muscoli': ('43eeccc4a9285c60ee221fdd6124633a029c52ea3aae108361436ac1826c8c98', 536),
-  'burpee_muscoli': ('634cf1db1f62583d3e45b4b5e42eb3c5cfe1e374bf61383f479c8468302a2ec1', 1024),
+  'burpee_muscoli': ('db6dda3c9a8e3f0e3c1e9ffb5129189ff06372afdc9f69adac497431d475161a', 990),
   'cammello_muscoli': ('19b43498691ec5aac83f48fe04841a71257c5152ab0c6e7b4b68711b8a233914', 650),
   'cane_giu_muscoli': ('a4e928f199e95e65d1181910a9fc1429c9d884f906e399cc4477b7feef7863e7', 510),
   'cerchi_braccia_muscoli': ('fb59a62729f932837e919b02907d0480559b47d667fc843d538410a150c5cbaa', 328),
@@ -75,7 +75,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'guerriero_2_muscoli': ('db488a6865c46f58f503e542f6ebac83e9e8ea28b7c95890fc9e567a1a0c7403', 657),
   'guerriero_3_muscoli': ('82804304d3c2a0ca85c7b5fdd61a4daf6f67d9d303a2ff1a76367d754b4bb979', 652),
   'hack_squat_muscoli': ('ad7564aab812da5701a6cf0ffab38ce367d1452d164055ff599594ccf4b05ea8', 466),
-  'halo_muscoli': ('facaf2afe88ea95bd8a5c766dcbf6e0f374aa1e29359463f3228307b478eac27', 769),
+  'halo_muscoli': ('38140e947deb3cc8d08cb7f1304311892093d65637d153fbb0e69867c2db0dff', 742),
   'happy_baby_muscoli': ('1568703e47413448cdc642421da46cdb5282018ffceea648ff45ac506fc1f031', 493),
   'hollow_muscoli': ('3089e209aa1c49f84a3a1d2c60e724c008bac65ee628059fe4137aadc2a8e89d', 360),
   'idrante_muscoli': ('b541a5708666531004b1d1161ae125fe3270891e7f8897477a4a2f0c7eba1011', 444),
@@ -215,7 +215,7 @@ const pacchettiNellApp = <String, (String, int)>{
 
 /// Il numero del catalogo (esercizi e animazioni) compreso nell'app: ne vale
 /// uno scaricato solo se è più alto. Sale quando cambia l'impronta.
-const numeroCatalogo = 12;
+const numeroCatalogo = 13;
 // ignore: unused_element
 const _improntaCatalogo =
-    'ff384a1b85cda07aa81326bb04784811cec37fe8f8621e74b34c507c0cea2c69';
+    'dd9751026a4283c792f352b53baad0a672ce27a42aab53b453d95cd2f7c3fbff';
