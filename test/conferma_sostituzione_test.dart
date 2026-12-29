@@ -159,6 +159,28 @@ void main() {
     expect(find.byType(HeroCircuito), findsOneWidget);
     expect(find.byType(RigaCircuitoPrevisto), findsNothing);
     expect(find.text('Inizia'), findsOneWidget);
+    expect(find.textContaining('minuti · Giri fissi · 3 giri'), findsOneWidget);
+    // AMRAP ed EMOM: il tipo accanto al tempo, anche se il nome non lo dice.
+    for (final (modo, testo) in [
+      (ModoCircuito.amrap, 'minuti · AMRAP 12 min'),
+      (ModoCircuito.emom, 'minuti · EMOM 3 min'),
+    ]) {
+      final c = Circuito(
+        id: 'x',
+        nome: 'Tabata',
+        esercizi: comeCircuito(
+          _circuito('', '', '10').esercizi,
+          numero: 1,
+          giri: 3,
+          recuperoS: 0,
+          recuperoGiriS: 0,
+          modo: modo,
+          minuti: 12,
+        ),
+      );
+      await mostra(t, HeroCircuito(state: s, circuito: c, etichetta: 'Oggi'));
+      expect(find.textContaining(testo), findsOneWidget);
+    }
     // Con una seduta del piano: in grande c'è quella, uno solo.
     await mostra(
       t,
@@ -166,6 +188,7 @@ void main() {
     );
     expect(find.byType(HeroCircuito), findsNothing);
     expect(find.byType(RigaCircuitoPrevisto), findsOneWidget);
+    expect(find.textContaining('Giri fissi'), findsOneWidget);
   });
 
   testWidgets('nel giorno c\'è il tasto per iniziare ma non la X', (t) async {

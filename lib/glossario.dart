@@ -85,5 +85,7 @@ Map<String, String> get glossario => {
   l10n.circuito: l10n.crcGlossarioCircuito,
   'AMRAP': l10n.crcGlossarioAmrap,
   'EMOM': l10n.crcGlossarioEmom,
+  'HIIT': l10n.crcGlossarioHiit,
+  'Tabata': l10n.crcGlossarioTabata,
   l10n.crcGlossarioRecuperoTitolo: l10n.crcGlossarioRecupero,
 };

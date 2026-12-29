@@ -283,6 +283,14 @@ class SessioneCircuitoScreen extends StatelessWidget {
   );
 }
 
+/// "23 minuti · Giri fissi · 4 giri · 5 esercizi": accanto al tempo il tipo,
+/// che dal nome ("Tabata", "HIIT") non si capisce. AMRAP ed EMOM lo dicono già.
+String _suOggi(AppState state, Circuito c) => [
+  l10n.quantiMinuti(_minuti(_interi(state, c))),
+  if (c.esercizi.first.modoCircuito == ModoCircuito.giri) l10n.crcAGiri,
+  ..._formula(c.esercizi),
+].join(' · ');
+
 /// Il circuito da fare, in grande come una seduta di forza del piano.
 class HeroCircuito extends StatelessWidget {
   final AppState state;
@@ -300,10 +308,7 @@ class HeroCircuito extends StatelessWidget {
     icona: iconaSport('Forza'),
     etichetta: etichetta,
     titolo: circuito.nome,
-    sottotitolo: [
-      l10n.quantiMinuti(_minuti(_interi(state, circuito))),
-      ..._formula(circuito.esercizi),
-    ].join(' · '),
+    sottotitolo: _suOggi(state, circuito),
     spiegazione: switch (circuito.esercizi.first.modoCircuito) {
       ModoCircuito.giri => l10n.crcSpiegazione,
       ModoCircuito.amrap => l10n.crcAmrapSpiega,
@@ -334,7 +339,7 @@ class RigaCircuitoPrevisto extends StatelessWidget {
       segno: IconaQuadrata(iconaSport('Forza'), colore: coloreSport('Forza')),
       titolo: circuito.nome,
       sottotitolo: [
-        descriviDaSolo(state, circuito),
+        _suOggi(state, circuito),
         if (passato) l10n.nonFatto,
       ].join(' · '),
       linea: false,

@@ -481,6 +481,7 @@ void main() {
         expect(m, contains('mai il totale'));
         expect(m, contains('sono solo esempi'));
         expect(m, contains('e li scegli tu'));
+        expect(m, contains('HIIT e Tabata sono stili, non modi'));
         expect(m, isNot(contains('non metterli tu')));
       }
       final righe = righeForzaAssistente(
