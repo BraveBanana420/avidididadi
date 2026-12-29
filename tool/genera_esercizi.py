@@ -1287,14 +1287,14 @@ NUOVI = [
     ('Kettlebell_Halo', ('Halo con kettlebell', 'Halos', 'Halo με kettlebell'), 'kettlebell', 'spalle', 'principiante',
      ['deltoids'], ['triceps', 'trapezius', 'abs'], [
         'In piedi, tieni la kettlebell capovolta davanti al petto, con le mani ai lati del manico.',
-        'Falla girare piano attorno alla testa, vicina ma senza toccarla, tenendo addome e glutei contratti.',
-        'Torna davanti al petto e alterna il verso a ogni giro.'], [
+        'Falla girare piano attorno alla testa: di lato si inclina indietro e dietro la nuca pende con il peso in basso. Tieni addome e glutei contratti.',
+        'Torna davanti al petto raddrizzandola a testa in giù e alterna il verso a ogni giro.'], [
         'Stand holding the kettlebell upside down in front of your chest, hands on the sides of the handle.',
-        'Slowly circle it around your head, close but without touching it, keeping your abs and glutes tight.',
-        'Return to the front of your chest and alternate direction with every circle.'], [
+        'Slowly circle it around your head: at the side it tilts back, and behind your neck it hangs with the weight down. Keep your abs and glutes tight.',
+        'Return to the front of your chest, turning it upside down again, and alternate direction with every circle.'], [
         'Όρθιος, κράτα το kettlebell ανάποδα μπροστά στο στήθος, με τα χέρια στα πλάγια της λαβής.',
-        'Γύρισέ το αργά γύρω από το κεφάλι, κοντά αλλά χωρίς να το ακουμπήσεις, με σφιγμένους κοιλιακούς και γλουτούς.',
-        'Γύρνα μπροστά στο στήθος και άλλαζε φορά σε κάθε κύκλο.']),
+        'Γύρισέ το αργά γύρω από το κεφάλι: στο πλάι γέρνει προς τα πίσω και πίσω από τον αυχένα κρέμεται με το βάρος κάτω. Κράτα σφιγμένους κοιλιακούς και γλουτούς.',
+        'Γύρνα μπροστά στο στήθος, γυρίζοντάς το πάλι ανάποδα, και άλλαζε φορά σε κάθε κύκλο.']),
     ('Kettlebell_Around_The_World', ('Giro della kettlebell attorno al corpo', 'Around the Worlds', 'Κύκλος kettlebell γύρω από το σώμα'), 'kettlebell', 'core', 'principiante',
      ['obliques', 'abs'], ['deltoids', 'forearm', 'gluteal'], [
         'In piedi, piedi larghi come le spalle, kettlebell in una mano e braccia tese.',

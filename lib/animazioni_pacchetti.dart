@@ -32,7 +32,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'bicycle_crunch_muscoli': ('355e1c8035132dde60be9b42d7836b1efa62210d2328b7d454df61920c0f713c', 552),
   'bird_dog_muscoli': ('eb0a74b0f359b0f7a31def90c8e174c7a74a956c43dbcd07ac973c634fe86484', 599),
   'boscaiolo_cavo_muscoli': ('43eeccc4a9285c60ee221fdd6124633a029c52ea3aae108361436ac1826c8c98', 536),
-  'burpee_muscoli': ('95784b5f18a6cced4e7c548710576e496d05836696aadfe90c9c77386212ad5f', 952),
+  'burpee_muscoli': ('608d8ed9d49c9154c589c251e9d15005a87b604bd1e45ad1bf08caa55484b08e', 925),
   'cammello_muscoli': ('19b43498691ec5aac83f48fe04841a71257c5152ab0c6e7b4b68711b8a233914', 650),
   'cane_giu_muscoli': ('a4e928f199e95e65d1181910a9fc1429c9d884f906e399cc4477b7feef7863e7', 510),
   'cerchi_braccia_muscoli': ('fb59a62729f932837e919b02907d0480559b47d667fc843d538410a150c5cbaa', 328),
@@ -69,13 +69,13 @@ const pacchettiNellApp = <String, (String, int)>{
   'flessori_anca_muscoli': ('b3b276112a82f49b0ed0789a42fdbfa64a2e635f10e580e06c249501ff5b32ec', 534),
   'gatto_muscoli': ('f6d77d153746e5eea2c0093bcfee06ba89dddb8c6f8adf3ba32d30a3971bbdb7', 513),
   'ginocchia_alte_muscoli': ('ef1c2cc3c6d736806cd8932d872f9f0362b3bb123ee216eeabb804a562c11566', 417),
-  'giro_kettlebell_muscoli': ('542a29c6f919fbccdbb35013438aa43494eeb5ee23e8306cf174645c97316663', 503),
+  'giro_kettlebell_muscoli': ('66f58877665f594f4cc3e884f67056a0acdafa07c58136d8f31da99be7cb1708', 509),
   'goblet_squat_muscoli': ('3972fabffec6bc92517b1d6d513a521ee53768638845313f804f59777fcf97d5', 487),
   'guerriero_1_muscoli': ('29ce09fdd732841176bf3d6a5f4c8a20579a3ad76f06fd5065d058b8ccbdb36b', 680),
   'guerriero_2_muscoli': ('db488a6865c46f58f503e542f6ebac83e9e8ea28b7c95890fc9e567a1a0c7403', 657),
   'guerriero_3_muscoli': ('82804304d3c2a0ca85c7b5fdd61a4daf6f67d9d303a2ff1a76367d754b4bb979', 652),
   'hack_squat_muscoli': ('ad7564aab812da5701a6cf0ffab38ce367d1452d164055ff599594ccf4b05ea8', 466),
-  'halo_muscoli': ('7b2b1db63f25ddb10f327c39d7a4bd6176dec2450c35eb52e0dcf4df87bef145', 788),
+  'halo_muscoli': ('5efa6560145cb9977793a1c116f9e53ea34deed7620d3dc2d370a6bc3a8e1a6e', 807),
   'happy_baby_muscoli': ('1568703e47413448cdc642421da46cdb5282018ffceea648ff45ac506fc1f031', 493),
   'hollow_muscoli': ('3089e209aa1c49f84a3a1d2c60e724c008bac65ee628059fe4137aadc2a8e89d', 360),
   'idrante_muscoli': ('b541a5708666531004b1d1161ae125fe3270891e7f8897477a4a2f0c7eba1011', 444),
@@ -106,7 +106,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'piccione_muscoli': ('87e8cdee58bdcf9b5280bcf55018d7fb0c9507db3dc3ec4853eda147a7b67b77', 701),
   'piegamenti_muscoli': ('b9e257153651ef2259c6f0be0fcc060b365c194c70ab59d41a4cd01f42dc32c1', 486),
   'piegamenti_arciere_muscoli': ('d9468cbff2a82c758a46d1f74dce2e9f26ef84908f8c6ec9e15218b9f01ea3a5', 671),
-  'piegamenti_battuti_muscoli': ('21f3390c2a823c590d9584c22cabcf24043fbaac401b942b1e54cc1f4c934200', 417),
+  'piegamenti_battuti_muscoli': ('d8486f95c1e439de7885d338466bbad1ba204ce44b7379f97c51ccbb2973f0f4', 500),
   'piegamenti_larghi_muscoli': ('93fc1a76d59c1b3e52aa65e35a67239dd3e12f9bbea70d256c4d6f9e7f1904b7', 470),
   'piegamenti_mani_rialzate_muscoli': ('fb8dc9e91edfea6a5d75988ae4e11b8992527fdff588b7c2ceb6f3d1229f9014', 419),
   'piegamenti_piedi_rialzati_muscoli': ('e402d61b080973212d1a4e2baec7cf444a2dea3be9526aef6a738eda53d1485a', 422),
@@ -215,7 +215,7 @@ const pacchettiNellApp = <String, (String, int)>{
 
 /// Il numero del catalogo (esercizi e animazioni) compreso nell'app: ne vale
 /// uno scaricato solo se è più alto. Sale quando cambia l'impronta.
-const numeroCatalogo = 10;
+const numeroCatalogo = 11;
 // ignore: unused_element
 const _improntaCatalogo =
-    'd4a03efa239306785eaabe3432f52957923fb8660ca3586b44b6f7b59c57bb88';
+    '157da038d3309bc14fcef99431a1741c3246b87df847a6bb014af5d97792d2ee';
