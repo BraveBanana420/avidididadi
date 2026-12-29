@@ -66,7 +66,7 @@ ParteBrick _parte(
         esercizi.any((e) => e is! Map)) {
       errore();
     }
-    elenco = eserciziForzaDa(esercizi, '$nome, $numero.', catalogo);
+    elenco = sedutaForzaDa(m, '$nome, $numero', '$nome, $numero.', catalogo);
   }
   final min = minuti is num
       ? minuti.round()
@@ -232,5 +232,5 @@ $apri
 ]}
 $chiudi
 ```
-Da 2 a $partiMaxBrick parti, in ordine; lo stesso sport può tornare. Sport: Corsa, Bici, Nuoto, Forza, Mobilità, Camminata, Arrampicata. Ogni parte ha una sola di queste cose: "passi" (corsa, bici e nuoto: "fase", "nome", "minuti" oppure "metri", "ripeti", "recupero_s", "intensita", "secondario"), "esercizi" (forza: "esercizio" con l'id della lista nei miei dati oppure "nome", "serie", "ripetizioni", "recupero_s", "kg", oppure un circuito intero {"circuito": {...}} come nelle schede), "minuti" (a tempo) o niente (libera, finché non passo al cambio). "indoor": true per rulli o tapis roulant. I cambi non si scrivono: li cronometra l'app. Con "data" va anche nel calendario; senza, resta tra i brick salvati. Un brick con il nome di uno già salvato lo sostituisce: per uno diverso usa un nome nuovo. Nel nome scrivi gli sport con la maiuscola.
+Da 2 a $partiMaxBrick parti, in ordine; lo stesso sport può tornare. Sport: Corsa, Bici, Nuoto, Forza, Mobilità, Camminata, Arrampicata. Ogni parte ha una sola di queste cose: "passi" (corsa, bici e nuoto: "fase", "nome", "minuti" oppure "metri", "ripeti", "recupero_s", "intensita", "secondario"), "esercizi" (forza: "esercizio" con l'id della lista nei miei dati oppure "nome", "serie", "ripetizioni", "recupero_s", "kg", oppure un circuito intero {"circuito": {...}} come nelle schede; accanto a "esercizi" possono stare "riscaldamento" e "defaticamento"), "minuti" (a tempo) o niente (libera, finché non passo al cambio). "indoor": true per rulli o tapis roulant. I cambi non si scrivono: li cronometra l'app. Con "data" va anche nel calendario; senza, resta tra i brick salvati. Un brick con il nome di uno già salvato lo sostituisce: per uno diverso usa un nome nuovo. Nel nome scrivi gli sport con la maiuscola.
 Proponi un brick solo se lo chiedo o se serve davvero (per esempio per una gara di triathlon o duathlon): due sedute separate nello stesso giorno restano separate. Il brick si aggiunge al piano: se prende il posto di sedute di quel giorno, toglile con "modifiche" e "rimuovi" nello stesso blocco. Conta i suoi minuti nelle regole della settimana. Per togliere dal calendario un brick già messo, dimmelo: lo faccio io nell'app.''';

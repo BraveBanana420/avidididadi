@@ -13898,12 +13898,6 @@ abstract class AppLocalizations {
   /// **'Il numero vale per ogni lato: 12 sono 12 a destra e 12 a sinistra.'**
   String get crcPerLatoSpiega;
 
-  /// circuito
-  ///
-  /// In it, this message translates to:
-  /// **'Riscaldamento e defaticamento li aggiunge l\'app.'**
-  String get crcAgContorno;
-
   /// glossario
   ///
   /// In it, this message translates to:
@@ -13933,6 +13927,18 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'La pausa per riprendere fiato prima di continuare. Tra un esercizio e l\'altro è breve, tra un giro e l\'altro più lunga. Se arrivi all\'esercizio dopo ancora senza fiato, allungala.'**
   String get crcGlossarioRecupero;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}: lo mette l\'app.'**
+  String crcAgLoMetteApp(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'\"{p0}\": riscaldamento o defaticamento non validi.'**
+  String crcAgContornoNonValido(Object p0);
 }
 
 class _AppLocalizationsDelegate

@@ -2298,10 +2298,11 @@
   "crcOgniGiro": "How much to do in each round.",
   "crcPerLato": "Per side",
   "crcPerLatoSpiega": "The number is for each side: 12 means 12 right and 12 left.",
-  "crcAgContorno": "The app adds the warm-up and cool-down.",
   "crcGlossarioCircuito": "Several exercises done one after the other: once you finish them all, you have done a round. Then you rest and start again. \"Fixed rounds\" means you decide beforehand how many rounds to do: it is the easiest way to start.",
   "crcGlossarioAmrap": "It stands for \"as many rounds as possible\". Choose how many minutes and repeat the exercises in a row, at your own pace, until time runs out. For example: in 12 minutes, 10 squats and 10 push-ups as many times as you can. Next time, try one more round.",
   "crcGlossarioEmom": "It stands for \"every minute on the minute\". An exercise starts every minute: do it and rest for the seconds left. For example: 10 squats in 25 seconds, then 35 seconds of rest. If there is no time left to rest, do fewer reps.",
   "crcGlossarioRecuperoTitolo": "Rest between exercises and rounds",
-  "crcGlossarioRecupero": "The pause to catch your breath before going on. It is short between exercises and longer between rounds. If you are still out of breath at the next exercise, make it longer."
+  "crcGlossarioRecupero": "The pause to catch your breath before going on. It is short between exercises and longer between rounds. If you are still out of breath at the next exercise, make it longer.",
+  "crcAgLoMetteApp": "{p0}: added by the app.",
+  "crcAgContornoNonValido": "\"{p0}\": invalid warm-up or cool-down."
 }

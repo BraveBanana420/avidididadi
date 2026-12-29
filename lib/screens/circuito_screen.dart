@@ -18,43 +18,36 @@ import 'altre_pagine.dart';
 import 'esecuzione_screen.dart';
 import 'sezioni_seduta.dart';
 
-/// "4 giri · 5 esercizi · circa 12 min": un circuito in una riga. Con [state]
-/// si fa da solo, e la durata conta anche riscaldamento e defaticamento.
-String descriviCircuito(List<EsercizioScheda> esercizi, {AppState? state}) {
-  final primo = esercizi.first;
-  final minuti =
-      (durataStimata(
-                state == null
-                    ? passiCircuito('', esercizi)
-                    : _interi(state, '', '', esercizi),
-              ).inSeconds /
-              60)
-          .ceil();
-  return [
-    formulaCircuito(
-      primo.modoCircuito,
-      giri: primo.serie,
-      minuti: primo.minutiCircuito,
-      esercizi: esercizi.length,
-    ),
-    quantiEsercizi(esercizi.length),
-    // AMRAP ed EMOM dicono già i loro minuti.
-    if (state != null)
-      l10n.crcInTutto(minuti)
-    else if (primo.modoCircuito == ModoCircuito.giri)
-      l10n.crcCirca(minuti),
-  ].join(' · ');
-}
+/// "4 giri · 5 esercizi · circa 12 min": un circuito in una riga.
+String descriviCircuito(List<EsercizioScheda> esercizi) => [
+  ..._formula(esercizi),
+  // AMRAP ed EMOM dicono già i loro minuti.
+  if (esercizi.first.modoCircuito == ModoCircuito.giri)
+    l10n.crcCirca(_minuti(passiCircuito('', esercizi))),
+].join(' · ');
 
-List<WorkoutStep> _interi(
-  AppState state,
-  String nome,
-  String id,
-  List<EsercizioScheda> esercizi,
-) => passiCircuitoInteri(
-  nome,
-  esercizi,
-  id: id,
+/// Come [descriviCircuito], per un circuito che si fa da solo: la durata conta
+/// anche riscaldamento e defaticamento.
+String descriviDaSolo(AppState state, Circuito c) => [
+  ..._formula(c.esercizi),
+  l10n.crcInTutto(_minuti(_interi(state, c))),
+].join(' · ');
+
+List<String> _formula(List<EsercizioScheda> esercizi) => [
+  formulaCircuito(
+    esercizi.first.modoCircuito,
+    giri: esercizi.first.serie,
+    minuti: esercizi.first.minutiCircuito,
+    esercizi: esercizi.length,
+  ),
+  quantiEsercizi(esercizi.length),
+];
+
+int _minuti(List<WorkoutStep> passi) =>
+    (durataStimata(passi).inSeconds / 60).ceil();
+
+List<WorkoutStep> _interi(AppState state, Circuito c) => passiCircuitoInteri(
+  c,
   catalogo: state.esercizi,
   attrezzatura: state.attrezzatura,
 );
@@ -127,7 +120,7 @@ class CircuitiScreen extends StatelessWidget {
                 child: RigaPulse(
                   segno: const IconaQuadrata(Icons.loop_rounded),
                   titolo: c.nome,
-                  sottotitolo: descriviCircuito(c.esercizi, state: state),
+                  sottotitolo: descriviDaSolo(state, c),
                   linea: false,
                   onTap: () => _guarda(context, state, c),
                   fine: Row(
@@ -186,7 +179,7 @@ void avviaCircuito(BuildContext context, AppState state, Circuito c) =>
       sport: 'Forza',
       tipo: sceltaCircuito,
       nome: c.nome,
-      passi: _interi(state, c.nome, c.id, c.esercizi),
+      passi: _interi(state, c),
     );
 
 void _guarda(BuildContext context, AppState state, Circuito c) =>
@@ -216,7 +209,7 @@ class SessioneCircuitoScreen extends StatelessWidget {
           state.circuiti.where((x) => x.id == circuito.id).firstOrNull ??
           circuito;
       final primo = c.esercizi.first;
-      final passi = _interi(state, c.nome, c.id, c.esercizi);
+      final passi = _interi(state, c);
       final aGiri = primo.modoCircuito == ModoCircuito.giri;
       return Scaffold(
         appBar: AppBar(title: Text(c.nome)),
@@ -255,7 +248,7 @@ class SessioneCircuitoScreen extends StatelessWidget {
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
           children: [
             Text(
-              l10n.crcInTutto((durataStimata(passi).inSeconds / 60).ceil()),
+              l10n.crcInTutto(_minuti(passi)),
               style: Theme.of(context).textTheme.bodyMedium,
             ),
             SezioneContorno(
@@ -308,7 +301,7 @@ class RigaCircuitoPrevisto extends StatelessWidget {
       segno: const IconaQuadrata(Icons.loop_rounded),
       titolo: circuito.nome,
       sottotitolo: [
-        descriviCircuito(circuito.esercizi, state: state),
+        descriviDaSolo(state, circuito),
         if (passato) l10n.nonFatto,
       ].join(' · '),
       linea: false,
@@ -390,6 +383,14 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
     minuti: _minuti,
   );
 
+  /// Riscaldamento e defaticamento dell'assistente restano anche cambiando il
+  /// resto.
+  Circuito get _circuito =>
+      (widget.circuito ?? Circuito(id: _id, nome: '')).copyWith(
+        nome: _nome.text.trim().isEmpty ? l10n.circuito : _nome.text.trim(),
+        esercizi: _pronti,
+      );
+
   late final _perId = {for (final e in widget.state.esercizi) e.id: e};
 
   /// Appena scelto l'esercizio si decide quanto farne.
@@ -438,11 +439,7 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
       navigator.pop(_pronti);
       return;
     }
-    final c = Circuito(
-      id: _id,
-      nome: _nome.text.trim().isEmpty ? l10n.circuito : _nome.text.trim(),
-      esercizi: _pronti,
-    );
+    final c = _circuito;
     await widget.state.salvaCircuito(c);
     if (!mounted) return;
     setState(() => _cambiato = false);
@@ -479,7 +476,10 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     final vuoto = _esercizi.isEmpty;
-    final interi = _interi(widget.state, '', '', _pronti);
+    final daSolo = _circuito;
+    final interi = vuoto
+        ? const <WorkoutStep>[]
+        : _interi(widget.state, daSolo);
     return PopScope(
       canPop: !_cambiato,
       onPopInvokedWithResult: (fatto, _) {
@@ -676,10 +676,9 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
             if (!vuoto) ...[
               const SizedBox(height: 16),
               Text(
-                descriviCircuito(
-                  _pronti,
-                  state: _inElenco ? null : widget.state,
-                ),
+                _inElenco
+                    ? descriviCircuito(daSolo.esercizi)
+                    : descriviDaSolo(widget.state, daSolo),
                 textAlign: TextAlign.center,
                 style: t.titleSmall,
               ),

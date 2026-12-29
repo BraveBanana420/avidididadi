@@ -202,9 +202,7 @@ void main() {
       recuperoGiriS: 60,
     );
     final p = passiCircuitoInteri(
-      'Gambe',
-      esercizi,
-      id: 'c1',
+      Circuito(id: 'c1', nome: 'Gambe', esercizi: esercizi),
       catalogo: _catalogo,
       attrezzatura: const {},
     );

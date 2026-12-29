@@ -8478,10 +8478,6 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il numero vale per ogni lato: 12 sono 12 a destra e 12 a sinistra.';
 
   @override
-  String get crcAgContorno =>
-      'Riscaldamento e defaticamento li aggiunge l\'app.';
-
-  @override
   String get crcGlossarioCircuito =>
       'Più esercizi fatti in fila, uno dopo l\'altro: finita la fila hai fatto un giro. Poi recuperi e ricominci. \"Giri fissi\" vuol dire che decidi prima quanti giri fare: è il modo più semplice per iniziare.';
 
@@ -8499,4 +8495,14 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get crcGlossarioRecupero =>
       'La pausa per riprendere fiato prima di continuare. Tra un esercizio e l\'altro è breve, tra un giro e l\'altro più lunga. Se arrivi all\'esercizio dopo ancora senza fiato, allungala.';
+
+  @override
+  String crcAgLoMetteApp(Object p0) {
+    return '$p0: lo mette l\'app.';
+  }
+
+  @override
+  String crcAgContornoNonValido(Object p0) {
+    return '\"$p0\": riscaldamento o defaticamento non validi.';
+  }
 }

@@ -561,7 +561,7 @@ class ElencoEsercizi extends StatelessWidget {
     if (scelto == null || !context.mounted) return;
     final completo = await modificaEsercizio(context, scelto);
     if (completo == null) return;
-    cambia([...esercizi, completo]);
+    cambia(primaDelDefaticamento(esercizi, [completo]));
   }
 
   Future<void> _modifica(BuildContext context, int i) async {
@@ -599,7 +599,11 @@ class ElencoEsercizi extends StatelessWidget {
     final nuovo = await _editor(context, const []);
     if (nuovo == null) return;
     final numero = circuitoNuovo(esercizi);
-    cambia([...esercizi, for (final e in nuovo) e.copyWith(circuito: numero)]);
+    cambia(
+      primaDelDefaticamento(esercizi, [
+        for (final e in nuovo) e.copyWith(circuito: numero),
+      ]),
+    );
   }
 
   Future<void> _modificaCircuito(BuildContext context, int gruppo) async {
@@ -644,7 +648,11 @@ class ElencoEsercizi extends StatelessWidget {
                             for (final e in g)
                               '${e.nome} · ${mostraTesto(e.riassunto)}',
                           ].join('\n')
-                        : g.first.riassunto,
+                        : [
+                            if (_forza && g.first.contorno)
+                              titoloContorno(g.first.fase),
+                            g.first.riassunto,
+                          ].join(' · '),
                   ),
                   onTap: () => g.first.circuito > 0
                       ? _modificaCircuito(context, i)

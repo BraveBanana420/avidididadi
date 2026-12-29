@@ -156,63 +156,58 @@ List<WorkoutStep> passiCircuito(
   0,
 ).map((p) => p.conId('$_prefisso$id')).toList();
 
-/// Un circuito fatto da solo, dal riscaldamento al defaticamento, come le
-/// sedute di forza preparate dall'app: movimenti leggeri prima e allungamenti
-/// dei muscoli usati alla fine. Nelle schede e nei brick no: lì il circuito è
-/// solo un pezzo dell'allenamento.
+/// Un circuito fatto da solo, dal riscaldamento al defaticamento. Se li ha
+/// scritti l'assistente valgono i suoi; quello che manca lo mette l'app, come
+/// nelle sue sedute di forza: movimenti leggeri prima e allungamenti dei
+/// muscoli usati alla fine. Nelle schede e nei brick no: lì il circuito è solo
+/// un pezzo dell'allenamento.
 List<WorkoutStep> passiCircuitoInteri(
-  String nome,
-  List<EsercizioScheda> esercizi, {
-  String id = '',
+  Circuito c, {
   required List<Esercizio> catalogo,
   required Attrezzatura attrezzatura,
 }) {
   final perId = {for (final e in catalogo) e.id: e};
-  final prima = riscaldamentoForza(perId);
-  final dopo = mobilitaFinale(
-    catalogo,
-    attrezzatura,
-    {
-      for (final x in esercizi)
-        if (perId[x.esercizio] case final e?) ...{
-          ...e.muscoli,
-          ...e.muscoliSecondari,
-        },
-    },
-    0,
-    _allungamenti,
-  );
-  WorkoutStep passo(
-    String fase,
-    Esercizio e,
-    String ripetizioni, {
-    bool recupero = false,
-  }) => WorkoutStep(
-    id: '',
-    sport: 'Forza',
-    nome: nome,
-    durataTot: 0,
-    ordine: 0,
-    fase: fase,
-    descrizione: e.nome,
-    serie: '',
-    ripetizioni: ripetizioni,
-    distanzaM: '',
-    durataMin: '',
-    intensita: '',
-    recuperoS: recupero ? '$_primaDelVia' : '',
-    note: '',
-    esercizio: e.id,
-  );
-  final tutti = [
-    for (final (i, (e, rip)) in prima.indexed)
-      passo('riscaldamento', e, rip, recupero: i == prima.length - 1),
-    ...passiCircuito(nome, esercizi),
-    for (final e in dopo) passo('mobilità', e, durataMobilita(e)),
-  ];
-  return [
-    for (final (i, p) in tutti.indexed) p.conId('$_prefisso$id', ordine: i + 1),
-  ];
+  EsercizioScheda dellApp(String fase, Esercizio e, String ripetizioni) =>
+      EsercizioScheda(
+        esercizio: e.id,
+        nome: e.nome,
+        serie: 1,
+        ripetizioni: ripetizioni,
+        recuperoS: 0,
+        fase: fase,
+      );
+  final prima = c.riscaldamento.isNotEmpty
+      ? c.riscaldamento
+      : [
+          for (final (e, rip) in riscaldamentoForza(perId))
+            dellApp('riscaldamento', e, rip),
+        ];
+  final dopo = c.defaticamento.isNotEmpty
+      ? c.defaticamento
+      : [
+          for (final e in mobilitaFinale(
+            catalogo,
+            attrezzatura,
+            {
+              for (final x in c.esercizi)
+                if (perId[x.esercizio] case final e?) ...{
+                  ...e.muscoli,
+                  ...e.muscoliSecondari,
+                },
+            },
+            0,
+            _allungamenti,
+          ))
+            dellApp('mobilità', e, durataMobilita(e)),
+        ];
+  return passiCircuito(c.nome, [
+    for (final (i, e) in prima.indexed)
+      i == prima.length - 1 && e.recuperoS < _primaDelVia
+          ? e.copyWith(recuperoS: _primaDelVia)
+          : e,
+    ...c.esercizi,
+    ...dopo,
+  ], id: c.id);
 }
 
 const _allungamenti = 4; // circa un minuto l'uno
@@ -223,11 +218,29 @@ class Circuito {
   final String id;
   final String nome;
   final List<EsercizioScheda> esercizi;
+
+  /// Scritti dall'assistente; vuoti se li mette l'app.
+  final List<EsercizioScheda> riscaldamento;
+  final List<EsercizioScheda> defaticamento;
   const Circuito({
     required this.id,
     required this.nome,
     this.esercizi = const [],
+    this.riscaldamento = const [],
+    this.defaticamento = const [],
   });
+
+  Circuito copyWith({
+    String? id,
+    String? nome,
+    List<EsercizioScheda>? esercizi,
+  }) => Circuito(
+    id: id ?? this.id,
+    nome: nome ?? this.nome,
+    esercizi: esercizi ?? this.esercizi,
+    riscaldamento: riscaldamento,
+    defaticamento: defaticamento,
+  );
 }
 
 const circuitiHeader = ['id_circuito', 'nome'];
@@ -236,7 +249,8 @@ List<List<String>> righeCircuiti(List<Circuito> circuiti) => [
   for (final c in circuiti) [c.id, c.nome],
 ];
 
-/// Gli esercizi, nello stesso formato delle schede.
+/// Gli esercizi, nello stesso formato delle schede. Il circuito è il primo
+/// "giorno"; riscaldamento e defaticamento, se ci sono, altri due.
 List<List<String>> righeEserciziCircuiti(List<Circuito> circuiti) =>
     righeEserciziSchede([
       for (final c in circuiti)
@@ -244,7 +258,13 @@ List<List<String>> righeEserciziCircuiti(List<Circuito> circuiti) =>
           id: c.id,
           nome: '',
           inizio: DateTime(2000),
-          giorni: [GiornoScheda(nome: 'circuito', esercizi: c.esercizi)],
+          giorni: [
+            GiornoScheda(nome: 'circuito', esercizi: c.esercizi),
+            if (c.riscaldamento.isNotEmpty)
+              GiornoScheda(nome: 'riscaldamento', esercizi: c.riscaldamento),
+            if (c.defaticamento.isNotEmpty)
+              GiornoScheda(nome: 'defaticamento', esercizi: c.defaticamento),
+          ],
         ),
     ]);
 
@@ -260,13 +280,20 @@ List<Circuito> circuitiDa(Tabella? t, Tabella? esercizi) {
       ),
       esercizi,
     ))
-      s.id: s.giorni.firstOrNull?.esercizi ?? const <EsercizioScheda>[],
+      s.id: {for (final g in s.giorni) g.nome: g.esercizi},
   };
   return [
     for (final r in t.righe)
       if (t.v(r, 'id_circuito') case final id when id.isNotEmpty)
-        if (perId[id] case final e? when e.isNotEmpty)
-          Circuito(id: id, nome: t.v(r, 'nome'), esercizi: e),
+        if (perId[id] case {'circuito': final e} && final parti
+            when e.isNotEmpty)
+          Circuito(
+            id: id,
+            nome: t.v(r, 'nome'),
+            esercizi: e,
+            riscaldamento: parti['riscaldamento'] ?? const [],
+            defaticamento: parti['defaticamento'] ?? const [],
+          ),
   ];
 }
 
