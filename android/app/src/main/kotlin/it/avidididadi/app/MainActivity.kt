@@ -23,6 +23,7 @@ import android.media.ToneGenerator
 import android.os.VibrationEffect
 import android.os.Vibrator
 import android.os.VibratorManager
+import android.net.ConnectivityManager
 import android.net.Uri
 import android.os.Build
 import android.provider.DocumentsContract
@@ -539,6 +540,10 @@ class MainActivity : FlutterFragmentActivity() {
                         result.success(azioneAvvio)
                         azioneAvvio = null
                     }
+                    // Per scaricare le animazioni in anticipo solo con il Wi-Fi.
+                    "reteAConsumo" -> result.success(
+                        getSystemService(ConnectivityManager::class.java).isActiveNetworkMetered,
+                    )
                     "abiTelefono" -> result.success(Build.SUPPORTED_ABIS.firstOrNull())
                     "installaAggiornamento" -> {
                         val percorso = call.arguments as String

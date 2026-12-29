@@ -2330,6 +2330,22 @@ class AppState extends ChangeNotifier {
   List<WorkoutStep> passiDel(DateTime d, String sport) =>
       passiSeduta(soloData(d), sport, tipoDel(d, sport));
 
+  /// Gli esercizi del catalogo nelle sedute dei prossimi [giorni], oggi
+  /// compreso, dalle più vicine.
+  Set<String> eserciziInArrivo(int giorni) {
+    final oggi = soloData(DateTime.now());
+    final righe = [
+      for (final r in piano)
+        if (!r.data.isBefore(oggi) && r.data.difference(oggi).inDays < giorni)
+          r,
+    ]..sort((a, b) => a.data.compareTo(b.data));
+    return {
+      for (final r in righe)
+        for (final p in passiSeduta(r.data, r.sport, r.tipo))
+          if (p.esercizio.isNotEmpty) p.esercizio,
+    };
+  }
+
   PianoRiga? _previsto(DateTime d, String sport) => piano
       .where((r) => r.data == soloData(d) && stessoSport(r.sport, sport))
       .firstOrNull;

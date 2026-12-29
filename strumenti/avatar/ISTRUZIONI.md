@@ -3,7 +3,7 @@
 Figura 3D con i colori dell'avatar di Avidididadi, disegnata in più stili. Ogni esercizio è un file di testo con poche pose chiave: il programma calcola i movimenti intermedi e produce i video MP4 in loop. Il fondo è sempre chiaro, in qualsiasi tema dell'app. Non servono Blender né servizi a pagamento.
 
 ## dove metterlo
-Copia questa cartella in `strumenti/avatar/`. I video finiscono in `video/` (`NOME_stile.mp4` e, fermo, il primo fotogramma `NOME_stile.webp`) e la vista 3D in `3d/`: da lì vanno copiate negli asset dell'app. `figura` (il programma compilato) e i file `prova_*.png` non vanno nel commit.
+Copia questa cartella in `strumenti/avatar/`. I video finiscono in `video/` (`NOME_stile.mp4` e, fermo, il primo fotogramma `NOME_stile.webp`) e la vista 3D in `3d/`: poi `python3 tool/pacchetti_animazioni.py` copia le immagini ferme nell'app e prepara i pacchetti da scaricare. `figura` (il programma compilato) e i file `prova_*.png` non vanno nel commit.
 
 ## cosa serve
 Linux, macOS o WSL con `gcc`, Python 3, Pillow e numpy (`pip install pillow numpy`), `ffmpeg` con libx264, e Chromium o Chrome: i video li disegna il visore 3D (`3d/avatar3d.js`) aperto di nascosto nel browser. Se non lo trova, metti il percorso nella variabile `CHROMIUM`. Senza scheda grafica servono circa 2 secondi a fotogramma per processore; con una scheda grafica prova `CHROMIUM_OPZIONI=--use-angle=default`.
@@ -154,7 +154,7 @@ I dati sono `.js` e non `.json` apposta: una WebView che apre file locali blocca
 
 Nell'app Flutter:
 1. I video restano l'immagine normale (elenchi, widget Home, inquadratura fissa). Il 3D si crea **solo al tocco della freccia** e si distrugge quando si chiude.
-2. Dipendenza: `webview_flutter`. In `pubspec.yaml` vanno elencate tutte e tre le cartelle: `assets/avatar/3d/`, `assets/avatar/3d/dati/`, `assets/avatar/3d/pelle/`.
+2. Dipendenza: `webview_flutter`. In `pubspec.yaml` c'è solo `assets/avatar/3d/`: `dati/` e `pelle/` si scaricano con il video (`lib/scarica_animazioni.dart`) e la pagina si copia accanto a loro.
 3. Traccia, da adattare e provare su un telefono vero:
 
        final c = WebViewController()
@@ -164,7 +164,7 @@ Nell'app Flutter:
            if (m.message == 'pronto') setState(() => pronto = true);   // ora copri il video
            if (m.message.startsWith('errore')) chiudi();               // resta il video
          })
-         ..loadFlutterAsset('assets/avatar/3d/avatar3d.html');
+         ..loadFile('CARTELLA/animazioni/avatar3d.html');
        // a pagina caricata (NavigationDelegate.onPageFinished):
        c.runJavaScript("apri('squat','manichino')");
 

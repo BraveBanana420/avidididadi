@@ -13,6 +13,7 @@ import 'screens/brick_in_corso_screen.dart';
 import 'intro_avvio.dart';
 import 'models.dart';
 import 'pulse.dart';
+import 'scarica_animazioni.dart';
 import 'sincronizzazione.dart';
 import 'screens/esecuzione_screen.dart';
 import 'widget_home.dart';
@@ -39,6 +40,8 @@ Future<void> main() async {
   await caricaAggiornamenti();
   // L'APK di un aggiornamento non installato non resta sul telefono.
   unawaited(pulisciAggiornamenti());
+  await caricaSoloWifi();
+  unawaited(pulisciAnimazioni());
   // Per mandare la coda del webhook anche ad app chiusa, quando torna la rete.
   await preparaSfondoWebhook();
   runApp(const AllenamentiApp());
@@ -206,6 +209,8 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     _sincronizzataIl = DateTime.now();
     // Dopo la sincronizzazione, così il backup ha anche le sessioni nuove.
     await state.backupAutomatico();
+    // Le animazioni dei prossimi giorni, per averle anche senza rete.
+    unawaited(preparaAnimazioni(state.eserciziInArrivo(giorniInAnticipo)));
     // Versione nuova su GitHub: un avviso che si chiude, non al primo avvio
     // e non sopra un'altra pagina (es. l'allenamento partito dal widget).
     if (!state.primaVolta && mounted) {

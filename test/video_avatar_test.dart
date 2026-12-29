@@ -1,10 +1,13 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:allenamenti_app/immagini.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:video_player_platform_interface/video_player_platform_interface.dart';
+
+import 'finta_animazione.dart';
 
 /// Un lettore finto: annota i comandi e decide se il video si legge.
 class _FintoLettore extends VideoPlayerPlatform {
@@ -15,7 +18,7 @@ class _FintoLettore extends VideoPlayerPlatform {
   Future<void> init() async {}
   @override
   Future<int?> createWithOptions(VideoCreationOptions options) async {
-    comandi.add('apri ${options.dataSource.asset}');
+    comandi.add('apri ${options.dataSource.uri}');
     return 1;
   }
 
@@ -67,7 +70,12 @@ class _FintoLettore extends VideoPlayerPlatform {
 
 void main() {
   late _FintoLettore lettore;
-  setUp(() => VideoPlayerPlatform.instance = lettore = _FintoLettore());
+  late Directory cartella;
+  setUp(() {
+    VideoPlayerPlatform.instance = lettore = _FintoLettore();
+    cartella = cartellaConAnimazioni(['Bodyweight_Squat']);
+  });
+  tearDown(() => cartella.deleteSync(recursive: true));
 
   Future<void> mostra(WidgetTester t, String id, {bool attivo = true}) async {
     await t.pumpWidget(
@@ -80,8 +88,7 @@ void main() {
         ),
       ),
     );
-    await t.pump();
-    await t.pump();
+    await disco(t);
   }
 
   testWidgets('il video si ripete muto, senza fermare la musica', (t) async {
@@ -92,7 +99,7 @@ void main() {
       containsAll([
         'musica true',
         'schermo acceso false',
-        'apri assets/avatar/squat_muscoli.mp4',
+        'apri ${Uri.file('${cartella.path}/animazioni/video/squat_muscoli.mp4')}',
         'ripeti true',
         'volume 0.0',
         'via',

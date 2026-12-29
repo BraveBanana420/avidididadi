@@ -14,22 +14,21 @@ const posizioniFerme = <String>{};
 
 /// L'animazione di un esercizio fatta con il kit dell'avatar 3D (guida in
 /// strumenti/avatar/ISTRUZIONI.md): [nome] è l'esercizio nel kit, [stile] il
-/// disegno della figura. Oltre al video ci sono i dati per girarla col dito.
+/// disegno della figura. Nell'app c'è solo l'immagine ferma: il video e i dati
+/// per girarla col dito si scaricano (scarica_animazioni.dart).
 class AvatarEsercizio {
   final String nome;
   final String stile;
   const AvatarEsercizio(this.nome, this.stile);
 
-  String get video => '$cartellaAvatar${nome}_$stile.mp4';
+  /// Il nome dell'animazione in animazioni_pacchetti.dart.
+  String get chiave => '${nome}_$stile';
 
   /// Il primo fotogramma del video: si vede finché non parte.
-  String get fermo => '$cartellaAvatar${nome}_$stile.webp';
-  String get dati => '${cartellaAvatar}3d/dati/$nome.js';
+  String get fermo => '$cartellaAvatar$chiave.webp';
 
   /// I colori della figura: la mappa dei muscoli è diversa per ogni esercizio.
-  String get pelle => stile == 'muscoli'
-      ? '${cartellaAvatar}3d/pelle/${nome}_muscoli.js'
-      : '${cartellaAvatar}3d/pelle/$stile.js';
+  String get pelle => stile == 'muscoli' ? '${nome}_muscoli' : stile;
 }
 
 /// Gli esercizi con l'animazione del kit: vince su [animazioniEsercizi].

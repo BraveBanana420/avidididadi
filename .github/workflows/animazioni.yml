@@ -1,0 +1,51 @@
+# Pubblica le animazioni degli esercizi nella release "animazioni", da dove
+# l'app le scarica (lib/scarica_animazioni.dart). Gira quando cambiano, su
+# staging e su main, o a mano da Actions.
+#
+# Aggiunge solo i pacchetti che mancano e non ne toglie mai: il nome contiene
+# l'impronta, quindi le versioni vecchie dell'app trovano ancora i loro.
+# È una pre-release: "ultima versione" resta quella dell'app.
+name: Animazioni
+
+on:
+  push:
+    branches: [main, staging]
+    paths:
+      - "lib/animazioni_pacchetti.dart"
+      - "strumenti/avatar/**"
+      - ".github/workflows/animazioni.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: animazioni
+  cancel-in-progress: false
+
+jobs:
+  pubblica:
+    name: Pacchetti delle animazioni
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    env:
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v5
+
+      - name: Prepara
+        run: |
+          python3 tool/pacchetti_animazioni.py --controlla
+          python3 tool/pacchetti_animazioni.py --in pacchetti
+
+      - name: Carica quelli che mancano
+        run: |
+          gh release view animazioni > /dev/null 2>&1 || \
+            gh release create animazioni --prerelease --latest=false \
+              --target "$GITHUB_SHA" --title "Animazioni degli esercizi" \
+              --notes "I file che l'app scarica da sola quando servono. Non vanno scaricati a mano."
+          gh release view animazioni --json assets \
+            --jq '.assets[] | select(.state == "uploaded") | .name' | sort > presenti.txt
+          ls pacchetti | sort | comm -23 - presenti.txt > mancanti.txt
+          echo "Da caricare: $(wc -l < mancanti.txt)"
+          (cd pacchetti && xargs -r -n 20 gh release upload animazioni --clobber < ../mancanti.txt)

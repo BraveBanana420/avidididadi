@@ -5020,7 +5020,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fotoDegliEserciziVengono =>
-      'Exercise photos are downloaded, when needed, from the public free-exercise-db collection on GitHub. GitHub receives the phone\'s IP address and which image is requested, nothing else.';
+      'Exercise photos are downloaded, when needed, from the public free-exercise-db collection on GitHub. GitHub receives the phone\'s IP address and which image is requested, nothing else. Exercise animations are also downloaded from GitHub, the first time they\'re needed, in advance for your upcoming workouts, or all together if you ask for it from the Profile, and they stay on your phone: GitHub receives the IP address and which animation is requested.';
 
   @override
   String get assistenteFacoltativo2 => 'Assistant (optional)';
@@ -5059,7 +5059,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get healthConnectLetturaDei =>
-      'Health Connect (reading the data listed above), precise location (only during running, walking and cycling), nearby devices (only for the heart rate sensor), physical activity (only for steps while running and walking), internet (maps, images, assistant, updates), install apps (only for app updates, which you confirm each time), notifications (only the one for the workout in progress, with time and data, visible even on the lock screen). You can deny each of these permissions: the app keeps working without the part that needs it.';
+      'Health Connect (reading the data listed above), precise location (only during running, walking and cycling), nearby devices (only for the heart rate sensor), physical activity (only for steps while running and walking), internet and network status (maps, images, animations, assistant, updates), install apps (only for app updates, which you confirm each time), notifications (only the one for the workout in progress, with time and data, visible even on the lock screen). You can deny each of these permissions: the app keeps working without the part that needs it.';
 
   @override
   String get comeRevocareOCancellare => 'How to revoke or delete';
@@ -5105,7 +5105,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alcuneFunzioniUsanoServizi =>
-      'Some features use other parties\' services: Health Connect and the apps that write to it (e.g. Garmin Connect), OpenFreeMap and OpenStreetMap for maps, GitHub for exercise images and app updates and, if you turn it on, the artificial intelligence service you choose. These services have their own terms and may change or be unavailable. The API key and the costs of the artificial intelligence service are your responsibility.';
+      'Some features use other parties\' services: Health Connect and the apps that write to it (e.g. Garmin Connect), OpenFreeMap and OpenStreetMap for maps, GitHub for exercise images and animations and app updates and, if you turn it on, the artificial intelligence service you choose. These services have their own terms and may change or be unavailable. The API key and the costs of the artificial intelligence service are your responsibility.';
 
   @override
   String get tuoiDati => 'Your data';
@@ -8476,4 +8476,53 @@ class AppLocalizationsEn extends AppLocalizations {
   String crcAgContornoNonValido(Object p0) {
     return '\"$p0\": invalid warm-up or cool-down.';
   }
+
+  @override
+  String get animazioneScarico => 'Downloading the animation';
+
+  @override
+  String get animazioneScarica => 'Download the animation';
+
+  @override
+  String get animazioniEserciziTitolo => 'Exercise animations';
+
+  @override
+  String get animazioniEserciziSotto => 'Download them all to use them offline';
+
+  @override
+  String get animazioniSpiegazione =>
+      'Each animation is downloaded the first time it\'s needed and then stays on your phone, even when you update the app. Download them all now to have them where there\'s no network.';
+
+  @override
+  String animazioniSulTelefono(Object p0, Object p1) {
+    return 'On your phone: $p0 ($p1 MB)';
+  }
+
+  @override
+  String animazioniAvanzamento(Object p0, Object p1) {
+    return '$p0 of $p1';
+  }
+
+  @override
+  String get animazioniSoloWifi => 'In advance only on Wi-Fi';
+
+  @override
+  String animazioniScaricaTutte(Object p0) {
+    return 'Download all ($p0 MB)';
+  }
+
+  @override
+  String get animazioniCancella => 'Remove from phone';
+
+  @override
+  String get animazioniTutteScaricate =>
+      'Animations downloaded: they now work offline too.';
+
+  @override
+  String get animazioniServeWifi =>
+      'You need Wi-Fi, or turn off \"In advance only on Wi-Fi\".';
+
+  @override
+  String get animazioniErrore =>
+      'Download interrupted: check your connection and try again. The ones already downloaded stay.';
 }

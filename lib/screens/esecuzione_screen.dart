@@ -30,6 +30,7 @@ import '../obiettivo.dart';
 import '../percorso.dart';
 import '../potenza.dart';
 import '../pulse.dart';
+import '../scarica_animazioni.dart';
 import '../registro_forza.dart';
 import '../scheda.dart';
 import '../sensori_bici.dart';
@@ -390,6 +391,8 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
   void initState() {
     super.initState();
     allenamentoAperto.value = true;
+    // Le animazioni di tutta la seduta, prima di arrivare dove non c'è rete.
+    unawaited(preparaAnimazioni(blocchi.map((b) => b.esercizio), subito: true));
     schermoAcceso(true);
     caricaAvvisi();
     final notifiche = permessoNotifiche();
