@@ -412,10 +412,6 @@ E = [
         'In piedi, un piede avanti e uno indietro, entrambi i talloni a terra.',
         'Piega entrambe le ginocchia spostando il peso sulla gamba posteriore.',
         'Senti allungare la parte bassa del polpaccio: tieni 15-30 secondi e cambia lato.']),
-    ('On_Your_Side_Quad_Stretch', 'Allungamento dei quadricipiti sul fianco', '', 'mobilita', [
-        'Sdraiato sul fianco, con la gamba di sotto piegata davanti a te per stabilità.',
-        'Piega la gamba di sopra e afferra il piede con la mano.',
-        'Spingi l\'anca in avanti e il piede contro la mano: tieni 15-30 secondi e cambia lato.']),
     ('Runners_Stretch', 'Allungamento del corridore', '', 'mobilita', [
         'In piedi, porta un piede un passo avanti con il tallone a terra e la punta in su.',
         'Con le gambe tese, piegati dalle anche e porta le mani verso la punta del piede.',
@@ -656,6 +652,12 @@ E = [
 # Esercizi da fare prima su un lato e poi sull'altro (non alternati):
 # la modalità allenamento li divide in lato destro e lato sinistro.
 LATI = {
+    'Band_Clamshell',
+    'Band_Fire_Hydrant',
+    'Band_Standing_Hip_Abduction',
+    'Shoulder_Bridge_Leg_Raise',
+    'Warrior_1',
+    'Warrior_3',
     'Tree_Pose',
     'Bird_Dog',
     'Warrior_2',
@@ -958,6 +960,106 @@ NUOVI = [
         'Κάθισε στο πάτωμα, ένωσε τα πέλματα και άφησε τα γόνατα να ανοίξουν στο πλάι.',
         'Ακούμπησε τα χέρια στα πέλματα και μάκρυνε την πλάτη προς τα πάνω.',
         'Γείρε ελαφρά μπροστά από τη λεκάνη και μείνε 20-30 δευτερόλεπτα αναπνέοντας, χωρίς να πιέζεις τα γόνατα.']),
+    ('Band_Clamshell', ('Conchiglia con mini band', 'Band Clamshells', 'Κοχύλι με mini band'), 'mini_band', 'isolamento_gambe', 'principiante',
+     ['gluteal'], [], [
+        'Sdraiato sul fianco sinistro, ginocchia piegate, piedi uniti, mini band appena sopra le ginocchia.',
+        "Tieni i piedi uniti e apri il ginocchio destro verso l'alto, senza far ruotare indietro il bacino.",
+        "Fermati un attimo in alto, poi chiudi piano, resistendo all'elastico."], [
+        'Lie on your left side, knees bent, feet together, mini band just above your knees.',
+        'Keep your feet together and open your right knee upwards, without letting your hips roll back.',
+        'Pause briefly at the top, then close slowly, resisting the band.'], [
+        'Ξάπλωσε στο αριστερό πλευρό, γόνατα λυγισμένα, πέλματα ενωμένα, mini band λίγο πάνω από τα γόνατα.',
+        'Κράτα τα πέλματα ενωμένα και άνοιξε το δεξί γόνατο προς τα πάνω, χωρίς να γυρίζει πίσω η λεκάνη.',
+        'Σταμάτα για λίγο ψηλά και κλείσε αργά, αντιστεκόμενος στο λάστιχο.']),
+    ('Band_Fire_Hydrant', ('Idrante con mini band', 'Band Fire Hydrants', 'Fire hydrant με mini band'), 'mini_band', 'isolamento_gambe', 'principiante',
+     ['gluteal'], ['abs'], [
+        'A quattro zampe, mani sotto le spalle e ginocchia sotto le anche, mini band appena sopra le ginocchia.',
+        'Alza di lato il ginocchio destro, tenendolo piegato, senza ruotare il busto e con le braccia tese.',
+        'Fermati un attimo in alto, poi torna giù piano.'], [
+        'On all fours, hands under your shoulders and knees under your hips, mini band just above your knees.',
+        'Lift your right knee out to the side, keeping it bent, without twisting your torso and with your arms straight.',
+        'Pause briefly at the top, then lower slowly.'], [
+        'Στα τέσσερα, χέρια κάτω από τους ώμους και γόνατα κάτω από τους γοφούς, mini band λίγο πάνω από τα γόνατα.',
+        'Σήκωσε το δεξί γόνατο στο πλάι κρατώντας το λυγισμένο, χωρίς να στρίβεις τον κορμό και με τα χέρια τεντωμένα.',
+        'Σταμάτα για λίγο ψηλά και κατέβα αργά.']),
+    ('Band_Standing_Hip_Abduction', ('Abduzioni in piedi con mini band', 'Band Hip Abductions', 'Απαγωγές ισχίου με mini band'), 'mini_band', 'isolamento_gambe', 'principiante',
+     ['gluteal'], [], [
+        'In piedi sulla gamba sinistra, mini band appena sopra le ginocchia, mani unite davanti al petto.',
+        'Apri di lato la gamba destra tesa, tenendo il busto dritto.',
+        "Torna piano, senza appoggiare il peso sul piede destro. Se perdi l'equilibrio, tieniti a un muro."], [
+        'Stand on your left leg, mini band just above your knees, hands together in front of your chest.',
+        'Lift your straight right leg out to the side, keeping your torso upright.',
+        'Return slowly, without putting weight on your right foot. If you lose your balance, hold on to a wall.'], [
+        'Όρθιος στο αριστερό πόδι, mini band λίγο πάνω από τα γόνατα, χέρια ενωμένα μπροστά στο στήθος.',
+        'Άνοιξε στο πλάι το δεξί πόδι τεντωμένο, κρατώντας τον κορμό ίσιο.',
+        'Γύρισε αργά, χωρίς να ρίξεις βάρος στο δεξί πέλμα. Αν χάνεις την ισορροπία, στηρίξου σε έναν τοίχο.']),
+    ('Skipping_Jump', ('Saltelli della corda', 'Skipping Jumps', 'Αναπηδήσεις σκοινάκι'), '', 'pliometria', 'principiante',
+     ['calves'], ['quadriceps', 'deltoids'], [
+        'In piedi, piedi vicini, gomiti lungo i fianchi, come se tenessi una corda per saltare.',
+        'Rimbalza sulle punte con piccoli salti, tenendo le gambe tese, e fai girare i polsi.',
+        "Atterra morbido sull'avampiede e riparti subito, senza appoggiare i talloni."], [
+        'Stand with your feet close together and your elbows by your sides, as if holding a jump rope.',
+        'Bounce on the balls of your feet with small jumps, keeping your legs straight, and circle your wrists.',
+        'Land softly on the balls of your feet and go again right away, without touching your heels down.'], [
+        'Όρθιος, πέλματα κοντά, αγκώνες στα πλευρά, σαν να κρατάς σκοινάκι.',
+        'Αναπήδησε στις μύτες με μικρά άλματα, κρατώντας τα πόδια τεντωμένα, και γύρνα τους καρπούς.',
+        'Προσγειώσου απαλά στο μπροστινό μέρος του πέλματος και ξεκίνα αμέσως πάλι, χωρίς να ακουμπούν οι φτέρνες.']),
+    ('Shoulder_Bridge_Leg_Raise', ('Ponte con gamba che sale', 'Shoulder Bridge Leg Raises', 'Γέφυρα με άρση ποδιού'), '', 'cerniera', 'intermedio',
+     ['gluteal'], ['hamstring'], [
+        'Sdraiato sulla schiena, piede destro a terra vicino ai glutei, gamba sinistra tesa. Alza il bacino.',
+        'Tieni il bacino fermo in alto e solleva la gamba sinistra tesa, finché punta verso il soffitto.',
+        'Abbassala piano finché le cosce sono alla stessa altezza, senza far scendere o ruotare il bacino.'], [
+        'Lie on your back, right foot on the floor near your glutes, left leg straight. Lift your hips.',
+        'Keep your hips still and high and raise your straight left leg until it points at the ceiling.',
+        'Lower it slowly until your thighs are level, without letting your hips drop or rotate.'], [
+        'Ανάσκελα, δεξί πέλμα στο πάτωμα κοντά στους γλουτούς, αριστερό πόδι τεντωμένο. Σήκωσε τη λεκάνη.',
+        'Κράτα τη λεκάνη ακίνητη ψηλά και σήκωσε το αριστερό πόδι τεντωμένο, μέχρι να δείχνει το ταβάνι.',
+        'Κατέβασέ το αργά μέχρι οι μηροί να είναι στο ίδιο ύψος, χωρίς να πέφτει ή να στρίβει η λεκάνη.']),
+    ('Bodyweight_Reverse_Lunge', ('Affondi indietro', 'Reverse Lunges', 'Προβολές προς τα πίσω'), '', 'affondo', 'principiante',
+     ['quadriceps'], ['gluteal', 'hamstring', 'calves'], [
+        'In piedi, piedi larghi quanto le anche, braccia lungo i fianchi.',
+        'Fai un passo indietro e scendi finché il ginocchio dietro sfiora terra, con il busto dritto.',
+        'Spingi sul tallone davanti per tornare in piedi e alterna le gambe a ogni ripetizione.'], [
+        'Stand with your feet hip-width apart, arms by your sides.',
+        'Step back and lower until your back knee almost touches the floor, keeping your torso upright.',
+        'Push through your front heel to stand up and alternate legs with every rep.'], [
+        'Όρθιος, πέλματα στο άνοιγμα των γοφών, χέρια στα πλευρά.',
+        'Κάνε ένα βήμα πίσω και κατέβα μέχρι το πίσω γόνατο σχεδόν να αγγίξει το πάτωμα, με τον κορμό ίσιο.',
+        'Σπρώξε με την μπροστινή φτέρνα για να σηκωθείς και άλλαζε πόδι σε κάθε επανάληψη.']),
+    ('Warrior_1', ('Guerriero 1', 'Warrior 1', 'Πολεμιστής 1'), '', 'mobilita', 'principiante',
+     ['quadriceps'], ['gluteal', 'deltoids'], [
+        "Fai un passo lungo in avanti con il piede destro. Il piede dietro resta tutto a terra, girato un po' in fuori.",
+        'Piega il ginocchio destro sopra la caviglia, tieni tesa la gamba dietro e porta le braccia in alto.',
+        'Tieni il bacino rivolto in avanti e resta 20-30 secondi respirando.'], [
+        'Take a long step forward with your right foot. Your back foot stays flat on the floor, turned out slightly.',
+        'Bend your right knee over your ankle, keep your back leg straight and reach your arms up.',
+        'Keep your hips facing forward and hold for 20-30 seconds while breathing.'], [
+        'Κάνε ένα μεγάλο βήμα μπροστά με το δεξί πόδι. Το πίσω πέλμα μένει ολόκληρο στο πάτωμα, λίγο στραμμένο προς τα έξω.',
+        'Λύγισε το δεξί γόνατο πάνω από τον αστράγαλο, κράτα τεντωμένο το πίσω πόδι και σήκωσε τα χέρια.',
+        'Κράτα τη λεκάνη στραμμένη μπροστά και μείνε 20-30 δευτερόλεπτα αναπνέοντας.']),
+    ('Warrior_3', ('Guerriero 3', 'Warrior 3', 'Πολεμιστής 3'), '', 'mobilita', 'intermedio',
+     ['gluteal'], ['hamstring', 'lower-back', 'deltoids'], [
+        'In piedi sulla gamba destra, braccia tese in alto.',
+        'Inclina il busto in avanti dalle anche mentre la gamba sinistra tesa sale dietro.',
+        "Fermati quando braccia, busto e gamba sono in linea. Tieni la gamba d'appoggio tesa e resta 15-30 secondi respirando."], [
+        'Stand on your right leg, arms reaching straight up.',
+        'Tilt your torso forward from your hips while your straight left leg rises behind you.',
+        'Stop when your arms, torso and leg are in line. Keep your standing leg straight and hold for 15-30 seconds while breathing.'], [
+        'Όρθιος στο δεξί πόδι, χέρια τεντωμένα ψηλά.',
+        'Γείρε τον κορμό μπροστά από τους γοφούς, ενώ το αριστερό πόδι σηκώνεται πίσω τεντωμένο.',
+        'Σταμάτα όταν χέρια, κορμός και πόδι είναι σε ευθεία. Κράτα το πόδι στήριξης τεντωμένο και μείνε 15-30 δευτερόλεπτα αναπνέοντας.']),
+    # il codice resta quello del vecchio allungamento sul fianco: chi l'ha gia' in una scheda o nello storico trova questo
+    ('On_Your_Side_Quad_Stretch', ('Allungamento dei quadricipiti in piedi', 'Standing Quad Stretch', 'Διάταση τετρακεφάλων όρθιος'), '', 'mobilita', 'principiante',
+     ['quadriceps'], [], [
+        'In piedi sulla gamba sinistra, vicino a un muro se ti serve un appoggio.',
+        'Piega la gamba destra e afferra il piede dietro di te con la mano destra.',
+        'Tieni le ginocchia vicine e spingi il bacino in avanti, senza inarcare la schiena. Resta 20-30 secondi e cambia lato.'], [
+        'Stand on your left leg, near a wall if you need support.',
+        'Bend your right leg and grab your foot behind you with your right hand.',
+        'Keep your knees close together and push your hips forward, without arching your back. Hold for 20-30 seconds and switch sides.'], [
+        'Όρθια στάση στο αριστερό πόδι, κοντά σε τοίχο αν χρειάζεσαι στήριγμα.',
+        'Λύγισε το δεξί πόδι και πιάσε το πέλμα πίσω σου με το δεξί χέρι.',
+        'Κράτα τα γόνατα κοντά και σπρώξε τη λεκάνη μπροστά, χωρίς να καμπυλώνεις τη μέση. Μείνε 20-30 δευτερόλεπτα και άλλαξε πλευρά.']),
 ]
 
 

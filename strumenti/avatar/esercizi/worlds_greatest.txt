@@ -14,10 +14,11 @@ piedi_yaw 2
 ginocchia_sx 0 -0.6 1
 palmo_sx 0 -1 0
 durata 8.0
+gomiti_max 44
 elastico 0.3
 piedi_dx 0.16 0.09 0.20
 ginocchia_dx 0.45 0.3 1
-mani_mondo_sx -0.19 0.023 0.26
+mani_mondo_sx -0.1900 0.0230 0.2600
 tempo 0.00
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 64.0000
@@ -28,7 +29,7 @@ testa_yaw 0.0000
 palmo_dx 0.0000 -1.0000 0.0000
 respiro 1.0000
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0200 0.0500 0.2700
+mani_mondo_dx -0.0250 0.0230 0.2700
 tempo 0.10
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 64.0000
@@ -39,7 +40,7 @@ testa_yaw 0.0000
 palmo_dx 0.0000 -1.0000 0.0000
 respiro 0.9938
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0200 0.0500 0.2700
+mani_mondo_dx -0.0250 0.0230 0.2700
 tempo 0.20
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 64.0000
@@ -50,7 +51,7 @@ testa_yaw 0.0000
 palmo_dx 0.0000 -1.0000 0.0000
 respiro 0.9755
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0200 0.0500 0.2700
+mani_mondo_dx -0.0250 0.0230 0.2700
 tempo 0.30
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 64.0000
@@ -61,7 +62,7 @@ testa_yaw 0.0000
 palmo_dx 0.0000 -1.0000 0.0000
 respiro 0.9455
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0200 0.0500 0.2700
+mani_mondo_dx -0.0250 0.0230 0.2700
 tempo 0.40
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 64.0000
@@ -72,7 +73,7 @@ testa_yaw 0.0000
 palmo_dx 0.0000 -1.0000 0.0000
 respiro 0.9045
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0200 0.0500 0.2700
+mani_mondo_dx -0.0250 0.0230 0.2700
 tempo 0.50
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 64.0000
@@ -83,7 +84,7 @@ testa_yaw 0.0000
 palmo_dx 0.0000 -1.0000 0.0000
 respiro 0.8536
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0200 0.0500 0.2696
+mani_mondo_dx -0.0250 0.0230 0.2696
 tempo 0.60
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 64.0000
@@ -94,7 +95,7 @@ testa_yaw 0.0000
 palmo_dx 0.0000 -1.0000 0.0000
 respiro 0.7939
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0200 0.0500 0.2707
+mani_mondo_dx -0.0250 0.0230 0.2707
 tempo 0.70
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 64.0000
@@ -105,7 +106,7 @@ testa_yaw 0.0000
 palmo_dx 0.0000 -1.0000 0.0000
 respiro 0.7270
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0200 0.0500 0.2710
+mani_mondo_dx -0.0250 0.0230 0.2710
 tempo 0.80
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 63.9969
@@ -116,7 +117,7 @@ testa_yaw 0.0724
 palmo_dx 0.0000 -0.9984 0.0016
 respiro 0.6545
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0201 0.0501 0.2651
+mani_mondo_dx -0.0249 0.0231 0.2651
 tempo 0.90
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 63.9769
@@ -127,7 +128,7 @@ testa_yaw 0.5305
 palmo_dx 0.0000 -0.9885 0.0115
 respiro 0.5782
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0201 0.0498 0.2755
+mani_mondo_dx -0.0249 0.0228 0.2755
 tempo 1.00
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 63.9290
@@ -138,7 +139,7 @@ testa_yaw 1.6327
 palmo_dx 0.0000 -0.9645 0.0355
 respiro 0.5000
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0192 0.0500 0.3076
+mani_mondo_dx -0.0258 0.0230 0.3076
 tempo 1.10
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 63.8472
@@ -149,7 +150,7 @@ testa_yaw 3.5149
 palmo_dx 0.0000 -0.9236 0.0764
 respiro 0.4218
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0221 0.0540 0.3650
+mani_mondo_dx -0.0223 0.0274 0.3650
 tempo 1.20
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 63.7301
@@ -160,7 +161,7 @@ testa_yaw 6.2078
 palmo_dx 0.0000 -0.8650 0.1350
 respiro 0.3455
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0364 0.0686 0.4599
+mani_mondo_dx -0.0058 0.0433 0.4599
 tempo 1.30
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 63.5802
@@ -171,7 +172,7 @@ testa_yaw 9.6543
 palmo_dx 0.0000 -0.7901 0.2099
 respiro 0.2730
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0467 0.1224 0.5233
+mani_mondo_dx 0.0126 0.1019 0.5233
 tempo 1.40
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 63.4032
@@ -182,7 +183,7 @@ testa_yaw 13.7275
 palmo_dx 0.0000 -0.7016 0.2984
 respiro 0.2061
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0651 0.1271 0.5625
+mani_mondo_dx 0.0317 0.1070 0.5625
 tempo 1.50
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 63.2066
@@ -193,7 +194,7 @@ testa_yaw 18.2476
 palmo_dx 0.0000 -0.6033 0.3967
 respiro 0.1464
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.2051 0.2982 0.5832
+mani_mondo_dx 0.1973 0.2935 0.5832
 tempo 1.60
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 63.0000
@@ -732,7 +733,7 @@ testa_yaw 18.2476
 palmo_dx 0.0000 -0.6033 0.3967
 respiro 0.0955
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.2047 0.2911 0.5900
+mani_mondo_dx 0.1959 0.2858 0.5900
 tempo 6.50
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 63.4032
@@ -743,7 +744,7 @@ testa_yaw 13.7275
 palmo_dx 0.0000 -0.7016 0.2984
 respiro 0.1464
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0652 0.1354 0.5553
+mani_mondo_dx 0.0330 0.1161 0.5553
 tempo 6.60
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 63.5802
@@ -754,7 +755,7 @@ testa_yaw 9.6543
 palmo_dx 0.0000 -0.7901 0.2099
 respiro 0.2061
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0510 0.1371 0.5161
+mani_mondo_dx 0.0191 0.1179 0.5161
 tempo 6.70
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 63.7301
@@ -765,7 +766,7 @@ testa_yaw 6.2078
 palmo_dx 0.0000 -0.8650 0.1350
 respiro 0.2730
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0401 0.0776 0.4589
+mani_mondo_dx -0.0008 0.0531 0.4589
 tempo 6.80
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 63.8472
@@ -776,7 +777,7 @@ testa_yaw 3.5149
 palmo_dx 0.0000 -0.9236 0.0764
 respiro 0.3455
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0193 0.0460 0.3673
+mani_mondo_dx -0.0257 0.0190 0.3673
 tempo 6.90
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 63.9290
@@ -787,7 +788,7 @@ testa_yaw 1.6327
 palmo_dx 0.0000 -0.9645 0.0355
 respiro 0.4218
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0196 0.0518 0.3068
+mani_mondo_dx -0.0251 0.0250 0.3068
 tempo 7.00
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 63.9769
@@ -798,7 +799,7 @@ testa_yaw 0.5305
 palmo_dx 0.0000 -0.9885 0.0115
 respiro 0.5000
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0203 0.0503 0.2755
+mani_mondo_dx -0.0247 0.0233 0.2755
 tempo 7.10
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 63.9969
@@ -809,7 +810,7 @@ testa_yaw 0.0724
 palmo_dx 0.0000 -0.9984 0.0016
 respiro 0.5782
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0200 0.0499 0.2652
+mani_mondo_dx -0.0250 0.0229 0.2652
 tempo 7.20
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 64.0000
@@ -820,7 +821,7 @@ testa_yaw 0.0000
 palmo_dx 0.0000 -1.0000 0.0000
 respiro 0.6545
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0200 0.0500 0.2710
+mani_mondo_dx -0.0250 0.0230 0.2710
 tempo 7.30
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 64.0000
@@ -831,7 +832,7 @@ testa_yaw 0.0000
 palmo_dx 0.0000 -1.0000 0.0000
 respiro 0.7270
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0200 0.0500 0.2707
+mani_mondo_dx -0.0250 0.0230 0.2707
 tempo 7.40
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 64.0000
@@ -842,7 +843,7 @@ testa_yaw 0.0000
 palmo_dx 0.0000 -1.0000 0.0000
 respiro 0.7939
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0200 0.0500 0.2696
+mani_mondo_dx -0.0250 0.0230 0.2696
 tempo 7.50
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 64.0000
@@ -853,7 +854,7 @@ testa_yaw 0.0000
 palmo_dx 0.0000 -1.0000 0.0000
 respiro 0.8536
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0200 0.0500 0.2700
+mani_mondo_dx -0.0250 0.0230 0.2700
 tempo 7.60
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 64.0000
@@ -864,7 +865,7 @@ testa_yaw 0.0000
 palmo_dx 0.0000 -1.0000 0.0000
 respiro 0.9045
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0200 0.0500 0.2700
+mani_mondo_dx -0.0250 0.0230 0.2700
 tempo 7.70
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 64.0000
@@ -875,7 +876,7 @@ testa_yaw 0.0000
 palmo_dx 0.0000 -1.0000 0.0000
 respiro 0.9455
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0200 0.0500 0.2700
+mani_mondo_dx -0.0250 0.0230 0.2700
 tempo 7.80
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 64.0000
@@ -886,7 +887,7 @@ testa_yaw 0.0000
 palmo_dx 0.0000 -1.0000 0.0000
 respiro 0.9755
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0200 0.0500 0.2700
+mani_mondo_dx -0.0250 0.0230 0.2700
 tempo 7.90
 bacino 0.0000 0.4200 -0.1670
 bacino_pitch 64.0000
@@ -897,4 +898,4 @@ testa_yaw 0.0000
 palmo_dx 0.0000 -1.0000 0.0000
 respiro 0.9938
 gomiti_dx 0.6000 0.3000 -0.6000
-mani_mondo_dx 0.0200 0.0500 0.2700
+mani_mondo_dx -0.0250 0.0230 0.2700

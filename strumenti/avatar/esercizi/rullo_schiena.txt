@@ -18,8 +18,8 @@ piedi 0.14 0.09 0.44
 ginocchia 0.05 1 0.25
 palmo 0 -1 0
 gomiti 1 0.7 0.5
-mani_tronco_dx -0.02 -0.04 0.138
-mani_tronco_sx 0.02 -0.085 0.172
+mani_tronco_dx -0.0200 -0.0400 0.1710
+mani_tronco_sx 0.0200 -0.0850 0.2420
 tempo 0.000
 bacino 0.0000 0.2830 -0.0800
 bacino_pitch -93.0000

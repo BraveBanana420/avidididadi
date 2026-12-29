@@ -3,6 +3,7 @@
 muscoli petto
 muscoli_secondari addominali obliqui spalle tricipiti
 durata 3.0
+gomiti_max 44
 vivo 0.5
 camera_yaw 58
 camera_altezza 9

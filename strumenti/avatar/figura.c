@@ -4,23 +4,24 @@
 #define PI 3.14159265f
 #define D2R .01745329f
 // ---------- posa
-enum{BACINO,BPITCH,BYAW,BROLL,SCHIENA,TORSIONE,LATERALE,TESTA,TESTAY,MONDO,TRONCO,ARCO,GOMITO,PIEDE,PIEDEP,PIEDEY,GINOCCHIO,PUGNO,CAM,CAMC,CAMA,PALMO,ANCA,SFERA,RESPIRO,SCAPOLE,CERCHIO,MOBILE,MOBILEG,PASSAGGIO,DITA,NP};
-static const char*NM[NP]={"bacino","bacino_pitch","bacino_yaw","bacino_roll","schiena","torsione","laterale","testa","testa_yaw","mani_mondo","mani_tronco","mani_arco","gomiti","piedi","piedi_pitch","piedi_yaw","ginocchia","pugno","camera_yaw","camera_centro","camera_altezza","palmo","anca","mani_sfera","respiro","scapole","cerchio","mobile","mobile_giro","passaggio","dita"};
-static const int LAT[NP]={0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,0,0,1,0,0,0,1};
-static const int MIR[NP]={0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,1,1,0,0,0,0,1,0,1,0,0,0,0,0,0,1};
+enum{BACINO,BPITCH,BYAW,BROLL,SCHIENA,TORSIONE,LATERALE,TESTA,TESTAY,MONDO,TRONCO,ARCO,GOMITO,PIEDE,PIEDEP,PIEDEY,GINOCCHIO,PUGNO,CAM,CAMC,CAMA,PALMO,ANCA,SFERA,RESPIRO,SCAPOLE,CERCHIO,MOBILE,MOBILEG,PASSAGGIO,DITA,APRI,NP};
+static const char*NM[NP]={"bacino","bacino_pitch","bacino_yaw","bacino_roll","schiena","torsione","laterale","testa","testa_yaw","mani_mondo","mani_tronco","mani_arco","gomiti","piedi","piedi_pitch","piedi_yaw","ginocchia","pugno","camera_yaw","camera_centro","camera_altezza","palmo","anca","mani_sfera","respiro","scapole","cerchio","mobile","mobile_giro","passaggio","dita","apri"};
+static const int LAT[NP]={0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,0,0,1,0,0,0,1,1};
+static const int MIR[NP]={0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,1,1,0,0,0,0,1,0,1,0,0,0,0,0,0,1,0};
 typedef struct{float t,e;float v[NP][2][3];}Key;static Key K[160];static int NK;static float DUR;static int HM=ARCO;static float ELAST;static float MORB;static char PROP[32]="";static int PRESA=0;static char MUS1[256],MUS2[256];static float GIRO[NP][2][3];static int FK[2]={0,0};static float CAMR=0,ZOOM=1,EQUI=0,VIVO=0;static int NCIC=1;
 // attrezzi e macchine: ogni riga 'pezzo' e' una scatola, un tubo o un cavo, fermo oppure legato a una parte del corpo
 enum{L_FERMO,L_MANI,L_MANO_DX,L_MANO_SX,L_STINCHI,L_PIEDI,L_BUSTO,L_MOBILE,L_GIN_DX,L_GIN_SX,L_CAV_DX,L_PRESA,L_TRAMANI,NL};static const char*LNOME[]={"fermo","mani","mano_dx","mano_sx","stinchi","piedi","busto","mobile","ginocchio_dx","ginocchio_sx","caviglia_dx","presa","tra_mani"};
 typedef struct{int leg,tipo;float q[8];uint32_t col;}Pezzo;static Pezzo PZ[96];static int NPZ;
 static int PGAMBA[2]={0,0}; // 1: il piede sta ad angolo retto con lo stinco, anche a gamba accavallata
+static float GMAX=0; // gomiti_max: di quanti gradi al massimo il gomito va in fuori rispetto al davanti (0 = nessun limite)
 static int ASSI=0; // 1: gomiti e mani appoggiate seguono il mondo e non il bacino che ruota
-static void pezzo(char*s){char l[24],f[24],c[24]="ferro";int n=0;if(sscanf(s,"%23s %23s%n",l,f,&n)<2)return;Pezzo z;memset(&z,0,sizeof z);z.leg=-1;for(int i=0;i<NL;i++)if(!strcmp(l,LNOME[i]))z.leg=i;z.tipo=!strcmp(f,"scatola")?0:!strcmp(f,"tubo")?1:!strcmp(f,"cavo")?2:!strcmp(f,"palla")?3:!strcmp(f,"kettlebell")?4:!strcmp(f,"teso")?5:-1;
+static void pezzo(char*s){char l[24],f[24],c[24]="ferro";int n=0;if(sscanf(s,"%23s %23s%n",l,f,&n)<2)return;Pezzo z;memset(&z,0,sizeof z);z.leg=-1;for(int i=0;i<NL;i++)if(!strcmp(l,LNOME[i]))z.leg=i;z.tipo=!strcmp(f,"scatola")?0:!strcmp(f,"tubo")?1:!strcmp(f,"cavo")?2:!strcmp(f,"palla")?3:!strcmp(f,"kettlebell")?4:!strcmp(f,"teso")?5:!strcmp(f,"fascia")?6:-1;
   char*w=s+n;for(int i=0;i<8;i++){char*e;float x=strtof(w,&e);if(e==w)break;z.q[i]=x;w=e;}sscanf(w,"%23s",c);z.col=!strcmp(c,"nero")?0x33333B:!strcmp(c,"rosso")?0xDC3540:!strcmp(c,"imbottito")?0x4A4A55:!strcmp(c,"legno")?0xB08A62:!strcmp(c,"blu")?0x4F7FB8:0x9AA0A8;
   if(z.leg<0||z.tipo<0||NPZ>=96){fprintf(stderr,"pezzo non valido: %s\n",s);return;}PZ[NPZ++]=z;}
 static void load(const char*fn){FILE*f=fopen(fn,"r");if(!f){fprintf(stderr,"manca %s\n",fn);exit(1);}char ln[512];Key c;memset(&c,0,sizeof c);
   c.v[BACINO][0][1]=.97f;c.v[CAM][0][0]=35;c.v[CAMC][0][1]=.905f;c.v[CAMA][0][0]=6;for(int s=0;s<2;s++){float m=s?-1:1;c.v[GOMITO][s][0]=.5f*m;c.v[GOMITO][s][2]=-1;c.v[GINOCCHIO][s][0]=.15f*m;c.v[GINOCCHIO][s][2]=1;c.v[PIEDE][s][0]=.12f*m;c.v[PIEDE][s][1]=.09f;c.v[PIEDEY][s][0]=8*m;c.v[ARCO][s][0]=.30f*m;c.v[ARCO][s][1]=6;c.v[ARCO][s][2]=.56f;}
   while(fgets(ln,512,f)){char*p=strchr(ln,'#');if(p)*p=0;char n[64];int k;if(sscanf(ln,"%63s%n",n,&k)<1)continue;p=ln+k;
-    if(!strcmp(n,"durata")){DUR=atof(p);continue;}if(!strcmp(n,"attrezzo")){sscanf(p,"%31s",PROP);continue;}if(!strcmp(n,"pezzo")){pezzo(p);continue;}if(!strcmp(n,"tre_d"))continue;if(!strncmp(n,"piede_gamba",11)){if(strcmp(n+11,"_sx"))PGAMBA[0]=1;if(strcmp(n+11,"_dx"))PGAMBA[1]=1;continue;}if(!strcmp(n,"assi_mondo")){ASSI=atof(p);continue;}if(!strcmp(n,"camera_giro")){CAMR=atof(p);continue;}if(!strcmp(n,"giro")){char w[64];float g=360;int j=1;sscanf(p,"%63s %f",w,&g);int a=0,b=2,l=strlen(w);if(l>3&&!strcmp(w+l-3,"_dx")){b=1;w[l-3]=0;}else if(l>3&&!strcmp(w+l-3,"_sx")){a=1;w[l-3]=0;}for(int i=0;i<NP;i++)if(!strcmp(w,NM[i])){if(!LAT[i]){j=0;b=1;}for(int q=a;q<b;q++)GIRO[i][q][j]=g;}continue;}if(!strcmp(n,"muscoli")||!strcmp(n,"muscoli_secondari")){strncpy(n[7]?MUS2:MUS1,p,250);continue;}if(!strcmp(n,"presa")){char w[32]="";sscanf(p,"%31s",w);PRESA=!strcmp(w,"lati");continue;}if(!strcmp(n,"zoom")){ZOOM=atof(p);continue;}if(!strcmp(n,"equilibrio")){EQUI=atof(p);continue;}if(!strcmp(n,"vivo")){VIVO=atof(p);continue;}if(!strcmp(n,"elastico")){ELAST=atof(p);continue;}if(!strcmp(n,"morbido")){MORB=atof(p);continue;}
+    if(!strcmp(n,"durata")){DUR=atof(p);continue;}if(!strcmp(n,"attrezzo")){sscanf(p,"%31s",PROP);continue;}if(!strcmp(n,"pezzo")){pezzo(p);continue;}if(!strcmp(n,"tre_d"))continue;if(!strncmp(n,"piede_gamba",11)){if(strcmp(n+11,"_sx"))PGAMBA[0]=1;if(strcmp(n+11,"_dx"))PGAMBA[1]=1;continue;}if(!strcmp(n,"gomiti_max")){GMAX=atof(p);continue;}if(!strcmp(n,"assi_mondo")){ASSI=atof(p);continue;}if(!strcmp(n,"camera_giro")){CAMR=atof(p);continue;}if(!strcmp(n,"giro")){char w[64];float g=360;int j=1;sscanf(p,"%63s %f",w,&g);int a=0,b=2,l=strlen(w);if(l>3&&!strcmp(w+l-3,"_dx")){b=1;w[l-3]=0;}else if(l>3&&!strcmp(w+l-3,"_sx")){a=1;w[l-3]=0;}for(int i=0;i<NP;i++)if(!strcmp(w,NM[i])){if(!LAT[i]){j=0;b=1;}for(int q=a;q<b;q++)GIRO[i][q][j]=g;}continue;}if(!strcmp(n,"muscoli")||!strcmp(n,"muscoli_secondari")){strncpy(n[7]?MUS2:MUS1,p,250);continue;}if(!strcmp(n,"presa")){char w[32]="";sscanf(p,"%31s",w);PRESA=!strcmp(w,"lati");continue;}if(!strcmp(n,"zoom")){ZOOM=atof(p);continue;}if(!strcmp(n,"equilibrio")){EQUI=atof(p);continue;}if(!strcmp(n,"vivo")){VIVO=atof(p);continue;}if(!strcmp(n,"elastico")){ELAST=atof(p);continue;}if(!strcmp(n,"morbido")){MORB=atof(p);continue;}
     if(!strcmp(n,"tempo")){if(NK)K[NK-1]=c;c.t=atof(p);c.e=0;char w[32];if(sscanf(p,"%*f %31s",w)==1&&!strcmp(w,"scatto"))c.e=1;NK++;continue;}
     int sd=-1,L=strlen(n);if(L>3&&!strcmp(n+L-3,"_dx")){sd=0;n[L-3]=0;}else if(L>3&&!strcmp(n+L-3,"_sx")){sd=1;n[L-3]=0;}
     int id=-1;for(int i=0;i<NP;i++)if(!strcmp(n,NM[i]))id=i;if(id<0){fprintf(stderr,"parametro sconosciuto: %s\n",n);exit(1);}
@@ -184,7 +185,9 @@ static void corpo(Key*k){
         d=add(mul(asse,cosf(am)),mul(add(mul(sotto,cosf(f)),mul(by,-sinf(f))),sinf(am))); // 0 = sotto l'anca, 90 = dietro, 180 = in alto di lato, 270 = davanti
         float e=(22+4.5f*cosf(f)+13*sinf(f)-8*cosf(2*f))*D2R; // la tibia resta rivolta indietro e un po' in alto: il piede non scende mai sotto il ginocchio
         V w=sub(mul(by,-cosf(e)),mul(gi,sinf(e)));b=nrm(sub(w,mul(d,dot(w,d))));G=acosf(cl(dot(w,d),-.80f,1));}
-      st=add(mul(d,cosf(G)),mul(b,sinf(G)));Kn[i]=add(H[i],mul(d,GA));An_[i]=add(Kn[i],mul(st,GA));gp[i]=mul(b,-1);
+      st=add(mul(d,cosf(G)),mul(b,sinf(G)));
+      {float a=-k->v[APRI][i][0]*D2R*s;if(a!=0){V u=nrm(add(d,st));float c=cosf(a),e=sinf(a);b=add(add(mul(b,c),mul(cross(u,b),e)),mul(u,dot(u,b)*(1-c)));d=add(add(mul(d,c),mul(cross(u,d),e)),mul(u,dot(u,d)*(1-c)));st=add(mul(d,cosf(G)),mul(b,sinf(G)));}} // apri: il ginocchio ruota in fuori e la caviglia resta dov'e'
+      Kn[i]=add(H[i],mul(d,GA));An_[i]=add(Kn[i],mul(st,GA));gp[i]=mul(b,-1);
       V fr=add(mul(b,-cosf(G)),mul(d,sinf(G)));float q=k->v[PIEDEP][i][0]*D2R;pd[i]=add(mul(fr,cosf(q)),mul(st,sinf(q)));pq[i]=add(mul(st,-cosf(q)),mul(fr,sinf(q)));continue;}
     {float fp=k->v[PIEDEP][i][0]*D2R,fy=k->v[PIEDEY][i][0]*D2R;pd[i]=rotY(rotX(v(0,0,1),fp),fy);pq[i]=rotY(rotX(v(0,1,0),fp),fy);}
     { // una gamba quasi distesa si distende davvero: sotto i 40 gradi di flessione il ginocchio si raddrizza, accorciando appena le ossa (3% al massimo)
@@ -207,7 +210,10 @@ static void corpo(Key*k){
   SPINTA=0;for(int i=0;i<2&&kb;i++)SPINTA=fmaxf(SPINTA,len(sub(h[i],h0[i])));QUOTA=hm.y+kd.y*KBD;
   // braccia
   V S[2],E[2],pol[2];for(int i=0;i<2;i++){float s=i?-1:1;V S0=add(C0,sub(mul(cs,SPA*s),mul(cu,SPB)));V d=sub(h[i],S0);float l=len(d);d=mul(d,1/l);float ext=ss(.38f,.56f,l); // la spalla accompagna il braccio
-    float up=dot(d,cu),fr=dot(d,cf);S[i]=add(S0,add(mul(cu,.045f*fmaxf(0,up+.15f)),mul(cf,.032f*fr*ext)));S[i]=add(S[i],add(mul(cu,k->v[SCAPOLE][0][0]+.010f*ARIA),mul(cf,k->v[SCAPOLE][0][1])));if(HM==ARCO||HM==SFERA)h[i]=add(h[i],sub(S[i],S0));V po=add(mul(bx,k->v[GOMITO][i][0]),add(v(0,k->v[GOMITO][i][1],0),mul(by,k->v[GOMITO][i][2])));if(HM==SFERA){float q=cosf(k->v[SFERA][i][1]*D2R*.5f);po=add(sf[i],mul(by,-.9f*q*q));}for(int it=0;it<10;it++){E[i]=ik(S[i],&h[i],BR1,BR2,po);int ok=1;for(int c=6;c<NCAP;c++)for(int q=0;q<3;q++){V nn;float g=dcap(q==0?E[i]:mix(E[i],h[i],q*.33f),&CAPS[c],&nn)-.046f;if(g<0){po=add(nrm(po),mul(add(nn,mul(cs,.5f*s)),fminf(.5f,-g*9)));ok=0;}}if(ok)break;}
+    float up=dot(d,cu),fr=dot(d,cf);S[i]=add(S0,add(mul(cu,.045f*fmaxf(0,up+.15f)),mul(cf,.032f*fr*ext)));S[i]=add(S[i],add(mul(cu,k->v[SCAPOLE][0][0]+.010f*ARIA),mul(cf,k->v[SCAPOLE][0][1])));if(HM==ARCO||HM==SFERA)h[i]=add(h[i],sub(S[i],S0));V po=add(mul(bx,k->v[GOMITO][i][0]),add(v(0,k->v[GOMITO][i][1],0),mul(by,k->v[GOMITO][i][2])));if(HM==SFERA){float q=cosf(k->v[SFERA][i][1]*D2R*.5f);po=add(sf[i],mul(by,-.9f*q*q));}
+    if(GMAX>0){V u=nrm(sub(h[i],S[i])),L=mul(cs,s),lp=sub(L,mul(u,dot(L,u))),pp=nrm(sub(po,mul(u,dot(po,u))));float ll=len(lp),sm=sinf(GMAX*D2R);if(ll>1e-3f&&dot(pp,L)>sm){ // troppo in fuori: il gomito gira attorno alla linea spalla-mano, verso il basso
+        V lh=mul(lp,1/ll),w=cross(u,lh);float a=sm/ll,f=dot(pp,w),g=dot(add(mul(cu,-1),mul(cf,-.3f)),w);if((fabsf(f)>.3f?f:g)<0)w=mul(w,-1);po=add(mul(lh,a),mul(w,sqrtf(1-a*a)));}}
+    for(int it=0;it<10;it++){E[i]=ik(S[i],&h[i],BR1,BR2,po);int ok=1;for(int c=6;c<NCAP;c++)for(int q=0;q<3;q++){V nn;float g=dcap(q==0?E[i]:mix(E[i],h[i],q*.33f),&CAPS[c],&nn)-.046f;if(g<0){po=add(nrm(po),mul(add(nn,mul(cs,.5f*s)),fminf(.5f,-g*9)));ok=0;}}if(ok)break;}
     V dd=nrm(sub(h[i],S[i]));pol[i]=nrm(sub(po,mul(dd,dot(po,dd))));V n;for(int c=6;c<NCAP;c++){V m=mix(E[i],h[i],.5f);float g=dcap(m,&CAPS[c],&n)-.036f;if(g<0)segna(2,-g,CAPS[c].n);g=dcap(E[i],&CAPS[c],&n)-.040f;if(g<0)segna(2,-g,CAPS[c].n);}}
   V pl[2]={{0}};if(kb&&PRESA)for(int it=0;it<5;it++){V u=nrm(sub(cs,mul(kd,dot(cs,kd)))),g_[2],m=v(0,0,0);for(int i=0;i<2;i++){float s=i?-1:1;V fd=nrm(sub(h[i],E[i]));pl[i]=nrm(sub(mul(u,-s),mul(fd,dot(mul(u,-s),fd))));g_[i]=add(h[i],add(mul(fd,.086f),mul(pl[i],.032f)));m=add(m,mul(g_[i],.5f));}
     for(int i=0;i<2;i++){float s=i?-1:1;h[i]=add(h[i],sub(add(m,mul(u,.060f*s)),g_[i]));V dd=nrm(sub(h[i],S[i]));V po=pol[i];E[i]=ik(S[i],&h[i],BR1,BR2,po);pol[i]=nrm(sub(po,mul(dd,dot(po,dd))));}}
@@ -244,6 +250,19 @@ static void corpo(Key*k){
       if(z->tipo==0){tr(q[0],q[1],q[2]);pit(q[6]*D2R);box(v(0,0,0),v(q[3],q[4],q[5]),c);} // centro, mezze misure, inclinazione
       else if(z->tipo==1)limb(v(q[0],q[1],q[2]),v(q[3],q[4],q[5]),q[6],q[6],q[6]>.05f?48:16,c); // da, a, raggio
       else if(z->tipo==3){V o=xp(v(q[0],q[1],q[2]));X=F[0];sfera(o,q[3],c);} // centro, raggio
+      else if(z->tipo==6){ // elastico ad anello attorno alle due gambe: quota dal ginocchio (+ verso l'anca, - verso la caviglia), margine dalla pelle, altezza
+        // si appoggia sulla forma vera della gamba: in ogni direzione sta appena fuori dal punto che sporge di piu'
+        V d[2],o[2],e2[2],n2[2];for(int g=0;g<2;g++){d[g]=nrm(q[0]>=0?sub(H[g],Kn[g]):sub(Kn[g],An_[g]));o[g]=add(Kn[g],mul(d[g],q[0]));}X=F[0];OBJ++;
+        V e=nrm(sub(o[1],o[0]));V a[64],b[64],r[64];int N=0;
+        for(int g=0;g<2;g++){e2[g]=nrm(sub(e,mul(d[g],dot(e,d[g]))));n2[g]=cross(e2[g],d[g]);
+          int i0=0,i1=0;for(int k_=0;k_<NPT;k_++)if(PT[k_][0]==30+g){i0=PT[k_][1];i1=k_+1<NPT?PT[k_+1][1]:NT;}
+          for(int j=0;j<=20;j++,N++){float f=(j/20.f-.5f)*PI,ma=.03f,mb=.03f;V u=add(mul(e2[g],(g?1:-1)*cosf(f)),mul(n2[g],(g?-1:1)*sinf(f)));r[N]=u;
+            for(int t=i0;t<i1;t++)for(int c_=0;c_<3;c_++){V w=sub(T[t].p[c_],o[g]);float l=dot(w,d[g]);if(fabsf(l)>q[2]*.5f+.012f||len(sub(w,mul(d[g],l)))>.12f)continue; /* lo stinco piegato non conta */float s_=dot(w,u);if(l>-.012f)ma=fmaxf(ma,s_);if(l<.012f)mb=fmaxf(mb,s_);}
+            a[N]=add(add(o[g],mul(u,ma+q[1])),mul(d[g],q[2]*.5f));b[N]=sub(add(o[g],mul(u,mb+q[1])),mul(d[g],q[2]*.5f));}}
+        for(int j=0;j<N;j++){int l=(j+1)%N;V m=mul(r[j],-1),ml=mul(r[l],-1);tri(a[j],b[j],a[l],c);norm3(r[j],r[j],r[l]);tri(a[l],b[j],b[l],c);norm3(r[l],r[j],r[l]);
+          #define DE(x,k) sub(x,mul(r[k],.004f))
+          tri(DE(a[j],j),DE(a[l],l),DE(b[j],j),c);norm3(m,ml,m);tri(DE(a[l],l),DE(b[l],l),DE(b[j],j),c);norm3(ml,ml,m);
+          tri(a[j],a[l],DE(a[j],j),c);tri(b[j],DE(b[j],j),b[l],c);}}
       else if(z->tipo==5){V o=xp(v(q[0],q[1],q[2]));X=F[0];limb(o,PR[z->leg==L_MANO_DX].o,q[3],q[3],8,c);} // teso da una mano all'altra, raggio
       else if(z->tipo==4){V d=X.z,o=X.o,l=X.x,su=add(v(0,-1,0),mul(X.y,1.3f*fmaxf(0,d.y+.25f)));if(z->leg==L_MOBILE)su=v(0,-1,0);if(z->leg==L_PRESA)su=X.y;X=F[0];kettlebell(sub(o,mul(nrm(su),.02f)),su,l);} // pende dalla mano; con l'avambraccio in su si appoggia dietro
       else{V a=xp(v(q[0],q[1],q[2]));X=F[0];limb(a,v(q[3],q[4],q[5]),q[6],q[6],8,c);} // dal corpo a un punto fermo

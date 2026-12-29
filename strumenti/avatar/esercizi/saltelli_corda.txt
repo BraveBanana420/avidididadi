@@ -1,0 +1,486 @@
+# saltelli della corda: gambe tese, si rimbalza sulle punte e i polsi fanno girare una corda che non c'e'
+muscoli polpacci
+muscoli_secondari quadricipiti spalle
+durata 1.04
+tre_d si
+elastico 0
+morbido 0.012
+camera_yaw 48
+camera_altezza 5
+camera_centro 0 0.98 0
+zoom 0.92
+piedi_yaw 5
+ginocchia 0.10 0 1
+gomiti 0.15 -1 -0.5
+palmo -0.4 -0.6 0
+pugno 0.9
+# contatto voluto: piede_dx pavimento
+# contatto voluto: piede_sx pavimento
+tempo 0.000
+bacino 0 1.0622 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1865 0.0390
+piedi_pitch 50.00
+mani_tronco 0.3300 -0.2700 0.1750
+respiro 0.5
+tempo 0.020
+bacino 0 1.0339 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1725 -0.0030
+piedi_pitch 36.68
+mani_tronco 0.3329 -0.2709 0.1822
+respiro 0.5
+tempo 0.040
+bacino 0 1.0120 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1552 -0.0327
+piedi_pitch 26.32
+mani_tronco 0.3356 -0.2734 0.1889
+respiro 0.5
+tempo 0.060
+bacino 0 0.9963 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1396 -0.0517
+piedi_pitch 18.92
+mani_tronco 0.3380 -0.2775 0.1949
+respiro 0.5
+tempo 0.080
+bacino 0 0.9868 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1291 -0.0622
+piedi_pitch 14.48
+mani_tronco 0.3399 -0.2830 0.1997
+respiro 0.5
+tempo 0.100
+bacino 0 0.9837 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1255 -0.0654
+piedi_pitch 13.00
+mani_tronco 0.3412 -0.2894 0.2031
+respiro 0.5
+tempo 0.120
+bacino 0 0.9868 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1291 -0.0622
+piedi_pitch 14.48
+mani_tronco 0.3419 -0.2964 0.2048
+respiro 0.5
+tempo 0.140
+bacino 0 0.9963 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1396 -0.0517
+piedi_pitch 18.92
+mani_tronco 0.3419 -0.3036 0.2048
+respiro 0.5
+tempo 0.160
+bacino 0 1.0120 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1552 -0.0327
+piedi_pitch 26.32
+mani_tronco 0.3412 -0.3106 0.2031
+respiro 0.5
+tempo 0.180
+bacino 0 1.0339 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1725 -0.0030
+piedi_pitch 36.68
+mani_tronco 0.3399 -0.3170 0.1997
+respiro 0.5
+tempo 0.200
+bacino 0 1.0622 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1865 0.0390
+piedi_pitch 50.00
+mani_tronco 0.3380 -0.3225 0.1949
+respiro 0.5
+tempo 0.220
+bacino 0 1.0916 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2160 0.0390
+piedi_pitch 51.95
+mani_tronco 0.3356 -0.3266 0.1889
+respiro 0.5
+tempo 0.240
+bacino 0 1.1171 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2415 0.0390
+piedi_pitch 53.83
+mani_tronco 0.3329 -0.3291 0.1822
+respiro 0.5
+tempo 0.260
+bacino 0 1.1387 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2631 0.0390
+piedi_pitch 55.56
+mani_tronco 0.3300 -0.3300 0.1750
+respiro 0.5
+tempo 0.280
+bacino 0 1.1564 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2807 0.0390
+piedi_pitch 57.07
+mani_tronco 0.3271 -0.3291 0.1678
+respiro 0.5
+tempo 0.300
+bacino 0 1.1701 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2945 0.0390
+piedi_pitch 58.31
+mani_tronco 0.3244 -0.3266 0.1611
+respiro 0.5
+tempo 0.320
+bacino 0 1.1799 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.3043 0.0390
+piedi_pitch 59.24
+mani_tronco 0.3220 -0.3225 0.1551
+respiro 0.5
+tempo 0.340
+bacino 0 1.1858 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.3102 0.0390
+piedi_pitch 59.81
+mani_tronco 0.3201 -0.3170 0.1503
+respiro 0.5
+tempo 0.360
+bacino 0 1.1877 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.3121 0.0390
+piedi_pitch 60.00
+mani_tronco 0.3188 -0.3106 0.1469
+respiro 0.5
+tempo 0.380
+bacino 0 1.1858 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.3102 0.0390
+piedi_pitch 59.81
+mani_tronco 0.3181 -0.3036 0.1452
+respiro 0.5
+tempo 0.400
+bacino 0 1.1799 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.3043 0.0390
+piedi_pitch 59.24
+mani_tronco 0.3181 -0.2964 0.1452
+respiro 0.5
+tempo 0.420
+bacino 0 1.1701 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2945 0.0390
+piedi_pitch 58.31
+mani_tronco 0.3188 -0.2894 0.1469
+respiro 0.5
+tempo 0.440
+bacino 0 1.1564 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2807 0.0390
+piedi_pitch 57.07
+mani_tronco 0.3201 -0.2830 0.1503
+respiro 0.5
+tempo 0.460
+bacino 0 1.1387 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2631 0.0390
+piedi_pitch 55.56
+mani_tronco 0.3220 -0.2775 0.1551
+respiro 0.5
+tempo 0.480
+bacino 0 1.1171 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2415 0.0390
+piedi_pitch 53.83
+mani_tronco 0.3244 -0.2734 0.1611
+respiro 0.5
+tempo 0.500
+bacino 0 1.0916 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2160 0.0390
+piedi_pitch 51.95
+mani_tronco 0.3271 -0.2709 0.1678
+respiro 0.5
+tempo 0.520
+bacino 0 1.0622 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1865 0.0390
+piedi_pitch 50.00
+mani_tronco 0.3300 -0.2700 0.1750
+respiro 0.5
+tempo 0.540
+bacino 0 1.0339 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1725 -0.0030
+piedi_pitch 36.68
+mani_tronco 0.3329 -0.2709 0.1822
+respiro 0.5
+tempo 0.560
+bacino 0 1.0120 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1552 -0.0327
+piedi_pitch 26.32
+mani_tronco 0.3356 -0.2734 0.1889
+respiro 0.5
+tempo 0.580
+bacino 0 0.9963 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1396 -0.0517
+piedi_pitch 18.92
+mani_tronco 0.3380 -0.2775 0.1949
+respiro 0.5
+tempo 0.600
+bacino 0 0.9868 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1291 -0.0622
+piedi_pitch 14.48
+mani_tronco 0.3399 -0.2830 0.1997
+respiro 0.5
+tempo 0.620
+bacino 0 0.9837 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1255 -0.0654
+piedi_pitch 13.00
+mani_tronco 0.3412 -0.2894 0.2031
+respiro 0.5
+tempo 0.640
+bacino 0 0.9868 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1291 -0.0622
+piedi_pitch 14.48
+mani_tronco 0.3419 -0.2964 0.2048
+respiro 0.5
+tempo 0.660
+bacino 0 0.9963 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1396 -0.0517
+piedi_pitch 18.92
+mani_tronco 0.3419 -0.3036 0.2048
+respiro 0.5
+tempo 0.680
+bacino 0 1.0120 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1552 -0.0327
+piedi_pitch 26.32
+mani_tronco 0.3412 -0.3106 0.2031
+respiro 0.5
+tempo 0.700
+bacino 0 1.0339 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1725 -0.0030
+piedi_pitch 36.68
+mani_tronco 0.3399 -0.3170 0.1997
+respiro 0.5
+tempo 0.720
+bacino 0 1.0622 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.1865 0.0390
+piedi_pitch 50.00
+mani_tronco 0.3380 -0.3225 0.1949
+respiro 0.5
+tempo 0.740
+bacino 0 1.0916 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2160 0.0390
+piedi_pitch 51.95
+mani_tronco 0.3356 -0.3266 0.1889
+respiro 0.5
+tempo 0.760
+bacino 0 1.1171 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2415 0.0390
+piedi_pitch 53.83
+mani_tronco 0.3329 -0.3291 0.1822
+respiro 0.5
+tempo 0.780
+bacino 0 1.1387 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2631 0.0390
+piedi_pitch 55.56
+mani_tronco 0.3300 -0.3300 0.1750
+respiro 0.5
+tempo 0.800
+bacino 0 1.1564 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2807 0.0390
+piedi_pitch 57.07
+mani_tronco 0.3271 -0.3291 0.1678
+respiro 0.5
+tempo 0.820
+bacino 0 1.1701 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2945 0.0390
+piedi_pitch 58.31
+mani_tronco 0.3244 -0.3266 0.1611
+respiro 0.5
+tempo 0.840
+bacino 0 1.1799 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.3043 0.0390
+piedi_pitch 59.24
+mani_tronco 0.3220 -0.3225 0.1551
+respiro 0.5
+tempo 0.860
+bacino 0 1.1858 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.3102 0.0390
+piedi_pitch 59.81
+mani_tronco 0.3201 -0.3170 0.1503
+respiro 0.5
+tempo 0.880
+bacino 0 1.1877 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.3121 0.0390
+piedi_pitch 60.00
+mani_tronco 0.3188 -0.3106 0.1469
+respiro 0.5
+tempo 0.900
+bacino 0 1.1858 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.3102 0.0390
+piedi_pitch 59.81
+mani_tronco 0.3181 -0.3036 0.1452
+respiro 0.5
+tempo 0.920
+bacino 0 1.1799 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.3043 0.0390
+piedi_pitch 59.24
+mani_tronco 0.3181 -0.2964 0.1452
+respiro 0.5
+tempo 0.940
+bacino 0 1.1701 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2945 0.0390
+piedi_pitch 58.31
+mani_tronco 0.3188 -0.2894 0.1469
+respiro 0.5
+tempo 0.960
+bacino 0 1.1564 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2807 0.0390
+piedi_pitch 57.07
+mani_tronco 0.3201 -0.2830 0.1503
+respiro 0.5
+tempo 0.980
+bacino 0 1.1387 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2631 0.0390
+piedi_pitch 55.56
+mani_tronco 0.3220 -0.2775 0.1551
+respiro 0.5
+tempo 1.000
+bacino 0 1.1171 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2415 0.0390
+piedi_pitch 53.83
+mani_tronco 0.3244 -0.2734 0.1611
+respiro 0.5
+tempo 1.020
+bacino 0 1.0916 0
+bacino_pitch 3
+schiena 1
+testa -3
+piedi 0.075 0.2160 0.0390
+piedi_pitch 51.95
+mani_tronco 0.3271 -0.2709 0.1678
+respiro 0.5

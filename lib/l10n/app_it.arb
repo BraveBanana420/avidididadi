@@ -1204,6 +1204,8 @@
   "@pesoPalla": {
     "description": "esercizi.dart"
   },
+  "miniBand": "Mini band (elastico ad anello)",
+  "@miniBand": {},
   "elastici": "Elastici",
   "@elastici": {
     "description": "esercizi.dart"

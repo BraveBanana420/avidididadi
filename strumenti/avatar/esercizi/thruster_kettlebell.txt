@@ -3,6 +3,7 @@
 muscoli spalle
 muscoli_secondari quadricipiti tricipiti
 durata 3.4
+gomiti_max 44
 tre_d si
 pugno 1
 camera_yaw 34

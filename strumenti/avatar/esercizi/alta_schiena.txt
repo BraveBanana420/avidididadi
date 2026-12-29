@@ -2,6 +2,7 @@
 # stessi muscoli della scheda (Upper_Back_Stretch)
 muscoli dorsali
 durata 5.2
+gomiti_max 44
 equilibrio 1
 vivo 0.6
 camera_yaw 112

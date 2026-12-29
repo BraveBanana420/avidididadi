@@ -18,31 +18,31 @@ tempo 0
 torsione 0
 schiena 1
 testa 0
-mani_tronco_dx -0.20 -0.06 0.38
-mani_tronco_sx -0.09 -0.10 0.33
+mani_tronco_dx -0.2000 -0.0600 0.4400
+mani_tronco_sx -0.0900 -0.1000 0.3720
 respiro 1
 tempo 0.9
 torsione 1
-mani_tronco_dx -0.27 -0.05 0.31
-mani_tronco_sx -0.10 -0.10 0.27
+mani_tronco_dx -0.2700 -0.0500 0.3700
+mani_tronco_sx -0.1000 -0.1000 0.3120
 respiro 0.5
 tempo 1.7
 torsione 2
-mani_tronco_dx -0.325 -0.04 0.235
-mani_tronco_sx -0.10 -0.10 0.225
+mani_tronco_dx -0.3250 -0.0400 0.2950
+mani_tronco_sx -0.1000 -0.1000 0.2670
 respiro 0
 testa_yaw 8
 tempo 2.7
-mani_tronco_dx -0.32 -0.04 0.24
-mani_tronco_sx -0.10 -0.10 0.23
+mani_tronco_dx -0.3200 -0.0400 0.3000
+mani_tronco_sx -0.1000 -0.1000 0.2720
 respiro 0.9
 tempo 3.6
-mani_tronco_dx -0.327 -0.04 0.233
-mani_tronco_sx -0.10 -0.10 0.223
+mani_tronco_dx -0.3270 -0.0400 0.2930
+mani_tronco_sx -0.1000 -0.1000 0.2650
 respiro 0
 tempo 4.5
 torsione 1
-mani_tronco_dx -0.27 -0.05 0.31
-mani_tronco_sx -0.10 -0.10 0.27
+mani_tronco_dx -0.2700 -0.0500 0.3700
+mani_tronco_sx -0.1000 -0.1000 0.3120
 respiro 0.6
 testa_yaw 0

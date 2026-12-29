@@ -768,6 +768,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get pesoPalla => 'Το βάρος της μπάλας.';
 
   @override
+  String get miniBand => 'Mini band (λάστιχο-θηλιά)';
+
+  @override
   String get elastici => 'Λάστιχα αντίστασης';
 
   @override

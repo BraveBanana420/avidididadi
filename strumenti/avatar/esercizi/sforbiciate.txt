@@ -3,6 +3,8 @@
 muscoli glutei
 muscoli_secondari femorali
 durata 2.8
+# contatto voluto: gomito_dx fuori
+# contatto voluto: gomito_sx fuori
 camera_yaw 32
 camera_altezza 24
 zoom 1.12

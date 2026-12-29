@@ -123,6 +123,8 @@ def controlla(nome):
     # avambracci e stinchi contro il resto, corpo dentro panche e muri
     for i, chi in ((10, 'avambraccio_dx'), (11, 'avambraccio_sx'), (30, 'stinco_dx'), (31, 'stinco_sx')):
         T = P[:, tri[i][len(tri[i])*11//20:]].reshape(n, -1, 3)[:, ::3]   # la maglia va dalla spalla (o dall'anca) in giu'
+        tutta = np.sort(P[:, tri[i]].reshape(n, -1, 3)[:, :, 1], 1)[:, 5]; f = int(tutta.argmin())   # braccio o gamba interi
+        if tutta[f] < -.012: nota(chi.replace('avambraccio', 'braccio').replace('stinco', 'gamba'), 'pavimento', f'entra di {-tutta[f]*100:.1f} cm: pavimento', f)
         for j, g in corpo.items():
             if j == i: continue
             k = [np.sort(vicini(T[f, ::2], P[f, tri[j]]))[2] for f in range(0, n, 2)]

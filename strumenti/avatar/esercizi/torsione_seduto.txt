@@ -4,6 +4,7 @@
 muscoli dorsali
 muscoli_secondari lombari collo trapezi
 durata 6.4
+gomiti_max 44
 tre_d si
 camera_yaw 30
 camera_altezza 9
@@ -29,9 +30,9 @@ schiena 1.00
 testa 6
 testa_yaw 0.00
 respiro 1.00
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.8480 0.0773 0.6530
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.8480 0.0773 0.6530
 tempo 0.20
 bacino 0 0.575 0.02
@@ -42,9 +43,9 @@ schiena 1.04
 testa 6
 testa_yaw 0.13
 respiro 0.98
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.8580 0.0773 0.6399
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.8379 0.0764 0.6661
 tempo 0.40
 bacino 0 0.575 0.02
@@ -55,9 +56,9 @@ schiena 1.24
 testa 6
 testa_yaw 0.85
 respiro 0.88
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.9075 0.0778 0.5675
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.7805 0.0714 0.7330
 tempo 0.60
 bacino 0 0.575 0.02
@@ -68,9 +69,9 @@ schiena 1.63
 testa 6
 testa_yaw 2.22
 respiro 0.68
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.9845 0.0808 0.4193
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.6568 0.0612 0.8464
 tempo 0.80
 bacino 0 0.575 0.02
@@ -81,9 +82,9 @@ schiena 2.12
 testa 6
 testa_yaw 3.94
 respiro 0.44
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 1.0466 0.0881 0.2200
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.4795 0.0478 0.9588
 tempo 1.00
 bacino 0 0.575 0.02
@@ -94,9 +95,9 @@ schiena 2.58
 testa 6
 testa_yaw 5.53
 respiro 0.21
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 1.0682 0.0985 0.0271
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.2979 0.0357 1.0303
 tempo 1.20
 bacino 0 0.575 0.02
@@ -107,9 +108,9 @@ schiena 2.88
 testa 6
 testa_yaw 6.59
 respiro 0.06
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 1.0628 0.1072 -0.1023
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.1708 0.0283 1.0591
 tempo 1.40
 bacino 0 0.575 0.02
@@ -120,9 +121,9 @@ schiena 2.99
 testa 6
 testa_yaw 6.98
 respiro 0.00
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 1.0570 0.1106 -0.1489
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.1239 0.0258 1.0656
 tempo 1.60
 bacino 0 0.575 0.02
@@ -133,9 +134,9 @@ schiena 3.00
 testa 6
 testa_yaw 7.00
 respiro 0.00
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 1.0531 0.1123 -0.1727
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.0998 0.0256 1.0682
 tempo 1.80
 bacino 0 0.575 0.02
@@ -146,9 +147,9 @@ schiena 3.00
 testa 6
 testa_yaw 7.00
 respiro 0.00
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 1.0522 0.1127 -0.1780
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.0945 0.0255 1.0686
 tempo 2.00
 bacino 0 0.575 0.02
@@ -159,9 +160,9 @@ schiena 2.99
 testa 6
 testa_yaw 6.97
 respiro 0.00
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 1.0553 0.1114 -0.1598
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.1130 0.0258 1.0668
 tempo 2.20
 bacino 0 0.575 0.02
@@ -172,9 +173,9 @@ schiena 2.83
 testa 6
 testa_yaw 6.41
 respiro 0.08
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 1.0649 0.1056 -0.0799
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.1931 0.0296 1.0552
 tempo 2.40
 bacino 0 0.575 0.02
@@ -185,9 +186,9 @@ schiena 2.42
 testa 6
 testa_yaw 4.96
 respiro 0.29
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 1.0646 0.0944 0.0963
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.3642 0.0399 1.0086
 tempo 2.60
 bacino 0 0.575 0.02
@@ -198,9 +199,9 @@ schiena 1.86
 testa 6
 testa_yaw 3.00
 respiro 0.57
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 1.0175 0.0836 0.3307
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.5794 0.0551 0.9016
 tempo 2.80
 bacino 0 0.575 0.02
@@ -211,9 +212,9 @@ schiena 1.35
 testa 6
 testa_yaw 1.21
 respiro 0.83
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.9300 0.0784 0.5296
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.7497 0.0687 0.7648
 tempo 3.00
 bacino 0 0.575 0.02
@@ -224,9 +225,9 @@ schiena 1.06
 testa 6
 testa_yaw 0.20
 respiro 0.97
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.8627 0.0773 0.6335
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.8329 0.0759 0.6723
 tempo 3.20
 bacino 0 0.575 0.02
@@ -237,9 +238,9 @@ schiena 1.00
 testa 6
 testa_yaw 0.00
 respiro 1.00
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.8480 0.0773 0.6530
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.8480 0.0773 0.6530
 tempo 3.40
 bacino 0 0.575 0.02
@@ -250,9 +251,9 @@ schiena 1.04
 testa 6
 testa_yaw -0.13
 respiro 0.98
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.8379 0.0764 0.6661
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.8580 0.0773 0.6399
 tempo 3.60
 bacino 0 0.575 0.02
@@ -263,9 +264,9 @@ schiena 1.24
 testa 6
 testa_yaw -0.85
 respiro 0.88
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.7805 0.0714 0.7330
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.9075 0.0778 0.5675
 tempo 3.80
 bacino 0 0.575 0.02
@@ -276,9 +277,9 @@ schiena 1.63
 testa 6
 testa_yaw -2.22
 respiro 0.68
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.6568 0.0612 0.8464
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.9845 0.0808 0.4193
 tempo 4.00
 bacino 0 0.575 0.02
@@ -289,9 +290,9 @@ schiena 2.12
 testa 6
 testa_yaw -3.94
 respiro 0.44
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.4795 0.0478 0.9588
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -1.0466 0.0881 0.2200
 tempo 4.20
 bacino 0 0.575 0.02
@@ -302,9 +303,9 @@ schiena 2.58
 testa 6
 testa_yaw -5.53
 respiro 0.21
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.2979 0.0357 1.0303
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -1.0682 0.0985 0.0271
 tempo 4.40
 bacino 0 0.575 0.02
@@ -315,9 +316,9 @@ schiena 2.88
 testa 6
 testa_yaw -6.59
 respiro 0.06
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.1708 0.0283 1.0591
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -1.0628 0.1072 -0.1023
 tempo 4.60
 bacino 0 0.575 0.02
@@ -328,9 +329,9 @@ schiena 2.99
 testa 6
 testa_yaw -6.98
 respiro 0.00
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.1239 0.0258 1.0656
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -1.0570 0.1106 -0.1489
 tempo 4.80
 bacino 0 0.575 0.02
@@ -341,9 +342,9 @@ schiena 3.00
 testa 6
 testa_yaw -7.00
 respiro 0.00
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.0998 0.0256 1.0682
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -1.0531 0.1123 -0.1727
 tempo 5.00
 bacino 0 0.575 0.02
@@ -354,9 +355,9 @@ schiena 3.00
 testa 6
 testa_yaw -7.00
 respiro 0.00
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.0945 0.0255 1.0686
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -1.0522 0.1127 -0.1780
 tempo 5.20
 bacino 0 0.575 0.02
@@ -367,9 +368,9 @@ schiena 2.99
 testa 6
 testa_yaw -6.97
 respiro 0.00
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.1130 0.0258 1.0668
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -1.0553 0.1114 -0.1598
 tempo 5.40
 bacino 0 0.575 0.02
@@ -380,9 +381,9 @@ schiena 2.83
 testa 6
 testa_yaw -6.41
 respiro 0.08
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.1931 0.0296 1.0552
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -1.0649 0.1056 -0.0799
 tempo 5.60
 bacino 0 0.575 0.02
@@ -393,9 +394,9 @@ schiena 2.42
 testa 6
 testa_yaw -4.96
 respiro 0.29
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.3642 0.0399 1.0086
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -1.0646 0.0944 0.0963
 tempo 5.80
 bacino 0 0.575 0.02
@@ -406,9 +407,9 @@ schiena 1.86
 testa 6
 testa_yaw -3.00
 respiro 0.57
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.5794 0.0551 0.9016
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -1.0175 0.0836 0.3307
 tempo 6.00
 bacino 0 0.575 0.02
@@ -419,9 +420,9 @@ schiena 1.35
 testa 6
 testa_yaw -1.21
 respiro 0.83
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.7497 0.0687 0.7648
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.9300 0.0784 0.5296
 tempo 6.20
 bacino 0 0.575 0.02
@@ -432,7 +433,7 @@ schiena 1.06
 testa 6
 testa_yaw -0.20
 respiro 0.97
-mani_tronco_dx 0.1438 0.2234 -0.0038
+mani_tronco_dx 0.1198 0.2234 -0.0038
 gomiti_dx 0.8329 0.0759 0.6723
-mani_tronco_sx -0.1438 0.2234 -0.0038
+mani_tronco_sx -0.1198 0.2234 -0.0038
 gomiti_sx -0.8627 0.0773 0.6335

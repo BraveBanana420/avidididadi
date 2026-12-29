@@ -3,6 +3,8 @@
 muscoli lombari
 muscoli_secondari glutei femorali
 durata 3.6
+# contatto voluto: gomito_dx fuori
+# contatto voluto: gomito_sx fuori
 camera_yaw 72
 camera_altezza 12
 camera_centro 0 0.25 0.08

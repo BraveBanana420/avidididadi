@@ -761,6 +761,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pesoPalla => 'The weight of the ball.';
 
   @override
+  String get miniBand => 'Mini band (loop band)';
+
+  @override
   String get elastici => 'Resistance bands';
 
   @override

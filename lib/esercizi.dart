@@ -65,6 +65,7 @@ List<Attrezzo> get attrezzi => [
     aiutoPeso: l10n.pesoPalla,
   ),
   Attrezzo('elastici', l10n.elastici, Icons.gesture_rounded),
+  Attrezzo('mini_band', l10n.miniBand, Icons.all_inclusive_rounded),
   Attrezzo('sbarra', l10n.sbarraTrazioni, Icons.horizontal_rule_rounded),
   Attrezzo('parallele', l10n.paralleleDip, Icons.drag_handle_rounded),
   Attrezzo('trx', l10n.anelliOTrx, Icons.link_rounded),

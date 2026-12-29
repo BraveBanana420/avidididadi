@@ -121,10 +121,7 @@ const avatarNellApp = <String, AvatarEsercizio>{
     'muscoli',
   ),
   'Standing_Soleus_And_Achilles_Stretch': AvatarEsercizio('soleo', 'muscoli'),
-  'On_Your_Side_Quad_Stretch': AvatarEsercizio(
-    'quadricipiti_fianco',
-    'muscoli',
-  ),
+  'On_Your_Side_Quad_Stretch': AvatarEsercizio('quadricipiti_piedi', 'muscoli'),
   'Runners_Stretch': AvatarEsercizio('allungamento_corridore', 'muscoli'),
   'Pelvic_Tilt_Into_Bridge': AvatarEsercizio('retroversione_ponte', 'muscoli'),
   'Spinal_Stretch': AvatarEsercizio('torsione_seduto', 'muscoli'),
@@ -309,6 +306,17 @@ const avatarNellApp = <String, AvatarEsercizio>{
   'Iliotibial_Tract-SMR': AvatarEsercizio('rullo_bandelletta', 'muscoli'),
   'Piriformis-SMR': AvatarEsercizio('rullo_piriforme', 'muscoli'),
   'Rhomboids-SMR': AvatarEsercizio('rullo_schiena', 'muscoli'),
+  'Band_Clamshell': AvatarEsercizio('conchiglia', 'muscoli'),
+  'Band_Fire_Hydrant': AvatarEsercizio('idrante', 'muscoli'),
+  'Band_Standing_Hip_Abduction': AvatarEsercizio('abduzioni_piedi', 'muscoli'),
+  'Skipping_Jump': AvatarEsercizio('saltelli_corda', 'muscoli'),
+  'Shoulder_Bridge_Leg_Raise': AvatarEsercizio('ponte_gamba_sale', 'muscoli'),
+  'Bodyweight_Reverse_Lunge': AvatarEsercizio(
+    'affondi_indietro_libero',
+    'muscoli',
+  ),
+  'Warrior_1': AvatarEsercizio('guerriero_1', 'muscoli'),
+  'Warrior_3': AvatarEsercizio('guerriero_3', 'muscoli'),
 };
 
 /// Cartella delle animazioni del kit negli asset dell'app.

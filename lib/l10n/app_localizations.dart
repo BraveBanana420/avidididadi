@@ -1264,6 +1264,12 @@ abstract class AppLocalizations {
   /// **'Il peso della palla.'**
   String get pesoPalla;
 
+  /// No description provided for @miniBand.
+  ///
+  /// In it, this message translates to:
+  /// **'Mini band (elastico ad anello)'**
+  String get miniBand;
+
   /// esercizi.dart
   ///
   /// In it, this message translates to:

@@ -1,0 +1,275 @@
+# idrante: a quattro zampe, il ginocchio destro piegato sale di lato contro la mini band
+muscoli glutei
+muscoli_secondari addominali
+durata 3.2
+tre_d si
+elastico 0
+morbido 0.05
+camera_yaw 38
+camera_altezza 12
+camera_centro 0 0.42 0.05
+zoom 1.2
+gomiti -0.4 0 -1
+palmo 0 -1 0
+mani_mondo 0.17 0.023 0.46
+piedi_sx -0.10 0.178 -0.43
+piedi_pitch_sx 92
+ginocchia_sx 0 -1 0.4
+piedi_pitch_dx 88
+pezzo ginocchio_dx fascia 0.15 0.005 0.06 rosso
+tempo 0.000
+bacino -0.0000 0.516 0
+bacino_pitch 84
+bacino_roll 0.00
+schiena -4
+testa -15
+anca_dx 85.00 1.00 88.00
+respiro 1.00
+tempo 0.100
+bacino -0.0005 0.516 0
+bacino_pitch 84
+bacino_roll -0.12
+schiena -4
+testa -15
+anca_dx 85.07 2.26 87.91
+respiro 0.98
+tempo 0.200
+bacino -0.0019 0.516 0
+bacino_pitch 84
+bacino_roll -0.44
+schiena -4
+testa -15
+anca_dx 85.26 5.71 87.65
+respiro 0.91
+tempo 0.300
+bacino -0.0040 0.516 0
+bacino_pitch 84
+bacino_roll -0.91
+schiena -4
+testa -15
+anca_dx 85.55 10.86 87.27
+respiro 0.82
+tempo 0.400
+bacino -0.0066 0.516 0
+bacino_pitch 84
+bacino_roll -1.50
+schiena -4
+testa -15
+anca_dx 85.90 17.23 86.80
+respiro 0.70
+tempo 0.500
+bacino -0.0095 0.516 0
+bacino_pitch 84
+bacino_roll -2.16
+schiena -4
+testa -15
+anca_dx 86.30 24.33 86.27
+respiro 0.57
+tempo 0.600
+bacino -0.0125 0.516 0
+bacino_pitch 84
+bacino_roll -2.84
+schiena -4
+testa -15
+anca_dx 86.70 31.67 85.73
+respiro 0.43
+tempo 0.700
+bacino -0.0154 0.516 0
+bacino_pitch 84
+bacino_roll -3.50
+schiena -4
+testa -15
+anca_dx 87.10 38.77 85.20
+respiro 0.30
+tempo 0.800
+bacino -0.0180 0.516 0
+bacino_pitch 84
+bacino_roll -4.09
+schiena -4
+testa -15
+anca_dx 87.45 45.14 84.73
+respiro 0.18
+tempo 0.900
+bacino -0.0201 0.516 0
+bacino_pitch 84
+bacino_roll -4.56
+schiena -4
+testa -15
+anca_dx 87.74 50.29 84.35
+respiro 0.09
+tempo 1.000
+bacino -0.0215 0.516 0
+bacino_pitch 84
+bacino_roll -4.88
+schiena -4
+testa -15
+anca_dx 87.93 53.74 84.09
+respiro 0.02
+tempo 1.100
+bacino -0.0220 0.516 0
+bacino_pitch 84
+bacino_roll -5.00
+schiena -4
+testa -15
+anca_dx 88.00 55.00 84.00
+respiro 0.00
+tempo 1.200
+bacino -0.0220 0.516 0
+bacino_pitch 84
+bacino_roll -5.00
+schiena -4
+testa -15
+anca_dx 88.00 55.00 84.00
+respiro 0.00
+tempo 1.300
+bacino -0.0220 0.516 0
+bacino_pitch 84
+bacino_roll -5.00
+schiena -4
+testa -15
+anca_dx 88.00 55.00 84.00
+respiro 0.00
+tempo 1.400
+bacino -0.0220 0.516 0
+bacino_pitch 84
+bacino_roll -5.00
+schiena -4
+testa -15
+anca_dx 88.00 55.00 84.00
+respiro 0.00
+tempo 1.500
+bacino -0.0220 0.516 0
+bacino_pitch 84
+bacino_roll -5.00
+schiena -4
+testa -15
+anca_dx 88.00 55.00 84.00
+respiro 0.00
+tempo 1.600
+bacino -0.0217 0.516 0
+bacino_pitch 84
+bacino_roll -4.93
+schiena -4
+testa -15
+anca_dx 87.96 54.21 84.06
+respiro 0.01
+tempo 1.700
+bacino -0.0208 0.516 0
+bacino_pitch 84
+bacino_roll -4.72
+schiena -4
+testa -15
+anca_dx 87.83 52.01 84.22
+respiro 0.06
+tempo 1.800
+bacino -0.0194 0.516 0
+bacino_pitch 84
+bacino_roll -4.41
+schiena -4
+testa -15
+anca_dx 87.65 48.62 84.47
+respiro 0.12
+tempo 1.900
+bacino -0.0176 0.516 0
+bacino_pitch 84
+bacino_roll -4.01
+schiena -4
+testa -15
+anca_dx 87.41 44.29 84.79
+respiro 0.20
+tempo 2.000
+bacino -0.0156 0.516 0
+bacino_pitch 84
+bacino_roll -3.54
+schiena -4
+testa -15
+anca_dx 87.13 39.26 85.17
+respiro 0.29
+tempo 2.100
+bacino -0.0133 0.516 0
+bacino_pitch 84
+bacino_roll -3.03
+schiena -4
+testa -15
+anca_dx 86.82 33.75 85.57
+respiro 0.39
+tempo 2.200
+bacino -0.0110 0.516 0
+bacino_pitch 84
+bacino_roll -2.50
+schiena -4
+testa -15
+anca_dx 86.50 28.00 86.00
+respiro 0.50
+tempo 2.300
+bacino -0.0087 0.516 0
+bacino_pitch 84
+bacino_roll -1.97
+schiena -4
+testa -15
+anca_dx 86.18 22.25 86.43
+respiro 0.61
+tempo 2.400
+bacino -0.0064 0.516 0
+bacino_pitch 84
+bacino_roll -1.46
+schiena -4
+testa -15
+anca_dx 85.87 16.74 86.83
+respiro 0.71
+tempo 2.500
+bacino -0.0044 0.516 0
+bacino_pitch 84
+bacino_roll -0.99
+schiena -4
+testa -15
+anca_dx 85.59 11.71 87.21
+respiro 0.80
+tempo 2.600
+bacino -0.0026 0.516 0
+bacino_pitch 84
+bacino_roll -0.59
+schiena -4
+testa -15
+anca_dx 85.35 7.38 87.53
+respiro 0.88
+tempo 2.700
+bacino -0.0012 0.516 0
+bacino_pitch 84
+bacino_roll -0.28
+schiena -4
+testa -15
+anca_dx 85.17 3.99 87.78
+respiro 0.94
+tempo 2.800
+bacino -0.0003 0.516 0
+bacino_pitch 84
+bacino_roll -0.07
+schiena -4
+testa -15
+anca_dx 85.04 1.79 87.94
+respiro 0.99
+tempo 2.900
+bacino -0.0000 0.516 0
+bacino_pitch 84
+bacino_roll 0.00
+schiena -4
+testa -15
+anca_dx 85.00 1.00 88.00
+respiro 1.00
+tempo 3.000
+bacino -0.0000 0.516 0
+bacino_pitch 84
+bacino_roll 0.00
+schiena -4
+testa -15
+anca_dx 85.00 1.00 88.00
+respiro 1.00
+tempo 3.100
+bacino -0.0000 0.516 0
+bacino_pitch 84
+bacino_roll 0.00
+schiena -4
+testa -15
+anca_dx 85.00 1.00 88.00
+respiro 1.00
