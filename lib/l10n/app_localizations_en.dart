@@ -8449,9 +8449,6 @@ class AppLocalizationsEn extends AppLocalizations {
       'The number is for each side: 12 means 12 right and 12 left.';
 
   @override
-  String get crcAgContorno => 'The app adds the warm-up and cool-down.';
-
-  @override
   String get crcGlossarioCircuito =>
       'Several exercises done one after the other: once you finish them all, you have done a round. Then you rest and start again. \"Fixed rounds\" means you decide beforehand how many rounds to do: it is the easiest way to start.';
 
@@ -8469,4 +8466,14 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get crcGlossarioRecupero =>
       'The pause to catch your breath before going on. It is short between exercises and longer between rounds. If you are still out of breath at the next exercise, make it longer.';
+
+  @override
+  String crcAgLoMetteApp(Object p0) {
+    return '$p0: added by the app.';
+  }
+
+  @override
+  String crcAgContornoNonValido(Object p0) {
+    return '\"$p0\": invalid warm-up or cool-down.';
+  }
 }

@@ -8512,10 +8512,6 @@ class AppLocalizationsEl extends AppLocalizations {
       'Ο αριθμός ισχύει για κάθε πλευρά: 12 σημαίνει 12 δεξιά και 12 αριστερά.';
 
   @override
-  String get crcAgContorno =>
-      'Το ζέσταμα και την αποθεραπεία τα προσθέτει η εφαρμογή.';
-
-  @override
   String get crcGlossarioCircuito =>
       'Πολλές ασκήσεις η μία μετά την άλλη: όταν τις τελειώσεις όλες, έκανες έναν γύρο. Μετά ξεκουράζεσαι και ξαναρχίζεις. «Σταθεροί γύροι» σημαίνει ότι αποφασίζεις από πριν πόσους γύρους θα κάνεις: είναι ο πιο απλός τρόπος για να ξεκινήσεις.';
 
@@ -8534,4 +8530,14 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get crcGlossarioRecupero =>
       'Η παύση για να πάρεις ανάσα πριν συνεχίσεις. Ανάμεσα στις ασκήσεις είναι σύντομη, ανάμεσα στους γύρους μεγαλύτερη. Αν φτάνεις στην επόμενη άσκηση ακόμα λαχανιασμένος, μεγάλωσέ την.';
+
+  @override
+  String crcAgLoMetteApp(Object p0) {
+    return '$p0: από την εφαρμογή.';
+  }
+
+  @override
+  String crcAgContornoNonValido(Object p0) {
+    return '«$p0»: μη έγκυρο ζέσταμα ή αποθεραπεία.';
+  }
 }

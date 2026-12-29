@@ -186,8 +186,13 @@ final _soloNumeri = RegExp(r'^[\d\s–-]+$');
 String quantoBreve(WorkoutStep p) {
   final r = p.ripetizioni.trim();
   final kg = p.kg.split(';').where((k) => k.trim().isNotEmpty).toSet();
+  // I giri del circuito li dice già il titolo della sezione.
+  final serie = p.circuito > 0 ? 1 : int.tryParse(p.serie.trim()) ?? 1;
+  final quanto = _soloNumeri.hasMatch(r)
+      ? '$r×'
+      : mostraTesto(quantitaPasso(p));
   return [
-    if (_soloNumeri.hasMatch(r)) '$r×' else mostraTesto(quantitaPasso(p)),
+    serie > 1 ? '$serie × $quanto' : quanto,
     if (kg.isNotEmpty) '${kg.join('-')} kg',
   ].where((x) => x.isNotEmpty).join(' · ');
 }

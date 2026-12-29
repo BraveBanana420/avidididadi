@@ -4,6 +4,7 @@ import 'esercizi.dart';
 import 'forza_agente.dart';
 import 'l10n/lingua.dart';
 import 'models.dart';
+import 'scheda.dart';
 
 // Circuiti preparati dall'assistente: vanno tra quelli salvati e, con una
 // data, anche nel calendario. Qui ci sono il formato da spiegargli, la lettura
@@ -44,6 +45,8 @@ List<PropostaCircuito> proposteCircuitiDa(
           id: '',
           nome: nome,
           esercizi: circuitoForzaDa(m, nome, catalogo),
+          riscaldamento: contornoForzaDa(m, 'riscaldamento', nome, catalogo),
+          defaticamento: contornoForzaDa(m, 'defaticamento', nome, catalogo),
         ),
         data: data,
         motivo: _testo(m['motivo'], 400),
@@ -62,11 +65,8 @@ List<(Circuito, DateTime?)> circuitiDaSalvare(
   List<Circuito> salvati,
   DateTime ora,
 ) {
-  String contenuto(Circuito c) => toCsv(
-    righeEserciziCircuiti([
-      Circuito(id: '', nome: c.nome, esercizi: c.esercizi),
-    ]),
-  );
+  String contenuto(Circuito c) =>
+      toCsv(righeEserciziCircuiti([c.copyWith(id: '')]));
   final out = <(Circuito, DateTime?)>[];
   for (final (i, p) in proposte.indexed) {
     bool omonimo(Circuito c) =>
@@ -80,13 +80,11 @@ List<(Circuito, DateTime?)> circuitiDaSalvare(
         .firstOrNull;
     final vecchio = qui.isEmpty ? salvati.where(omonimo).firstOrNull : null;
     out.add((
-      Circuito(
+      p.circuito.copyWith(
         id:
             uguale?.id ??
             vecchio?.id ??
             'c${ora.millisecondsSinceEpoch}-${i + 1}',
-        nome: p.circuito.nome,
-        esercizi: p.circuito.esercizi,
       ),
       p.data,
     ));
@@ -96,6 +94,10 @@ List<(Circuito, DateTime?)> circuitiDaSalvare(
 
 String _riassunto(Circuito c) {
   final e = c.esercizi.first;
+  String elenco(List<EsercizioScheda> l) => [
+    for (final x in l)
+      '${x.esercizio.isEmpty ? x.nome : x.esercizio} ${x.riassunto}',
+  ].join('; ');
   return [
     switch (e.modoCircuito) {
       ModoCircuito.amrap => 'AMRAP ${e.minutiCircuito} min',
@@ -103,7 +105,9 @@ String _riassunto(Circuito c) {
       ModoCircuito.giri =>
         '${e.serie} giri, recupero ${e.recuperoS} s, ${e.recuperoGiriS} s tra i giri',
     },
-    '(${[for (final x in c.esercizi) '${x.esercizio.isEmpty ? x.nome : x.esercizio} ${x.riassunto}'].join('; ')})',
+    '(${elenco(c.esercizi)})',
+    'riscaldamento: ${c.riscaldamento.isEmpty ? "dell'app" : elenco(c.riscaldamento)},',
+    'defaticamento: ${c.defaticamento.isEmpty ? "dell'app" : elenco(c.defaticamento)}',
   ].join(' ');
 }
 
@@ -140,11 +144,17 @@ String formatoCircuiti(String apri, String chiudi) =>
 ```
 $apri
 {"circuiti": [
-  {"nome": "HIIT del mattino", "data": "AAAA-MM-GG", "motivo": "...", "modo": "giri", "giri": 4, "recupero_s": 20, "recupero_giri_s": 60, "esercizi": [
+  {"nome": "HIIT del mattino", "data": "AAAA-MM-GG", "motivo": "...", "modo": "giri", "giri": 4, "recupero_s": 20, "recupero_giri_s": 60, "riscaldamento": [
+    {"esercizio": "Arm_Circles", "ripetizioni": "15"},
+    {"esercizio": "Hip_Circles_prone", "ripetizioni": "8 per lato"}
+  ], "esercizi": [
     {"esercizio": "Bodyweight_Squat", "ripetizioni": "20"},
     {"esercizio": "Single_Leg_Glute_Bridge", "ripetizioni": "12 per lato"},
     {"esercizio": "Plank", "ripetizioni": "40 s"},
     {"esercizio": "Pushups", "ripetizioni": "10"}
+  ], "defaticamento": [
+    {"esercizio": "Runners_Stretch", "ripetizioni": "30 s per lato"},
+    {"esercizio": "Childs_Pose", "ripetizioni": "60 s"}
   ]},
   {"nome": "AMRAP 12", "modo": "amrap", "minuti": 12, "esercizi": [{"esercizio": "Bodyweight_Squat", "ripetizioni": "15"}]},
   {"nome": "EMOM 10", "modo": "emom", "giri": 5, "esercizi": [{"esercizio": "Pushups", "ripetizioni": "10"}, {"esercizio": "Mountain_Climbers", "ripetizioni": "20"}]}
@@ -160,6 +170,6 @@ const regoleEsercizi =
 - I movimenti (squat, piegamenti, ponti, crunch) sempre a ripetizioni: "40", "8-10". I secondi solo per le tenute, come il plank ("30 s"), o se li chiedo io.
 - Gli esercizi segnati "per lato" nella lista si fanno prima da una parte e poi dall'altra: scrivi quante per ogni lato, "12 per lato" o "30 s per lato", mai il totale ("24").
 - I numeri scritti qui e nei formati sono solo esempi: scegli ripetizioni, secondi, giri e recuperi in base all'esercizio, al mio livello, al mio obiettivo e a quello che ho fatto davvero.
-- Ogni allenamento ha riscaldamento e defaticamento. A un circuito da solo ("circuiti") li aggiunge l'app: non metterli tu. In una scheda di forza o in un brick l'app non li aggiunge: apri con 2-3 esercizi leggeri e chiudi con gli allungamenti dei muscoli usati, a meno che nel brick non ci pensi già un'altra parte.
+- Ogni allenamento ha riscaldamento e defaticamento, e li scegli tu: movimenti leggeri che preparano agli esercizi di quel giorno, e alla fine allungamenti dei muscoli usati. Vanno nelle chiavi "riscaldamento" e "defaticamento", accanto a "esercizi" (al massimo 12 esercizi ognuna): in ogni circuito di "circuiti", in ogni giorno di una scheda di forza e nella parte di Forza di un brick, a meno che nel brick non ci pensi già un'altra parte. Ogni voce ha "esercizio" (id della lista) oppure "nome", e "ripetizioni"; "serie" e "recupero_s" solo se servono. Mai in mezzo a "esercizi". Se in un circuito da solo mancano, li aggiunge l'app; in schede e brick no.
 - Più esercizi da ripetere di fila sono un circuito: mai tante sedute o parti di forza una dopo l'altra. "Giri fissi": un numero di giri con il recupero in mezzo. "AMRAP": più giri possibili in un tempo. "EMOM": un esercizio all'inizio di ogni minuto, poi recupero fino al minuto dopo.
 - Se non conosco una sigla o sono principiante, spiegamela in una riga e parti dai giri fissi.''';

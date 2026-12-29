@@ -594,7 +594,8 @@ List<String> righeEserciziForza(
     if (g.first.circuito > 0) '${l10n.circuito} · ${descriviCircuito(g)}',
     for (final e in g)
       '${e.circuito > 0 ? '   ' : ''}• '
-          '${perId[e.esercizio]?.nome ?? mostra(e.nome)}: ${e.riassunto}',
+          '${perId[e.esercizio]?.nome ?? mostra(e.nome)}: ${e.riassunto}'
+          '${e.contorno ? ' (${titoloContorno(e.fase).toLowerCase()})' : ''}',
   ],
 ];
 
@@ -646,9 +647,21 @@ class SchedaCircuiti extends StatelessWidget {
                 style: t.bodySmall,
               ),
               if (p.motivo.isNotEmpty) Text(p.motivo, style: t.bodySmall),
-              for (final r in righeEserciziForza(p.circuito.esercizi, perId))
+              for (final r in righeEserciziForza([
+                ...p.circuito.riscaldamento,
+                ...p.circuito.esercizi,
+                ...p.circuito.defaticamento,
+              ], perId))
                 Text(r, style: t.bodySmall),
-              Text(l10n.crcAgContorno, style: t.bodySmall),
+              for (final (fase, suoi) in [
+                ('riscaldamento', p.circuito.riscaldamento),
+                ('defaticamento', p.circuito.defaticamento),
+              ])
+                if (suoi.isEmpty)
+                  Text(
+                    l10n.crcAgLoMetteApp(titoloContorno(fase)),
+                    style: t.bodySmall,
+                  ),
               if (!applicata &&
                   state.circuiti.any(
                     (c) =>
