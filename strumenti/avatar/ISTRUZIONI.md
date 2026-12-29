@@ -28,6 +28,9 @@ Formato: 1440x720 (2:1, quattro campioni per punto), 25 fotogrammi al secondo, H
    - braccia e gambe che lavorano insieme partono e arrivano nello stesso istante;
    - se le mani si appoggiano (ginocchia, terra, sbarra) toccano davvero, e non si staccano;
    - salendo di lato le braccia girano i palmi in avanti.
+   - con le braccia tese in alto o in avanti il gomito resta un filo piegato verso il davanti del corpo, mai all'indietro (direzione di `gomiti` perpendicolare al braccio: con `mani_arco` ad angolo a, `0.25 -sen(a) -cos(a)`);
+   - nei salti niente scatti: bacino con velocità continua tra spinta, volo e atterraggio, braccia che oscillano senza fermarsi;
+   - i video da controllare si mandano all'utente in chat, uno per uno.
 5. Correggi e ripeti. Genera il video solo quando il foglio è a posto e la verifica non segnala nulla.
 6. Non cambiare `figura.c` per sistemare un singolo esercizio: quasi sempre basta il file di testo. Se lo modifichi, rigenera e ricontrolla tutti gli esercizi.
 7. Mostra i video al proprietario del progetto prima di sostituire quelle dell'app.

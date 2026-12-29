@@ -11,34 +11,37 @@ ginocchia 0.62 1 0.25
 piedi_yaw 22
 piedi 0.25 0.09 0.66
 elastico 0.3
-gomiti 0.2 -0.6 -0.6
 tempo 0
 bacino 0 0.132 0
 bacino_pitch -90
 schiena 0
 testa 4
-mani_arco 0.17 277 0.558
+mani_arco 0.17 273.5 0.532
+gomiti 0.25 0.998 -0.061
 respiro 1
 tempo 0.45
 bacino 0 0.130 0
 bacino_pitch -84
 schiena 24
 testa 10
-mani_arco 0.17 205 0.558
+mani_arco 0.17 205 0.532
+gomiti 0.25 0.423 0.906
 respiro 0.7
 tempo 0.95
 bacino 0 0.124 0
 bacino_pitch -42
 schiena 34
 testa 8
-mani_arco 0.16 128 0.558
+mani_arco 0.16 128 0.532
+gomiti 0.25 -0.788 0.616
 respiro 0.3
 tempo 1.45
 bacino 0 0.126 0
 bacino_pitch 8
 schiena 34
 testa -2
-mani_arco 0.08 54 0.558
+mani_arco 0.08 54 0.551
+gomiti 0.25 -0.809 -0.588
 respiro 0
 tempo 1.7
 bacino 0 0.126 0
@@ -46,25 +49,29 @@ bacino_pitch 13
 schiena 38
 testa -3
 mani_arco 0.06 44 0.545
+gomiti 0.25 -0.695 -0.719
 respiro 0
 tempo 2.4
 bacino 0 0.124 0
 bacino_pitch -38
 schiena 34
 testa 6
-mani_arco 0.15 112 0.558
+mani_arco 0.15 112 0.532
+gomiti 0.25 -0.927 0.375
 respiro 0.5
 tempo 3.05
 bacino 0 0.130 0
 bacino_pitch -82
 schiena 22
 testa 9
-mani_arco 0.17 205 0.558
+mani_arco 0.17 205 0.532
+gomiti 0.25 0.423 0.906
 respiro 0.9
 tempo 3.6
 bacino 0 0.132 0
 bacino_pitch -90
 schiena 0
 testa 4
-mani_arco 0.17 277 0.558
+mani_arco 0.17 273.5 0.532
+gomiti 0.25 0.998 -0.061
 respiro 1
