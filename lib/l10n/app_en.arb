@@ -2318,5 +2318,7 @@
   "animazioniCancella": "Remove from phone",
   "animazioniTutteScaricate": "Animations downloaded: they now work offline too.",
   "animazioniServeWifi": "You need Wi-Fi, or turn off \"In advance only on Wi-Fi\".",
-  "animazioniErrore": "Download interrupted: check your connection and try again. The ones already downloaded stay."
+  "animazioniErrore": "Download interrupted: check your connection and try again. The ones already downloaded stay.",
+  "crcGlossarioHiit": "It stands for \"high-intensity interval training\": hard efforts alternated with short rests. It is a style, not an exact format: you can do it with fixed rounds, as AMRAP or as EMOM. For example: 30 seconds hard, 30 of rest, 10 times. A few times a week is enough, because it is very tiring.",
+  "crcGlossarioTabata": "A very short HIIT: 20 seconds all out and 10 of rest, 8 times. It lasts 4 minutes. In the app you do it with \"Fixed rounds\": 20-second exercises and 10-second rests; with one exercise that is 8 rounds, with four 2 are enough. It is very intense: if you are just starting, do fewer rounds or rest longer."
 }
