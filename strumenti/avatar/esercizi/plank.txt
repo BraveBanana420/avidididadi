@@ -10,7 +10,7 @@ zoom 1.45
 gomiti 0.05 -1 -0.2
 mani_mondo 0.17 0.023 0.27
 palmo 0 -1 0
-piedi 0.09 0.19 -1.325
+piedi 0.09 0.19 -1.354
 piedi_pitch 76
 ginocchia 0 -1 0.1
 tempo 0

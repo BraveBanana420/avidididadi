@@ -30,6 +30,7 @@ Formato: 1440x720 (2:1, quattro campioni per punto), 25 fotogrammi al secondo, H
    - salendo di lato le braccia girano i palmi in avanti.
    - con le braccia tese in alto o in avanti il gomito resta un filo piegato verso il davanti del corpo, mai all'indietro (direzione di `gomiti` perpendicolare al braccio: con `mani_arco` ad angolo a, `0.25 -sen(a) -cos(a)`);
    - nei salti niente scatti: bacino con velocità continua tra spinta, volo e atterraggio, braccia che oscillano senza fermarsi;
+   - **gambe tese quando devono esserlo**: in piedi, nei salti (volo e stacco), nei plank e negli allungamenti dei femorali il ginocchio sta sopra i 165° (distanza anca-caviglia circa 0.877; l'anca è a `bacino` ± 0.094 in x). Se le mani non arrivano a terra o al piede, restano sospese: non si piegano le gambe per arrivarci;
    - i video da controllare si mandano all'utente in chat, uno per uno.
 5. Correggi e ripeti. Genera il video solo quando il foglio è a posto e la verifica non segnala nulla.
 6. Non cambiare `figura.c` per sistemare un singolo esercizio: quasi sempre basta il file di testo. Se lo modifichi, rigenera e ricontrolla tutti gli esercizi.

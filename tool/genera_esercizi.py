@@ -417,9 +417,9 @@ E = [
         'Piega la gamba di sopra e afferra il piede con la mano.',
         'Spingi l\'anca in avanti e il piede contro la mano: tieni 15-30 secondi e cambia lato.']),
     ('Runners_Stretch', 'Allungamento del corridore', '', 'mobilita', [
-        'Da in piedi porta una gamba indietro e scendi con le mani a terra ai lati del piede anteriore.',
-        'Tieni il tallone anteriore a terra.',
-        'Per aumentare l\'allungamento solleva il bacino distendendo la gamba anteriore.']),
+        'In piedi, porta un piede un passo avanti con il tallone a terra e la punta in su.',
+        'Con le gambe tese, piegati dalle anche verso la punta del piede, a schiena lunga.',
+        'Fermati dove senti tirare dietro la coscia, anche se le mani non arrivano al piede: non piegare il ginocchio per arrivarci. Tieni 15-30 secondi, poi cambia lato.']),
     ('Hip_Circles_prone', 'Circonduzioni dell\'anca a quattro zampe', '', 'mobilita', [
         'A quattro zampe, solleva da terra un ginocchio piegato.',
         'Disegna con il ginocchio un cerchio ampio e lento.',
@@ -656,6 +656,7 @@ E = [
 # Esercizi da fare prima su un lato e poi sull'altro (non alternati):
 # la modalità allenamento li divide in lato destro e lato sinistro.
 LATI = {
+    'Tree_Pose',
     'Bird_Dog',
     'Warrior_2',
     'Single_Leg_Glute_Bridge',
@@ -869,6 +870,94 @@ NUOVI = [
         'Σε καθιστή θέση, γόνατα λυγισμένα και πέλματα πιο ανοιχτά από τους γοφούς, κορμός όρθιος και χέρια μπροστά.',
         'Άφησε και τα δύο γόνατα να πέσουν μαζί προς τα δεξιά, μέχρι τα πόδια να σχηματίσουν δύο γωνίες περίπου 90°.',
         'Φέρε τα ξανά πάνω και κατέβα από την άλλη, με αργή κίνηση. Αν χρειάζεται, ακούμπησε τα χέρια πίσω σου.']),
+    ('High_Knees', ('Ginocchia alte', 'High Knees', 'Ψηλά γόνατα'), '', 'pliometria', 'principiante',
+     ['quadriceps'], ['calves', 'abs', 'gluteal'], [
+        'In piedi, busto dritto e gomiti piegati a 90°.',
+        'Corri sul posto portando un ginocchio alla volta fino all\'altezza dell\'anca, con il braccio opposto in avanti.',
+        'Appoggia solo la punta dei piedi, leggero, e tieni un ritmo costante senza inclinarti indietro.'], [
+        'Stand tall with your elbows bent at 90°.',
+        'Run on the spot, bringing one knee at a time up to hip height, with the opposite arm forward.',
+        'Land lightly on the balls of your feet and keep a steady rhythm, without leaning back.'], [
+        'Όρθια στάση, ίσιος κορμός και αγκώνες λυγισμένοι στις 90°.',
+        'Τρέξε επιτόπου φέρνοντας ένα γόνατο τη φορά στο ύψος του γοφού, με το αντίθετο χέρι μπροστά.',
+        'Πάτα ελαφριά στις μύτες και κράτα σταθερό ρυθμό, χωρίς να γέρνεις πίσω.']),
+    ('Deep_Squat_Hold', ('Squat profondo tenuto', 'Deep Squat Hold', 'Στατικό βαθύ κάθισμα'), '', 'mobilita', 'principiante',
+     ['adductors', 'gluteal'], ['quadriceps', 'calves'], [
+        'In piedi, piedi poco più larghi delle spalle e punte un po\' in fuori.',
+        'Scendi in uno squat più basso che puoi, con i talloni a terra e le mani unite davanti al petto.',
+        'Con i gomiti all\'interno delle ginocchia, aprile piano verso fuori. Petto alto: resta 20-30 secondi respirando.'], [
+        'Stand with your feet slightly wider than your shoulders, toes turned out a little.',
+        'Sink into a squat as low as you can, heels on the floor and hands together in front of your chest.',
+        'With your elbows inside your knees, gently open them outwards. Chest up: hold for 20-30 seconds while breathing.'], [
+        'Όρθια στάση, πέλματα λίγο πιο ανοιχτά από τους ώμους και μύτες ελαφρά προς τα έξω.',
+        'Κατέβα σε κάθισμα όσο πιο χαμηλά μπορείς, με τις φτέρνες στο πάτωμα και τα χέρια ενωμένα μπροστά στο στήθος.',
+        'Με τους αγκώνες μέσα από τα γόνατα, άνοιξέ τα απαλά προς τα έξω. Στήθος ψηλά: μείνε 20-30 δευτερόλεπτα αναπνέοντας.']),
+    ('Forward_Fold', ('Piegamento in avanti', 'Forward Fold', 'Δίπλωση μπροστά'), '', 'mobilita', 'principiante',
+     ['hamstring'], ['calves', 'lower-back', 'gluteal'], [
+        'In piedi, piedi alla larghezza delle anche e ginocchia morbide.',
+        'Porta il mento al petto e scendi srotolando la schiena, con le braccia che pendono verso terra.',
+        'Lascia andare testa e collo e resta 20-30 secondi respirando. Se tira troppo, piega di più le ginocchia. Risali piano.'], [
+        'Stand with your feet hip-width apart and your knees soft.',
+        'Bring your chin to your chest and roll your back down, arms hanging towards the floor.',
+        'Let your head and neck go and hold for 20-30 seconds while breathing. If it pulls too much, bend your knees more. Come up slowly.'], [
+        'Όρθια στάση, πέλματα στο άνοιγμα των γοφών και γόνατα χαλαρά.',
+        'Φέρε το πιγούνι στο στήθος και κατέβα ξετυλίγοντας την πλάτη, με τα χέρια να κρέμονται προς το πάτωμα.',
+        'Χαλάρωσε κεφάλι και αυχένα και μείνε 20-30 δευτερόλεπτα αναπνέοντας. Αν τραβάει πολύ, λύγισε περισσότερο τα γόνατα. Ανέβα αργά.']),
+    ('Plank_Shoulder_Taps', ('Plank con tocco delle spalle', 'Plank Shoulder Taps', 'Σανίδα με άγγιγμα ώμων'), '', 'core', 'intermedio',
+     ['abs', 'obliques'], ['deltoids', 'triceps'], [
+        'Plank a braccia tese, mani sotto le spalle e piedi un po\' più larghi delle anche.',
+        'Stacca una mano e tocca la spalla opposta, poi rimettila a terra e cambia mano.',
+        'Tieni il bacino fermo, senza dondolare. Se è difficile, allarga di più i piedi.'], [
+        'High plank, hands under your shoulders and feet a little wider than your hips.',
+        'Lift one hand and tap the opposite shoulder, then put it back down and switch hands.',
+        'Keep your hips still, without rocking. If it is hard, set your feet wider.'], [
+        'Σανίδα με τεντωμένα χέρια, παλάμες κάτω από τους ώμους και πέλματα λίγο πιο ανοιχτά από τους γοφούς.',
+        'Σήκωσε το ένα χέρι και άγγιξε τον αντίθετο ώμο, μετά ακούμπησέ το ξανά κάτω και άλλαξε χέρι.',
+        'Κράτα τη λεκάνη ακίνητη, χωρίς να ταλαντεύεται. Αν δυσκολεύεσαι, άνοιξε περισσότερο τα πόδια.']),
+    ('Tree_Pose', ('Albero', 'Tree Pose', 'Στάση του δέντρου'), '', 'mobilita', 'principiante',
+     ['gluteal', 'quadriceps'], ['adductors', 'calves', 'abs'], [
+        'In piedi, porta il peso sulla gamba sinistra e fissa un punto davanti a te.',
+        'Appoggia la pianta del piede destro all\'interno della coscia sinistra, o sul polpaccio, mai sul ginocchio.',
+        'Alza le braccia e unisci i palmi sopra la testa. Resta 20-30 secondi respirando, poi cambia gamba.'], [
+        'Stand and shift your weight onto your left leg, looking at a fixed point in front of you.',
+        'Place the sole of your right foot on the inside of your left thigh, or on your calf, never on the knee.',
+        'Raise your arms and join your palms overhead. Hold for 20-30 seconds while breathing, then switch legs.'], [
+        'Όρθια στάση, φέρε το βάρος στο αριστερό πόδι και κοίτα ένα σταθερό σημείο μπροστά σου.',
+        'Ακούμπησε το δεξί πέλμα στο εσωτερικό του αριστερού μηρού ή στη γάμπα, ποτέ στο γόνατο.',
+        'Σήκωσε τα χέρια και ένωσε τις παλάμες πάνω από το κεφάλι. Μείνε 20-30 δευτερόλεπτα αναπνέοντας και μετά άλλαξε πόδι.']),
+    ('Reverse_Table', ('Tavolo rovesciato', 'Reverse Table', 'Ανάποδο τραπέζι'), '', 'cerniera', 'principiante',
+     ['gluteal'], ['triceps', 'deltoids', 'hamstring'], [
+        'Seduto, piedi a terra alla larghezza delle anche e mani dietro il bacino, dita verso i piedi.',
+        'Spingi con mani e talloni e alza il bacino, finché busto e cosce sono in linea.',
+        'Stringi i glutei un momento in alto, poi scendi piano senza sederti del tutto.'], [
+        'Sit with your feet on the floor hip-width apart and your hands behind your hips, fingers towards your feet.',
+        'Push through your hands and heels and lift your hips, until your torso and thighs are in line.',
+        'Squeeze your glutes for a moment at the top, then lower slowly without sitting all the way down.'], [
+        'Σε καθιστή θέση, πέλματα στο πάτωμα στο άνοιγμα των γοφών και παλάμες πίσω από τη λεκάνη, δάχτυλα προς τα πόδια.',
+        'Σπρώξε με παλάμες και φτέρνες και σήκωσε τη λεκάνη, μέχρι ο κορμός και οι μηροί να έρθουν σε ευθεία.',
+        'Σφίξε για λίγο τους γλουτούς ψηλά και μετά κατέβα αργά, χωρίς να καθίσεις εντελώς.']),
+    ('Jackknife_Sit-Up', ('V-up', 'Jackknives', 'V-up'), '', 'core', 'intermedio',
+     ['abs'], ['quadriceps', 'obliques'], [
+        'Sdraiato sulla schiena, gambe tese e unite, braccia tese oltre la testa.',
+        'Alza insieme busto e gambe tese, finché le mani arrivano vicino ai piedi.',
+        'Torna giù piano, senza lasciarti cadere. Se la schiena si inarca, piega un po\' le ginocchia.'], [
+        'Lie on your back, legs straight and together, arms straight overhead.',
+        'Lift your torso and straight legs together, until your hands come close to your feet.',
+        'Lower slowly, without dropping. If your back arches, bend your knees a little.'], [
+        'Ανάσκελα, πόδια τεντωμένα και ενωμένα, χέρια τεντωμένα πάνω από το κεφάλι.',
+        'Σήκωσε μαζί τον κορμό και τα τεντωμένα πόδια, μέχρι τα χέρια να φτάσουν κοντά στα πέλματα.',
+        'Κατέβα αργά, χωρίς να πέφτεις. Αν η μέση καμπυλώνει, λύγισε λίγο τα γόνατα.']),
+    ('Butterfly_Hold', ('Farfalla', 'Butterfly Hold', 'Πεταλούδα'), '', 'mobilita', 'principiante',
+     ['adductors'], ['gluteal'], [
+        'Seduto a terra, unisci le piante dei piedi e lascia aprire le ginocchia di lato.',
+        'Appoggia le mani sui piedi e allunga la schiena verso l\'alto.',
+        'Inclinati appena in avanti dal bacino e resta 20-30 secondi respirando, senza spingere sulle ginocchia.'], [
+        'Sit on the floor, bring the soles of your feet together and let your knees open out to the sides.',
+        'Rest your hands on your feet and lengthen your back upwards.',
+        'Lean slightly forward from your hips and hold for 20-30 seconds while breathing, without pushing on your knees.'], [
+        'Κάθισε στο πάτωμα, ένωσε τα πέλματα και άφησε τα γόνατα να ανοίξουν στο πλάι.',
+        'Ακούμπησε τα χέρια στα πέλματα και μάκρυνε την πλάτη προς τα πάνω.',
+        'Γείρε ελαφρά μπροστά από τη λεκάνη και μείνε 20-30 δευτερόλεπτα αναπνέοντας, χωρίς να πιέζεις τα γόνατα.']),
 ]
 
 

@@ -15,7 +15,7 @@ FPS = 12
 ENTRA, SOSPESO, STACCA, SCIVOLA = .015, (.009, .035), .010, .008   # metri; SCIVOLA e' per fotogramma
 
 GOMITO = 50   # gradi: il gomito piegato va in basso o indietro, in fuori al massimo di 45 (piu' un po' di margine)
-BRACCIA = {}
+BRACCIA, GAMBE = {}, {}   # spalla, gomito, polso; anca, ginocchio, caviglia
 def leggi(nome):
     def fig(cosa, n=1):
         return subprocess.run([QUI/'figura', QUI/'esercizi'/f'{nome}.txt', '8', '8', '25', '-1', 'manichino'], check=True, stdout=subprocess.PIPE,
@@ -27,7 +27,7 @@ def leggi(nome):
     tri = {}
     for (i, da), (_, a) in zip(righe, righe[1:]):
         if a > da: tri.setdefault(i, []).append(np.arange(da, a))
-    BRACCIA[nome] = np.array(fig('braccia', n).split(), float).reshape(n, 2, 3, 3)
+    a = np.array(fig('braccia', n).split(), float).reshape(n, 4, 3, 3); BRACCIA[nome], GAMBE[nome] = a[:, :2], a[:, 2:]
     return durata, P, {i: np.concatenate(v) for i, v in tri.items()}
 
 def distanza(p, T):

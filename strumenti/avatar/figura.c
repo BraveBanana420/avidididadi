@@ -83,7 +83,7 @@ static void arto(V A,V B,V C,V F0,float side,const An*r,int n,int nc,V*pal,V fin
     for(int i=0;i<nc;i++){float dg=360.f*(i+.5f)/nc,t=dg*D2R;float k=rilievo(mu,nm,STILE&&!banda&&s<.45f?s-.09f:s,dg*side,flex);GP[j][i]=add(p,add(mul(n2,r[j].rs*k*sinf(t)),mul(f2,r[j].rf*k*cosf(t)+r[j].of)));GU[j]=s;if(j&&!STILE){GC[j-1][i]=pal[r[j].c];if(banda&&j>=2&&r[j].s<.52f&&ang(360.f*(i+1)/nc,90*side)<19)GC[j-1][i]=ROSSO;}}}
   if(STILE)liscia(n-1,nc,banda?P_GAMBA:P_BRACCIO,side>0?1:-1);else maglia(n-1,nc,0);}
 static const An ABR[]={{-.225f,.004f,.004f,0,0},{-.165f,.052f,.052f,0,0},{-.05f,.074f,.076f,0,0},{.10f,.074f,.078f,0,0},{.24f,.066f,.073f,0,0},{.36f,.056f,.066f,0,0},{.47f,.051f,.063f,0,0},{.58f,.050f,.061f,0,0},{.70f,.048f,.056f,0,0},{.82f,.046f,.049f,0,0},{.93f,.045f,.043f,0,0},{1.05f,.047f,.042f,0,0},{1.17f,.049f,.042f,0,0},{1.30f,.047f,.040f,0,0},{1.48f,.041f,.035f,0,0},{1.70f,.034f,.029f,0,0},{1.705f,.040f,.034f,0,1},{1.97f,.038f,.031f,0,1},{2.0f,.028f,.022f,0,1}};
-static V BRC[6];static int PT[128][2],NPT;
+static V BRC[12];static int PT[128][2],NPT;
 #define PARTE(id) {if(NPT<128){PT[NPT][0]=id;PT[NPT++][1]=NT;}}
 static const Mu MBR[]={{.10f,90,.17f,62,.16f,0},{.12f,0,.15f,40,.05f,0},{.60f,0,.15f,44,.24f,.75f},{.40f,152,.17f,34,.24f,-.2f},{.44f,-150,.19f,36,.20f,-.2f},{.80f,180,.09f,40,-.08f,0},{.56f,88,.16f,20,-.10f,0},{.56f,-88,.16f,20,-.10f,0},{1.15f,52,.17f,36,.24f,.2f},{1.20f,-62,.17f,38,.17f,0},{1.22f,150,.18f,34,.10f,0},{.98f,180,.05f,26,.10f,.6f}};
 static const An AGA[]={{-.19f,.005f,.005f,0,0},{-.15f,.063f,.063f,0,0},{-.05f,.096f,.098f,0,0},{.12f,.107f,.109f,0,0},{.34f,.104f,.108f,.002f,0},{.50f,.102f,.107f,.003f,0},{.565f,.103f,.108f,.003f,1},{.57f,.080f,.086f,.004f,1},{.68f,.073f,.080f,.004f,2},{.79f,.066f,.073f,.003f,2},{.90f,.059f,.064f,.002f,2},{1.0f,.056f,.060f,0,2},{1.10f,.052f,.054f,0,2},{1.20f,.052f,.053f,-.004f,2},{1.31f,.051f,.052f,-.005f,2},{1.44f,.048f,.048f,-.005f,2},{1.60f,.041f,.043f,-.004f,2},{1.80f,.035f,.039f,-.002f,2},{2.0f,.036f,.040f,0,2}};
@@ -187,7 +187,10 @@ static void corpo(Key*k){
       st=add(mul(d,cosf(G)),mul(b,sinf(G)));Kn[i]=add(H[i],mul(d,GA));An_[i]=add(Kn[i],mul(st,GA));gp[i]=mul(b,-1);
       V fr=add(mul(b,-cosf(G)),mul(d,sinf(G)));float q=k->v[PIEDEP][i][0]*D2R;pd[i]=add(mul(fr,cosf(q)),mul(st,sinf(q)));pq[i]=add(mul(st,-cosf(q)),mul(fr,sinf(q)));continue;}
     {float fp=k->v[PIEDEP][i][0]*D2R,fy=k->v[PIEDEY][i][0]*D2R;pd[i]=rotY(rotX(v(0,0,1),fp),fy);pq[i]=rotY(rotX(v(0,1,0),fp),fy);}
-    Kn[i]=ik(H[i],&An_[i],GA,GA,gp[i]);if(len(sub(An_[i],vv(k->v[PIEDE][i])))>.004f)segna(3,len(sub(An_[i],vv(k->v[PIEDE][i]))),"piede staccato");
+    { // una gamba quasi distesa si distende davvero: sotto i 40 gradi di flessione il ginocchio si raddrizza, accorciando appena le ossa (3% al massimo)
+      float L=len(sub(An_[i],H[i])),gl=GA;if(L<2*GA){float fl=2*acosf(cl(L/(2*GA),-1,1))/D2R;if(fl<40){float s=cl((fl-15)/25,0,1);s=s*s*(3-2*s);gl=L*.5f/cosf(fl*(.42f+.58f*s)*.5f*D2R);}}
+      Kn[i]=ik(H[i],&An_[i],gl,gl,gp[i]);}
+    if(len(sub(An_[i],vv(k->v[PIEDE][i])))>.004f)segna(3,len(sub(An_[i],vv(k->v[PIEDE][i]))),"piede staccato");
     if(PGAMBA[i]){V st=nrm(sub(An_[i],Kn[i])),co=nrm(sub(Kn[i],H[i])),fr=nrm(sub(co,mul(st,dot(co,st))));float q=k->v[PIEDEP][i][0]*D2R;pd[i]=add(mul(fr,cosf(q)),mul(st,sinf(q)));pq[i]=add(mul(st,-cosf(q)),mul(fr,sinf(q)));}}
   NCAP=0;for(int i=0;i<2;i++){CAPS[NCAP++]=(Cap){H[i],Kn[i],.082f,"coscia"};CAPS[NCAP++]=(Cap){Kn[i],An_[i],.058f,"stinco"};CAPS[NCAP++]=(Cap){An_[i],add(An_[i],add(mul(pd[i],.12f),mul(pq[i],-.03f))),.05f,"piede"};}
   CAPS[NCAP++]=(Cap){add(P,mul(pu,.02f)),add(P,mul(pu,.10f)),.125f,"bacino"};CAPS[NCAP++]=(Cap){add(P,mul(pu,.22f)),sub(C0,mul(cu,.12f)),.108f,"busto"};
@@ -209,7 +212,7 @@ static void corpo(Key*k){
   V pl[2]={{0}};if(kb&&PRESA)for(int it=0;it<5;it++){V u=nrm(sub(cs,mul(kd,dot(cs,kd)))),g_[2],m=v(0,0,0);for(int i=0;i<2;i++){float s=i?-1:1;V fd=nrm(sub(h[i],E[i]));pl[i]=nrm(sub(mul(u,-s),mul(fd,dot(mul(u,-s),fd))));g_[i]=add(h[i],add(mul(fd,.086f),mul(pl[i],.032f)));m=add(m,mul(g_[i],.5f));}
     for(int i=0;i<2;i++){float s=i?-1:1;h[i]=add(h[i],sub(add(m,mul(u,.060f*s)),g_[i]));V dd=nrm(sub(h[i],S[i]));V po=pol[i];E[i]=ik(S[i],&h[i],BR1,BR2,po);pol[i]=nrm(sub(po,mul(dd,dot(po,dd))));}}
   if(getenv("GINOCCHIO")&&!REG)fprintf(stderr,"%.3f %.3f %.3f\n",Kn[0].x,Kn[0].y,Kn[0].z);
-  TRK[0]=h[0];TRK[1]=E[0];for(int i=0;i<2;i++){BRC[i*3]=S[i];BRC[i*3+1]=E[i];BRC[i*3+2]=h[i];}{V c=v(0,0,0);float m=0;
+  TRK[0]=h[0];TRK[1]=E[0];for(int i=0;i<2;i++){BRC[i*3]=S[i];BRC[i*3+1]=E[i];BRC[i*3+2]=h[i];BRC[6+i*3]=H[i];BRC[7+i*3]=Kn[i];BRC[8+i*3]=An_[i];}{V c=v(0,0,0);float m=0;
   #define MS(q,w) {c=add(c,mul(q,w));m+=w;}
   MS(add(P,mul(pu,.02f)),.14f)MS(mix(P,C0,.62f),.36f)MS(add(C0,mul(cu,.25f)),.08f)for(int i=0;i<2;i++){MS(mix(H[i],Kn[i],.43f),.10f)MS(mix(Kn[i],An_[i],.43f),.0465f)MS(An_[i],.0145f)MS(mix(S[i],E[i],.44f),.028f)MS(mix(E[i],h[i],.6f),.022f)}
   if(kb)MS(add(hm,mul(kd,KBD)),.20f)BAR=mul(c,1/m);}
@@ -220,7 +223,7 @@ static void corpo(Key*k){
   V hu=RH(v(0,1,0)),hf=RH(v(0,0,1)),hs_=RH(v(1,0,0));V nk=add(C0,sub(mul(cu,.065f),mul(cf,.006f)));V hb=add(nk,add(mul(nrm(add(cu,mul(hu,.6f))),.084f),mul(hf,.010f)));V hc=add(hb,add(mul(hu,.098f),mul(hf,.012f)));
   JC=200;{int t0=NT;if(STILE){V q0=sub(nk,mul(cu,.01f)),q3=add(hb,add(mul(hu,.055f),mul(hf,.004f)));V q1=add(q0,mul(cu,.05f)),q2=sub(q3,mul(hu,.05f));int n=12,nc=24;for(int j=0;j<=n;j++){float t=(float)j/n,m=1-t;V p=add(add(mul(q0,m*m*m),mul(q1,3*m*m*t)),add(mul(q2,3*m*t*t),mul(q3,t*t*t)));V sx=nrm(mix(cs,hs_,t)),fx=nrm(mix(cf,hf,t));float r=mixf(.076f,.058f,ss(0,.60f,t))-.012f*ss(.7f,1,t);GU[j]=0;for(int i=0;i<nc;i++){float a=2*PI*(i+.5f)/nc;GP[j][i]=add(p,add(mul(sx,(r+.034f*gau(t,.24f))*sinf(a)),mul(fx,r*1.04f*cosf(a))));}}liscia(n,nc,P_COLLO,1);}else limb(nk,add(hb,mul(hu,.02f)),.068f,.058f,9,SK);}CAPS[NCAP++]=(Cap){add(hb,mul(hu,.03f)),add(hc,mul(hu,.05f)),.088f,"testa"};push();X.o=hc;X.x=hs_;X.y=hu;X.z=hf;JC=220;testa();pop();
   Xf PR[2];PIV=v(0,0,0);V pb[2]={SK,FASCIA},pg[3]={NERO,ROSSO,NERO2};
-  for(int i=0;i<2;i++){float s=i?-1:1;V fd=nrm(sub(h[i],E[i]));V pn=vv(k->v[PALMO][i]);if(len(pn)<.1f)pn=mul(cs,-s);if(HM==SFERA){float q=cosf(k->v[SFERA][i][1]*D2R*.5f);pn=add(sf[i],mul(cs,-1.4f*s*q*q*q*q));}V dv=fd;if((HM==MONDO&&k->v[PALMO][i][1]<-.7f)){dv=nrm(add(by,mul(bx,-.12f*s)));pn=v(0,-1,0);}else if(HM==MONDO&&k->v[PALMO][i][2]>.7f)dv=nrm(add(v(0,1,0),mul(bx,-.12f*s)));pn=nrm(sub(pn,mul(dv,dot(pn,dv))));
+  for(int i=0;i<2;i++){float s=i?-1:1;V fd=nrm(sub(h[i],E[i]));V pn=vv(k->v[PALMO][i]);if(len(pn)<.1f)pn=mul(cs,-s);if(HM==SFERA){float q=cosf(k->v[SFERA][i][1]*D2R*.5f);pn=add(sf[i],mul(cs,-1.4f*s*q*q*q*q));}V dv=fd;if(HM==MONDO&&k->v[PALMO][i][1]<-.5f){float w=ss(.5f,.7f,-k->v[PALMO][i][1]);dv=nrm(mix(fd,nrm(add(by,mul(bx,-.12f*s))),w));pn=mix(nrm(pn),v(0,-1,0),w);} /* la mano appoggiata si stacca da terra senza scatti */else if(HM==MONDO&&k->v[PALMO][i][2]>.7f)dv=nrm(add(v(0,1,0),mul(bx,-.12f*s)));pn=nrm(sub(pn,mul(dv,dot(pn,dv))));
     if(kb&&PRESA)pn=pl[i];else if(kb){V a=nrm(sub(bx,mul(fd,dot(bx,fd))));if(HM==TRONCO)a=nrm(sub(cs,mul(fd,dot(cs,fd))));pn=nrm(cross(a,fd));if(dot(pn,v(0,-1,0))<0)pn=mul(pn,-1);}
     PIV=add(PIV,mul(add(h[i],add(mul(dv,PRESA?.086f:.078f),mul(pn,PRESA?.032f:.026f))),.5f));
     V lato=nrm(cross(dv,pn));JC=300+i*50;PARTE(10+i)arto(S[i],E[i],h[i],mul(pol[i],-1),s,ABR,19,12,pb,(HM==MONDO&&k->v[PALMO][i][1]<-.7f)?bx:lato,.17f,MBR,12,0);JC=340+i;PARTE(20+i)V sg=cross(dv,mul(pn,-1));mano(h[i],dv,mul(pn,-1),s,k->v[PUGNO][i][0]);PARTE(30+i)
@@ -317,7 +320,7 @@ static void atlante(int L){ // L = lato del riquadro, 4x2 riquadri
       if(m)p=mix(p,v(.012f,.012f,.02f),.62f);}
       unsigned char*o=b+(q*L+x)*3;o[0]=255*powf(cl(p.x,0,1),1/2.2f);o[1]=255*powf(cl(p.y,0,1),1/2.2f);o[2]=255*powf(cl(p.z,0,1),1/2.2f);}fwrite(b,1,L*4*3,stdout);}}
 static void parti(void){Key k=pose(0);orologio(0);NT=0;NPT=0;OBJ=1;X=(Xf){{0,0,0},{1,0,0},{0,1,0},{0,0,1}};corpo(&k);for(int i=0;i<NPT;i++)printf("%d %d\n",PT[i][0],PT[i][1]);printf("-1 %d\n",NT);} // da quale triangolo comincia ogni parte (contatti.py)
-static void braccia(int n){for(int f=0;f<n;f++){float t=DUR*f/n;orologio(t);Key k=pose(t);NT=0;OBJ=1;X=(Xf){{0,0,0},{1,0,0},{0,1,0},{0,0,1}};corpo(&k);for(int i=0;i<6;i++)printf("%.4f %.4f %.4f ",BRC[i].x,BRC[i].y,BRC[i].z);printf("\n");}} // spalla, gomito, polso: destro e sinistro
+static void braccia(int n){for(int f=0;f<n;f++){float t=DUR*f/n;orologio(t);Key k=pose(t);NT=0;OBJ=1;X=(Xf){{0,0,0},{1,0,0},{0,1,0},{0,0,1}};corpo(&k);for(int i=0;i<12;i++)printf("%.4f %.4f %.4f ",BRC[i].x,BRC[i].y,BRC[i].z);printf("\n");}} // spalla, gomito, polso, poi anca, ginocchio, caviglia: destro e sinistro
 static void geometria(int n){ // n istanti: int32 istanti, triangoli; poi per triangolo 3x(u,v) float + colore 3 float; poi posizioni float per istante
   char*gira=0;for(int f=0;f<n;f++){float t=DUR*f/n;orologio(t);Key k=pose(t);NT=0;OBJ=1;X=(Xf){{0,0,0},{1,0,0},{0,1,0},{0,0,1}};corpo(&k);
     if(!f){fwrite(&n,4,1,stdout);fwrite(&NT,4,1,stdout);gira=calloc(NT,1);for(int i=0;i<NT;i++){Tri*q=&T[i];V m=add(q->vn[0],add(q->vn[1],q->vn[2]));gira[i]=q->lis&&dot(cross(sub(q->p[1],q->p[0]),sub(q->p[2],q->p[0])),m)<0;

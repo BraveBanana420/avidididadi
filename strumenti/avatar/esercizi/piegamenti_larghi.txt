@@ -18,7 +18,7 @@ bacino 0 0.40 -0.480
 bacino_pitch 75
 schiena 1
 testa -28
-piedi 0.09 0.19 -1.30
+piedi 0.09 0.19 -1.317
 piedi_pitch 72
 respiro 0.3
 scapole 0 0.012
@@ -56,7 +56,7 @@ bacino 0 0.403 -0.480
 bacino_pitch 74.5
 schiena 3
 testa -27
-piedi 0.09 0.19 -1.30
+piedi 0.09 0.19 -1.317
 piedi_pitch 72
 respiro 0
 scapole 0 0.026
