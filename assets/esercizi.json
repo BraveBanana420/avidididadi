@@ -7888,9 +7888,9 @@
  },
  {
   "id": "Frogstand",
-  "nome": "Posizione della rana",
-  "nome_en": "Frogstand",
-  "nome_el": "Ισορροπία του βατράχου",
+  "nome": "Corvo",
+  "nome_en": "Crow Pose",
+  "nome_el": "Στάση του κορακιού",
   "tipo": "forza",
   "schema": "spalle",
   "livello": "avanzato",

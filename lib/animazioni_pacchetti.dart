@@ -94,7 +94,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'lento_avanti_muscoli': ('b57752b98b9c9c4aefcff1fd402c2dea79876b1efb494917d3555b11080379d4', 452),
   'lento_elastico_muscoli': ('832069038b9005f99f8c21cae7e3571af956acd28ffad0e293cc5308a7d29444', 385),
   'lento_manubri_muscoli': ('0f912cdbd67cb562d13603bda158f85e4a8f0b7fc0667397b962d8d3244a3a84', 407),
-  'mezzaluna_muscoli': ('978b91a33cca8e5275619eb361c8af5f1c6a5d3a9737ca9f23c1cb14684a3071', 724),
+  'mezzaluna_muscoli': ('6daf089470724746db342b776d9db404ac1b4249c875d1a0bf9a2933358aeb9b', 723),
   'mountain_climber_muscoli': ('a11e716eb540b790dc4bf85f24cb1550aad32b4b411136373be0e4456eb1be4f', 417),
   'mulino_muscoli': ('dbaaafe17881ce7caa36adb9d866476789f6ade01e0c1aeb7b2aecf11b3b68cd', 515),
   'otto_kettlebell_muscoli': ('f47c96edfd1fbfcb0ab9fd3c0265468c07e961fad42fa4886260c024495d7c05', 777),
@@ -179,7 +179,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'spalla_muscoli': ('51f732c3f232ac098083f06634db319284bf4928620c647c3130dd2a3f9d8384', 398),
   'split_squat_muscoli': ('7ec19c09034e15f5f2342b53b3644eab2dd51f565c138dbe18f9e1f65569b67b', 415),
   'split_squat_multipower_muscoli': ('8cedf05bcf1ccad61640813b5fd78db8b8c66121fae82c1c7565614d29e80313', 423),
-  'sprawl_muscoli': ('040d742814689e0f95b6a1b7940701b10adc21a5dfb4d2a97ed4b72e288e6143', 850),
+  'sprawl_muscoli': ('57ff1df18829802c6da205a95cc7cf1b47363ba85dee955a352566114a6137f5', 791),
   'squat_muscoli': ('f104cada0d98d9e9391a124d1ca6f5b7b4d1f42f94c0eb76bff0d4b3a7098036', 587),
   'squat_bilanciere_muscoli': ('69c4c17f33d44adc663f1acaacf4f19fc79107a36b918de5882b7c25f4f7f184', 516),
   'squat_cosacco_muscoli': ('83d49db32b100fcdcbff71a966fba7e3fa3b4c441e7b911db7403a1dcd4d9d93', 905),
@@ -223,7 +223,7 @@ const pacchettiNellApp = <String, (String, int)>{
 
 /// Il numero del catalogo (esercizi e animazioni) compreso nell'app: ne vale
 /// uno scaricato solo se è più alto. Sale quando cambia l'impronta.
-const numeroCatalogo = 14;
+const numeroCatalogo = 15;
 // ignore: unused_element
 const _improntaCatalogo =
-    '0b3ba52f1ec1142dd824567c326bd730abbfa27ac2871e0bd3ebdfc692324f11';
+    '41cd8dc01b6d8df6099e247e9bce5b120e6b6c535b1d262cc791306e93660788';

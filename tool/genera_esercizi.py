@@ -1351,7 +1351,7 @@ NUOVI = [
         'Ξεκίνα σε σανίδα με τεντωμένα χέρια, παλάμες κάτω από τους ώμους.',
         'Πήδα μπροστά και προσγειώσου σε βαθύ κάθισμα, με τα πέλματα έξω από τα χέρια και τις φτέρνες κάτω. Κράτα τις παλάμες στο πάτωμα και το στήθος ψηλά.',
         'Πήδα πίσω σε σανίδα χωρίς να πέσει η λεκάνη και επανάλαβε.']),
-    ('Frogstand', ('Posizione della rana', 'Frogstand', 'Ισορροπία του βατράχου'), '', 'spalle', 'avanzato',
+    ('Frogstand', ('Corvo', 'Crow Pose', 'Στάση του κορακιού'), '', 'spalle', 'avanzato',
      ['deltoids', 'triceps'], ['abs', 'chest', 'forearm'], [
         'Accovacciati, mani a terra larghe come le spalle e dita aperte. Piega i gomiti e appoggia le ginocchia sulla parte alta delle braccia.',
         'Sposta piano il peso in avanti sulle mani finché i piedi si staccano da terra.',
