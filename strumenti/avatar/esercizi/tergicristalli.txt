@@ -1,0 +1,1318 @@
+# tergicristalli: sulla schiena, braccia aperte, le gambe tese e unite scendono da un lato all'altro
+muscoli addominali obliqui
+muscoli_secondari quadricipiti
+durata 5
+tre_d si
+elastico 0
+morbido 0.05
+assi_mondo 1
+camera_yaw 52
+camera_altezza 16
+camera_centro 0 0.45 0
+zoom 0.98
+palmo 0 -1 0
+gomiti 0.1 -1 0
+piede_gamba si
+piedi_pitch -25
+# contatto voluto: gomito_dx fuori
+# contatto voluto: gomito_sx fuori
+tempo 0.000
+bacino 0 0.1256 0
+bacino_pitch -90.00
+bacino_roll 90
+schiena 3.55
+laterale -0.00
+torsione 0.00
+testa 5
+anca_dx 91.15 1.50 3
+mani_mondo_dx -0.4266 0.023 -0.7335
+anca_sx 91.15 1.50 3
+mani_mondo_sx -0.4266 0.023 0.7335
+respiro 0.00
+tempo 0.050
+bacino 0 0.1268 0
+bacino_pitch -87.56
+bacino_roll 90
+schiena 3.27
+laterale -0.14
+torsione 2.44
+testa 5
+anca_dx 91.15 -0.50 3
+mani_mondo_dx -0.4267 0.023 -0.7334
+anca_sx 91.15 3.50 3
+mani_mondo_sx -0.4267 0.023 0.7336
+respiro 0.07
+tempo 0.100
+bacino 0 0.1298 0
+bacino_pitch -85.13
+bacino_roll 90
+schiena 2.57
+laterale -0.22
+torsione 4.86
+testa 5
+anca_dx 91.15 -2.48 3
+mani_mondo_dx -0.4268 0.023 -0.7333
+anca_sx 91.15 5.48 3
+mani_mondo_sx -0.4268 0.023 0.7337
+respiro 0.15
+tempo 0.150
+bacino 0 0.1332 0
+bacino_pitch -82.74
+bacino_roll 90
+schiena 1.77
+laterale -0.23
+torsione 7.25
+testa 5
+anca_dx 91.15 -4.44 3
+mani_mondo_dx -0.4269 0.023 -0.7333
+anca_sx 91.15 7.44 3
+mani_mondo_sx -0.4269 0.023 0.7337
+respiro 0.22
+tempo 0.200
+bacino 0 0.1362 0
+bacino_pitch -80.41
+bacino_roll 90
+schiena 1.07
+laterale -0.18
+torsione 9.59
+testa 5
+anca_dx 91.16 -6.35 3
+mani_mondo_dx -0.4270 0.023 -0.7334
+anca_sx 91.16 9.35 3
+mani_mondo_sx -0.4270 0.023 0.7337
+respiro 0.29
+tempo 0.250
+bacino 0 0.1390 0
+bacino_pitch -78.14
+bacino_roll 90
+schiena 0.43
+laterale -0.09
+torsione 11.86
+testa 5
+anca_dx 91.16 -8.20 3
+mani_mondo_dx -0.4270 0.023 -0.7334
+anca_sx 91.16 11.20 3
+mani_mondo_sx -0.4270 0.023 0.7336
+respiro 0.36
+tempo 0.300
+bacino 0 0.1416 0
+bacino_pitch -75.96
+bacino_roll 90
+schiena -0.16
+laterale 0.04
+torsione 14.04
+testa 5
+anca_dx 91.17 -9.98 3
+mani_mondo_dx -0.4270 0.023 -0.7335
+anca_sx 91.17 12.98 3
+mani_mondo_sx -0.4270 0.023 0.7335
+respiro 0.43
+tempo 0.350
+bacino 0 0.1439 0
+bacino_pitch -73.88
+bacino_roll 90
+schiena -0.70
+laterale 0.20
+torsione 16.12
+testa 5
+anca_dx 91.18 -11.69 3
+mani_mondo_dx -0.4270 0.023 -0.7337
+anca_sx 91.18 14.69 3
+mani_mondo_sx -0.4270 0.023 0.7333
+respiro 0.49
+tempo 0.400
+bacino 0 0.1461 0
+bacino_pitch -71.90
+bacino_roll 90
+schiena -1.19
+laterale 0.39
+torsione 18.09
+testa 5
+anca_dx 91.19 -13.30 3
+mani_mondo_dx -0.4269 0.023 -0.7338
+anca_sx 91.19 16.30 3
+mani_mondo_sx -0.4269 0.023 0.7332
+respiro 0.55
+tempo 0.450
+bacino 0 0.1481 0
+bacino_pitch -70.05
+bacino_roll 90
+schiena -1.62
+laterale 0.59
+torsione 19.94
+testa 5
+anca_dx 91.19 -14.82 3
+mani_mondo_dx -0.4269 0.023 -0.7340
+anca_sx 91.19 17.82 3
+mani_mondo_sx -0.4269 0.023 0.7330
+respiro 0.60
+tempo 0.500
+bacino 0 0.1498 0
+bacino_pitch -68.32
+bacino_roll 90
+schiena -1.99
+laterale 0.79
+torsione 21.67
+testa 5
+anca_dx 91.20 -16.24 3
+mani_mondo_dx -0.4269 0.023 -0.7341
+anca_sx 91.20 19.24 3
+mani_mondo_sx -0.4269 0.023 0.7329
+respiro 0.66
+tempo 0.550
+bacino 0 0.1513 0
+bacino_pitch -66.72
+bacino_roll 90
+schiena -2.30
+laterale 0.99
+torsione 23.26
+testa 5
+anca_dx 91.21 -17.55 3
+mani_mondo_dx -0.4268 0.023 -0.7343
+anca_sx 91.21 20.55 3
+mani_mondo_sx -0.4268 0.023 0.7327
+respiro 0.71
+tempo 0.600
+bacino 0 0.1526 0
+bacino_pitch -65.25
+bacino_roll 90
+schiena -2.57
+laterale 1.18
+torsione 24.72
+testa 5
+anca_dx 91.22 -18.75 3
+mani_mondo_dx -0.4267 0.023 -0.7344
+anca_sx 91.22 21.75 3
+mani_mondo_sx -0.4267 0.023 0.7326
+respiro 0.75
+tempo 0.650
+bacino 0 0.1538 0
+bacino_pitch -63.91
+bacino_roll 90
+schiena -2.81
+laterale 1.37
+torsione 26.05
+testa 5
+anca_dx 91.23 -19.84 3
+mani_mondo_dx -0.4267 0.023 -0.7346
+anca_sx 91.23 22.84 3
+mani_mondo_sx -0.4267 0.023 0.7325
+respiro 0.79
+tempo 0.700
+bacino 0 0.1548 0
+bacino_pitch -62.71
+bacino_roll 90
+schiena -3.02
+laterale 1.55
+torsione 27.25
+testa 5
+anca_dx 91.24 -20.82 3
+mani_mondo_dx -0.4266 0.023 -0.7347
+anca_sx 91.24 23.82 3
+mani_mondo_sx -0.4266 0.023 0.7323
+respiro 0.83
+tempo 0.750
+bacino 0 0.1558 0
+bacino_pitch -61.64
+bacino_roll 90
+schiena -3.20
+laterale 1.72
+torsione 28.31
+testa 5
+anca_dx 91.25 -21.70 3
+mani_mondo_dx -0.4266 0.023 -0.7348
+anca_sx 91.25 24.70 3
+mani_mondo_sx -0.4266 0.023 0.7322
+respiro 0.86
+tempo 0.800
+bacino 0 0.1565 0
+bacino_pitch -60.70
+bacino_roll 90
+schiena -3.34
+laterale 1.87
+torsione 29.25
+testa 5
+anca_dx 91.25 -22.47 3
+mani_mondo_dx -0.4265 0.023 -0.7349
+anca_sx 91.25 25.47 3
+mani_mondo_sx -0.4265 0.023 0.7321
+respiro 0.89
+tempo 0.850
+bacino 0 0.1572 0
+bacino_pitch -59.87
+bacino_roll 90
+schiena -3.46
+laterale 2.01
+torsione 30.07
+testa 5
+anca_dx 91.26 -23.14 3
+mani_mondo_dx -0.4265 0.023 -0.7350
+anca_sx 91.26 26.14 3
+mani_mondo_sx -0.4265 0.023 0.7320
+respiro 0.91
+tempo 0.900
+bacino 0 0.1577 0
+bacino_pitch -59.17
+bacino_roll 90
+schiena -3.55
+laterale 2.11
+torsione 30.77
+testa 5
+anca_dx 91.27 -23.72 3
+mani_mondo_dx -0.4265 0.023 -0.7351
+anca_sx 91.27 26.72 3
+mani_mondo_sx -0.4265 0.023 0.7320
+respiro 0.93
+tempo 0.950
+bacino 0 0.1582 0
+bacino_pitch -58.57
+bacino_roll 90
+schiena -3.64
+laterale 2.22
+torsione 31.36
+testa 5
+anca_dx 91.27 -24.21 3
+mani_mondo_dx -0.4264 0.023 -0.7351
+anca_sx 91.27 27.21 3
+mani_mondo_sx -0.4264 0.023 0.7319
+respiro 0.95
+tempo 1.000
+bacino 0 0.1588 0
+bacino_pitch -58.08
+bacino_roll 90
+schiena -3.75
+laterale 2.34
+torsione 31.85
+testa 5
+anca_dx 91.28 -24.61 3
+mani_mondo_dx -0.4264 0.023 -0.7352
+anca_sx 91.28 27.61 3
+mani_mondo_sx -0.4264 0.023 0.7318
+respiro 0.97
+tempo 1.050
+bacino 0 0.1597 0
+bacino_pitch -57.68
+bacino_roll 90
+schiena -3.92
+laterale 2.48
+torsione 32.23
+testa 5
+anca_dx 91.28 -24.94 3
+mani_mondo_dx -0.4263 0.023 -0.7353
+anca_sx 91.28 27.94 3
+mani_mondo_sx -0.4263 0.023 0.7317
+respiro 0.98
+tempo 1.100
+bacino 0 0.1605 0
+bacino_pitch -57.38
+bacino_roll 90
+schiena -4.10
+laterale 2.62
+torsione 32.53
+testa 5
+anca_dx 91.28 -25.18 3
+mani_mondo_dx -0.4262 0.023 -0.7354
+anca_sx 91.28 28.18 3
+mani_mondo_sx -0.4262 0.023 0.7316
+respiro 0.99
+tempo 1.150
+bacino 0 0.1614 0
+bacino_pitch -57.17
+bacino_roll 90
+schiena -4.26
+laterale 2.75
+torsione 32.73
+testa 5
+anca_dx 91.28 -25.36 3
+mani_mondo_dx -0.4262 0.023 -0.7355
+anca_sx 91.28 28.36 3
+mani_mondo_sx -0.4262 0.023 0.7315
+respiro 0.99
+tempo 1.200
+bacino 0 0.1619 0
+bacino_pitch -57.04
+bacino_roll 90
+schiena -4.38
+laterale 2.83
+torsione 32.85
+testa 5
+anca_dx 91.29 -25.46 3
+mani_mondo_dx -0.4261 0.023 -0.7355
+anca_sx 91.29 28.46 3
+mani_mondo_sx -0.4261 0.023 0.7315
+respiro 1.00
+tempo 1.250
+bacino 0 0.1623 0
+bacino_pitch -57.00
+bacino_roll 90
+schiena -4.46
+laterale 2.89
+torsione 32.89
+testa 5
+anca_dx 91.29 -25.49 3
+mani_mondo_dx -0.4261 0.023 -0.7356
+anca_sx 91.29 28.49 3
+mani_mondo_sx -0.4261 0.023 0.7314
+respiro 1.00
+tempo 1.300
+bacino 0 0.1625 0
+bacino_pitch -57.04
+bacino_roll 90
+schiena -4.50
+laterale 2.91
+torsione 32.84
+testa 5
+anca_dx 91.29 -25.46 3
+mani_mondo_dx -0.4261 0.023 -0.7356
+anca_sx 91.29 28.46 3
+mani_mondo_sx -0.4261 0.023 0.7314
+respiro 1.00
+tempo 1.350
+bacino 0 0.1625 0
+bacino_pitch -57.17
+bacino_roll 90
+schiena -4.51
+laterale 2.90
+torsione 32.72
+testa 5
+anca_dx 91.28 -25.36 3
+mani_mondo_dx -0.4261 0.023 -0.7356
+anca_sx 91.28 28.36 3
+mani_mondo_sx -0.4261 0.023 0.7314
+respiro 0.99
+tempo 1.400
+bacino 0 0.1624 0
+bacino_pitch -57.38
+bacino_roll 90
+schiena -4.49
+laterale 2.87
+torsione 32.51
+testa 5
+anca_dx 91.28 -25.18 3
+mani_mondo_dx -0.4261 0.023 -0.7356
+anca_sx 91.28 28.18 3
+mani_mondo_sx -0.4261 0.023 0.7314
+respiro 0.99
+tempo 1.450
+bacino 0 0.1621 0
+bacino_pitch -57.68
+bacino_roll 90
+schiena -4.44
+laterale 2.80
+torsione 32.21
+testa 5
+anca_dx 91.28 -24.94 3
+mani_mondo_dx -0.4261 0.023 -0.7355
+anca_sx 91.28 27.94 3
+mani_mondo_sx -0.4261 0.023 0.7315
+respiro 0.98
+tempo 1.500
+bacino 0 0.1616 0
+bacino_pitch -58.08
+bacino_roll 90
+schiena -4.35
+laterale 2.70
+torsione 31.82
+testa 5
+anca_dx 91.28 -24.61 3
+mani_mondo_dx -0.4262 0.023 -0.7355
+anca_sx 91.28 27.61 3
+mani_mondo_sx -0.4262 0.023 0.7315
+respiro 0.97
+tempo 1.550
+bacino 0 0.1608 0
+bacino_pitch -58.57
+bacino_roll 90
+schiena -4.20
+laterale 2.56
+torsione 31.34
+testa 5
+anca_dx 91.27 -24.21 3
+mani_mondo_dx -0.4262 0.023 -0.7354
+anca_sx 91.27 27.21 3
+mani_mondo_sx -0.4262 0.023 0.7316
+respiro 0.95
+tempo 1.600
+bacino 0 0.1598 0
+bacino_pitch -59.17
+bacino_roll 90
+schiena -4.01
+laterale 2.39
+torsione 30.75
+testa 5
+anca_dx 91.27 -23.72 3
+mani_mondo_dx -0.4263 0.023 -0.7353
+anca_sx 91.27 26.72 3
+mani_mondo_sx -0.4263 0.023 0.7318
+respiro 0.93
+tempo 1.650
+bacino 0 0.1586 0
+bacino_pitch -59.87
+bacino_roll 90
+schiena -3.76
+laterale 2.18
+torsione 30.05
+testa 5
+anca_dx 91.26 -23.14 3
+mani_mondo_dx -0.4264 0.023 -0.7351
+anca_sx 91.26 26.14 3
+mani_mondo_sx -0.4264 0.023 0.7319
+respiro 0.91
+tempo 1.700
+bacino 0 0.1573 0
+bacino_pitch -60.70
+bacino_roll 90
+schiena -3.50
+laterale 1.96
+torsione 29.24
+testa 5
+anca_dx 91.25 -22.47 3
+mani_mondo_dx -0.4265 0.023 -0.7350
+anca_sx 91.25 25.47 3
+mani_mondo_sx -0.4265 0.023 0.7320
+respiro 0.89
+tempo 1.750
+bacino 0 0.1560 0
+bacino_pitch -61.64
+bacino_roll 90
+schiena -3.25
+laterale 1.75
+torsione 28.31
+testa 5
+anca_dx 91.25 -21.70 3
+mani_mondo_dx -0.4266 0.023 -0.7348
+anca_sx 91.25 24.70 3
+mani_mondo_sx -0.4266 0.023 0.7322
+respiro 0.86
+tempo 1.800
+bacino 0 0.1549 0
+bacino_pitch -62.71
+bacino_roll 90
+schiena -3.02
+laterale 1.56
+torsione 27.25
+testa 5
+anca_dx 91.24 -20.82 3
+mani_mondo_dx -0.4266 0.023 -0.7347
+anca_sx 91.24 23.82 3
+mani_mondo_sx -0.4266 0.023 0.7323
+respiro 0.83
+tempo 1.850
+bacino 0 0.1538 0
+bacino_pitch -63.91
+bacino_roll 90
+schiena -2.81
+laterale 1.37
+torsione 26.05
+testa 5
+anca_dx 91.23 -19.84 3
+mani_mondo_dx -0.4267 0.023 -0.7346
+anca_sx 91.23 22.84 3
+mani_mondo_sx -0.4267 0.023 0.7325
+respiro 0.79
+tempo 1.900
+bacino 0 0.1526 0
+bacino_pitch -65.25
+bacino_roll 90
+schiena -2.58
+laterale 1.19
+torsione 24.72
+testa 5
+anca_dx 91.22 -18.75 3
+mani_mondo_dx -0.4267 0.023 -0.7344
+anca_sx 91.22 21.75 3
+mani_mondo_sx -0.4267 0.023 0.7326
+respiro 0.75
+tempo 1.950
+bacino 0 0.1514 0
+bacino_pitch -66.72
+bacino_roll 90
+schiena -2.32
+laterale 1.00
+torsione 23.26
+testa 5
+anca_dx 91.21 -17.55 3
+mani_mondo_dx -0.4268 0.023 -0.7343
+anca_sx 91.21 20.55 3
+mani_mondo_sx -0.4268 0.023 0.7327
+respiro 0.71
+tempo 2.000
+bacino 0 0.1499 0
+bacino_pitch -68.32
+bacino_roll 90
+schiena -2.01
+laterale 0.80
+torsione 21.67
+testa 5
+anca_dx 91.20 -16.24 3
+mani_mondo_dx -0.4268 0.023 -0.7341
+anca_sx 91.20 19.24 3
+mani_mondo_sx -0.4268 0.023 0.7329
+respiro 0.66
+tempo 2.050
+bacino 0 0.1482 0
+bacino_pitch -70.05
+bacino_roll 90
+schiena -1.63
+laterale 0.59
+torsione 19.94
+testa 5
+anca_dx 91.19 -14.82 3
+mani_mondo_dx -0.4269 0.023 -0.7340
+anca_sx 91.19 17.82 3
+mani_mondo_sx -0.4269 0.023 0.7330
+respiro 0.60
+tempo 2.100
+bacino 0 0.1462 0
+bacino_pitch -71.90
+bacino_roll 90
+schiena -1.19
+laterale 0.39
+torsione 18.09
+testa 5
+anca_dx 91.19 -13.30 3
+mani_mondo_dx -0.4269 0.023 -0.7338
+anca_sx 91.19 16.30 3
+mani_mondo_sx -0.4269 0.023 0.7332
+respiro 0.55
+tempo 2.150
+bacino 0 0.1440 0
+bacino_pitch -73.88
+bacino_roll 90
+schiena -0.70
+laterale 0.20
+torsione 16.12
+testa 5
+anca_dx 91.18 -11.69 3
+mani_mondo_dx -0.4270 0.023 -0.7337
+anca_sx 91.18 14.69 3
+mani_mondo_sx -0.4270 0.023 0.7333
+respiro 0.49
+tempo 2.200
+bacino 0 0.1416 0
+bacino_pitch -75.96
+bacino_roll 90
+schiena -0.16
+laterale 0.04
+torsione 14.04
+testa 5
+anca_dx 91.17 -9.98 3
+mani_mondo_dx -0.4270 0.023 -0.7335
+anca_sx 91.17 12.98 3
+mani_mondo_sx -0.4270 0.023 0.7335
+respiro 0.43
+tempo 2.250
+bacino 0 0.1390 0
+bacino_pitch -78.14
+bacino_roll 90
+schiena 0.42
+laterale -0.09
+torsione 11.86
+testa 5
+anca_dx 91.16 -8.20 3
+mani_mondo_dx -0.4270 0.023 -0.7334
+anca_sx 91.16 11.20 3
+mani_mondo_sx -0.4270 0.023 0.7336
+respiro 0.36
+tempo 2.300
+bacino 0 0.1363 0
+bacino_pitch -80.41
+bacino_roll 90
+schiena 1.06
+laterale -0.18
+torsione 9.59
+testa 5
+anca_dx 91.16 -6.35 3
+mani_mondo_dx -0.4270 0.023 -0.7334
+anca_sx 91.16 9.35 3
+mani_mondo_sx -0.4270 0.023 0.7337
+respiro 0.29
+tempo 2.350
+bacino 0 0.1333 0
+bacino_pitch -82.74
+bacino_roll 90
+schiena 1.77
+laterale -0.22
+torsione 7.25
+testa 5
+anca_dx 91.15 -4.44 3
+mani_mondo_dx -0.4269 0.023 -0.7333
+anca_sx 91.15 7.44 3
+mani_mondo_sx -0.4269 0.023 0.7337
+respiro 0.22
+tempo 2.400
+bacino 0 0.1298 0
+bacino_pitch -85.13
+bacino_roll 90
+schiena 2.57
+laterale -0.22
+torsione 4.86
+testa 5
+anca_dx 91.15 -2.48 3
+mani_mondo_dx -0.4268 0.023 -0.7333
+anca_sx 91.15 5.48 3
+mani_mondo_sx -0.4268 0.023 0.7337
+respiro 0.15
+tempo 2.450
+bacino 0 0.1268 0
+bacino_pitch -87.56
+bacino_roll 90
+schiena 3.27
+laterale -0.14
+torsione 2.44
+testa 5
+anca_dx 91.15 -0.50 3
+mani_mondo_dx -0.4267 0.023 -0.7334
+anca_sx 91.15 3.50 3
+mani_mondo_sx -0.4267 0.023 0.7336
+respiro 0.07
+tempo 2.500
+bacino 0 0.1255 0
+bacino_pitch -90.00
+bacino_roll 90
+schiena 3.59
+laterale -0.00
+torsione 0.00
+testa 5
+anca_dx 91.15 1.50 3
+mani_mondo_dx -0.4266 0.023 -0.7335
+anca_sx 91.15 1.50 3
+mani_mondo_sx -0.4266 0.023 0.7335
+respiro 0.00
+tempo 2.550
+bacino 0 0.1268 0
+bacino_pitch -92.44
+bacino_roll 90
+schiena 3.27
+laterale 0.14
+torsione -2.44
+testa 5
+anca_dx 91.15 3.50 3
+mani_mondo_dx -0.4266 0.023 -0.7336
+anca_sx 91.15 -0.50 3
+mani_mondo_sx -0.4266 0.023 0.7334
+respiro 0.07
+tempo 2.600
+bacino 0 0.1298 0
+bacino_pitch -94.87
+bacino_roll 90
+schiena 2.57
+laterale 0.22
+torsione -4.86
+testa 5
+anca_dx 91.15 5.48 3
+mani_mondo_dx -0.4268 0.023 -0.7337
+anca_sx 91.15 -2.48 3
+mani_mondo_sx -0.4268 0.023 0.7333
+respiro 0.15
+tempo 2.650
+bacino 0 0.1332 0
+bacino_pitch -97.26
+bacino_roll 90
+schiena 1.77
+laterale 0.23
+torsione -7.25
+testa 5
+anca_dx 91.15 7.44 3
+mani_mondo_dx -0.4269 0.023 -0.7337
+anca_sx 91.15 -4.44 3
+mani_mondo_sx -0.4269 0.023 0.7333
+respiro 0.22
+tempo 2.700
+bacino 0 0.1362 0
+bacino_pitch -99.59
+bacino_roll 90
+schiena 1.07
+laterale 0.18
+torsione -9.59
+testa 5
+anca_dx 91.16 9.35 3
+mani_mondo_dx -0.4270 0.023 -0.7337
+anca_sx 91.16 -6.35 3
+mani_mondo_sx -0.4270 0.023 0.7334
+respiro 0.29
+tempo 2.750
+bacino 0 0.1390 0
+bacino_pitch -101.86
+bacino_roll 90
+schiena 0.43
+laterale 0.09
+torsione -11.86
+testa 5
+anca_dx 91.16 11.20 3
+mani_mondo_dx -0.4270 0.023 -0.7336
+anca_sx 91.16 -8.20 3
+mani_mondo_sx -0.4270 0.023 0.7334
+respiro 0.36
+tempo 2.800
+bacino 0 0.1416 0
+bacino_pitch -104.04
+bacino_roll 90
+schiena -0.16
+laterale -0.04
+torsione -14.04
+testa 5
+anca_dx 91.17 12.98 3
+mani_mondo_dx -0.4270 0.023 -0.7335
+anca_sx 91.17 -9.98 3
+mani_mondo_sx -0.4270 0.023 0.7335
+respiro 0.43
+tempo 2.850
+bacino 0 0.1439 0
+bacino_pitch -106.12
+bacino_roll 90
+schiena -0.70
+laterale -0.20
+torsione -16.12
+testa 5
+anca_dx 91.18 14.69 3
+mani_mondo_dx -0.4270 0.023 -0.7333
+anca_sx 91.18 -11.69 3
+mani_mondo_sx -0.4270 0.023 0.7337
+respiro 0.49
+tempo 2.900
+bacino 0 0.1461 0
+bacino_pitch -108.10
+bacino_roll 90
+schiena -1.19
+laterale -0.39
+torsione -18.09
+testa 5
+anca_dx 91.19 16.30 3
+mani_mondo_dx -0.4269 0.023 -0.7332
+anca_sx 91.19 -13.30 3
+mani_mondo_sx -0.4269 0.023 0.7338
+respiro 0.55
+tempo 2.950
+bacino 0 0.1481 0
+bacino_pitch -109.95
+bacino_roll 90
+schiena -1.62
+laterale -0.59
+torsione -19.94
+testa 5
+anca_dx 91.19 17.82 3
+mani_mondo_dx -0.4269 0.023 -0.7330
+anca_sx 91.19 -14.82 3
+mani_mondo_sx -0.4269 0.023 0.7340
+respiro 0.60
+tempo 3.000
+bacino 0 0.1498 0
+bacino_pitch -111.68
+bacino_roll 90
+schiena -1.99
+laterale -0.79
+torsione -21.67
+testa 5
+anca_dx 91.20 19.24 3
+mani_mondo_dx -0.4269 0.023 -0.7329
+anca_sx 91.20 -16.24 3
+mani_mondo_sx -0.4269 0.023 0.7341
+respiro 0.66
+tempo 3.050
+bacino 0 0.1513 0
+bacino_pitch -113.28
+bacino_roll 90
+schiena -2.30
+laterale -0.99
+torsione -23.26
+testa 5
+anca_dx 91.21 20.55 3
+mani_mondo_dx -0.4268 0.023 -0.7327
+anca_sx 91.21 -17.55 3
+mani_mondo_sx -0.4268 0.023 0.7343
+respiro 0.71
+tempo 3.100
+bacino 0 0.1526 0
+bacino_pitch -114.75
+bacino_roll 90
+schiena -2.57
+laterale -1.18
+torsione -24.72
+testa 5
+anca_dx 91.22 21.75 3
+mani_mondo_dx -0.4267 0.023 -0.7326
+anca_sx 91.22 -18.75 3
+mani_mondo_sx -0.4267 0.023 0.7344
+respiro 0.75
+tempo 3.150
+bacino 0 0.1538 0
+bacino_pitch -116.09
+bacino_roll 90
+schiena -2.81
+laterale -1.37
+torsione -26.05
+testa 5
+anca_dx 91.23 22.84 3
+mani_mondo_dx -0.4267 0.023 -0.7325
+anca_sx 91.23 -19.84 3
+mani_mondo_sx -0.4267 0.023 0.7346
+respiro 0.79
+tempo 3.200
+bacino 0 0.1548 0
+bacino_pitch -117.29
+bacino_roll 90
+schiena -3.02
+laterale -1.55
+torsione -27.25
+testa 5
+anca_dx 91.24 23.82 3
+mani_mondo_dx -0.4266 0.023 -0.7323
+anca_sx 91.24 -20.82 3
+mani_mondo_sx -0.4266 0.023 0.7347
+respiro 0.83
+tempo 3.250
+bacino 0 0.1558 0
+bacino_pitch -118.36
+bacino_roll 90
+schiena -3.20
+laterale -1.72
+torsione -28.31
+testa 5
+anca_dx 91.25 24.70 3
+mani_mondo_dx -0.4266 0.023 -0.7322
+anca_sx 91.25 -21.70 3
+mani_mondo_sx -0.4266 0.023 0.7348
+respiro 0.86
+tempo 3.300
+bacino 0 0.1566 0
+bacino_pitch -119.30
+bacino_roll 90
+schiena -3.35
+laterale -1.88
+torsione -29.25
+testa 5
+anca_dx 91.25 25.47 3
+mani_mondo_dx -0.4265 0.023 -0.7321
+anca_sx 91.25 -22.47 3
+mani_mondo_sx -0.4265 0.023 0.7349
+respiro 0.89
+tempo 3.350
+bacino 0 0.1572 0
+bacino_pitch -120.13
+bacino_roll 90
+schiena -3.47
+laterale -2.01
+torsione -30.07
+testa 5
+anca_dx 91.26 26.14 3
+mani_mondo_dx -0.4265 0.023 -0.7320
+anca_sx 91.26 -23.14 3
+mani_mondo_sx -0.4265 0.023 0.7350
+respiro 0.91
+tempo 3.400
+bacino 0 0.1577 0
+bacino_pitch -120.83
+bacino_roll 90
+schiena -3.55
+laterale -2.12
+torsione -30.77
+testa 5
+anca_dx 91.27 26.72 3
+mani_mondo_dx -0.4265 0.023 -0.7320
+anca_sx 91.27 -23.72 3
+mani_mondo_sx -0.4265 0.023 0.7351
+respiro 0.93
+tempo 3.450
+bacino 0 0.1582 0
+bacino_pitch -121.43
+bacino_roll 90
+schiena -3.64
+laterale -2.22
+torsione -31.36
+testa 5
+anca_dx 91.27 27.21 3
+mani_mondo_dx -0.4264 0.023 -0.7319
+anca_sx 91.27 -24.21 3
+mani_mondo_sx -0.4264 0.023 0.7351
+respiro 0.95
+tempo 3.500
+bacino 0 0.1588 0
+bacino_pitch -121.92
+bacino_roll 90
+schiena -3.76
+laterale -2.34
+torsione -31.85
+testa 5
+anca_dx 91.28 27.61 3
+mani_mondo_dx -0.4264 0.023 -0.7318
+anca_sx 91.28 -24.61 3
+mani_mondo_sx -0.4264 0.023 0.7352
+respiro 0.97
+tempo 3.550
+bacino 0 0.1597 0
+bacino_pitch -122.32
+bacino_roll 90
+schiena -3.93
+laterale -2.48
+torsione -32.23
+testa 5
+anca_dx 91.28 27.94 3
+mani_mondo_dx -0.4263 0.023 -0.7317
+anca_sx 91.28 -24.94 3
+mani_mondo_sx -0.4263 0.023 0.7353
+respiro 0.98
+tempo 3.600
+bacino 0 0.1605 0
+bacino_pitch -122.62
+bacino_roll 90
+schiena -4.10
+laterale -2.62
+torsione -32.53
+testa 5
+anca_dx 91.28 28.18 3
+mani_mondo_dx -0.4262 0.023 -0.7316
+anca_sx 91.28 -25.18 3
+mani_mondo_sx -0.4262 0.023 0.7354
+respiro 0.99
+tempo 3.650
+bacino 0 0.1614 0
+bacino_pitch -122.83
+bacino_roll 90
+schiena -4.27
+laterale -2.75
+torsione -32.73
+testa 5
+anca_dx 91.28 28.36 3
+mani_mondo_dx -0.4262 0.023 -0.7315
+anca_sx 91.28 -25.36 3
+mani_mondo_sx -0.4262 0.023 0.7355
+respiro 0.99
+tempo 3.700
+bacino 0 0.1619 0
+bacino_pitch -122.96
+bacino_roll 90
+schiena -4.38
+laterale -2.84
+torsione -32.85
+testa 5
+anca_dx 91.29 28.46 3
+mani_mondo_dx -0.4261 0.023 -0.7315
+anca_sx 91.29 -25.46 3
+mani_mondo_sx -0.4261 0.023 0.7355
+respiro 1.00
+tempo 3.750
+bacino 0 0.1623 0
+bacino_pitch -123.00
+bacino_roll 90
+schiena -4.46
+laterale -2.89
+torsione -32.89
+testa 5
+anca_dx 91.29 28.49 3
+mani_mondo_dx -0.4261 0.023 -0.7314
+anca_sx 91.29 -25.49 3
+mani_mondo_sx -0.4261 0.023 0.7356
+respiro 1.00
+tempo 3.800
+bacino 0 0.1625 0
+bacino_pitch -122.96
+bacino_roll 90
+schiena -4.50
+laterale -2.91
+torsione -32.84
+testa 5
+anca_dx 91.29 28.46 3
+mani_mondo_dx -0.4261 0.023 -0.7314
+anca_sx 91.29 -25.46 3
+mani_mondo_sx -0.4261 0.023 0.7356
+respiro 1.00
+tempo 3.850
+bacino 0 0.1625 0
+bacino_pitch -122.83
+bacino_roll 90
+schiena -4.51
+laterale -2.91
+torsione -32.72
+testa 5
+anca_dx 91.28 28.36 3
+mani_mondo_dx -0.4261 0.023 -0.7314
+anca_sx 91.28 -25.36 3
+mani_mondo_sx -0.4261 0.023 0.7356
+respiro 0.99
+tempo 3.900
+bacino 0 0.1624 0
+bacino_pitch -122.62
+bacino_roll 90
+schiena -4.49
+laterale -2.87
+torsione -32.51
+testa 5
+anca_dx 91.28 28.18 3
+mani_mondo_dx -0.4261 0.023 -0.7314
+anca_sx 91.28 -25.18 3
+mani_mondo_sx -0.4261 0.023 0.7356
+respiro 0.99
+tempo 3.950
+bacino 0 0.1621 0
+bacino_pitch -122.32
+bacino_roll 90
+schiena -4.44
+laterale -2.80
+torsione -32.21
+testa 5
+anca_dx 91.28 27.94 3
+mani_mondo_dx -0.4261 0.023 -0.7315
+anca_sx 91.28 -24.94 3
+mani_mondo_sx -0.4261 0.023 0.7355
+respiro 0.98
+tempo 4.000
+bacino 0 0.1616 0
+bacino_pitch -121.92
+bacino_roll 90
+schiena -4.35
+laterale -2.71
+torsione -31.82
+testa 5
+anca_dx 91.28 27.61 3
+mani_mondo_dx -0.4262 0.023 -0.7315
+anca_sx 91.28 -24.61 3
+mani_mondo_sx -0.4262 0.023 0.7355
+respiro 0.97
+tempo 4.050
+bacino 0 0.1609 0
+bacino_pitch -121.43
+bacino_roll 90
+schiena -4.20
+laterale -2.57
+torsione -31.34
+testa 5
+anca_dx 91.27 27.21 3
+mani_mondo_dx -0.4262 0.023 -0.7316
+anca_sx 91.27 -24.21 3
+mani_mondo_sx -0.4262 0.023 0.7354
+respiro 0.95
+tempo 4.100
+bacino 0 0.1598 0
+bacino_pitch -120.83
+bacino_roll 90
+schiena -4.01
+laterale -2.39
+torsione -30.75
+testa 5
+anca_dx 91.27 26.72 3
+mani_mondo_dx -0.4263 0.023 -0.7318
+anca_sx 91.27 -23.72 3
+mani_mondo_sx -0.4263 0.023 0.7353
+respiro 0.93
+tempo 4.150
+bacino 0 0.1586 0
+bacino_pitch -120.13
+bacino_roll 90
+schiena -3.76
+laterale -2.18
+torsione -30.05
+testa 5
+anca_dx 91.26 26.14 3
+mani_mondo_dx -0.4264 0.023 -0.7319
+anca_sx 91.26 -23.14 3
+mani_mondo_sx -0.4264 0.023 0.7351
+respiro 0.91
+tempo 4.200
+bacino 0 0.1573 0
+bacino_pitch -119.30
+bacino_roll 90
+schiena -3.50
+laterale -1.96
+torsione -29.24
+testa 5
+anca_dx 91.25 25.47 3
+mani_mondo_dx -0.4265 0.023 -0.7320
+anca_sx 91.25 -22.47 3
+mani_mondo_sx -0.4265 0.023 0.7350
+respiro 0.89
+tempo 4.250
+bacino 0 0.1560 0
+bacino_pitch -118.36
+bacino_roll 90
+schiena -3.26
+laterale -1.76
+torsione -28.31
+testa 5
+anca_dx 91.25 24.70 3
+mani_mondo_dx -0.4266 0.023 -0.7322
+anca_sx 91.25 -21.70 3
+mani_mondo_sx -0.4266 0.023 0.7348
+respiro 0.86
+tempo 4.300
+bacino 0 0.1549 0
+bacino_pitch -117.29
+bacino_roll 90
+schiena -3.04
+laterale -1.56
+torsione -27.25
+testa 5
+anca_dx 91.24 23.82 3
+mani_mondo_dx -0.4266 0.023 -0.7323
+anca_sx 91.24 -20.82 3
+mani_mondo_sx -0.4266 0.023 0.7347
+respiro 0.83
+tempo 4.350
+bacino 0 0.1538 0
+bacino_pitch -116.09
+bacino_roll 90
+schiena -2.82
+laterale -1.38
+torsione -26.05
+testa 5
+anca_dx 91.23 22.84 3
+mani_mondo_dx -0.4267 0.023 -0.7324
+anca_sx 91.23 -19.84 3
+mani_mondo_sx -0.4267 0.023 0.7346
+respiro 0.79
+tempo 4.400
+bacino 0 0.1527 0
+bacino_pitch -114.75
+bacino_roll 90
+schiena -2.59
+laterale -1.19
+torsione -24.72
+testa 5
+anca_dx 91.22 21.75 3
+mani_mondo_dx -0.4267 0.023 -0.7326
+anca_sx 91.22 -18.75 3
+mani_mondo_sx -0.4267 0.023 0.7344
+respiro 0.75
+tempo 4.450
+bacino 0 0.1514 0
+bacino_pitch -113.28
+bacino_roll 90
+schiena -2.32
+laterale -1.00
+torsione -23.26
+testa 5
+anca_dx 91.21 20.55 3
+mani_mondo_dx -0.4268 0.023 -0.7327
+anca_sx 91.21 -17.55 3
+mani_mondo_sx -0.4268 0.023 0.7343
+respiro 0.71
+tempo 4.500
+bacino 0 0.1499 0
+bacino_pitch -111.68
+bacino_roll 90
+schiena -2.01
+laterale -0.80
+torsione -21.67
+testa 5
+anca_dx 91.20 19.24 3
+mani_mondo_dx -0.4268 0.023 -0.7329
+anca_sx 91.20 -16.24 3
+mani_mondo_sx -0.4268 0.023 0.7341
+respiro 0.66
+tempo 4.550
+bacino 0 0.1482 0
+bacino_pitch -109.95
+bacino_roll 90
+schiena -1.63
+laterale -0.59
+torsione -19.94
+testa 5
+anca_dx 91.19 17.82 3
+mani_mondo_dx -0.4269 0.023 -0.7330
+anca_sx 91.19 -14.82 3
+mani_mondo_sx -0.4269 0.023 0.7340
+respiro 0.60
+tempo 4.600
+bacino 0 0.1462 0
+bacino_pitch -108.10
+bacino_roll 90
+schiena -1.19
+laterale -0.39
+torsione -18.09
+testa 5
+anca_dx 91.19 16.30 3
+mani_mondo_dx -0.4269 0.023 -0.7332
+anca_sx 91.19 -13.30 3
+mani_mondo_sx -0.4269 0.023 0.7338
+respiro 0.55
+tempo 4.650
+bacino 0 0.1440 0
+bacino_pitch -106.12
+bacino_roll 90
+schiena -0.70
+laterale -0.20
+torsione -16.12
+testa 5
+anca_dx 91.18 14.69 3
+mani_mondo_dx -0.4270 0.023 -0.7333
+anca_sx 91.18 -11.69 3
+mani_mondo_sx -0.4270 0.023 0.7337
+respiro 0.49
+tempo 4.700
+bacino 0 0.1416 0
+bacino_pitch -104.04
+bacino_roll 90
+schiena -0.16
+laterale -0.04
+torsione -14.04
+testa 5
+anca_dx 91.17 12.98 3
+mani_mondo_dx -0.4270 0.023 -0.7335
+anca_sx 91.17 -9.98 3
+mani_mondo_sx -0.4270 0.023 0.7335
+respiro 0.43
+tempo 4.750
+bacino 0 0.1390 0
+bacino_pitch -101.86
+bacino_roll 90
+schiena 0.42
+laterale 0.09
+torsione -11.86
+testa 5
+anca_dx 91.16 11.20 3
+mani_mondo_dx -0.4270 0.023 -0.7336
+anca_sx 91.16 -8.20 3
+mani_mondo_sx -0.4270 0.023 0.7334
+respiro 0.36
+tempo 4.800
+bacino 0 0.1363 0
+bacino_pitch -99.59
+bacino_roll 90
+schiena 1.07
+laterale 0.18
+torsione -9.59
+testa 5
+anca_dx 91.16 9.35 3
+mani_mondo_dx -0.4270 0.023 -0.7337
+anca_sx 91.16 -6.35 3
+mani_mondo_sx -0.4270 0.023 0.7334
+respiro 0.29
+tempo 4.850
+bacino 0 0.1333 0
+bacino_pitch -97.26
+bacino_roll 90
+schiena 1.76
+laterale 0.22
+torsione -7.25
+testa 5
+anca_dx 91.15 7.44 3
+mani_mondo_dx -0.4269 0.023 -0.7337
+anca_sx 91.15 -4.44 3
+mani_mondo_sx -0.4269 0.023 0.7333
+respiro 0.22
+tempo 4.900
+bacino 0 0.1300 0
+bacino_pitch -94.87
+bacino_roll 90
+schiena 2.52
+laterale 0.21
+torsione -4.86
+testa 5
+anca_dx 91.15 5.48 3
+mani_mondo_dx -0.4268 0.023 -0.7337
+anca_sx 91.15 -2.48 3
+mani_mondo_sx -0.4268 0.023 0.7333
+respiro 0.15
+tempo 4.950
+bacino 0 0.1270 0
+bacino_pitch -92.44
+bacino_roll 90
+schiena 3.22
+laterale 0.14
+torsione -2.44
+testa 5
+anca_dx 91.15 3.50 3
+mani_mondo_dx -0.4267 0.023 -0.7336
+anca_sx 91.15 -0.50 3
+mani_mondo_sx -0.4267 0.023 0.7334
+respiro 0.07

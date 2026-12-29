@@ -1,0 +1,1558 @@
+# crunch inverso a cavatappi: gambe tese in alto, il bacino sale girando a vite attorno all'asse verticale; spalle e braccia restano a terra
+muscoli addominali obliqui
+muscoli_secondari quadricipiti
+durata 6.4
+tre_d si
+elastico 0
+morbido 0.05
+assi_mondo 1
+camera_yaw 62
+camera_altezza 12
+camera_centro 0 0.70 -0.15
+zoom 0.86
+palmo 0 -1 0
+gomiti 0.77 -0.25 -0.64
+piede_gamba si
+piedi_pitch 62
+mani_mondo_dx 0.522 0.023 -0.076
+mani_mondo_sx -0.522 0.023 -0.076
+dita_dx 0.6 0 0.8
+dita_sx -0.6 0 0.8
+# contatto voluto: gomito_dx fuori
+# contatto voluto: gomito_sx fuori
+tempo 0.000
+bacino 0.0000 0.1611 -0.0029
+bacino_pitch -100.00
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 11.00
+laterale -0.00
+torsione 0.00
+testa 5.00
+anca_dx 89.09 1.00 5.0
+anca_sx 89.09 1.00 5.0
+respiro 1.00
+tempo 0.050
+bacino 0.0000 0.1635 -0.0031
+bacino_pitch -100.37
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 11.16
+laterale -0.00
+torsione 0.00
+testa 5.19
+anca_dx 88.70 1.00 5.0
+anca_sx 88.70 1.00 5.0
+respiro 1.00
+tempo 0.100
+bacino 0.0000 0.1705 -0.0039
+bacino_pitch -101.45
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 11.62
+laterale -0.00
+torsione 0.00
+testa 5.73
+anca_dx 87.58 1.00 5.0
+anca_sx 87.58 1.00 5.0
+respiro 0.98
+tempo 0.150
+bacino 0.0000 0.1817 -0.0053
+bacino_pitch -103.18
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 12.35
+laterale -0.00
+torsione 0.00
+testa 6.59
+anca_dx 85.78 1.00 4.9
+anca_sx 85.78 1.00 4.9
+respiro 0.96
+tempo 0.200
+bacino 0.0000 0.1966 -0.0077
+bacino_pitch -105.49
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 13.33
+laterale -0.00
+torsione 0.00
+testa 7.74
+anca_dx 83.37 1.00 4.9
+anca_sx 83.37 1.00 4.9
+respiro 0.93
+tempo 0.250
+bacino 0.0003 0.2149 -0.0112
+bacino_pitch -108.32
+bacino_yaw 0.07
+bacino_roll 0.00
+schiena 14.54
+laterale -0.06
+torsione 0.00
+testa 9.16
+anca_dx 80.42 1.00 4.8
+anca_sx 80.42 1.00 4.8
+respiro 0.90
+tempo 0.300
+bacino 0.0025 0.2362 -0.0162
+bacino_pitch -111.61
+bacino_yaw 0.49
+bacino_roll 0.00
+schiena 15.94
+laterale -0.43
+torsione 0.04
+testa 10.81
+anca_dx 76.99 1.00 4.7
+anca_sx 76.99 1.00 4.7
+respiro 0.85
+tempo 0.350
+bacino 0.0068 0.2599 -0.0230
+bacino_pitch -115.30
+bacino_yaw 1.37
+bacino_roll 0.00
+schiena 17.50
+laterale -1.20
+torsione 0.16
+testa 12.65
+anca_dx 73.14 1.00 4.6
+anca_sx 73.14 1.00 4.6
+respiro 0.81
+tempo 0.400
+bacino 0.0133 0.2855 -0.0320
+bacino_pitch -119.33
+bacino_yaw 2.78
+bacino_roll 0.00
+schiena 19.21
+laterale -2.41
+torsione 0.43
+testa 14.67
+anca_dx 68.95 1.00 4.5
+anca_sx 68.95 1.00 4.5
+respiro 0.76
+tempo 0.450
+bacino 0.0218 0.3126 -0.0434
+bacino_pitch -123.64
+bacino_yaw 4.72
+bacino_roll 0.00
+schiena 21.01
+laterale -4.06
+torsione 0.91
+testa 16.82
+anca_dx 64.46 1.00 4.4
+anca_sx 64.46 1.00 4.4
+respiro 0.70
+tempo 0.500
+bacino 0.0317 0.3406 -0.0575
+bacino_pitch -128.16
+bacino_yaw 7.16
+bacino_roll 0.00
+schiena 22.88
+laterale -6.08
+torsione 1.66
+testa 19.08
+anca_dx 59.75 1.00 4.3
+anca_sx 59.75 1.00 4.3
+respiro 0.65
+tempo 0.550
+bacino 0.0419 0.3690 -0.0743
+bacino_pitch -132.83
+bacino_yaw 10.01
+bacino_roll 0.00
+schiena 24.76
+laterale -8.38
+torsione 2.72
+testa 21.42
+anca_dx 54.87 1.00 4.2
+anca_sx 54.87 1.00 4.2
+respiro 0.59
+tempo 0.600
+bacino 0.0516 0.3972 -0.0937
+bacino_pitch -137.60
+bacino_yaw 13.15
+bacino_roll 0.00
+schiena 26.59
+laterale -10.82
+torsione 4.12
+testa 23.80
+anca_dx 49.91 1.00 4.1
+anca_sx 49.91 1.00 4.1
+respiro 0.53
+tempo 0.650
+bacino 0.0596 0.4246 -0.1153
+bacino_pitch -142.40
+bacino_yaw 16.44
+bacino_roll 0.00
+schiena 28.34
+laterale -13.26
+torsione 5.85
+testa 26.20
+anca_dx 44.91 1.00 3.9
+anca_sx 44.91 1.00 3.9
+respiro 0.47
+tempo 0.700
+bacino 0.0654 0.4509 -0.1384
+bacino_pitch -147.17
+bacino_yaw 19.74
+bacino_roll 0.00
+schiena 29.97
+laterale -15.55
+torsione 7.84
+testa 28.58
+anca_dx 39.94 1.00 3.8
+anca_sx 39.94 1.00 3.8
+respiro 0.41
+tempo 0.750
+bacino 0.0683 0.4757 -0.1622
+bacino_pitch -151.84
+bacino_yaw 22.88
+bacino_roll 0.00
+schiena 31.48
+laterale -17.55
+torsione 10.02
+testa 30.92
+anca_dx 35.07 1.00 3.7
+anca_sx 35.07 1.00 3.7
+respiro 0.35
+tempo 0.800
+bacino 0.0684 0.4984 -0.1859
+bacino_pitch -156.36
+bacino_yaw 25.73
+bacino_roll 0.00
+schiena 32.87
+laterale -19.18
+torsione 12.26
+testa 33.18
+anca_dx 30.35 1.00 3.6
+anca_sx 30.35 1.00 3.6
+respiro 0.30
+tempo 0.850
+bacino 0.0659 0.5190 -0.2087
+bacino_pitch -160.67
+bacino_yaw 28.19
+bacino_roll 0.00
+schiena 34.17
+laterale -20.39
+torsione 14.45
+testa 35.33
+anca_dx 25.87 1.00 3.5
+anca_sx 25.87 1.00 3.5
+respiro 0.24
+tempo 0.900
+bacino 0.0614 0.5372 -0.2301
+bacino_pitch -164.70
+bacino_yaw 30.20
+bacino_roll 0.00
+schiena 35.40
+laterale -21.16
+torsione 16.46
+testa 37.35
+anca_dx 21.66 1.00 3.4
+anca_sx 21.66 1.00 3.4
+respiro 0.19
+tempo 0.950
+bacino 0.0555 0.5530 -0.2496
+bacino_pitch -168.39
+bacino_yaw 31.73
+bacino_roll 0.00
+schiena 36.57
+laterale -21.55
+torsione 18.19
+testa 39.19
+anca_dx 17.82 1.00 3.3
+anca_sx 17.82 1.00 3.3
+respiro 0.15
+tempo 1.000
+bacino 0.0491 0.5662 -0.2667
+bacino_pitch -171.68
+bacino_yaw 32.79
+bacino_roll 0.00
+schiena 37.69
+laterale -21.63
+torsione 19.59
+testa 40.84
+anca_dx 14.38 1.00 3.2
+anca_sx 14.38 1.00 3.2
+respiro 0.10
+tempo 1.050
+bacino 0.0428 0.5770 -0.2813
+bacino_pitch -174.51
+bacino_yaw 33.46
+bacino_roll 0.00
+schiena 38.71
+laterale -21.48
+torsione 20.64
+testa 42.26
+anca_dx 11.43 1.00 3.1
+anca_sx 11.43 1.00 3.1
+respiro 0.07
+tempo 1.100
+bacino 0.0373 0.5853 -0.2931
+bacino_pitch -176.82
+bacino_yaw 33.82
+bacino_roll 0.00
+schiena 39.60
+laterale -21.22
+torsione 21.36
+testa 43.41
+anca_dx 9.03 1.00 3.1
+anca_sx 9.03 1.00 3.1
+respiro 0.04
+tempo 1.150
+bacino 0.0330 0.5913 -0.3019
+bacino_pitch -178.55
+bacino_yaw 33.96
+bacino_roll 0.00
+schiena 40.30
+laterale -20.94
+torsione 21.82
+testa 44.27
+anca_dx 7.23 1.00 3.0
+anca_sx 7.23 1.00 3.0
+respiro 0.02
+tempo 1.200
+bacino 0.0302 0.5950 -0.3074
+bacino_pitch -179.63
+bacino_yaw 34.00
+bacino_roll 0.00
+schiena 40.76
+laterale -20.73
+torsione 22.07
+testa 44.81
+anca_dx 6.10 1.00 3.0
+anca_sx 6.10 1.00 3.0
+respiro 0.00
+tempo 1.250
+bacino 0.0293 0.5962 -0.3093
+bacino_pitch -180.00
+bacino_yaw 34.00
+bacino_roll 0.00
+schiena 40.92
+laterale -20.65
+torsione 22.14
+testa 45.00
+anca_dx 5.71 1.00 3.0
+anca_sx 5.71 1.00 3.0
+respiro 0.00
+tempo 1.300
+bacino 0.0293 0.5962 -0.3093
+bacino_pitch -180.00
+bacino_yaw 34.00
+bacino_roll 0.00
+schiena 40.92
+laterale -20.65
+torsione 22.14
+testa 45.00
+anca_dx 5.71 1.00 3.0
+anca_sx 5.71 1.00 3.0
+respiro 0.00
+tempo 1.350
+bacino 0.0293 0.5962 -0.3093
+bacino_pitch -180.00
+bacino_yaw 34.00
+bacino_roll 0.00
+schiena 40.92
+laterale -20.65
+torsione 22.14
+testa 45.00
+anca_dx 5.71 1.00 3.0
+anca_sx 5.71 1.00 3.0
+respiro 0.00
+tempo 1.400
+bacino 0.0293 0.5962 -0.3093
+bacino_pitch -180.00
+bacino_yaw 34.00
+bacino_roll 0.00
+schiena 40.92
+laterale -20.65
+torsione 22.14
+testa 45.00
+anca_dx 5.71 1.00 3.0
+anca_sx 5.71 1.00 3.0
+respiro 0.00
+tempo 1.450
+bacino 0.0293 0.5962 -0.3093
+bacino_pitch -180.00
+bacino_yaw 34.00
+bacino_roll 0.00
+schiena 40.92
+laterale -20.65
+torsione 22.14
+testa 45.00
+anca_dx 5.71 1.00 3.0
+anca_sx 5.71 1.00 3.0
+respiro 0.00
+tempo 1.500
+bacino 0.0293 0.5962 -0.3093
+bacino_pitch -180.00
+bacino_yaw 34.00
+bacino_roll 0.00
+schiena 40.92
+laterale -20.65
+torsione 22.14
+testa 45.00
+anca_dx 5.71 1.00 3.0
+anca_sx 5.71 1.00 3.0
+respiro 0.00
+tempo 1.550
+bacino 0.0293 0.5962 -0.3093
+bacino_pitch -180.00
+bacino_yaw 34.00
+bacino_roll 0.00
+schiena 40.92
+laterale -20.65
+torsione 22.14
+testa 45.00
+anca_dx 5.71 1.00 3.0
+anca_sx 5.71 1.00 3.0
+respiro 0.00
+tempo 1.600
+bacino 0.0293 0.5962 -0.3093
+bacino_pitch -180.00
+bacino_yaw 34.00
+bacino_roll 0.00
+schiena 40.92
+laterale -20.65
+torsione 22.14
+testa 45.00
+anca_dx 5.71 1.00 3.0
+anca_sx 5.71 1.00 3.0
+respiro 0.00
+tempo 1.650
+bacino 0.0300 0.5953 -0.3079
+bacino_pitch -179.72
+bacino_yaw 34.00
+bacino_roll 0.00
+schiena 40.80
+laterale -20.71
+torsione 22.09
+testa 44.86
+anca_dx 6.00 1.00 3.0
+anca_sx 6.00 1.00 3.0
+respiro 0.00
+tempo 1.700
+bacino 0.0321 0.5926 -0.3038
+bacino_pitch -178.91
+bacino_yaw 33.98
+bacino_roll 0.00
+schiena 40.45
+laterale -20.87
+torsione 21.91
+testa 44.46
+anca_dx 6.85 1.00 3.0
+anca_sx 6.85 1.00 3.0
+respiro 0.01
+tempo 1.750
+bacino 0.0354 0.5881 -0.2971
+bacino_pitch -177.61
+bacino_yaw 33.89
+bacino_roll 0.00
+schiena 39.92
+laterale -21.10
+torsione 21.58
+testa 43.80
+anca_dx 8.20 1.00 3.1
+anca_sx 8.20 1.00 3.1
+respiro 0.03
+tempo 1.800
+bacino 0.0397 0.5819 -0.2882
+bacino_pitch -175.85
+bacino_yaw 33.69
+bacino_roll 0.00
+schiena 39.22
+laterale -21.35
+torsione 21.07
+testa 42.93
+anca_dx 10.03 1.00 3.1
+anca_sx 10.03 1.00 3.1
+respiro 0.05
+tempo 1.850
+bacino 0.0447 0.5739 -0.2770
+bacino_pitch -173.69
+bacino_yaw 33.29
+bacino_roll 0.00
+schiena 38.41
+laterale -21.55
+torsione 20.35
+testa 41.84
+anca_dx 12.29 1.00 3.2
+anca_sx 12.29 1.00 3.2
+respiro 0.08
+tempo 1.900
+bacino 0.0502 0.5641 -0.2639
+bacino_pitch -171.14
+bacino_yaw 32.64
+bacino_roll 0.00
+schiena 37.50
+laterale -21.63
+torsione 19.37
+testa 40.57
+anca_dx 14.94 1.00 3.2
+anca_sx 14.94 1.00 3.2
+respiro 0.11
+tempo 1.950
+bacino 0.0557 0.5525 -0.2489
+bacino_pitch -168.27
+bacino_yaw 31.68
+bacino_roll 0.00
+schiena 36.53
+laterale -21.54
+torsione 18.14
+testa 39.13
+anca_dx 17.94 1.00 3.3
+anca_sx 17.94 1.00 3.3
+respiro 0.15
+tempo 2.000
+bacino 0.0608 0.5390 -0.2322
+bacino_pitch -165.09
+bacino_yaw 30.38
+bacino_roll 0.00
+schiena 35.52
+laterale -21.22
+torsione 16.65
+testa 37.55
+anca_dx 21.25 1.00 3.4
+anca_sx 21.25 1.00 3.4
+respiro 0.19
+tempo 2.050
+bacino 0.0650 0.5236 -0.2141
+bacino_pitch -161.67
+bacino_yaw 28.72
+bacino_roll 0.00
+schiena 34.47
+laterale -20.61
+torsione 14.96
+testa 35.83
+anca_dx 24.82 1.00 3.5
+anca_sx 24.82 1.00 3.5
+respiro 0.23
+tempo 2.100
+bacino 0.0677 0.5065 -0.1947
+bacino_pitch -158.02
+bacino_yaw 26.72
+bacino_roll 0.00
+schiena 33.38
+laterale -19.69
+torsione 13.11
+testa 34.01
+anca_dx 28.62 1.00 3.5
+anca_sx 28.62 1.00 3.5
+respiro 0.27
+tempo 2.150
+bacino 0.0687 0.4877 -0.1745
+bacino_pitch -154.20
+bacino_yaw 24.40
+bacino_roll 0.00
+schiena 32.21
+laterale -18.45
+torsione 11.18
+testa 32.10
+anca_dx 32.60 1.00 3.6
+anca_sx 32.60 1.00 3.6
+respiro 0.32
+tempo 2.200
+bacino 0.0676 0.4673 -0.1539
+bacino_pitch -150.24
+bacino_yaw 21.82
+bacino_roll 0.00
+schiena 30.98
+laterale -16.90
+torsione 9.25
+testa 30.12
+anca_dx 36.73 1.00 3.7
+anca_sx 36.73 1.00 3.7
+respiro 0.37
+tempo 2.250
+bacino 0.0644 0.4456 -0.1335
+bacino_pitch -146.18
+bacino_yaw 19.06
+bacino_roll 0.00
+schiena 29.65
+laterale -15.09
+torsione 7.41
+testa 28.09
+anca_dx 40.96 1.00 3.8
+anca_sx 40.96 1.00 3.8
+respiro 0.42
+tempo 2.300
+bacino 0.0591 0.4228 -0.1137
+bacino_pitch -142.07
+bacino_yaw 16.22
+bacino_roll 0.00
+schiena 28.22
+laterale -13.10
+torsione 5.72
+testa 26.03
+anca_dx 45.25 1.00 3.9
+anca_sx 45.25 1.00 3.9
+respiro 0.47
+tempo 2.350
+bacino 0.0522 0.3991 -0.0951
+bacino_pitch -137.93
+bacino_yaw 13.37
+bacino_roll 0.00
+schiena 26.71
+laterale -10.99
+torsione 4.23
+testa 23.97
+anca_dx 49.56 1.00 4.1
+anca_sx 49.56 1.00 4.1
+respiro 0.53
+tempo 2.400
+bacino 0.0440 0.3749 -0.0781
+bacino_pitch -133.82
+bacino_yaw 10.64
+bacino_roll 0.00
+schiena 25.14
+laterale -8.88
+torsione 2.99
+testa 21.91
+anca_dx 53.85 1.00 4.2
+anca_sx 53.85 1.00 4.2
+respiro 0.58
+tempo 2.450
+bacino 0.0352 0.3504 -0.0630
+bacino_pitch -129.76
+bacino_yaw 8.10
+bacino_roll 0.00
+schiena 23.53
+laterale -6.85
+torsione 1.99
+testa 19.88
+anca_dx 58.08 1.00 4.3
+anca_sx 58.08 1.00 4.3
+respiro 0.63
+tempo 2.500
+bacino 0.0265 0.3261 -0.0499
+bacino_pitch -125.80
+bacino_yaw 5.84
+bacino_roll 0.00
+schiena 21.91
+laterale -4.99
+torsione 1.23
+testa 17.90
+anca_dx 62.21 1.00 4.4
+anca_sx 62.21 1.00 4.4
+respiro 0.68
+tempo 2.550
+bacino 0.0184 0.3022 -0.0388
+bacino_pitch -121.98
+bacino_yaw 3.92
+bacino_roll 0.00
+schiena 20.32
+laterale -3.38
+torsione 0.70
+testa 15.99
+anca_dx 66.19 1.00 4.5
+anca_sx 66.19 1.00 4.5
+respiro 0.73
+tempo 2.600
+bacino 0.0115 0.2792 -0.0296
+bacino_pitch -118.33
+bacino_yaw 2.39
+bacino_roll 0.00
+schiena 18.79
+laterale -2.08
+torsione 0.35
+testa 14.17
+anca_dx 69.99 1.00 4.5
+anca_sx 69.99 1.00 4.5
+respiro 0.77
+tempo 2.650
+bacino 0.0062 0.2573 -0.0222
+bacino_pitch -114.91
+bacino_yaw 1.26
+bacino_roll 0.00
+schiena 17.33
+laterale -1.10
+torsione 0.15
+testa 12.45
+anca_dx 73.56 1.00 4.6
+anca_sx 73.56 1.00 4.6
+respiro 0.81
+tempo 2.700
+bacino 0.0026 0.2369 -0.0164
+bacino_pitch -111.73
+bacino_yaw 0.51
+bacino_roll 0.00
+schiena 15.99
+laterale -0.45
+torsione 0.04
+testa 10.87
+anca_dx 76.86 1.00 4.7
+anca_sx 76.86 1.00 4.7
+respiro 0.85
+tempo 2.750
+bacino 0.0006 0.2184 -0.0119
+bacino_pitch -108.86
+bacino_yaw 0.11
+bacino_roll 0.00
+schiena 14.76
+laterale -0.10
+torsione 0.01
+testa 9.43
+anca_dx 79.86 1.00 4.8
+anca_sx 79.86 1.00 4.8
+respiro 0.89
+tempo 2.800
+bacino 0.0000 0.2020 -0.0086
+bacino_pitch -106.31
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 13.68
+laterale -0.00
+torsione 0.00
+testa 8.16
+anca_dx 82.51 1.00 4.8
+anca_sx 82.51 1.00 4.8
+respiro 0.92
+tempo 2.850
+bacino 0.0000 0.1879 -0.0062
+bacino_pitch -104.15
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 12.76
+laterale -0.00
+torsione 0.00
+testa 7.07
+anca_dx 84.77 1.00 4.9
+anca_sx 84.77 1.00 4.9
+respiro 0.95
+tempo 2.900
+bacino 0.0000 0.1766 -0.0046
+bacino_pitch -102.39
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 12.02
+laterale -0.00
+torsione 0.00
+testa 6.20
+anca_dx 86.60 1.00 4.9
+anca_sx 86.60 1.00 4.9
+respiro 0.97
+tempo 2.950
+bacino 0.0000 0.1682 -0.0036
+bacino_pitch -101.09
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 11.46
+laterale -0.00
+torsione 0.00
+testa 5.54
+anca_dx 87.96 1.00 5.0
+anca_sx 87.96 1.00 5.0
+respiro 0.99
+tempo 3.000
+bacino 0.0000 0.1629 -0.0031
+bacino_pitch -100.28
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 11.12
+laterale -0.00
+torsione 0.00
+testa 5.14
+anca_dx 88.80 1.00 5.0
+anca_sx 88.80 1.00 5.0
+respiro 1.00
+tempo 3.050
+bacino 0.0000 0.1611 -0.0029
+bacino_pitch -100.00
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 11.00
+laterale -0.00
+torsione 0.00
+testa 5.00
+anca_dx 89.09 1.00 5.0
+anca_sx 89.09 1.00 5.0
+respiro 1.00
+tempo 3.100
+bacino 0.0000 0.1611 -0.0029
+bacino_pitch -100.00
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 11.00
+laterale -0.00
+torsione 0.00
+testa 5.00
+anca_dx 89.09 1.00 5.0
+anca_sx 89.09 1.00 5.0
+respiro 1.00
+tempo 3.150
+bacino 0.0000 0.1611 -0.0029
+bacino_pitch -100.00
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 11.00
+laterale -0.00
+torsione 0.00
+testa 5.00
+anca_dx 89.09 1.00 5.0
+anca_sx 89.09 1.00 5.0
+respiro 1.00
+tempo 3.200
+bacino 0.0000 0.1611 -0.0029
+bacino_pitch -100.00
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 11.00
+laterale -0.00
+torsione 0.00
+testa 5.00
+anca_dx 89.09 1.00 5.0
+anca_sx 89.09 1.00 5.0
+respiro 1.00
+tempo 3.250
+bacino 0.0000 0.1635 -0.0031
+bacino_pitch -100.37
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 11.16
+laterale -0.00
+torsione 0.00
+testa 5.19
+anca_dx 88.70 1.00 5.0
+anca_sx 88.70 1.00 5.0
+respiro 1.00
+tempo 3.300
+bacino 0.0000 0.1705 -0.0039
+bacino_pitch -101.45
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 11.62
+laterale -0.00
+torsione 0.00
+testa 5.73
+anca_dx 87.58 1.00 5.0
+anca_sx 87.58 1.00 5.0
+respiro 0.98
+tempo 3.350
+bacino 0.0000 0.1817 -0.0053
+bacino_pitch -103.18
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 12.35
+laterale -0.00
+torsione 0.00
+testa 6.59
+anca_dx 85.78 1.00 4.9
+anca_sx 85.78 1.00 4.9
+respiro 0.96
+tempo 3.400
+bacino 0.0000 0.1966 -0.0077
+bacino_pitch -105.49
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 13.33
+laterale -0.00
+torsione 0.00
+testa 7.74
+anca_dx 83.37 1.00 4.9
+anca_sx 83.37 1.00 4.9
+respiro 0.93
+tempo 3.450
+bacino -0.0003 0.2149 -0.0112
+bacino_pitch -108.32
+bacino_yaw -0.07
+bacino_roll 0.00
+schiena 14.54
+laterale 0.06
+torsione -0.00
+testa 9.16
+anca_dx 80.42 1.00 4.8
+anca_sx 80.42 1.00 4.8
+respiro 0.90
+tempo 3.500
+bacino -0.0025 0.2362 -0.0162
+bacino_pitch -111.61
+bacino_yaw -0.49
+bacino_roll 0.00
+schiena 15.94
+laterale 0.43
+torsione -0.04
+testa 10.81
+anca_dx 76.99 1.00 4.7
+anca_sx 76.99 1.00 4.7
+respiro 0.85
+tempo 3.550
+bacino -0.0068 0.2599 -0.0230
+bacino_pitch -115.30
+bacino_yaw -1.37
+bacino_roll 0.00
+schiena 17.50
+laterale 1.20
+torsione -0.16
+testa 12.65
+anca_dx 73.14 1.00 4.6
+anca_sx 73.14 1.00 4.6
+respiro 0.81
+tempo 3.600
+bacino -0.0133 0.2855 -0.0320
+bacino_pitch -119.33
+bacino_yaw -2.78
+bacino_roll 0.00
+schiena 19.21
+laterale 2.41
+torsione -0.43
+testa 14.67
+anca_dx 68.95 1.00 4.5
+anca_sx 68.95 1.00 4.5
+respiro 0.76
+tempo 3.650
+bacino -0.0218 0.3126 -0.0434
+bacino_pitch -123.64
+bacino_yaw -4.72
+bacino_roll 0.00
+schiena 21.01
+laterale 4.06
+torsione -0.91
+testa 16.82
+anca_dx 64.46 1.00 4.4
+anca_sx 64.46 1.00 4.4
+respiro 0.70
+tempo 3.700
+bacino -0.0317 0.3406 -0.0575
+bacino_pitch -128.16
+bacino_yaw -7.16
+bacino_roll 0.00
+schiena 22.88
+laterale 6.08
+torsione -1.66
+testa 19.08
+anca_dx 59.75 1.00 4.3
+anca_sx 59.75 1.00 4.3
+respiro 0.65
+tempo 3.750
+bacino -0.0419 0.3690 -0.0743
+bacino_pitch -132.83
+bacino_yaw -10.01
+bacino_roll 0.00
+schiena 24.76
+laterale 8.38
+torsione -2.72
+testa 21.42
+anca_dx 54.87 1.00 4.2
+anca_sx 54.87 1.00 4.2
+respiro 0.59
+tempo 3.800
+bacino -0.0516 0.3972 -0.0937
+bacino_pitch -137.60
+bacino_yaw -13.15
+bacino_roll 0.00
+schiena 26.59
+laterale 10.82
+torsione -4.12
+testa 23.80
+anca_dx 49.91 1.00 4.1
+anca_sx 49.91 1.00 4.1
+respiro 0.53
+tempo 3.850
+bacino -0.0596 0.4246 -0.1153
+bacino_pitch -142.40
+bacino_yaw -16.44
+bacino_roll 0.00
+schiena 28.34
+laterale 13.26
+torsione -5.85
+testa 26.20
+anca_dx 44.91 1.00 3.9
+anca_sx 44.91 1.00 3.9
+respiro 0.47
+tempo 3.900
+bacino -0.0654 0.4509 -0.1384
+bacino_pitch -147.17
+bacino_yaw -19.74
+bacino_roll 0.00
+schiena 29.97
+laterale 15.55
+torsione -7.84
+testa 28.58
+anca_dx 39.94 1.00 3.8
+anca_sx 39.94 1.00 3.8
+respiro 0.41
+tempo 3.950
+bacino -0.0683 0.4757 -0.1622
+bacino_pitch -151.84
+bacino_yaw -22.88
+bacino_roll 0.00
+schiena 31.48
+laterale 17.55
+torsione -10.02
+testa 30.92
+anca_dx 35.07 1.00 3.7
+anca_sx 35.07 1.00 3.7
+respiro 0.35
+tempo 4.000
+bacino -0.0684 0.4984 -0.1859
+bacino_pitch -156.36
+bacino_yaw -25.73
+bacino_roll 0.00
+schiena 32.87
+laterale 19.18
+torsione -12.26
+testa 33.18
+anca_dx 30.35 1.00 3.6
+anca_sx 30.35 1.00 3.6
+respiro 0.30
+tempo 4.050
+bacino -0.0659 0.5190 -0.2087
+bacino_pitch -160.67
+bacino_yaw -28.19
+bacino_roll 0.00
+schiena 34.17
+laterale 20.39
+torsione -14.45
+testa 35.33
+anca_dx 25.87 1.00 3.5
+anca_sx 25.87 1.00 3.5
+respiro 0.24
+tempo 4.100
+bacino -0.0614 0.5372 -0.2301
+bacino_pitch -164.70
+bacino_yaw -30.20
+bacino_roll 0.00
+schiena 35.40
+laterale 21.16
+torsione -16.46
+testa 37.35
+anca_dx 21.66 1.00 3.4
+anca_sx 21.66 1.00 3.4
+respiro 0.19
+tempo 4.150
+bacino -0.0555 0.5530 -0.2496
+bacino_pitch -168.39
+bacino_yaw -31.73
+bacino_roll 0.00
+schiena 36.57
+laterale 21.55
+torsione -18.19
+testa 39.19
+anca_dx 17.82 1.00 3.3
+anca_sx 17.82 1.00 3.3
+respiro 0.15
+tempo 4.200
+bacino -0.0491 0.5662 -0.2667
+bacino_pitch -171.68
+bacino_yaw -32.79
+bacino_roll 0.00
+schiena 37.69
+laterale 21.63
+torsione -19.59
+testa 40.84
+anca_dx 14.38 1.00 3.2
+anca_sx 14.38 1.00 3.2
+respiro 0.10
+tempo 4.250
+bacino -0.0428 0.5770 -0.2813
+bacino_pitch -174.51
+bacino_yaw -33.46
+bacino_roll 0.00
+schiena 38.71
+laterale 21.48
+torsione -20.64
+testa 42.26
+anca_dx 11.43 1.00 3.1
+anca_sx 11.43 1.00 3.1
+respiro 0.07
+tempo 4.300
+bacino -0.0373 0.5853 -0.2931
+bacino_pitch -176.82
+bacino_yaw -33.82
+bacino_roll 0.00
+schiena 39.60
+laterale 21.22
+torsione -21.36
+testa 43.41
+anca_dx 9.03 1.00 3.1
+anca_sx 9.03 1.00 3.1
+respiro 0.04
+tempo 4.350
+bacino -0.0330 0.5913 -0.3019
+bacino_pitch -178.55
+bacino_yaw -33.96
+bacino_roll 0.00
+schiena 40.30
+laterale 20.94
+torsione -21.82
+testa 44.27
+anca_dx 7.23 1.00 3.0
+anca_sx 7.23 1.00 3.0
+respiro 0.02
+tempo 4.400
+bacino -0.0302 0.5950 -0.3074
+bacino_pitch -179.63
+bacino_yaw -34.00
+bacino_roll 0.00
+schiena 40.76
+laterale 20.73
+torsione -22.07
+testa 44.81
+anca_dx 6.10 1.00 3.0
+anca_sx 6.10 1.00 3.0
+respiro 0.00
+tempo 4.450
+bacino -0.0293 0.5962 -0.3093
+bacino_pitch -180.00
+bacino_yaw -34.00
+bacino_roll 0.00
+schiena 40.92
+laterale 20.65
+torsione -22.14
+testa 45.00
+anca_dx 5.71 1.00 3.0
+anca_sx 5.71 1.00 3.0
+respiro 0.00
+tempo 4.500
+bacino -0.0293 0.5962 -0.3093
+bacino_pitch -180.00
+bacino_yaw -34.00
+bacino_roll 0.00
+schiena 40.92
+laterale 20.65
+torsione -22.14
+testa 45.00
+anca_dx 5.71 1.00 3.0
+anca_sx 5.71 1.00 3.0
+respiro 0.00
+tempo 4.550
+bacino -0.0293 0.5962 -0.3093
+bacino_pitch -180.00
+bacino_yaw -34.00
+bacino_roll 0.00
+schiena 40.92
+laterale 20.65
+torsione -22.14
+testa 45.00
+anca_dx 5.71 1.00 3.0
+anca_sx 5.71 1.00 3.0
+respiro 0.00
+tempo 4.600
+bacino -0.0293 0.5962 -0.3093
+bacino_pitch -180.00
+bacino_yaw -34.00
+bacino_roll 0.00
+schiena 40.92
+laterale 20.65
+torsione -22.14
+testa 45.00
+anca_dx 5.71 1.00 3.0
+anca_sx 5.71 1.00 3.0
+respiro 0.00
+tempo 4.650
+bacino -0.0293 0.5962 -0.3093
+bacino_pitch -180.00
+bacino_yaw -34.00
+bacino_roll 0.00
+schiena 40.92
+laterale 20.65
+torsione -22.14
+testa 45.00
+anca_dx 5.71 1.00 3.0
+anca_sx 5.71 1.00 3.0
+respiro 0.00
+tempo 4.700
+bacino -0.0293 0.5962 -0.3093
+bacino_pitch -180.00
+bacino_yaw -34.00
+bacino_roll 0.00
+schiena 40.92
+laterale 20.65
+torsione -22.14
+testa 45.00
+anca_dx 5.71 1.00 3.0
+anca_sx 5.71 1.00 3.0
+respiro 0.00
+tempo 4.750
+bacino -0.0293 0.5962 -0.3093
+bacino_pitch -180.00
+bacino_yaw -34.00
+bacino_roll 0.00
+schiena 40.92
+laterale 20.65
+torsione -22.14
+testa 45.00
+anca_dx 5.71 1.00 3.0
+anca_sx 5.71 1.00 3.0
+respiro 0.00
+tempo 4.800
+bacino -0.0293 0.5962 -0.3093
+bacino_pitch -180.00
+bacino_yaw -34.00
+bacino_roll 0.00
+schiena 40.92
+laterale 20.65
+torsione -22.14
+testa 45.00
+anca_dx 5.71 1.00 3.0
+anca_sx 5.71 1.00 3.0
+respiro 0.00
+tempo 4.850
+bacino -0.0300 0.5953 -0.3079
+bacino_pitch -179.72
+bacino_yaw -34.00
+bacino_roll 0.00
+schiena 40.80
+laterale 20.71
+torsione -22.09
+testa 44.86
+anca_dx 6.00 1.00 3.0
+anca_sx 6.00 1.00 3.0
+respiro 0.00
+tempo 4.900
+bacino -0.0321 0.5926 -0.3038
+bacino_pitch -178.91
+bacino_yaw -33.98
+bacino_roll 0.00
+schiena 40.45
+laterale 20.87
+torsione -21.91
+testa 44.46
+anca_dx 6.85 1.00 3.0
+anca_sx 6.85 1.00 3.0
+respiro 0.01
+tempo 4.950
+bacino -0.0354 0.5881 -0.2971
+bacino_pitch -177.61
+bacino_yaw -33.89
+bacino_roll 0.00
+schiena 39.92
+laterale 21.10
+torsione -21.58
+testa 43.80
+anca_dx 8.20 1.00 3.1
+anca_sx 8.20 1.00 3.1
+respiro 0.03
+tempo 5.000
+bacino -0.0397 0.5819 -0.2882
+bacino_pitch -175.85
+bacino_yaw -33.69
+bacino_roll 0.00
+schiena 39.22
+laterale 21.35
+torsione -21.07
+testa 42.93
+anca_dx 10.03 1.00 3.1
+anca_sx 10.03 1.00 3.1
+respiro 0.05
+tempo 5.050
+bacino -0.0447 0.5739 -0.2770
+bacino_pitch -173.69
+bacino_yaw -33.29
+bacino_roll 0.00
+schiena 38.41
+laterale 21.55
+torsione -20.35
+testa 41.84
+anca_dx 12.29 1.00 3.2
+anca_sx 12.29 1.00 3.2
+respiro 0.08
+tempo 5.100
+bacino -0.0502 0.5641 -0.2639
+bacino_pitch -171.14
+bacino_yaw -32.64
+bacino_roll 0.00
+schiena 37.50
+laterale 21.63
+torsione -19.37
+testa 40.57
+anca_dx 14.94 1.00 3.2
+anca_sx 14.94 1.00 3.2
+respiro 0.11
+tempo 5.150
+bacino -0.0557 0.5525 -0.2489
+bacino_pitch -168.27
+bacino_yaw -31.68
+bacino_roll 0.00
+schiena 36.53
+laterale 21.54
+torsione -18.14
+testa 39.13
+anca_dx 17.94 1.00 3.3
+anca_sx 17.94 1.00 3.3
+respiro 0.15
+tempo 5.200
+bacino -0.0608 0.5390 -0.2322
+bacino_pitch -165.09
+bacino_yaw -30.38
+bacino_roll 0.00
+schiena 35.52
+laterale 21.22
+torsione -16.65
+testa 37.55
+anca_dx 21.25 1.00 3.4
+anca_sx 21.25 1.00 3.4
+respiro 0.19
+tempo 5.250
+bacino -0.0650 0.5236 -0.2141
+bacino_pitch -161.67
+bacino_yaw -28.72
+bacino_roll 0.00
+schiena 34.47
+laterale 20.61
+torsione -14.96
+testa 35.83
+anca_dx 24.82 1.00 3.5
+anca_sx 24.82 1.00 3.5
+respiro 0.23
+tempo 5.300
+bacino -0.0677 0.5065 -0.1947
+bacino_pitch -158.02
+bacino_yaw -26.72
+bacino_roll 0.00
+schiena 33.38
+laterale 19.69
+torsione -13.11
+testa 34.01
+anca_dx 28.62 1.00 3.5
+anca_sx 28.62 1.00 3.5
+respiro 0.27
+tempo 5.350
+bacino -0.0687 0.4877 -0.1745
+bacino_pitch -154.20
+bacino_yaw -24.40
+bacino_roll 0.00
+schiena 32.21
+laterale 18.45
+torsione -11.18
+testa 32.10
+anca_dx 32.60 1.00 3.6
+anca_sx 32.60 1.00 3.6
+respiro 0.32
+tempo 5.400
+bacino -0.0676 0.4673 -0.1539
+bacino_pitch -150.24
+bacino_yaw -21.82
+bacino_roll 0.00
+schiena 30.98
+laterale 16.90
+torsione -9.25
+testa 30.12
+anca_dx 36.73 1.00 3.7
+anca_sx 36.73 1.00 3.7
+respiro 0.37
+tempo 5.450
+bacino -0.0644 0.4456 -0.1335
+bacino_pitch -146.18
+bacino_yaw -19.06
+bacino_roll 0.00
+schiena 29.65
+laterale 15.09
+torsione -7.41
+testa 28.09
+anca_dx 40.96 1.00 3.8
+anca_sx 40.96 1.00 3.8
+respiro 0.42
+tempo 5.500
+bacino -0.0591 0.4228 -0.1137
+bacino_pitch -142.07
+bacino_yaw -16.22
+bacino_roll 0.00
+schiena 28.22
+laterale 13.10
+torsione -5.72
+testa 26.03
+anca_dx 45.25 1.00 3.9
+anca_sx 45.25 1.00 3.9
+respiro 0.47
+tempo 5.550
+bacino -0.0522 0.3991 -0.0951
+bacino_pitch -137.93
+bacino_yaw -13.37
+bacino_roll 0.00
+schiena 26.71
+laterale 10.99
+torsione -4.23
+testa 23.97
+anca_dx 49.56 1.00 4.1
+anca_sx 49.56 1.00 4.1
+respiro 0.53
+tempo 5.600
+bacino -0.0440 0.3749 -0.0781
+bacino_pitch -133.82
+bacino_yaw -10.64
+bacino_roll 0.00
+schiena 25.14
+laterale 8.88
+torsione -2.99
+testa 21.91
+anca_dx 53.85 1.00 4.2
+anca_sx 53.85 1.00 4.2
+respiro 0.58
+tempo 5.650
+bacino -0.0352 0.3504 -0.0630
+bacino_pitch -129.76
+bacino_yaw -8.10
+bacino_roll 0.00
+schiena 23.53
+laterale 6.85
+torsione -1.99
+testa 19.88
+anca_dx 58.08 1.00 4.3
+anca_sx 58.08 1.00 4.3
+respiro 0.63
+tempo 5.700
+bacino -0.0265 0.3261 -0.0499
+bacino_pitch -125.80
+bacino_yaw -5.84
+bacino_roll 0.00
+schiena 21.91
+laterale 4.99
+torsione -1.23
+testa 17.90
+anca_dx 62.21 1.00 4.4
+anca_sx 62.21 1.00 4.4
+respiro 0.68
+tempo 5.750
+bacino -0.0184 0.3022 -0.0388
+bacino_pitch -121.98
+bacino_yaw -3.92
+bacino_roll 0.00
+schiena 20.32
+laterale 3.38
+torsione -0.70
+testa 15.99
+anca_dx 66.19 1.00 4.5
+anca_sx 66.19 1.00 4.5
+respiro 0.73
+tempo 5.800
+bacino -0.0115 0.2792 -0.0296
+bacino_pitch -118.33
+bacino_yaw -2.39
+bacino_roll 0.00
+schiena 18.79
+laterale 2.08
+torsione -0.35
+testa 14.17
+anca_dx 69.99 1.00 4.5
+anca_sx 69.99 1.00 4.5
+respiro 0.77
+tempo 5.850
+bacino -0.0062 0.2573 -0.0222
+bacino_pitch -114.91
+bacino_yaw -1.26
+bacino_roll 0.00
+schiena 17.33
+laterale 1.10
+torsione -0.15
+testa 12.45
+anca_dx 73.56 1.00 4.6
+anca_sx 73.56 1.00 4.6
+respiro 0.81
+tempo 5.900
+bacino -0.0026 0.2369 -0.0164
+bacino_pitch -111.73
+bacino_yaw -0.51
+bacino_roll 0.00
+schiena 15.99
+laterale 0.45
+torsione -0.04
+testa 10.87
+anca_dx 76.86 1.00 4.7
+anca_sx 76.86 1.00 4.7
+respiro 0.85
+tempo 5.950
+bacino -0.0006 0.2184 -0.0119
+bacino_pitch -108.86
+bacino_yaw -0.11
+bacino_roll 0.00
+schiena 14.76
+laterale 0.10
+torsione -0.01
+testa 9.43
+anca_dx 79.86 1.00 4.8
+anca_sx 79.86 1.00 4.8
+respiro 0.89
+tempo 6.000
+bacino 0.0000 0.2020 -0.0086
+bacino_pitch -106.31
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 13.68
+laterale -0.00
+torsione 0.00
+testa 8.16
+anca_dx 82.51 1.00 4.8
+anca_sx 82.51 1.00 4.8
+respiro 0.92
+tempo 6.050
+bacino 0.0000 0.1879 -0.0062
+bacino_pitch -104.15
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 12.76
+laterale -0.00
+torsione 0.00
+testa 7.07
+anca_dx 84.77 1.00 4.9
+anca_sx 84.77 1.00 4.9
+respiro 0.95
+tempo 6.100
+bacino 0.0000 0.1766 -0.0046
+bacino_pitch -102.39
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 12.02
+laterale -0.00
+torsione 0.00
+testa 6.20
+anca_dx 86.60 1.00 4.9
+anca_sx 86.60 1.00 4.9
+respiro 0.97
+tempo 6.150
+bacino 0.0000 0.1682 -0.0036
+bacino_pitch -101.09
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 11.46
+laterale -0.00
+torsione 0.00
+testa 5.54
+anca_dx 87.96 1.00 5.0
+anca_sx 87.96 1.00 5.0
+respiro 0.99
+tempo 6.200
+bacino 0.0000 0.1629 -0.0031
+bacino_pitch -100.28
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 11.12
+laterale -0.00
+torsione 0.00
+testa 5.14
+anca_dx 88.80 1.00 5.0
+anca_sx 88.80 1.00 5.0
+respiro 1.00
+tempo 6.250
+bacino 0.0000 0.1611 -0.0029
+bacino_pitch -100.00
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 11.00
+laterale -0.00
+torsione 0.00
+testa 5.00
+anca_dx 89.09 1.00 5.0
+anca_sx 89.09 1.00 5.0
+respiro 1.00
+tempo 6.300
+bacino 0.0000 0.1611 -0.0029
+bacino_pitch -100.00
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 11.00
+laterale -0.00
+torsione 0.00
+testa 5.00
+anca_dx 89.09 1.00 5.0
+anca_sx 89.09 1.00 5.0
+respiro 1.00
+tempo 6.350
+bacino 0.0000 0.1611 -0.0029
+bacino_pitch -100.00
+bacino_yaw 0.00
+bacino_roll 0.00
+schiena 11.00
+laterale -0.00
+torsione 0.00
+testa 5.00
+anca_dx 89.09 1.00 5.0
+anca_sx 89.09 1.00 5.0
+respiro 1.00
