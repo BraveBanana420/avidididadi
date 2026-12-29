@@ -117,7 +117,18 @@ void main() {
         ),
       ),
     );
-    await disco(t);
+    // Pronta da girare, o da scaricare.
+    await disco(
+      t,
+      finche: con3d
+          ? find.byWidgetPredicate(
+              (w) =>
+                  w is Icon &&
+                  (w.icon == Icons.threesixty_rounded ||
+                      w.icon == Icons.download_rounded),
+            )
+          : null,
+    );
   }
 
   Future<void> apri(WidgetTester t) async {
@@ -149,7 +160,7 @@ void main() {
     expect(opacita(t), 0);
 
     // Il suggerimento sparisce al primo tocco sulla figura, e non torna più.
-    await disco(t);
+    await disco(t, finche: find.text('Trascina per girare'));
     await t.pump();
     expect(find.text('Trascina per girare'), findsOneWidget);
     await t.tap(vista, warnIfMissed: false);
@@ -240,7 +251,7 @@ void main() {
     File('${cartella.path}/animazioni/fatte/${plank.chiave}.txt')
         .writeAsStringSync(pacchettiAnimazioni[plank.chiave]!.$1);
     await t.tap(riprova);
-    await disco(t);
+    await disco(t, finche: freccia);
     expect(riprova, findsNothing);
     expect(freccia, findsOneWidget);
   });

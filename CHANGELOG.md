@@ -2,6 +2,19 @@
 
 Una sezione per ogni versione distribuita: novità rispetto alla precedente, molto in breve, una riga per punto senza a capo interni (il testo va anche sul Desktop come `Avidididadi-<versione>-novita.txt`).
 
+## 1.8.0
+
+- App molto più leggera: i video degli esercizi si scaricano la prima volta che servono e restano sul telefono, anche dopo gli aggiornamenti.
+- Profilo: da "Animazioni degli esercizi" le scarichi tutte insieme, per usarle senza rete, o le togli per fare spazio.
+- Esercizi: 61 nuovi, tra forza, corpo libero e mobilità, con animazione e istruzioni.
+- Esercizi: d'ora in poi quelli nuovi arrivano da soli, senza aggiornare l'app, con l'etichetta "Nuovo".
+- Esercizi: molte animazioni rifatte, con movimenti e appoggi più naturali.
+- Circuiti: più semplici da creare, con riscaldamento e defaticamento già pronti.
+- Allenamento di forza: diviso in riscaldamento, esercizi o circuito e defaticamento.
+- Oggi: il circuito si vede come una seduta di forza.
+- Glossario: spiegati circuito, AMRAP, EMOM, HIIT, Tabata e recupero.
+- Assistente: può scrivere riscaldamento e defaticamento.
+
 ## 1.7.1
 
 - Circuiti: dal + ripeti più esercizi a giri, per HIIT, cardio e corpo libero, anche come AMRAP ed EMOM.

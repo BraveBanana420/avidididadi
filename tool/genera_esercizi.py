@@ -1243,15 +1243,15 @@ NUOVI = [
         'Ανάπνεε αργά από τη μύτη και μείνε έτσι από 1 έως 5 λεπτά.']),
     ('Burpee', ('Burpee', 'Burpees', 'Burpees'), '', 'pliometria', 'intermedio',
      ['quadriceps', 'chest'], ['gluteal', 'triceps', 'deltoids', 'abs'], [
-        'In piedi, piegati in avanti e appoggia le mani a terra davanti ai piedi. Salta indietro con i piedi fino al plank.',
-        'Scendi con il petto vicino a terra, poi spingi su il busto lasciando le cosce a terra.',
-        'Riporta i piedi vicino alle mani con un salto, rialzati e salta in alto con le mani dietro la testa.'], [
-        'From standing, bend forward and place your hands on the floor in front of your feet. Jump your feet back into a plank.',
-        'Lower your chest close to the floor, then push your torso up while your thighs stay on the floor.',
-        'Jump your feet back towards your hands, stand up and jump with your hands behind your head.'], [
-        'Από όρθια στάση, σκύψε μπροστά και βάλε τις παλάμες στο πάτωμα μπροστά από τα πέλματα. Πήδα με τα πόδια πίσω σε σανίδα.',
-        'Κατέβασε το στήθος κοντά στο πάτωμα, μετά σπρώξε τον κορμό πάνω αφήνοντας τους μηρούς στο πάτωμα.',
-        'Φέρε με άλμα τα πόδια κοντά στα χέρια, σήκω και πήδα ψηλά με τα χέρια πίσω από το κεφάλι.']),
+        'In piedi, scendi in accosciata e appoggia le mani a terra davanti ai piedi.',
+        'Salta indietro con i piedi fino al plank e scendi con il petto vicino a terra.',
+        'Spingi su, riporta i piedi vicino alle mani con un salto e salta in alto con le braccia sopra la testa.'], [
+        'From standing, squat down and place your hands on the floor in front of your feet.',
+        'Jump your feet back into a plank and lower your chest close to the floor.',
+        'Push up, jump your feet back towards your hands and jump up with your arms overhead.'], [
+        'Από όρθια στάση, κατέβα σε βαθύ κάθισμα και βάλε τις παλάμες στο πάτωμα μπροστά από τα πέλματα.',
+        'Πήδα με τα πόδια πίσω σε σανίδα και κατέβασε το στήθος κοντά στο πάτωμα.',
+        'Σπρώξε πάνω, φέρε με άλμα τα πόδια κοντά στα χέρια και πήδα ψηλά με τα χέρια πάνω από το κεφάλι.']),
     ('Cossack_Squat', ('Squat cosacco', 'Cossack Squats', 'Κοζάκικο κάθισμα'), '', 'squat', 'intermedio',
      ['quadriceps', 'adductors'], ['gluteal', 'hamstring'], [
         "In piedi con i piedi molto larghi e le punte un po' in fuori.",
@@ -1331,15 +1331,15 @@ NUOVI = [
         'Σπρώξε απαλά τη λεκάνη μπροστά και μείνε 20-30 δευτερόλεπτα, μετά άλλαξε πλευρά.']),
     ('Sprawl', ('Sprawl', 'Sprawls', 'Sprawls'), '', 'pliometria', 'intermedio',
      ['quadriceps', 'abs'], ['deltoids', 'gluteal', 'chest'], [
-        'In piedi, piegati in avanti dal bacino con le ginocchia appena flesse e appoggia le mani a terra, con le braccia tese.',
-        "Salta indietro con i piedi fino al plank, senza accucciarti, con l'addome contratto.",
-        'Riporta i piedi vicino alle mani con un salto, tenendo il bacino alto, e torna in piedi.'], [
-        'From standing, bend forward from your hips with your knees slightly bent and place your hands on the floor, arms straight.',
-        'Without squatting down, jump your feet back into a plank with your abs tight.',
-        'Jump your feet back towards your hands, keeping your hips high, and stand up.'], [
-        'Από όρθια στάση, σκύψε μπροστά από τη λεκάνη με τα γόνατα ελαφρά λυγισμένα και βάλε τις παλάμες στο πάτωμα, με τεντωμένα χέρια.',
-        'Χωρίς να καθίσεις χαμηλά, πήγαινε με άλμα τα πόδια πίσω σε σανίδα, με σφιγμένους κοιλιακούς.',
-        'Φέρε με άλμα τα πόδια κοντά στα χέρια, κρατώντας τη λεκάνη ψηλά, και σήκω όρθιος.']),
+        'In piedi, scendi in accosciata e appoggia le mani a terra davanti ai piedi.',
+        "Con un piccolo slancio salta indietro con i piedi fino al plank, con le braccia tese e l'addome contratto.",
+        'Riporta i piedi vicino alle mani con un salto e torna in piedi.'], [
+        'From standing, squat down and place your hands on the floor in front of your feet.',
+        'With a small hop, jump your feet back into a plank, arms straight and abs tight.',
+        'Jump your feet back towards your hands and stand up.'], [
+        'Από όρθια στάση, κατέβα σε βαθύ κάθισμα και βάλε τις παλάμες στο πάτωμα μπροστά από τα πέλματα.',
+        'Με ένα μικρό άλμα πήγαινε τα πόδια πίσω σε σανίδα, με τεντωμένα χέρια και σφιγμένους κοιλιακούς.',
+        'Φέρε με άλμα τα πόδια κοντά στα χέρια και σήκω όρθιος.']),
     ('Frogger', ('Frogger', 'Froggers', 'Froggers'), '', 'pliometria', 'intermedio',
      ['quadriceps', 'abs'], ['gluteal', 'adductors', 'deltoids'], [
         'Parti in plank a braccia tese, con le mani sotto le spalle.',
@@ -1351,7 +1351,7 @@ NUOVI = [
         'Ξεκίνα σε σανίδα με τεντωμένα χέρια, παλάμες κάτω από τους ώμους.',
         'Πήδα μπροστά και προσγειώσου σε βαθύ κάθισμα, με τα πέλματα έξω από τα χέρια και τις φτέρνες κάτω. Κράτα τις παλάμες στο πάτωμα και το στήθος ψηλά.',
         'Πήδα πίσω σε σανίδα χωρίς να πέσει η λεκάνη και επανάλαβε.']),
-    ('Frogstand', ('Corvo', 'Crow Pose', 'Στάση του κορακιού'), '', 'spalle', 'avanzato',
+    ('Frogstand', ('Posizione della rana', 'Frogstand', 'Ισορροπία του βατράχου'), '', 'spalle', 'avanzato',
      ['deltoids', 'triceps'], ['abs', 'chest', 'forearm'], [
         'Accovacciati, mani a terra larghe come le spalle e dita aperte. Piega i gomiti e appoggia le ginocchia sulla parte alta delle braccia.',
         'Sposta piano il peso in avanti sulle mani finché i piedi si staccano da terra.',
@@ -1364,14 +1364,14 @@ NUOVI = [
         'Κράτα ισορροπία 10-30 δευτερόλεπτα, πιέζοντας με τα δάχτυλα και κοιτώντας λίγο μπροστά από τα χέρια, μετά κατέβασε απαλά τα πόδια.']),
     ('Half_Moon_Pose', ('Mezzaluna', 'Half Moon Pose', 'Στάση του μισοφέγγαρου'), '', 'mobilita', 'intermedio',
      ['gluteal', 'obliques'], ['hamstring', 'adductors', 'deltoids'], [
-        'Piegati sulla gamba destra e appoggia le dita della mano destra a terra, davanti al piede, con il braccio teso. Metti la mano sinistra sul fianco.',
-        "Stendi la gamba destra e solleva la sinistra, aprendo il bacino e il petto di lato. Quando sei in equilibrio, porta il braccio sinistro verso l'alto.",
+        'Piegati sulla gamba destra e appoggia le dita della mano destra a terra, poco davanti al piede.',
+        "Stendi la gamba destra e solleva la sinistra, aprendo il bacino e il petto di lato. Porta il braccio sinistro verso l'alto.",
         'Resta 20-30 secondi respirando, torna giù piano e cambia lato.'], [
-        'Bend over your right leg and place the fingertips of your right hand on the floor in front of your foot, arm straight. Put your left hand on your hip.',
-        "Straighten your right leg and lift the left one, opening your hips and chest to the side. Once you're balanced, reach your left arm up.",
+        'Bend over your right leg and place the fingertips of your right hand on the floor, a little in front of your foot.',
+        'Straighten your right leg and lift the left one, opening your hips and chest to the side. Reach your left arm up.',
         'Hold for 20-30 seconds while breathing, lower slowly and switch sides.'], [
-        'Σκύψε πάνω από το δεξί πόδι και ακούμπησε τα δάχτυλα του δεξιού χεριού στο πάτωμα, μπροστά από το πέλμα, με τεντωμένο χέρι. Βάλε το αριστερό χέρι στη μέση.',
-        'Τέντωσε το δεξί πόδι και σήκωσε το αριστερό, ανοίγοντας τη λεκάνη και το στήθος στο πλάι. Όταν βρεις ισορροπία, τέντωσε το αριστερό χέρι προς τα πάνω.',
+        'Σκύψε πάνω από το δεξί πόδι και ακούμπησε τα δάχτυλα του δεξιού χεριού στο πάτωμα, λίγο μπροστά από το πέλμα.',
+        'Τέντωσε το δεξί πόδι και σήκωσε το αριστερό, ανοίγοντας τη λεκάνη και το στήθος στο πλάι. Τέντωσε το αριστερό χέρι προς τα πάνω.',
         'Μείνε 20-30 δευτερόλεπτα αναπνέοντας, κατέβα αργά και άλλαξε πλευρά.']),
     ('Plank_Up_Down', ('Plank alto e basso', 'Plank Switches', 'Σανίδα πάνω-κάτω'), '', 'core', 'intermedio',
      ['abs', 'obliques'], ['deltoids', 'triceps', 'chest'], [
