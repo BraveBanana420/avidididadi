@@ -8,9 +8,9 @@ camera_altezza 11
 camera_centro 0 0.30 -0.05
 zoom 1.2
 palmo 0 -1 0
-gomiti 0.5 0.4 -1
+gomiti 0.3 0.3 -1
 piedi_pitch 72
-mani_mondo 0.23 0.023 0.40
+mani_mondo 0.23 0.023 0.36
 tempo 0
 bacino 0 0.128 0
 bacino_pitch 90
@@ -21,40 +21,40 @@ respiro 0.2
 scapole 0 0
 tempo 0.9
 bacino 0 0.130 0
-bacino_pitch 83
-schiena -17
+bacino_pitch 79
+schiena -24
 testa -14
-anca -3 5 2
+anca -7 5 2
 respiro 0.7
 scapole -0.005 -0.006
 tempo 1.8
-bacino 0 0.134 0
-bacino_pitch 73
-schiena -33
-testa -18
-anca -13 5 2
+bacino 0 0.138 0
+bacino_pitch 62
+schiena -50
+testa -15
+anca -24 5 2
 respiro 1
 scapole -0.012 -0.012
 tempo 3.0
-bacino 0 0.134 0
-bacino_pitch 72
-schiena -35
-testa -19
-anca -14 5 2
+bacino 0 0.140 0
+bacino_pitch 60
+schiena -53
+testa -15
+anca -26 5 2
 respiro 0.4
 tempo 4.0
-bacino 0 0.134 0
-bacino_pitch 72.5
-schiena -34
-testa -18
-anca -13.5 5 2
+bacino 0 0.140 0
+bacino_pitch 60.5
+schiena -52
+testa -14
+anca -25.5 5 2
 respiro 0.9
 tempo 5.0
 bacino 0 0.130 0
-bacino_pitch 83
-schiena -16
+bacino_pitch 79
+schiena -23
 testa -12
-anca -3 5 2
+anca -7 5 2
 respiro 0.4
 scapole -0.005 -0.006
 tempo 5.7

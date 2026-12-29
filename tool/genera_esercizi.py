@@ -730,15 +730,15 @@ NUOVI = [
         'Σφίξε κοιλιά και γλουτούς και ανάπνεε ήρεμα, χωρίς να πέφτει η λεκάνη.']),
     ('Sit_Ups', ('Sit-up', 'Sit-Up', 'Κοιλιακοί sit-up'), '', 'core', 'principiante',
      ['abs', 'obliques'], ['quadriceps'], [
-        'Sdraiato sulla schiena, ginocchia piegate e piedi a terra, dita appoggiate ai lati della testa.',
-        'Stacca prima le spalle e poi la schiena, fino a sederti.',
-        'Torna giù piano, una parte della schiena alla volta, senza tirare la testa con le mani.'], [
-        'Lie on your back, knees bent and feet on the floor, fingers resting on the sides of your head.',
-        'Lift your shoulders first and then your back, until you are sitting up.',
-        'Lower slowly, one part of your back at a time, without pulling your head with your hands.'], [
-        'Ανάσκελα, γόνατα λυγισμένα και πέλματα στο πάτωμα, δάχτυλα στα πλάγια του κεφαλιού.',
-        'Σήκωσε πρώτα τους ώμους και μετά την πλάτη, μέχρι να καθίσεις.',
-        'Κατέβα αργά, ένα μέρος της πλάτης τη φορά, χωρίς να τραβάς το κεφάλι με τα χέρια.']),
+        'Sdraiato sulla schiena, ginocchia piegate, piedi a terra un po\' più larghi delle anche, braccia tese oltre la testa.',
+        'Porta le braccia in avanti e sali: prima le spalle, poi la schiena, fino a toccare terra tra i piedi con le mani.',
+        'Torna giù piano, una parte della schiena alla volta, e riporta le braccia oltre la testa.'], [
+        'Lie on your back, knees bent, feet on the floor a little wider than your hips, arms straight overhead.',
+        'Swing your arms forward and come up: shoulders first, then your back, until your hands touch the floor between your feet.',
+        'Lower slowly, one part of your back at a time, and bring your arms back overhead.'], [
+        'Ανάσκελα, γόνατα λυγισμένα, πέλματα στο πάτωμα λίγο πιο ανοιχτά από τους γοφούς, χέρια τεντωμένα πάνω από το κεφάλι.',
+        'Φέρε τα χέρια μπροστά και ανέβα: πρώτα οι ώμοι, μετά η πλάτη, μέχρι οι παλάμες να αγγίξουν το πάτωμα ανάμεσα στα πόδια.',
+        'Κατέβα αργά, ένα μέρος της πλάτης τη φορά, και φέρε ξανά τα χέρια πάνω από το κεφάλι.']),
     ('Lying_Leg_Raise', ('Sollevamento gambe a terra', 'Lying Leg Raise', 'Άρσεις ποδιών στο πάτωμα'), '', 'core', 'principiante',
      ['abs'], ['obliques', 'quadriceps'], [
         'Sdraiato sulla schiena, gambe tese e unite, mani a terra vicino ai fianchi.',
@@ -793,23 +793,23 @@ NUOVI = [
      ['quadriceps'], ['gluteal', 'hamstring'], [
         'Appoggia la schiena al muro e porta i piedi avanti, alla larghezza delle anche.',
         'Scivola giù fino ad avere le ginocchia a circa 90°, sopra le caviglie.',
-        'Tieni schiena e testa contro il muro e respira, senza spingere con le mani sulle cosce.'], [
+        'Tieni schiena e testa contro il muro e respira. Le mani stanno appoggiate sulle ginocchia, senza spingere.'], [
         'Lean your back against the wall and step your feet forward, hip-width apart.',
         'Slide down until your knees are at about 90°, above your ankles.',
-        'Keep your back and head against the wall and breathe, without pushing on your thighs with your hands.'], [
+        'Keep your back and head against the wall and breathe. Rest your hands on your knees, without pushing.'], [
         'Ακούμπησε την πλάτη στον τοίχο και φέρε τα πόδια μπροστά, στο άνοιγμα των γοφών.',
         'Γλίστρησε κάτω μέχρι τα γόνατα να είναι περίπου στις 90°, πάνω από τους αστραγάλους.',
-        'Κράτα πλάτη και κεφάλι στον τοίχο και ανάπνεε, χωρίς να σπρώχνεις τους μηρούς με τα χέρια.']),
+        'Κράτα πλάτη και κεφάλι στον τοίχο και ανάπνεε. Τα χέρια ακουμπούν στα γόνατα, χωρίς να σπρώχνουν.']),
     ('Jumping_Jack', ('Jumping jack', 'Jumping Jack', 'Jumping jack'), '', 'pliometria', 'principiante',
      ['deltoids', 'calves'], ['quadriceps', 'adductors', 'gluteal'], [
         'In piedi, gambe unite e braccia lungo i fianchi.',
-        'Con un saltello apri le gambe e porta le braccia tese sopra la testa, passando di lato.',
+        'Con un saltello apri le gambe e porta le braccia tese sopra la testa, passando di lato e girando i palmi in avanti.',
         'Con un altro saltello torna alla partenza. Atterra morbido sulle punte e tieni un ritmo costante.'], [
         'Stand with your legs together and your arms by your sides.',
-        'With a small jump, open your legs and swing your straight arms out to the sides and overhead.',
+        'With a small jump, open your legs and swing your straight arms out to the sides and overhead, turning your palms forward.',
         'With another small jump, go back to the start. Land softly on your toes and keep a steady rhythm.'], [
         'Όρθια στάση, πόδια ενωμένα και χέρια στα πλάγια του σώματος.',
-        'Με ένα μικρό άλμα άνοιξε τα πόδια και φέρε τα τεντωμένα χέρια από τα πλάγια πάνω από το κεφάλι.',
+        'Με ένα μικρό άλμα άνοιξε τα πόδια και φέρε τα τεντωμένα χέρια από τα πλάγια πάνω από το κεφάλι, γυρίζοντας τις παλάμες μπροστά.',
         'Με άλλο ένα μικρό άλμα γύρισε στην αρχή. Προσγειώσου μαλακά στις μύτες και κράτα σταθερό ρυθμό.']),
     ('Cobra_Pose', ('Cobra', 'Cobra Pose', 'Στάση της κόμπρας'), '', 'mobilita', 'principiante',
      ['lower-back'], ['abs', 'chest'], [

@@ -21,6 +21,13 @@ Formato: 1440x720 (2:1, quattro campioni per punto), 25 fotogrammi al secondo, H
 2. Scrivi solo le pose chiave: inizio, punto più basso o più alto, ritorno. L'ultima posa deve portare di nuovo alla prima, così il loop non scatta.
 3. Lancia `--prova` e **guarda il PNG**. Controlla: piedi e mani fermi quando sono appoggiati, niente arti che attraversano il corpo, ginocchia e gomiti piegati dal lato giusto, figura tutta dentro l'inquadratura.
 4. Lancia `--verifica`: segnala attrezzo, mani o braccia dentro il corpo, piedi fuori posto e scatti, con il secondo in cui succede.
+   Poi `python3 contatti.py NOME`: guarda la figura vera, fotogramma per fotogramma, e segnala mani e piedi che si staccano, scivolano, restano sospesi a un soffio da un appoggio o entrano nel pavimento, nel corpo o in un attrezzo. Lo lancia da solo anche `genera.py` prima dei video, e se trova qualcosa si ferma. Un contatto voluto si dichiara nel file dell'esercizio: `# contatto voluto: mano_dx busto`.
+   **Regole che valgono per ogni esercizio** (chieste dall'utente):
+   - il gomito piegato va in basso o indietro; in fuori al massimo di 45° rispetto al davanti. Fanno eccezione le mani dietro la nuca (mai comunque parallelo al torso) e i gesti che lo chiedono (`# contatto voluto: gomito_dx fuori`);
+   - quando il braccio è "disteso" deve esserlo davvero: distanza tra spalla e mano circa 0.555;
+   - braccia e gambe che lavorano insieme partono e arrivano nello stesso istante;
+   - se le mani si appoggiano (ginocchia, terra, sbarra) toccano davvero, e non si staccano;
+   - salendo di lato le braccia girano i palmi in avanti.
 5. Correggi e ripeti. Genera il video solo quando il foglio è a posto e la verifica non segnala nulla.
 6. Non cambiare `figura.c` per sistemare un singolo esercizio: quasi sempre basta il file di testo. Se lo modifichi, rigenera e ricontrolla tutti gli esercizi.
 7. Mostra i video al proprietario del progetto prima di sostituire quelle dell'app.

@@ -9,96 +9,97 @@ camera_altezza 14
 camera_centro 0 0.36 -0.42
 zoom 1.25
 gomiti 0.5 0.5 -1
-mani_mondo 0.50 0.023 0.0
+mani_mondo 0.45 0.023 0.0
 palmo 0 -1 0
 ginocchia 0 -1 0.1
+elastico 0.4
 tempo 0.00
-bacino 0.000 0.415 -0.486
-bacino_pitch 72.5
-schiena 3
+bacino 0.000 0.39 -0.425
+bacino_yaw 0.00
+bacino_pitch 75
+schiena 1
 testa -27
-piedi 0.15 0.19 -1.255
+piedi 0.15 0.19 -1.242
 piedi_pitch 72
 respiro 0.2
-bacino_roll 0
 tempo 0.80
-bacino 0.090 0.335 -0.45
-bacino_pitch 78
+bacino 0.065 0.325 -0.412
+bacino_yaw 5.53
+bacino_pitch 79
 schiena 0
 testa -32
-piedi 0.15 0.193 -1.255
+piedi 0.15 0.193 -1.242
 piedi_pitch 76
 respiro 0.8
-bacino_roll 0
 tempo 1.50
-bacino 0.190 0.232 -0.412
-bacino_pitch 85.5
+bacino 0.130 0.235 -0.405
+bacino_yaw 11.05
+bacino_pitch 86
 schiena -2
 testa -34
-piedi 0.15 0.195 -1.255
+piedi 0.15 0.195 -1.242
 piedi_pitch 80
 respiro 1
-bacino_roll 0
 tempo 1.65
-bacino 0.190 0.231 -0.412
-bacino_pitch 85.5
+bacino 0.130 0.234 -0.405
+bacino_yaw 11.05
+bacino_pitch 86
 schiena -2
 testa -34
-piedi 0.15 0.195 -1.255
+piedi 0.15 0.195 -1.242
 piedi_pitch 80
 respiro 1
-bacino_roll 0
 tempo 2.30
-bacino 0.100 0.33 -0.448
-bacino_pitch 77.5
-schiena -2
+bacino 0.068 0.32 -0.412
+bacino_yaw 5.78
+bacino_pitch 79
+schiena -1
 testa -30
-piedi 0.15 0.193 -1.255
+piedi 0.15 0.193 -1.242
 piedi_pitch 76
 respiro 0.4
-bacino_roll 0
 tempo 3.00
-bacino 0.000 0.415 -0.486
-bacino_pitch 72.5
-schiena 3
+bacino 0.000 0.39 -0.425
+bacino_yaw 0.00
+bacino_pitch 75
+schiena 1
 testa -27
-piedi 0.15 0.19 -1.255
+piedi 0.15 0.19 -1.242
 piedi_pitch 72
 respiro 0.2
-bacino_roll 0
 tempo 3.80
-bacino -0.090 0.335 -0.45
-bacino_pitch 78
+bacino -0.065 0.325 -0.412
+bacino_yaw -5.53
+bacino_pitch 79
 schiena 0
 testa -32
-piedi 0.15 0.193 -1.255
+piedi 0.15 0.193 -1.242
 piedi_pitch 76
 respiro 0.8
-bacino_roll 0
 tempo 4.50
-bacino -0.190 0.232 -0.412
-bacino_pitch 85.5
+bacino -0.130 0.235 -0.405
+bacino_yaw -11.05
+bacino_pitch 86
 schiena -2
 testa -34
-piedi 0.15 0.195 -1.255
+piedi 0.15 0.195 -1.242
 piedi_pitch 80
 respiro 1
-bacino_roll 0
 tempo 4.65
-bacino -0.190 0.231 -0.412
-bacino_pitch 85.5
+bacino -0.130 0.234 -0.405
+bacino_yaw -11.05
+bacino_pitch 86
 schiena -2
 testa -34
-piedi 0.15 0.195 -1.255
+piedi 0.15 0.195 -1.242
 piedi_pitch 80
 respiro 1
-bacino_roll 0
 tempo 5.30
-bacino -0.100 0.33 -0.448
-bacino_pitch 77.5
-schiena -2
+bacino -0.068 0.32 -0.412
+bacino_yaw -5.78
+bacino_pitch 79
+schiena -1
 testa -30
-piedi 0.15 0.193 -1.255
+piedi 0.15 0.193 -1.242
 piedi_pitch 76
 respiro 0.4
-bacino_roll 0

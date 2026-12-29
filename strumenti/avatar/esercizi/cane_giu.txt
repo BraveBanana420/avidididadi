@@ -8,8 +8,8 @@ camera_altezza 8
 camera_centro 0 0.48 0.12
 zoom 1.2
 palmo 0 -1 0
-gomiti 0.8 0.2 -0.3
-mani_mondo 0.20 0.023 0.62
+gomiti 0.3 0.4 -1
+mani_mondo 0.20 0.023 0.665
 ginocchia 0.05 0 1
 tempo 0
 bacino 0 0.80 0.02

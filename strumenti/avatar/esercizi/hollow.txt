@@ -8,7 +8,7 @@ camera_yaw 72
 camera_altezza 10
 zoom 0.98
 camera_centro 0 0.28 -0.02
-gomiti 1 0.1 0
+gomiti 0.3 1 0
 piedi_pitch 62
 tempo 0
 bacino 0 0.118 0
@@ -16,7 +16,7 @@ bacino_pitch -94
 schiena 28
 testa 12
 anca 22 2 1
-mani_mondo 0.17 0.47 -0.98
+mani_mondo 0.17 0.485 -1.005
 respiro 0
 tempo 2
 bacino 0 0.118 0
@@ -24,5 +24,5 @@ bacino_pitch -94
 schiena 30
 testa 13
 anca 24 2 1
-mani_mondo 0.17 0.495 -0.975
+mani_mondo 0.17 0.51 -1.0
 respiro 0.8
