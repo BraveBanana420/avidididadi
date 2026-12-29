@@ -60,7 +60,7 @@ const pacchettiAnimazioni = <String, (String, int)>{
   'hack_squat_muscoli': ('ad7564aab812da5701a6cf0ffab38ce367d1452d164055ff599594ccf4b05ea8', 466),
   'hollow_muscoli': ('3089e209aa1c49f84a3a1d2c60e724c008bac65ee628059fe4137aadc2a8e89d', 360),
   'inclinazioni_laterali_muscoli': ('1dc8f12e2920f37dbdbf1a1f37d84db97622766db54ccc4efea1e748cda95cab', 395),
-  'jumping_jack_muscoli': ('49c4e1b63e28c8a6b2599d7572b4ee0bdbebf685080118ee554557c426867306', 415),
+  'jumping_jack_muscoli': ('4bf2edfefbbc1329feecc46413716e6e026a2b20088a7c3abe9a933c6d977990', 447),
   'lancio_palla_muscoli': ('78025ad05364dc66f08f65c0642f9c5335172d0dc715391f1c6e27bc81835388', 685),
   'lat_machine_larga_muscoli': ('c515827740f9ec6fde9c67c3c3b53e357ae525a077e9efd13404027903dbb80f', 398),
   'lat_machine_stretta_muscoli': ('eefe75809685d4c5bb67e0e91bb74f18437647c7bd8cf6643f4a25ee38846542', 383),

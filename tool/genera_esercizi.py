@@ -802,15 +802,15 @@ NUOVI = [
         'Κράτα πλάτη και κεφάλι στον τοίχο και ανάπνεε. Τα χέρια ακουμπούν στα γόνατα, χωρίς να σπρώχνουν.']),
     ('Jumping_Jack', ('Jumping jack', 'Jumping Jack', 'Jumping jack'), '', 'pliometria', 'principiante',
      ['deltoids', 'calves'], ['quadriceps', 'adductors', 'gluteal'], [
-        'In piedi, gambe unite e braccia lungo i fianchi.',
-        'Con un saltello apri le gambe e porta le braccia tese sopra la testa, passando di lato e girando i palmi in avanti.',
-        'Con un altro saltello torna alla partenza. Atterra morbido sulle punte e tieni un ritmo costante.'], [
-        'Stand with your legs together and your arms by your sides.',
-        'With a small jump, open your legs and swing your straight arms out to the sides and overhead, turning your palms forward.',
-        'With another small jump, go back to the start. Land softly on your toes and keep a steady rhythm.'], [
-        'Όρθια στάση, πόδια ενωμένα και χέρια στα πλάγια του σώματος.',
-        'Με ένα μικρό άλμα άνοιξε τα πόδια και φέρε τα τεντωμένα χέρια από τα πλάγια πάνω από το κεφάλι, γυρίζοντας τις παλάμες μπροστά.',
-        'Με άλλο ένα μικρό άλμα γύρισε στην αρχή. Προσγειώσου μαλακά στις μύτες και κράτα σταθερό ρυθμό.']),
+        'In piedi, gambe unite e mani dietro le orecchie, gomiti in fuori e un po\' in avanti.',
+        'Con un saltello apri le gambe e, nello stesso momento, distendi le braccia di lato e portale in basso.',
+        'Con un altro saltello chiudi le gambe e riporta le mani dietro le orecchie. Atterra morbido sulle punte e tieni un ritmo costante.'], [
+        'Stand with your legs together and your hands behind your ears, elbows out and slightly forward.',
+        'With a small jump, open your legs and, at the same time, stretch your arms out to the sides and bring them down.',
+        'With another small jump, close your legs and bring your hands back behind your ears. Land softly on your toes and keep a steady rhythm.'], [
+        'Όρθια στάση, πόδια ενωμένα και παλάμες πίσω από τα αυτιά, αγκώνες ανοιχτοί και λίγο μπροστά.',
+        'Με ένα μικρό άλμα άνοιξε τα πόδια και, την ίδια στιγμή, τέντωσε τα χέρια στα πλάγια και κατέβασέ τα.',
+        'Με άλλο ένα μικρό άλμα κλείσε τα πόδια και φέρε ξανά τις παλάμες πίσω από τα αυτιά. Προσγειώσου μαλακά στις μύτες και κράτα σταθερό ρυθμό.']),
     ('Cobra_Pose', ('Cobra', 'Cobra Pose', 'Στάση της κόμπρας'), '', 'mobilita', 'principiante',
      ['lower-back'], ['abs', 'chest'], [
         'A pancia in giù, gambe tese e mani a terra accanto al petto, gomiti vicini al corpo.',
