@@ -1,0 +1,68 @@
+# posizione della sedia: ci si siede nel vuoto con le braccia in alto, in linea col busto
+muscoli quadricipiti
+muscoli_secondari glutei spalle lombari
+durata 6
+tre_d si
+vivo 0.5
+camera_yaw 66
+camera_altezza 6
+camera_centro 0 1.05 0
+zoom 0.86
+piedi 0.10 0.09 0
+piedi_yaw 4
+ginocchia 0.08 0 1
+gomiti 0.5 -0.3 -0.6
+tempo 0
+bacino 0 0.963 0
+bacino_pitch 1
+schiena 1
+testa 0
+mani_arco 0.25 5 0.55
+respiro 0.2
+scapole 0 0
+tempo 0.7
+bacino 0 0.86 -0.12
+bacino_pitch 17
+schiena 1
+testa -6
+mani_arco 0.23 80 0.55
+respiro 0.7
+scapole 0.01 0.008
+tempo 1.5
+bacino 0 0.67 -0.26
+bacino_pitch 31
+schiena 0
+testa -12
+mani_arco 0.20 144 0.54
+respiro 1
+scapole 0.02 0
+tempo 2.6
+bacino 0 0.645 -0.265
+bacino_pitch 32
+schiena -1
+testa -12
+mani_arco 0.20 148 0.54
+respiro 0.4
+tempo 3.8
+bacino 0 0.650 -0.265
+bacino_pitch 32
+schiena -1
+testa -12
+mani_arco 0.20 148 0.54
+respiro 0.9
+tempo 4.6
+bacino 0 0.83 -0.14
+bacino_pitch 19
+schiena 0
+testa -7
+mani_arco 0.23 85 0.55
+respiro 0.4
+scapole 0.01 0.006
+tempo 5.4
+bacino 0 0.963 0
+bacino_pitch 1
+schiena 1
+testa 0
+mani_arco 0.25 5 0.55
+respiro 0
+scapole 0 0

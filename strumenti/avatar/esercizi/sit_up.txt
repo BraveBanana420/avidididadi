@@ -1,0 +1,63 @@
+# sit-up: dalle spalle a terra si sale fino a sedersi, una vertebra alla volta
+muscoli addominali obliqui
+muscoli_secondari quadricipiti
+durata 3.6
+tre_d si
+camera_yaw 70
+camera_altezza 10
+zoom 1.15
+camera_centro 0 0.42 0.02
+ginocchia 0.05 1 0.25
+piedi_yaw 4
+piedi 0.13 0.09 0.46
+elastico 0.3
+mani_tronco 0.153 0.222 -0.02
+gomiti 0.95 0.40 -0.05
+tempo 0
+bacino 0 0.120 0
+bacino_pitch -90
+schiena 2
+testa 8
+respiro 1
+tempo 0.5
+bacino 0 0.122 0
+bacino_pitch -80
+schiena 30
+testa 12
+respiro 0.6
+tempo 0.95
+bacino 0 0.124 0
+bacino_pitch -42
+schiena 34
+testa 8
+respiro 0.2
+tempo 1.4
+bacino 0 0.126 0
+bacino_pitch -8
+schiena 22
+testa -4
+respiro 0
+tempo 1.6
+bacino 0 0.126 0
+bacino_pitch -6
+schiena 21
+testa -5
+respiro 0.1
+tempo 2.4
+bacino 0 0.124 0
+bacino_pitch -45
+schiena 34
+testa 6
+respiro 0.6
+tempo 3.0
+bacino 0 0.122 0
+bacino_pitch -82
+schiena 24
+testa 10
+respiro 0.9
+tempo 3.4
+bacino 0 0.120 0
+bacino_pitch -90
+schiena 2
+testa 8
+respiro 1

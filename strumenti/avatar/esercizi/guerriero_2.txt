@@ -1,0 +1,58 @@
+# guerriero 2: gambe larghe, il ginocchio davanti si piega e le braccia si aprono in linea
+muscoli quadricipiti
+muscoli_secondari glutei adduttori spalle
+durata 7
+tre_d si
+vivo 0.4
+camera_yaw 14
+camera_altezza 6
+camera_centro 0.04 0.86 0
+zoom 0.95
+assi_mondo 1
+piedi_dx 0.60 0.09 0
+piedi_yaw_dx 88
+piedi_sx -0.56 0.09 0
+piedi_yaw_sx 6
+ginocchia_dx 1 0.2 0.05
+ginocchia_sx -0.2 0 1
+tempo 0
+bacino 0 0.78 0
+bacino_pitch 1
+schiena 0
+testa 0
+testa_yaw 30
+mani_sfera 90 60 0.55
+respiro 0.2
+scapole 0 0
+tempo 1.4
+bacino 0.10 0.62 0
+bacino_pitch 1
+schiena -1
+testa_yaw 66
+mani_sfera 90 88 0.56
+respiro 0.9
+scapole 0.004 -0.006
+tempo 2.6
+bacino 0.14 0.565 0
+schiena -1
+testa_yaw 76
+mani_sfera 90 90 0.56
+respiro 0.3
+tempo 4.2
+bacino 0.14 0.56 0
+testa_yaw 77
+mani_sfera 90 90 0.56
+respiro 1
+tempo 5.4
+bacino 0.05 0.72 0
+schiena 0
+testa_yaw 48
+mani_sfera 90 74 0.55
+respiro 0.4
+scapole 0 0
+tempo 6.4
+bacino 0 0.78 0
+bacino_pitch 1
+testa_yaw 30
+mani_sfera 90 60 0.55
+respiro 0.2

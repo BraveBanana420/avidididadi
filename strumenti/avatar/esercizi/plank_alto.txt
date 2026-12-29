@@ -1,0 +1,30 @@
+# plank a braccia tese: fermo, si muove solo il respiro
+muscoli addominali obliqui
+muscoli_secondari spalle tricipiti
+durata 4
+tre_d si
+vivo 0.5
+camera_yaw 62
+camera_altezza 9
+camera_centro 0 0.40 -0.52
+zoom 1.4
+gomiti 0.75 0.2 -1
+mani_mondo 0.21 0.023 0.0
+palmo 0 -1 0
+ginocchia 0 -1 0.1
+piedi 0.09 0.19 -1.30
+piedi_pitch 72
+tempo 0
+bacino 0 0.437 -0.490
+bacino_pitch 68
+schiena 3
+testa -24
+respiro 0
+scapole 0 0.022
+tempo 2
+bacino 0 0.442 -0.489
+bacino_pitch 67.5
+schiena 4
+testa -23
+respiro 1
+scapole 0 0.028

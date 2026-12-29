@@ -1,0 +1,55 @@
+# sollevamento gambe a terra: gambe tese, su fino alla verticale e giu' piano senza toccare
+muscoli addominali
+muscoli_secondari obliqui quadricipiti
+durata 3.8
+tre_d si
+camera_yaw 70
+camera_altezza 11
+zoom 1.05
+camera_centro 0 0.46 0.12
+gomiti 1 0.1 0
+palmo 0 -1 0
+mani_mondo 0.27 0.023 0.02
+elastico 0.4
+piedi_pitch 40
+tempo 0
+bacino 0 0.120 0
+bacino_pitch -90
+schiena 3
+testa 8
+anca 8 2 3
+respiro 1
+tempo 0.7
+bacino 0 0.127 0
+bacino_pitch -92
+schiena 5
+testa 8
+anca 48 2 4
+respiro 0.5
+tempo 1.4
+bacino 0 0.138 0
+bacino_pitch -96
+schiena 9
+testa 7
+anca 90 2 5
+respiro 0
+tempo 1.6
+bacino 0 0.138 0
+bacino_pitch -96
+schiena 9
+testa 7
+anca 91 2 5
+tempo 2.6
+bacino 0 0.127 0
+bacino_pitch -92
+schiena 5
+testa 8
+anca 50 2 4
+respiro 0.6
+tempo 3.6
+bacino 0 0.120 0
+bacino_pitch -90
+schiena 3
+testa 8
+anca 8 2 3
+respiro 1

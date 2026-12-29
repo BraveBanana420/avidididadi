@@ -1,0 +1,28 @@
+# hollow hold: lombari a terra, spalle e gambe tese sollevate, si tiene
+muscoli addominali
+muscoli_secondari obliqui quadricipiti
+durata 4
+tre_d si
+vivo 0.5
+camera_yaw 72
+camera_altezza 10
+zoom 0.98
+camera_centro 0 0.28 -0.02
+gomiti 1 0.1 0
+piedi_pitch 62
+tempo 0
+bacino 0 0.118 0
+bacino_pitch -94
+schiena 28
+testa 12
+anca 22 2 1
+mani_mondo 0.17 0.47 -0.98
+respiro 0
+tempo 2
+bacino 0 0.118 0
+bacino_pitch -94
+schiena 30
+testa 13
+anca 24 2 1
+mani_mondo 0.17 0.495 -0.975
+respiro 0.8

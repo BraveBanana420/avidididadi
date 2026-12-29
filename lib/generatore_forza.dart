@@ -45,7 +45,13 @@ const _parametri = {
 };
 
 /// Esercizi a tenuta: si misurano in secondi.
-const _aTenuta = {'Plank', 'Side_Bridge'};
+const _aTenuta = {
+  'Plank',
+  'Side_Bridge',
+  'High_Plank',
+  'Hollow_Hold',
+  'Wall_Sit',
+};
 
 const _gambe = {'squat', 'affondo', 'cerniera', 'polpacci', 'pliometria'};
 
