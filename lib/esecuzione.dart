@@ -95,7 +95,7 @@ const pausaCambioLato = 5;
 
 /// Secondi per cambiare posizione prima di un altro esercizio a tempo, se la
 /// seduta non prevede già un recupero.
-const pausaCambioEsercizio = 10;
+const pausaCambioEsercizio = 5;
 
 // "45 s", e in greco "45 δευτ.": i generatori scrivono nella lingua dell'app.
 final _secondi = RegExp(r'^(\d+)\s*(?:s\b|δευτ\.?)(.*)$');
