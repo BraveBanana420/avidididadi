@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
@@ -351,8 +352,14 @@ void main() {
     await t.pumpAndSettle();
 
     await t.runAsync(() async {
+      // Avvisa quando ha finito di scrivere: rileggere prima rovinerebbe il
+      // salvataggio a metà.
+      final salvato = Completer<void>();
+      void fatto() => salvato.isCompleted ? null : salvato.complete();
+      state.addListener(fatto);
       await t.tap(find.text('Salva'));
-      await Future<void>.delayed(const Duration(milliseconds: 200));
+      await salvato.future.timeout(const Duration(seconds: 20));
+      state.removeListener(fatto);
     });
     await t.pumpAndSettle();
     await t.runAsync(() async {
