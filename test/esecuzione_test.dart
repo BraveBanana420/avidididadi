@@ -1,5 +1,6 @@
 import 'package:allenamenti_app/esecuzione.dart';
 import 'package:allenamenti_app/models.dart';
+import 'package:allenamenti_app/voce.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 WorkoutStep passo(
@@ -68,6 +69,8 @@ void main() {
       (TipoBlocco.lavoro, 30, latoDestro, 1),
       (TipoBlocco.recupero, pausaCambioLato, latoSinistro, 1),
       (TipoBlocco.lavoro, 30, latoSinistro, 1),
+      // Senza recupero tra le serie ci si gira comunque.
+      (TipoBlocco.recupero, pausaCambioLato, latoDestro, 2),
       (TipoBlocco.lavoro, 30, latoDestro, 2),
       (TipoBlocco.recupero, pausaCambioLato, latoSinistro, 2),
       (TipoBlocco.lavoro, 30, latoSinistro, 2),
@@ -77,8 +80,64 @@ void main() {
     // La pausa si chiama "Cambia lato", non "Recupero".
     expect(b[1].cambioLato, isTrue);
     expect(titoloRecupero(b[1]), 'Cambia lato');
-    expect(b.where((x) => x.cambioLato).length, 2);
+    expect(b.where((x) => x.cambioLato).length, 3);
     expect(b.map((x) => x.passo).toSet(), {0});
+  });
+
+  test('dopo un esercizio per lato c\'è il tempo per prepararsi', () {
+    // Come nel riscaldamento: nessun recupero scritto tra un passo e l'altro.
+    final b = blocchiDa([
+      passo(1, 'Affondo tenuto', rip: '20 s per lato'),
+      passo(2, 'Plank', rip: '30 s'),
+      passo(3, 'Squat', rip: '10'),
+      passo(4, 'Sedia al muro', rip: '30 s', recupero: '60'),
+      passo(5, 'Plank laterale', rip: '20 s'),
+    ]);
+    expect(
+      b.map(
+        (x) => (
+          x.tipo == TipoBlocco.recupero ? titoloRecupero(x) : x.titolo,
+          x.secondi,
+        ),
+      ),
+      [
+        ('Affondo tenuto', 20),
+        ('Cambia lato', pausaCambioLato),
+        ('Affondo tenuto', 20),
+        ('Preparati', pausaCambioEsercizio),
+        ('Plank', 30),
+        // A ripetizioni: niente corre, si parte quando si vuole.
+        ('Squat', null),
+        ('Preparati', pausaCambioEsercizio),
+        ('Sedia al muro', 30),
+        // Il recupero previsto basta: niente pausa in più.
+        ('Recupero', 60),
+        ('Plank laterale', 20),
+      ],
+    );
+    expect(fraseBlocco(b[3]), 'Preparati. Poi: Plank.');
+    // Corsa e bici non si fermano tra un blocco e l'altro.
+    final corsa = blocchiDa([
+      for (final k in [1, 2])
+        WorkoutStep(
+          id: 'c',
+          sport: 'Corsa',
+          nome: 'Corsa',
+          durataTot: 20,
+          ordine: k,
+          fase: 'principale',
+          descrizione: 'Tratto $k',
+          serie: '',
+          ripetizioni: '',
+          distanzaM: '',
+          durataMin: '10',
+          intensita: '',
+          recuperoS: '',
+          note: '',
+          esercizio: '',
+        ),
+    ]);
+    expect(corsa, hasLength(2));
   });
 
   test('"per lato" anche nei piani creati in inglese e in greco', () {

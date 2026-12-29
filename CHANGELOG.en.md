@@ -2,6 +2,22 @@
 
 English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points, one line each. Greek: [CHANGELOG.el.md](CHANGELOG.el.md).
 
+## 1.8.0
+
+- Much lighter app: exercise videos are downloaded the first time you need them and stay on your phone, even after updates.
+- Profile: under "Exercise animations" you can download them all at once, to use them offline, or remove them to free up space.
+- Exercises: 61 new ones, across strength, bodyweight and mobility, with animation and instructions.
+- Exercises: from now on new ones arrive on their own, without updating the app, with a "New" label.
+- Exercises: many animations redone, with more natural movements and support points.
+- Circuits: easier to create, with warm-up and cool-down already prepared.
+- Strength workout: split into warm-up, exercises or circuit, and cool-down.
+- Workout: 10 seconds to get ready before a timed exercise, if there is no rest already.
+- Workout: with your heart rate connected, time is shown as a bar and the animation stays large.
+- End of workout: you go back to Today, so it doesn't restart by mistake.
+- Today: a circuit now looks like a strength session.
+- Glossary: circuit, AMRAP, EMOM, HIIT, Tabata and rest explained.
+- Assistant: it can write the warm-up and cool-down.
+
 ## 1.7.1
 
 - Circuits: from the + you repeat several exercises in rounds, for HIIT, cardio and bodyweight, also as AMRAP and EMOM.

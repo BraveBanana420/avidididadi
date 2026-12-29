@@ -1,4 +1,5 @@
 import 'circuito.dart';
+import 'generatore_mobilita.dart' show sportMobilita;
 import 'l10n/vocabolario.dart';
 import 'models.dart';
 import 'l10n/lingua.dart';
@@ -30,7 +31,8 @@ class Blocco {
 
   /// Il lato degli esercizi a tempo "per lato", divisi in due blocchi:
   /// [latoDestro] o [latoSinistro]; 0 se si fa con tutti e due insieme.
-  /// In un recupero, [latoSinistro] è la pausa per girarsi ([cambioLato]).
+  /// In un recupero è il lato che viene dopo la pausa per girarsi
+  /// ([cambioLato]).
   final int lato;
 
   /// EMOM: dura il minuto intero, esercizio e riposo insieme.
@@ -39,6 +41,10 @@ class Blocco {
   /// AMRAP: gli esercizi del giro, da ripetere fino allo scadere del tempo.
   /// Vuoto negli altri blocchi.
   final List<WorkoutStep> amrap;
+
+  /// Il nome dell'esercizio dopo, nella pausa per prepararsi
+  /// ([preparazione]). Vuoto negli altri blocchi.
+  final String poi;
   const Blocco({
     required this.tipo,
     required this.titolo,
@@ -58,6 +64,7 @@ class Blocco {
     this.lato = 0,
     this.emom = false,
     this.amrap = const [],
+    this.poi = '',
   });
 
   bool get aTempo => secondi != null;
@@ -67,17 +74,28 @@ class Blocco {
 
   /// La pausa breve tra lato destro e lato sinistro.
   bool get cambioLato => tipo == TipoBlocco.recupero && lato != 0;
+
+  /// La pausa breve per mettersi in posizione prima dell'esercizio dopo.
+  bool get preparazione => poi.isNotEmpty;
 }
 
-/// Il titolo di un recupero: "Cambia lato" tra i due lati, se no "Recupero".
-String titoloRecupero(Blocco b) =>
-    b.cambioLato ? l10n.cambiaLato : l10n.parolaRecupero;
+/// Il titolo di un recupero: "Cambia lato" tra i due lati, "Preparati" prima
+/// di un altro esercizio, se no "Recupero".
+String titoloRecupero(Blocco b) => b.cambioLato
+    ? l10n.cambiaLato
+    : b.preparazione
+    ? l10n.preparati
+    : l10n.parolaRecupero;
 
 const latoDestro = 1;
 const latoSinistro = 2;
 
 /// Secondi per girarsi dall'altro lato, tra i due blocchi di "per lato".
 const pausaCambioLato = 5;
+
+/// Secondi per cambiare posizione prima di un altro esercizio a tempo, se la
+/// seduta non prevede già un recupero.
+const pausaCambioEsercizio = 10;
 
 // "45 s", e in greco "45 δευτ.": i generatori scrivono nella lingua dell'app.
 final _secondi = RegExp(r'^(\d+)\s*(?:s\b|δευτ\.?)(.*)$');
@@ -142,6 +160,60 @@ double? _metriPrevisti(String testo) {
 /// alternano: un giro di tutti, poi il giro dopo.
 List<Blocco> blocchiDa(List<WorkoutStep> passi) {
   final ordinati = [...passi]..sort((a, b) => a.ordine.compareTo(b.ordine));
+  return _conPause(_blocchi(ordinati), ordinati);
+}
+
+/// Nella forza e nella mobilità un esercizio a tempo parte da solo: senza
+/// recupero prima, non si farebbe in tempo a mettersi in posizione. Quelli a
+/// ripetizioni aspettano "Fatto", quindi non serve.
+List<Blocco> _conPause(List<Blocco> blocchi, List<WorkoutStep> passi) {
+  final out = <Blocco>[];
+  for (final b in blocchi) {
+    final prima = out.lastOrNull;
+    final sport = passi[b.passo].sport;
+    if (prima != null &&
+        prima.tipo == TipoBlocco.lavoro &&
+        b.tipo == TipoBlocco.lavoro &&
+        b.aTempo &&
+        (stessoSport(sport, 'Forza') || stessoSport(sport, sportMobilita))) {
+      final giro = passi[b.passo].circuito;
+      final stessoCircuito =
+          giro > 0 && giro == passi[prima.ultimoPasso].circuito;
+      if (prima.passo == b.passo) {
+        // La serie dopo ricomincia dall'altro lato.
+        if (b.lato != 0) out.add(_cambioLato(b));
+      } else if (!stessoCircuito || prima.lato != 0) {
+        // Dentro un circuito il ritmo senza pause è una scelta: ci si ferma
+        // solo dopo un esercizio per lato.
+        out.add(
+          Blocco(
+            tipo: TipoBlocco.recupero,
+            titolo: 'Recupero',
+            fase: b.fase,
+            secondi: pausaCambioEsercizio,
+            passo: prima.ultimoPasso,
+            poi: b.titolo,
+          ),
+        );
+      }
+    }
+    out.add(b);
+  }
+  return out;
+}
+
+/// La pausa per girarsi prima di [b], dal suo lato.
+Blocco _cambioLato(Blocco b) => Blocco(
+  tipo: TipoBlocco.recupero,
+  titolo: 'Cambia lato',
+  fase: b.fase,
+  secondi: pausaCambioLato,
+  passo: b.passo,
+  serie: b.serie,
+  lato: b.lato,
+);
+
+List<Blocco> _blocchi(List<WorkoutStep> ordinati) {
   final out = <Blocco>[];
   final indici = [for (var p = 0; p < ordinati.length; p++) p];
   for (final g in gruppiCircuito(indici, (p) => ordinati[p].circuito)) {
@@ -284,19 +356,8 @@ List<Blocco> _lavoro(WorkoutStep s, int p, int i, int n) {
     lato: lato,
   );
   if (perLatoS == null) return [lavoro()];
-  return [
-    lavoro(lato: latoDestro),
-    Blocco(
-      tipo: TipoBlocco.recupero,
-      titolo: 'Cambia lato',
-      fase: s.fase,
-      secondi: pausaCambioLato,
-      passo: p,
-      serie: i,
-      lato: latoSinistro,
-    ),
-    lavoro(lato: latoSinistro),
-  ];
+  final sinistro = lavoro(lato: latoSinistro);
+  return [lavoro(lato: latoDestro), _cambioLato(sinistro), sinistro];
 }
 
 enum StatoPasso { daFare, iniziato, fatto }

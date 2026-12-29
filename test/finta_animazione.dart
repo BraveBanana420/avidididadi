@@ -25,9 +25,14 @@ Directory cartellaConAnimazioni(Iterable<String> id) {
   return cartella;
 }
 
-/// I file veri si leggono solo fuori dal tempo finto dei test.
-Future<void> disco(WidgetTester t) async {
-  for (var i = 0; i < 30; i++) {
+/// I file veri si leggono solo fuori dal tempo finto dei test. Con [finche] si
+/// aspetta che compaia, al massimo 10 secondi: il disco può essere lento.
+Future<void> disco(WidgetTester t, {Finder? finche}) async {
+  for (
+    var i = 0;
+    i < 30 || (i < 2500 && finche != null && finche.evaluate().isEmpty);
+    i++
+  ) {
     await t.runAsync(
       () => Future<void>.delayed(const Duration(milliseconds: 4)),
     );

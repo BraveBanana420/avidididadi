@@ -69,6 +69,8 @@ String titoloNotifica(
       ? mostra(nome)
       : b.cambioLato
       ? l10n.cambiaLato
+      : b.preparazione
+      ? '${l10n.preparati} · ${mostra(b.poi)}'
       : b.tipo == TipoBlocco.recupero
       ? (prossimo == null
             ? l10n.parolaRecupero

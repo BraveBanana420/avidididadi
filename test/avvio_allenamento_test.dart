@@ -1,3 +1,4 @@
+import 'dart:io';
 import 'dart:typed_data';
 
 import 'package:allenamenti_app/app_state.dart';
@@ -421,12 +422,17 @@ void main() {
     expect(find.textContaining('BATTITO'), findsNothing);
     expect(tester.getSize(figura).width, greaterThan(250));
 
-    // Arriva il battito: riquadro e figura piccola accanto al nome.
+    // Arriva il battito: il tempo diventa una barra in basso e la figura
+    // resta grande.
     sensoreBattito.leggi(0, [0x00, 66]);
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.textContaining('BATTITO'), findsOneWidget);
     expect(find.textContaining('66', findRichText: true), findsOneWidget);
-    expect(tester.getSize(find.byType(AnimazioneEsercizio)).width, 112);
+    expect(find.byType(AnelloPulse), findsNothing);
+    expect(
+      tester.getSize(find.byType(AnimazioneEsercizio)).width,
+      greaterThan(250),
+    );
     expect(tester.takeException(), isNull);
     await _chiudi(tester);
   });
@@ -492,4 +498,79 @@ void main() {
       },
     );
   }
+
+  testWidgets('finito l\'allenamento si torna alla pagina principale', (
+    tester,
+  ) async {
+    final cartella = Directory.systemTemp.createTempSync('fine');
+    tester.binding.defaultBinaryMessenger.setMockMethodCallHandler(
+      const MethodChannel('plugins.flutter.io/path_provider'),
+      (_) async => cartella.path,
+    );
+    tester.view.physicalSize = const Size(1080, 4000);
+    tester.view.devicePixelRatio = 2.625;
+    addTearDown(tester.view.reset);
+    final state = AppState();
+    Widget pagina(String testo, VoidCallback Function(BuildContext) tocco) =>
+        Builder(
+          builder: (c) => Scaffold(
+            body: Center(
+              child: TextButton(onPressed: tocco(c), child: Text(testo)),
+            ),
+          ),
+        );
+    await tester.pumpWidget(
+      MaterialApp(
+        home: pagina(
+          'Oggi',
+          (c) =>
+              () => Navigator.of(c).push(
+                MaterialPageRoute<void>(
+                  builder: (_) => pagina(
+                    'Parti',
+                    (c) =>
+                        () => avviaAllenamento(
+                          c,
+                          state,
+                          sport: 'Forza',
+                          tipo: '',
+                          nome: 'Prova',
+                          passi: [_passo('Forza', durata: '')],
+                        ),
+                  ),
+                ),
+              ),
+        ),
+      ),
+    );
+    await tester.tap(find.text('Oggi'));
+    await tester.pumpAndSettle();
+    await tester.tap(find.text('Parti'));
+    await tester.pump();
+    await tester.pump(const Duration(seconds: 1));
+    await tester.tap(find.text('Inizia subito'));
+    await tester.pump();
+    await tester.tap(find.text('Fatto'));
+    await tester.pump();
+    expect(find.text('Chiudi'), findsOneWidget);
+
+    // Il gesto "indietro" del telefono: vale come Chiudi, e la pagina con il
+    // tasto per ricominciare non torna sotto il dito.
+    await tester.binding.handlePopRoute();
+    for (var k = 0; k < 500 && find.text('Oggi').evaluate().isEmpty; k++) {
+      await tester.runAsync(
+        () => Future.delayed(const Duration(milliseconds: 4)),
+      );
+      await tester.pump(const Duration(milliseconds: 20));
+    }
+    await tester.pumpAndSettle();
+    expect(find.text('Oggi'), findsOneWidget);
+    expect(find.text('Parti'), findsNothing);
+    expect(state.sessioni.single.sport, 'Forza');
+    await _chiudi(tester);
+    await tester.runAsync(
+      () => Future.delayed(const Duration(milliseconds: 200)),
+    );
+    cartella.deleteSync(recursive: true);
+  });
 }
