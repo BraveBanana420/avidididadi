@@ -16,6 +16,7 @@ import '../widgets.dart';
 import 'schede_screen.dart';
 import 'altre_pagine.dart';
 import 'esecuzione_screen.dart';
+import 'hero_seduta.dart';
 import 'sezioni_seduta.dart';
 
 /// "4 giri · 5 esercizi · circa 12 min": un circuito in una riga.
@@ -282,7 +283,39 @@ class SessioneCircuitoScreen extends StatelessWidget {
   );
 }
 
-/// Nella scheda del giorno: il circuito in programma.
+/// Il circuito da fare, in grande come una seduta di forza del piano.
+class HeroCircuito extends StatelessWidget {
+  final AppState state;
+  final Circuito circuito;
+  final String etichetta;
+  const HeroCircuito({
+    super.key,
+    required this.state,
+    required this.circuito,
+    required this.etichetta,
+  });
+
+  @override
+  Widget build(BuildContext context) => SchedaHero(
+    icona: iconaSport('Forza'),
+    etichetta: etichetta,
+    titolo: circuito.nome,
+    sottotitolo: [
+      l10n.quantiMinuti(_minuti(_interi(state, circuito))),
+      ..._formula(circuito.esercizi),
+    ].join(' · '),
+    spiegazione: switch (circuito.esercizi.first.modoCircuito) {
+      ModoCircuito.giri => l10n.crcSpiegazione,
+      ModoCircuito.amrap => l10n.crcAmrapSpiega,
+      ModoCircuito.emom => l10n.crcEmomSpiega,
+    },
+    onInizia: () => avviaCircuito(context, state, circuito),
+    onDettagli: () => _guarda(context, state, circuito),
+  );
+}
+
+/// Nella scheda del giorno: il circuito in programma accanto ad altro (o uno
+/// passato non fatto), come le altre sedute di forza.
 class RigaCircuitoPrevisto extends StatelessWidget {
   final AppState state;
   final Circuito circuito;
@@ -298,7 +331,7 @@ class RigaCircuitoPrevisto extends StatelessWidget {
   Widget build(BuildContext context) {
     final passato = giorno.isBefore(soloData(DateTime.now()));
     return RigaPulse(
-      segno: const IconaQuadrata(Icons.loop_rounded),
+      segno: IconaQuadrata(iconaSport('Forza'), colore: coloreSport('Forza')),
       titolo: circuito.nome,
       sottotitolo: [
         descriviDaSolo(state, circuito),

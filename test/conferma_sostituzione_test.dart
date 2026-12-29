@@ -9,6 +9,7 @@ import 'package:allenamenti_app/circuito_agente.dart';
 import 'package:allenamenti_app/models.dart';
 import 'package:allenamenti_app/scheda.dart';
 import 'package:allenamenti_app/screens/brick_screen.dart';
+import 'package:allenamenti_app/screens/calendar_screen.dart';
 import 'package:allenamenti_app/screens/circuito_screen.dart';
 import 'package:allenamenti_app/screens/schede_proposte.dart';
 import 'package:flutter/material.dart';
@@ -139,6 +140,32 @@ void main() {
     await tocca(t, 'Salva');
     expect(s.circuiti, hasLength(2));
     await t.pump(const Duration(seconds: 10));
+  });
+
+  testWidgets('il circuito del giorno sta in grande, come la forza', (t) async {
+    final s = await salvati(t);
+    final oggi = soloData(DateTime.now());
+    await t.runAsync(() => s.programmaCircuito('c1', oggi));
+    Widget scheda(List<PianoRiga> previsti) => SingleChildScrollView(
+      child: SchedaGiorno(
+        state: s,
+        giorno: oggi,
+        fatti: const [],
+        previsti: previsti,
+        onModifica: () {},
+      ),
+    );
+    await mostra(t, scheda(const []));
+    expect(find.byType(HeroCircuito), findsOneWidget);
+    expect(find.byType(RigaCircuitoPrevisto), findsNothing);
+    expect(find.text('Inizia'), findsOneWidget);
+    // Con una seduta del piano: in grande c'è quella, uno solo.
+    await mostra(
+      t,
+      scheda([PianoRiga(data: oggi, fascia: 'Mattina', sport: 'Corsa')]),
+    );
+    expect(find.byType(HeroCircuito), findsNothing);
+    expect(find.byType(RigaCircuitoPrevisto), findsOneWidget);
   });
 
   testWidgets('nel giorno c\'è il tasto per iniziare ma non la X', (t) async {
