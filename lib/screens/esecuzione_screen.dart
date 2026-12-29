@@ -30,6 +30,7 @@ import '../obiettivo.dart';
 import '../percorso.dart';
 import '../potenza.dart';
 import '../pulse.dart';
+import '../scarica_animazioni.dart';
 import '../registro_forza.dart';
 import '../scheda.dart';
 import '../sensori_bici.dart';
@@ -318,12 +319,13 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
 
   /// Corsa, bici e camminata hanno tanti dati: il tempo è una barra sempre in
   /// vista, non un cerchio da cercare scorrendo. La bici al chiuso e la mappa a
-  /// tutto schermo hanno già il loro tempo.
+  /// tutto schermo hanno già il loro tempo. Anche negli altri sport, con il
+  /// battito: il posto del cerchio serve all'animazione dell'esercizio.
   bool get _tempoPiatto =>
-      _conPercorso &&
       !preparati &&
       !(_bici && gps == null) &&
-      !(gps != null && vistaMappa.value == VistaMappa.schermo);
+      !(gps != null && vistaMappa.value == VistaMappa.schermo) &&
+      (_conPercorso || (_conBattito && !_senzaTesto));
 
   /// Attività libera: il nome lo sai già e "Fatto" lo dice già il tempo (barra
   /// o cerchio). Nelle sedute programmate il testo resta: dice cosa fare in
@@ -384,11 +386,14 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
   int _pagina = 0;
 
   Blocco get b => blocchi[i];
+  late final List<Sezione> _sezioni = sezioniDi(widget.passi);
 
   @override
   void initState() {
     super.initState();
     allenamentoAperto.value = true;
+    // Le animazioni di tutta la seduta, prima di arrivare dove non c'è rete.
+    unawaited(preparaAnimazioni(blocchi.map((b) => b.esercizio), subito: true));
     schermoAcceso(true);
     caricaAvvisi();
     final notifiche = permessoNotifiche();
@@ -1661,10 +1666,24 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
     }
   }
 
+  bool _chiudo = false; // un secondo tocco non salva due volte
+
+  /// Salva e torna alla pagina principale: quella da cui si era partiti può
+  /// avere ancora il tasto Inizia, proprio sotto il dito.
   Future<void> _salvaEChiudi({
     bool feedback = false,
     bool aMano = false,
   }) async {
+    if (_chiudo) return;
+    _chiudo = true;
+    try {
+      await _salvaEVai(feedback: feedback, aMano: aMano);
+    } finally {
+      _chiudo = false; // se il salvataggio non riesce si può riprovare
+    }
+  }
+
+  Future<void> _salvaEVai({required bool feedback, required bool aMano}) async {
     final navigator = Navigator.of(context);
     // Per scrivere i dati la seduta deve esserci.
     if (aMano) registra = true;
@@ -1703,15 +1722,18 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
     if (feedback && mounted) {
       await apriFeedback(context, widget.state, oggi, widget.sport);
     }
-    navigator.pop();
+    navigator.popUntil((r) => r.isFirst);
   }
 
   @override
   Widget build(BuildContext context) {
     return PopScope(
-      canPop: preparati || (finito && widget.tappa == null),
+      canPop: preparati,
       onPopInvokedWithResult: (fatto, _) async {
         if (fatto) return;
+        // Dal riepilogo "indietro" vale come Chiudi: la seduta è finita e non
+        // deve restare da fare.
+        if (finito && widget.tappa == null) return _salvaEChiudi();
         final navigator = Navigator.of(context);
         if (await _confermaUscita()) _esci(navigator);
       },
@@ -1790,13 +1812,13 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
     final densita = MediaQuery.sizeOf(context).width < 400
         ? VisualDensity.compact
         : null;
-    // Senza dati dei sensori sotto resterebbe solo spazio vuoto: il movimento
-    // lo riempie, in grande. Con un sensore torna piccolo accanto al nome.
+    // Senza tanti dati sotto resterebbe solo spazio vuoto: il movimento lo
+    // riempie, in grande. Il battito è una riga sola e lascia il posto. Con i
+    // sensori della bici torna piccolo accanto al nome.
     final figuraGrande =
         !_senzaTesto &&
         _conAnteprima(esercizio) &&
         gps == null &&
-        !_conBattito &&
         !(_bici && sensoreBici.ricordato) &&
         !_conWatt &&
         !_conCadenza &&
@@ -1912,35 +1934,11 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           // Un segmento per esercizio: pieni quelli fatti, mezzo quello in corso.
-                          Row(
-                            children: [
-                              for (final (k, stato) in statoPassi(
-                                blocchi,
-                                preparati ? -1 : i,
-                              ).indexed) ...[
-                                if (k > 0) const SizedBox(width: 4),
-                                Expanded(
-                                  child: Container(
-                                    height: 6,
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(6),
-                                      color: stato == StatoPasso.fatto
-                                          ? null
-                                          : stato == StatoPasso.iniziato
-                                          ? scheme.primary.withValues(
-                                              alpha: 0.5,
-                                            )
-                                          : scheme.surfaceContainerHigh,
-                                      gradient: stato == StatoPasso.fatto
-                                          ? LinearGradient(
-                                              colors: Pulse.di(context).anello,
-                                            )
-                                          : null,
-                                    ),
-                                  ),
-                                ),
-                              ],
-                            ],
+                          // Nella forza divisi per sezione, con il nome sopra.
+                          _BarraPassi(
+                            stati: statoPassi(blocchi, preparati ? -1 : i),
+                            sezioni: _sezioni,
+                            corrente: preparati ? -1 : b.passo,
                           ),
                           // Durante la seduta il GPS si nomina solo se non va.
                           if (gps != null && gps!.stato != StatoGps.pronto) ...[
@@ -3570,6 +3568,81 @@ class _AnteprimaEsercizio extends StatelessWidget {
           ),
         ),
       ),
+    );
+  }
+}
+
+/// I passi della seduta in alto: un segmento per passo. Con le [sezioni], una
+/// colonna per ognuna con il suo nome, più forte quella in corso.
+class _BarraPassi extends StatelessWidget {
+  final List<StatoPasso> stati;
+  final List<Sezione> sezioni;
+  final int corrente;
+  const _BarraPassi({
+    required this.stati,
+    required this.sezioni,
+    required this.corrente,
+  });
+
+  Widget _segmenti(BuildContext context, Iterable<StatoPasso> quali) {
+    final scheme = Theme.of(context).colorScheme;
+    return Row(
+      children: [
+        for (final (k, stato) in quali.indexed) ...[
+          if (k > 0) const SizedBox(width: 4),
+          Expanded(
+            child: Container(
+              height: 6,
+              decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(6),
+                color: switch (stato) {
+                  StatoPasso.fatto => null,
+                  StatoPasso.iniziato => scheme.primary.withValues(alpha: 0.5),
+                  StatoPasso.daFare => scheme.surfaceContainerHigh,
+                },
+                gradient: stato == StatoPasso.fatto
+                    ? LinearGradient(colors: Pulse.di(context).anello)
+                    : null,
+              ),
+            ),
+          ),
+        ],
+      ],
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    if (sezioni.isEmpty) return _segmenti(context, stati);
+    final t = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    return Row(
+      spacing: 12,
+      children: [
+        for (final s in sezioni)
+          Expanded(
+            child: () {
+              final qui = corrente >= s.primo && corrente < s.primo + s.quanti;
+              return Semantics(
+                selected: qui,
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  spacing: 6,
+                  children: [
+                    TestoUnaRiga(
+                      titoloSezione(s.tipo),
+                      style: t.labelMedium?.copyWith(
+                        fontWeight: qui ? FontWeight.w800 : FontWeight.w500,
+                        color: qui ? scheme.onSurface : scheme.onSurfaceVariant,
+                      ),
+                    ),
+                    _segmenti(context, stati.skip(s.primo).take(s.quanti)),
+                  ],
+                ),
+              );
+            }(),
+          ),
+      ],
     );
   }
 }

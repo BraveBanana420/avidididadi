@@ -2,6 +2,8 @@
 # stessi muscoli della scheda (Pelvic_Tilt_Into_Bridge)
 muscoli lombari
 durata 6.0
+# contatto voluto: gomito_dx fuori
+# contatto voluto: gomito_sx fuori
 vivo 0.3
 camera_yaw 66
 camera_altezza 14

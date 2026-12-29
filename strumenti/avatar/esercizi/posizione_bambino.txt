@@ -3,6 +3,8 @@
 muscoli lombari
 muscoli_secondari glutei dorsali
 durata 6.4
+# contatto voluto: gomito_dx fuori
+# contatto voluto: gomito_sx fuori
 camera_yaw 66
 camera_altezza 11
 palmo 0 -1 0

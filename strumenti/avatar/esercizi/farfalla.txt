@@ -1,0 +1,29 @@
+# farfalla: seduti, piante dei piedi unite, mani sui piedi; il busto si allunga e si inclina appena in avanti
+muscoli adduttori
+muscoli_secondari glutei
+durata 6
+tre_d si
+elastico 0.3
+camera_yaw 26
+camera_altezza 12
+camera_centro 0 0.38 0.1
+zoom 1.3
+piedi 0.042 0.073 0.36
+piede_gamba si
+piedi_pitch 0
+ginocchia 1 0.08 0.25
+mani_mondo 0.088 0.170 0.30
+palmo -0.9 -0.4 0
+gomiti 0.6 -0.2 -0.8
+tempo 0
+bacino 0 0.125 0
+bacino_pitch 6
+schiena 6
+testa -4
+respiro 1
+tempo 3
+bacino 0 0.125 0
+bacino_pitch 16
+schiena 8
+testa -8
+respiro 0

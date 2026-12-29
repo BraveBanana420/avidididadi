@@ -3,6 +3,8 @@
 muscoli trapezi
 muscoli_secondari adduttori glutei femorali quadricipiti spalle
 durata 3.0
+# contatto voluto: gomito_dx fuori
+# contatto voluto: gomito_sx fuori
 tre_d si
 pugno 1
 pezzo mani kettlebell

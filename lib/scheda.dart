@@ -53,6 +53,9 @@ class EsercizioScheda {
     this.minutiCircuito = 0,
   });
 
+  /// Forza: riscaldamento o defaticamento, attorno agli esercizi veri.
+  bool get contorno => fasiContorno.contains(fase);
+
   /// Un passo a tempo o a distanza (corsa, bici, nuoto).
   bool get diResistenza => durataMin.isNotEmpty || distanzaM.isNotEmpty;
 
@@ -104,6 +107,8 @@ class EsercizioScheda {
           ModoCircuito.emom => 'EMOM, $serie giri',
           ModoCircuito.giri => '$serie giri, recupero $recuperoS s, $recuperoGiriS s tra i giri',
         }})'
+      : contorno && !diResistenza
+      ? '$riassunto (${fase == 'riscaldamento' ? fase : 'defaticamento'})'
       : riassunto;
 
   /// Forza: "3 × 10 · 90 s · 20 kg" oppure "3 × 10 · 20, 22,5, 25 kg".
@@ -130,11 +135,38 @@ class EsercizioScheda {
       ].join(' · ');
     }
     return [
-      '$serie × $ripetizioni',
+      if (contorno && serie == 1)
+        RegExp(r'\p{L}', unicode: true).hasMatch(ripetizioni)
+            ? ripetizioni
+            : '$ripetizioni rip'
+      else
+        '$serie × $ripetizioni',
       if (recuperoS > 0) '$recuperoS s',
       if (kg.isNotEmpty) '${kg.map(fmtKg).join(', ')} kg',
     ].join(' · ');
   }
+}
+
+/// Le parti attorno agli esercizi di forza. "mobilità" è il defaticamento
+/// delle sedute preparate dall'app.
+const fasiContorno = {'riscaldamento', 'defaticamento', 'mobilità'};
+
+/// "Riscaldamento" o "Defaticamento".
+String titoloContorno(String fase) =>
+    fase == 'riscaldamento' ? l10n.crcRiscaldamento : l10n.defaticamento;
+
+/// Aggiunge esercizi in fondo, ma prima del defaticamento.
+List<EsercizioScheda> primaDelDefaticamento(
+  List<EsercizioScheda> elenco,
+  List<EsercizioScheda> nuovi,
+) {
+  var i = elenco.length;
+  while (i > 0 &&
+      elenco[i - 1].contorno &&
+      elenco[i - 1].fase != 'riscaldamento') {
+    i--;
+  }
+  return [...elenco.take(i), ...nuovi, ...elenco.skip(i)];
 }
 
 /// Un giorno della scheda (Busto, Gambe…) e i giorni della settimana in cui
@@ -426,7 +458,7 @@ List<WorkoutStep> passiScheda(
         nome: g.nome,
         durataTot: durataMin,
         ordine: i + 1,
-        fase: forza ? 'principale' : e.fase,
+        fase: forza && !e.contorno ? 'principale' : e.fase,
         descrizione: e.nome,
         serie: forza || e.serie > 1 ? '${e.serie}' : '',
         ripetizioni: forza ? e.ripetizioni : '',

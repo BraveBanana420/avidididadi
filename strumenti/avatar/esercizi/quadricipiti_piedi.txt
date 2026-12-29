@@ -1,0 +1,307 @@
+# quadricipiti in piedi: sul piede sinistro, la mano destra tira il piede destro verso il gluteo
+muscoli quadricipiti
+durata 5.2
+tre_d si
+elastico 0
+morbido 0.08
+camera_yaw 118
+camera_altezza 7
+camera_centro 0 0.90 -0.05
+zoom 0.90
+gomiti_max 44
+piedi_sx -0.075 0.09 0
+piedi_yaw_sx -4
+ginocchia_sx -0.05 0 1
+gomiti_dx 0.35 0 -1
+gomiti_sx -0.35 0 -1
+palmo_sx 0.8 0 0
+palmo_dx -0.10 -0.15 0.55
+pugno_dx 0.45
+pugno_sx 0.15
+# contatto voluto: mano_dx piedi
+tempo 0.00
+bacino -0.026 0.966 -0.0120
+bacino_pitch 2.00
+schiena 2.00
+testa 0
+scapole -0.010 -0.012
+anca_dx -3.00 0 137.00
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 0.9384 -0.3832
+mani_mondo_sx -0.345 0.905 0.075
+respiro 0.00
+tempo 0.20
+bacino -0.026 0.966 -0.0120
+bacino_pitch 2.00
+schiena 2.00
+testa 0
+scapole -0.010 -0.012
+anca_dx -3.00 0 137.00
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 0.9384 -0.3832
+mani_mondo_sx -0.345 0.905 0.075
+respiro 0.00
+tempo 0.40
+bacino -0.026 0.966 -0.0120
+bacino_pitch 2.00
+schiena 2.00
+testa 0
+scapole -0.010 -0.012
+anca_dx -3.00 0 137.00
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 0.9384 -0.3832
+mani_mondo_sx -0.345 0.905 0.075
+respiro 0.00
+tempo 0.60
+bacino -0.026 0.966 -0.0119
+bacino_pitch 1.98
+schiena 1.99
+testa 0
+scapole -0.010 -0.012
+anca_dx -3.03 0 137.04
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 0.9388 -0.3830
+mani_mondo_sx -0.345 0.905 0.075
+respiro 0.00
+tempo 0.80
+bacino -0.026 0.966 -0.0107
+bacino_pitch 1.76
+schiena 1.82
+testa 0
+scapole -0.010 -0.012
+anca_dx -3.53 0 137.65
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 0.9441 -0.3790
+mani_mondo_sx -0.345 0.905 0.075
+respiro 0.06
+tempo 1.00
+bacino -0.026 0.966 -0.0078
+bacino_pitch 1.23
+schiena 1.43
+testa 0
+scapole -0.010 -0.012
+anca_dx -4.72 0 139.11
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 0.9563 -0.3693
+mani_mondo_sx -0.345 0.905 0.075
+respiro 0.19
+tempo 1.20
+bacino -0.026 0.966 -0.0034
+bacino_pitch 0.45
+schiena 0.83
+testa 0
+scapole -0.010 -0.012
+anca_dx -6.50 0 141.28
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 0.9736 -0.3539
+mani_mondo_sx -0.345 0.905 0.075
+respiro 0.39
+tempo 1.40
+bacino -0.026 0.966 0.0014
+bacino_pitch -0.45
+schiena 0.17
+testa 0
+scapole -0.010 -0.012
+anca_dx -8.50 0 143.72
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 0.9917 -0.3356
+mani_mondo_sx -0.345 0.905 0.075
+respiro 0.61
+tempo 1.60
+bacino -0.026 0.966 0.0058
+bacino_pitch -1.23
+schiena -0.43
+testa 0
+scapole -0.010 -0.012
+anca_dx -10.28 0 145.89
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 1.0063 -0.3185
+mani_mondo_sx -0.345 0.905 0.075
+respiro 0.81
+tempo 1.80
+bacino -0.026 0.966 0.0087
+bacino_pitch -1.76
+schiena -0.82
+testa 0
+scapole -0.010 -0.012
+anca_dx -11.47 0 147.35
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 1.0154 -0.3066
+mani_mondo_sx -0.345 0.905 0.075
+respiro 0.94
+tempo 2.00
+bacino -0.026 0.966 0.0099
+bacino_pitch -1.98
+schiena -0.99
+testa 0
+scapole -0.010 -0.012
+anca_dx -11.97 0 147.96
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 1.0190 -0.3015
+mani_mondo_sx -0.345 0.905 0.075
+respiro 1.00
+tempo 2.20
+bacino -0.026 0.966 0.0100
+bacino_pitch -2.00
+schiena -1.00
+testa 0
+scapole -0.010 -0.012
+anca_dx -12.00 0 148.00
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 1.0193 -0.3012
+mani_mondo_sx -0.345 0.905 0.075
+respiro 1.00
+tempo 2.40
+bacino -0.026 0.966 0.0100
+bacino_pitch -2.00
+schiena -1.00
+testa 0
+scapole -0.010 -0.012
+anca_dx -12.00 0 148.00
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 1.0193 -0.3012
+mani_mondo_sx -0.345 0.905 0.075
+respiro 1.00
+tempo 2.60
+bacino -0.026 0.966 0.0100
+bacino_pitch -2.00
+schiena -1.00
+testa 0
+scapole -0.010 -0.012
+anca_dx -12.00 0 148.00
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 1.0193 -0.3012
+mani_mondo_sx -0.345 0.905 0.075
+respiro 1.00
+tempo 2.80
+bacino -0.026 0.966 0.0100
+bacino_pitch -2.00
+schiena -1.00
+testa 0
+scapole -0.010 -0.012
+anca_dx -12.00 0 148.00
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 1.0193 -0.3012
+mani_mondo_sx -0.345 0.905 0.075
+respiro 1.00
+tempo 3.00
+bacino -0.026 0.966 0.0100
+bacino_pitch -2.00
+schiena -1.00
+testa 0
+scapole -0.010 -0.012
+anca_dx -12.00 0 148.00
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 1.0193 -0.3012
+mani_mondo_sx -0.345 0.905 0.075
+respiro 1.00
+tempo 3.20
+bacino -0.026 0.966 0.0099
+bacino_pitch -1.98
+schiena -0.99
+testa 0
+scapole -0.010 -0.012
+anca_dx -11.97 0 147.96
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 1.0190 -0.3015
+mani_mondo_sx -0.345 0.905 0.075
+respiro 1.00
+tempo 3.40
+bacino -0.026 0.966 0.0087
+bacino_pitch -1.76
+schiena -0.82
+testa 0
+scapole -0.010 -0.012
+anca_dx -11.47 0 147.35
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 1.0154 -0.3066
+mani_mondo_sx -0.345 0.905 0.075
+respiro 0.94
+tempo 3.60
+bacino -0.026 0.966 0.0058
+bacino_pitch -1.23
+schiena -0.43
+testa 0
+scapole -0.010 -0.012
+anca_dx -10.28 0 145.89
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 1.0063 -0.3185
+mani_mondo_sx -0.345 0.905 0.075
+respiro 0.81
+tempo 3.80
+bacino -0.026 0.966 0.0014
+bacino_pitch -0.45
+schiena 0.17
+testa 0
+scapole -0.010 -0.012
+anca_dx -8.50 0 143.72
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 0.9917 -0.3356
+mani_mondo_sx -0.345 0.905 0.075
+respiro 0.61
+tempo 4.00
+bacino -0.026 0.966 -0.0034
+bacino_pitch 0.45
+schiena 0.83
+testa 0
+scapole -0.010 -0.012
+anca_dx -6.50 0 141.28
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 0.9736 -0.3539
+mani_mondo_sx -0.345 0.905 0.075
+respiro 0.39
+tempo 4.20
+bacino -0.026 0.966 -0.0078
+bacino_pitch 1.23
+schiena 1.43
+testa 0
+scapole -0.010 -0.012
+anca_dx -4.72 0 139.11
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 0.9563 -0.3693
+mani_mondo_sx -0.345 0.905 0.075
+respiro 0.19
+tempo 4.40
+bacino -0.026 0.966 -0.0107
+bacino_pitch 1.76
+schiena 1.82
+testa 0
+scapole -0.010 -0.012
+anca_dx -3.53 0 137.65
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 0.9441 -0.3790
+mani_mondo_sx -0.345 0.905 0.075
+respiro 0.06
+tempo 4.60
+bacino -0.026 0.966 -0.0119
+bacino_pitch 1.98
+schiena 1.99
+testa 0
+scapole -0.010 -0.012
+anca_dx -3.03 0 137.04
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 0.9388 -0.3830
+mani_mondo_sx -0.345 0.905 0.075
+respiro 0.00
+tempo 4.80
+bacino -0.026 0.966 -0.0120
+bacino_pitch 2.00
+schiena 2.00
+testa 0
+scapole -0.010 -0.012
+anca_dx -3.00 0 137.00
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 0.9384 -0.3832
+mani_mondo_sx -0.345 0.905 0.075
+respiro 0.00
+tempo 5.00
+bacino -0.026 0.966 -0.0120
+bacino_pitch 2.00
+schiena 2.00
+testa 0
+scapole -0.010 -0.012
+anca_dx -3.00 0 137.00
+piedi_pitch_dx 62
+mani_mondo_dx 0.1060 0.9384 -0.3832
+mani_mondo_sx -0.345 0.905 0.075
+respiro 0.00

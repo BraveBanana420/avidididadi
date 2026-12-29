@@ -1,5 +1,8 @@
 import 'csv.dart';
 import 'esecuzione.dart';
+import 'esercizi.dart';
+import 'generatore_forza.dart';
+import 'generatore_mobilita.dart';
 import 'l10n/lingua.dart';
 import 'models.dart';
 import 'registro_forza.dart';
@@ -17,10 +20,6 @@ const sceltaCircuito = 'Circuito';
 
 const giriMax = 30;
 const minutiMaxAmrap = 60;
-
-/// Lavoro e recupero (secondi) degli schemi più usati, da scegliere con un
-/// tocco. 20/10 è il Tabata.
-const tempiPronti = [(20, 10), (30, 15), (30, 30), (40, 20), (45, 15)];
 
 /// Divide un elenco in gruppi: ogni circuito intero, gli altri da soli.
 List<List<T>> gruppiCircuito<T>(List<T> elenco, int Function(T) circuito) {
@@ -96,17 +95,45 @@ List<SerieFatta> serieAmrap(Blocco b, int giri, DateTime data) => [
         ),
 ];
 
-/// Le ripetizioni con un tempo nuovo: "30 s" → "40 s". Chi è "per lato" lo
-/// resta: "10 per lato" → "40 s per lato".
-String conTempo(String ripetizioni, int secondi) =>
-    '$secondi s${perLato(ripetizioni) ? ' per lato' : ''}';
+/// Quanto fare di un esercizio: ripetizioni, oppure secondi per le tenute; con
+/// [lato] vale per ogni lato ("12 per lato" sono 12 a destra e 12 a sinistra).
+typedef Quanto = ({int numero, bool secondi, bool lato});
 
-/// Quanto dura, se è tutto a tempo. Con esercizi a ripetizioni dipende da chi
-/// si allena: null.
-Duration? durataCircuito(List<EsercizioScheda> esercizi) {
-  final b = blocchiDa(passiCircuito('', esercizi));
-  if (b.isEmpty || b.any((x) => !x.aTempo)) return null;
-  return Duration(seconds: b.fold(0, (t, x) => t + x.secondi!));
+/// Legge "12", "8-10", "30 s", "12 per lato".
+Quanto quantoDa(String ripetizioni) {
+  final n = RegExp(r'\d+').firstMatch(ripetizioni);
+  return (
+    numero: n == null ? 12 : int.parse(n[0]!),
+    secondi: RegExp(r'^\s*\d+\s*(?:s\b|δευτ)').hasMatch(ripetizioni),
+    lato: perLato(ripetizioni),
+  );
+}
+
+/// Come si scrive nei dati: "12", "30 s", "12 per lato".
+String scriviQuanto(Quanto q) =>
+    '${q.numero}${q.secondi ? ' s' : ''}${q.lato ? ' per lato' : ''}';
+
+/// Da dove si parte con un esercizio appena scelto: ripetizioni per i
+/// movimenti, secondi solo per le tenute, e per lato se si fa un lato alla
+/// volta.
+String quantoIniziale(Esercizio? e) {
+  final tenuta = e != null && aTenuta(e.id);
+  return scriviQuanto((
+    numero: tenuta ? 30 : 12,
+    secondi: tenuta,
+    lato: e?.lati ?? false,
+  ));
+}
+
+/// Quanto dura più o meno: i blocchi a ripetizioni si stimano, circa 3 secondi
+/// per ognuna.
+Duration durataStimata(List<WorkoutStep> passi) {
+  var s = 0;
+  for (final b in blocchiDa(passi)) {
+    final (_, rip) = ripetizioniPreviste(b.ripetizioni) ?? (10, 10);
+    s += b.secondi ?? rip * 3 * (perLato(b.ripetizioni) ? 2 : 1);
+  }
+  return Duration(seconds: s);
 }
 
 const _prefisso = 'circuito-';
@@ -129,16 +156,91 @@ List<WorkoutStep> passiCircuito(
   0,
 ).map((p) => p.conId('$_prefisso$id')).toList();
 
+/// Un circuito fatto da solo, dal riscaldamento al defaticamento. Se li ha
+/// scritti l'assistente valgono i suoi; quello che manca lo mette l'app, come
+/// nelle sue sedute di forza: movimenti leggeri prima e allungamenti dei
+/// muscoli usati alla fine. Nelle schede e nei brick no: lì il circuito è solo
+/// un pezzo dell'allenamento.
+List<WorkoutStep> passiCircuitoInteri(
+  Circuito c, {
+  required List<Esercizio> catalogo,
+  required Attrezzatura attrezzatura,
+}) {
+  final perId = {for (final e in catalogo) e.id: e};
+  EsercizioScheda dellApp(String fase, Esercizio e, String ripetizioni) =>
+      EsercizioScheda(
+        esercizio: e.id,
+        nome: e.nome,
+        serie: 1,
+        ripetizioni: ripetizioni,
+        recuperoS: 0,
+        fase: fase,
+      );
+  final prima = c.riscaldamento.isNotEmpty
+      ? c.riscaldamento
+      : [
+          for (final (e, rip) in riscaldamentoForza(perId))
+            dellApp('riscaldamento', e, rip),
+        ];
+  final dopo = c.defaticamento.isNotEmpty
+      ? c.defaticamento
+      : [
+          for (final e in mobilitaFinale(
+            catalogo,
+            attrezzatura,
+            {
+              for (final x in c.esercizi)
+                if (perId[x.esercizio] case final e?) ...{
+                  ...e.muscoli,
+                  ...e.muscoliSecondari,
+                },
+            },
+            0,
+            _allungamenti,
+          ))
+            dellApp('mobilità', e, durataMobilita(e)),
+        ];
+  return passiCircuito(c.nome, [
+    for (final (i, e) in prima.indexed)
+      i == prima.length - 1 && e.recuperoS < _primaDelVia
+          ? e.copyWith(recuperoS: _primaDelVia)
+          : e,
+    ...c.esercizi,
+    ...dopo,
+  ], id: c.id);
+}
+
+const _allungamenti = 4; // circa un minuto l'uno
+const _primaDelVia = 20; // secondi tra il riscaldamento e il primo giro
+
 /// Un circuito salvato, da rifare quando si vuole.
 class Circuito {
   final String id;
   final String nome;
   final List<EsercizioScheda> esercizi;
+
+  /// Scritti dall'assistente; vuoti se li mette l'app.
+  final List<EsercizioScheda> riscaldamento;
+  final List<EsercizioScheda> defaticamento;
   const Circuito({
     required this.id,
     required this.nome,
     this.esercizi = const [],
+    this.riscaldamento = const [],
+    this.defaticamento = const [],
   });
+
+  Circuito copyWith({
+    String? id,
+    String? nome,
+    List<EsercizioScheda>? esercizi,
+  }) => Circuito(
+    id: id ?? this.id,
+    nome: nome ?? this.nome,
+    esercizi: esercizi ?? this.esercizi,
+    riscaldamento: riscaldamento,
+    defaticamento: defaticamento,
+  );
 }
 
 const circuitiHeader = ['id_circuito', 'nome'];
@@ -147,7 +249,8 @@ List<List<String>> righeCircuiti(List<Circuito> circuiti) => [
   for (final c in circuiti) [c.id, c.nome],
 ];
 
-/// Gli esercizi, nello stesso formato delle schede.
+/// Gli esercizi, nello stesso formato delle schede. Il circuito è il primo
+/// "giorno"; riscaldamento e defaticamento, se ci sono, altri due.
 List<List<String>> righeEserciziCircuiti(List<Circuito> circuiti) =>
     righeEserciziSchede([
       for (final c in circuiti)
@@ -155,7 +258,13 @@ List<List<String>> righeEserciziCircuiti(List<Circuito> circuiti) =>
           id: c.id,
           nome: '',
           inizio: DateTime(2000),
-          giorni: [GiornoScheda(nome: 'circuito', esercizi: c.esercizi)],
+          giorni: [
+            GiornoScheda(nome: 'circuito', esercizi: c.esercizi),
+            if (c.riscaldamento.isNotEmpty)
+              GiornoScheda(nome: 'riscaldamento', esercizi: c.riscaldamento),
+            if (c.defaticamento.isNotEmpty)
+              GiornoScheda(nome: 'defaticamento', esercizi: c.defaticamento),
+          ],
         ),
     ]);
 
@@ -171,13 +280,20 @@ List<Circuito> circuitiDa(Tabella? t, Tabella? esercizi) {
       ),
       esercizi,
     ))
-      s.id: s.giorni.firstOrNull?.esercizi ?? const <EsercizioScheda>[],
+      s.id: {for (final g in s.giorni) g.nome: g.esercizi},
   };
   return [
     for (final r in t.righe)
       if (t.v(r, 'id_circuito') case final id when id.isNotEmpty)
-        if (perId[id] case final e? when e.isNotEmpty)
-          Circuito(id: id, nome: t.v(r, 'nome'), esercizi: e),
+        if (perId[id] case {'circuito': final e} && final parti
+            when e.isNotEmpty)
+          Circuito(
+            id: id,
+            nome: t.v(r, 'nome'),
+            esercizi: e,
+            riscaldamento: parti['riscaldamento'] ?? const [],
+            defaticamento: parti['defaticamento'] ?? const [],
+          ),
   ];
 }
 

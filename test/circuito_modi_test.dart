@@ -1,6 +1,8 @@
+import 'dart:async';
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:allenamenti_app/agente_esterno.dart';
 import 'package:allenamenti_app/app_state.dart';
 import 'package:allenamenti_app/assistente.dart';
 import 'package:allenamenti_app/circuito.dart';
@@ -8,6 +10,7 @@ import 'package:allenamenti_app/circuito_agente.dart';
 import 'package:allenamenti_app/csv.dart';
 import 'package:allenamenti_app/esecuzione.dart';
 import 'package:allenamenti_app/esercizi.dart';
+import 'package:allenamenti_app/forza_agente.dart';
 import 'package:allenamenti_app/l10n/lingua.dart';
 import 'package:allenamenti_app/models.dart';
 import 'package:allenamenti_app/scheda.dart';
@@ -75,7 +78,10 @@ void main() {
       expect(b.dettaglio, contains('Piegamenti 10 ripetizioni'));
       expect(statoPassi([b], -1).length, 3);
       expect(statoPassi([b], 0).toSet().length, 1);
-      expect(durataCircuito(_amrap), const Duration(minutes: 12));
+      expect(
+        durataStimata(passiCircuito('', _amrap)),
+        const Duration(minutes: 12),
+      );
     });
 
     test('EMOM: un minuto per esercizio, senza recuperi', () {
@@ -86,7 +92,10 @@ void main() {
       expect(b[3].dettaglio, 'Minuto 4 di 12 · 10 ripetizioni');
       // I 40 s di lavoro restano scritti: il timer mostra il minuto.
       expect(dettaglioBreve(b[2]), 'Minuto 3 di 12 · 40 s');
-      expect(durataCircuito(_emom), const Duration(minutes: 12));
+      expect(
+        durataStimata(passiCircuito('', _emom)),
+        const Duration(minutes: 12),
+      );
     });
 
     test('in una scheda si recupera solo se dopo c\'è altro', () {
@@ -249,6 +258,26 @@ void main() {
       ]);
       expect(c.first.data, soloData(domani));
       expect(c[1].circuito.esercizi.single.minutiCircuito, 12);
+      expect(c.first.circuito.riscaldamento, hasLength(2));
+      expect(c.first.circuito.defaticamento, hasLength(2));
+      expect(c[1].circuito.riscaldamento, isEmpty);
+      // Anche quello delle schede di forza.
+      final f = leggiProposta(
+        formatoForza(
+          '<proposta>',
+          '</proposta>',
+        ).replaceAll('AAAA-MM-GG', isoData(domani)),
+        catalogo: catalogo,
+      );
+      expect(f.errore, isNull);
+      for (final s in f.proposta!.forza!.fasi) {
+        expect(s.giorni.single.esercizi.map((e) => e.fase), [
+          'riscaldamento',
+          'principale',
+          'principale',
+          'defaticamento',
+        ]);
+      }
     });
 
     Map<String, Object> circuito(Map<String, Object> extra) => {
@@ -258,6 +287,159 @@ void main() {
       ],
       ...extra,
     };
+
+    const contorno = {
+      'riscaldamento': [
+        {'nome': 'Marcia', 'ripetizioni': '60 s'},
+        {'nome': 'Slanci', 'ripetizioni': '8 per lato'},
+      ],
+      'defaticamento': [
+        {'nome': 'Allungamento', 'ripetizioni': '30 s per lato'},
+      ],
+    };
+
+    test('riscaldamento e defaticamento: i suoi, o quelli dell\'app', () {
+      final catalogo = [
+        for (final j in jsonDecode(
+          File('assets/esercizi.json').readAsStringSync(),
+        ) as List)
+          Esercizio.da(j as Map<String, dynamic>),
+      ];
+      List<String> passi(Map<String, Object> extra) {
+        final c = proposteCircuitiDa([circuito(extra)]).single.circuito;
+        // Passa dai CSV, come quando si salva.
+        final riletto = circuitiDa(
+          _tab(circuitiHeader, righeCircuiti([c.copyWith(id: 'c')])),
+          _tab(
+            schedeEserciziHeader,
+            righeEserciziCircuiti([c.copyWith(id: 'c')]),
+          ),
+        ).single;
+        final p = passiCircuitoInteri(
+          riletto,
+          catalogo: catalogo,
+          attrezzatura: const {},
+        );
+        expect(sezioniDi(p).map((s) => s.tipo), [
+          TipoSezione.riscaldamento,
+          TipoSezione.circuito,
+          TipoSezione.defaticamento,
+        ]);
+        expect(idCircuitoDi(p), 'c');
+        // Un respiro prima del primo giro, chiunque l'abbia scritto.
+        expect(p.lastWhere((x) => x.fase == 'riscaldamento').recuperoS, '20');
+        return [
+          for (final x in p)
+            if (x.fase != 'principale') x.descrizione,
+        ];
+      }
+
+      expect(passi(contorno), ['Marcia', 'Slanci', 'Allungamento']);
+      final solo = passi({'riscaldamento': contorno['riscaldamento']!});
+      expect(solo.take(2), ['Marcia', 'Slanci']);
+      expect(solo, hasLength(2 + 4));
+      expect(passi({}), hasLength(3 + 4));
+      expect(passi({'riscaldamento': <Object>[]}), hasLength(3 + 4));
+    });
+
+    test('nelle schede e nei brick diventano sezioni', () {
+      final attese = [
+        TipoSezione.riscaldamento,
+        TipoSezione.esercizi,
+        TipoSezione.defaticamento,
+      ];
+      final seduta = {
+        ...contorno,
+        'esercizi': [
+          {'nome': 'Squat', 'serie': 4, 'ripetizioni': '8'},
+        ],
+      };
+      final g = propostaForzaDa({
+        'fasi': [
+          {
+            'settimane': 1,
+            'giorni': [
+              {
+                'giorni_settimana': [1],
+                ...seduta,
+              },
+            ],
+          },
+        ],
+      }, oggi: DateTime.now()).fasi.single.giorni.single;
+      expect(
+        sezioniDi(passiScheda(g, DateTime.now(), 45)).map((s) => s.tipo),
+        attese,
+      );
+      expect(g.esercizi.first.serie, 1);
+      expect(g.esercizi.first.riassuntoCompleto, '60 s (riscaldamento)');
+      final brick = rispostaDaJson({
+        'brick': [
+          {
+            'nome': 'Forza e Corsa',
+            'parti': [
+              {'sport': 'Forza', ...seduta},
+              {'sport': 'Corsa', 'minuti': 20},
+            ],
+          },
+        ],
+      }).brick!.single.brick;
+      expect(sezioniDi(brick.parti.first.passi).map((s) => s.tipo), attese);
+      // Un esercizio aggiunto a mano non finisce dopo gli allungamenti.
+      expect(
+        primaDelDefaticamento(g.esercizi, const [
+          EsercizioScheda(nome: 'Nuovo'),
+        ]).map((e) => e.nome),
+        ['Marcia', 'Slanci', 'Squat', 'Nuovo', 'Allungamento'],
+      );
+    });
+
+    test('scritti dentro un circuito di una scheda, vanno attorno', () {
+      final e = eserciziForzaDa(
+        [
+          {'circuito': circuito(contorno)},
+        ],
+        '',
+        const [],
+      );
+      expect(e.map((x) => x.circuito), [0, 0, 1, 1, 0]);
+      expect(e.last.fase, 'defaticamento');
+    });
+
+    test('i suoi si vedono nei dati e contano per dire se è uguale', () {
+      final con = proposteCircuitiDa([
+        circuito({'nome': 'A', ...contorno}),
+        circuito({'nome': 'A'}),
+      ]);
+      final d = circuitiDaSalvare(con, const [], DateTime.now());
+      expect(d.first.$1.id, isNot(d.last.$1.id));
+      expect(d.first.$1.riscaldamento, hasLength(2));
+      final righe = righeCircuitiAssistente(
+        oggi: DateTime.now(),
+        salvati: [d.first.$1, d.last.$1],
+        previsti: const [],
+      );
+      expect(righe[1], contains('riscaldamento: Marcia 60 s; Slanci'));
+      expect(righe[2], contains("riscaldamento: dell'app"));
+    });
+
+    testWidgets('anteprima: si vedono i suoi, e cosa mette l\'app', (t) async {
+      final p = proposteCircuitiDa([
+        circuito({'nome': 'A', 'riscaldamento': contorno['riscaldamento']!}),
+      ]);
+      await t.pumpWidget(
+        MaterialApp(
+          home: Scaffold(
+            body: SingleChildScrollView(
+              child: SchedaCircuiti(state: AppState(), proposte: p),
+            ),
+          ),
+        ),
+      );
+      expect(find.text('• Marcia: 60 s (riscaldamento)'), findsOneWidget);
+      expect(find.text("Defaticamento: lo mette l'app."), findsOneWidget);
+      expect(find.text("Riscaldamento: lo mette l'app."), findsNothing);
+    });
 
     test('un circuito dentro un brick, accanto a esercizi normali', () {
       final r = rispostaDaJson({
@@ -288,6 +470,43 @@ void main() {
       expect((e[3].serie, e[3].modoCircuito), (5, ModoCircuito.emom));
     });
 
+    test('le regole degli esercizi vanno in ogni messaggio', () {
+      final oggi = DateTime(2026, 12, 28);
+      for (final m in [
+        messaggioInizialeAgente(codice: 'AVD-1', contesto: '', oggi: oggi),
+        datiAgente(codice: 'AVD-1', contesto: '', oggi: oggi),
+        istruzioniAgente('AVD-1'),
+        istruzioniAssistente(''),
+      ]) {
+        expect('REGOLE PER GLI ESERCIZI'.allMatches(m), hasLength(1));
+        expect(m, contains('mai il totale'));
+        expect(m, contains('sono solo esempi'));
+        expect(m, contains('e li scegli tu'));
+        expect(m, contains('HIIT e Tabata sono stili, non modi'));
+        expect(m, isNot(contains('non metterli tu')));
+      }
+      final righe = righeForzaAssistente(
+        oggi: oggi,
+        catalogo: [
+          for (final j in jsonDecode(
+            File('assets/esercizi.json').readAsStringSync(),
+          ) as List)
+            Esercizio.da(j as Map<String, dynamic>),
+        ],
+        attrezzatura: const {},
+        serie: const [],
+      ).join('\n');
+      expect(
+        righe,
+        matches(RegExp(r'- Single_Leg_Glute_Bridge: .*, per lato\n')),
+      );
+      expect(
+        righe,
+        matches(RegExp(r'- Bodyweight_Squat: [^\n]*(?<!per lato)\n')),
+      );
+      expect(righe, contains('- Childs_Pose: '));
+    });
+
     test('valori sbagliati: un messaggio, non un circuito a caso', () {
       for (final x in [
         {'giri': 0},
@@ -296,6 +515,12 @@ void main() {
         {'modo': 'tabata'},
         {'esercizi': <Object>[]},
         {'data': 'domani'},
+        {'riscaldamento': 'corri'},
+        {
+          'defaticamento': [
+            {'circuito': <String, Object>{}},
+          ],
+        },
       ]) {
         expect(
           () => proposteCircuitiDa([circuito(x)]),
@@ -345,10 +570,19 @@ void main() {
       );
       expect(find.textContaining('4 giri'), findsOneWidget);
       await t.runAsync(() async {
-        await t.tap(find.byType(FilledButton));
-        for (var k = 0; k < 40 && state.circuitiPiano.isEmpty; k++) {
-          await Future<void>.delayed(const Duration(milliseconds: 25));
+        // Avvisa dopo aver scritto il calendario: finire prima lascerebbe un
+        // salvataggio a metà.
+        final salvato = Completer<void>();
+        void fatto() {
+          if (state.circuitiPiano.isNotEmpty && !salvato.isCompleted) {
+            salvato.complete();
+          }
         }
+
+        state.addListener(fatto);
+        await t.tap(find.byType(FilledButton));
+        await salvato.future.timeout(const Duration(seconds: 20));
+        state.removeListener(fatto);
       });
       await t.pump(const Duration(seconds: 1));
       expect(state.circuitiPrevistiIl(domani).single.nome, 'HIIT');

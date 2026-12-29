@@ -1,35 +1,57 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 
 import '../app_state.dart';
 import '../avviso.dart';
 import '../circuito.dart';
+import '../esecuzione.dart';
 import '../esercizi.dart';
 import '../models.dart';
 import '../l10n/lingua.dart';
 import '../l10n/vocabolario.dart';
 import '../pulse.dart';
+import '../registro_forza.dart';
 import '../scheda.dart';
 import '../widgets.dart';
 import 'schede_screen.dart';
+import 'altre_pagine.dart';
 import 'esecuzione_screen.dart';
+import 'hero_seduta.dart';
+import 'sezioni_seduta.dart';
 
 /// "4 giri · 5 esercizi · circa 12 min": un circuito in una riga.
-String descriviCircuito(List<EsercizioScheda> esercizi) {
-  final durata = durataCircuito(esercizi);
-  final primo = esercizi.first;
-  return [
-    formulaCircuito(
-      primo.modoCircuito,
-      giri: primo.serie,
-      minuti: primo.minutiCircuito,
-      esercizi: esercizi.length,
-    ),
-    quantiEsercizi(esercizi.length),
-    // AMRAP ed EMOM dicono già i minuti.
-    if (durata != null && primo.modoCircuito == ModoCircuito.giri)
-      l10n.crcCirca((durata.inSeconds / 60).ceil()),
-  ].join(' · ');
-}
+String descriviCircuito(List<EsercizioScheda> esercizi) => [
+  ..._formula(esercizi),
+  // AMRAP ed EMOM dicono già i loro minuti.
+  if (esercizi.first.modoCircuito == ModoCircuito.giri)
+    l10n.crcCirca(_minuti(passiCircuito('', esercizi))),
+].join(' · ');
+
+/// Come [descriviCircuito], per un circuito che si fa da solo: la durata conta
+/// anche riscaldamento e defaticamento.
+String descriviDaSolo(AppState state, Circuito c) => [
+  ..._formula(c.esercizi),
+  l10n.crcInTutto(_minuti(_interi(state, c))),
+].join(' · ');
+
+List<String> _formula(List<EsercizioScheda> esercizi) => [
+  formulaCircuito(
+    esercizi.first.modoCircuito,
+    giri: esercizi.first.serie,
+    minuti: esercizi.first.minutiCircuito,
+    esercizi: esercizi.length,
+  ),
+  quantiEsercizi(esercizi.length),
+];
+
+int _minuti(List<WorkoutStep> passi) =>
+    (durataStimata(passi).inSeconds / 60).ceil();
+
+List<WorkoutStep> _interi(AppState state, Circuito c) => passiCircuitoInteri(
+  c,
+  catalogo: state.esercizi,
+  attrezzatura: state.attrezzatura,
+);
 
 /// I circuiti salvati: farli partire, cambiarli, crearne di nuovi.
 class CircuitiScreen extends StatelessWidget {
@@ -99,9 +121,9 @@ class CircuitiScreen extends StatelessWidget {
                 child: RigaPulse(
                   segno: const IconaQuadrata(Icons.loop_rounded),
                   titolo: c.nome,
-                  sottotitolo: descriviCircuito(c.esercizi),
+                  sottotitolo: descriviDaSolo(state, c),
                   linea: false,
-                  onTap: () => _apri(context, c),
+                  onTap: () => _guarda(context, state, c),
                   fine: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -158,10 +180,147 @@ void avviaCircuito(BuildContext context, AppState state, Circuito c) =>
       sport: 'Forza',
       tipo: sceltaCircuito,
       nome: c.nome,
-      passi: passiCircuito(c.nome, c.esercizi, id: c.id),
+      passi: _interi(state, c),
     );
 
-/// Nella scheda del giorno: il circuito in programma.
+void _guarda(BuildContext context, AppState state, Circuito c) =>
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => SessioneCircuitoScreen(state: state, circuito: c),
+      ),
+    );
+
+/// Il circuito com'è da fare: riscaldamento, giri e defaticamento, ognuno con
+/// le figure dei suoi esercizi. Da qui si parte o si cambia.
+class SessioneCircuitoScreen extends StatelessWidget {
+  final AppState state;
+  final Circuito circuito;
+  const SessioneCircuitoScreen({
+    super.key,
+    required this.state,
+    required this.circuito,
+  });
+
+  @override
+  Widget build(BuildContext context) => ListenableBuilder(
+    listenable: state,
+    builder: (context, _) {
+      // Dopo "Modifica" vale quello appena salvato.
+      final c =
+          state.circuiti.where((x) => x.id == circuito.id).firstOrNull ??
+          circuito;
+      final primo = c.esercizi.first;
+      final passi = _interi(state, c);
+      final aGiri = primo.modoCircuito == ModoCircuito.giri;
+      return Scaffold(
+        appBar: AppBar(title: Text(c.nome)),
+        bottomNavigationBar: Padding(
+          padding: EdgeInsets.fromLTRB(
+            20,
+            12,
+            20,
+            16 + MediaQuery.paddingOf(context).bottom,
+          ),
+          child: Row(
+            spacing: 12,
+            children: [
+              OutlinedButton.icon(
+                style: OutlinedButton.styleFrom(minimumSize: const Size(0, 60)),
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) =>
+                        EditorCircuitoScreen(state: state, circuito: c),
+                  ),
+                ),
+                icon: const Icon(Icons.edit_rounded),
+                label: Text(l10n.modifica),
+              ),
+              Expanded(
+                child: PulsantePrincipale(
+                  icona: Icons.play_arrow_rounded,
+                  testo: l10n.inizia2,
+                  onPressed: () => avviaCircuito(context, state, c),
+                ),
+              ),
+            ],
+          ),
+        ),
+        body: ListView(
+          padding: const EdgeInsets.fromLTRB(16, 8, 16, 16),
+          children: [
+            Text(
+              l10n.crcInTutto(_minuti(passi)),
+              style: Theme.of(context).textTheme.bodyMedium,
+            ),
+            SezioneContorno(
+              state: state,
+              passi: passi,
+              tipo: TipoSezione.riscaldamento,
+            ),
+            SezioneSeduta(
+              titolo: l10n.circuito,
+              sottotitolo: [
+                descriviCircuito(c.esercizi),
+                if (aGiri && primo.recuperoS > 0)
+                  l10n.recuperoS(primo.recuperoS),
+                if (aGiri && primo.recuperoGiriS > 0)
+                  l10n.crcRecuperoGiri(primo.recuperoGiriS),
+              ].join(' · '),
+              child: GrigliaEsercizi(
+                state: state,
+                passi: passiCircuito(c.nome, c.esercizi),
+              ),
+            ),
+            SezioneContorno(
+              state: state,
+              passi: passi,
+              tipo: TipoSezione.defaticamento,
+            ),
+          ],
+        ),
+      );
+    },
+  );
+}
+
+/// "23 minuti · Giri fissi · 4 giri · 5 esercizi": accanto al tempo il tipo,
+/// che dal nome ("Tabata", "HIIT") non si capisce. AMRAP ed EMOM lo dicono già.
+String _suOggi(AppState state, Circuito c) => [
+  l10n.quantiMinuti(_minuti(_interi(state, c))),
+  if (c.esercizi.first.modoCircuito == ModoCircuito.giri) l10n.crcAGiri,
+  ..._formula(c.esercizi),
+].join(' · ');
+
+/// Il circuito da fare, in grande come una seduta di forza del piano.
+class HeroCircuito extends StatelessWidget {
+  final AppState state;
+  final Circuito circuito;
+  final String etichetta;
+  const HeroCircuito({
+    super.key,
+    required this.state,
+    required this.circuito,
+    required this.etichetta,
+  });
+
+  @override
+  Widget build(BuildContext context) => SchedaHero(
+    icona: iconaSport('Forza'),
+    etichetta: etichetta,
+    titolo: circuito.nome,
+    sottotitolo: _suOggi(state, circuito),
+    spiegazione: switch (circuito.esercizi.first.modoCircuito) {
+      ModoCircuito.giri => l10n.crcSpiegazione,
+      ModoCircuito.amrap => l10n.crcAmrapSpiega,
+      ModoCircuito.emom => l10n.crcEmomSpiega,
+    },
+    onInizia: () => avviaCircuito(context, state, circuito),
+    onDettagli: () => _guarda(context, state, circuito),
+  );
+}
+
+/// Nella scheda del giorno: il circuito in programma accanto ad altro (o uno
+/// passato non fatto), come le altre sedute di forza.
 class RigaCircuitoPrevisto extends StatelessWidget {
   final AppState state;
   final Circuito circuito;
@@ -177,19 +336,14 @@ class RigaCircuitoPrevisto extends StatelessWidget {
   Widget build(BuildContext context) {
     final passato = giorno.isBefore(soloData(DateTime.now()));
     return RigaPulse(
-      segno: const IconaQuadrata(Icons.loop_rounded),
+      segno: IconaQuadrata(iconaSport('Forza'), colore: coloreSport('Forza')),
       titolo: circuito.nome,
       sottotitolo: [
-        descriviCircuito(circuito.esercizi),
+        _suOggi(state, circuito),
         if (passato) l10n.nonFatto,
       ].join(' · '),
       linea: false,
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) =>
-              EditorCircuitoScreen(state: state, circuito: circuito),
-        ),
-      ),
+      onTap: () => _guarda(context, state, circuito),
       // Si toglie da "Cambia gli allenamenti", come le altre sessioni.
       fine: passato
           ? null
@@ -267,8 +421,17 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
     minuti: _minuti,
   );
 
-  /// Un esercizio nuovo fa come l'ultimo: di solito in un circuito il tempo è
-  /// uguale per tutti.
+  /// Riscaldamento e defaticamento dell'assistente restano anche cambiando il
+  /// resto.
+  Circuito get _circuito =>
+      (widget.circuito ?? Circuito(id: _id, nome: '')).copyWith(
+        nome: _nome.text.trim().isEmpty ? l10n.circuito : _nome.text.trim(),
+        esercizi: _pronti,
+      );
+
+  late final _perId = {for (final e in widget.state.esercizi) e.id: e};
+
+  /// Appena scelto l'esercizio si decide quanto farne.
   Future<void> _aggiungi() async {
     final scelto = await Navigator.of(context).push<EsercizioScheda>(
       MaterialPageRoute(
@@ -276,21 +439,25 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
       ),
     );
     if (scelto == null || !mounted) return;
-    _cambia(
-      () => _esercizi = [
-        ..._esercizi,
-        scelto.copyWith(
-          ripetizioni:
-              _esercizi.lastOrNull?.ripetizioni ??
-              (_modo == ModoCircuito.giri ? '30 s' : '10'),
-          circuito: _esercizi.firstOrNull?.circuito ?? 1,
-        ),
-      ],
+    final catalogo = _perId[scelto.esercizio];
+    final e = await _quantoFarne(
+      context,
+      scelto.copyWith(
+        ripetizioni: quantoIniziale(catalogo),
+        circuito: _esercizi.firstOrNull?.circuito ?? 1,
+      ),
+      catalogo,
     );
+    if (e == null || !mounted) return;
+    _cambia(() => _esercizi = [..._esercizi, e]);
   }
 
   Future<void> _modifica(int i) async {
-    final e = await modificaEsercizio(context, _esercizi[i], inCircuito: true);
+    final e = await _quantoFarne(
+      context,
+      _esercizi[i],
+      _perId[_esercizi[i].esercizio],
+    );
     if (e == null || !mounted) return;
     _cambia(() => _esercizi = [..._esercizi]..[i] = e);
   }
@@ -299,14 +466,6 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
     final l = [..._esercizi];
     l.insert(i + verso, l.removeAt(i));
     _esercizi = l;
-  });
-
-  void _tempi(int lavoro, int recupero) => _cambia(() {
-    _recupero = recupero;
-    _esercizi = [
-      for (final e in _esercizi)
-        e.copyWith(ripetizioni: conTempo(e.ripetizioni, lavoro)),
-    ];
   });
 
   Future<void> _salva({bool avvia = false}) async {
@@ -318,11 +477,7 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
       navigator.pop(_pronti);
       return;
     }
-    final c = Circuito(
-      id: _id,
-      nome: _nome.text.trim().isEmpty ? l10n.circuito : _nome.text.trim(),
-      esercizi: _pronti,
-    );
+    final c = _circuito;
     await widget.state.salvaCircuito(c);
     if (!mounted) return;
     setState(() => _cambiato = false);
@@ -359,6 +514,10 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     final vuoto = _esercizi.isEmpty;
+    final daSolo = _circuito;
+    final interi = vuoto
+        ? const <WorkoutStep>[]
+        : _interi(widget.state, daSolo);
     return PopScope(
       canPop: !_cambiato,
       onPopInvokedWithResult: (fatto, _) {
@@ -406,6 +565,18 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
               ModoCircuito.amrap => l10n.crcAmrapSpiega,
               ModoCircuito.emom => l10n.crcEmomSpiega,
             }, style: t.bodySmall),
+            Align(
+              alignment: Alignment.centerLeft,
+              child: TextButton.icon(
+                onPressed: () => Navigator.of(context).push(
+                  MaterialPageRoute<void>(
+                    builder: (_) => const GlossarioScreen(),
+                  ),
+                ),
+                icon: const Icon(Icons.menu_book_rounded),
+                label: Text(l10n.paroleDellAllenamento),
+              ),
+            ),
             const SizedBox(height: 12),
             SuperficiePulse(
               child: Column(
@@ -464,12 +635,19 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
                 ],
               ),
             ),
-            TitoloSezione(l10n.esercizi),
+            if (!vuoto && !_inElenco)
+              SezioneContorno(
+                state: widget.state,
+                passi: interi,
+                tipo: TipoSezione.riscaldamento,
+                aperta: false,
+              ),
+            TitoloSezione(_inElenco ? l10n.esercizi : l10n.circuito),
             if (vuoto)
               Text(l10n.crcVuoto, style: t.bodySmall)
             else
               SuperficiePulse(
-                padding: const EdgeInsets.fromLTRB(16, 4, 4, 4),
+                padding: const EdgeInsets.fromLTRB(8, 4, 4, 4),
                 child: Material(
                   type: MaterialType.transparency,
                   child: Column(
@@ -477,6 +655,13 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
                       for (final (i, e) in _esercizi.indexed)
                         ListTile(
                           contentPadding: EdgeInsets.zero,
+                          leading: SizedBox(
+                            width: 72,
+                            child: FiguraEsercizio(
+                              state: widget.state,
+                              esercizio: _perId[e.esercizio],
+                            ),
+                          ),
                           title: Text(e.nome),
                           subtitle: Text(
                             mostraTesto(e.copyWith(circuito: 1).riassunto),
@@ -519,37 +704,19 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
               icon: const Icon(Icons.add_rounded),
               label: Text(l10n.aggiungiEsercizio2),
             ),
-            if (!vuoto && _modo == ModoCircuito.giri) ...[
-              TitoloSezione(l10n.crcTempiPronti),
-              Text(l10n.crcTempiProntiSpiega, style: t.bodySmall),
-              const SizedBox(height: 8),
-              Wrap(
-                spacing: 8,
-                runSpacing: 4,
-                children: [
-                  for (final (lavoro, recupero) in tempiPronti)
-                    ChoiceChip(
-                      label: Text(
-                        lavoro == 20 && recupero == 10
-                            ? '20/10 · Tabata'
-                            : '$lavoro/$recupero',
-                      ),
-                      selected:
-                          _recupero == recupero &&
-                          _esercizi.every(
-                            (e) =>
-                                e.ripetizioni ==
-                                conTempo(e.ripetizioni, lavoro),
-                          ),
-                      onSelected: (_) => _tempi(lavoro, recupero),
-                    ),
-                ],
+            if (!vuoto && !_inElenco)
+              SezioneContorno(
+                state: widget.state,
+                passi: interi,
+                tipo: TipoSezione.defaticamento,
+                aperta: false,
               ),
-            ],
             if (!vuoto) ...[
               const SizedBox(height: 16),
               Text(
-                descriviCircuito(_pronti),
+                _inElenco
+                    ? descriviCircuito(daSolo.esercizi)
+                    : descriviDaSolo(widget.state, daSolo),
                 textAlign: TextAlign.center,
                 style: t.titleSmall,
               ),
@@ -573,6 +740,161 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
                 child: Text(l10n.salva),
               ),
             ],
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// Quanto farne in ogni giro: ripetizioni o secondi, ed eventualmente per lato.
+/// Restituisce l'esercizio cambiato, null se si chiude senza "Fatto".
+Future<EsercizioScheda?> _quantoFarne(
+  BuildContext context,
+  EsercizioScheda e,
+  Esercizio? catalogo,
+) => showModalBottomSheet<EsercizioScheda>(
+  context: context,
+  isScrollControlled: true,
+  showDragHandle: true,
+  builder: (_) => _QuantoSheet(e, catalogo),
+);
+
+class _QuantoSheet extends StatefulWidget {
+  final EsercizioScheda esercizio;
+  final Esercizio? catalogo;
+  const _QuantoSheet(this.esercizio, this.catalogo);
+
+  @override
+  State<_QuantoSheet> createState() => _QuantoSheetState();
+}
+
+class _QuantoSheetState extends State<_QuantoSheet> {
+  late final Quanto _prima = quantoDa(widget.esercizio.ripetizioni);
+  late bool _secondi = _prima.secondi;
+  // Un lato alla volta: si conta sempre per lato, anche se era scritto senza.
+  late bool _lato = _prima.lato || (widget.catalogo?.lati ?? false);
+  late final _numero = TextEditingController(text: '${_prima.numero}');
+  late final _kg = TextEditingController(
+    text: widget.esercizio.kg.map(fmtKg).join(' '),
+  );
+  late final _note = TextEditingController(text: widget.esercizio.note);
+
+  @override
+  void dispose() {
+    _numero.dispose();
+    _kg.dispose();
+    _note.dispose();
+    super.dispose();
+  }
+
+  int get _n =>
+      (int.tryParse(_numero.text.trim()) ?? _prima.numero).clamp(1, 600);
+
+  void _passo(int verso) => setState(() {
+    final passo = _secondi ? 5 : 1;
+    _numero.text = '${(_n + verso * passo).clamp(1, 600)}';
+  });
+
+  /// Cambiando unità il numero di prima non ha più senso.
+  void _unita(bool secondi) => setState(() {
+    _secondi = secondi;
+    _numero.text = secondi == _prima.secondi
+        ? '${_prima.numero}'
+        : secondi
+        ? '30'
+        : '12';
+  });
+
+  void _fatto() {
+    final q = (numero: _n, secondi: _secondi, lato: _lato);
+    Navigator.pop(
+      context,
+      widget.esercizio.copyWith(
+        // Non toccato: resta com'era scritto, per esempio "8-10".
+        ripetizioni: q == _prima
+            ? widget.esercizio.ripetizioni
+            : scriviQuanto(q),
+        kg: leggiKgSerie(_kg.text),
+        note: _note.text.trim(),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    return Padding(
+      padding: EdgeInsets.fromLTRB(20, 0, 20, 20 + spazioInBasso(context)),
+      child: SingleChildScrollView(
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          crossAxisAlignment: CrossAxisAlignment.stretch,
+          spacing: 12,
+          children: [
+            Text(widget.esercizio.nome, style: t.titleLarge),
+            Text(l10n.crcOgniGiro, style: t.bodySmall),
+            SegmentedButton<bool>(
+              segments: [
+                ButtonSegment(value: false, label: Text(l10n.ripetizioni)),
+                ButtonSegment(value: true, label: Text(l10n.secondi)),
+              ],
+              selected: {_secondi},
+              onSelectionChanged: (s) => _unita(s.first),
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 12,
+              children: [
+                IconButton.filledTonal(
+                  tooltip: l10n.crcMeno(l10n.ripetizioni),
+                  onPressed: () => _passo(-1),
+                  icon: const Icon(Icons.remove_rounded),
+                ),
+                SizedBox(
+                  width: 120,
+                  child: TextField(
+                    controller: _numero,
+                    keyboardType: TextInputType.number,
+                    inputFormatters: [FilteringTextInputFormatter.digitsOnly],
+                    textAlign: TextAlign.center,
+                    style: t.headlineMedium?.cifreFisse,
+                  ),
+                ),
+                IconButton.filledTonal(
+                  tooltip: l10n.crcPiu(l10n.ripetizioni),
+                  onPressed: () => _passo(1),
+                  icon: const Icon(Icons.add_rounded),
+                ),
+              ],
+            ),
+            Material(
+              type: MaterialType.transparency,
+              child: SwitchListTile(
+                contentPadding: EdgeInsets.zero,
+                title: Text(l10n.crcPerLato),
+                subtitle: Text(l10n.crcPerLatoSpiega),
+                value: _lato,
+                onChanged: (v) => setState(() => _lato = v),
+              ),
+            ),
+            TextField(
+              controller: _kg,
+              keyboardType: const TextInputType.numberWithOptions(
+                decimal: true,
+              ),
+              decoration: InputDecoration(labelText: l10n.kg3),
+            ),
+            TextField(
+              controller: _note,
+              textCapitalization: TextCapitalization.sentences,
+              decoration: InputDecoration(labelText: l10n.notePersonalTrainer),
+            ),
+            PulsantePrincipale(
+              onPressed: _fatto,
+              icona: Icons.check_rounded,
+              testo: l10n.fatto,
+            ),
           ],
         ),
       ),

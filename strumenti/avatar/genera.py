@@ -2,7 +2,8 @@
 """Genera i video MP4 degli esercizi.
 uso: python3 genera.py [--stile STILE] [nome ...]     senza nomi: tutti gli esercizi
      python3 genera.py --prova nome [--stile STILE]    foglio PNG con 8 fotogrammi, per controllare in fretta
-     python3 genera.py --verifica [nome ...]           controlla collisioni, pavimento e scatti
+     python3 genera.py --verifica [nome ...]           controlla collisioni, pavimento e scatti, poi i contatti (contatti.py)
+Prima dei video i contatti degli esercizi nominati si controllano da soli: se qualcosa non torna ci si ferma. --lo-stesso salta il controllo
 stili: anatomico (pelle color carne, predefinito), manichino (pelle grigia), muscoli (mappa con i muscoli che lavorano in rosso), lowpoly, tutti
 per ogni esercizio escono: video/nome_stile.mp4 (inquadratura fissa), video/nome_stile.webp (il primo fotogramma, fermo) e i dati per la vista 3D da girare a mano (3d/dati, 3d/pelle).
 I video, tranne lowpoly, si disegnano con il visore 3D (3d/avatar3d.js) dentro Chromium: luci da studio, ombre morbide, riflesso sul pavimento.
@@ -24,7 +25,8 @@ subprocess.run(['gcc', '-O3', '-march=native', '-ffast-math', '-w', '-o', QUI/'f
 arg = sys.argv[1:]
 giri = (False, True) if '--giro' in arg else (False,)
 tre_d = '--senza-3d' not in arg
-arg = [a for a in arg if a not in ('--giro', '--senza-3d')]
+lo_stesso = '--lo-stesso' in arg
+arg = [a for a in arg if a not in ('--giro', '--senza-3d', '--lo-stesso')]
 stile = 'anatomico'
 if '--stile' in arg:
     i = arg.index('--stile'); stile = arg[i+1]; del arg[i:i+2]
@@ -184,7 +186,10 @@ if arg[:1] == ['--prova']:
 elif arg[:1] == ['--verifica']:
     for n in elenco(arg[1:]):
         print(n, flush=True); subprocess.run([QUI/'figura', QUI/'esercizi'/f'{n}.txt', 'verifica'])
+    subprocess.run([sys.executable, QUI/'contatti.py', *arg[1:]])
 else:
+    if arg and not lo_stesso and subprocess.run([sys.executable, QUI/'contatti.py', *arg]).returncode:
+        sys.exit('contatti da sistemare: correggi le pose, oppure --lo-stesso se sono voluti')
     fotografa([(n, s) for n in elenco(arg) for s in stili if s != 'lowpoly'], lambda n, s, fr: print(video(n, s, fr), flush=True))
     for n in elenco(arg):   # il giro della camera e lo stile lowpoly restano al disegno classico
         for st in stili:

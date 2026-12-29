@@ -1204,6 +1204,8 @@
   "@pesoPalla": {
     "description": "esercizi.dart"
   },
+  "miniBand": "Mini band (elastico ad anello)",
+  "@miniBand": {},
   "elastici": "Elastici",
   "@elastici": {
     "description": "esercizi.dart"
@@ -7316,7 +7318,7 @@
   "@immaginiDegliEsercizi": {
     "description": "screens/privacy_screen.dart"
   },
-  "fotoDegliEserciziVengono": "Le foto degli esercizi vengono scaricate, quando servono, dalla raccolta pubblica free-exercise-db su GitHub. GitHub riceve l'indirizzo IP del telefono e quale immagine viene chiesta, nient'altro.",
+  "fotoDegliEserciziVengono": "Le foto degli esercizi vengono scaricate, quando servono, dalla raccolta pubblica free-exercise-db su GitHub. GitHub riceve l'indirizzo IP del telefono e quale immagine viene chiesta, nient'altro. Anche le animazioni degli esercizi si scaricano da GitHub, la prima volta che servono, in anticipo per i prossimi allenamenti o tutte insieme se lo chiedi dal Profilo, e restano sul telefono: GitHub riceve l'indirizzo IP e quale animazione viene chiesta. Una volta al giorno l'app chiede a GitHub anche se ci sono esercizi nuovi e, se ci sono, scarica l'elenco aggiornato. Se spegni gli aggiornamenti dell'app dal Profilo, non lo chiede più.",
   "@fotoDegliEserciziVengono": {
     "description": "screens/privacy_screen.dart"
   },
@@ -7360,7 +7362,7 @@
   "@permessiTelefono": {
     "description": "screens/privacy_screen.dart"
   },
-  "healthConnectLetturaDei": "Health Connect (lettura dei dati elencati sopra), posizione precisa (solo durante corsa, camminata e bici), dispositivi nelle vicinanze (solo per il sensore del battito), attività fisica (solo per i passi in corsa e camminata), internet (mappe, immagini, assistente, aggiornamenti), installazione di app (solo per gli aggiornamenti dell'app, che confermi ogni volta), notifiche (solo quella dell'allenamento in corso, con tempo e dati, visibile anche a schermo bloccato). Puoi negare ognuno di questi permessi: l'app continua a funzionare senza la parte che ne ha bisogno.",
+  "healthConnectLetturaDei": "Health Connect (lettura dei dati elencati sopra), posizione precisa (solo durante corsa, camminata e bici), dispositivi nelle vicinanze (solo per il sensore del battito), attività fisica (solo per i passi in corsa e camminata), internet e stato della rete (mappe, immagini, animazioni, assistente, aggiornamenti), installazione di app (solo per gli aggiornamenti dell'app, che confermi ogni volta), notifiche (solo quella dell'allenamento in corso, con tempo e dati, visibile anche a schermo bloccato). Puoi negare ognuno di questi permessi: l'app continua a funzionare senza la parte che ne ha bisogno.",
   "@healthConnectLetturaDei": {
     "description": "screens/privacy_screen.dart"
   },
@@ -7412,7 +7414,7 @@
   "@serviziTerzi": {
     "description": "screens/privacy_screen.dart"
   },
-  "alcuneFunzioniUsanoServizi": "Alcune funzioni usano servizi di altri: Health Connect e le app che vi scrivono (es. Garmin Connect), OpenFreeMap e OpenStreetMap per le mappe, GitHub per le immagini degli esercizi e gli aggiornamenti dell'app e, se lo attivi, il servizio di intelligenza artificiale che scegli. Questi servizi hanno condizioni proprie, possono cambiare o non essere disponibili. Chiave API e costi del servizio di intelligenza artificiale sono a tuo carico.",
+  "alcuneFunzioniUsanoServizi": "Alcune funzioni usano servizi di altri: Health Connect e le app che vi scrivono (es. Garmin Connect), OpenFreeMap e OpenStreetMap per le mappe, GitHub per le immagini e le animazioni degli esercizi e gli aggiornamenti dell'app e, se lo attivi, il servizio di intelligenza artificiale che scegli. Questi servizi hanno condizioni proprie, possono cambiare o non essere disponibili. Chiave API e costi del servizio di intelligenza artificiale sono a tuo carico.",
   "@alcuneFunzioniUsanoServizi": {
     "description": "screens/privacy_screen.dart"
   },
@@ -12185,14 +12187,6 @@
   "@crcVuoto": {
     "description": "circuito"
   },
-  "crcTempiPronti": "Stesso tempo per tutti",
-  "@crcTempiPronti": {
-    "description": "circuito"
-  },
-  "crcTempiProntiSpiega": "Secondi di lavoro e di recupero. Per le ripetizioni tocca un esercizio.",
-  "@crcTempiProntiSpiega": {
-    "description": "circuito"
-  },
   "crcFine": "Dopo il circuito",
   "@crcFine": {
     "description": "circuito"
@@ -12294,11 +12288,11 @@
   "@crcTogliGiro": {
     "description": "circuito"
   },
-  "crcAGiri": "A giri",
+  "crcAGiri": "Giri fissi",
   "@crcAGiri": {
     "description": "circuito"
   },
-  "crcAGiriSpiega": "Un numero fisso di giri, con i recuperi.",
+  "crcAGiriSpiega": "Un numero fisso di giri, con i recuperi. Il più semplice per iniziare.",
   "@crcAGiriSpiega": {
     "description": "circuito"
   },
@@ -12306,7 +12300,7 @@
   "@crcAmrapSpiega": {
     "description": "circuito"
   },
-  "crcEmomSpiega": "Un esercizio all'inizio di ogni minuto: quando hai finito, riposi fino al minuto dopo.",
+  "crcEmomSpiega": "Un esercizio all'inizio di ogni minuto: quando hai finito, recuperi fino al minuto dopo.",
   "@crcEmomSpiega": {
     "description": "circuito"
   },
@@ -12377,5 +12371,149 @@
   "sostituireSalvatiTesto": "La versione salvata viene sostituita da quella dell'assistente, anche nei giorni in cui è già in calendario.",
   "@sostituireSalvatiTesto": {
     "description": "schede_proposte.dart"
+  },
+  "crcInTutto": "circa {p0} min in tutto",
+  "@crcInTutto": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcRiscaldamento": "Riscaldamento",
+  "@crcRiscaldamento": {
+    "description": "circuito"
+  },
+  "crcOgniGiro": "Quanto farne in ogni giro.",
+  "@crcOgniGiro": {
+    "description": "circuito"
+  },
+  "crcPerLato": "Per lato",
+  "@crcPerLato": {
+    "description": "circuito"
+  },
+  "crcPerLatoSpiega": "Il numero vale per ogni lato: 12 sono 12 a destra e 12 a sinistra.",
+  "@crcPerLatoSpiega": {
+    "description": "circuito"
+  },
+  "crcGlossarioCircuito": "Più esercizi fatti in fila, uno dopo l'altro: finita la fila hai fatto un giro. Poi recuperi e ricominci. \"Giri fissi\" vuol dire che decidi prima quanti giri fare: è il modo più semplice per iniziare.",
+  "@crcGlossarioCircuito": {
+    "description": "glossario"
+  },
+  "crcGlossarioAmrap": "Dall'inglese \"più giri possibili\". Scegli quanti minuti e ripeti gli esercizi in fila, al tuo ritmo, finché il tempo non finisce. Per esempio: in 12 minuti, 10 squat e 10 piegamenti quante più volte riesci. La volta dopo provi a fare un giro in più.",
+  "@crcGlossarioAmrap": {
+    "description": "glossario"
+  },
+  "crcGlossarioEmom": "Dall'inglese \"ogni minuto, allo scoccare del minuto\". A ogni minuto parte un esercizio: lo fai e recuperi con i secondi che restano. Per esempio: 10 squat in 25 secondi, poi 35 secondi di recupero. Se non ti resta tempo per recuperare, fai meno ripetizioni.",
+  "@crcGlossarioEmom": {
+    "description": "glossario"
+  },
+  "crcGlossarioRecuperoTitolo": "Recupero tra esercizi e giri",
+  "@crcGlossarioRecuperoTitolo": {
+    "description": "glossario"
+  },
+  "crcGlossarioRecupero": "La pausa per riprendere fiato prima di continuare. Tra un esercizio e l'altro è breve, tra un giro e l'altro più lunga. Se arrivi all'esercizio dopo ancora senza fiato, allungala.",
+  "@crcGlossarioRecupero": {
+    "description": "glossario"
+  },
+  "crcAgLoMetteApp": "{p0}: lo mette l'app.",
+  "@crcAgLoMetteApp": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "crcAgContornoNonValido": "\"{p0}\": riscaldamento o defaticamento non validi.",
+  "@crcAgContornoNonValido": {
+    "description": "circuito",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "animazioneScarico": "Scarico l'animazione",
+  "@animazioneScarico": {
+    "description": "animazione_avatar.dart"
+  },
+  "animazioneScarica": "Scarica l'animazione",
+  "@animazioneScarica": {
+    "description": "animazione_avatar.dart"
+  },
+  "animazioniEserciziTitolo": "Animazioni degli esercizi",
+  "@animazioniEserciziTitolo": {
+    "description": "animazioni_dialog.dart"
+  },
+  "animazioniEserciziSotto": "Scaricale tutte per usarle senza rete",
+  "@animazioniEserciziSotto": {
+    "description": "profile_screen.dart"
+  },
+  "animazioniSpiegazione": "Ogni animazione si scarica la prima volta che serve e poi resta sul telefono, anche quando aggiorni l'app. Se le scarichi tutte ora, le hai anche dove non c'è rete.",
+  "@animazioniSpiegazione": {
+    "description": "animazioni_dialog.dart"
+  },
+  "animazioniSulTelefono": "Sul telefono: {p0} ({p1} MB)",
+  "@animazioniSulTelefono": {
+    "description": "animazioni_dialog.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "animazioniAvanzamento": "{p0} di {p1}",
+  "@animazioniAvanzamento": {
+    "description": "animazioni_dialog.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "animazioniSoloWifi": "In anticipo solo con il Wi-Fi",
+  "@animazioniSoloWifi": {
+    "description": "animazioni_dialog.dart"
+  },
+  "animazioniScaricaTutte": "Scarica tutte ({p0} MB)",
+  "@animazioniScaricaTutte": {
+    "description": "animazioni_dialog.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "animazioniCancella": "Togli dal telefono",
+  "@animazioniCancella": {
+    "description": "animazioni_dialog.dart"
+  },
+  "animazioniTutteScaricate": "Animazioni scaricate: ora funzionano anche senza rete.",
+  "@animazioniTutteScaricate": {
+    "description": "animazioni_dialog.dart"
+  },
+  "animazioniServeWifi": "Serve il Wi-Fi, oppure spegni \"In anticipo solo con il Wi-Fi\".",
+  "@animazioniServeWifi": {
+    "description": "animazioni_dialog.dart"
+  },
+  "animazioniErrore": "Scarico interrotto: controlla la connessione e riprova. Quelle già scaricate restano.",
+  "@animazioniErrore": {
+    "description": "animazioni_dialog.dart"
+  },
+  "crcGlossarioHiit": "Dall'inglese \"allenamento a intervalli ad alta intensità\": momenti in cui spingi forte alternati a recuperi brevi. È uno stile, non un modo preciso: puoi farlo a giri fissi, in AMRAP o in EMOM. Per esempio: 30 secondi forte, 30 di recupero, per 10 volte. Bastano poche volte a settimana, perché stanca molto.",
+  "@crcGlossarioHiit": {
+    "description": "glossario"
+  },
+  "crcGlossarioTabata": "Un HIIT molto breve: 20 secondi al massimo e 10 di recupero, per 8 volte. Dura 4 minuti. Nell'app si fa con \"Giri fissi\": esercizi da 20 secondi e recuperi da 10; con un esercizio solo i giri sono 8, con quattro ne bastano 2. È molto intenso: se inizi ora, fai meno giri o recupera di più.",
+  "@crcGlossarioTabata": {
+    "description": "glossario"
   }
 }

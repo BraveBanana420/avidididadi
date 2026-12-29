@@ -1,0 +1,67 @@
+# cobra: a pancia in giu', le mani spingono e il petto sale, il bacino resta a terra
+muscoli lombari
+muscoli_secondari addominali petto
+durata 6
+tre_d si
+camera_yaw 70
+camera_altezza 11
+camera_centro 0 0.30 -0.05
+zoom 1.2
+palmo 0 -1 0
+gomiti 0.3 0.3 -1
+piedi_pitch 72
+mani_mondo 0.23 0.023 0.36
+tempo 0
+bacino 0 0.128 0
+bacino_pitch 90
+schiena -3
+testa -8
+anca 4 5 2
+respiro 0.2
+scapole 0 0
+tempo 0.9
+bacino 0 0.130 0
+bacino_pitch 79
+schiena -24
+testa -14
+anca -7 5 2
+respiro 0.7
+scapole -0.005 -0.006
+tempo 1.8
+bacino 0 0.138 0
+bacino_pitch 62
+schiena -50
+testa -15
+anca -24 5 2
+respiro 1
+scapole -0.012 -0.012
+tempo 3.0
+bacino 0 0.140 0
+bacino_pitch 60
+schiena -53
+testa -15
+anca -26 5 2
+respiro 0.4
+tempo 4.0
+bacino 0 0.140 0
+bacino_pitch 60.5
+schiena -52
+testa -14
+anca -25.5 5 2
+respiro 0.9
+tempo 5.0
+bacino 0 0.130 0
+bacino_pitch 79
+schiena -23
+testa -12
+anca -7 5 2
+respiro 0.4
+scapole -0.005 -0.006
+tempo 5.7
+bacino 0 0.128 0
+bacino_pitch 90
+schiena -3
+testa -8
+anca 4 5 2
+respiro 0.2
+scapole 0 0

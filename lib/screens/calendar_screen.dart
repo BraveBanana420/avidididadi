@@ -32,6 +32,7 @@ import 'modifica_sessione_screen.dart';
 import 'motivazione_card.dart';
 import 'feedback_sheet.dart';
 import 'health_connect_card.dart';
+import 'hero_seduta.dart';
 import 'schede_screen.dart';
 import 'serie_a_mano_screen.dart';
 import 'tour.dart';
@@ -943,7 +944,11 @@ class SchedaGiorno extends StatelessWidget {
     // Un brick è un allenamento solo: le sue sessioni non si ripetono sotto.
     final brickFatti = state.brickFattiIl(giorno);
     final brickPrevisti = state.brickPrevistiIl(giorno);
+    // Un circuito è una seduta di forza come le altre: se non c'è altro del
+    // piano da fare, sta lui in grande.
     final circuiti = state.circuitiPrevistiIl(giorno);
+    final heroCircuito = !passato && hero == null ? circuiti.firstOrNull : null;
+    final conHero = hero != null || heroCircuito != null;
     final nelBrick = {
       for (final f in brickFatti)
         for (final s in state.sessioniDelBrick(f)) s.id,
@@ -963,7 +968,8 @@ class SchedaGiorno extends StatelessWidget {
       for (final b in brickPrevisti)
         RigaBrickPrevisto(state: state, brick: b, giorno: giorno),
       for (final c in circuiti)
-        RigaCircuitoPrevisto(state: state, circuito: c, giorno: giorno),
+        if (c != heroCircuito)
+          RigaCircuitoPrevisto(state: state, circuito: c, giorno: giorno),
       for (final f in brickFatti) RigaBrickFatto(state: state, fatto: f),
       for (final s in fatti)
         if (!nelBrick.contains(s.id)) _Fatto(state: state, sessione: s),
@@ -988,9 +994,11 @@ class SchedaGiorno extends StatelessWidget {
             riga: hero,
             etichetta: '$quando · ${mostra(hero.fascia).toLowerCase()}',
           ),
+        if (heroCircuito != null)
+          HeroCircuito(state: state, circuito: heroCircuito, etichetta: quando),
         if (elenco.isNotEmpty)
           SuperficiePulse(
-            margine: EdgeInsets.only(top: hero != null ? 12 : 0),
+            margine: EdgeInsets.only(top: conHero ? 12 : 0),
             padding: const EdgeInsets.fromLTRB(16, 16, 16, 4),
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
@@ -1000,7 +1008,8 @@ class SchedaGiorno extends StatelessWidget {
         // Recupero basso: al posto della seduta, mobilità (solo un consiglio).
         if (pronto?.stato == StatoRecupero.basso &&
             fatti.isEmpty &&
-            previsti.any((r) => !stessoSport(r.sport, sportMobilita)))
+            (circuiti.isNotEmpty ||
+                previsti.any((r) => !stessoSport(r.sport, sportMobilita))))
           SuperficiePulse(
             margine: const EdgeInsets.only(top: 12),
             onTap: () => _mobilita(context, state, 20),
@@ -1034,132 +1043,33 @@ class _HeroSeduta extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final t = Theme.of(context).textTheme;
-    final p = Pulse.di(context);
     final r = riga;
     final passi = state.passiSeduta(r.data, r.sport, r.tipo);
     final esercizi = passi.length;
-    final spiegazione = spiegaSeduta(r.sport, r.tipo);
-    final ink = p.suPrimario;
-    return DecoratedBox(
-      decoration: BoxDecoration(
-        gradient: p.hero,
-        borderRadius: BorderRadius.circular(32),
-        boxShadow: p.ombraHero,
-      ),
-      child: ClipRRect(
-        borderRadius: BorderRadius.circular(32),
-        child: Stack(
-          children: [
-            // L'icona dello sport, grande e trasparente, come decorazione.
-            Positioned(
-              right: -36,
-              top: -30,
-              child: Icon(
-                iconaSport(r.sport),
-                size: 190,
-                color: ink.withValues(alpha: 0.10),
-              ),
+    return SchedaHero(
+      icona: iconaSport(r.sport),
+      etichetta: etichetta,
+      titolo: mostra(r.tipo.isEmpty ? r.sport : r.tipo),
+      sottotitolo: [
+        if (r.tipo.isNotEmpty) mostra(r.sport),
+        if (r.durataMin > 0) l10n.quantiMinuti(r.durataMin),
+        if (esercizi > 1 && contaEsercizi(r.sport))
+          l10n.quantiEsercizi(esercizi),
+      ].join(' · '),
+      spiegazione: spiegaSeduta(r.sport, r.tipo),
+      onInizia: passi.isEmpty
+          ? null
+          : () => avviaAllenamento(
+              context,
+              state,
+              sport: r.sport,
+              tipo: r.tipo,
+              nome: passi.first.nome.isEmpty
+                  ? titoloSessione(r.sport, r.tipo)
+                  : passi.first.nome,
+              passi: passi,
             ),
-            Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    maiuscole(etichetta),
-                    style: TextStyle(
-                      color: ink,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 12,
-                      letterSpacing: 1.4,
-                    ),
-                  ),
-                  const SizedBox(height: 14),
-                  Text(
-                    mostra(r.tipo.isEmpty ? r.sport : r.tipo),
-                    style: t.displaySmall?.copyWith(color: ink, height: 1),
-                  ),
-                  const SizedBox(height: 6),
-                  Text(
-                    [
-                      if (r.tipo.isNotEmpty) mostra(r.sport),
-                      if (r.durataMin > 0) l10n.quantiMinuti(r.durataMin),
-                      if (esercizi > 1 && contaEsercizi(r.sport))
-                        l10n.quantiEsercizi(esercizi),
-                    ].join(' · '),
-                    style: TextStyle(
-                      color: ink,
-                      fontWeight: FontWeight.w700,
-                      fontSize: 16,
-                    ),
-                  ),
-                  if (spiegazione != null) ...[
-                    const SizedBox(height: 12),
-                    Text(
-                      spiegazione,
-                      style: TextStyle(color: ink, fontSize: 14, height: 1.4),
-                    ),
-                  ],
-                  const SizedBox(height: 18),
-                  Row(
-                    children: [
-                      Expanded(
-                        child: PulsantePrincipale(
-                          testo: passi.isEmpty
-                              ? l10n.vediAllenamento
-                              : l10n.inizia2,
-                          icona: passi.isEmpty
-                              ? Icons.chevron_right_rounded
-                              : Icons.play_arrow_rounded,
-                          gradiente: LinearGradient(colors: [ink, ink]),
-                          colore: Colors.white,
-                          onPressed: passi.isEmpty
-                              ? () => apriSessione(context, state, r)
-                              : () => avviaAllenamento(
-                                  context,
-                                  state,
-                                  sport: r.sport,
-                                  tipo: r.tipo,
-                                  nome: passi.first.nome.isEmpty
-                                      ? titoloSessione(r.sport, r.tipo)
-                                      : passi.first.nome,
-                                  passi: passi,
-                                ),
-                        ),
-                      ),
-                      if (passi.isNotEmpty) ...[
-                        const SizedBox(width: 10),
-                        Tooltip(
-                          message: l10n.primaGuardaEsercizi,
-                          child: Material(
-                            type: MaterialType.transparency,
-                            shape: CircleBorder(
-                              side: BorderSide(color: ink, width: 2),
-                            ),
-                            clipBehavior: Clip.antiAlias,
-                            child: InkWell(
-                              onTap: () => apriSessione(context, state, r),
-                              child: SizedBox(
-                                width: 60,
-                                height: 60,
-                                child: Icon(
-                                  Icons.format_list_bulleted_rounded,
-                                  color: ink,
-                                ),
-                              ),
-                            ),
-                          ),
-                        ),
-                      ],
-                    ],
-                  ),
-                ],
-              ),
-            ),
-          ],
-        ),
-      ),
+      onDettagli: () => apriSessione(context, state, r),
     );
   }
 }
@@ -1593,7 +1503,7 @@ class _GiornoSheetState extends State<GiornoSheet> {
                 child: ListTile(
                   leading: const Icon(Icons.loop_rounded),
                   title: Text(x.nome),
-                  subtitle: Text(descriviCircuito(x.esercizi)),
+                  subtitle: Text(descriviDaSolo(widget.state, x)),
                   trailing: IconButton(
                     tooltip: l10n.rimuovi,
                     icon: const Icon(Icons.delete_outline_rounded),

@@ -3,6 +3,7 @@
 muscoli spalle
 muscoli_secondari tricipiti
 durata 3.0
+gomiti_max 44
 tre_d si
 elastico 0.8
 morbido 0.06

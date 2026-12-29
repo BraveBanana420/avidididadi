@@ -1,0 +1,930 @@
+# angolo laterale esteso: ginocchio destro piegato, gamba sinistra tesa, un braccio a terra e l'altro sopra la testa
+muscoli quadricipiti
+muscoli_secondari obliqui adduttori glutei
+ginocchia_dx 1 0.2 0.05
+ginocchia_sx -0.2 0 1
+durata 7
+tre_d si
+elastico 0
+morbido 0.08
+camera_yaw 12
+camera_altezza 6
+camera_centro 0 0.93 0
+zoom 0.79
+assi_mondo 1
+piedi_dx 0.60 0.09 0
+piedi_yaw_dx 84
+piedi_sx -0.70 0.09 0
+piedi_yaw_sx 8
+palmo 0 0 1
+gomiti 0 -0.6 -0.6
+tempo 0.000
+bacino -0.0500 0.7676 0
+bacino_roll 0.00
+laterale 0.00
+bacino_pitch 2.00
+schiena 0
+testa 0
+testa_yaw 30.00
+mani_mondo_dx 0.6892 1.2153 0.0166
+mani_mondo_sx -0.7900 1.2443 0.0443
+dita_dx 0.9986 -0.0523 0.0000
+dita_sx -0.9988 0.0000 0.0499
+respiro 1.00
+tempo 0.100
+bacino -0.0486 0.7660 0
+bacino_roll -0.26
+laterale -0.19
+bacino_pitch 2.10
+schiena 0
+testa 0
+testa_yaw 29.60
+mani_mondo_dx 0.6935 1.2121 0.0176
+mani_mondo_sx -0.7860 1.2543 0.0452
+dita_dx 0.9986 -0.0525 0.0003
+dita_sx -0.9986 0.0185 0.0499
+respiro 0.99
+tempo 0.200
+bacino -0.0444 0.7613 0
+bacino_roll -1.01
+laterale -0.73
+bacino_pitch 2.39
+schiena 0
+testa 0
+testa_yaw 28.46
+mani_mondo_dx 0.7061 1.2014 0.0224
+mani_mondo_sx -0.7733 1.2829 0.0479
+dita_dx 0.9984 -0.0555 0.0049
+dita_sx -0.9962 0.0712 0.0499
+respiro 0.97
+tempo 0.300
+bacino -0.0378 0.7538 0
+bacino_roll -2.19
+laterale -1.58
+bacino_pitch 2.85
+schiena 0
+testa 0
+testa_yaw 26.66
+mani_mondo_dx 0.7266 1.1802 0.0356
+mani_mondo_sx -0.7499 1.3275 0.0521
+dita_dx 0.9975 -0.0667 0.0226
+dita_sx -0.9868 0.1540 0.0499
+respiro 0.94
+tempo 0.400
+bacino -0.0292 0.7437 0
+bacino_roll -3.74
+laterale -2.70
+bacino_pitch 3.46
+schiena 0
+testa 0
+testa_yaw 24.28
+mani_mondo_dx 0.7544 1.1449 0.0630
+mani_mondo_sx -0.7128 1.3850 0.0578
+dita_dx 0.9936 -0.0928 0.0636
+dita_sx -0.9639 0.2616 0.0499
+respiro 0.90
+tempo 0.500
+bacino -0.0188 0.7311 0
+bacino_roll -5.62
+laterale -4.06
+bacino_pitch 4.19
+schiena 0
+testa 0
+testa_yaw 21.41
+mani_mondo_dx 0.7876 1.0920 0.1095
+mani_mondo_sx -0.6587 1.4512 0.0648
+dita_dx 0.9811 -0.1384 0.1349
+dita_sx -0.9206 0.3872 0.0499
+respiro 0.84
+tempo 0.600
+bacino -0.0068 0.7162 0
+bacino_roll -7.78
+laterale -5.62
+bacino_pitch 5.02
+schiena 0
+testa 0
+testa_yaw 18.12
+mani_mondo_dx 0.8227 1.0198 0.1766
+mani_mondo_sx -0.5848 1.5209 0.0730
+dita_dx 0.9506 -0.2031 0.2348
+dita_sx -0.8512 0.5224 0.0499
+respiro 0.78
+tempo 0.700
+bacino 0.0064 0.6991 0
+bacino_roll -10.14
+laterale -7.33
+bacino_pitch 5.94
+schiena 0
+testa 0
+testa_yaw 14.50
+mani_mondo_dx 0.8540 0.9290 0.2603
+mani_mondo_sx -0.4896 1.5881 0.0821
+dita_dx 0.8948 -0.2797 0.3481
+dita_sx -0.7522 0.6570 0.0499
+respiro 0.72
+tempo 0.800
+bacino 0.0204 0.6801 0
+bacino_roll -12.67
+laterale -9.15
+bacino_pitch 6.93
+schiena 0
+testa 0
+testa_yaw 10.64
+mani_mondo_dx 0.8752 0.8238 0.3489
+mani_mondo_sx -0.3735 1.6464 0.0918
+dita_dx 0.8168 -0.3588 0.4517
+dita_sx -0.6232 0.7805 0.0499
+respiro 0.65
+tempo 0.900
+bacino 0.0351 0.6593 0
+bacino_roll -15.31
+laterale -11.06
+bacino_pitch 7.95
+schiena 0
+testa 0
+testa_yaw 6.61
+mani_mondo_dx 0.8813 0.7111 0.4241
+mani_mondo_sx -0.2389 1.6894 0.1019
+dita_dx 0.7298 -0.4349 0.5274
+dita_sx -0.4676 0.8826 0.0499
+respiro 0.57
+tempo 1.000
+bacino 0.0500 0.6370 0
+bacino_roll -18.00
+laterale -13.00
+bacino_pitch 9.00
+schiena 0
+testa 0
+testa_yaw 2.50
+mani_mondo_dx 0.8702 0.5999 0.4686
+mani_mondo_sx -0.0906 1.7123 0.1119
+dita_dx 0.6460 -0.5089 0.5689
+dita_sx -0.2920 0.9551 0.0499
+respiro 0.50
+tempo 1.100
+bacino 0.0650 0.6135 0
+bacino_roll -20.69
+laterale -14.94
+bacino_pitch 10.05
+schiena 0
+testa 0
+testa_yaw -1.61
+mani_mondo_dx 0.8445 0.4983 0.4748
+mani_mondo_sx 0.0653 1.7119 0.1216
+dita_dx 0.5700 -0.5832 0.5787
+dita_sx -0.1059 0.9931 0.0499
+respiro 0.43
+tempo 1.200
+bacino 0.0796 0.5891 0
+bacino_roll -23.33
+laterale -16.85
+bacino_pitch 11.07
+schiena 0
+testa 0
+testa_yaw -5.64
+mani_mondo_dx 0.8100 0.4116 0.4491
+mani_mondo_sx 0.2215 1.6878 0.1306
+dita_dx 0.5002 -0.6571 0.5639
+dita_sx 0.0802 0.9955 0.0499
+respiro 0.35
+tempo 1.300
+bacino 0.0937 0.5643 0
+bacino_roll -25.86
+laterale -18.67
+bacino_pitch 12.06
+schiena 0
+testa 0
+testa_yaw -9.50
+mani_mondo_dx 0.7738 0.3413 0.4077
+mani_mondo_sx 0.3708 1.6420 0.1386
+dita_dx 0.4341 -0.7248 0.5350
+dita_sx 0.2562 0.9653 0.0499
+respiro 0.28
+tempo 1.400
+bacino 0.1068 0.5396 0
+bacino_roll -28.22
+laterale -20.38
+bacino_pitch 12.98
+schiena 0
+testa 0
+testa_yaw -13.12
+mani_mondo_dx 0.7422 0.2858 0.3674
+mani_mondo_sx 0.5070 1.5791 0.1456
+dita_dx 0.3722 -0.7787 0.5051
+dita_sx 0.4136 0.9091 0.0499
+respiro 0.22
+tempo 1.500
+bacino 0.1188 0.5159 0
+bacino_roll -30.38
+laterale -21.94
+bacino_pitch 13.81
+schiena 0
+testa 0
+testa_yaw -16.41
+mani_mondo_dx 0.7191 0.2420 0.3388
+mani_mondo_sx 0.6254 1.5057 0.1513
+dita_dx 0.3185 -0.8138 0.4860
+dita_sx 0.5467 0.8358 0.0499
+respiro 0.16
+tempo 1.600
+bacino 0.1292 0.4939 0
+bacino_roll -32.26
+laterale -23.30
+bacino_pitch 14.54
+schiena 0
+testa 0
+testa_yaw -19.28
+mani_mondo_dx 0.7054 0.2074 0.3249
+mani_mondo_sx 0.7231 1.4293 0.1558
+dita_dx 0.2776 -0.8303 0.4833
+dita_sx 0.6528 0.7559 0.0499
+respiro 0.10
+tempo 1.700
+bacino 0.1379 0.4748 0
+bacino_roll -33.81
+laterale -24.42
+bacino_pitch 15.15
+schiena 0
+testa 0
+testa_yaw -21.66
+mani_mondo_dx 0.7000 0.1803 0.3231
+mani_mondo_sx 0.7990 1.3579 0.1592
+dita_dx 0.2509 -0.8321 0.4945
+dita_sx 0.7320 0.6795 0.0499
+respiro 0.06
+tempo 1.800
+bacino 0.1444 0.4596 0
+bacino_roll -34.99
+laterale -25.27
+bacino_pitch 15.61
+schiena 0
+testa 0
+testa_yaw -23.46
+mani_mondo_dx 0.7000 0.1605 0.3283
+mani_mondo_sx 0.8529 1.2991 0.1615
+dita_dx 0.2367 -0.8257 0.5121
+dita_sx 0.7861 0.6161 0.0499
+respiro 0.03
+tempo 1.900
+bacino 0.1486 0.4497 0
+bacino_roll -35.74
+laterale -25.81
+bacino_pitch 15.90
+schiena 0
+testa 0
+testa_yaw -24.60
+mani_mondo_dx 0.7001 0.1550 0.3301
+mani_mondo_sx 0.8855 1.2600 0.1629
+dita_dx 0.2308 -0.8177 0.5273
+dita_sx 0.8175 0.5737 0.0499
+respiro 0.01
+tempo 2.000
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 2.100
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 2.200
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 2.300
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 2.400
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 2.500
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 2.600
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 2.700
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 2.800
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 2.900
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 3.000
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 3.100
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 3.200
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 3.300
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 3.400
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 3.500
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 3.600
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 3.700
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 3.800
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 3.900
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 4.000
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 4.100
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 4.200
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 4.300
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 4.400
+bacino 0.1500 0.4461 0
+bacino_roll -36.00
+laterale -26.00
+bacino_pitch 16.00
+schiena 0
+testa 0
+testa_yaw -25.00
+mani_mondo_dx 0.7000 0.1550 0.3300
+mani_mondo_sx 0.8965 1.2459 0.1633
+dita_dx 0.2294 -0.8142 0.5333
+dita_sx 0.8280 0.5585 0.0499
+respiro 0.00
+tempo 4.500
+bacino 0.1486 0.4497 0
+bacino_roll -35.74
+laterale -25.81
+bacino_pitch 15.90
+schiena 0
+testa 0
+testa_yaw -24.60
+mani_mondo_dx 0.7001 0.1550 0.3301
+mani_mondo_sx 0.8855 1.2600 0.1629
+dita_dx 0.2308 -0.8177 0.5273
+dita_sx 0.8175 0.5737 0.0499
+respiro 0.01
+tempo 4.600
+bacino 0.1444 0.4596 0
+bacino_roll -34.99
+laterale -25.27
+bacino_pitch 15.61
+schiena 0
+testa 0
+testa_yaw -23.46
+mani_mondo_dx 0.7000 0.1605 0.3283
+mani_mondo_sx 0.8529 1.2991 0.1615
+dita_dx 0.2367 -0.8257 0.5121
+dita_sx 0.7861 0.6161 0.0499
+respiro 0.03
+tempo 4.700
+bacino 0.1378 0.4748 0
+bacino_roll -33.81
+laterale -24.42
+bacino_pitch 15.15
+schiena 0
+testa 0
+testa_yaw -21.66
+mani_mondo_dx 0.7000 0.1803 0.3231
+mani_mondo_sx 0.7990 1.3579 0.1592
+dita_dx 0.2509 -0.8321 0.4945
+dita_sx 0.7320 0.6795 0.0499
+respiro 0.06
+tempo 4.800
+bacino 0.1292 0.4939 0
+bacino_roll -32.26
+laterale -23.30
+bacino_pitch 14.54
+schiena 0
+testa 0
+testa_yaw -19.28
+mani_mondo_dx 0.7054 0.2074 0.3249
+mani_mondo_sx 0.7231 1.4293 0.1558
+dita_dx 0.2776 -0.8303 0.4833
+dita_sx 0.6528 0.7559 0.0499
+respiro 0.10
+tempo 4.900
+bacino 0.1187 0.5159 0
+bacino_roll -30.37
+laterale -21.94
+bacino_pitch 13.81
+schiena 0
+testa 0
+testa_yaw -16.41
+mani_mondo_dx 0.7191 0.2420 0.3388
+mani_mondo_sx 0.6254 1.5057 0.1513
+dita_dx 0.3185 -0.8138 0.4860
+dita_sx 0.5467 0.8358 0.0499
+respiro 0.16
+tempo 5.000
+bacino 0.1068 0.5396 0
+bacino_roll -28.22
+laterale -20.38
+bacino_pitch 12.98
+schiena 0
+testa 0
+testa_yaw -13.12
+mani_mondo_dx 0.7422 0.2858 0.3674
+mani_mondo_sx 0.5070 1.5791 0.1456
+dita_dx 0.3722 -0.7787 0.5051
+dita_sx 0.4136 0.9091 0.0499
+respiro 0.22
+tempo 5.100
+bacino 0.0936 0.5643 0
+bacino_roll -25.86
+laterale -18.67
+bacino_pitch 12.06
+schiena 0
+testa 0
+testa_yaw -9.50
+mani_mondo_dx 0.7738 0.3413 0.4077
+mani_mondo_sx 0.3708 1.6420 0.1386
+dita_dx 0.4341 -0.7248 0.5350
+dita_sx 0.2562 0.9653 0.0499
+respiro 0.28
+tempo 5.200
+bacino 0.0796 0.5891 0
+bacino_roll -23.33
+laterale -16.85
+bacino_pitch 11.07
+schiena 0
+testa 0
+testa_yaw -5.64
+mani_mondo_dx 0.8100 0.4116 0.4491
+mani_mondo_sx 0.2215 1.6878 0.1306
+dita_dx 0.5002 -0.6571 0.5639
+dita_sx 0.0802 0.9955 0.0499
+respiro 0.35
+tempo 5.300
+bacino 0.0649 0.6135 0
+bacino_roll -20.69
+laterale -14.94
+bacino_pitch 10.05
+schiena 0
+testa 0
+testa_yaw -1.61
+mani_mondo_dx 0.8445 0.4983 0.4748
+mani_mondo_sx 0.0653 1.7119 0.1216
+dita_dx 0.5700 -0.5832 0.5787
+dita_sx -0.1059 0.9931 0.0499
+respiro 0.43
+tempo 5.400
+bacino 0.0500 0.6370 0
+bacino_roll -18.00
+laterale -13.00
+bacino_pitch 9.00
+schiena 0
+testa 0
+testa_yaw 2.50
+mani_mondo_dx 0.8702 0.5999 0.4686
+mani_mondo_sx -0.0906 1.7123 0.1119
+dita_dx 0.6460 -0.5089 0.5689
+dita_sx -0.2920 0.9551 0.0499
+respiro 0.50
+tempo 5.500
+bacino 0.0350 0.6593 0
+bacino_roll -15.31
+laterale -11.06
+bacino_pitch 7.95
+schiena 0
+testa 0
+testa_yaw 6.61
+mani_mondo_dx 0.8813 0.7111 0.4241
+mani_mondo_sx -0.2389 1.6894 0.1019
+dita_dx 0.7298 -0.4349 0.5274
+dita_sx -0.4676 0.8826 0.0499
+respiro 0.57
+tempo 5.600
+bacino 0.0204 0.6801 0
+bacino_roll -12.67
+laterale -9.15
+bacino_pitch 6.93
+schiena 0
+testa 0
+testa_yaw 10.64
+mani_mondo_dx 0.8752 0.8238 0.3489
+mani_mondo_sx -0.3735 1.6464 0.0918
+dita_dx 0.8168 -0.3588 0.4517
+dita_sx -0.6232 0.7805 0.0499
+respiro 0.65
+tempo 5.700
+bacino 0.0063 0.6991 0
+bacino_roll -10.14
+laterale -7.33
+bacino_pitch 5.94
+schiena 0
+testa 0
+testa_yaw 14.50
+mani_mondo_dx 0.8540 0.9290 0.2603
+mani_mondo_sx -0.4896 1.5881 0.0821
+dita_dx 0.8948 -0.2797 0.3481
+dita_sx -0.7522 0.6570 0.0499
+respiro 0.72
+tempo 5.800
+bacino -0.0068 0.7162 0
+bacino_roll -7.78
+laterale -5.62
+bacino_pitch 5.02
+schiena 0
+testa 0
+testa_yaw 18.12
+mani_mondo_dx 0.8227 1.0198 0.1766
+mani_mondo_sx -0.5848 1.5209 0.0730
+dita_dx 0.9506 -0.2031 0.2348
+dita_sx -0.8512 0.5224 0.0499
+respiro 0.78
+tempo 5.900
+bacino -0.0188 0.7311 0
+bacino_roll -5.62
+laterale -4.06
+bacino_pitch 4.19
+schiena 0
+testa 0
+testa_yaw 21.41
+mani_mondo_dx 0.7876 1.0920 0.1095
+mani_mondo_sx -0.6587 1.4512 0.0648
+dita_dx 0.9811 -0.1384 0.1349
+dita_sx -0.9206 0.3872 0.0499
+respiro 0.84
+tempo 6.000
+bacino -0.0292 0.7437 0
+bacino_roll -3.74
+laterale -2.70
+bacino_pitch 3.46
+schiena 0
+testa 0
+testa_yaw 24.28
+mani_mondo_dx 0.7544 1.1449 0.0630
+mani_mondo_sx -0.7128 1.3850 0.0578
+dita_dx 0.9936 -0.0928 0.0636
+dita_sx -0.9639 0.2616 0.0499
+respiro 0.90
+tempo 6.100
+bacino -0.0379 0.7538 0
+bacino_roll -2.19
+laterale -1.58
+bacino_pitch 2.85
+schiena 0
+testa 0
+testa_yaw 26.66
+mani_mondo_dx 0.7266 1.1802 0.0356
+mani_mondo_sx -0.7499 1.3275 0.0521
+dita_dx 0.9975 -0.0667 0.0226
+dita_sx -0.9868 0.1540 0.0499
+respiro 0.94
+tempo 6.200
+bacino -0.0444 0.7613 0
+bacino_roll -1.01
+laterale -0.73
+bacino_pitch 2.39
+schiena 0
+testa 0
+testa_yaw 28.46
+mani_mondo_dx 0.7061 1.2014 0.0224
+mani_mondo_sx -0.7733 1.2829 0.0479
+dita_dx 0.9984 -0.0555 0.0049
+dita_sx -0.9962 0.0712 0.0499
+respiro 0.97
+tempo 6.300
+bacino -0.0486 0.7660 0
+bacino_roll -0.26
+laterale -0.19
+bacino_pitch 2.10
+schiena 0
+testa 0
+testa_yaw 29.60
+mani_mondo_dx 0.6935 1.2121 0.0176
+mani_mondo_sx -0.7860 1.2543 0.0452
+dita_dx 0.9986 -0.0525 0.0003
+dita_sx -0.9986 0.0185 0.0499
+respiro 0.99
+tempo 6.400
+bacino -0.0500 0.7676 0
+bacino_roll 0.00
+laterale 0.00
+bacino_pitch 2.00
+schiena 0
+testa 0
+testa_yaw 30.00
+mani_mondo_dx 0.6892 1.2153 0.0166
+mani_mondo_sx -0.7900 1.2443 0.0443
+dita_dx 0.9986 -0.0523 0.0000
+dita_sx -0.9988 0.0000 0.0499
+respiro 1.00
+tempo 6.500
+bacino -0.0500 0.7676 0
+bacino_roll 0.00
+laterale 0.00
+bacino_pitch 2.00
+schiena 0
+testa 0
+testa_yaw 30.00
+mani_mondo_dx 0.6892 1.2153 0.0166
+mani_mondo_sx -0.7900 1.2443 0.0443
+dita_dx 0.9986 -0.0523 0.0000
+dita_sx -0.9988 0.0000 0.0499
+respiro 1.00
+tempo 6.600
+bacino -0.0500 0.7676 0
+bacino_roll 0.00
+laterale 0.00
+bacino_pitch 2.00
+schiena 0
+testa 0
+testa_yaw 30.00
+mani_mondo_dx 0.6892 1.2153 0.0166
+mani_mondo_sx -0.7900 1.2443 0.0443
+dita_dx 0.9986 -0.0523 0.0000
+dita_sx -0.9988 0.0000 0.0499
+respiro 1.00
+tempo 6.700
+bacino -0.0500 0.7676 0
+bacino_roll 0.00
+laterale 0.00
+bacino_pitch 2.00
+schiena 0
+testa 0
+testa_yaw 30.00
+mani_mondo_dx 0.6892 1.2153 0.0166
+mani_mondo_sx -0.7900 1.2443 0.0443
+dita_dx 0.9986 -0.0523 0.0000
+dita_sx -0.9988 0.0000 0.0499
+respiro 1.00
+tempo 6.800
+bacino -0.0500 0.7676 0
+bacino_roll 0.00
+laterale 0.00
+bacino_pitch 2.00
+schiena 0
+testa 0
+testa_yaw 30.00
+mani_mondo_dx 0.6892 1.2153 0.0166
+mani_mondo_sx -0.7900 1.2443 0.0443
+dita_dx 0.9986 -0.0523 0.0000
+dita_sx -0.9988 0.0000 0.0499
+respiro 1.00
+tempo 6.900
+bacino -0.0500 0.7676 0
+bacino_roll 0.00
+laterale 0.00
+bacino_pitch 2.00
+schiena 0
+testa 0
+testa_yaw 30.00
+mani_mondo_dx 0.6892 1.2153 0.0166
+mani_mondo_sx -0.7900 1.2443 0.0443
+dita_dx 0.9986 -0.0523 0.0000
+dita_sx -0.9988 0.0000 0.0499
+respiro 1.00

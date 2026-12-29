@@ -2,6 +2,8 @@ import 'dart:convert';
 import 'dart:io';
 
 import 'package:allenamenti_app/animazioni_esercizi.dart';
+import 'package:allenamenti_app/catalogo_nuovo.dart';
+import 'package:crypto/crypto.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -39,66 +41,76 @@ void main() {
     );
   });
 
-  test('le animazioni del kit hanno video e dati 3D, uguali al kit', () {
-    final pubspec = File('pubspec.yaml').readAsStringSync();
+  test('nell\'app ci sono solo le immagini ferme e la pagina 3D', () {
     const kit = 'strumenti/avatar/';
-    void uguale(String asset, String originale) {
-      expect(
-        File(asset).readAsBytesSync(),
-        File('$kit$originale').readAsBytesSync(),
-        reason: asset,
-      );
-      // Senza la cartella in pubspec il file non entra nell'APK.
-      expect(
-        pubspec,
-        contains('- ${asset.substring(0, asset.lastIndexOf('/') + 1)}\n'),
-      );
+    final attesi = {
+      '${cartellaAvatar}3d/avatar3d.html': '3d/avatar3d.html',
+      '${cartellaAvatar}3d/avatar3d.js': '3d/avatar3d.js',
+      for (final a in avatarEsercizi.values) a.fermo: 'video/${a.chiave}.webp',
+    };
+    // Un video rimasto qui peserebbe nell'APK di tutti.
+    final presenti = Directory(cartellaAvatar)
+        .listSync(recursive: true)
+        .whereType<File>()
+        .map((f) => f.path.replaceAll('\\', '/'))
+        .toSet();
+    expect(presenti, attesi.keys.toSet());
+    for (final MapEntry(:key, :value) in attesi.entries) {
+      final dati = File(key).readAsBytesSync();
+      expect(dati, File('$kit$value').readAsBytesSync(), reason: key);
+      // Il primo fotogramma è fermo, non una WebP animata.
+      if (key.endsWith('.webp')) {
+        expect(latin1.decode(dati), isNot(contains('ANIM')), reason: key);
+      }
     }
+    final pubspec = File('pubspec.yaml').readAsStringSync();
+    expect(pubspec, contains('- $cartellaAvatar\n'));
+    expect(pubspec, contains('- ${cartellaAvatar}3d/\n'));
+    expect(
+      animazioniEsercizi.keys.toSet().intersection(avatarEsercizi.keys.toSet()),
+      isEmpty,
+    );
+  });
 
-    uguale('${cartellaAvatar}3d/avatar3d.html', '3d/avatar3d.html');
-    uguale('${cartellaAvatar}3d/avatar3d.js', '3d/avatar3d.js');
-    for (final MapEntry(:key, value: a) in avatarEsercizi.entries) {
-      expect(animazioniEsercizi.keys, isNot(contains(key)));
-      uguale(a.video, 'video/${a.nome}_${a.stile}.mp4');
-      uguale(a.fermo, 'video/${a.nome}_${a.stile}.webp');
-      uguale(a.dati, '3d/dati/${a.nome}.js');
-      uguale(a.pelle, a.pelle.replaceFirst(cartellaAvatar, ''));
+  test('ogni animazione ha il suo pacchetto, uguale ai file del kit', () {
+    const kit = 'strumenti/avatar';
+    expect(pacchettiAnimazioni.keys.toSet(), {
+      for (final a in avatarEsercizi.values) a.chiave,
+    });
+    for (final a in avatarEsercizi.values) {
+      final parti = [
+        for (final f in [
+          'video/${a.chiave}.mp4',
+          '3d/dati/${a.nome}.js',
+          '3d/pelle/${a.pelle}.js',
+        ])
+          File('$kit/$f').readAsBytesSync(),
+      ];
+      final riga = '[${parti.map((p) => p.length).join(', ')}]\n';
+      final impronta = sha256.convert([
+        ...ascii.encode(riga),
+        for (final p in parti) ...p,
+      ]);
+      // Se fallisce: python3 tool/pacchetti_animazioni.py
+      expect(
+        pacchettiAnimazioni[a.chiave]!.$1,
+        impronta.toString(),
+        reason: a.chiave,
+      );
     }
   });
 
   test('i video sono H.264, partono subito e non pesano troppo', () {
-    final attesi = <String>{};
     for (final a in avatarEsercizi.values) {
-      attesi.addAll([a.video, a.fermo]);
-      final dati = File(a.video).readAsBytesSync();
+      final dati = File('strumenti/avatar/video/${a.chiave}.mp4')
+          .readAsBytesSync();
       final testo = latin1.decode(dati);
-      expect(testo.substring(4, 8), 'ftyp', reason: a.video);
-      expect(testo, contains('avc1'), reason: a.video);
+      expect(testo.substring(4, 8), 'ftyp', reason: a.chiave);
+      expect(testo, contains('avc1'), reason: a.chiave);
       // L'indice prima delle immagini: il video parte senza leggerlo tutto.
       expect(testo.indexOf('moov'), lessThan(testo.indexOf('mdat')));
-      expect(dati.length, lessThan(1024 * 1024), reason: a.video);
-      // Il primo fotogramma è fermo, non una WebP animata.
-      final fermo = latin1.decode(File(a.fermo).readAsBytesSync());
-      expect(fermo, isNot(contains('ANIM')), reason: a.fermo);
+      expect(dati.length, lessThan(1024 * 1024), reason: a.chiave);
     }
-    // Un file rimasto da prima peserebbe nell'APK senza servire a niente.
-    final presenti = Directory(cartellaAvatar)
-        .listSync()
-        .whereType<File>()
-        .map((f) => f.path.replaceAll('\\', '/'))
-        .toSet();
-    expect(presenti, attesi);
-  });
-
-  test('si girano in 3D tutti gli esercizi, senza file rimasti da prima', () {
-    Set<String> file(String cartella) =>
-        Directory('${cartellaAvatar}3d/$cartella')
-            .listSync()
-            .map((f) => f.path.replaceAll('\\', '/'))
-            .toSet();
-    final tutti = avatarEsercizi.values;
-    expect(file('dati'), {for (final a in tutti) a.dati});
-    expect(file('pelle'), {for (final a in tutti) a.pelle});
   });
 
   test('i muscoli colorati sono quelli della scheda', () {

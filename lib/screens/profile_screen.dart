@@ -1,5 +1,6 @@
 import '../aggiornamento.dart';
 import 'aggiornamento_dialog.dart';
+import 'animazioni_dialog.dart';
 
 import 'package:flutter/material.dart';
 import 'package:image_picker/image_picker.dart';
@@ -448,6 +449,14 @@ class ProfileScreen extends StatelessWidget {
                       l10n.orologioAppBackupDei,
                       DatiCollegamentiScreen(state: state),
                       chiave: chiaveTour(context, ChiaviTour.collegamenti),
+                    ),
+                    RigaPulse(
+                      segno: const IconaQuadrata(
+                        Icons.download_for_offline_rounded,
+                      ),
+                      titolo: l10n.animazioniEserciziTitolo,
+                      sottotitolo: l10n.animazioniEserciziSotto,
+                      onTap: () => mostraAnimazioni(context),
                     ),
                     // Tocco sulla riga: cerca subito; interruttore: controllo
                     // all'apertura acceso o spento.

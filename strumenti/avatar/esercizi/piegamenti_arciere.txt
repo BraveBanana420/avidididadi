@@ -1,0 +1,105 @@
+# piegamenti dell'arciere: il peso va su un braccio che si piega, l'altro resta teso; poi si cambia lato
+muscoli petto
+muscoli_secondari spalle tricipiti
+durata 6
+tre_d si
+vivo 0.4
+camera_yaw 34
+camera_altezza 14
+camera_centro 0 0.36 -0.42
+zoom 1.25
+gomiti 0.5 0.5 -1
+mani_mondo 0.45 0.023 0.0
+palmo 0 -1 0
+ginocchia 0 -1 0.1
+elastico 0.4
+tempo 0.00
+bacino 0.000 0.39 -0.425
+bacino_yaw 0.00
+bacino_pitch 75
+schiena 1
+testa -27
+piedi 0.15 0.19 -1.242
+piedi_pitch 72
+respiro 0.2
+tempo 0.80
+bacino 0.065 0.325 -0.412
+bacino_yaw 5.53
+bacino_pitch 79
+schiena 0
+testa -32
+piedi 0.15 0.193 -1.242
+piedi_pitch 76
+respiro 0.8
+tempo 1.50
+bacino 0.130 0.235 -0.405
+bacino_yaw 11.05
+bacino_pitch 86
+schiena -2
+testa -34
+piedi 0.15 0.195 -1.242
+piedi_pitch 80
+respiro 1
+tempo 1.65
+bacino 0.130 0.234 -0.405
+bacino_yaw 11.05
+bacino_pitch 86
+schiena -2
+testa -34
+piedi 0.15 0.195 -1.242
+piedi_pitch 80
+respiro 1
+tempo 2.30
+bacino 0.068 0.32 -0.412
+bacino_yaw 5.78
+bacino_pitch 79
+schiena -1
+testa -30
+piedi 0.15 0.193 -1.242
+piedi_pitch 76
+respiro 0.4
+tempo 3.00
+bacino 0.000 0.39 -0.425
+bacino_yaw 0.00
+bacino_pitch 75
+schiena 1
+testa -27
+piedi 0.15 0.19 -1.242
+piedi_pitch 72
+respiro 0.2
+tempo 3.80
+bacino -0.065 0.325 -0.412
+bacino_yaw -5.53
+bacino_pitch 79
+schiena 0
+testa -32
+piedi 0.15 0.193 -1.242
+piedi_pitch 76
+respiro 0.8
+tempo 4.50
+bacino -0.130 0.235 -0.405
+bacino_yaw -11.05
+bacino_pitch 86
+schiena -2
+testa -34
+piedi 0.15 0.195 -1.242
+piedi_pitch 80
+respiro 1
+tempo 4.65
+bacino -0.130 0.234 -0.405
+bacino_yaw -11.05
+bacino_pitch 86
+schiena -2
+testa -34
+piedi 0.15 0.195 -1.242
+piedi_pitch 80
+respiro 1
+tempo 5.30
+bacino -0.068 0.32 -0.412
+bacino_yaw -5.78
+bacino_pitch 79
+schiena -1
+testa -30
+piedi 0.15 0.193 -1.242
+piedi_pitch 76
+respiro 0.4

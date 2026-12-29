@@ -768,6 +768,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get pesoPalla => 'Το βάρος της μπάλας.';
 
   @override
+  String get miniBand => 'Mini band (λάστιχο-θηλιά)';
+
+  @override
   String get elastici => 'Λάστιχα αντίστασης';
 
   @override
@@ -5062,7 +5065,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get fotoDegliEserciziVengono =>
-      'Οι φωτογραφίες των ασκήσεων κατεβαίνουν, όταν χρειάζονται, από τη δημόσια συλλογή free-exercise-db στο GitHub. Το GitHub λαμβάνει τη διεύθυνση IP του κινητού και ποια εικόνα ζητείται, τίποτα άλλο.';
+      'Οι φωτογραφίες των ασκήσεων κατεβαίνουν, όταν χρειάζονται, από τη δημόσια συλλογή free-exercise-db στο GitHub. Το GitHub λαμβάνει τη διεύθυνση IP του κινητού και ποια εικόνα ζητείται, τίποτα άλλο. Και οι κινήσεις των ασκήσεων κατεβαίνουν από το GitHub, την πρώτη φορά που χρειάζονται, εκ των προτέρων για τις επόμενες προπονήσεις ή όλες μαζί αν το ζητήσεις από το Προφίλ, και μένουν στο κινητό: το GitHub λαμβάνει τη διεύθυνση IP και ποια κίνηση ζητείται. Μία φορά τη μέρα η εφαρμογή ρωτά το GitHub και αν υπάρχουν νέες ασκήσεις και, αν υπάρχουν, κατεβάζει την ενημερωμένη λίστα. Αν απενεργοποιήσεις τις ενημερώσεις εφαρμογής από το Προφίλ, δεν ρωτά πια.';
 
   @override
   String get assistenteFacoltativo2 => 'Βοηθός (προαιρετικό)';
@@ -5101,7 +5104,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get healthConnectLetturaDei =>
-      'Health Connect (ανάγνωση των δεδομένων που αναφέρονται παραπάνω), ακριβής τοποθεσία (μόνο κατά το τρέξιμο, το περπάτημα και το ποδήλατο), συσκευές κοντά (μόνο για τον αισθητήρα παλμών), σωματική δραστηριότητα (μόνο για τα βήματα σε τρέξιμο και περπάτημα), internet (χάρτες, εικόνες, βοηθός, ενημερώσεις), εγκατάσταση εφαρμογών (μόνο για τις ενημερώσεις της εφαρμογής, που επιβεβαιώνεις κάθε φορά), ειδοποιήσεις (μόνο αυτή της τρέχουσας προπόνησης, με χρόνο και δεδομένα, ορατή και στην οθόνη κλειδώματος). Μπορείς να αρνηθείς καθεμία από αυτές τις άδειες: η εφαρμογή συνεχίζει να λειτουργεί χωρίς το μέρος που τη χρειάζεται.';
+      'Health Connect (ανάγνωση των δεδομένων που αναφέρονται παραπάνω), ακριβής τοποθεσία (μόνο κατά το τρέξιμο, το περπάτημα και το ποδήλατο), συσκευές κοντά (μόνο για τον αισθητήρα παλμών), σωματική δραστηριότητα (μόνο για τα βήματα σε τρέξιμο και περπάτημα), internet και κατάσταση δικτύου (χάρτες, εικόνες, κινήσεις, βοηθός, ενημερώσεις), εγκατάσταση εφαρμογών (μόνο για τις ενημερώσεις της εφαρμογής, που επιβεβαιώνεις κάθε φορά), ειδοποιήσεις (μόνο αυτή της τρέχουσας προπόνησης, με χρόνο και δεδομένα, ορατή και στην οθόνη κλειδώματος). Μπορείς να αρνηθείς καθεμία από αυτές τις άδειες: η εφαρμογή συνεχίζει να λειτουργεί χωρίς το μέρος που τη χρειάζεται.';
 
   @override
   String get comeRevocareOCancellare => 'Πώς να ανακαλέσεις ή να διαγράψεις';
@@ -5147,7 +5150,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get alcuneFunzioniUsanoServizi =>
-      'Κάποιες λειτουργίες χρησιμοποιούν υπηρεσίες άλλων: το Health Connect και τις εφαρμογές που γράφουν σε αυτό (π.χ. Garmin Connect), το OpenFreeMap και το OpenStreetMap για τους χάρτες, το GitHub για τις εικόνες των ασκήσεων και τις ενημερώσεις της εφαρμογής και, αν το ενεργοποιήσεις, την υπηρεσία τεχνητής νοημοσύνης που διαλέγεις. Αυτές οι υπηρεσίες έχουν τους δικούς τους όρους και μπορεί να αλλάξουν ή να μην είναι διαθέσιμες. Το κλειδί API και τα κόστη της υπηρεσίας τεχνητής νοημοσύνης είναι δική σου ευθύνη.';
+      'Κάποιες λειτουργίες χρησιμοποιούν υπηρεσίες άλλων: το Health Connect και τις εφαρμογές που γράφουν σε αυτό (π.χ. Garmin Connect), το OpenFreeMap και το OpenStreetMap για τους χάρτες, το GitHub για τις εικόνες και τις κινήσεις των ασκήσεων και τις ενημερώσεις της εφαρμογής και, αν το ενεργοποιήσεις, την υπηρεσία τεχνητής νοημοσύνης που διαλέγεις. Αυτές οι υπηρεσίες έχουν τους δικούς τους όρους και μπορεί να αλλάξουν ή να μην είναι διαθέσιμες. Το κλειδί API και τα κόστη της υπηρεσίας τεχνητής νοημοσύνης είναι δική σου ευθύνη.';
 
   @override
   String get tuoiDati => 'Τα δεδομένα σου';
@@ -8373,20 +8376,13 @@ class AppLocalizationsEl extends AppLocalizations {
   String get crcGiri => 'Γύροι';
 
   @override
-  String get crcTraEsercizi => 'Διάλειμμα μεταξύ ασκήσεων';
+  String get crcTraEsercizi => 'Ξεκούραση ανάμεσα στις ασκήσεις';
 
   @override
-  String get crcTraGiri => 'Διάλειμμα μεταξύ γύρων';
+  String get crcTraGiri => 'Ξεκούραση ανάμεσα στους γύρους';
 
   @override
   String get crcVuoto => 'Πρόσθεσε τις ασκήσεις κάθε γύρου.';
-
-  @override
-  String get crcTempiPronti => 'Ίδιος χρόνος για όλες';
-
-  @override
-  String get crcTempiProntiSpiega =>
-      'Δευτερόλεπτα άσκησης και διαλείμματος. Για επαναλήψεις πάτησε μια άσκηση.';
 
   @override
   String get crcFine => 'Μετά το κύκλωμα';
@@ -8444,10 +8440,11 @@ class AppLocalizationsEl extends AppLocalizations {
   String get crcTogliGiro => 'Αφαίρεση ενός γύρου';
 
   @override
-  String get crcAGiri => 'Με γύρους';
+  String get crcAGiri => 'Σταθεροί γύροι';
 
   @override
-  String get crcAGiriSpiega => 'Σταθερός αριθμός γύρων, με διαλείμματα.';
+  String get crcAGiriSpiega =>
+      'Σταθερός αριθμός γύρων, με διαλείμματα. Ο πιο απλός τρόπος για να ξεκινήσεις.';
 
   @override
   String get crcAmrapSpiega =>
@@ -8461,7 +8458,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get crcMinuti => 'Λεπτά';
 
   @override
-  String get crcAllaFine => 'Διάλειμμα στο τέλος';
+  String get crcAllaFine => 'Ξεκούραση στο τέλος';
 
   @override
   String crcAgNonValido(Object p0) {
@@ -8498,4 +8495,110 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get sostituireSalvatiTesto =>
       'Η αποθηκευμένη έκδοση αντικαθίσταται από αυτή του βοηθού, και στις ημέρες που είναι ήδη στο ημερολόγιο.';
+
+  @override
+  String crcInTutto(Object p0) {
+    return 'περίπου $p0 λεπτά συνολικά';
+  }
+
+  @override
+  String get crcRiscaldamento => 'Ζέσταμα';
+
+  @override
+  String get crcOgniGiro => 'Πόσο θα κάνεις σε κάθε γύρο.';
+
+  @override
+  String get crcPerLato => 'Ανά πλευρά';
+
+  @override
+  String get crcPerLatoSpiega =>
+      'Ο αριθμός ισχύει για κάθε πλευρά: 12 σημαίνει 12 δεξιά και 12 αριστερά.';
+
+  @override
+  String get crcGlossarioCircuito =>
+      'Πολλές ασκήσεις η μία μετά την άλλη: όταν τις τελειώσεις όλες, έκανες έναν γύρο. Μετά ξεκουράζεσαι και ξαναρχίζεις. «Σταθεροί γύροι» σημαίνει ότι αποφασίζεις από πριν πόσους γύρους θα κάνεις: είναι ο πιο απλός τρόπος για να ξεκινήσεις.';
+
+  @override
+  String get crcGlossarioAmrap =>
+      'Σημαίνει «όσους περισσότερους γύρους μπορείς». Διαλέγεις πόσα λεπτά και επαναλαμβάνεις τις ασκήσεις στη σειρά, στον ρυθμό σου, μέχρι να τελειώσει ο χρόνος. Για παράδειγμα: σε 12 λεπτά, 10 squat και 10 push-up όσες φορές μπορείς. Την επόμενη φορά δοκιμάζεις έναν γύρο παραπάνω.';
+
+  @override
+  String get crcGlossarioEmom =>
+      'Σημαίνει «κάθε λεπτό, στην αρχή του λεπτού». Κάθε λεπτό ξεκινά μία άσκηση: την κάνεις και ξεκουράζεσαι στα δευτερόλεπτα που μένουν. Για παράδειγμα: 10 squat σε 25 δευτερόλεπτα και μετά 35 δευτερόλεπτα ξεκούραση. Αν δεν μένει χρόνος για ξεκούραση, κάνε λιγότερες επαναλήψεις.';
+
+  @override
+  String get crcGlossarioRecuperoTitolo =>
+      'Διάλειμμα ανάμεσα σε ασκήσεις και γύρους';
+
+  @override
+  String get crcGlossarioRecupero =>
+      'Η παύση για να πάρεις ανάσα πριν συνεχίσεις. Ανάμεσα στις ασκήσεις είναι σύντομη, ανάμεσα στους γύρους μεγαλύτερη. Αν φτάνεις στην επόμενη άσκηση ακόμα λαχανιασμένος, μεγάλωσέ την.';
+
+  @override
+  String crcAgLoMetteApp(Object p0) {
+    return '$p0: από την εφαρμογή.';
+  }
+
+  @override
+  String crcAgContornoNonValido(Object p0) {
+    return '«$p0»: μη έγκυρο ζέσταμα ή αποθεραπεία.';
+  }
+
+  @override
+  String get animazioneScarico => 'Λήψη της κίνησης';
+
+  @override
+  String get animazioneScarica => 'Κατέβασε την κίνηση';
+
+  @override
+  String get animazioniEserciziTitolo => 'Κινήσεις των ασκήσεων';
+
+  @override
+  String get animazioniEserciziSotto =>
+      'Κατέβασέ τες όλες για χρήση χωρίς δίκτυο';
+
+  @override
+  String get animazioniSpiegazione =>
+      'Κάθε κίνηση κατεβαίνει την πρώτη φορά που χρειάζεται και μετά μένει στο κινητό, ακόμα και όταν ενημερώνεις την εφαρμογή. Αν τις κατεβάσεις όλες τώρα, τις έχεις και όπου δεν υπάρχει δίκτυο.';
+
+  @override
+  String animazioniSulTelefono(Object p0, Object p1) {
+    return 'Στο κινητό: $p0 ($p1 MB)';
+  }
+
+  @override
+  String animazioniAvanzamento(Object p0, Object p1) {
+    return '$p0 από $p1';
+  }
+
+  @override
+  String get animazioniSoloWifi => 'Εκ των προτέρων μόνο με Wi-Fi';
+
+  @override
+  String animazioniScaricaTutte(Object p0) {
+    return 'Κατέβασέ τες όλες ($p0 MB)';
+  }
+
+  @override
+  String get animazioniCancella => 'Αφαίρεση από το κινητό';
+
+  @override
+  String get animazioniTutteScaricate =>
+      'Οι κινήσεις κατέβηκαν: τώρα λειτουργούν και χωρίς δίκτυο.';
+
+  @override
+  String get animazioniServeWifi =>
+      'Χρειάζεται Wi-Fi, ή απενεργοποίησε το «Εκ των προτέρων μόνο με Wi-Fi».';
+
+  @override
+  String get animazioniErrore =>
+      'Η λήψη διακόπηκε: έλεγξε τη σύνδεση και δοκίμασε ξανά. Όσες κατέβηκαν ήδη παραμένουν.';
+
+  @override
+  String get crcGlossarioHiit =>
+      'Σημαίνει «διαλειμματική προπόνηση υψηλής έντασης»: δυνατές προσπάθειες που εναλλάσσονται με σύντομα διαλείμματα. Είναι στιλ, όχι συγκεκριμένος τρόπος: γίνεται με σταθερούς γύρους, AMRAP ή EMOM. Για παράδειγμα: 30 δευτερόλεπτα δυνατά, 30 ξεκούραση, 10 φορές. Αρκούν λίγες φορές την εβδομάδα, γιατί κουράζει πολύ.';
+
+  @override
+  String get crcGlossarioTabata =>
+      'Ένα πολύ σύντομο HIIT: 20 δευτερόλεπτα στο μέγιστο και 10 ξεκούραση, 8 φορές. Διαρκεί 4 λεπτά. Στην εφαρμογή γίνεται με «Σταθεροί γύροι»: ασκήσεις των 20 δευτερολέπτων και διαλείμματα των 10· με μία άσκηση οι γύροι είναι 8, με τέσσερις αρκούν 2. Είναι πολύ έντονο: αν ξεκινάς τώρα, κάνε λιγότερους γύρους ή ξεκουράσου περισσότερο.';
 }

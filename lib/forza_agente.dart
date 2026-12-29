@@ -158,6 +158,59 @@ List<EsercizioScheda> circuitoForzaDa(
   );
 }
 
+/// Riscaldamento o defaticamento scritti dall'assistente nella chiave [fase]:
+/// una volta sola e senza recupero, se non dice altro. Vuoto se manca. Lancia
+/// [FormatException].
+List<EsercizioScheda> contornoForzaDa(
+  Map<dynamic, dynamic> m,
+  String fase,
+  String dove,
+  List<Esercizio> catalogo,
+) {
+  final lista = m[fase];
+  if (lista == null) return const [];
+  if (lista is! List ||
+      lista.length > 12 ||
+      lista.any((e) => e is! Map || e['circuito'] != null)) {
+    throw FormatException(l10n.crcAgContornoNonValido(dove));
+  }
+  return [
+    for (final e in lista.cast<Map<dynamic, dynamic>>())
+      esercizioForzaDa(
+        {'serie': 1, 'recupero_s': 0, ...e},
+        '$dove, $fase',
+        catalogo,
+      ).copyWith(fase: fase),
+  ];
+}
+
+/// Gli esercizi [centro] con attorno il riscaldamento e il defaticamento di
+/// [m], se ci sono.
+List<EsercizioScheda> _conContorno(
+  Map<dynamic, dynamic> m,
+  String dove,
+  List<Esercizio> catalogo,
+  List<EsercizioScheda> centro,
+) => [
+  ...contornoForzaDa(m, 'riscaldamento', dove, catalogo),
+  ...centro,
+  ...contornoForzaDa(m, 'defaticamento', dove, catalogo),
+];
+
+/// Gli esercizi di un giorno di scheda o di una parte di brick, con il loro
+/// riscaldamento e defaticamento. Lancia [FormatException].
+List<EsercizioScheda> sedutaForzaDa(
+  Map<dynamic, dynamic> m,
+  String dove,
+  String prefisso,
+  List<Esercizio> catalogo,
+) => _conContorno(
+  m,
+  dove,
+  catalogo,
+  eserciziForzaDa(m['esercizi'] as List, prefisso, catalogo),
+);
+
 /// Un elenco di esercizi dell'assistente, in cui una voce {"circuito": {…}}
 /// è un circuito intero.
 List<EsercizioScheda> eserciziForzaDa(
@@ -171,11 +224,17 @@ List<EsercizioScheda> eserciziForzaDa(
     final qui = '$dove${i + 1}';
     out.addAll(
       e['circuito'] is Map
-          ? circuitoForzaDa(
+          // Se il riscaldamento l'ha scritto dentro il circuito, va attorno.
+          ? _conContorno(
               e['circuito'] as Map,
               qui,
               catalogo,
-              numero: circuitoNuovo(out),
+              circuitoForzaDa(
+                e['circuito'] as Map,
+                qui,
+                catalogo,
+                numero: circuitoNuovo(out),
+              ),
             )
           : [esercizioForzaDa(e, qui, catalogo)],
     );
@@ -205,7 +264,7 @@ GiornoScheda _giorno(
   return GiornoScheda(
     nome: nome,
     giorni: giorni,
-    esercizi: eserciziForzaDa(lista, '$dove, ', catalogo),
+    esercizi: sedutaForzaDa(m, dove, '$dove, ', catalogo),
   );
 }
 
@@ -411,14 +470,20 @@ List<String> righeForzaAssistente({
 
   final fattibili = [
     for (final e in catalogo)
-      if (e.tipo == 'forza' && e.fattibile(attrezzatura)) e,
+      if (e.fattibile(attrezzatura)) e,
   ];
   righe.add(
     '\nEsercizi di forza dell\'app fattibili con l\'attrezzatura '
-    '(id: nome, schema, livello):',
+    '(id: nome, schema, livello; "per lato" se si fa un lato alla volta):',
   );
-  for (final e in fattibili) {
-    righe.add('- ${e.id}: ${e.nome}, ${e.schema}, ${e.livello}');
+  String lato(Esercizio e) => e.lati ? ', per lato' : '';
+  for (final e in fattibili.where((e) => e.tipo == 'forza')) {
+    righe.add('- ${e.id}: ${e.nome}, ${e.schema}, ${e.livello}${lato(e)}');
+  }
+  // Servono per aprire e chiudere schede e brick.
+  righe.add('\nPer riscaldamento e allungamenti finali (id: nome):');
+  for (final e in fattibili.where((e) => e.tipo == 'mobilita')) {
+    righe.add('- ${e.id}: ${e.nome}${lato(e)}');
   }
   return righe;
 }
@@ -434,13 +499,17 @@ String formatoForza(String apri, String chiudi) =>
 $apri
 {"forza": {"nome": "Forza graduale", "motivo": "...", "fasi": [
   {"nome": "Base", "inizio": "AAAA-MM-GG", "settimane": 2, "giorni": [
-    {"nome": "Busto", "giorni_settimana": [1, 4], "esercizi": [
+    {"nome": "Busto", "giorni_settimana": [1, 4], "riscaldamento": [
+      {"esercizio": "Arm_Circles", "ripetizioni": "15"}
+    ], "esercizi": [
       {"esercizio": "Pushups", "serie": 3, "ripetizioni": "8-10", "recupero_s": 90},
       {"esercizio": "Bent_Over_Two-Dumbbell_Row", "serie": 3, "ripetizioni": "10", "recupero_s": 90, "kg": [12]}
+    ], "defaticamento": [
+      {"esercizio": "Childs_Pose", "ripetizioni": "60 s"}
     ]}
   ]},
   {"nome": "Carico", "settimane": 3, "giorni": [
-    {"nome": "Busto", "giorni_settimana": [1, 4], "esercizi": [
+    {"nome": "Busto", "giorni_settimana": [1, 4], "riscaldamento": [{"esercizio": "Arm_Circles", "ripetizioni": "15"}], "defaticamento": [{"esercizio": "Childs_Pose", "ripetizioni": "60 s"}], "esercizi": [
       {"esercizio": "Pushups", "serie": 4, "ripetizioni": "10-12", "recupero_s": 75},
       {"esercizio": "Bent_Over_Two-Dumbbell_Row", "serie": 4, "ripetizioni": "8", "recupero_s": 120, "kg": [14, 16, 16, 16]}
     ]}

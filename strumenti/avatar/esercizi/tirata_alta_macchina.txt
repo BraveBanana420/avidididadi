@@ -2,6 +2,7 @@
 # stessi muscoli della scheda (Leverage_High_Row)
 muscoli dorsali
 durata 3.0
+gomiti_max 44
 tre_d si
 elastico 0.8
 morbido 0.06

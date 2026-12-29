@@ -2,6 +2,8 @@
 # stessi muscoli della scheda (Lying_Leg_Curls)
 muscoli femorali
 durata 3.0
+# contatto voluto: gomito_dx fuori
+# contatto voluto: gomito_sx fuori
 tre_d si
 elastico 0.8
 morbido 0.06

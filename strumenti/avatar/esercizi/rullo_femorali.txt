@@ -14,7 +14,7 @@ pezzo mobile tubo -0.24 0 0 0.24 0 0 0.075 blu
 pezzo mobile tubo -0.25 0 0 0.25 0 0 0.045 nero
 pugno 0
 ginocchia 0 1 0.1
-mani_mondo 0.24 0.023 -0.36
+mani_mondo 0.2400 0.0230 -0.2500
 palmo 0 -1 0
 gomiti 0.4 0 -1
 tempo 0.000

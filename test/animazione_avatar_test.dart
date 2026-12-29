@@ -2,12 +2,15 @@ import 'dart:io';
 
 import 'package:allenamenti_app/animazione_avatar.dart';
 import 'package:allenamenti_app/animazioni_esercizi.dart';
+import 'package:allenamenti_app/catalogo_nuovo.dart';
+import 'package:allenamenti_app/scarica_animazioni.dart';
 import 'package:allenamenti_app/immagini.dart';
 import 'package:allenamenti_app/tema.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:webview_flutter_platform_interface/webview_flutter_platform_interface.dart';
+
+import 'finta_animazione.dart';
 
 /// Una WebView finta: annota i comandi e fa arrivare i messaggi della pagina.
 class _FintaPiattaforma extends WebViewPlatform {
@@ -54,9 +57,9 @@ class _FintoController extends PlatformWebViewController {
     PlatformNavigationDelegate handler,
   ) async => delegato = handler as _FintoDelegate;
   @override
-  Future<void> loadFlutterAsset(String key) async {
-    comandi.add(key);
-    delegato.finita?.call(key);
+  Future<void> loadFile(String percorso) async {
+    comandi.add(percorso);
+    delegato.finita?.call(percorso);
   }
 
   @override
@@ -86,18 +89,9 @@ void main() {
   late Directory cartella;
   setUp(() {
     WebViewPlatform.instance = web = _FintaPiattaforma();
-    cartella = Directory.systemTemp.createTempSync('avatar');
-    TestWidgetsFlutterBinding.ensureInitialized().defaultBinaryMessenger
-        .setMockMethodCallHandler(
-          const MethodChannel('plugins.flutter.io/path_provider'),
-          (_) async => cartella.path,
-        );
+    cartella = cartellaConAnimazioni(['Bodyweight_Squat', 'Leg_Extensions']);
   });
   tearDown(() => cartella.deleteSync(recursive: true));
-
-  // I file veri si leggono solo fuori dal tempo finto dei test.
-  Future<void> disco(WidgetTester t) =>
-      t.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 100)));
 
   final freccia = find.byIcon(Icons.threesixty_rounded);
   final vista = find.byKey(const Key('3d'));
@@ -109,19 +103,33 @@ void main() {
     String id = 'Bodyweight_Squat',
     bool con3d = true,
     ThemeData? tema,
-  }) => t.pumpWidget(
-    MaterialApp(
-      theme: tema,
-      home: Scaffold(
-        body: ListView(
-          children: [
-            AnimazioneEsercizio(id: id, immagini: const [], con3d: con3d),
-            const SizedBox(height: 3000),
-          ],
+  }) async {
+    await t.pumpWidget(
+      MaterialApp(
+        theme: tema,
+        home: Scaffold(
+          body: ListView(
+            children: [
+              AnimazioneEsercizio(id: id, immagini: const [], con3d: con3d),
+              const SizedBox(height: 3000),
+            ],
+          ),
         ),
       ),
-    ),
-  );
+    );
+    // Pronta da girare, o da scaricare.
+    await disco(
+      t,
+      finche: con3d
+          ? find.byWidgetPredicate(
+              (w) =>
+                  w is Icon &&
+                  (w.icon == Icons.threesixty_rounded ||
+                      w.icon == Icons.download_rounded),
+            )
+          : null,
+    );
+  }
 
   Future<void> apri(WidgetTester t) async {
     await t.tap(freccia);
@@ -139,7 +147,10 @@ void main() {
 
     await apri(t);
     final c = web.create.single;
-    expect(c.comandi, [paginaAvatar3d, "apri('squat','muscoli')"]);
+    expect(c.comandi, [
+      '${cartella.path}/animazioni/avatar3d.html',
+      "apri('squat','muscoli')",
+    ]);
     expect(vista, findsOneWidget);
     expect(opacita(t), 1);
 
@@ -149,7 +160,7 @@ void main() {
     expect(opacita(t), 0);
 
     // Il suggerimento sparisce al primo tocco sulla figura, e non torna più.
-    await disco(t);
+    await disco(t, finche: find.text('Trascina per girare'));
     await t.pump();
     expect(find.text('Trascina per girare'), findsOneWidget);
     await t.tap(vista, warnIfMissed: false);
@@ -223,6 +234,35 @@ void main() {
     await mostra(t, id: 'Leg_Extensions');
     expect(find.byType(AnimazioneAvatar), findsOneWidget);
     expect(find.byType(IconButton), findsOneWidget);
+  });
+
+  testWidgets('senza rete resta l\'immagine ferma e si può riprovare', (
+    t,
+  ) async {
+    // Nei test ogni richiesta di rete torna un errore.
+    await mostra(t, id: 'Plank');
+    expect(find.byType(Image), findsOneWidget);
+    expect(freccia, findsNothing);
+    final riprova = find.byIcon(Icons.download_rounded);
+    expect(riprova, findsOneWidget);
+
+    // Arrivata nel frattempo: al tocco si vede e si può girare.
+    final plank = avatarEsercizi['Plank']!;
+    File('${cartella.path}/animazioni/fatte/${plank.chiave}.txt')
+        .writeAsStringSync(pacchettiAnimazioni[plank.chiave]!.$1);
+    await t.tap(riprova);
+    await disco(t, finche: freccia);
+    expect(riprova, findsNothing);
+    expect(freccia, findsOneWidget);
+  });
+
+  testWidgets('tolta dal Profilo si torna all\'immagine ferma', (t) async {
+    await mostra(t);
+    expect(freccia, findsOneWidget);
+    await t.runAsync(cancellaAnimazioni);
+    await t.pump();
+    expect(freccia, findsNothing);
+    expect(find.byIcon(Icons.download_rounded), findsOneWidget);
   });
 
   testWidgets('lo sfondo resta chiaro nei quattro temi', (t) async {

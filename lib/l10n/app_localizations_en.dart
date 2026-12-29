@@ -761,6 +761,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pesoPalla => 'The weight of the ball.';
 
   @override
+  String get miniBand => 'Mini band (loop band)';
+
+  @override
   String get elastici => 'Resistance bands';
 
   @override
@@ -5020,7 +5023,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get fotoDegliEserciziVengono =>
-      'Exercise photos are downloaded, when needed, from the public free-exercise-db collection on GitHub. GitHub receives the phone\'s IP address and which image is requested, nothing else.';
+      'Exercise photos are downloaded, when needed, from the public free-exercise-db collection on GitHub. GitHub receives the phone\'s IP address and which image is requested, nothing else. Exercise animations are also downloaded from GitHub, the first time they\'re needed, in advance for your upcoming workouts, or all together if you ask for it from the Profile, and they stay on your phone: GitHub receives the IP address and which animation is requested. Once a day the app also asks GitHub whether there are new exercises and, if so, downloads the updated list. If you turn off app updates in the Profile, it stops asking.';
 
   @override
   String get assistenteFacoltativo2 => 'Assistant (optional)';
@@ -5059,7 +5062,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get healthConnectLetturaDei =>
-      'Health Connect (reading the data listed above), precise location (only during running, walking and cycling), nearby devices (only for the heart rate sensor), physical activity (only for steps while running and walking), internet (maps, images, assistant, updates), install apps (only for app updates, which you confirm each time), notifications (only the one for the workout in progress, with time and data, visible even on the lock screen). You can deny each of these permissions: the app keeps working without the part that needs it.';
+      'Health Connect (reading the data listed above), precise location (only during running, walking and cycling), nearby devices (only for the heart rate sensor), physical activity (only for steps while running and walking), internet and network status (maps, images, animations, assistant, updates), install apps (only for app updates, which you confirm each time), notifications (only the one for the workout in progress, with time and data, visible even on the lock screen). You can deny each of these permissions: the app keeps working without the part that needs it.';
 
   @override
   String get comeRevocareOCancellare => 'How to revoke or delete';
@@ -5105,7 +5108,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get alcuneFunzioniUsanoServizi =>
-      'Some features use other parties\' services: Health Connect and the apps that write to it (e.g. Garmin Connect), OpenFreeMap and OpenStreetMap for maps, GitHub for exercise images and app updates and, if you turn it on, the artificial intelligence service you choose. These services have their own terms and may change or be unavailable. The API key and the costs of the artificial intelligence service are your responsibility.';
+      'Some features use other parties\' services: Health Connect and the apps that write to it (e.g. Garmin Connect), OpenFreeMap and OpenStreetMap for maps, GitHub for exercise images and animations and app updates and, if you turn it on, the artificial intelligence service you choose. These services have their own terms and may change or be unavailable. The API key and the costs of the artificial intelligence service are your responsibility.';
 
   @override
   String get tuoiDati => 'Your data';
@@ -8319,13 +8322,6 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crcVuoto => 'Add the exercises to do in each round.';
 
   @override
-  String get crcTempiPronti => 'Same time for all';
-
-  @override
-  String get crcTempiProntiSpiega =>
-      'Seconds of work and rest. For reps, tap an exercise.';
-
-  @override
   String get crcFine => 'After the circuit';
 
   @override
@@ -8381,10 +8377,11 @@ class AppLocalizationsEn extends AppLocalizations {
   String get crcTogliGiro => 'Remove a round';
 
   @override
-  String get crcAGiri => 'Rounds';
+  String get crcAGiri => 'Fixed rounds';
 
   @override
-  String get crcAGiriSpiega => 'A fixed number of rounds, with rests.';
+  String get crcAGiriSpiega =>
+      'A fixed number of rounds, with rests. The easiest way to start.';
 
   @override
   String get crcAmrapSpiega =>
@@ -8435,4 +8432,108 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get sostituireSalvatiTesto =>
       'The saved version is replaced by the assistant\'s one, also on the days it is already in the calendar.';
+
+  @override
+  String crcInTutto(Object p0) {
+    return 'about $p0 min in total';
+  }
+
+  @override
+  String get crcRiscaldamento => 'Warm-up';
+
+  @override
+  String get crcOgniGiro => 'How much to do in each round.';
+
+  @override
+  String get crcPerLato => 'Per side';
+
+  @override
+  String get crcPerLatoSpiega =>
+      'The number is for each side: 12 means 12 right and 12 left.';
+
+  @override
+  String get crcGlossarioCircuito =>
+      'Several exercises done one after the other: once you finish them all, you have done a round. Then you rest and start again. \"Fixed rounds\" means you decide beforehand how many rounds to do: it is the easiest way to start.';
+
+  @override
+  String get crcGlossarioAmrap =>
+      'It stands for \"as many rounds as possible\". Choose how many minutes and repeat the exercises in a row, at your own pace, until time runs out. For example: in 12 minutes, 10 squats and 10 push-ups as many times as you can. Next time, try one more round.';
+
+  @override
+  String get crcGlossarioEmom =>
+      'It stands for \"every minute on the minute\". An exercise starts every minute: do it and rest for the seconds left. For example: 10 squats in 25 seconds, then 35 seconds of rest. If there is no time left to rest, do fewer reps.';
+
+  @override
+  String get crcGlossarioRecuperoTitolo => 'Rest between exercises and rounds';
+
+  @override
+  String get crcGlossarioRecupero =>
+      'The pause to catch your breath before going on. It is short between exercises and longer between rounds. If you are still out of breath at the next exercise, make it longer.';
+
+  @override
+  String crcAgLoMetteApp(Object p0) {
+    return '$p0: added by the app.';
+  }
+
+  @override
+  String crcAgContornoNonValido(Object p0) {
+    return '\"$p0\": invalid warm-up or cool-down.';
+  }
+
+  @override
+  String get animazioneScarico => 'Downloading the animation';
+
+  @override
+  String get animazioneScarica => 'Download the animation';
+
+  @override
+  String get animazioniEserciziTitolo => 'Exercise animations';
+
+  @override
+  String get animazioniEserciziSotto => 'Download them all to use them offline';
+
+  @override
+  String get animazioniSpiegazione =>
+      'Each animation is downloaded the first time it\'s needed and then stays on your phone, even when you update the app. Download them all now to have them where there\'s no network.';
+
+  @override
+  String animazioniSulTelefono(Object p0, Object p1) {
+    return 'On your phone: $p0 ($p1 MB)';
+  }
+
+  @override
+  String animazioniAvanzamento(Object p0, Object p1) {
+    return '$p0 of $p1';
+  }
+
+  @override
+  String get animazioniSoloWifi => 'In advance only on Wi-Fi';
+
+  @override
+  String animazioniScaricaTutte(Object p0) {
+    return 'Download all ($p0 MB)';
+  }
+
+  @override
+  String get animazioniCancella => 'Remove from phone';
+
+  @override
+  String get animazioniTutteScaricate =>
+      'Animations downloaded: they now work offline too.';
+
+  @override
+  String get animazioniServeWifi =>
+      'You need Wi-Fi, or turn off \"In advance only on Wi-Fi\".';
+
+  @override
+  String get animazioniErrore =>
+      'Download interrupted: check your connection and try again. The ones already downloaded stay.';
+
+  @override
+  String get crcGlossarioHiit =>
+      'It stands for \"high-intensity interval training\": hard efforts alternated with short rests. It is a style, not an exact format: you can do it with fixed rounds, as AMRAP or as EMOM. For example: 30 seconds hard, 30 of rest, 10 times. A few times a week is enough, because it is very tiring.';
+
+  @override
+  String get crcGlossarioTabata =>
+      'A very short HIIT: 20 seconds all out and 10 of rest, 8 times. It lasts 4 minutes. In the app you do it with \"Fixed rounds\": 20-second exercises and 10-second rests; with one exercise that is 8 rounds, with four 2 are enough. It is very intense: if you are just starting, do fewer rounds or rest longer.';
 }

@@ -1264,6 +1264,12 @@ abstract class AppLocalizations {
   /// **'Il peso della palla.'**
   String get pesoPalla;
 
+  /// No description provided for @miniBand.
+  ///
+  /// In it, this message translates to:
+  /// **'Mini band (elastico ad anello)'**
+  String get miniBand;
+
   /// esercizi.dart
   ///
   /// In it, this message translates to:
@@ -8351,7 +8357,7 @@ abstract class AppLocalizations {
   /// screens/privacy_screen.dart
   ///
   /// In it, this message translates to:
-  /// **'Le foto degli esercizi vengono scaricate, quando servono, dalla raccolta pubblica free-exercise-db su GitHub. GitHub riceve l\'indirizzo IP del telefono e quale immagine viene chiesta, nient\'altro.'**
+  /// **'Le foto degli esercizi vengono scaricate, quando servono, dalla raccolta pubblica free-exercise-db su GitHub. GitHub riceve l\'indirizzo IP del telefono e quale immagine viene chiesta, nient\'altro. Anche le animazioni degli esercizi si scaricano da GitHub, la prima volta che servono, in anticipo per i prossimi allenamenti o tutte insieme se lo chiedi dal Profilo, e restano sul telefono: GitHub riceve l\'indirizzo IP e quale animazione viene chiesta. Una volta al giorno l\'app chiede a GitHub anche se ci sono esercizi nuovi e, se ci sono, scarica l\'elenco aggiornato. Se spegni gli aggiornamenti dell\'app dal Profilo, non lo chiede più.'**
   String get fotoDegliEserciziVengono;
 
   /// screens/privacy_screen.dart
@@ -8417,7 +8423,7 @@ abstract class AppLocalizations {
   /// screens/privacy_screen.dart
   ///
   /// In it, this message translates to:
-  /// **'Health Connect (lettura dei dati elencati sopra), posizione precisa (solo durante corsa, camminata e bici), dispositivi nelle vicinanze (solo per il sensore del battito), attività fisica (solo per i passi in corsa e camminata), internet (mappe, immagini, assistente, aggiornamenti), installazione di app (solo per gli aggiornamenti dell\'app, che confermi ogni volta), notifiche (solo quella dell\'allenamento in corso, con tempo e dati, visibile anche a schermo bloccato). Puoi negare ognuno di questi permessi: l\'app continua a funzionare senza la parte che ne ha bisogno.'**
+  /// **'Health Connect (lettura dei dati elencati sopra), posizione precisa (solo durante corsa, camminata e bici), dispositivi nelle vicinanze (solo per il sensore del battito), attività fisica (solo per i passi in corsa e camminata), internet e stato della rete (mappe, immagini, animazioni, assistente, aggiornamenti), installazione di app (solo per gli aggiornamenti dell\'app, che confermi ogni volta), notifiche (solo quella dell\'allenamento in corso, con tempo e dati, visibile anche a schermo bloccato). Puoi negare ognuno di questi permessi: l\'app continua a funzionare senza la parte che ne ha bisogno.'**
   String get healthConnectLetturaDei;
 
   /// screens/privacy_screen.dart
@@ -8495,7 +8501,7 @@ abstract class AppLocalizations {
   /// screens/privacy_screen.dart
   ///
   /// In it, this message translates to:
-  /// **'Alcune funzioni usano servizi di altri: Health Connect e le app che vi scrivono (es. Garmin Connect), OpenFreeMap e OpenStreetMap per le mappe, GitHub per le immagini degli esercizi e gli aggiornamenti dell\'app e, se lo attivi, il servizio di intelligenza artificiale che scegli. Questi servizi hanno condizioni proprie, possono cambiare o non essere disponibili. Chiave API e costi del servizio di intelligenza artificiale sono a tuo carico.'**
+  /// **'Alcune funzioni usano servizi di altri: Health Connect e le app che vi scrivono (es. Garmin Connect), OpenFreeMap e OpenStreetMap per le mappe, GitHub per le immagini e le animazioni degli esercizi e gli aggiornamenti dell\'app e, se lo attivi, il servizio di intelligenza artificiale che scegli. Questi servizi hanno condizioni proprie, possono cambiare o non essere disponibili. Chiave API e costi del servizio di intelligenza artificiale sono a tuo carico.'**
   String get alcuneFunzioniUsanoServizi;
 
   /// screens/privacy_screen.dart
@@ -13709,18 +13715,6 @@ abstract class AppLocalizations {
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'Stesso tempo per tutti'**
-  String get crcTempiPronti;
-
-  /// circuito
-  ///
-  /// In it, this message translates to:
-  /// **'Secondi di lavoro e di recupero. Per le ripetizioni tocca un esercizio.'**
-  String get crcTempiProntiSpiega;
-
-  /// circuito
-  ///
-  /// In it, this message translates to:
   /// **'Dopo il circuito'**
   String get crcFine;
 
@@ -13799,13 +13793,13 @@ abstract class AppLocalizations {
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'A giri'**
+  /// **'Giri fissi'**
   String get crcAGiri;
 
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'Un numero fisso di giri, con i recuperi.'**
+  /// **'Un numero fisso di giri, con i recuperi. Il più semplice per iniziare.'**
   String get crcAGiriSpiega;
 
   /// circuito
@@ -13817,7 +13811,7 @@ abstract class AppLocalizations {
   /// circuito
   ///
   /// In it, this message translates to:
-  /// **'Un esercizio all\'inizio di ogni minuto: quando hai finito, riposi fino al minuto dopo.'**
+  /// **'Un esercizio all\'inizio di ogni minuto: quando hai finito, recuperi fino al minuto dopo.'**
   String get crcEmomSpiega;
 
   /// circuito
@@ -13879,6 +13873,168 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'La versione salvata viene sostituita da quella dell\'assistente, anche nei giorni in cui è già in calendario.'**
   String get sostituireSalvatiTesto;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'circa {p0} min in tutto'**
+  String crcInTutto(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Riscaldamento'**
+  String get crcRiscaldamento;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Quanto farne in ogni giro.'**
+  String get crcOgniGiro;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Per lato'**
+  String get crcPerLato;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'Il numero vale per ogni lato: 12 sono 12 a destra e 12 a sinistra.'**
+  String get crcPerLatoSpiega;
+
+  /// glossario
+  ///
+  /// In it, this message translates to:
+  /// **'Più esercizi fatti in fila, uno dopo l\'altro: finita la fila hai fatto un giro. Poi recuperi e ricominci. \"Giri fissi\" vuol dire che decidi prima quanti giri fare: è il modo più semplice per iniziare.'**
+  String get crcGlossarioCircuito;
+
+  /// glossario
+  ///
+  /// In it, this message translates to:
+  /// **'Dall\'inglese \"più giri possibili\". Scegli quanti minuti e ripeti gli esercizi in fila, al tuo ritmo, finché il tempo non finisce. Per esempio: in 12 minuti, 10 squat e 10 piegamenti quante più volte riesci. La volta dopo provi a fare un giro in più.'**
+  String get crcGlossarioAmrap;
+
+  /// glossario
+  ///
+  /// In it, this message translates to:
+  /// **'Dall\'inglese \"ogni minuto, allo scoccare del minuto\". A ogni minuto parte un esercizio: lo fai e recuperi con i secondi che restano. Per esempio: 10 squat in 25 secondi, poi 35 secondi di recupero. Se non ti resta tempo per recuperare, fai meno ripetizioni.'**
+  String get crcGlossarioEmom;
+
+  /// glossario
+  ///
+  /// In it, this message translates to:
+  /// **'Recupero tra esercizi e giri'**
+  String get crcGlossarioRecuperoTitolo;
+
+  /// glossario
+  ///
+  /// In it, this message translates to:
+  /// **'La pausa per riprendere fiato prima di continuare. Tra un esercizio e l\'altro è breve, tra un giro e l\'altro più lunga. Se arrivi all\'esercizio dopo ancora senza fiato, allungala.'**
+  String get crcGlossarioRecupero;
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}: lo mette l\'app.'**
+  String crcAgLoMetteApp(Object p0);
+
+  /// circuito
+  ///
+  /// In it, this message translates to:
+  /// **'\"{p0}\": riscaldamento o defaticamento non validi.'**
+  String crcAgContornoNonValido(Object p0);
+
+  /// animazione_avatar.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scarico l\'animazione'**
+  String get animazioneScarico;
+
+  /// animazione_avatar.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scarica l\'animazione'**
+  String get animazioneScarica;
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Animazioni degli esercizi'**
+  String get animazioniEserciziTitolo;
+
+  /// profile_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scaricale tutte per usarle senza rete'**
+  String get animazioniEserciziSotto;
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Ogni animazione si scarica la prima volta che serve e poi resta sul telefono, anche quando aggiorni l\'app. Se le scarichi tutte ora, le hai anche dove non c\'è rete.'**
+  String get animazioniSpiegazione;
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Sul telefono: {p0} ({p1} MB)'**
+  String animazioniSulTelefono(Object p0, Object p1);
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} di {p1}'**
+  String animazioniAvanzamento(Object p0, Object p1);
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'In anticipo solo con il Wi-Fi'**
+  String get animazioniSoloWifi;
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scarica tutte ({p0} MB)'**
+  String animazioniScaricaTutte(Object p0);
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Togli dal telefono'**
+  String get animazioniCancella;
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Animazioni scaricate: ora funzionano anche senza rete.'**
+  String get animazioniTutteScaricate;
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Serve il Wi-Fi, oppure spegni \"In anticipo solo con il Wi-Fi\".'**
+  String get animazioniServeWifi;
+
+  /// animazioni_dialog.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scarico interrotto: controlla la connessione e riprova. Quelle già scaricate restano.'**
+  String get animazioniErrore;
+
+  /// glossario
+  ///
+  /// In it, this message translates to:
+  /// **'Dall\'inglese \"allenamento a intervalli ad alta intensità\": momenti in cui spingi forte alternati a recuperi brevi. È uno stile, non un modo preciso: puoi farlo a giri fissi, in AMRAP o in EMOM. Per esempio: 30 secondi forte, 30 di recupero, per 10 volte. Bastano poche volte a settimana, perché stanca molto.'**
+  String get crcGlossarioHiit;
+
+  /// glossario
+  ///
+  /// In it, this message translates to:
+  /// **'Un HIIT molto breve: 20 secondi al massimo e 10 di recupero, per 8 volte. Dura 4 minuti. Nell\'app si fa con \"Giri fissi\": esercizi da 20 secondi e recuperi da 10; con un esercizio solo i giri sono 8, con quattro ne bastano 2. È molto intenso: se inizi ora, fai meno giri o recupera di più.'**
+  String get crcGlossarioTabata;
 }
 
 class _AppLocalizationsDelegate

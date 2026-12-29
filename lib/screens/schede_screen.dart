@@ -561,7 +561,7 @@ class ElencoEsercizi extends StatelessWidget {
     if (scelto == null || !context.mounted) return;
     final completo = await modificaEsercizio(context, scelto);
     if (completo == null) return;
-    cambia([...esercizi, completo]);
+    cambia(primaDelDefaticamento(esercizi, [completo]));
   }
 
   Future<void> _modifica(BuildContext context, int i) async {
@@ -599,7 +599,11 @@ class ElencoEsercizi extends StatelessWidget {
     final nuovo = await _editor(context, const []);
     if (nuovo == null) return;
     final numero = circuitoNuovo(esercizi);
-    cambia([...esercizi, for (final e in nuovo) e.copyWith(circuito: numero)]);
+    cambia(
+      primaDelDefaticamento(esercizi, [
+        for (final e in nuovo) e.copyWith(circuito: numero),
+      ]),
+    );
   }
 
   Future<void> _modificaCircuito(BuildContext context, int gruppo) async {
@@ -644,7 +648,11 @@ class ElencoEsercizi extends StatelessWidget {
                             for (final e in g)
                               '${e.nome} · ${mostraTesto(e.riassunto)}',
                           ].join('\n')
-                        : g.first.riassunto,
+                        : [
+                            if (_forza && g.first.contorno)
+                              titoloContorno(g.first.fase),
+                            g.first.riassunto,
+                          ].join(' · '),
                   ),
                   onTap: () => g.first.circuito > 0
                       ? _modificaCircuito(context, i)
@@ -834,9 +842,8 @@ List<double> leggiKgSerie(String testo) => [
 /// circuito giri e recuperi valgono per tutti: qui non si chiedono.
 Future<EsercizioScheda?> modificaEsercizio(
   BuildContext context,
-  EsercizioScheda e, {
-  bool inCircuito = false,
-}) {
+  EsercizioScheda e,
+) {
   final rip = TextEditingController(text: e.ripetizioni);
   final rec = TextEditingController(text: '${e.recuperoS}');
   final kg = TextEditingController(text: e.kg.map(fmtKg).join(' '));
@@ -856,34 +863,31 @@ Future<EsercizioScheda?> modificaEsercizio(
             spacing: 12,
             children: [
               Text(e.nome, style: Theme.of(c).textTheme.titleLarge),
-              if (!inCircuito)
-                Row(
-                  children: [
-                    Expanded(child: Text(l10n.serie2)),
-                    IconButton.filledTonal(
-                      tooltip: l10n.serieMeno,
-                      onPressed: serie > 1
-                          ? () => aggiorna(() => serie--)
-                          : null,
-                      icon: const Icon(Icons.remove_rounded),
+              Row(
+                children: [
+                  Expanded(child: Text(l10n.serie2)),
+                  IconButton.filledTonal(
+                    tooltip: l10n.serieMeno,
+                    onPressed: serie > 1 ? () => aggiorna(() => serie--) : null,
+                    icon: const Icon(Icons.remove_rounded),
+                  ),
+                  SizedBox(
+                    width: 44,
+                    child: Text(
+                      '$serie',
+                      textAlign: TextAlign.center,
+                      style: Theme.of(c).textTheme.titleLarge,
                     ),
-                    SizedBox(
-                      width: 44,
-                      child: Text(
-                        '$serie',
-                        textAlign: TextAlign.center,
-                        style: Theme.of(c).textTheme.titleLarge,
-                      ),
-                    ),
-                    IconButton.filledTonal(
-                      tooltip: l10n.seriePiu,
-                      onPressed: serie < 20
-                          ? () => aggiorna(() => serie++)
-                          : null,
-                      icon: const Icon(Icons.add_rounded),
-                    ),
-                  ],
-                ),
+                  ),
+                  IconButton.filledTonal(
+                    tooltip: l10n.seriePiu,
+                    onPressed: serie < 20
+                        ? () => aggiorna(() => serie++)
+                        : null,
+                    icon: const Icon(Icons.add_rounded),
+                  ),
+                ],
+              ),
               TextField(
                 controller: rip,
                 decoration: InputDecoration(
@@ -891,12 +895,11 @@ Future<EsercizioScheda?> modificaEsercizio(
                   helperText: l10n.es10810,
                 ),
               ),
-              if (!inCircuito)
-                TextField(
-                  controller: rec,
-                  keyboardType: TextInputType.number,
-                  decoration: InputDecoration(labelText: l10n.recuperoSecondi),
-                ),
+              TextField(
+                controller: rec,
+                keyboardType: TextInputType.number,
+                decoration: InputDecoration(labelText: l10n.recuperoSecondi),
+              ),
               TextField(
                 controller: kg,
                 keyboardType: const TextInputType.numberWithOptions(
