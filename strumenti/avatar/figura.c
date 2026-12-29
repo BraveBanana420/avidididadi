@@ -6,7 +6,7 @@
 // ---------- posa
 enum{BACINO,BPITCH,BYAW,BROLL,SCHIENA,TORSIONE,LATERALE,TESTA,TESTAY,MONDO,TRONCO,ARCO,GOMITO,PIEDE,PIEDEP,PIEDEY,GINOCCHIO,PUGNO,CAM,CAMC,CAMA,PALMO,ANCA,SFERA,RESPIRO,SCAPOLE,CERCHIO,MOBILE,MOBILEG,PASSAGGIO,DITA,APRI,NP};
 static const char*NM[NP]={"bacino","bacino_pitch","bacino_yaw","bacino_roll","schiena","torsione","laterale","testa","testa_yaw","mani_mondo","mani_tronco","mani_arco","gomiti","piedi","piedi_pitch","piedi_yaw","ginocchia","pugno","camera_yaw","camera_centro","camera_altezza","palmo","anca","mani_sfera","respiro","scapole","cerchio","mobile","mobile_giro","passaggio","dita","apri"};
-static const int LAT[NP]={0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,0,0,1,0,0,0,1,1};
+static const int LAT[NP]={0,0,0,0,0,0,0,0,0,1,1,1,1,1,1,1,1,1,0,0,0,1,1,1,0,1,1,0,0,0,1,1};
 static const int MIR[NP]={0,0,0,0,0,0,0,0,0,1,1,1,1,1,0,1,1,0,0,0,0,1,0,1,0,0,0,0,0,0,1,0};
 typedef struct{float t,e;float v[NP][2][3];}Key;static Key K[160];static int NK;static float DUR;static int HM=ARCO;static float ELAST;static float MORB;static char PROP[32]="";static int PRESA=0;static char MUS1[256],MUS2[256];static float GIRO[NP][2][3];static int FK[2]={0,0};static float CAMR=0,ZOOM=1,EQUI=0,VIVO=0;static int NCIC=1;
 // attrezzi e macchine: ogni riga 'pezzo' e' una scatola, un tubo o un cavo, fermo oppure legato a una parte del corpo
@@ -210,7 +210,7 @@ static void corpo(Key*k){
   SPINTA=0;for(int i=0;i<2&&kb;i++)SPINTA=fmaxf(SPINTA,len(sub(h[i],h0[i])));QUOTA=hm.y+kd.y*KBD;
   // braccia
   V S[2],E[2],pol[2];for(int i=0;i<2;i++){float s=i?-1:1;V S0=add(C0,sub(mul(cs,SPA*s),mul(cu,SPB)));V d=sub(h[i],S0);float l=len(d);d=mul(d,1/l);float ext=ss(.38f,.56f,l); // la spalla accompagna il braccio
-    float up=dot(d,cu),fr=dot(d,cf);S[i]=add(S0,add(mul(cu,.045f*fmaxf(0,up+.15f)),mul(cf,.032f*fr*ext)));S[i]=add(S[i],add(mul(cu,k->v[SCAPOLE][0][0]+.010f*ARIA),mul(cf,k->v[SCAPOLE][0][1])));if(HM==ARCO||HM==SFERA)h[i]=add(h[i],sub(S[i],S0));V po=add(mul(bx,k->v[GOMITO][i][0]),add(v(0,k->v[GOMITO][i][1],0),mul(by,k->v[GOMITO][i][2])));if(HM==SFERA){float q=cosf(k->v[SFERA][i][1]*D2R*.5f);po=add(sf[i],mul(by,-.9f*q*q));}
+    float up=dot(d,cu),fr=dot(d,cf);S[i]=add(S0,add(mul(cu,.045f*fmaxf(0,up+.15f)),mul(cf,.032f*fr*ext)));S[i]=add(S[i],add(mul(cu,k->v[SCAPOLE][i][0]+.010f*ARIA),mul(cf,k->v[SCAPOLE][i][1])));if(HM==ARCO||HM==SFERA)h[i]=add(h[i],sub(S[i],S0));V po=add(mul(bx,k->v[GOMITO][i][0]),add(v(0,k->v[GOMITO][i][1],0),mul(by,k->v[GOMITO][i][2])));if(HM==SFERA){float q=cosf(k->v[SFERA][i][1]*D2R*.5f);po=add(sf[i],mul(by,-.9f*q*q));}
     if(GMAX>0){V u=nrm(sub(h[i],S[i])),L=mul(cs,s),lp=sub(L,mul(u,dot(L,u))),pp=nrm(sub(po,mul(u,dot(po,u))));float ll=len(lp),sm=sinf(GMAX*D2R);if(ll>1e-3f&&dot(pp,L)>sm){ // troppo in fuori: il gomito gira attorno alla linea spalla-mano, verso il basso
         V lh=mul(lp,1/ll),w=cross(u,lh);float a=sm/ll,f=dot(pp,w),g=dot(add(mul(cu,-1),mul(cf,-.3f)),w);if((fabsf(f)>.3f?f:g)<0)w=mul(w,-1);po=add(mul(lh,a),mul(w,sqrtf(1-a*a)));}}
     for(int it=0;it<10;it++){E[i]=ik(S[i],&h[i],BR1,BR2,po);int ok=1;for(int c=6;c<NCAP;c++)for(int q=0;q<3;q++){V nn;float g=dcap(q==0?E[i]:mix(E[i],h[i],q*.33f),&CAPS[c],&nn)-.046f;if(g<0){po=add(nrm(po),mul(add(nn,mul(cs,.5f*s)),fminf(.5f,-g*9)));ok=0;}}if(ok)break;}
@@ -240,7 +240,9 @@ static void corpo(Key*k){
   if(NPZ){Xf F[NL]={{{0,0,0},{1,0,0},{0,1,0},{0,0,1}},{mul(add(PR[0].o,PR[1].o),.5f),bx,v(0,1,0),by},PR[0],PR[1]};
     {V y=nrm(sub(add(Kn[0],Kn[1]),add(An_[0],An_[1])));V x=nrm(sub(ps,mul(y,dot(ps,y))));F[4]=(Xf){mul(add(An_[0],An_[1]),.5f),x,y,cross(x,y)};V z=nrm(add(pd[0],pd[1]));y=nrm(add(pq[0],pq[1]));F[5]=(Xf){mul(add(An_[0],An_[1]),.5f),cross(y,z),y,z};}
     for(int i=0;i<2;i++){V y=nrm(sub(H[i],Kn[i])),z=nrm(sub(gp[i],mul(y,dot(gp[i],y))));F[L_GIN_DX+i]=(Xf){Kn[i],cross(y,z),y,z};}F[L_CAV_DX]=(Xf){An_[0],v(1,0,0),v(0,1,0),v(0,0,1)};
-    F[L_BUSTO]=(Xf){C0,cs,cu,cf};{float g=k->v[MOBILEG][0][0]*D2R;F[L_MOBILE]=(Xf){vv(k->v[MOBILE][0]),v(1,0,0),rotX(v(0,1,0),g),rotX(v(0,0,1),g)};}
+    F[L_BUSTO]=(Xf){C0,cs,cu,cf};{float*m=k->v[MOBILEG][0],g=m[0]*D2R;
+    #define RM(q) rotY(rotZ(rotX(q,g),m[2]*D2R),m[1]*D2R) // avanti-indietro, poi di lato, poi attorno alla verticale
+    F[L_MOBILE]=(Xf){vv(k->v[MOBILE][0]),RM(v(1,0,0)),RM(v(0,1,0)),RM(v(0,0,1))};}
     { // presa: l'attrezzo sta nella mano che lo tiene e durante il passaggio va dall'una all'altra (0 destra, 1 sinistra)
       float*q=k->v[PASSAGGIO][0],w=cl(q[0],0,1);V su=nrm(v(q[1],-1,q[2])),l1=PR[1].x;if(dot(PR[0].x,l1)<0)l1=mul(l1,-1);V l=mix(PR[0].x,l1,w);l=nrm(sub(l,mul(su,dot(l,su))));F[L_PRESA]=(Xf){mix(PR[0].o,PR[1].o,w),l,su,cross(l,su)};}
     { // tra_mani: tenuto ai due lati, segue la linea tra le mani

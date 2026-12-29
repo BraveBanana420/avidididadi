@@ -54,7 +54,7 @@ Impostazioni generali, prima della prima posa:
 - `morbido 0.10` quanto si smussano partenze e arresti, in secondi: 0 secco, 0.15 molto dolce (riduce un po' l'ampiezza dei gesti veloci)
 
 - `pezzo LEGAME FORMA misure COLORE` costruisce attrezzi e macchine, un pezzo per riga (vedi `leg_press.txt`, `lat_machine_larga.txt`, `panca_piana.txt`):
-  - legame: `fermo` (coordinate del mondo), oppure segue il corpo: `mani` (punto medio delle prese, assi del mondo), `mano_dx` `mano_sx` (x = asse della presa, z = dita), `stinchi` (origine tra le caviglie, y verso le ginocchia, z davanti), `piedi` (y verso l'alto dalla suola, z = punta), `ginocchio_dx` `ginocchio_sx` (y verso l'anca, z davanti), `caviglia_dx` (assi del mondo), `busto` (origine tra le spalle, y verso la testa, z davanti), `mobile` (un oggetto libero: la posizione si anima con `mobile x y z` e la rotazione con `mobile_giro gradi`)
+  - legame: `fermo` (coordinate del mondo), oppure segue il corpo: `mani` (punto medio delle prese, assi del mondo), `mano_dx` `mano_sx` (x = asse della presa, z = dita), `stinchi` (origine tra le caviglie, y verso le ginocchia, z davanti), `piedi` (y verso l'alto dalla suola, z = punta), `ginocchio_dx` `ginocchio_sx` (y verso l'anca, z davanti), `caviglia_dx` (assi del mondo), `busto` (origine tra le spalle, y verso la testa, z davanti), `mobile` (un oggetto libero: la posizione si anima con `mobile x y z` e la rotazione con `mobile_giro avanti [verticale] [lato]`, in gradi)
   - `scatola` centro x y z, mezze misure x y z, inclinazione in gradi (positiva = la parte alta va indietro); `tubo` da x y z, a x y z, raggio (corto e largo = un disco); `cavo` da x y z nel legame, a x y z nel mondo, raggio; `palla` centro x y z, raggio; `kettlebell` senza misure (pende dalla mano, si appoggia sull'avambraccio quando sta in alto); `teso` x y z, raggio: un elastico tra le due mani (legame `mano_dx`); `fascia` quota, margine dalla pelle (0.006), altezza: una mini band attorno alle due gambe (legame `ginocchio_dx`; quota dal ginocchio, positiva verso l'anca, negativa verso la caviglia)
   - colori: `ferro` (se manca), `nero`, `rosso`, `imbottito`, `legno`, `blu`
   - `--verifica` controlla solo i pezzi che si muovono (legati alle mani e `mobile`) contro gambe, busto e testa: "pezzo dentro il corpo". Quelli fermi vanno guardati a occhio
@@ -78,7 +78,7 @@ Pose: `tempo 1.3` apre una posa. `tempo 0.85 scatto` rende esplosivo il moviment
 | `bacino_pitch` `bacino_yaw` `bacino_roll` | gradi | pitch positivo = busto in avanti |
 | `schiena` | gradi | flessione del petto rispetto al bacino |
 | `respiro` | 0-1 | 1 = torace pieno. Si inspira nella fase facile, si espira nello sforzo |
-| `scapole` | su, avanti (metri) | spalle che salgono (0.02) o si chiudono in avanti; negativo = indietro |
+| `scapole` | su, avanti (metri) | spalle che salgono (0.02) o si chiudono in avanti; negativo = indietro; `_dx` e `_sx` per una spalla sola |
 | `torsione` `laterale` | gradi | rotazione e inclinazione del busto |
 | `testa` `testa_yaw` | gradi | rispetto al petto; negativo = guarda in su |
 | `mani_arco` | x, angolo, distanza | 0 = braccia giù, 90 = avanti, 180 = in alto; distanza massima 0.56 |
