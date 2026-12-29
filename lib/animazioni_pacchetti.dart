@@ -179,7 +179,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'spalla_muscoli': ('51f732c3f232ac098083f06634db319284bf4928620c647c3130dd2a3f9d8384', 398),
   'split_squat_muscoli': ('7ec19c09034e15f5f2342b53b3644eab2dd51f565c138dbe18f9e1f65569b67b', 415),
   'split_squat_multipower_muscoli': ('8cedf05bcf1ccad61640813b5fd78db8b8c66121fae82c1c7565614d29e80313', 423),
-  'sprawl_muscoli': ('25f6ded11f9dbd9aca8d9a020eb1cca3d9d222f2617244e63b59dca7ec9f06cb', 763),
+  'sprawl_muscoli': ('b00567755a064ce01d3ef4d8df72bc994d3eb524b78200fcb03cac624e4ed0ca', 754),
   'squat_muscoli': ('f104cada0d98d9e9391a124d1ca6f5b7b4d1f42f94c0eb76bff0d4b3a7098036', 587),
   'squat_bilanciere_muscoli': ('69c4c17f33d44adc663f1acaacf4f19fc79107a36b918de5882b7c25f4f7f184', 516),
   'squat_cosacco_muscoli': ('83d49db32b100fcdcbff71a966fba7e3fa3b4c441e7b911db7403a1dcd4d9d93', 905),
@@ -223,7 +223,7 @@ const pacchettiNellApp = <String, (String, int)>{
 
 /// Il numero del catalogo (esercizi e animazioni) compreso nell'app: ne vale
 /// uno scaricato solo se è più alto. Sale quando cambia l'impronta.
-const numeroCatalogo = 16;
+const numeroCatalogo = 17;
 // ignore: unused_element
 const _improntaCatalogo =
-    'e66220d82441795e557bd49e7b8a472f281728e201bd8aa5301a29eba05e2d4f';
+    'cb8e145e17d2e1ca666004b94f4483cb00e27e1e09d5d189468f0b0b96640db4';
