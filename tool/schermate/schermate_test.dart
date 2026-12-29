@@ -586,4 +586,88 @@ void main() {
       }
     });
   }
+  // La forza con la fascia cardio: il tempo è una barra, il video è grande.
+  for (final (nome, scuro, conNeon) in const [
+    ('scuro_neon', true, true),
+    ('scuro_rosso', true, false),
+    ('chiaro_neon', false, true),
+    ('chiaro_rosso', false, false),
+  ]) {
+    testWidgets('forza col battito: $nome', (t) async {
+      t.view.physicalSize = const Size(1080, 2340);
+      t.view.devicePixelRatio = 3;
+      t.view.padding = const FakeViewPadding(top: 84, bottom: 48);
+      addTearDown(t.view.reset);
+      addTearDown(() {
+        sensoreBattito.stato = StatoSensore.spento;
+        sensoreBattito.azzera();
+      });
+      temaScuroAttivo = scuro;
+      neonAttivo = conNeon;
+      debugDisableShadows = false;
+      WorkoutStep passo(int k, String nome, String id, String rip, String s) =>
+          WorkoutStep(
+            id: 'forza',
+            sport: 'Forza',
+            nome: 'Gambe',
+            durataTot: 30,
+            ordine: k,
+            fase: 'principale',
+            descrizione: nome,
+            serie: s,
+            ripetizioni: rip,
+            distanzaM: '',
+            durataMin: '',
+            intensita: '',
+            recuperoS: '',
+            note: '',
+            esercizio: id,
+          );
+      final state = AppState();
+      try {
+        await t.runAsync(state.load);
+        sensoreBattito.stato = StatoSensore.collegato;
+        sensoreBattito.leggi(0, [0x00, 128]);
+        await t.pumpWidget(
+          RepaintBoundary(
+            key: _cornice,
+            child: MaterialApp(
+              debugShowCheckedModeBanner: false,
+              theme: creaTema(
+                scuro ? Brightness.dark : Brightness.light,
+                neon: conNeon,
+              ),
+              home: EsecuzioneScreen(
+                state: state,
+                sport: 'Forza',
+                tipo: 'Gambe',
+                nome: 'Gambe',
+                passi: [
+                  passo(1, 'Squat', 'Bodyweight_Squat', '30 s', ''),
+                  passo(2, 'Plank', 'Plank', '40 s', ''),
+                  passo(3, 'Affondi', 'Bodyweight_Squat', '10', '3'),
+                ],
+              ),
+            ),
+          ),
+        );
+        await _assesta(t, 4);
+        await t.tap(find.textContaining('Inizia'));
+        await _assesta(t, 6);
+        await _foto(t, nome, '33_forza_battito');
+        await t.tap(find.text('Avanti'));
+        await _assesta(t, 6);
+        await _foto(t, nome, '34_forza_preparati');
+        await t.tap(find.text('Salta recupero'));
+        await _assesta(t, 2);
+        await t.tap(find.text('Avanti'));
+        await _assesta(t, 6);
+        await _foto(t, nome, '35_forza_ripetizioni_battito');
+        await t.pumpWidget(const SizedBox());
+        await t.pump(const Duration(seconds: 3));
+      } finally {
+        debugDisableShadows = true;
+      }
+    });
+  }
 }

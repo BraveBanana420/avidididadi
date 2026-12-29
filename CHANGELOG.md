@@ -11,6 +11,9 @@ Una sezione per ogni versione distribuita: novità rispetto alla precedente, mol
 - Esercizi: molte animazioni rifatte, con movimenti e appoggi più naturali.
 - Circuiti: più semplici da creare, con riscaldamento e defaticamento già pronti.
 - Allenamento di forza: diviso in riscaldamento, esercizi o circuito e defaticamento.
+- Allenamento: 10 secondi per prepararti prima di un esercizio a tempo, se non c'è già un recupero.
+- Allenamento: con il battito collegato il tempo è una barra e l'animazione resta grande.
+- Fine allenamento: si torna a Oggi, così non riparte per sbaglio.
 - Oggi: il circuito si vede come una seduta di forza.
 - Glossario: spiegati circuito, AMRAP, EMOM, HIIT, Tabata e recupero.
 - Assistente: può scrivere riscaldamento e defaticamento.
