@@ -317,6 +317,14 @@ const avatarNellApp = <String, AvatarEsercizio>{
   ),
   'Warrior_1': AvatarEsercizio('guerriero_1', 'muscoli'),
   'Warrior_3': AvatarEsercizio('guerriero_3', 'muscoli'),
+  'Bodyweight_Forward_Lunge': AvatarEsercizio('affondi_avanti', 'muscoli'),
+  'Bodyweight_Side_Lunge': AvatarEsercizio('affondi_laterali', 'muscoli'),
+  'Hollow_Rocks': AvatarEsercizio('dondolio_hollow', 'muscoli'),
+  'Spiderman_Push-Up': AvatarEsercizio('piegamenti_spiderman', 'muscoli'),
+  'Camel_Pose': AvatarEsercizio('cammello', 'muscoli'),
+  'Triangle_Pose': AvatarEsercizio('triangolo', 'muscoli'),
+  'Extended_Side_Angle_Pose': AvatarEsercizio('angolo_laterale', 'muscoli'),
+  'Happy_Baby_Pose': AvatarEsercizio('happy_baby', 'muscoli'),
 };
 
 /// Cartella delle animazioni del kit negli asset dell'app.

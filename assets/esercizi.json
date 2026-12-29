@@ -6969,5 +6969,283 @@
   ],
   "immagini": [],
   "nuovo": true
+ },
+ {
+  "id": "Bodyweight_Forward_Lunge",
+  "nome": "Affondi in avanti",
+  "nome_en": "Forward Lunges",
+  "nome_el": "Προβολές προς τα εμπρός",
+  "tipo": "forza",
+  "schema": "affondo",
+  "livello": "principiante",
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "hamstring",
+   "calves"
+  ],
+  "istruzioni": [
+   "In piedi, piedi larghi quanto le anche, braccia lungo i fianchi.",
+   "Fai un passo lungo in avanti e scendi finché il ginocchio dietro sfiora terra. Il braccio opposto alla gamba davanti va avanti, per l'equilibrio.",
+   "Spingi sul piede davanti per tornare in piedi e alterna le gambe a ogni ripetizione."
+  ],
+  "istruzioni_en": [
+   "Stand with your feet hip-width apart, arms by your sides.",
+   "Take a long step forward and lower until your back knee almost touches the floor. The arm opposite your front leg swings forward for balance.",
+   "Push through your front foot to stand up and alternate legs with every rep."
+  ],
+  "istruzioni_el": [
+   "Όρθια στάση, πέλματα στο άνοιγμα των γοφών, χέρια στα πλευρά.",
+   "Κάνε ένα μεγάλο βήμα μπροστά και κατέβα μέχρι το πίσω γόνατο σχεδόν να αγγίξει το πάτωμα. Το χέρι αντίθετα από το μπροστινό πόδι πάει μπροστά, για ισορροπία.",
+   "Σπρώξε με το μπροστινό πέλμα για να σηκωθείς και άλλαζε πόδι σε κάθε επανάληψη."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Bodyweight_Side_Lunge",
+  "nome": "Affondi laterali",
+  "nome_en": "Side Lunges",
+  "nome_el": "Πλάγιες προβολές",
+  "tipo": "forza",
+  "schema": "affondo",
+  "livello": "principiante",
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "adductors"
+  ],
+  "istruzioni": [
+   "In piedi, piedi larghi quanto le anche, mani unite davanti al petto.",
+   "Fai un passo largo di lato e siediti indietro su quella gamba. L'altra resta tesa, con tutto il piede a terra.",
+   "Spingi sul piede della gamba piegata per tornare al centro e alterna le gambe a ogni ripetizione."
+  ],
+  "istruzioni_en": [
+   "Stand with your feet hip-width apart, hands together in front of your chest.",
+   "Take a wide step to the side and sit back over that leg. Keep the other leg straight with the whole foot on the floor.",
+   "Push through the foot of your bent leg to return to the centre and alternate legs with every rep."
+  ],
+  "istruzioni_el": [
+   "Όρθια στάση, πέλματα στο άνοιγμα των γοφών, χέρια ενωμένα μπροστά στο στήθος.",
+   "Κάνε ένα μεγάλο βήμα στο πλάι και κάθισε προς τα πίσω πάνω σε αυτό το πόδι. Το άλλο μένει τεντωμένο, με όλο το πέλμα στο πάτωμα.",
+   "Σπρώξε με το πέλμα του λυγισμένου ποδιού για να γυρίσεις στο κέντρο και άλλαζε πόδι σε κάθε επανάληψη."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Hollow_Rocks",
+  "nome": "Dondolio in hollow",
+  "nome_en": "Hollow Body Rocks",
+  "nome_el": "Κούνιες hollow body",
+  "tipo": "forza",
+  "schema": "core",
+  "livello": "avanzato",
+  "attrezzi": [],
+  "muscoli": [
+   "abs"
+  ],
+  "muscoli_secondari": [
+   "obliques",
+   "quadriceps"
+  ],
+  "istruzioni": [
+   "Sdraiati sulla schiena, braccia tese oltre la testa e gambe tese. Solleva da terra spalle e gambe.",
+   "Tieni la zona lombare arrotondata e il corpo rigido, come una barchetta.",
+   "Dondola avanti e indietro senza cambiare la forma del corpo: il movimento non parte da braccia o gambe."
+  ],
+  "istruzioni_en": [
+   "Lie on your back with your arms straight overhead and your legs straight. Lift your shoulders and legs off the floor.",
+   "Keep your lower back rounded and your body rigid, like a small boat.",
+   "Rock back and forth without changing your body shape: the movement does not come from your arms or legs."
+  ],
+  "istruzioni_el": [
+   "Ξάπλωσε ανάσκελα, χέρια τεντωμένα πάνω από το κεφάλι και πόδια τεντωμένα. Σήκωσε ώμους και πόδια από το πάτωμα.",
+   "Κράτα τη μέση στρογγυλεμένη και το σώμα άκαμπτο, σαν βαρκούλα.",
+   "Κουνήσου μπρος πίσω χωρίς να αλλάζει το σχήμα του σώματος: η κίνηση δεν ξεκινά από τα χέρια ή τα πόδια."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Spiderman_Push-Up",
+  "nome": "Piegamenti Spiderman",
+  "nome_en": "Spiderman Push-Ups",
+  "nome_el": "Κάμψεις Spiderman",
+  "tipo": "forza",
+  "schema": "spinta_orizzontale",
+  "livello": "intermedio",
+  "attrezzi": [],
+  "muscoli": [
+   "chest"
+  ],
+  "muscoli_secondari": [
+   "triceps",
+   "deltoids",
+   "abs",
+   "obliques"
+  ],
+  "istruzioni": [
+   "Parti in posizione di plank alto, mani un po' più larghe delle spalle.",
+   "Mentre scendi, porta un ginocchio di lato verso il gomito, senza appoggiare il piede.",
+   "Risali e riporta il piede a terra, poi alterna le gambe a ogni ripetizione."
+  ],
+  "istruzioni_en": [
+   "Start in a high plank, hands slightly wider than your shoulders.",
+   "As you lower, bring one knee out to the side towards your elbow, keeping the foot off the floor.",
+   "Push up and return your foot to the floor, then alternate legs with every rep."
+  ],
+  "istruzioni_el": [
+   "Ξεκίνα σε ψηλή σανίδα, παλάμες λίγο πιο ανοιχτά από τους ώμους.",
+   "Καθώς κατεβαίνεις, φέρε το ένα γόνατο στο πλάι προς τον αγκώνα, χωρίς να ακουμπήσεις το πέλμα.",
+   "Ανέβα και γύρνα το πέλμα στο πάτωμα, μετά άλλαζε πόδι σε κάθε επανάληψη."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Camel_Pose",
+  "nome": "Cammello",
+  "nome_en": "Camel Pose",
+  "nome_el": "Στάση της καμήλας",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "intermedio",
+  "attrezzi": [],
+  "muscoli": [
+   "abs"
+  ],
+  "muscoli_secondari": [
+   "quadriceps",
+   "chest"
+  ],
+  "istruzioni": [
+   "In ginocchio, ginocchia larghe quanto le anche e punte dei piedi puntate a terra.",
+   "Apri il petto verso l'alto e inclinati indietro, portando le mani ai talloni una volta che ci arrivi senza sforzo.",
+   "Tieni il bacino sopra le ginocchia e resta 20-30 secondi respirando. Se la schiena dà fastidio, scendi meno."
+  ],
+  "istruzioni_en": [
+   "Kneel with your knees hip-width apart and your toes tucked under.",
+   "Open your chest upwards and lean back, bringing your hands to your heels when you can reach them without straining.",
+   "Keep your hips over your knees and hold for 20-30 seconds while breathing. If your back feels uncomfortable, go less deep."
+  ],
+  "istruzioni_el": [
+   "Στα γόνατα, γόνατα στο άνοιγμα των γοφών και δάχτυλα των ποδιών πατημένα στο πάτωμα.",
+   "Άνοιξε το στήθος προς τα πάνω και γείρε πίσω, φέρνοντας τα χέρια στις φτέρνες όταν τις φτάνεις χωρίς ζόρι.",
+   "Κράτα τη λεκάνη πάνω από τα γόνατα και μείνε 20-30 δευτερόλεπτα αναπνέοντας. Αν ενοχλείται η μέση, κατέβα λιγότερο."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Triangle_Pose",
+  "nome": "Triangolo",
+  "nome_en": "Triangle Pose",
+  "nome_el": "Στάση του τριγώνου",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "principiante",
+  "lati": true,
+  "attrezzi": [],
+  "muscoli": [
+   "hamstring"
+  ],
+  "muscoli_secondari": [
+   "obliques",
+   "adductors"
+  ],
+  "istruzioni": [
+   "Gambe larghe e tese, piede destro girato in fuori, braccia aperte di lato.",
+   "Inclina il busto a destra dalle anche: la mano destra scende verso la caviglia e la sinistra sale verso l'alto.",
+   "Tieni tese tutte e due le gambe e il petto aperto. Resta 20-30 secondi respirando, poi cambia lato."
+  ],
+  "istruzioni_en": [
+   "Stand with your legs wide and straight, right foot turned out, arms out to the sides.",
+   "Tilt your torso to the right from your hips: your right hand goes down towards your ankle and your left hand reaches up.",
+   "Keep both legs straight and your chest open. Hold for 20-30 seconds while breathing, then switch sides."
+  ],
+  "istruzioni_el": [
+   "Πόδια ανοιχτά και τεντωμένα, δεξί πέλμα στραμμένο προς τα έξω, χέρια ανοιχτά στο πλάι.",
+   "Γείρε τον κορμό δεξιά από τους γοφούς: το δεξί χέρι κατεβαίνει προς τον αστράγαλο και το αριστερό ανεβαίνει ψηλά.",
+   "Κράτα και τα δύο πόδια τεντωμένα και το στήθος ανοιχτό. Μείνε 20-30 δευτερόλεπτα αναπνέοντας, μετά άλλαξε πλευρά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Extended_Side_Angle_Pose",
+  "nome": "Angolo laterale esteso",
+  "nome_en": "Extended Side Angle Pose",
+  "nome_el": "Εκτεταμένη πλάγια γωνία",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "intermedio",
+  "lati": true,
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps"
+  ],
+  "muscoli_secondari": [
+   "obliques",
+   "adductors",
+   "gluteal"
+  ],
+  "istruzioni": [
+   "Gambe molto larghe, piede destro girato in fuori, braccia aperte di lato.",
+   "Piega il ginocchio destro sopra la caviglia e porta la mano destra a terra, vicino al piede.",
+   "Allunga il braccio sinistro sopra la testa, in linea con la gamba tesa. Resta 20-30 secondi respirando, poi cambia lato."
+  ],
+  "istruzioni_en": [
+   "Stand with your legs very wide, right foot turned out, arms out to the sides.",
+   "Bend your right knee over your ankle and bring your right hand to the floor, next to your foot.",
+   "Reach your left arm over your head, in line with your straight leg. Hold for 20-30 seconds while breathing, then switch sides."
+  ],
+  "istruzioni_el": [
+   "Πόδια πολύ ανοιχτά, δεξί πέλμα στραμμένο προς τα έξω, χέρια ανοιχτά στο πλάι.",
+   "Λύγισε το δεξί γόνατο πάνω από τον αστράγαλο και φέρε το δεξί χέρι στο πάτωμα, δίπλα στο πέλμα.",
+   "Τέντωσε το αριστερό χέρι πάνω από το κεφάλι, σε ευθεία με το τεντωμένο πόδι. Μείνε 20-30 δευτερόλεπτα αναπνέοντας, μετά άλλαξε πλευρά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Happy_Baby_Pose",
+  "nome": "Happy baby",
+  "nome_en": "Happy Baby Pose",
+  "nome_el": "Στάση του χαρούμενου μωρού",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "principiante",
+  "attrezzi": [],
+  "muscoli": [
+   "gluteal"
+  ],
+  "muscoli_secondari": [
+   "adductors",
+   "lower-back"
+  ],
+  "istruzioni": [
+   "Sdraiati sulla schiena e porta le ginocchia verso le ascelle, larghe più del busto.",
+   "Afferra le caviglie o i piedi dall'interno, con le piante rivolte verso l'alto.",
+   "Tieni la schiena a terra e tira piano le ginocchia verso il pavimento. Resta 30-60 secondi respirando."
+  ],
+  "istruzioni_en": [
+   "Lie on your back and bring your knees towards your armpits, wider than your torso.",
+   "Grab your ankles or feet from the inside, with your soles facing up.",
+   "Keep your back on the floor and gently pull your knees towards the ground. Hold for 30-60 seconds while breathing."
+  ],
+  "istruzioni_el": [
+   "Ξάπλωσε ανάσκελα και φέρε τα γόνατα προς τις μασχάλες, πιο ανοιχτά από τον κορμό.",
+   "Πιάσε τους αστραγάλους ή τα πέλματα από μέσα, με τις πατούσες προς τα πάνω.",
+   "Κράτα την πλάτη στο πάτωμα και τράβα απαλά τα γόνατα προς το έδαφος. Μείνε 30-60 δευτερόλεπτα αναπνέοντας."
+  ],
+  "immagini": [],
+  "nuovo": true
  }
 ]

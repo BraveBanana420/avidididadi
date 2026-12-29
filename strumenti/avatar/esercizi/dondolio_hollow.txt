@@ -1,0 +1,333 @@
+# dondolio in hollow: il corpo resta una barchetta rigida e dondola sulla schiena
+muscoli addominali
+muscoli_secondari obliqui quadricipiti
+durata 2
+tre_d si
+elastico 0
+morbido 0.02
+camera_yaw 72
+camera_altezza 10
+camera_centro 0 0.30 -0.02
+zoom 0.95
+gomiti 0.3 1 0
+piedi_pitch 62
+tempo 0.000
+bacino 0 0.1224 0.0000
+bacino_pitch -94.00
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 0.050
+bacino 0 0.1221 0.0043
+bacino_pitch -91.97
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 0.100
+bacino 0 0.1216 0.0085
+bacino_pitch -89.98
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 0.150
+bacino 0 0.1212 0.0125
+bacino_pitch -88.10
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 0.200
+bacino 0 0.1207 0.0161
+bacino_pitch -86.36
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 0.250
+bacino 0 0.1202 0.0193
+bacino_pitch -84.81
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 0.300
+bacino 0 0.1198 0.0220
+bacino_pitch -83.48
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 0.350
+bacino 0 0.1193 0.0241
+bacino_pitch -82.42
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 0.400
+bacino 0 0.1190 0.0257
+bacino_pitch -81.64
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 0.450
+bacino 0 0.1188 0.0266
+bacino_pitch -81.16
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 0.500
+bacino 0 0.1187 0.0269
+bacino_pitch -81.00
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 0.550
+bacino 0 0.1188 0.0266
+bacino_pitch -81.16
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 0.600
+bacino 0 0.1190 0.0257
+bacino_pitch -81.64
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 0.650
+bacino 0 0.1193 0.0241
+bacino_pitch -82.42
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 0.700
+bacino 0 0.1198 0.0220
+bacino_pitch -83.48
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 0.750
+bacino 0 0.1202 0.0193
+bacino_pitch -84.81
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 0.800
+bacino 0 0.1207 0.0161
+bacino_pitch -86.36
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 0.850
+bacino 0 0.1212 0.0125
+bacino_pitch -88.10
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 0.900
+bacino 0 0.1217 0.0085
+bacino_pitch -89.98
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 0.950
+bacino 0 0.1221 0.0043
+bacino_pitch -91.97
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.000
+bacino 0 0.1224 0.0000
+bacino_pitch -94.00
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.050
+bacino 0 0.1227 -0.0044
+bacino_pitch -96.03
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.100
+bacino 0 0.1228 -0.0086
+bacino_pitch -98.02
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.150
+bacino 0 0.1230 -0.0127
+bacino_pitch -99.90
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.200
+bacino 0 0.1245 -0.0166
+bacino_pitch -101.64
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.250
+bacino 0 0.1272 -0.0204
+bacino_pitch -103.19
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.300
+bacino 0 0.1312 -0.0241
+bacino_pitch -104.52
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.350
+bacino 0 0.1359 -0.0275
+bacino_pitch -105.58
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.400
+bacino 0 0.1408 -0.0304
+bacino_pitch -106.36
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.450
+bacino 0 0.1440 -0.0323
+bacino_pitch -106.84
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.500
+bacino 0 0.1452 -0.0329
+bacino_pitch -107.00
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.550
+bacino 0 0.1440 -0.0323
+bacino_pitch -106.84
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.600
+bacino 0 0.1408 -0.0304
+bacino_pitch -106.36
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.650
+bacino 0 0.1359 -0.0275
+bacino_pitch -105.58
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.700
+bacino 0 0.1312 -0.0241
+bacino_pitch -104.52
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.750
+bacino 0 0.1272 -0.0204
+bacino_pitch -103.19
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.800
+bacino 0 0.1245 -0.0166
+bacino_pitch -101.64
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.850
+bacino 0 0.1230 -0.0127
+bacino_pitch -99.90
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.900
+bacino 0 0.1228 -0.0086
+bacino_pitch -98.02
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
+tempo 1.950
+bacino 0 0.1227 -0.0044
+bacino_pitch -96.03
+schiena 29
+testa 12
+anca 23 2 1
+mani_tronco 0.1700 0.6005 0.0354
+respiro 0.4
