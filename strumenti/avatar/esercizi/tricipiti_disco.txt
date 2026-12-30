@@ -14,112 +14,138 @@ piedi 0.14 0.09 0
 piedi_yaw 12
 ginocchia 0.25 0 1
 gomiti 0.45 0.5 1
-pezzo tra_mani tubo 0 0 -0.018 0 0 0.018 0.150 nero
-pezzo tra_mani tubo 0 0 -0.023 0 0 0.023 0.05 rosso
+pezzo mobile tubo 0 0 -0.018 0 0 0.018 0.150 nero
+pezzo mobile tubo 0 0 -0.023 0 0 0.023 0.05 rosso
 tempo 0.000
 bacino 0 .957 0
 bacino_pitch 1
 schiena 1.00
 testa 2
-mani_mondo 0.1650 1.6402 -0.1071
+mani_mondo 0.1650 1.7242 -0.1257
 scapole 0.03 0
 respiro 1.00
+mobile 0 1.7012 -0.2002
+mobile_giro 162.82 0 0
 tempo 0.100
 bacino 0 .957 0
 bacino_pitch 1
 schiena 1.00
 testa 2
-mani_mondo 0.1650 1.6402 -0.1071
+mani_mondo 0.1650 1.7242 -0.1257
 scapole 0.03 0
 respiro 1.00
+mobile 0 1.7012 -0.2002
+mobile_giro 162.79 0 0
 tempo 0.200
 bacino 0 .957 0
 bacino_pitch 1
 schiena 1.00
 testa 2
-mani_mondo 0.1650 1.6405 -0.1073
+mani_mondo 0.1650 1.7245 -0.1258
 scapole 0.03 0
 respiro 1.00
+mobile 0 1.7036 -0.2010
+mobile_giro 163.19 0 0
 tempo 0.300
 bacino 0 .957 0
 bacino_pitch 1
 schiena 0.97
 testa 2
-mani_mondo 0.1650 1.6483 -0.1123
+mani_mondo 0.1650 1.7317 -0.1282
 scapole 0.03 0
 respiro 0.98
+mobile 0 1.7155 -0.2046
+mobile_giro 165.38 0 0
 tempo 0.400
 bacino 0 .957 0
 bacino_pitch 1
 schiena 0.87
 testa 2
-mani_mondo 0.1650 1.6735 -0.1266
+mani_mondo 0.1650 1.7548 -0.1347
 scapole 0.03 0
 respiro 0.94
+mobile 0 1.7460 -0.2120
+mobile_giro 170.87 0 0
 tempo 0.500
 bacino 0 .957 0
 bacino_pitch 1
 schiena 0.70
 testa 2
-mani_mondo 0.1650 1.7219 -0.1465
+mani_mondo 0.1650 1.7973 -0.1419
 scapole 0.03 0
 respiro 0.85
+mobile 0 1.8004 -0.2186
+mobile_giro 180.48 0 0
 tempo 0.600
 bacino 0 .957 0
 bacino_pitch 1
 schiena 0.45
 testa 2
-mani_mondo 0.1650 1.7932 -0.1608
+mani_mondo 0.1650 1.8568 -0.1419
 scapole 0.03 0
 respiro 0.72
+mobile 0 1.8771 -0.2139
+mobile_giro 193.98 0 0
 tempo 0.700
 bacino 0 .957 0
 bacino_pitch 1
 schiena 0.16
 testa 2
-mani_mondo 0.1650 1.8784 -0.1556
+mani_mondo 0.1650 1.9246 -0.1266
 scapole 0.03 0
 respiro 0.58
+mobile 0 1.9617 -0.1901
+mobile_giro 209.49 0 0
 tempo 0.800
 bacino 0 .957 0
 bacino_pitch 1
 schiena -0.16
 testa 2
-mani_mondo 0.1650 1.9605 -0.1238
+mani_mondo 0.1650 1.9878 -0.0931
 scapole 0.03 0
 respiro 0.42
+mobile 0 2.0398 -0.1446
+mobile_giro 225.54 0 0
 tempo 0.900
 bacino 0 .957 0
 bacino_pitch 1
 schiena -0.45
 testa 2
-mani_mondo 0.1650 2.0230 -0.0717
+mani_mondo 0.1650 2.0352 -0.0469
 scapole 0.03 0
 respiro 0.28
+mobile 0 2.0996 -0.0845
+mobile_giro 240.91 0 0
 tempo 1.000
 bacino 0 .957 0
 bacino_pitch 1
 schiena -0.70
 testa 2
-mani_mondo 0.1650 2.0593 -0.0150
+mani_mondo 0.1650 2.0629 0.0002
 scapole 0.03 0
 respiro 0.15
+mobile 0 2.1356 -0.0220
+mobile_giro 254.61 0 0
 tempo 1.100
 bacino 0 .957 0
 bacino_pitch 1
 schiena -0.87
 testa 2
-mani_mondo 0.1650 2.0745 0.0306
+mani_mondo 0.1650 2.0750 0.0373
 scapole 0.03 0
 respiro 0.06
+mobile 0 2.1504 0.0282
+mobile_giro 265.65 0 0
 tempo 1.200
 bacino 0 .957 0
 bacino_pitch 1
 schiena -0.97
 testa 2
-mani_mondo 0.1650 2.0788 0.0570
+mani_mondo 0.1650 2.0787 0.0587
 scapole 0.03 0
 respiro 0.02
+mobile 0 2.1524 0.0567
+mobile_giro 271.11 0 0
 tempo 1.300
 bacino 0 .957 0
 bacino_pitch 1
@@ -128,6 +154,8 @@ testa 2
 mani_mondo 0.1650 2.0795 0.0655
 scapole 0.03 0
 respiro 0.00
+mobile 0 2.1514 0.0661
+mobile_giro 271.99 0 0
 tempo 1.400
 bacino 0 .957 0
 bacino_pitch 1
@@ -136,6 +164,8 @@ testa 2
 mani_mondo 0.1650 2.0795 0.0658
 scapole 0.03 0
 respiro 0.00
+mobile 0 2.1512 0.0681
+mobile_giro 272.22 0 0
 tempo 1.500
 bacino 0 .957 0
 bacino_pitch 1
@@ -144,6 +174,8 @@ testa 2
 mani_mondo 0.1650 2.0795 0.0658
 scapole 0.03 0
 respiro 0.00
+mobile 0 2.1510 0.0683
+mobile_giro 272.31 0 0
 tempo 1.600
 bacino 0 .957 0
 bacino_pitch 1
@@ -152,6 +184,8 @@ testa 2
 mani_mondo 0.1650 2.0795 0.0658
 scapole 0.03 0
 respiro 0.00
+mobile 0 2.1509 0.0683
+mobile_giro 272.39 0 0
 tempo 1.700
 bacino 0 .957 0
 bacino_pitch 1
@@ -160,131 +194,165 @@ testa 2
 mani_mondo 0.1650 2.0795 0.0658
 scapole 0.03 0
 respiro 0.00
+mobile 0 2.1509 0.0679
+mobile_giro 272.42 0 0
 tempo 1.800
 bacino 0 .957 0
 bacino_pitch 1
 schiena -0.99
 testa 2
-mani_mondo 0.1650 2.0793 0.0633
+mani_mondo 0.1650 2.0793 0.0638
 scapole 0.03 0
 respiro 0.00
+mobile 0 2.1513 0.0641
+mobile_giro 272.16 0 0
 tempo 1.900
 bacino 0 .957 0
 bacino_pitch 1
 schiena -0.94
 testa 2
-mani_mondo 0.1650 2.0777 0.0484
+mani_mondo 0.1650 2.0777 0.0517
 scapole 0.03 0
 respiro 0.03
+mobile 0 2.1526 0.0506
+mobile_giro 271.04 0 0
 tempo 2.000
 bacino 0 .957 0
 bacino_pitch 1
 schiena -0.81
 testa 2
-mani_mondo 0.1650 2.0706 0.0153
+mani_mondo 0.1650 2.0717 0.0249
 scapole 0.03 0
 respiro 0.09
+mobile 0 2.1472 0.0129
+mobile_giro 262.83 0 0
 tempo 2.100
 bacino 0 .957 0
 bacino_pitch 1
 schiena -0.62
 testa 2
-mani_mondo 0.1650 2.0498 -0.0337
+mani_mondo 0.1650 2.0555 -0.0151
 scapole 0.03 0
 respiro 0.19
+mobile 0 2.1254 -0.0419
+mobile_giro 250.81 0 0
 tempo 2.200
 bacino 0 .957 0
 bacino_pitch 1
 schiena -0.37
 testa 2
-mani_mondo 0.1650 2.0070 -0.0886
+mani_mondo 0.1650 2.0230 -0.0614
 scapole 0.03 0
 respiro 0.32
+mobile 0 2.0841 -0.1027
+mobile_giro 237.06 0 0
 tempo 2.300
 bacino 0 .957 0
 bacino_pitch 1
 schiena -0.07
 testa 2
-mani_mondo 0.1650 1.9405 -0.1345
+mani_mondo 0.1650 1.9725 -0.1034
 scapole 0.03 0
 respiro 0.46
+mobile 0 2.0218 -0.1584
+mobile_giro 221.99 0 0
 tempo 2.400
 bacino 0 .957 0
 bacino_pitch 1
 schiena 0.22
 testa 2
-mani_mondo 0.1650 1.8592 -0.1589
+mani_mondo 0.1650 1.9096 -0.1316
 scapole 0.03 0
 respiro 0.61
+mobile 0 1.9441 -0.1987
+mobile_giro 206.49 0 0
 tempo 2.500
 bacino 0 .957 0
 bacino_pitch 1
 schiena 0.50
 testa 2
-mani_mondo 0.1650 1.7790 -0.1593
+mani_mondo 0.1650 1.8451 -0.1429
 scapole 0.03 0
 respiro 0.75
+mobile 0 1.8628 -0.2166
+mobile_giro 191.81 0 0
 tempo 2.600
 bacino 0 .957 0
 bacino_pitch 1
 schiena 0.72
 testa 2
-mani_mondo 0.1650 1.7137 -0.1438
+mani_mondo 0.1650 1.7902 -0.1411
 scapole 0.03 0
 respiro 0.86
+mobile 0 1.7931 -0.2176
+mobile_giro 179.56 0 0
 tempo 2.700
 bacino 0 .957 0
 bacino_pitch 1
 schiena 0.88
 testa 2
-mani_mondo 0.1650 1.6700 -0.1247
+mani_mondo 0.1650 1.7517 -0.1339
 scapole 0.03 0
 respiro 0.94
+mobile 0 1.7429 -0.2111
+mobile_giro 170.67 0 0
 tempo 2.800
 bacino 0 .957 0
 bacino_pitch 1
 schiena 0.97
 testa 2
-mani_mondo 0.1650 1.6474 -0.1117
+mani_mondo 0.1650 1.7309 -0.1280
 scapole 0.03 0
 respiro 0.99
+mobile 0 1.7143 -0.2042
+mobile_giro 165.45 0 0
 tempo 2.900
 bacino 0 .957 0
 bacino_pitch 1
 schiena 1.00
 testa 2
-mani_mondo 0.1650 1.6405 -0.1073
+mani_mondo 0.1650 1.7245 -0.1258
 scapole 0.03 0
 respiro 1.00
+mobile 0 1.7031 -0.2009
+mobile_giro 163.35 0 0
 tempo 3.000
 bacino 0 .957 0
 bacino_pitch 1
 schiena 1.00
 testa 2
-mani_mondo 0.1650 1.6402 -0.1071
+mani_mondo 0.1650 1.7242 -0.1257
 scapole 0.03 0
 respiro 1.00
+mobile 0 1.7015 -0.2003
+mobile_giro 163.03 0 0
 tempo 3.100
 bacino 0 .957 0
 bacino_pitch 1
 schiena 1.00
 testa 2
-mani_mondo 0.1650 1.6402 -0.1071
+mani_mondo 0.1650 1.7242 -0.1257
 scapole 0.03 0
 respiro 1.00
+mobile 0 1.7014 -0.2003
+mobile_giro 162.97 0 0
 tempo 3.200
 bacino 0 .957 0
 bacino_pitch 1
 schiena 1.00
 testa 2
-mani_mondo 0.1650 1.6402 -0.1071
+mani_mondo 0.1650 1.7242 -0.1257
 scapole 0.03 0
 respiro 1.00
+mobile 0 1.7013 -0.2003
+mobile_giro 162.91 0 0
 tempo 3.300
 bacino 0 .957 0
 bacino_pitch 1
 schiena 1.00
 testa 2
-mani_mondo 0.1650 1.6402 -0.1071
+mani_mondo 0.1650 1.7242 -0.1257
 scapole 0.03 0
 respiro 1.00
+mobile 0 1.7012 -0.2002
+mobile_giro 162.86 0 0

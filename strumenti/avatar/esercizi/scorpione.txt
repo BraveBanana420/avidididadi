@@ -176,11 +176,11 @@ ginocchia_sx 0.0000 -1.0000 0.0000
 respiro 0.87
 tempo 0.800
 bacino -0.0004 0.1409 0.0000
-bacino_pitch 89.47
+bacino_pitch 89.42
 bacino_yaw 90.00
 bacino_roll 90.00
 schiena -2.84
-torsione -0.42
+torsione -0.47
 laterale -0.11
 testa -14.57
 mani_mondo_dx 0.7450 0.0163 0.4700
@@ -196,12 +196,12 @@ ginocchia_sx 0.0042 -1.0000 0.0000
 respiro 0.80
 tempo 0.900
 bacino -0.0029 0.1530 0.0000
-bacino_pitch 86.36
+bacino_pitch 85.99
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena -2.15
-torsione -2.87
-laterale -0.73
+schiena -2.14
+torsione -3.24
+laterale -0.74
 testa -15.58
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -216,12 +216,12 @@ ginocchia_sx 0.0289 -0.9996 0.0000
 respiro 0.72
 tempo 1.000
 bacino -0.0092 0.1702 0.0000
-bacino_pitch 78.48
+bacino_pitch 77.30
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena -0.34
-torsione -9.14
-laterale -2.04
+schiena -0.30
+torsione -10.32
+laterale -2.05
 testa -16.70
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -229,19 +229,19 @@ piedi_dx 0.0198 0.5944 -0.5758
 piedi_pitch_dx 237.57
 piedi_yaw_dx 0.00
 ginocchia_dx -0.0213 -0.6063 -0.7949
-piedi_sx -0.1052 0.0771 -0.8668
+piedi_sx -0.1052 0.0771 -0.8670
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.0912 -0.9958 0.0000
 respiro 0.64
 tempo 1.100
 bacino -0.0197 0.1890 0.0000
-bacino_pitch 65.25
+bacino_pitch 62.72
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 3.25
-torsione -19.84
-laterale -3.30
+schiena 3.39
+torsione -22.37
+laterale -3.15
 testa -17.89
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -249,19 +249,19 @@ piedi_dx -0.0423 0.6600 -0.3950
 piedi_pitch_dx 262.82
 piedi_yaw_dx 0.00
 ginocchia_dx -0.0457 -0.4414 -0.8962
-piedi_sx -0.1112 0.0789 -0.8671
+piedi_sx -0.1112 0.0788 -0.8674
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.1932 -0.9812 0.0000
 respiro 0.55
 tempo 1.200
 bacino -0.0330 0.2043 0.0000
-bacino_pitch 48.47
+bacino_pitch 44.23
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 8.39
-torsione -33.51
-laterale -2.87
+schiena 8.58
+torsione -37.72
+laterale -2.24
 testa -19.11
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -269,19 +269,19 @@ piedi_dx -0.1476 0.6531 -0.2493
 piedi_pitch_dx 286.77
 piedi_yaw_dx 0.00
 ginocchia_dx -0.1034 -0.2196 -0.9701
-piedi_sx -0.1188 0.0810 -0.8677
+piedi_sx -0.1188 0.0810 -0.8680
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.3137 -0.9495 0.0000
 respiro 0.45
 tempo 1.300
 bacino -0.0465 0.2128 0.0000
-bacino_pitch 31.59
+bacino_pitch 25.61
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 13.42
-torsione -47.07
-laterale 0.07
+schiena 13.34
+torsione -52.89
+laterale 1.45
 testa -20.30
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -289,19 +289,19 @@ piedi_dx -0.2877 0.6350 -0.1148
 piedi_pitch_dx 309.60
 piedi_yaw_dx -0.27
 ginocchia_dx -0.1799 0.0652 -0.9815
-piedi_sx -0.1264 0.0832 -0.8680
+piedi_sx -0.1263 0.0832 -0.8680
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.4214 -0.9069 0.0000
 respiro 0.36
 tempo 1.400
 bacino -0.0574 0.2150 0.0000
-bacino_pitch 17.87
+bacino_pitch 10.49
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 16.75
-torsione -57.74
-laterale 4.24
+schiena 16.10
+torsione -64.85
+laterale 6.33
 testa -21.42
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -309,19 +309,19 @@ piedi_dx -0.4111 0.6090 -0.0067
 piedi_pitch_dx 329.57
 piedi_yaw_dx -6.28
 ginocchia_dx -0.2246 0.2794 -0.9335
-piedi_sx -0.1325 0.0851 -0.8678
+piedi_sx -0.1324 0.0851 -0.8673
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.4977 -0.8674 0.0000
 respiro 0.28
 tempo 1.500
 bacino -0.0645 0.2150 0.0000
-bacino_pitch 8.92
+bacino_pitch 0.62
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 18.32
-torsione -64.52
-laterale 7.72
+schiena 17.07
+torsione -72.52
+laterale 10.25
 testa -22.43
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -329,19 +329,19 @@ piedi_dx -0.4935 0.5587 0.0711
 piedi_pitch_dx 345.81
 piedi_yaw_dx -17.88
 ginocchia_dx -0.2375 0.3966 -0.8867
-piedi_sx -0.1365 0.0863 -0.8674
+piedi_sx -0.1363 0.0863 -0.8664
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.5420 -0.8404 0.0000
 respiro 0.20
 tempo 1.600
 bacino -0.0682 0.2150 0.0000
-bacino_pitch 4.32
+bacino_pitch -4.44
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 18.90
-torsione -67.96
-laterale 9.71
+schiena 17.27
+torsione -76.45
+laterale 12.43
 testa -23.29
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -349,19 +349,19 @@ piedi_dx -0.5560 0.4542 0.1296
 piedi_pitch_dx 358.76
 piedi_yaw_dx -27.88
 ginocchia_dx -0.2498 0.4855 -0.8378
-piedi_sx -0.1385 0.0869 -0.8670
+piedi_sx -0.1383 0.0870 -0.8659
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.5632 -0.8263 0.0000
 respiro 0.13
 tempo 1.700
 bacino -0.0696 0.2150 0.0000
-bacino_pitch 2.55
+bacino_pitch -6.39
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.08
-torsione -69.29
-laterale 10.50
+schiena 17.28
+torsione -77.97
+laterale 13.30
 testa -23.97
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -369,19 +369,19 @@ piedi_dx -0.6011 0.3411 0.1705
 piedi_pitch_dx 368.49
 piedi_yaw_dx -33.04
 ginocchia_dx -0.2596 0.5505 -0.7935
-piedi_sx -0.1393 0.0872 -0.8669
+piedi_sx -0.1391 0.0872 -0.8656
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.5710 -0.8209 0.0000
 respiro 0.08
 tempo 1.800
 bacino -0.0699 0.2150 0.0000
-bacino_pitch 2.08
+bacino_pitch -6.91
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.12
-torsione -69.64
-laterale 10.72
+schiena 17.28
+torsione -78.37
+laterale 13.53
 testa -24.47
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -389,19 +389,19 @@ piedi_dx -0.6312 0.2484 0.1965
 piedi_pitch_dx 375.23
 piedi_yaw_dx -34.69
 ginocchia_dx -0.2661 0.5934 -0.7597
-piedi_sx -0.1395 0.0872 -0.8668
+piedi_sx -0.1393 0.0873 -0.8656
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.5731 -0.8195 0.0000
 respiro 0.04
 tempo 1.900
 bacino -0.0700 0.2150 0.0000
-bacino_pitch 2.01
+bacino_pitch -6.99
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione -69.69
-laterale 10.75
+schiena 17.28
+torsione -78.44
+laterale 13.57
 testa -24.79
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -409,19 +409,19 @@ piedi_dx -0.6489 0.1869 0.2112
 piedi_pitch_dx 379.36
 piedi_yaw_dx -34.98
 ginocchia_dx -0.2696 0.6184 -0.7382
-piedi_sx -0.1395 0.0872 -0.8668
+piedi_sx -0.1393 0.0873 -0.8656
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.5734 -0.8192 0.0000
 respiro 0.02
 tempo 2.000
 bacino -0.0700 0.2150 0.0000
-bacino_pitch 2.00
+bacino_pitch -7.00
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione -69.70
-laterale 10.76
+schiena 17.28
+torsione -78.44
+laterale 13.57
 testa -24.95
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -429,19 +429,19 @@ piedi_dx -0.6575 0.1556 0.2180
 piedi_pitch_dx 381.39
 piedi_yaw_dx -35.00
 ginocchia_dx -0.2712 0.6302 -0.7275
-piedi_sx -0.1395 0.0872 -0.8668
+piedi_sx -0.1393 0.0873 -0.8656
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.5735 -0.8192 0.0000
 respiro 0.00
 tempo 2.100
 bacino -0.0700 0.2150 0.0000
-bacino_pitch 2.00
+bacino_pitch -7.00
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione -69.70
-laterale 10.76
+schiena 17.28
+torsione -78.44
+laterale 13.57
 testa -25.00
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -449,19 +449,19 @@ piedi_dx -0.6599 0.1464 0.2199
 piedi_pitch_dx 381.98
 piedi_yaw_dx -35.00
 ginocchia_dx -0.2716 0.6336 -0.7244
-piedi_sx -0.1395 0.0872 -0.8668
+piedi_sx -0.1393 0.0873 -0.8656
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.5735 -0.8192 0.0000
 respiro 0.00
 tempo 2.200
 bacino -0.0700 0.2150 0.0000
-bacino_pitch 2.00
+bacino_pitch -7.00
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione -69.70
-laterale 10.76
+schiena 17.28
+torsione -78.44
+laterale 13.57
 testa -25.00
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -469,19 +469,19 @@ piedi_dx -0.6600 0.1460 0.2200
 piedi_pitch_dx 382.00
 piedi_yaw_dx -35.00
 ginocchia_dx -0.2716 0.6338 -0.7243
-piedi_sx -0.1395 0.0872 -0.8668
+piedi_sx -0.1393 0.0873 -0.8656
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.5735 -0.8192 0.0000
 respiro 0.00
 tempo 2.300
 bacino -0.0700 0.2150 0.0000
-bacino_pitch 2.00
+bacino_pitch -7.00
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione -69.70
-laterale 10.76
+schiena 17.28
+torsione -78.44
+laterale 13.57
 testa -25.00
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -489,19 +489,19 @@ piedi_dx -0.6600 0.1460 0.2200
 piedi_pitch_dx 382.00
 piedi_yaw_dx -35.00
 ginocchia_dx -0.2716 0.6338 -0.7243
-piedi_sx -0.1395 0.0872 -0.8668
+piedi_sx -0.1393 0.0873 -0.8656
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.5735 -0.8192 0.0000
 respiro 0.00
 tempo 2.400
 bacino -0.0700 0.2150 0.0000
-bacino_pitch 2.00
+bacino_pitch -7.00
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione -69.70
-laterale 10.76
+schiena 17.28
+torsione -78.44
+laterale 13.57
 testa -25.00
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -509,19 +509,19 @@ piedi_dx -0.6600 0.1460 0.2200
 piedi_pitch_dx 382.00
 piedi_yaw_dx -35.00
 ginocchia_dx -0.2716 0.6338 -0.7243
-piedi_sx -0.1395 0.0872 -0.8668
+piedi_sx -0.1393 0.0873 -0.8656
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.5735 -0.8192 0.0000
 respiro 0.00
 tempo 2.500
 bacino -0.0700 0.2150 0.0000
-bacino_pitch 2.00
+bacino_pitch -7.00
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione -69.70
-laterale 10.76
+schiena 17.28
+torsione -78.44
+laterale 13.57
 testa -25.00
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -529,19 +529,19 @@ piedi_dx -0.6599 0.1463 0.2199
 piedi_pitch_dx 381.98
 piedi_yaw_dx -35.00
 ginocchia_dx -0.2716 0.6336 -0.7244
-piedi_sx -0.1395 0.0872 -0.8668
+piedi_sx -0.1393 0.0873 -0.8656
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.5735 -0.8192 0.0000
 respiro 0.00
 tempo 2.600
 bacino -0.0700 0.2150 0.0000
-bacino_pitch 2.00
+bacino_pitch -7.00
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione -69.70
-laterale 10.76
+schiena 17.28
+torsione -78.44
+laterale 13.57
 testa -24.96
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -549,19 +549,19 @@ piedi_dx -0.6581 0.1533 0.2185
 piedi_pitch_dx 381.53
 piedi_yaw_dx -35.00
 ginocchia_dx -0.2713 0.6311 -0.7267
-piedi_sx -0.1395 0.0872 -0.8668
+piedi_sx -0.1393 0.0873 -0.8656
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.5735 -0.8192 0.0000
 respiro 0.00
 tempo 2.700
 bacino -0.0700 0.2150 0.0000
-bacino_pitch 2.00
+bacino_pitch -7.00
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione -69.70
-laterale 10.75
+schiena 17.28
+torsione -78.44
+laterale 13.57
 testa -24.84
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -569,19 +569,19 @@ piedi_dx -0.6516 0.1773 0.2133
 piedi_pitch_dx 379.98
 piedi_yaw_dx -34.99
 ginocchia_dx -0.2701 0.6221 -0.7349
-piedi_sx -0.1395 0.0872 -0.8668
+piedi_sx -0.1393 0.0873 -0.8656
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.5735 -0.8192 0.0000
 respiro 0.01
 tempo 2.800
 bacino -0.0700 0.2150 0.0000
-bacino_pitch 2.04
+bacino_pitch -6.96
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione -69.67
-laterale 10.74
+schiena 17.28
+torsione -78.41
+laterale 13.55
 testa -24.59
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -589,19 +589,19 @@ piedi_dx -0.6380 0.2253 0.2022
 piedi_pitch_dx 376.80
 piedi_yaw_dx -34.85
 ginocchia_dx -0.2674 0.6031 -0.7515
-piedi_sx -0.1395 0.0872 -0.8668
+piedi_sx -0.1393 0.0873 -0.8656
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.5733 -0.8193 0.0000
 respiro 0.03
 tempo 2.900
 bacino -0.0698 0.2150 0.0000
-bacino_pitch 2.27
+bacino_pitch -6.70
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.10
-torsione -69.50
-laterale 10.63
+schiena 17.28
+torsione -78.21
+laterale 13.44
 testa -24.20
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -609,19 +609,19 @@ piedi_dx -0.6151 0.2998 0.1827
 piedi_pitch_dx 371.59
 piedi_yaw_dx -34.00
 ginocchia_dx -0.2627 0.5705 -0.7782
-piedi_sx -0.1394 0.0872 -0.8668
+piedi_sx -0.1392 0.0873 -0.8656
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.5723 -0.8201 0.0000
 respiro 0.06
 tempo 3.000
 bacino -0.0691 0.2150 0.0000
-bacino_pitch 3.19
+bacino_pitch -5.69
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.02
-torsione -68.81
-laterale 10.21
+schiena 17.28
+torsione -77.42
+laterale 12.99
 testa -23.65
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -629,19 +629,19 @@ piedi_dx -0.5806 0.3964 0.1521
 piedi_pitch_dx 364.02
 piedi_yaw_dx -31.04
 ginocchia_dx -0.2551 0.5209 -0.8146
-piedi_sx -0.1390 0.0871 -0.8669
+piedi_sx -0.1388 0.0871 -0.8657
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.5682 -0.8229 0.0000
 respiro 0.10
 tempo 3.100
 bacino -0.0670 0.2150 0.0000
-bacino_pitch 5.76
+bacino_pitch -2.85
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 18.74
-torsione -66.89
-laterale 9.07
+schiena 17.23
+torsione -75.22
+laterale 11.74
 testa -22.96
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -649,19 +649,19 @@ piedi_dx -0.5326 0.5003 0.1079
 piedi_pitch_dx 353.86
 piedi_yaw_dx -24.32
 ginocchia_dx -0.2449 0.4520 -0.8577
-piedi_sx -0.1379 0.0867 -0.8671
+piedi_sx -0.1377 0.0868 -0.8660
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.5567 -0.8307 0.0000
 respiro 0.16
 tempo 3.200
 bacino -0.0627 0.2150 0.0000
-bacino_pitch 11.24
+bacino_pitch 3.18
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 17.97
-torsione -62.78
-laterale 6.77
+schiena 16.89
+torsione -70.53
+laterale 9.18
 testa -22.12
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -669,19 +669,19 @@ piedi_dx -0.4698 0.5825 0.0485
 piedi_pitch_dx 341.01
 piedi_yaw_dx -14.04
 ginocchia_dx -0.2337 0.3633 -0.9019
-piedi_sx -0.1355 0.0860 -0.8675
+piedi_sx -0.1353 0.0860 -0.8667
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.5309 -0.8474 0.0000
 respiro 0.22
 tempo 3.300
 bacino -0.0552 0.2148 0.0000
-bacino_pitch 20.59
+bacino_pitch 13.49
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 16.17
-torsione -55.65
-laterale 3.29
+schiena 15.66
+torsione -62.50
+laterale 5.24
 testa -21.18
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -689,19 +689,19 @@ piedi_dx -0.3867 0.6154 -0.0284
 piedi_pitch_dx 325.35
 piedi_yaw_dx -4.18
 ginocchia_dx -0.2184 0.2412 -0.9456
-piedi_sx -0.1313 0.0847 -0.8679
+piedi_sx -0.1312 0.0847 -0.8675
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.4833 -0.8754 0.0000
 respiro 0.29
 tempo 3.400
 bacino -0.0447 0.2121 0.0000
-bacino_pitch 33.76
+bacino_pitch 28.01
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 12.81
-torsione -45.35
-laterale -0.45
+schiena 12.79
+torsione -50.96
+laterale 0.82
 testa -20.14
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -709,19 +709,19 @@ piedi_dx -0.2685 0.6380 -0.1319
 piedi_pitch_dx 306.62
 piedi_yaw_dx -0.09
 ginocchia_dx -0.1706 0.0279 -0.9850
-piedi_sx -0.1254 0.0830 -0.8680
+piedi_sx -0.1254 0.0829 -0.8680
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.4084 -0.9128 0.0000
 respiro 0.37
 tempo 3.500
 bacino -0.0324 0.2038 0.0000
-bacino_pitch 49.27
+bacino_pitch 45.10
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 8.14
-torsione -32.87
-laterale -2.95
+schiena 8.33
+torsione -36.99
+laterale -2.35
 testa -19.05
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -729,19 +729,19 @@ piedi_dx -0.1417 0.6537 -0.2558
 piedi_pitch_dx 285.69
 piedi_yaw_dx 0.00
 ginocchia_dx -0.0999 -0.2320 -0.9676
-piedi_sx -0.1184 0.0809 -0.8677
+piedi_sx -0.1184 0.0809 -0.8679
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.3082 -0.9513 0.0000
 respiro 0.46
 tempo 3.600
 bacino -0.0202 0.1898 0.0000
-bacino_pitch 64.54
+bacino_pitch 61.94
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 3.45
-torsione -20.41
-laterale -3.33
+schiena 3.60
+torsione -23.02
+laterale -3.17
 testa -17.95
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -749,18 +749,18 @@ piedi_dx -0.0456 0.6600 -0.3884
 piedi_pitch_dx 263.90
 piedi_yaw_dx 0.00
 ginocchia_dx -0.0472 -0.4340 -0.8997
-piedi_sx -0.1115 0.0789 -0.8671
+piedi_sx -0.1115 0.0789 -0.8674
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.1985 -0.9801 0.0000
 respiro 0.54
 tempo 3.700
 bacino -0.0104 0.1727 0.0000
-bacino_pitch 76.98
+bacino_pitch 75.64
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 0.04
-torsione -10.35
+schiena 0.09
+torsione -11.68
 laterale -2.25
 testa -16.86
 mani_mondo_dx 0.7450 0.0163 0.4700
@@ -769,19 +769,19 @@ piedi_dx 0.0122 0.6099 -0.5487
 piedi_pitch_dx 241.09
 piedi_yaw_dx 0.00
 ginocchia_dx -0.0242 -0.5833 -0.8119
-piedi_sx -0.1059 0.0773 -0.8668
+piedi_sx -0.1059 0.0773 -0.8670
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.1030 -0.9947 0.0000
 respiro 0.63
 tempo 3.800
 bacino -0.0039 0.1565 0.0000
-bacino_pitch 85.04
+bacino_pitch 84.54
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena -1.86
-torsione -3.91
-laterale -0.97
+schiena -1.85
+torsione -4.42
+laterale -0.99
 testa -15.82
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -789,19 +789,19 @@ piedi_dx 0.0564 0.4897 -0.7186
 piedi_pitch_dx 218.39
 piedi_yaw_dx 0.00
 ginocchia_dx -0.0081 -0.7286 -0.6849
-piedi_sx -0.1022 0.0762 -0.8670
+piedi_sx -0.1022 0.0762 -0.8671
 piedi_pitch_sx 160
 piedi_yaw_sx 0
 ginocchia_sx 0.0394 -0.9992 0.0000
 respiro 0.71
 tempo 3.900
 bacino -0.0009 0.1441 0.0000
-bacino_pitch 88.88
+bacino_pitch 88.77
 bacino_yaw 90.00
 bacino_roll 90.00
 schiena -2.70
-torsione -0.88
-laterale -0.23
+torsione -0.99
+laterale -0.24
 testa -14.88
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -816,7 +816,7 @@ ginocchia_sx 0.0089 -1.0000 0.0000
 respiro 0.78
 tempo 4.000
 bacino -0.0000 0.1365 0.0000
-bacino_pitch 89.94
+bacino_pitch 89.93
 bacino_yaw 90.00
 bacino_roll 90.00
 schiena -2.97
@@ -1136,11 +1136,11 @@ ginocchia_dx -0.0000 -1.0000 0.0000
 respiro 0.87
 tempo 5.600
 bacino 0.0004 0.1409 0.0000
-bacino_pitch 90.53
+bacino_pitch 90.58
 bacino_yaw 90.00
 bacino_roll 90.00
 schiena -2.84
-torsione 0.42
+torsione 0.47
 laterale 0.11
 testa -14.57
 mani_mondo_dx 0.7450 0.0163 0.4700
@@ -1156,12 +1156,12 @@ ginocchia_dx -0.0042 -1.0000 0.0000
 respiro 0.80
 tempo 5.700
 bacino 0.0029 0.1530 0.0000
-bacino_pitch 93.64
+bacino_pitch 94.01
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena -2.15
-torsione 2.87
-laterale 0.73
+schiena -2.14
+torsione 3.24
+laterale 0.74
 testa -15.58
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1176,12 +1176,12 @@ ginocchia_dx -0.0289 -0.9996 0.0000
 respiro 0.72
 tempo 5.800
 bacino 0.0092 0.1702 0.0000
-bacino_pitch 101.52
+bacino_pitch 102.70
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena -0.34
-torsione 9.14
-laterale 2.04
+schiena -0.30
+torsione 10.32
+laterale 2.05
 testa -16.70
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1189,19 +1189,19 @@ piedi_sx -0.0198 0.5944 -0.5758
 piedi_pitch_sx 237.57
 piedi_yaw_sx 0.00
 ginocchia_sx 0.0213 -0.6063 -0.7949
-piedi_dx 0.1052 0.0771 -0.8668
+piedi_dx 0.1052 0.0771 -0.8670
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.0912 -0.9958 0.0000
 respiro 0.64
 tempo 5.900
 bacino 0.0197 0.1890 0.0000
-bacino_pitch 114.75
+bacino_pitch 117.28
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 3.25
-torsione 19.84
-laterale 3.30
+schiena 3.39
+torsione 22.37
+laterale 3.15
 testa -17.89
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1209,19 +1209,19 @@ piedi_sx 0.0423 0.6600 -0.3950
 piedi_pitch_sx 262.82
 piedi_yaw_sx 0.00
 ginocchia_sx 0.0457 -0.4414 -0.8962
-piedi_dx 0.1112 0.0789 -0.8671
+piedi_dx 0.1112 0.0788 -0.8674
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.1932 -0.9812 0.0000
 respiro 0.55
 tempo 6.000
 bacino 0.0330 0.2043 0.0000
-bacino_pitch 131.53
+bacino_pitch 135.77
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 8.39
-torsione 33.51
-laterale 2.87
+schiena 8.58
+torsione 37.72
+laterale 2.24
 testa -19.11
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1229,19 +1229,19 @@ piedi_sx 0.1476 0.6531 -0.2493
 piedi_pitch_sx 286.77
 piedi_yaw_sx 0.00
 ginocchia_sx 0.1034 -0.2196 -0.9701
-piedi_dx 0.1188 0.0810 -0.8677
+piedi_dx 0.1188 0.0810 -0.8680
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.3137 -0.9495 0.0000
 respiro 0.45
 tempo 6.100
 bacino 0.0465 0.2128 0.0000
-bacino_pitch 148.41
+bacino_pitch 154.39
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 13.42
-torsione 47.07
-laterale -0.07
+schiena 13.34
+torsione 52.89
+laterale -1.45
 testa -20.30
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1249,19 +1249,19 @@ piedi_sx 0.2877 0.6350 -0.1148
 piedi_pitch_sx 309.60
 piedi_yaw_sx 0.27
 ginocchia_sx 0.1799 0.0652 -0.9815
-piedi_dx 0.1264 0.0832 -0.8680
+piedi_dx 0.1263 0.0832 -0.8680
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.4214 -0.9069 0.0000
 respiro 0.36
 tempo 6.200
 bacino 0.0574 0.2150 0.0000
-bacino_pitch 162.13
+bacino_pitch 169.51
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 16.75
-torsione 57.74
-laterale -4.24
+schiena 16.10
+torsione 64.85
+laterale -6.33
 testa -21.42
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1269,19 +1269,19 @@ piedi_sx 0.4111 0.6090 -0.0067
 piedi_pitch_sx 329.57
 piedi_yaw_sx 6.28
 ginocchia_sx 0.2246 0.2794 -0.9335
-piedi_dx 0.1325 0.0851 -0.8678
+piedi_dx 0.1324 0.0851 -0.8673
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.4977 -0.8674 0.0000
 respiro 0.28
 tempo 6.300
 bacino 0.0645 0.2150 0.0000
-bacino_pitch 171.08
+bacino_pitch 179.38
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 18.32
-torsione 64.52
-laterale -7.72
+schiena 17.07
+torsione 72.52
+laterale -10.25
 testa -22.43
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1289,19 +1289,19 @@ piedi_sx 0.4935 0.5587 0.0711
 piedi_pitch_sx 345.81
 piedi_yaw_sx 17.88
 ginocchia_sx 0.2375 0.3966 -0.8867
-piedi_dx 0.1365 0.0863 -0.8674
+piedi_dx 0.1363 0.0863 -0.8664
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.5420 -0.8404 0.0000
 respiro 0.20
 tempo 6.400
 bacino 0.0682 0.2150 0.0000
-bacino_pitch 175.68
+bacino_pitch 184.44
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 18.90
-torsione 67.96
-laterale -9.71
+schiena 17.27
+torsione 76.45
+laterale -12.43
 testa -23.29
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1309,19 +1309,19 @@ piedi_sx 0.5560 0.4542 0.1296
 piedi_pitch_sx 358.76
 piedi_yaw_sx 27.88
 ginocchia_sx 0.2498 0.4855 -0.8378
-piedi_dx 0.1385 0.0869 -0.8670
+piedi_dx 0.1383 0.0870 -0.8659
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.5632 -0.8263 0.0000
 respiro 0.13
 tempo 6.500
 bacino 0.0696 0.2150 0.0000
-bacino_pitch 177.45
+bacino_pitch 186.39
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.08
-torsione 69.29
-laterale -10.50
+schiena 17.28
+torsione 77.97
+laterale -13.30
 testa -23.97
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1329,19 +1329,19 @@ piedi_sx 0.6011 0.3411 0.1705
 piedi_pitch_sx 368.49
 piedi_yaw_sx 33.04
 ginocchia_sx 0.2596 0.5505 -0.7935
-piedi_dx 0.1393 0.0872 -0.8669
+piedi_dx 0.1391 0.0872 -0.8656
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.5710 -0.8209 0.0000
 respiro 0.08
 tempo 6.600
 bacino 0.0699 0.2150 0.0000
-bacino_pitch 177.92
+bacino_pitch 186.91
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.12
-torsione 69.64
-laterale -10.72
+schiena 17.28
+torsione 78.37
+laterale -13.53
 testa -24.47
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1349,19 +1349,19 @@ piedi_sx 0.6312 0.2484 0.1965
 piedi_pitch_sx 375.23
 piedi_yaw_sx 34.69
 ginocchia_sx 0.2661 0.5934 -0.7597
-piedi_dx 0.1395 0.0872 -0.8668
+piedi_dx 0.1393 0.0873 -0.8656
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.5731 -0.8195 0.0000
 respiro 0.04
 tempo 6.700
 bacino 0.0700 0.2150 0.0000
-bacino_pitch 177.99
+bacino_pitch 186.99
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione 69.69
-laterale -10.75
+schiena 17.28
+torsione 78.44
+laterale -13.57
 testa -24.79
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1369,19 +1369,19 @@ piedi_sx 0.6489 0.1869 0.2112
 piedi_pitch_sx 379.36
 piedi_yaw_sx 34.98
 ginocchia_sx 0.2696 0.6184 -0.7382
-piedi_dx 0.1395 0.0872 -0.8668
+piedi_dx 0.1393 0.0873 -0.8656
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.5734 -0.8192 0.0000
 respiro 0.02
 tempo 6.800
 bacino 0.0700 0.2150 0.0000
-bacino_pitch 178.00
+bacino_pitch 187.00
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione 69.70
-laterale -10.76
+schiena 17.28
+torsione 78.44
+laterale -13.57
 testa -24.95
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1389,19 +1389,19 @@ piedi_sx 0.6575 0.1556 0.2180
 piedi_pitch_sx 381.39
 piedi_yaw_sx 35.00
 ginocchia_sx 0.2712 0.6302 -0.7275
-piedi_dx 0.1395 0.0872 -0.8668
+piedi_dx 0.1393 0.0873 -0.8656
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.5735 -0.8192 0.0000
 respiro 0.00
 tempo 6.900
 bacino 0.0700 0.2150 0.0000
-bacino_pitch 178.00
+bacino_pitch 187.00
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione 69.70
-laterale -10.76
+schiena 17.28
+torsione 78.44
+laterale -13.57
 testa -25.00
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1409,19 +1409,19 @@ piedi_sx 0.6599 0.1464 0.2199
 piedi_pitch_sx 381.98
 piedi_yaw_sx 35.00
 ginocchia_sx 0.2716 0.6336 -0.7244
-piedi_dx 0.1395 0.0872 -0.8668
+piedi_dx 0.1393 0.0873 -0.8656
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.5735 -0.8192 0.0000
 respiro 0.00
 tempo 7.000
 bacino 0.0700 0.2150 0.0000
-bacino_pitch 178.00
+bacino_pitch 187.00
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione 69.70
-laterale -10.76
+schiena 17.28
+torsione 78.44
+laterale -13.57
 testa -25.00
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1429,19 +1429,19 @@ piedi_sx 0.6600 0.1460 0.2200
 piedi_pitch_sx 382.00
 piedi_yaw_sx 35.00
 ginocchia_sx 0.2716 0.6338 -0.7243
-piedi_dx 0.1395 0.0872 -0.8668
+piedi_dx 0.1393 0.0873 -0.8656
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.5735 -0.8192 0.0000
 respiro 0.00
 tempo 7.100
 bacino 0.0700 0.2150 0.0000
-bacino_pitch 178.00
+bacino_pitch 187.00
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione 69.70
-laterale -10.76
+schiena 17.28
+torsione 78.44
+laterale -13.57
 testa -25.00
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1449,19 +1449,19 @@ piedi_sx 0.6600 0.1460 0.2200
 piedi_pitch_sx 382.00
 piedi_yaw_sx 35.00
 ginocchia_sx 0.2716 0.6338 -0.7243
-piedi_dx 0.1395 0.0872 -0.8668
+piedi_dx 0.1393 0.0873 -0.8656
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.5735 -0.8192 0.0000
 respiro 0.00
 tempo 7.200
 bacino 0.0700 0.2150 0.0000
-bacino_pitch 178.00
+bacino_pitch 187.00
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione 69.70
-laterale -10.76
+schiena 17.28
+torsione 78.44
+laterale -13.57
 testa -25.00
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1469,19 +1469,19 @@ piedi_sx 0.6600 0.1460 0.2200
 piedi_pitch_sx 382.00
 piedi_yaw_sx 35.00
 ginocchia_sx 0.2716 0.6338 -0.7243
-piedi_dx 0.1395 0.0872 -0.8668
+piedi_dx 0.1393 0.0873 -0.8656
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.5735 -0.8192 0.0000
 respiro 0.00
 tempo 7.300
 bacino 0.0700 0.2150 0.0000
-bacino_pitch 178.00
+bacino_pitch 187.00
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione 69.70
-laterale -10.76
+schiena 17.28
+torsione 78.44
+laterale -13.57
 testa -25.00
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1489,19 +1489,19 @@ piedi_sx 0.6599 0.1463 0.2199
 piedi_pitch_sx 381.98
 piedi_yaw_sx 35.00
 ginocchia_sx 0.2716 0.6336 -0.7244
-piedi_dx 0.1395 0.0872 -0.8668
+piedi_dx 0.1393 0.0873 -0.8656
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.5735 -0.8192 0.0000
 respiro 0.00
 tempo 7.400
 bacino 0.0700 0.2150 0.0000
-bacino_pitch 178.00
+bacino_pitch 187.00
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione 69.70
-laterale -10.76
+schiena 17.28
+torsione 78.44
+laterale -13.57
 testa -24.96
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1509,19 +1509,19 @@ piedi_sx 0.6581 0.1533 0.2185
 piedi_pitch_sx 381.53
 piedi_yaw_sx 35.00
 ginocchia_sx 0.2713 0.6311 -0.7267
-piedi_dx 0.1395 0.0872 -0.8668
+piedi_dx 0.1393 0.0873 -0.8656
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.5735 -0.8192 0.0000
 respiro 0.00
 tempo 7.500
 bacino 0.0700 0.2150 0.0000
-bacino_pitch 178.00
+bacino_pitch 187.00
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione 69.70
-laterale -10.75
+schiena 17.28
+torsione 78.44
+laterale -13.57
 testa -24.84
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1529,19 +1529,19 @@ piedi_sx 0.6516 0.1773 0.2133
 piedi_pitch_sx 379.98
 piedi_yaw_sx 34.99
 ginocchia_sx 0.2701 0.6221 -0.7349
-piedi_dx 0.1395 0.0872 -0.8668
+piedi_dx 0.1393 0.0873 -0.8656
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.5735 -0.8192 0.0000
 respiro 0.01
 tempo 7.600
 bacino 0.0700 0.2150 0.0000
-bacino_pitch 177.96
+bacino_pitch 186.96
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.13
-torsione 69.67
-laterale -10.74
+schiena 17.28
+torsione 78.41
+laterale -13.55
 testa -24.59
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1549,19 +1549,19 @@ piedi_sx 0.6380 0.2253 0.2022
 piedi_pitch_sx 376.80
 piedi_yaw_sx 34.85
 ginocchia_sx 0.2674 0.6031 -0.7515
-piedi_dx 0.1395 0.0872 -0.8668
+piedi_dx 0.1393 0.0873 -0.8656
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.5733 -0.8193 0.0000
 respiro 0.03
 tempo 7.700
 bacino 0.0698 0.2150 0.0000
-bacino_pitch 177.73
+bacino_pitch 186.70
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.10
-torsione 69.50
-laterale -10.63
+schiena 17.28
+torsione 78.21
+laterale -13.44
 testa -24.20
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1569,19 +1569,19 @@ piedi_sx 0.6151 0.2998 0.1827
 piedi_pitch_sx 371.59
 piedi_yaw_sx 34.00
 ginocchia_sx 0.2627 0.5705 -0.7782
-piedi_dx 0.1394 0.0872 -0.8668
+piedi_dx 0.1392 0.0873 -0.8656
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.5723 -0.8201 0.0000
 respiro 0.06
 tempo 7.800
 bacino 0.0691 0.2150 0.0000
-bacino_pitch 176.81
+bacino_pitch 185.69
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 19.02
-torsione 68.81
-laterale -10.21
+schiena 17.28
+torsione 77.42
+laterale -12.99
 testa -23.65
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1589,19 +1589,19 @@ piedi_sx 0.5806 0.3964 0.1521
 piedi_pitch_sx 364.02
 piedi_yaw_sx 31.04
 ginocchia_sx 0.2551 0.5209 -0.8146
-piedi_dx 0.1390 0.0871 -0.8669
+piedi_dx 0.1388 0.0871 -0.8657
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.5682 -0.8229 0.0000
 respiro 0.10
 tempo 7.900
 bacino 0.0670 0.2150 0.0000
-bacino_pitch 174.24
+bacino_pitch 182.85
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 18.74
-torsione 66.89
-laterale -9.07
+schiena 17.23
+torsione 75.22
+laterale -11.74
 testa -22.96
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1609,19 +1609,19 @@ piedi_sx 0.5326 0.5003 0.1079
 piedi_pitch_sx 353.86
 piedi_yaw_sx 24.32
 ginocchia_sx 0.2449 0.4520 -0.8577
-piedi_dx 0.1379 0.0867 -0.8671
+piedi_dx 0.1377 0.0868 -0.8660
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.5567 -0.8307 0.0000
 respiro 0.16
 tempo 8.000
 bacino 0.0627 0.2150 0.0000
-bacino_pitch 168.76
+bacino_pitch 176.82
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 17.97
-torsione 62.78
-laterale -6.77
+schiena 16.89
+torsione 70.53
+laterale -9.18
 testa -22.12
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1629,19 +1629,19 @@ piedi_sx 0.4698 0.5825 0.0485
 piedi_pitch_sx 341.01
 piedi_yaw_sx 14.04
 ginocchia_sx 0.2337 0.3633 -0.9019
-piedi_dx 0.1355 0.0860 -0.8675
+piedi_dx 0.1353 0.0860 -0.8667
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.5309 -0.8474 0.0000
 respiro 0.22
 tempo 8.100
 bacino 0.0552 0.2148 0.0000
-bacino_pitch 159.41
+bacino_pitch 166.51
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 16.17
-torsione 55.65
-laterale -3.29
+schiena 15.66
+torsione 62.50
+laterale -5.24
 testa -21.18
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1649,19 +1649,19 @@ piedi_sx 0.3867 0.6154 -0.0284
 piedi_pitch_sx 325.35
 piedi_yaw_sx 4.18
 ginocchia_sx 0.2184 0.2412 -0.9456
-piedi_dx 0.1313 0.0847 -0.8679
+piedi_dx 0.1312 0.0847 -0.8675
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.4833 -0.8754 0.0000
 respiro 0.29
 tempo 8.200
 bacino 0.0447 0.2121 0.0000
-bacino_pitch 146.24
+bacino_pitch 151.99
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 12.81
-torsione 45.35
-laterale 0.45
+schiena 12.79
+torsione 50.96
+laterale -0.82
 testa -20.14
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1669,19 +1669,19 @@ piedi_sx 0.2685 0.6380 -0.1319
 piedi_pitch_sx 306.62
 piedi_yaw_sx 0.09
 ginocchia_sx 0.1706 0.0279 -0.9850
-piedi_dx 0.1254 0.0830 -0.8680
+piedi_dx 0.1254 0.0829 -0.8680
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.4084 -0.9128 0.0000
 respiro 0.37
 tempo 8.300
 bacino 0.0324 0.2038 0.0000
-bacino_pitch 130.73
+bacino_pitch 134.90
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 8.14
-torsione 32.87
-laterale 2.95
+schiena 8.33
+torsione 36.99
+laterale 2.35
 testa -19.05
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1689,19 +1689,19 @@ piedi_sx 0.1417 0.6537 -0.2558
 piedi_pitch_sx 285.69
 piedi_yaw_sx 0.00
 ginocchia_sx 0.0999 -0.2320 -0.9676
-piedi_dx 0.1184 0.0809 -0.8677
+piedi_dx 0.1184 0.0809 -0.8679
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.3082 -0.9513 0.0000
 respiro 0.46
 tempo 8.400
 bacino 0.0202 0.1898 0.0000
-bacino_pitch 115.46
+bacino_pitch 118.06
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 3.45
-torsione 20.41
-laterale 3.33
+schiena 3.60
+torsione 23.02
+laterale 3.17
 testa -17.95
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1709,18 +1709,18 @@ piedi_sx 0.0456 0.6600 -0.3884
 piedi_pitch_sx 263.90
 piedi_yaw_sx 0.00
 ginocchia_sx 0.0472 -0.4340 -0.8997
-piedi_dx 0.1115 0.0789 -0.8671
+piedi_dx 0.1115 0.0789 -0.8674
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.1985 -0.9801 0.0000
 respiro 0.54
 tempo 8.500
 bacino 0.0104 0.1727 0.0000
-bacino_pitch 103.02
+bacino_pitch 104.36
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena 0.04
-torsione 10.35
+schiena 0.09
+torsione 11.68
 laterale 2.25
 testa -16.86
 mani_mondo_dx 0.7450 0.0163 0.4700
@@ -1729,19 +1729,19 @@ piedi_sx -0.0122 0.6099 -0.5487
 piedi_pitch_sx 241.09
 piedi_yaw_sx 0.00
 ginocchia_sx 0.0242 -0.5833 -0.8119
-piedi_dx 0.1059 0.0773 -0.8668
+piedi_dx 0.1059 0.0773 -0.8670
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.1030 -0.9947 0.0000
 respiro 0.63
 tempo 8.600
 bacino 0.0039 0.1565 0.0000
-bacino_pitch 94.96
+bacino_pitch 95.46
 bacino_yaw 90.00
 bacino_roll 90.00
-schiena -1.86
-torsione 3.91
-laterale 0.97
+schiena -1.85
+torsione 4.42
+laterale 0.99
 testa -15.82
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1749,19 +1749,19 @@ piedi_sx -0.0564 0.4897 -0.7186
 piedi_pitch_sx 218.39
 piedi_yaw_sx 0.00
 ginocchia_sx 0.0081 -0.7286 -0.6849
-piedi_dx 0.1022 0.0762 -0.8670
+piedi_dx 0.1022 0.0762 -0.8671
 piedi_pitch_dx 160
 piedi_yaw_dx 0
 ginocchia_dx -0.0394 -0.9992 0.0000
 respiro 0.71
 tempo 8.700
 bacino 0.0009 0.1441 0.0000
-bacino_pitch 91.12
+bacino_pitch 91.23
 bacino_yaw 90.00
 bacino_roll 90.00
 schiena -2.70
-torsione 0.88
-laterale 0.23
+torsione 0.99
+laterale 0.24
 testa -14.88
 mani_mondo_dx 0.7450 0.0163 0.4700
 mani_mondo_sx -0.7450 0.0163 0.4700
@@ -1776,7 +1776,7 @@ ginocchia_dx -0.0089 -1.0000 0.0000
 respiro 0.78
 tempo 8.800
 bacino 0.0000 0.1365 0.0000
-bacino_pitch 90.06
+bacino_pitch 90.07
 bacino_yaw 90.00
 bacino_roll 90.00
 schiena -2.97
