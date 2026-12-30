@@ -35,228 +35,228 @@ pezzo fermo tubo -0.35 1.51 0.575 0.35 1.51 0.575 0.025
 tempo 0.000
 bacino 0 0.1250 -0.0000
 bacino_pitch -90.00
-schiena 1
+schiena 1.00
 testa 4.00
 respiro 1.00
 tempo 0.100
 bacino 0 0.1250 -0.0000
 bacino_pitch -90.00
-schiena 1
+schiena 1.00
 testa 4.00
 respiro 1.00
 tempo 0.200
 bacino 0 0.1261 -0.0003
-bacino_pitch -90.12
-schiena 1
-testa 4.16
+bacino_pitch -90.17
+schiena 1.04
+testa 4.13
 respiro 1.00
 tempo 0.300
-bacino 0 0.1329 -0.0020
-bacino_pitch -90.87
-schiena 1
-testa 5.14
+bacino 0 0.1326 -0.0020
+bacino_pitch -91.18
+schiena 1.29
+testa 4.92
 respiro 0.97
 tempo 0.400
-bacino 0 0.1483 -0.0059
-bacino_pitch -92.56
-schiena 1
-testa 7.36
+bacino 0 0.1474 -0.0059
+bacino_pitch -93.47
+schiena 1.84
+testa 6.70
 respiro 0.91
 tempo 0.500
-bacino 0 0.1726 -0.0120
-bacino_pitch -95.24
-schiena 1
-testa 10.86
+bacino 0 0.1707 -0.0120
+bacino_pitch -97.22
+schiena 2.71
+testa 9.53
 respiro 0.81
 tempo 0.600
-bacino 0 0.2044 -0.0200
-bacino_pitch -98.73
-schiena 1
-testa 15.43
+bacino 0 0.2012 -0.0200
+bacino_pitch -102.34
+schiena 3.86
+testa 13.21
 respiro 0.68
 tempo 0.700
-bacino 0 0.2406 -0.0291
-bacino_pitch -102.72
-schiena 1
-testa 20.65
+bacino 0 0.2360 -0.0291
+bacino_pitch -107.68
+schiena 5.16
+testa 17.41
 respiro 0.54
 tempo 0.800
-bacino 0 0.2779 -0.0385
-bacino_pitch -106.81
-schiena 1
-testa 26.01
+bacino 0 0.2717 -0.0385
+bacino_pitch -113.14
+schiena 6.50
+testa 21.73
 respiro 0.39
 tempo 0.900
-bacino 0 0.3123 -0.0472
-bacino_pitch -110.60
-schiena 1
-testa 30.97
+bacino 0 0.3048 -0.0472
+bacino_pitch -117.81
+schiena 7.74
+testa 25.72
 respiro 0.25
 tempo 1.000
-bacino 0 0.3406 -0.0543
-bacino_pitch -113.71
-schiena 1
-testa 35.04
+bacino 0 0.3320 -0.0543
+bacino_pitch -121.49
+schiena 8.76
+testa 29.01
 respiro 0.14
 tempo 1.100
-bacino 0 0.3605 -0.0594
-bacino_pitch -115.91
-schiena 1
-testa 37.91
+bacino 0 0.3511 -0.0594
+bacino_pitch -124.13
+schiena 9.48
+testa 31.32
 respiro 0.06
 tempo 1.200
-bacino 0 0.3714 -0.0621
-bacino_pitch -117.11
-schiena 1
-testa 39.48
+bacino 0 0.3616 -0.0621
+bacino_pitch -125.59
+schiena 9.87
+testa 32.58
 respiro 0.01
 tempo 1.300
-bacino 0 0.3748 -0.0630
-bacino_pitch -117.48
-schiena 1
-testa 39.98
+bacino 0 0.3649 -0.0630
+bacino_pitch -126.05
+schiena 9.99
+testa 32.98
 respiro 0.00
 tempo 1.400
-bacino 0 0.3750 -0.0630
-bacino_pitch -117.50
-schiena 1
-testa 40.00
+bacino 0 0.3650 -0.0630
+bacino_pitch -126.07
+schiena 10.00
+testa 33.00
 respiro 0.00
 tempo 1.500
-bacino 0 0.3750 -0.0630
-bacino_pitch -117.50
-schiena 1
-testa 40.00
+bacino 0 0.3650 -0.0630
+bacino_pitch -126.07
+schiena 10.00
+testa 33.00
 respiro 0.00
 tempo 1.600
-bacino 0 0.3750 -0.0630
-bacino_pitch -117.50
-schiena 1
-testa 40.00
+bacino 0 0.3650 -0.0630
+bacino_pitch -126.07
+schiena 10.00
+testa 33.00
 respiro 0.00
 tempo 1.700
-bacino 0 0.3750 -0.0630
-bacino_pitch -117.50
-schiena 1
-testa 40.00
+bacino 0 0.3650 -0.0630
+bacino_pitch -126.07
+schiena 10.00
+testa 33.00
 respiro 0.00
 tempo 1.800
-bacino 0 0.3750 -0.0630
-bacino_pitch -117.50
-schiena 1
-testa 40.00
+bacino 0 0.3650 -0.0630
+bacino_pitch -126.07
+schiena 10.00
+testa 33.00
 respiro 0.00
 tempo 1.900
-bacino 0 0.3745 -0.0629
-bacino_pitch -117.44
-schiena 1
-testa 39.93
+bacino 0 0.3645 -0.0629
+bacino_pitch -126.00
+schiena 9.98
+testa 32.94
 respiro 0.00
 tempo 2.000
-bacino 0 0.3713 -0.0621
-bacino_pitch -117.09
-schiena 1
-testa 39.47
+bacino 0 0.3615 -0.0621
+bacino_pitch -125.58
+schiena 9.87
+testa 32.57
 respiro 0.01
 tempo 2.100
-bacino 0 0.3638 -0.0602
-bacino_pitch -116.27
-schiena 1
-testa 38.38
+bacino 0 0.3542 -0.0602
+bacino_pitch -124.56
+schiena 9.60
+testa 31.70
 respiro 0.04
 tempo 2.200
-bacino 0 0.3511 -0.0570
-bacino_pitch -114.87
-schiena 1
-testa 36.56
+bacino 0 0.3420 -0.0570
+bacino_pitch -122.86
+schiena 9.14
+testa 30.23
 respiro 0.10
 tempo 2.300
-bacino 0 0.3332 -0.0525
-bacino_pitch -112.90
-schiena 1
-testa 33.98
+bacino 0 0.3249 -0.0525
+bacino_pitch -120.54
+schiena 8.50
+testa 28.15
 respiro 0.17
 tempo 2.400
-bacino 0 0.3108 -0.0468
-bacino_pitch -110.44
-schiena 1
-testa 30.76
+bacino 0 0.3034 -0.0468
+bacino_pitch -117.62
+schiena 7.69
+testa 25.56
 respiro 0.26
 tempo 2.500
-bacino 0 0.2850 -0.0403
-bacino_pitch -107.60
-schiena 1
-testa 27.04
+bacino 0 0.2786 -0.0403
+bacino_pitch -114.12
+schiena 6.76
+testa 22.56
 respiro 0.36
 tempo 2.600
-bacino 0 0.2571 -0.0333
-bacino_pitch -104.53
-schiena 1
-testa 23.02
+bacino 0 0.2518 -0.0333
+bacino_pitch -110.10
+schiena 5.76
+testa 19.32
 respiro 0.47
 tempo 2.700
-bacino 0 0.2288 -0.0262
-bacino_pitch -101.42
-schiena 1
-testa 18.95
+bacino 0 0.2247 -0.0262
+bacino_pitch -105.96
+schiena 4.74
+testa 16.04
 respiro 0.58
 tempo 2.800
-bacino 0 0.2018 -0.0193
-bacino_pitch -98.44
-schiena 1
-testa 15.05
+bacino 0 0.1987 -0.0193
+bacino_pitch -101.96
+schiena 3.76
+testa 12.90
 respiro 0.69
 tempo 2.900
-bacino 0 0.1775 -0.0132
-bacino_pitch -95.77
-schiena 1
-testa 11.56
+bacino 0 0.1754 -0.0132
+bacino_pitch -97.99
+schiena 2.89
+testa 10.09
 respiro 0.79
 tempo 3.000
-bacino 0 0.1572 -0.0081
-bacino_pitch -93.55
-schiena 1
-testa 8.64
+bacino 0 0.1559 -0.0081
+bacino_pitch -94.84
+schiena 2.16
+testa 7.74
 respiro 0.87
 tempo 3.100
-bacino 0 0.1419 -0.0043
-bacino_pitch -91.86
-schiena 1
-testa 6.44
+bacino 0 0.1412 -0.0043
+bacino_pitch -92.52
+schiena 1.61
+testa 5.96
 respiro 0.93
 tempo 3.200
-bacino 0 0.1318 -0.0017
-bacino_pitch -90.75
-schiena 1
-testa 4.98
+bacino 0 0.1316 -0.0017
+bacino_pitch -91.02
+schiena 1.25
+testa 4.79
 respiro 0.97
 tempo 3.300
 bacino 0 0.1266 -0.0004
-bacino_pitch -90.18
-schiena 1
-testa 4.23
+bacino_pitch -90.24
+schiena 1.06
+testa 4.19
 respiro 0.99
 tempo 3.400
 bacino 0 0.1251 -0.0000
 bacino_pitch -90.01
-schiena 1
+schiena 1.00
 testa 4.01
 respiro 1.00
 tempo 3.500
 bacino 0 0.1250 -0.0000
 bacino_pitch -90.00
-schiena 1
+schiena 1.00
 testa 4.00
 respiro 1.00
 tempo 3.600
 bacino 0 0.1250 -0.0000
 bacino_pitch -90.00
-schiena 1
+schiena 1.00
 testa 4.00
 respiro 1.00
 tempo 3.700
 bacino 0 0.1250 -0.0000
 bacino_pitch -90.00
-schiena 1
+schiena 1.00
 testa 4.00
 respiro 1.00

@@ -9,7 +9,7 @@ camera_yaw 116
 camera_altezza 5
 camera_centro 0 1.06 0.05
 zoom 0.78
-pezzo fermo scatola 0 1.15 0.313 0.75 1.15 0.03 0 imbottito
+pezzo fermo scatola 0 1.15 0.313 0.75 1.15 0.03 0 ferro
 mani_mondo 0.20 0.023 0
 palmo 0 -1 0
 gomiti 0.4 0.2 -1
