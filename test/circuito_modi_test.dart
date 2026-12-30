@@ -338,8 +338,8 @@ void main() {
       final solo = passi({'riscaldamento': contorno['riscaldamento']!});
       expect(solo.take(2), ['Marcia', 'Slanci']);
       expect(solo, hasLength(2 + 4));
-      expect(passi({}), hasLength(3 + 4));
-      expect(passi({'riscaldamento': <Object>[]}), hasLength(3 + 4));
+      expect(passi({}), hasLength(4 + 4));
+      expect(passi({'riscaldamento': <Object>[]}), hasLength(4 + 4));
     });
 
     test('nelle schede e nei brick diventano sezioni', () {

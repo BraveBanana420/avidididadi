@@ -53,6 +53,7 @@ const _aTenuta = {
   'High_Plank',
   'Hollow_Hold',
   'Wall_Sit',
+  'Wall_Handstand_Hold',
   'Worlds_Greatest_Stretch',
   'Cat_Stretch',
   'Childs_Pose',
@@ -93,6 +94,7 @@ const _aTenuta = {
   'Cow_Face_Arms',
   'Forearm_Stretch',
   'Lying_Glute_Stretch',
+  'Pancake_Stretch',
 };
 
 const _gambe = {'squat', 'affondo', 'cerniera', 'polpacci', 'pliometria'};
@@ -163,7 +165,12 @@ const _alternative = {
 /// Corse impegnative: il giorno prima la forza tiene leggere le gambe.
 const _corseImpegnative = {'lungo', 'fartlek', 'tempo run'};
 
-const _riscaldamento = ['Arm_Circles', 'Hip_Circles_prone', 'Bodyweight_Squat'];
+const _riscaldamento = [
+  'Arm_Circles',
+  'Hip_Circles_prone',
+  'Lunge_And_Reach',
+  'Bodyweight_Squat',
+];
 
 const _livelliAmmessi = {
   'principiante': {'principiante'},
@@ -392,7 +399,15 @@ PianoForza generaPianoForza({
 List<(Esercizio, String)> riscaldamentoForza(Map<String, Esercizio> perId) => [
   for (final id in _riscaldamento)
     if (perId[id] case final e?)
-      (e, e.tipo == 'mobilita' ? l10n.n10Lato : l10n.n10Lenti),
+      (
+        e,
+        // L'affondo con apertura è lungo: cinque per lato bastano.
+        id == 'Lunge_And_Reach'
+            ? l10n.ripetizioniPerLato('5')
+            : e.tipo == 'mobilita'
+            ? l10n.n10Lato
+            : l10n.n10Lenti,
+      ),
 ];
 
 /// Vero per gli esercizi in cui si resta fermi: vanno a secondi, gli altri a
@@ -457,7 +472,8 @@ List<Esercizio> mobilitaFinale(
   int quanti,
 ) {
   final opzioni = esercizi
-      .where((e) => e.tipo == 'mobilita' && e.fattibile(a))
+      // Solo allungamenti da fermi: i movimenti servono a scaldarsi.
+      .where((e) => e.tipo == 'mobilita' && aTenuta(e.id) && e.fattibile(a))
       .toList();
   if (opzioni.isEmpty) return [];
   final n = opzioni.length;
