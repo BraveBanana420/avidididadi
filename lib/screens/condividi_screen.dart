@@ -2488,6 +2488,7 @@ class _CondividiSettimanaState extends State<_CondividiSettimana> {
       widget.state.sessioni,
       lunedi,
       oggi,
+      avanzamento: widget.state.avanzamento(lunedi, oggi),
     );
     return _Pagina(
       titolo: l10n.condividiSettimana,
