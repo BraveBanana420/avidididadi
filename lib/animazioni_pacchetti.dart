@@ -172,7 +172,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'rematore_manubri_muscoli': ('028c517456a41e96b7af9f53983005580e6be3696dc0015daba6fcd2d9712e4d', 410),
   'rematore_trx_muscoli': ('e13d3efa059a59b99e829d89244349e53dca648c72802faa30f17a317ae40644', 501),
   'rematore_un_braccio_muscoli': ('f4721f8fc5dbc09c8f794b49fe58d4928aa875f56a2c931c93500dadd5bbbef9', 361),
-  'retroversione_ponte_muscoli': ('dc4e45ec32384501944bfaecbdffdc8ec68e81737ece481f20b639d2c40f4bc2', 646),
+  'retroversione_ponte_muscoli': ('df75a18bef96b9a39901f51d2e90a77d9e22019f1c6446c5a85471f68d50e4f5', 816),
   'reverse_fly_macchina_muscoli': ('45cf99c5d1d425abb93f26d9085f90305de59b54f1e2a4519690d51cdda38d16', 387),
   'rilassamento_muscoli': ('a757997e20c2015074c02b4adb52b4633196e9a20e187747f3b89d92de37c608', 480),
   'rotazione_anca_muscoli': ('9431cda1a1199a4c0e3990157c05a191a3809a06d92bf24cfa221e9a84352910', 646),
@@ -257,7 +257,7 @@ const pacchettiNellApp = <String, (String, int)>{
 
 /// Il numero del catalogo (esercizi e animazioni) compreso nell'app: ne vale
 /// uno scaricato solo se è più alto. Sale quando cambia l'impronta.
-const numeroCatalogo = 26;
+const numeroCatalogo = 27;
 // ignore: unused_element
 const _improntaCatalogo =
-    '0f1a30926b83f5f5ef18f64f46aadc73482a4e4638f539085679cd8c4ac10703';
+    'a101bf24fe0158a7a64756d026cf14645c36dfbfa0be565d0a6efa0129e84f65';
