@@ -578,7 +578,7 @@ List<Esercizio> cercaEsercizi(
   bool tutti = false,
 }) {
   final t = testo.trim().toLowerCase();
-  return [
+  return inOrdineAlfabetico([
     for (final e in catalogo)
       if (e.tipo == 'forza' &&
           (tutti || e.fattibile(attrezzatura)) &&
@@ -586,7 +586,7 @@ List<Esercizio> cercaEsercizi(
               e.nome.toLowerCase().contains(t) ||
               e.nomeEn.toLowerCase().contains(t)))
         e,
-  ]..sort((a, b) => a.nome.compareTo(b.nome));
+  ]);
 }
 
 // ---------------------------------------------------------------------------

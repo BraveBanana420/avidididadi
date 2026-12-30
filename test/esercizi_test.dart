@@ -1,5 +1,6 @@
 import 'package:allenamenti_app/animazioni_esercizi.dart';
 import 'package:allenamenti_app/esercizi.dart';
+import 'package:allenamenti_app/l10n/lingua.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -10,6 +11,47 @@ void main() {
   });
 
   TestWidgetsFlutterBinding.ensureInitialized();
+
+  group('ordine alfabetico', () {
+    Esercizio chiamato(String it, String el) => Esercizio.da({
+      'id': it,
+      'nome': it,
+      'nome_en': it,
+      'nome_el': el,
+      'tipo': 'forza',
+      'schema': 'core',
+      'livello': 'base',
+      'attrezzi': <dynamic>[],
+      'muscoli': <dynamic>[],
+      'muscoli_secondari': <dynamic>[],
+      'istruzioni': <dynamic>[],
+      'istruzioni_en': <dynamic>[],
+      'immagini': <dynamic>[],
+    });
+    tearDown(() => usaLingua('it'));
+
+    test('maiuscole e accenti non contano', () {
+      final l = [
+        chiamato('Squat', 'Κάθισμα'),
+        chiamato('È un ponte', 'Άρση'),
+        chiamato('affondi', 'Ώθηση'),
+        chiamato('Farfalla', 'Βάδισμα'),
+      ];
+      expect(inOrdineAlfabetico(l).map((e) => e.nome), [
+        'affondi',
+        'È un ponte',
+        'Farfalla',
+        'Squat',
+      ]);
+      usaLingua('el');
+      expect(inOrdineAlfabetico(l).map((e) => e.nome), [
+        'Άρση',
+        'Βάδισμα',
+        'Κάθισμα',
+        'Ώθηση',
+      ]);
+    });
+  });
 
   group('leggiPesi', () {
     test('lista con virgole e spazi', () {

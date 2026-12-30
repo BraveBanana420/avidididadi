@@ -356,6 +356,25 @@ Future<List<Esercizio>> caricaEsercizi() async {
   return lista;
 }
 
+/// La lettera senza accento, per l'ordine alfabetico (italiano e greco).
+const _senzaAccento = {
+  'à': 'a', 'á': 'a', 'è': 'e', 'é': 'e', 'ì': 'i', 'í': 'i', //
+  'ò': 'o', 'ó': 'o', 'ù': 'u', 'ú': 'u',
+  'ά': 'α', 'έ': 'ε', 'ή': 'η', 'ί': 'ι', 'ϊ': 'ι', 'ΐ': 'ι',
+  'ό': 'ο', 'ύ': 'υ', 'ϋ': 'υ', 'ΰ': 'υ', 'ώ': 'ω', 'ς': 'σ',
+};
+
+String _perOrdine(String s) =>
+    s.toLowerCase().split('').map((c) => _senzaAccento[c] ?? c).join();
+
+/// Gli esercizi dalla A alla Z, con il nome nella lingua in uso: maiuscole e
+/// accenti non contano.
+List<Esercizio> inOrdineAlfabetico(Iterable<Esercizio> esercizi) {
+  final chiavi = [for (final e in esercizi) (_perOrdine(e.nome), e)]
+    ..sort((a, b) => a.$1.compareTo(b.$1));
+  return [for (final (_, e) in chiavi) e];
+}
+
 /// Il conteggio scritto bene: "1 esercizio", "6 esercizi".
 String quantiEsercizi(int n) =>
     n == 1 ? l10n.n1Esercizio : l10n.quantiEsercizi(n);
