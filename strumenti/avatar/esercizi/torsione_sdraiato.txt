@@ -32,8 +32,8 @@ testa_yaw 30.00
 piedi_dx -0.3254 0.0850 0.3517
 ginocchia_dx -0.6910 0.1597 -0.7050
 piedi_sx -0.0299 0.0951 0.8693
-mani_mondo_dx 0.6770 0.0240 -0.3942
-gomiti_dx 0.2354 -0.2853 -0.9291
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1641 -0.7603 -0.6285
 mani_mondo_sx -0.3254 0.3205 -0.0707
 respiro 0.50
 tempo 0.100
@@ -49,8 +49,8 @@ testa_yaw 30.00
 piedi_dx -0.3254 0.0850 0.3517
 ginocchia_dx -0.6910 0.1597 -0.7050
 piedi_sx -0.0299 0.0951 0.8693
-mani_mondo_dx 0.6770 0.0240 -0.3942
-gomiti_dx 0.2354 -0.2853 -0.9291
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1641 -0.7603 -0.6285
 mani_mondo_sx -0.3254 0.3205 -0.0707
 respiro 0.58
 tempo 0.200
@@ -66,8 +66,8 @@ testa_yaw 30.00
 piedi_dx -0.3254 0.0850 0.3517
 ginocchia_dx -0.6910 0.1597 -0.7050
 piedi_sx -0.0299 0.0951 0.8693
-mani_mondo_dx 0.6770 0.0240 -0.3942
-gomiti_dx 0.2354 -0.2853 -0.9291
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1641 -0.7603 -0.6285
 mani_mondo_sx -0.3254 0.3205 -0.0707
 respiro 0.65
 tempo 0.300
@@ -83,8 +83,8 @@ testa_yaw 30.00
 piedi_dx -0.3254 0.0850 0.3517
 ginocchia_dx -0.6910 0.1597 -0.7050
 piedi_sx -0.0299 0.0951 0.8693
-mani_mondo_dx 0.6770 0.0240 -0.3942
-gomiti_dx 0.2354 -0.2853 -0.9291
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1641 -0.7603 -0.6285
 mani_mondo_sx -0.3254 0.3205 -0.0707
 respiro 0.73
 tempo 0.400
@@ -100,8 +100,8 @@ testa_yaw 30.00
 piedi_dx -0.3254 0.0850 0.3517
 ginocchia_dx -0.6910 0.1596 -0.7051
 piedi_sx -0.0299 0.0951 0.8693
-mani_mondo_dx 0.6770 0.0240 -0.3942
-gomiti_dx 0.2354 -0.2852 -0.9291
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1641 -0.7603 -0.6285
 mani_mondo_sx -0.3254 0.3205 -0.0707
 respiro 0.79
 tempo 0.500
@@ -117,8 +117,8 @@ testa_yaw 30.03
 piedi_dx -0.3255 0.0850 0.3517
 ginocchia_dx -0.6910 0.1592 -0.7051
 piedi_sx -0.0299 0.0951 0.8693
-mani_mondo_dx 0.6770 0.0240 -0.3942
-gomiti_dx 0.2354 -0.2852 -0.9291
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1642 -0.7602 -0.6286
 mani_mondo_sx -0.3255 0.3204 -0.0707
 respiro 0.85
 tempo 0.600
@@ -134,8 +134,8 @@ testa_yaw 30.09
 piedi_dx -0.3256 0.0850 0.3518
 ginocchia_dx -0.6910 0.1581 -0.7054
 piedi_sx -0.0299 0.0951 0.8693
-mani_mondo_dx 0.6770 0.0240 -0.3942
-gomiti_dx 0.2355 -0.2850 -0.9292
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1645 -0.7599 -0.6289
 mani_mondo_sx -0.3256 0.3200 -0.0707
 respiro 0.90
 tempo 0.700
@@ -151,8 +151,8 @@ testa_yaw 30.21
 piedi_dx -0.3258 0.0850 0.3521
 ginocchia_dx -0.6910 0.1561 -0.7058
 piedi_sx -0.0299 0.0951 0.8693
-mani_mondo_dx 0.6771 0.0240 -0.3942
-gomiti_dx 0.2357 -0.2846 -0.9292
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1651 -0.7594 -0.6294
 mani_mondo_sx -0.3258 0.3194 -0.0707
 respiro 0.95
 tempo 0.800
@@ -168,8 +168,8 @@ testa_yaw 30.38
 piedi_dx -0.3261 0.0850 0.3524
 ginocchia_dx -0.6910 0.1532 -0.7065
 piedi_sx -0.0299 0.0950 0.8693
-mani_mondo_dx 0.6771 0.0240 -0.3942
-gomiti_dx 0.2360 -0.2840 -0.9293
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1659 -0.7586 -0.6301
 mani_mondo_sx -0.3261 0.3185 -0.0707
 respiro 0.98
 tempo 0.900
@@ -185,8 +185,8 @@ testa_yaw 30.61
 piedi_dx -0.3266 0.0850 0.3529
 ginocchia_dx -0.6910 0.1491 -0.7073
 piedi_sx -0.0299 0.0950 0.8693
-mani_mondo_dx 0.6771 0.0240 -0.3942
-gomiti_dx 0.2364 -0.2832 -0.9295
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1670 -0.7576 -0.6310
 mani_mondo_sx -0.3266 0.3173 -0.0707
 respiro 0.99
 tempo 1.000
@@ -202,8 +202,8 @@ testa_yaw 30.91
 piedi_dx -0.3272 0.0850 0.3535
 ginocchia_dx -0.6910 0.1440 -0.7084
 piedi_sx -0.0299 0.0950 0.8693
-mani_mondo_dx 0.6771 0.0240 -0.3942
-gomiti_dx 0.2369 -0.2822 -0.9296
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1685 -0.7562 -0.6323
 mani_mondo_sx -0.3272 0.3157 -0.0706
 respiro 1.00
 tempo 1.100
@@ -219,8 +219,8 @@ testa_yaw 31.27
 piedi_dx -0.3279 0.0850 0.3542
 ginocchia_dx -0.6909 0.1378 -0.7097
 piedi_sx -0.0298 0.0950 0.8692
-mani_mondo_dx 0.6771 0.0240 -0.3942
-gomiti_dx 0.2375 -0.2810 -0.9299
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1702 -0.7546 -0.6338
 mani_mondo_sx -0.3279 0.3138 -0.0706
 respiro 0.99
 tempo 1.200
@@ -236,8 +236,8 @@ testa_yaw 31.68
 piedi_dx -0.3287 0.0850 0.3550
 ginocchia_dx -0.6908 0.1306 -0.7111
 piedi_sx -0.0298 0.0950 0.8692
-mani_mondo_dx 0.6771 0.0240 -0.3942
-gomiti_dx 0.2382 -0.2796 -0.9301
+mani_mondo_dx 0.7636 0.0240 -0.4641
+gomiti_dx 0.1722 -0.7526 -0.6355
 mani_mondo_sx -0.3287 0.3116 -0.0705
 respiro 0.98
 tempo 1.300
@@ -253,8 +253,8 @@ testa_yaw 32.14
 piedi_dx -0.3295 0.0850 0.3559
 ginocchia_dx -0.6906 0.1226 -0.7127
 piedi_sx -0.0298 0.0950 0.8691
-mani_mondo_dx 0.6771 0.0240 -0.3942
-gomiti_dx 0.2389 -0.2780 -0.9304
+mani_mondo_dx 0.7636 0.0240 -0.4641
+gomiti_dx 0.1745 -0.7505 -0.6374
 mani_mondo_sx -0.3295 0.3091 -0.0705
 respiro 0.95
 tempo 1.400
@@ -270,8 +270,8 @@ testa_yaw 32.64
 piedi_dx -0.3305 0.0850 0.3568
 ginocchia_dx -0.6904 0.1139 -0.7144
 piedi_sx -0.0298 0.0950 0.8691
-mani_mondo_dx 0.6772 0.0240 -0.3942
-gomiti_dx 0.2397 -0.2763 -0.9307
+mani_mondo_dx 0.7636 0.0240 -0.4641
+gomiti_dx 0.1770 -0.7481 -0.6396
 mani_mondo_sx -0.3305 0.3064 -0.0704
 respiro 0.90
 tempo 1.500
@@ -287,8 +287,8 @@ testa_yaw 33.17
 piedi_dx -0.3314 0.0850 0.3578
 ginocchia_dx -0.6901 0.1046 -0.7161
 piedi_sx -0.0298 0.0950 0.8690
-mani_mondo_dx 0.6772 0.0240 -0.3942
-gomiti_dx 0.2406 -0.2745 -0.9310
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1796 -0.7455 -0.6418
 mani_mondo_sx -0.3314 0.3035 -0.0704
 respiro 0.85
 tempo 1.600
@@ -304,8 +304,8 @@ testa_yaw 33.72
 piedi_dx -0.3324 0.0850 0.3588
 ginocchia_dx -0.6897 0.0950 -0.7178
 piedi_sx -0.0298 0.0950 0.8690
-mani_mondo_dx 0.6772 0.0240 -0.3942
-gomiti_dx 0.2415 -0.2726 -0.9313
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1824 -0.7428 -0.6442
 mani_mondo_sx -0.3324 0.3005 -0.0703
 respiro 0.79
 tempo 1.700
@@ -321,8 +321,8 @@ testa_yaw 34.28
 piedi_dx -0.3334 0.0850 0.3598
 ginocchia_dx -0.6893 0.0853 -0.7195
 piedi_sx -0.0298 0.0950 0.8689
-mani_mondo_dx 0.6772 0.0240 -0.3942
-gomiti_dx 0.2424 -0.2706 -0.9317
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1852 -0.7400 -0.6466
 mani_mondo_sx -0.3334 0.2975 -0.0702
 respiro 0.73
 tempo 1.800
@@ -338,8 +338,8 @@ testa_yaw 34.83
 piedi_dx -0.3343 0.0850 0.3608
 ginocchia_dx -0.6887 0.0756 -0.7210
 piedi_sx -0.0298 0.0950 0.8688
-mani_mondo_dx 0.6772 0.0240 -0.3942
-gomiti_dx 0.2433 -0.2687 -0.9320
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1879 -0.7372 -0.6490
 mani_mondo_sx -0.3343 0.2945 -0.0701
 respiro 0.65
 tempo 1.900
@@ -355,8 +355,8 @@ testa_yaw 35.36
 piedi_dx -0.3352 0.0850 0.3617
 ginocchia_dx -0.6882 0.0663 -0.7225
 piedi_sx -0.0298 0.0950 0.8688
-mani_mondo_dx 0.6772 0.0240 -0.3942
-gomiti_dx 0.2442 -0.2668 -0.9323
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1906 -0.7344 -0.6513
 mani_mondo_sx -0.3352 0.2916 -0.0701
 respiro 0.58
 tempo 2.000
@@ -372,8 +372,8 @@ testa_yaw 35.86
 piedi_dx -0.3361 0.0850 0.3626
 ginocchia_dx -0.6876 0.0575 -0.7238
 piedi_sx -0.0298 0.0950 0.8687
-mani_mondo_dx 0.6771 0.0240 -0.3942
-gomiti_dx 0.2450 -0.2650 -0.9326
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1932 -0.7318 -0.6536
 mani_mondo_sx -0.3361 0.2888 -0.0700
 respiro 0.50
 tempo 2.100
@@ -389,8 +389,8 @@ testa_yaw 36.32
 piedi_dx -0.3368 0.0850 0.3634
 ginocchia_dx -0.6870 0.0494 -0.7250
 piedi_sx -0.0298 0.0950 0.8686
-mani_mondo_dx 0.6771 0.0240 -0.3943
-gomiti_dx 0.2457 -0.2634 -0.9329
+mani_mondo_dx 0.7634 0.0240 -0.4641
+gomiti_dx 0.1956 -0.7293 -0.6556
 mani_mondo_sx -0.3368 0.2863 -0.0699
 respiro 0.42
 tempo 2.200
@@ -406,8 +406,8 @@ testa_yaw 36.73
 piedi_dx -0.3375 0.0850 0.3641
 ginocchia_dx -0.6864 0.0421 -0.7260
 piedi_sx -0.0297 0.0950 0.8685
-mani_mondo_dx 0.6771 0.0240 -0.3943
-gomiti_dx 0.2464 -0.2619 -0.9331
+mani_mondo_dx 0.7634 0.0240 -0.4641
+gomiti_dx 0.1977 -0.7271 -0.6575
 mani_mondo_sx -0.3375 0.2840 -0.0698
 respiro 0.35
 tempo 2.300
@@ -423,8 +423,8 @@ testa_yaw 37.09
 piedi_dx -0.3380 0.0850 0.3647
 ginocchia_dx -0.6859 0.0358 -0.7268
 piedi_sx -0.0297 0.0950 0.8685
-mani_mondo_dx 0.6771 0.0240 -0.3943
-gomiti_dx 0.2470 -0.2606 -0.9333
+mani_mondo_dx 0.7634 0.0240 -0.4641
+gomiti_dx 0.1996 -0.7251 -0.6591
 mani_mondo_sx -0.3380 0.2820 -0.0698
 respiro 0.27
 tempo 2.400
@@ -440,8 +440,8 @@ testa_yaw 37.39
 piedi_dx -0.3385 0.0850 0.3652
 ginocchia_dx -0.6854 0.0306 -0.7275
 piedi_sx -0.0297 0.0950 0.8684
-mani_mondo_dx 0.6771 0.0240 -0.3943
-gomiti_dx 0.2475 -0.2595 -0.9335
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2011 -0.7234 -0.6604
 mani_mondo_sx -0.3385 0.2803 -0.0697
 respiro 0.21
 tempo 2.500
@@ -457,8 +457,8 @@ testa_yaw 37.62
 piedi_dx -0.3389 0.0850 0.3655
 ginocchia_dx -0.6850 0.0265 -0.7280
 piedi_sx -0.0297 0.0950 0.8684
-mani_mondo_dx 0.6771 0.0240 -0.3943
-gomiti_dx 0.2479 -0.2587 -0.9336
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2024 -0.7221 -0.6615
 mani_mondo_sx -0.3389 0.2790 -0.0697
 respiro 0.15
 tempo 2.600
@@ -474,8 +474,8 @@ testa_yaw 37.79
 piedi_dx -0.3391 0.0850 0.3658
 ginocchia_dx -0.6847 0.0235 -0.7284
 piedi_sx -0.0297 0.0950 0.8684
-mani_mondo_dx 0.6771 0.0240 -0.3943
-gomiti_dx 0.2481 -0.2581 -0.9337
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2033 -0.7212 -0.6623
 mani_mondo_sx -0.3391 0.2781 -0.0696
 respiro 0.10
 tempo 2.700
@@ -491,8 +491,8 @@ testa_yaw 37.91
 piedi_dx -0.3393 0.0850 0.3660
 ginocchia_dx -0.6845 0.0215 -0.7287
 piedi_sx -0.0297 0.0950 0.8684
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2483 -0.2576 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2039 -0.7205 -0.6628
 mani_mondo_sx -0.3393 0.2774 -0.0696
 respiro 0.05
 tempo 2.800
@@ -508,8 +508,8 @@ testa_yaw 37.97
 piedi_dx -0.3394 0.0850 0.3661
 ginocchia_dx -0.6844 0.0204 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2484 -0.2574 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2042 -0.7201 -0.6631
 mani_mondo_sx -0.3394 0.2771 -0.0696
 respiro 0.02
 tempo 2.900
@@ -525,8 +525,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3661
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2043 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.01
 tempo 3.000
@@ -542,8 +542,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.00
 tempo 3.100
@@ -559,8 +559,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.01
 tempo 3.200
@@ -576,8 +576,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.02
 tempo 3.300
@@ -593,8 +593,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.05
 tempo 3.400
@@ -610,8 +610,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.10
 tempo 3.500
@@ -627,8 +627,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.15
 tempo 3.600
@@ -644,8 +644,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.21
 tempo 3.700
@@ -661,8 +661,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.27
 tempo 3.800
@@ -678,8 +678,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.35
 tempo 3.900
@@ -695,8 +695,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.42
 tempo 4.000
@@ -712,8 +712,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.50
 tempo 4.100
@@ -729,8 +729,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.58
 tempo 4.200
@@ -746,8 +746,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.65
 tempo 4.300
@@ -763,8 +763,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.73
 tempo 4.400
@@ -780,8 +780,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.79
 tempo 4.500
@@ -797,8 +797,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.85
 tempo 4.600
@@ -814,8 +814,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.90
 tempo 4.700
@@ -831,8 +831,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.95
 tempo 4.800
@@ -848,8 +848,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.98
 tempo 4.900
@@ -865,8 +865,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.99
 tempo 5.000
@@ -882,8 +882,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3662
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2044 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 1.00
 tempo 5.100
@@ -899,8 +899,8 @@ testa_yaw 38.00
 piedi_dx -0.3394 0.0850 0.3661
 ginocchia_dx -0.6844 0.0199 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2485 -0.2573 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2043 -0.7200 -0.6632
 mani_mondo_sx -0.3394 0.2769 -0.0696
 respiro 0.99
 tempo 5.200
@@ -916,8 +916,8 @@ testa_yaw 37.97
 piedi_dx -0.3394 0.0850 0.3661
 ginocchia_dx -0.6844 0.0204 -0.7288
 piedi_sx -0.0297 0.0950 0.8683
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2484 -0.2574 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2042 -0.7201 -0.6631
 mani_mondo_sx -0.3394 0.2771 -0.0696
 respiro 0.98
 tempo 5.300
@@ -933,8 +933,8 @@ testa_yaw 37.91
 piedi_dx -0.3393 0.0850 0.3660
 ginocchia_dx -0.6845 0.0215 -0.7287
 piedi_sx -0.0297 0.0950 0.8684
-mani_mondo_dx 0.6770 0.0240 -0.3943
-gomiti_dx 0.2483 -0.2576 -0.9338
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2039 -0.7205 -0.6628
 mani_mondo_sx -0.3393 0.2774 -0.0696
 respiro 0.95
 tempo 5.400
@@ -950,8 +950,8 @@ testa_yaw 37.79
 piedi_dx -0.3391 0.0850 0.3658
 ginocchia_dx -0.6847 0.0235 -0.7284
 piedi_sx -0.0297 0.0950 0.8684
-mani_mondo_dx 0.6771 0.0240 -0.3943
-gomiti_dx 0.2481 -0.2581 -0.9337
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2033 -0.7212 -0.6623
 mani_mondo_sx -0.3391 0.2781 -0.0696
 respiro 0.90
 tempo 5.500
@@ -967,8 +967,8 @@ testa_yaw 37.62
 piedi_dx -0.3389 0.0850 0.3655
 ginocchia_dx -0.6850 0.0265 -0.7280
 piedi_sx -0.0297 0.0950 0.8684
-mani_mondo_dx 0.6771 0.0240 -0.3943
-gomiti_dx 0.2479 -0.2587 -0.9336
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2024 -0.7221 -0.6615
 mani_mondo_sx -0.3389 0.2790 -0.0697
 respiro 0.85
 tempo 5.600
@@ -984,8 +984,8 @@ testa_yaw 37.39
 piedi_dx -0.3385 0.0850 0.3652
 ginocchia_dx -0.6854 0.0306 -0.7275
 piedi_sx -0.0297 0.0950 0.8684
-mani_mondo_dx 0.6771 0.0240 -0.3943
-gomiti_dx 0.2475 -0.2595 -0.9335
+mani_mondo_dx 0.7633 0.0240 -0.4641
+gomiti_dx 0.2011 -0.7234 -0.6604
 mani_mondo_sx -0.3385 0.2803 -0.0697
 respiro 0.79
 tempo 5.700
@@ -1001,8 +1001,8 @@ testa_yaw 37.09
 piedi_dx -0.3380 0.0850 0.3647
 ginocchia_dx -0.6859 0.0358 -0.7268
 piedi_sx -0.0297 0.0950 0.8685
-mani_mondo_dx 0.6771 0.0240 -0.3943
-gomiti_dx 0.2470 -0.2606 -0.9333
+mani_mondo_dx 0.7634 0.0240 -0.4641
+gomiti_dx 0.1996 -0.7251 -0.6591
 mani_mondo_sx -0.3380 0.2820 -0.0698
 respiro 0.73
 tempo 5.800
@@ -1018,8 +1018,8 @@ testa_yaw 36.73
 piedi_dx -0.3375 0.0850 0.3641
 ginocchia_dx -0.6864 0.0421 -0.7260
 piedi_sx -0.0297 0.0950 0.8685
-mani_mondo_dx 0.6771 0.0240 -0.3943
-gomiti_dx 0.2464 -0.2619 -0.9331
+mani_mondo_dx 0.7634 0.0240 -0.4641
+gomiti_dx 0.1977 -0.7271 -0.6575
 mani_mondo_sx -0.3375 0.2840 -0.0698
 respiro 0.65
 tempo 5.900
@@ -1035,8 +1035,8 @@ testa_yaw 36.32
 piedi_dx -0.3368 0.0850 0.3634
 ginocchia_dx -0.6870 0.0494 -0.7250
 piedi_sx -0.0298 0.0950 0.8686
-mani_mondo_dx 0.6771 0.0240 -0.3943
-gomiti_dx 0.2457 -0.2634 -0.9329
+mani_mondo_dx 0.7634 0.0240 -0.4641
+gomiti_dx 0.1956 -0.7293 -0.6556
 mani_mondo_sx -0.3368 0.2863 -0.0699
 respiro 0.58
 tempo 6.000
@@ -1052,8 +1052,8 @@ testa_yaw 35.86
 piedi_dx -0.3361 0.0850 0.3626
 ginocchia_dx -0.6876 0.0575 -0.7238
 piedi_sx -0.0298 0.0950 0.8687
-mani_mondo_dx 0.6771 0.0240 -0.3942
-gomiti_dx 0.2450 -0.2650 -0.9326
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1932 -0.7318 -0.6536
 mani_mondo_sx -0.3361 0.2888 -0.0700
 respiro 0.50
 tempo 6.100
@@ -1069,8 +1069,8 @@ testa_yaw 35.36
 piedi_dx -0.3352 0.0850 0.3617
 ginocchia_dx -0.6882 0.0663 -0.7225
 piedi_sx -0.0298 0.0950 0.8688
-mani_mondo_dx 0.6772 0.0240 -0.3942
-gomiti_dx 0.2442 -0.2668 -0.9323
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1906 -0.7344 -0.6513
 mani_mondo_sx -0.3352 0.2916 -0.0701
 respiro 0.42
 tempo 6.200
@@ -1086,8 +1086,8 @@ testa_yaw 34.83
 piedi_dx -0.3343 0.0850 0.3608
 ginocchia_dx -0.6887 0.0756 -0.7210
 piedi_sx -0.0298 0.0950 0.8688
-mani_mondo_dx 0.6772 0.0240 -0.3942
-gomiti_dx 0.2433 -0.2687 -0.9320
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1879 -0.7372 -0.6490
 mani_mondo_sx -0.3343 0.2945 -0.0701
 respiro 0.35
 tempo 6.300
@@ -1103,8 +1103,8 @@ testa_yaw 34.28
 piedi_dx -0.3334 0.0850 0.3598
 ginocchia_dx -0.6893 0.0853 -0.7195
 piedi_sx -0.0298 0.0950 0.8689
-mani_mondo_dx 0.6772 0.0240 -0.3942
-gomiti_dx 0.2424 -0.2706 -0.9317
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1852 -0.7400 -0.6466
 mani_mondo_sx -0.3334 0.2975 -0.0702
 respiro 0.27
 tempo 6.400
@@ -1120,8 +1120,8 @@ testa_yaw 33.72
 piedi_dx -0.3324 0.0850 0.3588
 ginocchia_dx -0.6897 0.0950 -0.7178
 piedi_sx -0.0298 0.0950 0.8690
-mani_mondo_dx 0.6772 0.0240 -0.3942
-gomiti_dx 0.2415 -0.2726 -0.9313
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1824 -0.7428 -0.6442
 mani_mondo_sx -0.3324 0.3005 -0.0703
 respiro 0.21
 tempo 6.500
@@ -1137,8 +1137,8 @@ testa_yaw 33.17
 piedi_dx -0.3314 0.0850 0.3578
 ginocchia_dx -0.6901 0.1046 -0.7161
 piedi_sx -0.0298 0.0950 0.8690
-mani_mondo_dx 0.6772 0.0240 -0.3942
-gomiti_dx 0.2406 -0.2745 -0.9310
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1796 -0.7455 -0.6418
 mani_mondo_sx -0.3314 0.3035 -0.0704
 respiro 0.15
 tempo 6.600
@@ -1154,8 +1154,8 @@ testa_yaw 32.64
 piedi_dx -0.3305 0.0850 0.3568
 ginocchia_dx -0.6904 0.1139 -0.7144
 piedi_sx -0.0298 0.0950 0.8691
-mani_mondo_dx 0.6772 0.0240 -0.3942
-gomiti_dx 0.2397 -0.2763 -0.9307
+mani_mondo_dx 0.7636 0.0240 -0.4641
+gomiti_dx 0.1770 -0.7481 -0.6396
 mani_mondo_sx -0.3305 0.3064 -0.0704
 respiro 0.10
 tempo 6.700
@@ -1171,8 +1171,8 @@ testa_yaw 32.14
 piedi_dx -0.3295 0.0850 0.3559
 ginocchia_dx -0.6906 0.1226 -0.7127
 piedi_sx -0.0298 0.0950 0.8691
-mani_mondo_dx 0.6771 0.0240 -0.3942
-gomiti_dx 0.2389 -0.2780 -0.9304
+mani_mondo_dx 0.7636 0.0240 -0.4641
+gomiti_dx 0.1745 -0.7505 -0.6374
 mani_mondo_sx -0.3295 0.3091 -0.0705
 respiro 0.05
 tempo 6.800
@@ -1188,8 +1188,8 @@ testa_yaw 31.68
 piedi_dx -0.3287 0.0850 0.3550
 ginocchia_dx -0.6908 0.1306 -0.7111
 piedi_sx -0.0298 0.0950 0.8692
-mani_mondo_dx 0.6771 0.0240 -0.3942
-gomiti_dx 0.2382 -0.2796 -0.9301
+mani_mondo_dx 0.7636 0.0240 -0.4641
+gomiti_dx 0.1722 -0.7526 -0.6355
 mani_mondo_sx -0.3287 0.3116 -0.0705
 respiro 0.02
 tempo 6.900
@@ -1205,8 +1205,8 @@ testa_yaw 31.27
 piedi_dx -0.3279 0.0850 0.3542
 ginocchia_dx -0.6909 0.1378 -0.7097
 piedi_sx -0.0298 0.0950 0.8692
-mani_mondo_dx 0.6771 0.0240 -0.3942
-gomiti_dx 0.2375 -0.2810 -0.9299
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1702 -0.7546 -0.6338
 mani_mondo_sx -0.3279 0.3138 -0.0706
 respiro 0.01
 tempo 7.000
@@ -1222,8 +1222,8 @@ testa_yaw 30.91
 piedi_dx -0.3272 0.0850 0.3535
 ginocchia_dx -0.6910 0.1440 -0.7084
 piedi_sx -0.0299 0.0950 0.8693
-mani_mondo_dx 0.6771 0.0240 -0.3942
-gomiti_dx 0.2369 -0.2822 -0.9296
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1685 -0.7562 -0.6323
 mani_mondo_sx -0.3272 0.3157 -0.0706
 respiro 0.00
 tempo 7.100
@@ -1239,8 +1239,8 @@ testa_yaw 30.61
 piedi_dx -0.3266 0.0850 0.3529
 ginocchia_dx -0.6910 0.1491 -0.7073
 piedi_sx -0.0299 0.0950 0.8693
-mani_mondo_dx 0.6771 0.0240 -0.3942
-gomiti_dx 0.2364 -0.2832 -0.9295
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1670 -0.7576 -0.6310
 mani_mondo_sx -0.3266 0.3173 -0.0707
 respiro 0.01
 tempo 7.200
@@ -1256,8 +1256,8 @@ testa_yaw 30.38
 piedi_dx -0.3261 0.0850 0.3524
 ginocchia_dx -0.6910 0.1532 -0.7065
 piedi_sx -0.0299 0.0950 0.8693
-mani_mondo_dx 0.6771 0.0240 -0.3942
-gomiti_dx 0.2360 -0.2840 -0.9293
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1659 -0.7586 -0.6301
 mani_mondo_sx -0.3261 0.3185 -0.0707
 respiro 0.02
 tempo 7.300
@@ -1273,8 +1273,8 @@ testa_yaw 30.21
 piedi_dx -0.3258 0.0850 0.3521
 ginocchia_dx -0.6910 0.1561 -0.7058
 piedi_sx -0.0299 0.0951 0.8693
-mani_mondo_dx 0.6771 0.0240 -0.3942
-gomiti_dx 0.2357 -0.2846 -0.9292
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1651 -0.7594 -0.6294
 mani_mondo_sx -0.3258 0.3194 -0.0707
 respiro 0.05
 tempo 7.400
@@ -1290,8 +1290,8 @@ testa_yaw 30.09
 piedi_dx -0.3256 0.0850 0.3518
 ginocchia_dx -0.6910 0.1581 -0.7054
 piedi_sx -0.0299 0.0951 0.8693
-mani_mondo_dx 0.6770 0.0240 -0.3942
-gomiti_dx 0.2355 -0.2850 -0.9292
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1645 -0.7599 -0.6289
 mani_mondo_sx -0.3256 0.3200 -0.0707
 respiro 0.10
 tempo 7.500
@@ -1307,8 +1307,8 @@ testa_yaw 30.03
 piedi_dx -0.3255 0.0850 0.3517
 ginocchia_dx -0.6910 0.1592 -0.7051
 piedi_sx -0.0299 0.0951 0.8693
-mani_mondo_dx 0.6770 0.0240 -0.3942
-gomiti_dx 0.2354 -0.2852 -0.9291
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1642 -0.7602 -0.6286
 mani_mondo_sx -0.3255 0.3204 -0.0707
 respiro 0.15
 tempo 7.600
@@ -1324,8 +1324,8 @@ testa_yaw 30.00
 piedi_dx -0.3254 0.0850 0.3517
 ginocchia_dx -0.6910 0.1596 -0.7051
 piedi_sx -0.0299 0.0951 0.8693
-mani_mondo_dx 0.6770 0.0240 -0.3942
-gomiti_dx 0.2354 -0.2852 -0.9291
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1641 -0.7603 -0.6285
 mani_mondo_sx -0.3254 0.3205 -0.0707
 respiro 0.21
 tempo 7.700
@@ -1341,8 +1341,8 @@ testa_yaw 30.00
 piedi_dx -0.3254 0.0850 0.3517
 ginocchia_dx -0.6910 0.1597 -0.7050
 piedi_sx -0.0299 0.0951 0.8693
-mani_mondo_dx 0.6770 0.0240 -0.3942
-gomiti_dx 0.2354 -0.2853 -0.9291
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1641 -0.7603 -0.6285
 mani_mondo_sx -0.3254 0.3205 -0.0707
 respiro 0.27
 tempo 7.800
@@ -1358,8 +1358,8 @@ testa_yaw 30.00
 piedi_dx -0.3254 0.0850 0.3517
 ginocchia_dx -0.6910 0.1597 -0.7050
 piedi_sx -0.0299 0.0951 0.8693
-mani_mondo_dx 0.6770 0.0240 -0.3942
-gomiti_dx 0.2354 -0.2853 -0.9291
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1641 -0.7603 -0.6285
 mani_mondo_sx -0.3254 0.3205 -0.0707
 respiro 0.35
 tempo 7.900
@@ -1375,7 +1375,7 @@ testa_yaw 30.00
 piedi_dx -0.3254 0.0850 0.3517
 ginocchia_dx -0.6910 0.1597 -0.7050
 piedi_sx -0.0299 0.0951 0.8693
-mani_mondo_dx 0.6770 0.0240 -0.3942
-gomiti_dx 0.2354 -0.2853 -0.9291
+mani_mondo_dx 0.7635 0.0240 -0.4641
+gomiti_dx 0.1641 -0.7603 -0.6285
 mani_mondo_sx -0.3254 0.3205 -0.0707
 respiro 0.42

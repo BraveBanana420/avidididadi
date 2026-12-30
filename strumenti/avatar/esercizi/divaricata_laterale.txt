@@ -1,14 +1,14 @@
 # allungamento laterale a gambe divaricate: seduti a gambe larghe, il busto si piega verso una gamba con il braccio opposto sopra la testa, poi si cambia
 muscoli adduttori obliqui
 muscoli_secondari femorali dorsali
-durata 9.0
+durata 10.0
 tre_d si
 assi_mondo 1
 elastico 0
 morbido 0.05
 camera_yaw 12
 camera_altezza 12
-camera_centro 0 0.52 0.20
+camera_centro 0 0.50 0.20
 zoom 0.92
 piedi 0.7780 0.0880 0.5344
 piedi_yaw 52
@@ -64,18 +64,18 @@ tempo 0.200
 bacino 0.0000 0.1250 0.0000
 bacino_pitch 5.00
 bacino_yaw 0.00
-bacino_roll -0.01
-schiena 8.00
-torsione -0.01
+bacino_roll -0.02
+schiena 8.01
+torsione -0.00
 laterale -0.05
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.3132 0.2383 0.1711
+mani_mondo_dx 0.3132 0.2383 0.1712
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.3146 0.2394 0.1726
+mani_mondo_sx -0.3140 0.2391 0.1720
 gomiti_sx -0.4432 0.1330 -0.8865
 palmo_sx 0.0000 -1.0000 -0.0000
 dita_sx -0.7875 -0.0426 0.6148
@@ -83,851 +83,956 @@ scapole_sx 0.0000 0
 respiro 1.00
 tempo 0.300
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 5.02
 bacino_yaw 0.00
-bacino_roll -0.06
-schiena 7.97
-torsione -0.06
+bacino_roll -0.11
+schiena 8.04
+torsione -0.02
 laterale -0.39
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.3151 0.2378 0.1726
+mani_mondo_dx 0.3155 0.2377 0.1729
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.3251 0.2464 0.1831
+mani_mondo_sx -0.3214 0.2439 0.1795
 gomiti_sx -0.4432 0.1330 -0.8865
-palmo_sx 0.0001 -1.0000 -0.0001
-dita_sx -0.7869 -0.0426 0.6144
+palmo_sx 0.0000 -1.0000 -0.0000
+dita_sx -0.7873 -0.0426 0.6147
 scapole_sx 0.0000 0
 respiro 0.99
 tempo 0.400
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 5.07
 bacino_yaw 0.00
-bacino_roll -0.20
-schiena 7.90
-torsione -0.20
-laterale -1.22
+bacino_roll -0.35
+schiena 8.14
+torsione -0.07
+laterale -1.21
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.3196 0.2366 0.1762
+mani_mondo_dx 0.3211 0.2362 0.1773
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.3495 0.2658 0.2069
+mani_mondo_sx -0.3389 0.2570 0.1973
 gomiti_sx -0.4432 0.1330 -0.8865
-palmo_sx 0.0033 -1.0000 -0.0026
-dita_sx -0.7729 -0.0418 0.6034
+palmo_sx 0.0012 -1.0000 -0.0009
+dita_sx -0.7820 -0.0423 0.6105
 scapole_sx 0.0000 0
-respiro 0.97
+respiro 0.98
 tempo 0.500
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
-bacino_yaw 0.00
-bacino_roll -0.43
-schiena 7.79
-torsione -0.43
-laterale -2.63
-testa 0
-testa_yaw 0.00
-mani_mondo_dx 0.3275 0.2346 0.1823
-gomiti_dx 0.5000 0.1500 -1.0000
-palmo_dx 0.0000 -1.0000 0.0000
-dita_dx 0.7875 -0.0426 0.6148
-scapole_dx 0.0000 0
-mani_mondo_sx -0.3876 0.3048 0.2425
-gomiti_sx -0.4433 0.1367 -0.8859
-palmo_sx 0.0250 -0.9995 -0.0196
-dita_sx -0.6758 -0.0380 0.5276
-scapole_sx 0.0000 0
-respiro 0.93
-tempo 0.600
-bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 5.15
 bacino_yaw 0.00
 bacino_roll -0.76
-schiena 7.62
-torsione -0.76
-laterale -4.66
+schiena 8.31
+torsione -0.15
+laterale -2.65
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.3387 0.2317 0.1911
+mani_mondo_dx 0.3308 0.2337 0.1849
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.4325 0.3674 0.2824
-gomiti_sx -0.4436 0.1760 -0.8788
-palmo_sx 0.0876 -0.9939 -0.0676
-dita_sx -0.4338 -0.0631 0.3383
+mani_mondo_sx -0.3677 0.2826 0.2272
+gomiti_sx -0.4433 0.1334 -0.8864
+palmo_sx 0.0108 -0.9999 -0.0081
+dita_sx -0.7398 -0.0400 0.5775
 scapole_sx 0.0000 0
-respiro 0.87
+respiro 0.95
+tempo 0.600
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 5.27
+bacino_yaw 0.00
+bacino_roll -1.37
+schiena 8.55
+torsione -0.27
+laterale -4.75
+testa 0
+testa_yaw 0.00
+mani_mondo_dx 0.3451 0.2300 0.1960
+gomiti_dx 0.5000 0.1500 -1.0000
+palmo_dx 0.0000 -1.0000 0.0000
+dita_dx 0.7875 -0.0426 0.6148
+scapole_dx 0.0000 0
+mani_mondo_sx -0.4055 0.3238 0.2682
+gomiti_sx -0.4454 0.1433 -0.8838
+palmo_sx 0.0458 -0.9984 -0.0343
+dita_sx -0.5911 -0.0409 0.4612
+scapole_sx 0.0000 0
+respiro 0.91
 tempo 0.700
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 5.43
 bacino_yaw 0.00
-bacino_roll -1.18
-schiena 7.41
-torsione -1.18
-laterale -7.28
+bacino_roll -2.17
+schiena 8.87
+torsione -0.43
+laterale -7.52
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.3532 0.2279 0.2024
+mani_mondo_dx 0.3639 0.2252 0.2107
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.4768 0.4522 0.3191
-gomiti_sx -0.4390 0.3245 -0.8378
-palmo_sx 0.1513 -0.9820 -0.1134
-dita_sx -0.3135 -0.1373 0.2366
+mani_mondo_sx -0.4493 0.3815 0.3183
+gomiti_sx -0.4556 0.1952 -0.8685
+palmo_sx 0.1107 -0.9904 -0.0828
+dita_sx -0.3652 -0.0820 0.2823
 scapole_sx 0.0000 0
-respiro 0.80
+respiro 0.86
 tempo 0.800
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 5.63
 bacino_yaw 0.00
-bacino_roll -1.68
-schiena 7.16
-torsione -1.68
-laterale -10.39
+bacino_roll -3.15
+schiena 9.26
+torsione -0.63
+laterale -10.91
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.3705 0.2234 0.2159
+mani_mondo_dx 0.3868 0.2192 0.2286
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.5228 0.5696 0.3398
-gomiti_sx -0.3990 0.6190 -0.6765
-palmo_sx 0.0894 -0.9941 -0.0612
-dita_sx -0.6377 -0.1004 0.4364
+mani_mondo_sx -0.4953 0.4594 0.3725
+gomiti_sx -0.4773 0.3559 -0.8034
+palmo_sx 0.1534 -0.9816 -0.1138
+dita_sx -0.3414 -0.1458 0.2543
 scapole_sx 0.0000 0
-respiro 0.72
+respiro 0.79
 tempo 0.900
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 5.86
 bacino_yaw 0.00
-bacino_roll -2.25
-schiena 6.88
-torsione -2.25
-laterale -13.87
+bacino_roll -4.28
+schiena 9.71
+torsione -0.86
+laterale -14.82
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.3898 0.2185 0.2309
+mani_mondo_dx 0.4133 0.2124 0.2493
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.5724 0.7681 0.2763
-gomiti_sx -0.3041 0.8861 -0.3498
-palmo_sx -0.2242 -0.9694 0.0999
-dita_sx -0.8825 0.2452 0.3930
-scapole_sx 0.0003 0
-respiro 0.63
+mani_mondo_sx -0.5441 0.5773 0.4050
+gomiti_sx -0.4659 0.6698 -0.5781
+palmo_sx 0.0819 -0.9951 -0.0554
+dita_sx -0.6561 -0.0923 0.4439
+scapole_sx 0.0000 0
+respiro 0.71
 tempo 1.000
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 6.10
 bacino_yaw 0.00
-bacino_roll -2.85
-schiena 6.58
-torsione -2.85
-laterale -17.56
+bacino_roll -5.52
+schiena 10.21
+torsione -1.10
+laterale -19.13
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.4103 0.2132 0.2469
+mani_mondo_dx 0.4425 0.2048 0.2721
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.5507 0.9428 0.2048
-gomiti_sx -0.2111 0.9762 0.0490
-palmo_sx -0.5020 -0.8522 0.1473
-dita_sx -0.8178 0.5232 0.2399
-scapole_sx 0.0031 0
-respiro 0.53
+mani_mondo_sx -0.5806 0.7745 0.3469
+gomiti_sx -0.3451 0.9120 -0.2218
+palmo_sx -0.1933 -0.9770 0.0899
+dita_sx -0.8797 0.2127 0.4092
+scapole_sx 0.0002 0
+respiro 0.63
 tempo 1.100
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 6.37
 bacino_yaw 0.00
-bacino_roll -3.45
-schiena 6.27
-torsione -3.45
-laterale -21.30
+bacino_roll -6.83
+schiena 10.73
+torsione -1.37
+laterale -23.68
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.4310 0.2078 0.2631
+mani_mondo_dx 0.4733 0.1968 0.2961
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.4379 1.1062 0.1973
-gomiti_sx -0.1168 0.8548 0.5057
-palmo_sx -0.7126 -0.6555 0.2500
-dita_sx -0.6185 0.7552 0.2170
-scapole_sx 0.0092 0
-respiro 0.42
+mani_mondo_sx -0.5297 0.9464 0.2623
+gomiti_sx -0.2235 0.9699 -0.0968
+palmo_sx -0.4662 -0.8735 0.1399
+dita_sx -0.8367 0.4867 0.2511
+scapole_sx 0.0023 0
+respiro 0.54
 tempo 1.200
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 6.63
 bacino_yaw 0.00
-bacino_roll -4.04
-schiena 5.98
-torsione -4.04
-laterale -24.91
+bacino_roll -8.17
+schiena 11.27
+torsione -1.63
+laterale -28.32
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.4510 0.2026 0.2787
+mani_mondo_dx 0.5047 0.1887 0.3206
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.2215 1.2401 0.1932
-gomiti_sx -0.0388 0.5741 0.8179
-palmo_sx -0.7553 -0.3493 0.5546
-dita_sx -0.2815 0.9370 0.2067
-scapole_sx 0.0169 0
-respiro 0.33
+mani_mondo_sx -0.4122 1.0681 0.2460
+gomiti_sx -0.1064 0.9890 -0.1025
+palmo_sx -0.6545 -0.7290 0.2004
+dita_sx -0.6970 0.6845 0.2134
+scapole_sx 0.0070 0
+respiro 0.46
 tempo 1.300
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 6.90
 bacino_yaw 0.00
-bacino_roll -4.58
-schiena 5.71
-torsione -4.58
-laterale -28.22
+bacino_roll -9.48
+schiena 11.79
+torsione -1.90
+laterale -32.87
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.4694 0.1979 0.2931
+mani_mondo_dx 0.5355 0.1807 0.3447
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.0135 1.2806 0.1839
-gomiti_sx -0.0054 0.4023 0.9155
-palmo_sx 0.1144 -0.1937 0.9744
-dita_sx 0.0226 0.9811 0.1924
-scapole_sx 0.0235 0
-respiro 0.24
+mani_mondo_sx -0.2235 1.1827 0.2419
+gomiti_sx 0.0029 0.9928 -0.1200
+palmo_sx -0.7992 -0.4816 0.3596
+dita_sx -0.4392 0.8764 0.1976
+scapole_sx 0.0136 0
+respiro 0.37
 tempo 1.400
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.14
 bacino_yaw 0.00
-bacino_roll -5.04
-schiena 5.48
-torsione -5.04
-laterale -31.10
+bacino_roll -10.72
+schiena 12.29
+torsione -2.14
+laterale -37.18
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.4853 0.1937 0.3055
+mani_mondo_dx 0.5647 0.1732 0.3675
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx 0.1722 1.2598 0.1755
-gomiti_sx -0.0000 0.3714 0.9285
-palmo_sx 0.7958 -0.3420 0.4997
-dita_sx 0.2897 0.9397 0.1819
-scapole_sx 0.0276 0
-respiro 0.16
+mani_mondo_sx -0.0235 1.2283 0.2428
+gomiti_sx 0.0708 0.9879 -0.1383
+palmo_sx -0.6188 -0.2518 0.7441
+dita_sx -0.1570 0.9678 0.1968
+scapole_sx 0.0201 0
+respiro 0.29
 tempo 1.500
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.37
 bacino_yaw 0.00
-bacino_roll -5.42
-schiena 5.29
-torsione -5.42
-laterale -33.43
+bacino_roll -11.85
+schiena 12.74
+torsione -2.37
+laterale -41.09
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.4983 0.1904 0.3156
+mani_mondo_dx 0.5912 0.1663 0.3882
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx 0.3374 1.1932 0.1668
-gomiti_sx 0.0000 0.3714 0.9285
-palmo_sx 0.7909 -0.5561 0.2556
-dita_sx 0.5291 0.8311 0.1710
-scapole_sx 0.0294 0
-respiro 0.10
+mani_mondo_sx 0.1524 1.2111 0.2630
+gomiti_sx 0.0956 0.9846 -0.1466
+palmo_sx 0.3531 -0.2437 0.9033
+dita_sx 0.2250 0.9219 0.3153
+scapole_sx 0.0251 0
+respiro 0.21
 tempo 1.600
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.57
 bacino_yaw 0.00
-bacino_roll -5.70
-schiena 5.15
-torsione -5.70
-laterale -35.15
+bacino_roll -12.83
+schiena 13.13
+torsione -2.57
+laterale -44.48
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.5078 0.1879 0.3231
+mani_mondo_dx 0.6142 0.1604 0.4061
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx 0.4570 1.1078 0.1574
-gomiti_sx 0.0000 0.3714 0.9285
-palmo_sx 0.6771 -0.7199 0.1528
-dita_sx 0.7022 0.6941 0.1584
-scapole_sx 0.0299 0
-respiro 0.05
+mani_mondo_sx 0.3359 1.1402 0.3059
+gomiti_sx 0.0984 0.9841 -0.1476
+palmo_sx 0.6795 -0.4791 0.5556
+dita_sx 0.8089 0.2118 0.5484
+scapole_sx 0.0281 0
+respiro 0.14
 tempo 1.700
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.73
 bacino_yaw 0.00
-bacino_roll -5.88
-schiena 5.06
-torsione -5.88
-laterale -36.26
+bacino_roll -13.63
+schiena 13.45
+torsione -2.73
+laterale -47.25
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.5140 0.1863 0.3279
+mani_mondo_dx 0.6330 0.1555 0.4208
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx 0.5256 1.0370 0.1496
-gomiti_sx 0.0000 0.3714 0.9285
-palmo_sx 0.5714 -0.8139 0.1054
-dita_sx 0.8004 0.5810 0.1476
-scapole_sx 0.0300 0
-respiro 0.02
+mani_mondo_sx 0.5000 1.0130 0.3484
+gomiti_sx 0.0984 0.9841 -0.1476
+palmo_sx 0.5773 -0.7394 0.3464
+dita_sx 0.7056 -0.5490 0.4481
+scapole_sx 0.0295 0
+respiro 0.09
 tempo 1.800
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.85
 bacino_yaw 0.00
-bacino_roll -5.97
-schiena 5.01
-torsione -5.97
-laterale -36.83
+bacino_roll -14.24
+schiena 13.69
+torsione -2.85
+laterale -49.35
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.5171 0.1855 0.3303
+mani_mondo_dx 0.6472 0.1518 0.4319
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx 0.5564 0.9973 0.1451
-gomiti_sx 0.0000 0.3714 0.9285
-palmo_sx 0.5107 -0.8555 0.0856
-dita_sx 0.8437 0.5178 0.1414
-scapole_sx 0.0300 0
-respiro 0.00
+mani_mondo_sx 0.6041 0.8714 0.3710
+gomiti_sx 0.0984 0.9841 -0.1476
+palmo_sx 0.3817 -0.9021 0.2014
+dita_sx 0.5497 -0.7383 0.3908
+scapole_sx 0.0299 0
+respiro 0.05
 tempo 1.900
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.93
 bacino_yaw 0.00
-bacino_roll -6.00
-schiena 5.00
-torsione -6.00
-laterale -36.99
+bacino_roll -14.65
+schiena 13.86
+torsione -2.93
+laterale -50.79
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.5180 0.1853 0.3310
+mani_mondo_dx 0.6569 0.1493 0.4395
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx 0.5649 0.9853 0.1437
-gomiti_sx 0.0000 0.3714 0.9285
-palmo_sx 0.4920 -0.8669 0.0802
-dita_sx 0.8556 0.4985 0.1394
+mani_mondo_sx 0.6523 0.7659 0.3769
+gomiti_sx 0.0984 0.9841 -0.1476
+palmo_sx 0.2232 -0.9684 0.1109
+dita_sx 0.4922 -0.7757 0.3949
 scapole_sx 0.0300 0
-respiro 0.00
+respiro 0.02
 tempo 2.000
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.98
 bacino_yaw 0.00
-bacino_roll -6.00
-schiena 5.00
-torsione -6.00
-laterale -37.00
+bacino_roll -14.89
+schiena 13.96
+torsione -2.98
+laterale -51.61
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.5181 0.1853 0.3311
+mani_mondo_dx 0.6625 0.1479 0.4438
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx 0.5653 0.9847 0.1437
-gomiti_sx 0.0000 0.3714 0.9285
-palmo_sx 0.4912 -0.8673 0.0800
-dita_sx 0.8561 0.4977 0.1394
+mani_mondo_sx 0.6708 0.7073 0.3768
+gomiti_sx 0.0984 0.9841 -0.1476
+palmo_sx 0.1331 -0.9890 0.0643
+dita_sx 0.4752 -0.7789 0.4093
 scapole_sx 0.0300 0
-respiro 0.00
+respiro 0.01
 tempo 2.100
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 8.00
 bacino_yaw 0.00
-bacino_roll -6.00
-schiena 5.00
-torsione -6.00
-laterale -37.00
+bacino_roll -14.98
+schiena 13.99
+torsione -3.00
+laterale -51.95
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.5181 0.1853 0.3311
+mani_mondo_dx 0.6648 0.1473 0.4456
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx 0.5653 0.9847 0.1437
-gomiti_sx 0.0000 0.3714 0.9285
-palmo_sx 0.4912 -0.8673 0.0800
-dita_sx 0.8561 0.4977 0.1394
+mani_mondo_sx 0.6767 0.6842 0.3761
+gomiti_sx 0.0984 0.9841 -0.1476
+palmo_sx 0.0975 -0.9941 0.0466
+dita_sx 0.4706 -0.7776 0.4170
 scapole_sx 0.0300 0
 respiro 0.00
 tempo 2.200
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 8.00
 bacino_yaw 0.00
-bacino_roll -6.00
-schiena 5.00
-torsione -6.00
-laterale -37.00
+bacino_roll -15.00
+schiena 14.00
+torsione -3.00
+laterale -52.00
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.5181 0.1853 0.3311
+mani_mondo_dx 0.6651 0.1472 0.4459
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx 0.5653 0.9847 0.1437
-gomiti_sx 0.0000 0.3714 0.9285
-palmo_sx 0.4912 -0.8673 0.0800
-dita_sx 0.8561 0.4977 0.1394
+mani_mondo_sx 0.6775 0.6807 0.3760
+gomiti_sx 0.0984 0.9841 -0.1476
+palmo_sx 0.0921 -0.9948 0.0439
+dita_sx 0.4699 -0.7773 0.4183
 scapole_sx 0.0300 0
 respiro 0.00
 tempo 2.300
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 8.00
 bacino_yaw 0.00
-bacino_roll -6.00
-schiena 5.00
-torsione -6.00
-laterale -37.00
+bacino_roll -15.00
+schiena 14.00
+torsione -3.00
+laterale -52.00
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.5181 0.1853 0.3311
+mani_mondo_dx 0.6651 0.1472 0.4459
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx 0.5653 0.9847 0.1437
-gomiti_sx 0.0000 0.3714 0.9285
-palmo_sx 0.4912 -0.8673 0.0800
-dita_sx 0.8561 0.4977 0.1394
+mani_mondo_sx 0.6775 0.6807 0.3760
+gomiti_sx 0.0984 0.9841 -0.1476
+palmo_sx 0.0921 -0.9948 0.0439
+dita_sx 0.4699 -0.7773 0.4183
 scapole_sx 0.0300 0
 respiro 0.00
 tempo 2.400
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 8.00
 bacino_yaw 0.00
-bacino_roll -6.00
-schiena 5.00
-torsione -6.00
-laterale -37.00
+bacino_roll -15.00
+schiena 14.00
+torsione -3.00
+laterale -52.00
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.5181 0.1853 0.3311
+mani_mondo_dx 0.6651 0.1472 0.4459
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx 0.5653 0.9847 0.1437
-gomiti_sx 0.0000 0.3714 0.9285
-palmo_sx 0.4912 -0.8673 0.0800
-dita_sx 0.8561 0.4977 0.1394
+mani_mondo_sx 0.6775 0.6807 0.3760
+gomiti_sx 0.0984 0.9841 -0.1476
+palmo_sx 0.0921 -0.9948 0.0439
+dita_sx 0.4699 -0.7773 0.4183
 scapole_sx 0.0300 0
 respiro 0.00
 tempo 2.500
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 8.00
 bacino_yaw 0.00
-bacino_roll -6.00
-schiena 5.00
-torsione -6.00
-laterale -37.00
+bacino_roll -15.00
+schiena 14.00
+torsione -3.00
+laterale -52.00
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.5181 0.1853 0.3311
+mani_mondo_dx 0.6651 0.1472 0.4459
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx 0.5653 0.9847 0.1437
-gomiti_sx 0.0000 0.3714 0.9285
-palmo_sx 0.4912 -0.8673 0.0800
-dita_sx 0.8561 0.4977 0.1394
+mani_mondo_sx 0.6775 0.6807 0.3760
+gomiti_sx 0.0984 0.9841 -0.1476
+palmo_sx 0.0921 -0.9948 0.0439
+dita_sx 0.4699 -0.7773 0.4183
 scapole_sx 0.0300 0
 respiro 0.00
 tempo 2.600
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 8.00
 bacino_yaw 0.00
-bacino_roll -6.00
-schiena 5.00
-torsione -6.00
-laterale -36.99
+bacino_roll -15.00
+schiena 14.00
+torsione -3.00
+laterale -52.00
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.5180 0.1853 0.3310
+mani_mondo_dx 0.6651 0.1472 0.4459
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx 0.5649 0.9853 0.1437
-gomiti_sx 0.0000 0.3714 0.9285
-palmo_sx 0.4920 -0.8669 0.0802
-dita_sx 0.8556 0.4985 0.1394
+mani_mondo_sx 0.6775 0.6807 0.3760
+gomiti_sx 0.0984 0.9841 -0.1476
+palmo_sx 0.0921 -0.9948 0.0439
+dita_sx 0.4699 -0.7773 0.4183
 scapole_sx 0.0300 0
 respiro 0.00
 tempo 2.700
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 8.00
 bacino_yaw 0.00
-bacino_roll -5.97
-schiena 5.01
-torsione -5.97
-laterale -36.83
+bacino_roll -15.00
+schiena 14.00
+torsione -3.00
+laterale -52.00
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.5171 0.1855 0.3303
+mani_mondo_dx 0.6651 0.1472 0.4459
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx 0.5564 0.9973 0.1451
-gomiti_sx 0.0000 0.3714 0.9285
-palmo_sx 0.5107 -0.8555 0.0856
-dita_sx 0.8437 0.5178 0.1414
+mani_mondo_sx 0.6775 0.6807 0.3760
+gomiti_sx 0.0984 0.9841 -0.1476
+palmo_sx 0.0921 -0.9948 0.0439
+dita_sx 0.4699 -0.7773 0.4183
 scapole_sx 0.0300 0
 respiro 0.00
 tempo 2.800
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 8.00
 bacino_yaw 0.00
-bacino_roll -5.88
-schiena 5.06
-torsione -5.88
-laterale -36.26
+bacino_roll -15.00
+schiena 14.00
+torsione -3.00
+laterale -51.99
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.5140 0.1863 0.3279
+mani_mondo_dx 0.6651 0.1472 0.4459
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx 0.5256 1.0370 0.1496
-gomiti_sx 0.0000 0.3714 0.9285
-palmo_sx 0.5714 -0.8139 0.1054
-dita_sx 0.8004 0.5810 0.1476
+mani_mondo_sx 0.6774 0.6811 0.3760
+gomiti_sx 0.0984 0.9841 -0.1476
+palmo_sx 0.0927 -0.9947 0.0443
+dita_sx 0.4700 -0.7773 0.4182
 scapole_sx 0.0300 0
-respiro 0.02
+respiro 0.00
 tempo 2.900
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.99
 bacino_yaw 0.00
-bacino_roll -5.70
-schiena 5.15
-torsione -5.70
-laterale -35.15
+bacino_roll -14.95
+schiena 13.98
+torsione -2.99
+laterale -51.84
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.5078 0.1879 0.3231
+mani_mondo_dx 0.6641 0.1475 0.4451
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx 0.4570 1.1078 0.1574
-gomiti_sx 0.0000 0.3714 0.9285
-palmo_sx 0.6771 -0.7199 0.1528
-dita_sx 0.7022 0.6941 0.1584
-scapole_sx 0.0299 0
-respiro 0.05
+mani_mondo_sx 0.6749 0.6915 0.3764
+gomiti_sx 0.0984 0.9841 -0.1476
+palmo_sx 0.1087 -0.9927 0.0522
+dita_sx 0.4719 -0.7781 0.4145
+scapole_sx 0.0300 0
+respiro 0.00
 tempo 3.000
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.96
 bacino_yaw 0.00
-bacino_roll -5.42
-schiena 5.29
-torsione -5.42
-laterale -33.43
+bacino_roll -14.80
+schiena 13.92
+torsione -2.96
+laterale -51.32
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.4983 0.1904 0.3156
+mani_mondo_dx 0.6605 0.1484 0.4423
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx 0.3374 1.1932 0.1668
-gomiti_sx 0.0000 0.3714 0.9285
-palmo_sx 0.7909 -0.5561 0.2556
-dita_sx 0.5291 0.8311 0.1710
-scapole_sx 0.0294 0
-respiro 0.10
+mani_mondo_sx 0.6649 0.7279 0.3771
+gomiti_sx 0.0984 0.9841 -0.1476
+palmo_sx 0.1650 -0.9830 0.0805
+dita_sx 0.4803 -0.7789 0.4034
+scapole_sx 0.0300 0
+respiro 0.01
 tempo 3.100
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.90
 bacino_yaw 0.00
-bacino_roll -5.04
-schiena 5.48
-torsione -5.04
-laterale -31.10
+bacino_roll -14.50
+schiena 13.80
+torsione -2.90
+laterale -50.27
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.4853 0.1937 0.3055
+mani_mondo_dx 0.6534 0.1502 0.4367
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx 0.1722 1.2598 0.1755
-gomiti_sx -0.0000 0.3714 0.9285
-palmo_sx 0.7958 -0.3420 0.4997
-dita_sx 0.2897 0.9397 0.1819
-scapole_sx 0.0276 0
-respiro 0.16
+mani_mondo_sx 0.6372 0.8042 0.3757
+gomiti_sx 0.0984 0.9841 -0.1476
+palmo_sx 0.2813 -0.9490 0.1426
+dita_sx 0.5085 -0.7677 0.3899
+scapole_sx 0.0300 0
+respiro 0.03
 tempo 3.200
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.80
 bacino_yaw 0.00
-bacino_roll -4.58
-schiena 5.71
-torsione -4.58
-laterale -28.22
+bacino_roll -14.02
+schiena 13.61
+torsione -2.80
+laterale -48.60
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.4694 0.1979 0.2931
+mani_mondo_dx 0.6421 0.1532 0.4279
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.0135 1.2806 0.1839
-gomiti_sx -0.0054 0.4023 0.9155
-palmo_sx 0.1144 -0.1937 0.9744
-dita_sx 0.0226 0.9811 0.1924
-scapole_sx 0.0235 0
-respiro 0.24
+mani_mondo_sx 0.5710 0.9251 0.3647
+gomiti_sx 0.0984 0.9841 -0.1476
+palmo_sx 0.4593 -0.8518 0.2521
+dita_sx 0.5963 -0.6947 0.4022
+scapole_sx 0.0298 0
+respiro 0.07
 tempo 3.300
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.67
 bacino_yaw 0.00
-bacino_roll -4.04
-schiena 5.98
-torsione -4.04
-laterale -24.91
+bacino_roll -13.35
+schiena 13.34
+torsione -2.67
+laterale -46.29
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.4510 0.2026 0.2787
+mani_mondo_dx 0.6265 0.1572 0.4157
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.2215 1.2401 0.1932
-gomiti_sx -0.0388 0.5741 0.8179
-palmo_sx -0.7553 -0.3493 0.5546
-dita_sx -0.2815 0.9370 0.2067
-scapole_sx 0.0169 0
-respiro 0.33
+mani_mondo_sx 0.4444 1.0653 0.3343
+gomiti_sx 0.0984 0.9841 -0.1476
+palmo_sx 0.6367 -0.6500 0.4148
+dita_sx 0.7873 -0.3668 0.4957
+scapole_sx 0.0291 0
+respiro 0.11
 tempo 3.400
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.50
 bacino_yaw 0.00
-bacino_roll -3.45
-schiena 6.27
-torsione -3.45
-laterale -21.30
+bacino_roll -12.51
+schiena 13.00
+torsione -2.50
+laterale -43.36
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.4310 0.2078 0.2631
+mani_mondo_dx 0.6066 0.1624 0.4002
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.4379 1.1062 0.1973
-gomiti_sx -0.1168 0.8548 0.5057
-palmo_sx -0.7126 -0.6555 0.2500
-dita_sx -0.6185 0.7552 0.2170
-scapole_sx 0.0092 0
-respiro 0.42
+mani_mondo_sx 0.2717 1.1717 0.2896
+gomiti_sx 0.0984 0.9841 -0.1476
+palmo_sx 0.6480 -0.3847 0.6573
+dita_sx 0.6460 0.5819 0.4940
+scapole_sx 0.0273 0
+respiro 0.17
 tempo 3.500
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.30
 bacino_yaw 0.00
-bacino_roll -2.85
-schiena 6.58
-torsione -2.85
-laterale -17.56
+bacino_roll -11.50
+schiena 12.60
+torsione -2.30
+laterale -39.86
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.4103 0.2132 0.2469
+mani_mondo_dx 0.5829 0.1685 0.3817
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.5507 0.9428 0.2048
-gomiti_sx -0.2111 0.9762 0.0490
-palmo_sx -0.5020 -0.8522 0.1473
-dita_sx -0.8178 0.5232 0.2399
-scapole_sx 0.0031 0
-respiro 0.53
+mani_mondo_sx 0.0943 1.2222 0.2531
+gomiti_sx 0.0912 0.9852 -0.1451
+palmo_sx 0.0186 -0.2100 0.9775
+dita_sx 0.0669 0.9651 0.2531
+scapole_sx 0.0237 0
+respiro 0.23
 tempo 3.600
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.07
 bacino_yaw 0.00
-bacino_roll -2.25
-schiena 6.88
-torsione -2.25
-laterale -13.87
+bacino_roll -10.36
+schiena 12.14
+torsione -2.07
+laterale -35.91
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.3898 0.2185 0.2309
+mani_mondo_dx 0.5561 0.1754 0.3608
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.5724 0.7681 0.2763
-gomiti_sx -0.3041 0.8861 -0.3498
-palmo_sx -0.2242 -0.9694 0.0999
-dita_sx -0.8825 0.2452 0.3930
-scapole_sx 0.0003 0
-respiro 0.63
+mani_mondo_sx -0.0800 1.2227 0.2418
+gomiti_sx 0.0554 0.9895 -0.1336
+palmo_sx -0.7404 -0.3074 0.5977
+dita_sx -0.2390 0.9516 0.1932
+scapole_sx 0.0182 0
+respiro 0.31
 tempo 3.700
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 6.82
 bacino_yaw 0.00
-bacino_roll -1.68
-schiena 7.16
-torsione -1.68
-laterale -10.39
+bacino_roll -9.12
+schiena 11.65
+torsione -1.82
+laterale -31.62
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.3705 0.2234 0.2159
+mani_mondo_dx 0.5271 0.1829 0.3381
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.5228 0.5696 0.3398
-gomiti_sx -0.3990 0.6190 -0.6765
-palmo_sx 0.0894 -0.9941 -0.0612
-dita_sx -0.6377 -0.1004 0.4364
-scapole_sx 0.0000 0
-respiro 0.72
+mani_mondo_sx -0.2809 1.1558 0.2425
+gomiti_sx -0.0243 0.9931 -0.1143
+palmo_sx -0.7746 -0.5568 0.2999
+dita_sx -0.5192 0.8307 0.2010
+scapole_sx 0.0117 0
+respiro 0.39
 tempo 3.800
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 6.57
 bacino_yaw 0.00
-bacino_roll -1.18
-schiena 7.41
-torsione -1.18
-laterale -7.28
+bacino_roll -7.83
+schiena 11.13
+torsione -1.57
+laterale -27.13
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.3532 0.2279 0.2024
+mani_mondo_dx 0.4967 0.1908 0.3144
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.4768 0.4522 0.3191
-gomiti_sx -0.4390 0.3245 -0.8378
-palmo_sx 0.1513 -0.9820 -0.1134
-dita_sx -0.3135 -0.1373 0.2366
-scapole_sx 0.0000 0
-respiro 0.80
+mani_mondo_sx -0.4499 1.0346 0.2483
+gomiti_sx -0.1374 0.9855 -0.0999
+palmo_sx -0.6038 -0.7770 0.1781
+dita_sx -0.7453 0.6295 0.2198
+scapole_sx 0.0056 0
+respiro 0.48
 tempo 3.900
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 6.30
 bacino_yaw 0.00
-bacino_roll -0.76
-schiena 7.62
-torsione -0.76
-laterale -4.66
+bacino_roll -6.52
+schiena 10.61
+torsione -1.30
+laterale -22.61
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.3387 0.2317 0.1911
+mani_mondo_dx 0.4660 0.1987 0.2905
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.4325 0.3674 0.2824
-gomiti_sx -0.4436 0.1760 -0.8788
-palmo_sx 0.0876 -0.9939 -0.0676
-dita_sx -0.4338 -0.0631 0.3383
-scapole_sx 0.0000 0
-respiro 0.87
+mani_mondo_sx -0.5476 0.9167 0.2745
+gomiti_sx -0.2474 0.9640 -0.0972
+palmo_sx -0.4189 -0.8980 0.1344
+dita_sx -0.8551 0.4399 0.2744
+scapole_sx 0.0016 0
+respiro 0.57
 tempo 4.000
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 6.05
 bacino_yaw 0.00
-bacino_roll -0.43
-schiena 7.79
-torsione -0.43
-laterale -2.63
+bacino_roll -5.25
+schiena 10.10
+torsione -1.05
+laterale -18.20
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.3275 0.2346 0.1823
+mani_mondo_dx 0.4362 0.2065 0.2671
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.3876 0.3048 0.2425
-gomiti_sx -0.4433 0.1367 -0.8859
-palmo_sx 0.0250 -0.9995 -0.0196
-dita_sx -0.6758 -0.0380 0.5276
-scapole_sx 0.0000 0
-respiro 0.93
+mani_mondo_sx -0.5792 0.7295 0.3667
+gomiti_sx -0.3756 0.8810 -0.2876
+palmo_sx -0.1237 -0.9903 0.0636
+dita_sx -0.8601 0.1381 0.4419
+scapole_sx 0.0001 0
+respiro 0.65
 tempo 4.100
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 5.81
 bacino_yaw 0.00
-bacino_roll -0.20
-schiena 7.90
-torsione -0.20
-laterale -1.22
+bacino_roll -4.06
+schiena 9.62
+torsione -0.81
+laterale -14.06
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.3196 0.2366 0.1762
+mani_mondo_dx 0.4081 0.2137 0.2453
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.3495 0.2658 0.2069
-gomiti_sx -0.4432 0.1330 -0.8865
-palmo_sx 0.0033 -1.0000 -0.0026
-dita_sx -0.7729 -0.0418 0.6034
+mani_mondo_sx -0.5335 0.5494 0.4045
+gomiti_sx -0.4758 0.6057 -0.6378
+palmo_sx 0.1095 -0.9910 -0.0770
+dita_sx -0.5912 -0.1217 0.4153
 scapole_sx 0.0000 0
-respiro 0.97
+respiro 0.73
 tempo 4.200
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 5.60
 bacino_yaw 0.00
-bacino_roll -0.06
-schiena 7.97
-torsione -0.06
-laterale -0.39
+bacino_roll -2.98
+schiena 9.19
+torsione -0.60
+laterale -10.32
 testa 0
 testa_yaw 0.00
-mani_mondo_dx 0.3151 0.2378 0.1726
+mani_mondo_dx 0.3828 0.2203 0.2255
 gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.3251 0.2464 0.1831
+mani_mondo_sx -0.4878 0.4449 0.3639
+gomiti_sx -0.4737 0.3188 -0.8210
+palmo_sx 0.1517 -0.9820 -0.1128
+dita_sx -0.3171 -0.1382 0.2377
+scapole_sx 0.0000 0
+respiro 0.80
+tempo 4.300
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 5.41
+bacino_yaw 0.00
+bacino_roll -2.05
+schiena 8.82
+torsione -0.41
+laterale -7.10
+testa 0
+testa_yaw 0.00
+mani_mondo_dx 0.3610 0.2259 0.2084
+gomiti_dx 0.5000 0.1500 -1.0000
+palmo_dx 0.0000 -1.0000 0.0000
+dita_dx 0.7875 -0.0426 0.6148
+scapole_dx 0.0000 0
+mani_mondo_sx -0.4429 0.3724 0.3109
+gomiti_sx -0.4534 0.1833 -0.8722
+palmo_sx 0.1011 -0.9920 -0.0756
+dita_sx -0.3932 -0.0732 0.3048
+scapole_sx 0.0000 0
+respiro 0.86
+tempo 4.400
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 5.26
+bacino_yaw 0.00
+bacino_roll -1.29
+schiena 8.52
+torsione -0.26
+laterale -4.47
+testa 0
+testa_yaw 0.00
+mani_mondo_dx 0.3432 0.2305 0.1945
+gomiti_dx 0.5000 0.1500 -1.0000
+palmo_dx 0.0000 -1.0000 0.0000
+dita_dx 0.7875 -0.0426 0.6148
+scapole_dx 0.0000 0
+mani_mondo_sx -0.4008 0.3182 0.2629
+gomiti_sx -0.4449 0.1409 -0.8844
+palmo_sx 0.0399 -0.9988 -0.0299
+dita_sx -0.6150 -0.0394 0.4800
+scapole_sx 0.0000 0
+respiro 0.91
+tempo 4.500
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 5.14
+bacino_yaw 0.00
+bacino_roll -0.72
+schiena 8.29
+torsione -0.14
+laterale -2.48
+testa 0
+testa_yaw 0.00
+mani_mondo_dx 0.3297 0.2340 0.1840
+gomiti_dx 0.5000 0.1500 -1.0000
+palmo_dx 0.0000 -1.0000 0.0000
+dita_dx 0.7875 -0.0426 0.6148
+scapole_dx 0.0000 0
+mani_mondo_sx -0.3645 0.2796 0.2239
+gomiti_sx -0.4433 0.1332 -0.8864
+palmo_sx 0.0091 -0.9999 -0.0069
+dita_sx -0.7471 -0.0404 0.5833
+scapole_sx 0.0000 0
+respiro 0.95
+tempo 4.600
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 5.07
+bacino_yaw 0.00
+bacino_roll -0.33
+schiena 8.13
+torsione -0.07
+laterale -1.13
+testa 0
+testa_yaw 0.00
+mani_mondo_dx 0.3206 0.2364 0.1769
+gomiti_dx 0.5000 0.1500 -1.0000
+palmo_dx 0.0000 -1.0000 0.0000
+dita_dx 0.7875 -0.0426 0.6148
+scapole_dx 0.0000 0
+mani_mondo_sx -0.3373 0.2557 0.1957
 gomiti_sx -0.4432 0.1330 -0.8865
-palmo_sx 0.0001 -1.0000 -0.0001
-dita_sx -0.7869 -0.0426 0.6144
+palmo_sx 0.0010 -1.0000 -0.0008
+dita_sx -0.7830 -0.0424 0.6113
+scapole_sx 0.0000 0
+respiro 0.98
+tempo 4.700
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 5.02
+bacino_yaw 0.00
+bacino_roll -0.10
+schiena 8.04
+torsione -0.02
+laterale -0.36
+testa 0
+testa_yaw 0.00
+mani_mondo_dx 0.3153 0.2377 0.1728
+gomiti_dx 0.5000 0.1500 -1.0000
+palmo_dx 0.0000 -1.0000 0.0000
+dita_dx 0.7875 -0.0426 0.6148
+scapole_dx 0.0000 0
+mani_mondo_sx -0.3208 0.2435 0.1789
+gomiti_sx -0.4432 0.1330 -0.8865
+palmo_sx 0.0000 -1.0000 -0.0000
+dita_sx -0.7874 -0.0426 0.6147
 scapole_sx 0.0000 0
 respiro 0.99
-tempo 4.300
+tempo 4.800
 bacino 0.0000 0.1250 0.0000
 bacino_pitch 5.00
 bacino_yaw 0.00
 bacino_roll -0.01
-schiena 8.00
-torsione -0.01
+schiena 8.01
+torsione -0.00
 laterale -0.05
 testa 0
 testa_yaw 0.00
@@ -936,13 +1041,13 @@ gomiti_dx 0.5000 0.1500 -1.0000
 palmo_dx 0.0000 -1.0000 0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.3146 0.2394 0.1726
+mani_mondo_sx -0.3140 0.2390 0.1720
 gomiti_sx -0.4432 0.1330 -0.8865
 palmo_sx 0.0000 -1.0000 -0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
 respiro 1.00
-tempo 4.400
+tempo 4.900
 bacino 0.0000 0.1250 0.0000
 bacino_pitch 5.00
 bacino_yaw 0.00
@@ -963,7 +1068,7 @@ palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
 respiro 1.00
-tempo 4.500
+tempo 5.000
 bacino 0.0000 0.1250 0.0000
 bacino_pitch 5.00
 bacino_yaw 0.00
@@ -984,7 +1089,7 @@ palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
 respiro 1.00
-tempo 4.600
+tempo 5.100
 bacino 0.0000 0.1250 0.0000
 bacino_pitch 5.00
 bacino_yaw 0.00
@@ -1005,526 +1110,421 @@ palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
 respiro 1.00
-tempo 4.700
+tempo 5.200
 bacino 0.0000 0.1250 0.0000
 bacino_pitch 5.00
 bacino_yaw 0.00
-bacino_roll 0.01
-schiena 8.00
-torsione 0.01
+bacino_roll 0.02
+schiena 8.01
+torsione 0.00
 laterale 0.05
 testa 0
 testa_yaw -0.00
-mani_mondo_dx 0.3146 0.2394 0.1726
+mani_mondo_dx 0.3140 0.2391 0.1720
 gomiti_dx 0.4432 0.1330 -0.8865
 palmo_dx -0.0000 -1.0000 -0.0000
 dita_dx 0.7875 -0.0426 0.6148
 scapole_dx 0.0000 0
-mani_mondo_sx -0.3132 0.2383 0.1711
+mani_mondo_sx -0.3132 0.2383 0.1712
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
 respiro 1.00
-tempo 4.800
+tempo 5.300
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 5.02
 bacino_yaw 0.00
-bacino_roll 0.06
-schiena 7.97
-torsione 0.06
+bacino_roll 0.11
+schiena 8.04
+torsione 0.02
 laterale 0.39
 testa 0
 testa_yaw -0.00
-mani_mondo_dx 0.3251 0.2464 0.1831
+mani_mondo_dx 0.3214 0.2439 0.1795
 gomiti_dx 0.4432 0.1330 -0.8865
-palmo_dx -0.0001 -1.0000 -0.0001
-dita_dx 0.7869 -0.0426 0.6144
+palmo_dx -0.0000 -1.0000 -0.0000
+dita_dx 0.7873 -0.0426 0.6147
 scapole_dx 0.0000 0
-mani_mondo_sx -0.3151 0.2378 0.1726
+mani_mondo_sx -0.3155 0.2377 0.1729
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
 respiro 0.99
-tempo 4.900
-bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
-bacino_yaw 0.00
-bacino_roll 0.20
-schiena 7.90
-torsione 0.20
-laterale 1.22
-testa 0
-testa_yaw -0.00
-mani_mondo_dx 0.3495 0.2658 0.2069
-gomiti_dx 0.4432 0.1330 -0.8865
-palmo_dx -0.0033 -1.0000 -0.0026
-dita_dx 0.7729 -0.0418 0.6034
-scapole_dx 0.0000 0
-mani_mondo_sx -0.3196 0.2366 0.1762
-gomiti_sx -0.5000 0.1500 -1.0000
-palmo_sx 0.0000 -1.0000 0.0000
-dita_sx -0.7875 -0.0426 0.6148
-scapole_sx 0.0000 0
-respiro 0.97
-tempo 5.000
-bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
-bacino_yaw 0.00
-bacino_roll 0.43
-schiena 7.79
-torsione 0.43
-laterale 2.63
-testa 0
-testa_yaw -0.00
-mani_mondo_dx 0.3876 0.3048 0.2425
-gomiti_dx 0.4433 0.1367 -0.8859
-palmo_dx -0.0250 -0.9995 -0.0196
-dita_dx 0.6758 -0.0380 0.5276
-scapole_dx 0.0000 0
-mani_mondo_sx -0.3275 0.2346 0.1823
-gomiti_sx -0.5000 0.1500 -1.0000
-palmo_sx 0.0000 -1.0000 0.0000
-dita_sx -0.7875 -0.0426 0.6148
-scapole_sx 0.0000 0
-respiro 0.93
-tempo 5.100
-bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
-bacino_yaw 0.00
-bacino_roll 0.76
-schiena 7.62
-torsione 0.76
-laterale 4.66
-testa 0
-testa_yaw -0.00
-mani_mondo_dx 0.4325 0.3674 0.2824
-gomiti_dx 0.4436 0.1760 -0.8788
-palmo_dx -0.0876 -0.9939 -0.0676
-dita_dx 0.4338 -0.0631 0.3383
-scapole_dx 0.0000 0
-mani_mondo_sx -0.3387 0.2317 0.1911
-gomiti_sx -0.5000 0.1500 -1.0000
-palmo_sx 0.0000 -1.0000 0.0000
-dita_sx -0.7875 -0.0426 0.6148
-scapole_sx 0.0000 0
-respiro 0.87
-tempo 5.200
-bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
-bacino_yaw 0.00
-bacino_roll 1.18
-schiena 7.41
-torsione 1.18
-laterale 7.28
-testa 0
-testa_yaw -0.00
-mani_mondo_dx 0.4768 0.4522 0.3191
-gomiti_dx 0.4390 0.3245 -0.8378
-palmo_dx -0.1513 -0.9820 -0.1134
-dita_dx 0.3135 -0.1373 0.2366
-scapole_dx 0.0000 0
-mani_mondo_sx -0.3532 0.2279 0.2024
-gomiti_sx -0.5000 0.1500 -1.0000
-palmo_sx 0.0000 -1.0000 0.0000
-dita_sx -0.7875 -0.0426 0.6148
-scapole_sx 0.0000 0
-respiro 0.80
-tempo 5.300
-bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
-bacino_yaw 0.00
-bacino_roll 1.68
-schiena 7.16
-torsione 1.68
-laterale 10.39
-testa 0
-testa_yaw -0.00
-mani_mondo_dx 0.5228 0.5696 0.3398
-gomiti_dx 0.3990 0.6190 -0.6765
-palmo_dx -0.0894 -0.9941 -0.0612
-dita_dx 0.6377 -0.1004 0.4364
-scapole_dx 0.0000 0
-mani_mondo_sx -0.3705 0.2234 0.2159
-gomiti_sx -0.5000 0.1500 -1.0000
-palmo_sx 0.0000 -1.0000 0.0000
-dita_sx -0.7875 -0.0426 0.6148
-scapole_sx 0.0000 0
-respiro 0.72
 tempo 5.400
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 5.07
 bacino_yaw 0.00
-bacino_roll 2.25
-schiena 6.88
-torsione 2.25
-laterale 13.87
+bacino_roll 0.35
+schiena 8.14
+torsione 0.07
+laterale 1.21
 testa 0
 testa_yaw -0.00
-mani_mondo_dx 0.5724 0.7681 0.2763
-gomiti_dx 0.3041 0.8861 -0.3498
-palmo_dx 0.2242 -0.9694 0.0999
-dita_dx 0.8825 0.2452 0.3930
-scapole_dx 0.0003 0
-mani_mondo_sx -0.3898 0.2185 0.2309
+mani_mondo_dx 0.3389 0.2570 0.1973
+gomiti_dx 0.4432 0.1330 -0.8865
+palmo_dx -0.0012 -1.0000 -0.0009
+dita_dx 0.7820 -0.0423 0.6105
+scapole_dx 0.0000 0
+mani_mondo_sx -0.3211 0.2362 0.1773
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.98
+tempo 5.500
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 5.15
+bacino_yaw 0.00
+bacino_roll 0.76
+schiena 8.31
+torsione 0.15
+laterale 2.65
+testa 0
+testa_yaw -0.00
+mani_mondo_dx 0.3677 0.2826 0.2272
+gomiti_dx 0.4433 0.1334 -0.8864
+palmo_dx -0.0108 -0.9999 -0.0081
+dita_dx 0.7398 -0.0400 0.5775
+scapole_dx 0.0000 0
+mani_mondo_sx -0.3308 0.2337 0.1849
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.95
+tempo 5.600
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 5.27
+bacino_yaw 0.00
+bacino_roll 1.37
+schiena 8.55
+torsione 0.27
+laterale 4.75
+testa 0
+testa_yaw -0.00
+mani_mondo_dx 0.4055 0.3238 0.2682
+gomiti_dx 0.4454 0.1433 -0.8838
+palmo_dx -0.0458 -0.9984 -0.0343
+dita_dx 0.5911 -0.0409 0.4612
+scapole_dx 0.0000 0
+mani_mondo_sx -0.3451 0.2300 0.1960
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.91
+tempo 5.700
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 5.43
+bacino_yaw 0.00
+bacino_roll 2.17
+schiena 8.87
+torsione 0.43
+laterale 7.52
+testa 0
+testa_yaw -0.00
+mani_mondo_dx 0.4493 0.3815 0.3183
+gomiti_dx 0.4556 0.1952 -0.8685
+palmo_dx -0.1107 -0.9904 -0.0828
+dita_dx 0.3652 -0.0820 0.2823
+scapole_dx 0.0000 0
+mani_mondo_sx -0.3639 0.2252 0.2107
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.86
+tempo 5.800
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 5.63
+bacino_yaw 0.00
+bacino_roll 3.15
+schiena 9.26
+torsione 0.63
+laterale 10.91
+testa 0
+testa_yaw -0.00
+mani_mondo_dx 0.4953 0.4594 0.3725
+gomiti_dx 0.4773 0.3559 -0.8034
+palmo_dx -0.1534 -0.9816 -0.1138
+dita_dx 0.3414 -0.1458 0.2543
+scapole_dx 0.0000 0
+mani_mondo_sx -0.3868 0.2192 0.2286
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.79
+tempo 5.900
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 5.86
+bacino_yaw 0.00
+bacino_roll 4.28
+schiena 9.71
+torsione 0.86
+laterale 14.82
+testa 0
+testa_yaw -0.00
+mani_mondo_dx 0.5441 0.5773 0.4050
+gomiti_dx 0.4659 0.6698 -0.5781
+palmo_dx -0.0819 -0.9951 -0.0554
+dita_dx 0.6561 -0.0923 0.4439
+scapole_dx 0.0000 0
+mani_mondo_sx -0.4133 0.2124 0.2493
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.71
+tempo 6.000
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 6.10
+bacino_yaw 0.00
+bacino_roll 5.52
+schiena 10.21
+torsione 1.10
+laterale 19.13
+testa 0
+testa_yaw -0.00
+mani_mondo_dx 0.5806 0.7745 0.3469
+gomiti_dx 0.3451 0.9120 -0.2218
+palmo_dx 0.1933 -0.9770 0.0899
+dita_dx 0.8797 0.2127 0.4092
+scapole_dx 0.0002 0
+mani_mondo_sx -0.4425 0.2048 0.2721
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
 respiro 0.63
-tempo 5.500
-bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
-bacino_yaw 0.00
-bacino_roll 2.85
-schiena 6.58
-torsione 2.85
-laterale 17.56
-testa 0
-testa_yaw -0.00
-mani_mondo_dx 0.5507 0.9428 0.2048
-gomiti_dx 0.2111 0.9762 0.0490
-palmo_dx 0.5020 -0.8522 0.1473
-dita_dx 0.8178 0.5232 0.2399
-scapole_dx 0.0031 0
-mani_mondo_sx -0.4103 0.2132 0.2469
-gomiti_sx -0.5000 0.1500 -1.0000
-palmo_sx 0.0000 -1.0000 0.0000
-dita_sx -0.7875 -0.0426 0.6148
-scapole_sx 0.0000 0
-respiro 0.53
-tempo 5.600
-bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
-bacino_yaw 0.00
-bacino_roll 3.45
-schiena 6.27
-torsione 3.45
-laterale 21.30
-testa 0
-testa_yaw -0.00
-mani_mondo_dx 0.4379 1.1062 0.1973
-gomiti_dx 0.1168 0.8548 0.5057
-palmo_dx 0.7126 -0.6555 0.2500
-dita_dx 0.6185 0.7552 0.2170
-scapole_dx 0.0092 0
-mani_mondo_sx -0.4310 0.2078 0.2631
-gomiti_sx -0.5000 0.1500 -1.0000
-palmo_sx 0.0000 -1.0000 0.0000
-dita_sx -0.7875 -0.0426 0.6148
-scapole_sx 0.0000 0
-respiro 0.42
-tempo 5.700
-bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
-bacino_yaw 0.00
-bacino_roll 4.04
-schiena 5.98
-torsione 4.04
-laterale 24.91
-testa 0
-testa_yaw -0.00
-mani_mondo_dx 0.2215 1.2401 0.1932
-gomiti_dx 0.0388 0.5741 0.8179
-palmo_dx 0.7553 -0.3493 0.5546
-dita_dx 0.2815 0.9370 0.2067
-scapole_dx 0.0169 0
-mani_mondo_sx -0.4510 0.2026 0.2787
-gomiti_sx -0.5000 0.1500 -1.0000
-palmo_sx 0.0000 -1.0000 0.0000
-dita_sx -0.7875 -0.0426 0.6148
-scapole_sx 0.0000 0
-respiro 0.33
-tempo 5.800
-bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
-bacino_yaw 0.00
-bacino_roll 4.58
-schiena 5.71
-torsione 4.58
-laterale 28.22
-testa 0
-testa_yaw -0.00
-mani_mondo_dx 0.0135 1.2806 0.1839
-gomiti_dx 0.0054 0.4023 0.9155
-palmo_dx -0.1144 -0.1937 0.9744
-dita_dx -0.0226 0.9811 0.1924
-scapole_dx 0.0235 0
-mani_mondo_sx -0.4694 0.1979 0.2931
-gomiti_sx -0.5000 0.1500 -1.0000
-palmo_sx 0.0000 -1.0000 0.0000
-dita_sx -0.7875 -0.0426 0.6148
-scapole_sx 0.0000 0
-respiro 0.24
-tempo 5.900
-bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
-bacino_yaw 0.00
-bacino_roll 5.04
-schiena 5.48
-torsione 5.04
-laterale 31.10
-testa 0
-testa_yaw -0.00
-mani_mondo_dx -0.1722 1.2598 0.1755
-gomiti_dx 0.0000 0.3714 0.9285
-palmo_dx -0.7958 -0.3420 0.4997
-dita_dx -0.2897 0.9397 0.1819
-scapole_dx 0.0276 0
-mani_mondo_sx -0.4853 0.1937 0.3055
-gomiti_sx -0.5000 0.1500 -1.0000
-palmo_sx 0.0000 -1.0000 0.0000
-dita_sx -0.7875 -0.0426 0.6148
-scapole_sx 0.0000 0
-respiro 0.16
-tempo 6.000
-bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
-bacino_yaw 0.00
-bacino_roll 5.42
-schiena 5.29
-torsione 5.42
-laterale 33.43
-testa 0
-testa_yaw -0.00
-mani_mondo_dx -0.3374 1.1932 0.1668
-gomiti_dx 0.0000 0.3714 0.9285
-palmo_dx -0.7909 -0.5561 0.2556
-dita_dx -0.5291 0.8311 0.1710
-scapole_dx 0.0294 0
-mani_mondo_sx -0.4983 0.1904 0.3156
-gomiti_sx -0.5000 0.1500 -1.0000
-palmo_sx 0.0000 -1.0000 0.0000
-dita_sx -0.7875 -0.0426 0.6148
-scapole_sx 0.0000 0
-respiro 0.10
 tempo 6.100
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 6.37
 bacino_yaw 0.00
-bacino_roll 5.70
-schiena 5.15
-torsione 5.70
-laterale 35.15
+bacino_roll 6.83
+schiena 10.73
+torsione 1.37
+laterale 23.68
 testa 0
 testa_yaw -0.00
-mani_mondo_dx -0.4570 1.1078 0.1574
-gomiti_dx 0.0000 0.3714 0.9285
-palmo_dx -0.6771 -0.7199 0.1528
-dita_dx -0.7022 0.6941 0.1584
+mani_mondo_dx 0.5297 0.9464 0.2623
+gomiti_dx 0.2235 0.9699 -0.0968
+palmo_dx 0.4662 -0.8735 0.1399
+dita_dx 0.8367 0.4867 0.2511
+scapole_dx 0.0023 0
+mani_mondo_sx -0.4733 0.1968 0.2961
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.54
+tempo 6.200
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 6.63
+bacino_yaw 0.00
+bacino_roll 8.17
+schiena 11.27
+torsione 1.63
+laterale 28.32
+testa 0
+testa_yaw -0.00
+mani_mondo_dx 0.4122 1.0681 0.2460
+gomiti_dx 0.1064 0.9890 -0.1025
+palmo_dx 0.6545 -0.7290 0.2004
+dita_dx 0.6970 0.6845 0.2134
+scapole_dx 0.0070 0
+mani_mondo_sx -0.5047 0.1887 0.3206
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.46
+tempo 6.300
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 6.90
+bacino_yaw 0.00
+bacino_roll 9.48
+schiena 11.79
+torsione 1.90
+laterale 32.87
+testa 0
+testa_yaw -0.00
+mani_mondo_dx 0.2235 1.1827 0.2419
+gomiti_dx -0.0029 0.9928 -0.1200
+palmo_dx 0.7992 -0.4816 0.3596
+dita_dx 0.4392 0.8764 0.1976
+scapole_dx 0.0136 0
+mani_mondo_sx -0.5355 0.1807 0.3447
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.37
+tempo 6.400
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 7.14
+bacino_yaw 0.00
+bacino_roll 10.72
+schiena 12.29
+torsione 2.14
+laterale 37.18
+testa 0
+testa_yaw -0.00
+mani_mondo_dx 0.0235 1.2283 0.2428
+gomiti_dx -0.0708 0.9879 -0.1383
+palmo_dx 0.6188 -0.2518 0.7441
+dita_dx 0.1570 0.9678 0.1968
+scapole_dx 0.0201 0
+mani_mondo_sx -0.5647 0.1732 0.3675
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.29
+tempo 6.500
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 7.37
+bacino_yaw 0.00
+bacino_roll 11.85
+schiena 12.74
+torsione 2.37
+laterale 41.09
+testa 0
+testa_yaw -0.00
+mani_mondo_dx -0.1524 1.2111 0.2630
+gomiti_dx -0.0956 0.9846 -0.1466
+palmo_dx -0.3531 -0.2437 0.9033
+dita_dx -0.2250 0.9219 0.3153
+scapole_dx 0.0251 0
+mani_mondo_sx -0.5912 0.1663 0.3882
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.21
+tempo 6.600
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 7.57
+bacino_yaw 0.00
+bacino_roll 12.83
+schiena 13.13
+torsione 2.57
+laterale 44.48
+testa 0
+testa_yaw -0.00
+mani_mondo_dx -0.3359 1.1402 0.3059
+gomiti_dx -0.0984 0.9841 -0.1476
+palmo_dx -0.6795 -0.4791 0.5556
+dita_dx -0.8089 0.2118 0.5484
+scapole_dx 0.0281 0
+mani_mondo_sx -0.6142 0.1604 0.4061
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.14
+tempo 6.700
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 7.73
+bacino_yaw 0.00
+bacino_roll 13.63
+schiena 13.45
+torsione 2.73
+laterale 47.25
+testa 0
+testa_yaw -0.00
+mani_mondo_dx -0.5000 1.0130 0.3484
+gomiti_dx -0.0984 0.9841 -0.1476
+palmo_dx -0.5773 -0.7394 0.3464
+dita_dx -0.7056 -0.5490 0.4481
+scapole_dx 0.0295 0
+mani_mondo_sx -0.6330 0.1555 0.4208
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.09
+tempo 6.800
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 7.85
+bacino_yaw 0.00
+bacino_roll 14.24
+schiena 13.69
+torsione 2.85
+laterale 49.35
+testa 0
+testa_yaw -0.00
+mani_mondo_dx -0.6041 0.8714 0.3710
+gomiti_dx -0.0984 0.9841 -0.1476
+palmo_dx -0.3817 -0.9021 0.2014
+dita_dx -0.5497 -0.7383 0.3908
 scapole_dx 0.0299 0
-mani_mondo_sx -0.5078 0.1879 0.3231
+mani_mondo_sx -0.6472 0.1518 0.4319
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
 respiro 0.05
-tempo 6.200
+tempo 6.900
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.93
 bacino_yaw 0.00
-bacino_roll 5.88
-schiena 5.06
-torsione 5.88
-laterale 36.26
+bacino_roll 14.65
+schiena 13.86
+torsione 2.93
+laterale 50.79
 testa 0
 testa_yaw -0.00
-mani_mondo_dx -0.5256 1.0370 0.1496
-gomiti_dx 0.0000 0.3714 0.9285
-palmo_dx -0.5714 -0.8139 0.1054
-dita_dx -0.8004 0.5810 0.1476
+mani_mondo_dx -0.6523 0.7659 0.3769
+gomiti_dx -0.0984 0.9841 -0.1476
+palmo_dx -0.2232 -0.9684 0.1109
+dita_dx -0.4922 -0.7757 0.3949
 scapole_dx 0.0300 0
-mani_mondo_sx -0.5140 0.1863 0.3279
+mani_mondo_sx -0.6569 0.1493 0.4395
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
 respiro 0.02
-tempo 6.300
-bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
-bacino_yaw 0.00
-bacino_roll 5.97
-schiena 5.01
-torsione 5.97
-laterale 36.83
-testa 0
-testa_yaw -0.00
-mani_mondo_dx -0.5564 0.9973 0.1451
-gomiti_dx 0.0000 0.3714 0.9285
-palmo_dx -0.5107 -0.8555 0.0856
-dita_dx -0.8437 0.5178 0.1414
-scapole_dx 0.0300 0
-mani_mondo_sx -0.5171 0.1855 0.3303
-gomiti_sx -0.5000 0.1500 -1.0000
-palmo_sx 0.0000 -1.0000 0.0000
-dita_sx -0.7875 -0.0426 0.6148
-scapole_sx 0.0000 0
-respiro 0.00
-tempo 6.400
-bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
-bacino_yaw 0.00
-bacino_roll 6.00
-schiena 5.00
-torsione 6.00
-laterale 36.99
-testa 0
-testa_yaw -0.00
-mani_mondo_dx -0.5649 0.9853 0.1437
-gomiti_dx 0.0000 0.3714 0.9285
-palmo_dx -0.4920 -0.8669 0.0802
-dita_dx -0.8556 0.4985 0.1394
-scapole_dx 0.0300 0
-mani_mondo_sx -0.5180 0.1853 0.3310
-gomiti_sx -0.5000 0.1500 -1.0000
-palmo_sx 0.0000 -1.0000 0.0000
-dita_sx -0.7875 -0.0426 0.6148
-scapole_sx 0.0000 0
-respiro 0.00
-tempo 6.500
-bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
-bacino_yaw 0.00
-bacino_roll 6.00
-schiena 5.00
-torsione 6.00
-laterale 37.00
-testa 0
-testa_yaw 0.00
-mani_mondo_dx -0.5653 0.9847 0.1437
-gomiti_dx 0.0000 0.3714 0.9285
-palmo_dx -0.4912 -0.8673 0.0800
-dita_dx -0.8561 0.4977 0.1394
-scapole_dx 0.0300 0
-mani_mondo_sx -0.5181 0.1853 0.3311
-gomiti_sx -0.5000 0.1500 -1.0000
-palmo_sx 0.0000 -1.0000 0.0000
-dita_sx -0.7875 -0.0426 0.6148
-scapole_sx 0.0000 0
-respiro 0.00
-tempo 6.600
-bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
-bacino_yaw 0.00
-bacino_roll 6.00
-schiena 5.00
-torsione 6.00
-laterale 37.00
-testa 0
-testa_yaw 0.00
-mani_mondo_dx -0.5653 0.9847 0.1437
-gomiti_dx 0.0000 0.3714 0.9285
-palmo_dx -0.4912 -0.8673 0.0800
-dita_dx -0.8561 0.4977 0.1394
-scapole_dx 0.0300 0
-mani_mondo_sx -0.5181 0.1853 0.3311
-gomiti_sx -0.5000 0.1500 -1.0000
-palmo_sx 0.0000 -1.0000 0.0000
-dita_sx -0.7875 -0.0426 0.6148
-scapole_sx 0.0000 0
-respiro 0.00
-tempo 6.700
-bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
-bacino_yaw 0.00
-bacino_roll 6.00
-schiena 5.00
-torsione 6.00
-laterale 37.00
-testa 0
-testa_yaw 0.00
-mani_mondo_dx -0.5653 0.9847 0.1437
-gomiti_dx 0.0000 0.3714 0.9285
-palmo_dx -0.4912 -0.8673 0.0800
-dita_dx -0.8561 0.4977 0.1394
-scapole_dx 0.0300 0
-mani_mondo_sx -0.5181 0.1853 0.3311
-gomiti_sx -0.5000 0.1500 -1.0000
-palmo_sx 0.0000 -1.0000 0.0000
-dita_sx -0.7875 -0.0426 0.6148
-scapole_sx 0.0000 0
-respiro 0.00
-tempo 6.800
-bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
-bacino_yaw 0.00
-bacino_roll 6.00
-schiena 5.00
-torsione 6.00
-laterale 37.00
-testa 0
-testa_yaw 0.00
-mani_mondo_dx -0.5653 0.9847 0.1437
-gomiti_dx 0.0000 0.3714 0.9285
-palmo_dx -0.4912 -0.8673 0.0800
-dita_dx -0.8561 0.4977 0.1394
-scapole_dx 0.0300 0
-mani_mondo_sx -0.5181 0.1853 0.3311
-gomiti_sx -0.5000 0.1500 -1.0000
-palmo_sx 0.0000 -1.0000 0.0000
-dita_sx -0.7875 -0.0426 0.6148
-scapole_sx 0.0000 0
-respiro 0.00
-tempo 6.900
-bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
-bacino_yaw 0.00
-bacino_roll 6.00
-schiena 5.00
-torsione 6.00
-laterale 37.00
-testa 0
-testa_yaw 0.00
-mani_mondo_dx -0.5653 0.9847 0.1437
-gomiti_dx 0.0000 0.3714 0.9285
-palmo_dx -0.4912 -0.8673 0.0800
-dita_dx -0.8561 0.4977 0.1394
-scapole_dx 0.0300 0
-mani_mondo_sx -0.5181 0.1853 0.3311
-gomiti_sx -0.5000 0.1500 -1.0000
-palmo_sx 0.0000 -1.0000 0.0000
-dita_sx -0.7875 -0.0426 0.6148
-scapole_sx 0.0000 0
-respiro 0.00
 tempo 7.000
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.98
 bacino_yaw 0.00
-bacino_roll 6.00
-schiena 5.00
-torsione 6.00
-laterale 37.00
+bacino_roll 14.89
+schiena 13.96
+torsione 2.98
+laterale 51.61
 testa 0
-testa_yaw 0.00
-mani_mondo_dx -0.5653 0.9847 0.1437
-gomiti_dx 0.0000 0.3714 0.9285
-palmo_dx -0.4912 -0.8673 0.0800
-dita_dx -0.8561 0.4977 0.1394
+testa_yaw -0.00
+mani_mondo_dx -0.6708 0.7073 0.3768
+gomiti_dx -0.0984 0.9841 -0.1476
+palmo_dx -0.1331 -0.9890 0.0643
+dita_dx -0.4752 -0.7789 0.4093
 scapole_dx 0.0300 0
-mani_mondo_sx -0.5181 0.1853 0.3311
+mani_mondo_sx -0.6625 0.1479 0.4438
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
-respiro 0.00
+respiro 0.01
 tempo 7.100
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 8.00
 bacino_yaw 0.00
-bacino_roll 6.00
-schiena 5.00
-torsione 6.00
-laterale 36.99
+bacino_roll 14.98
+schiena 13.99
+torsione 3.00
+laterale 51.95
 testa 0
 testa_yaw -0.00
-mani_mondo_dx -0.5649 0.9853 0.1437
-gomiti_dx 0.0000 0.3714 0.9285
-palmo_dx -0.4920 -0.8669 0.0802
-dita_dx -0.8556 0.4985 0.1394
+mani_mondo_dx -0.6767 0.6842 0.3761
+gomiti_dx -0.0984 0.9841 -0.1476
+palmo_dx -0.0975 -0.9941 0.0466
+dita_dx -0.4706 -0.7776 0.4170
 scapole_dx 0.0300 0
-mani_mondo_sx -0.5180 0.1853 0.3310
+mani_mondo_sx -0.6648 0.1473 0.4456
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
@@ -1532,20 +1532,20 @@ scapole_sx 0.0000 0
 respiro 0.00
 tempo 7.200
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 8.00
 bacino_yaw 0.00
-bacino_roll 5.97
-schiena 5.01
-torsione 5.97
-laterale 36.83
+bacino_roll 15.00
+schiena 14.00
+torsione 3.00
+laterale 52.00
 testa 0
-testa_yaw -0.00
-mani_mondo_dx -0.5564 0.9973 0.1451
-gomiti_dx 0.0000 0.3714 0.9285
-palmo_dx -0.5107 -0.8555 0.0856
-dita_dx -0.8437 0.5178 0.1414
+testa_yaw 0.00
+mani_mondo_dx -0.6775 0.6807 0.3760
+gomiti_dx -0.0984 0.9841 -0.1476
+palmo_dx -0.0921 -0.9948 0.0439
+dita_dx -0.4699 -0.7773 0.4183
 scapole_dx 0.0300 0
-mani_mondo_sx -0.5171 0.1855 0.3303
+mani_mondo_sx -0.6651 0.1472 0.4459
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
@@ -1553,330 +1553,540 @@ scapole_sx 0.0000 0
 respiro 0.00
 tempo 7.300
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 8.00
 bacino_yaw 0.00
-bacino_roll 5.88
-schiena 5.06
-torsione 5.88
-laterale 36.26
+bacino_roll 15.00
+schiena 14.00
+torsione 3.00
+laterale 52.00
 testa 0
-testa_yaw -0.00
-mani_mondo_dx -0.5256 1.0370 0.1496
-gomiti_dx 0.0000 0.3714 0.9285
-palmo_dx -0.5714 -0.8139 0.1054
-dita_dx -0.8004 0.5810 0.1476
+testa_yaw 0.00
+mani_mondo_dx -0.6775 0.6807 0.3760
+gomiti_dx -0.0984 0.9841 -0.1476
+palmo_dx -0.0921 -0.9948 0.0439
+dita_dx -0.4699 -0.7773 0.4183
 scapole_dx 0.0300 0
-mani_mondo_sx -0.5140 0.1863 0.3279
+mani_mondo_sx -0.6651 0.1472 0.4459
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
-respiro 0.02
+respiro 0.00
 tempo 7.400
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 8.00
 bacino_yaw 0.00
-bacino_roll 5.70
-schiena 5.15
-torsione 5.70
-laterale 35.15
+bacino_roll 15.00
+schiena 14.00
+torsione 3.00
+laterale 52.00
 testa 0
-testa_yaw -0.00
-mani_mondo_dx -0.4570 1.1078 0.1574
-gomiti_dx 0.0000 0.3714 0.9285
-palmo_dx -0.6771 -0.7199 0.1528
-dita_dx -0.7022 0.6941 0.1584
-scapole_dx 0.0299 0
-mani_mondo_sx -0.5078 0.1879 0.3231
+testa_yaw 0.00
+mani_mondo_dx -0.6775 0.6807 0.3760
+gomiti_dx -0.0984 0.9841 -0.1476
+palmo_dx -0.0921 -0.9948 0.0439
+dita_dx -0.4699 -0.7773 0.4183
+scapole_dx 0.0300 0
+mani_mondo_sx -0.6651 0.1472 0.4459
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
-respiro 0.05
+respiro 0.00
 tempo 7.500
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 8.00
 bacino_yaw 0.00
-bacino_roll 5.42
-schiena 5.29
-torsione 5.42
-laterale 33.43
+bacino_roll 15.00
+schiena 14.00
+torsione 3.00
+laterale 52.00
 testa 0
-testa_yaw -0.00
-mani_mondo_dx -0.3374 1.1932 0.1668
-gomiti_dx 0.0000 0.3714 0.9285
-palmo_dx -0.7909 -0.5561 0.2556
-dita_dx -0.5291 0.8311 0.1710
-scapole_dx 0.0294 0
-mani_mondo_sx -0.4983 0.1904 0.3156
+testa_yaw 0.00
+mani_mondo_dx -0.6775 0.6807 0.3760
+gomiti_dx -0.0984 0.9841 -0.1476
+palmo_dx -0.0921 -0.9948 0.0439
+dita_dx -0.4699 -0.7773 0.4183
+scapole_dx 0.0300 0
+mani_mondo_sx -0.6651 0.1472 0.4459
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
-respiro 0.10
+respiro 0.00
 tempo 7.600
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 8.00
 bacino_yaw 0.00
-bacino_roll 5.04
-schiena 5.48
-torsione 5.04
-laterale 31.10
+bacino_roll 15.00
+schiena 14.00
+torsione 3.00
+laterale 52.00
 testa 0
-testa_yaw -0.00
-mani_mondo_dx -0.1722 1.2598 0.1755
-gomiti_dx 0.0000 0.3714 0.9285
-palmo_dx -0.7958 -0.3420 0.4997
-dita_dx -0.2897 0.9397 0.1819
-scapole_dx 0.0276 0
-mani_mondo_sx -0.4853 0.1937 0.3055
+testa_yaw 0.00
+mani_mondo_dx -0.6775 0.6807 0.3760
+gomiti_dx -0.0984 0.9841 -0.1476
+palmo_dx -0.0921 -0.9948 0.0439
+dita_dx -0.4699 -0.7773 0.4183
+scapole_dx 0.0300 0
+mani_mondo_sx -0.6651 0.1472 0.4459
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
-respiro 0.16
+respiro 0.00
 tempo 7.700
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 8.00
 bacino_yaw 0.00
-bacino_roll 4.58
-schiena 5.71
-torsione 4.58
-laterale 28.22
+bacino_roll 15.00
+schiena 14.00
+torsione 3.00
+laterale 52.00
 testa 0
-testa_yaw -0.00
-mani_mondo_dx 0.0135 1.2806 0.1839
-gomiti_dx 0.0054 0.4023 0.9155
-palmo_dx -0.1144 -0.1937 0.9744
-dita_dx -0.0226 0.9811 0.1924
-scapole_dx 0.0235 0
-mani_mondo_sx -0.4694 0.1979 0.2931
+testa_yaw 0.00
+mani_mondo_dx -0.6775 0.6807 0.3760
+gomiti_dx -0.0984 0.9841 -0.1476
+palmo_dx -0.0921 -0.9948 0.0439
+dita_dx -0.4699 -0.7773 0.4183
+scapole_dx 0.0300 0
+mani_mondo_sx -0.6651 0.1472 0.4459
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
-respiro 0.24
+respiro 0.00
 tempo 7.800
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 8.00
 bacino_yaw 0.00
-bacino_roll 4.04
-schiena 5.98
-torsione 4.04
-laterale 24.91
+bacino_roll 15.00
+schiena 14.00
+torsione 3.00
+laterale 51.99
 testa 0
 testa_yaw -0.00
-mani_mondo_dx 0.2215 1.2401 0.1932
-gomiti_dx 0.0388 0.5741 0.8179
-palmo_dx 0.7553 -0.3493 0.5546
-dita_dx 0.2815 0.9370 0.2067
-scapole_dx 0.0169 0
-mani_mondo_sx -0.4510 0.2026 0.2787
+mani_mondo_dx -0.6774 0.6811 0.3760
+gomiti_dx -0.0984 0.9841 -0.1476
+palmo_dx -0.0927 -0.9947 0.0443
+dita_dx -0.4700 -0.7773 0.4182
+scapole_dx 0.0300 0
+mani_mondo_sx -0.6651 0.1472 0.4459
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
-respiro 0.33
+respiro 0.00
 tempo 7.900
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.99
 bacino_yaw 0.00
-bacino_roll 3.45
-schiena 6.27
-torsione 3.45
-laterale 21.30
+bacino_roll 14.95
+schiena 13.98
+torsione 2.99
+laterale 51.84
 testa 0
 testa_yaw -0.00
-mani_mondo_dx 0.4379 1.1062 0.1973
-gomiti_dx 0.1168 0.8548 0.5057
-palmo_dx 0.7126 -0.6555 0.2500
-dita_dx 0.6185 0.7552 0.2170
-scapole_dx 0.0092 0
-mani_mondo_sx -0.4310 0.2078 0.2631
+mani_mondo_dx -0.6749 0.6915 0.3764
+gomiti_dx -0.0984 0.9841 -0.1476
+palmo_dx -0.1087 -0.9927 0.0522
+dita_dx -0.4719 -0.7781 0.4145
+scapole_dx 0.0300 0
+mani_mondo_sx -0.6641 0.1475 0.4451
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
-respiro 0.42
+respiro 0.00
 tempo 8.000
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.96
 bacino_yaw 0.00
-bacino_roll 2.85
-schiena 6.58
-torsione 2.85
-laterale 17.56
+bacino_roll 14.80
+schiena 13.92
+torsione 2.96
+laterale 51.32
 testa 0
 testa_yaw -0.00
-mani_mondo_dx 0.5507 0.9428 0.2048
-gomiti_dx 0.2111 0.9762 0.0490
-palmo_dx 0.5020 -0.8522 0.1473
-dita_dx 0.8178 0.5232 0.2399
-scapole_dx 0.0031 0
-mani_mondo_sx -0.4103 0.2132 0.2469
+mani_mondo_dx -0.6649 0.7279 0.3771
+gomiti_dx -0.0984 0.9841 -0.1476
+palmo_dx -0.1650 -0.9830 0.0805
+dita_dx -0.4803 -0.7789 0.4034
+scapole_dx 0.0300 0
+mani_mondo_sx -0.6605 0.1484 0.4423
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
-respiro 0.53
+respiro 0.01
 tempo 8.100
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.90
 bacino_yaw 0.00
-bacino_roll 2.25
-schiena 6.88
-torsione 2.25
-laterale 13.87
+bacino_roll 14.50
+schiena 13.80
+torsione 2.90
+laterale 50.27
 testa 0
 testa_yaw -0.00
-mani_mondo_dx 0.5724 0.7681 0.2763
-gomiti_dx 0.3041 0.8861 -0.3498
-palmo_dx 0.2242 -0.9694 0.0999
-dita_dx 0.8825 0.2452 0.3930
-scapole_dx 0.0003 0
-mani_mondo_sx -0.3898 0.2185 0.2309
+mani_mondo_dx -0.6372 0.8042 0.3757
+gomiti_dx -0.0984 0.9841 -0.1476
+palmo_dx -0.2813 -0.9490 0.1426
+dita_dx -0.5085 -0.7677 0.3899
+scapole_dx 0.0300 0
+mani_mondo_sx -0.6534 0.1502 0.4367
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
-respiro 0.63
+respiro 0.03
 tempo 8.200
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.80
 bacino_yaw 0.00
-bacino_roll 1.68
-schiena 7.16
-torsione 1.68
-laterale 10.39
+bacino_roll 14.02
+schiena 13.61
+torsione 2.80
+laterale 48.60
 testa 0
 testa_yaw -0.00
-mani_mondo_dx 0.5228 0.5696 0.3398
-gomiti_dx 0.3990 0.6190 -0.6765
-palmo_dx -0.0894 -0.9941 -0.0612
-dita_dx 0.6377 -0.1004 0.4364
-scapole_dx 0.0000 0
-mani_mondo_sx -0.3705 0.2234 0.2159
+mani_mondo_dx -0.5710 0.9251 0.3647
+gomiti_dx -0.0984 0.9841 -0.1476
+palmo_dx -0.4593 -0.8518 0.2521
+dita_dx -0.5963 -0.6947 0.4022
+scapole_dx 0.0298 0
+mani_mondo_sx -0.6421 0.1532 0.4279
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
-respiro 0.72
+respiro 0.07
 tempo 8.300
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 7.67
 bacino_yaw 0.00
-bacino_roll 1.18
-schiena 7.41
-torsione 1.18
-laterale 7.28
+bacino_roll 13.35
+schiena 13.34
+torsione 2.67
+laterale 46.29
 testa 0
 testa_yaw -0.00
-mani_mondo_dx 0.4768 0.4522 0.3191
-gomiti_dx 0.4390 0.3245 -0.8378
-palmo_dx -0.1513 -0.9820 -0.1134
-dita_dx 0.3135 -0.1373 0.2366
+mani_mondo_dx -0.4444 1.0653 0.3343
+gomiti_dx -0.0984 0.9841 -0.1476
+palmo_dx -0.6367 -0.6500 0.4148
+dita_dx -0.7873 -0.3668 0.4957
+scapole_dx 0.0291 0
+mani_mondo_sx -0.6265 0.1572 0.4157
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.11
+tempo 8.400
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 7.50
+bacino_yaw 0.00
+bacino_roll 12.51
+schiena 13.00
+torsione 2.50
+laterale 43.36
+testa 0
+testa_yaw -0.00
+mani_mondo_dx -0.2717 1.1717 0.2896
+gomiti_dx -0.0984 0.9841 -0.1476
+palmo_dx -0.6480 -0.3847 0.6573
+dita_dx -0.6460 0.5819 0.4940
+scapole_dx 0.0273 0
+mani_mondo_sx -0.6066 0.1624 0.4002
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.17
+tempo 8.500
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 7.30
+bacino_yaw 0.00
+bacino_roll 11.50
+schiena 12.60
+torsione 2.30
+laterale 39.86
+testa 0
+testa_yaw -0.00
+mani_mondo_dx -0.0943 1.2222 0.2531
+gomiti_dx -0.0912 0.9852 -0.1451
+palmo_dx -0.0186 -0.2100 0.9775
+dita_dx -0.0669 0.9651 0.2531
+scapole_dx 0.0237 0
+mani_mondo_sx -0.5829 0.1685 0.3817
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.23
+tempo 8.600
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 7.07
+bacino_yaw 0.00
+bacino_roll 10.36
+schiena 12.14
+torsione 2.07
+laterale 35.91
+testa 0
+testa_yaw -0.00
+mani_mondo_dx 0.0800 1.2227 0.2418
+gomiti_dx -0.0554 0.9895 -0.1336
+palmo_dx 0.7404 -0.3074 0.5977
+dita_dx 0.2390 0.9516 0.1932
+scapole_dx 0.0182 0
+mani_mondo_sx -0.5561 0.1754 0.3608
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.31
+tempo 8.700
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 6.82
+bacino_yaw 0.00
+bacino_roll 9.12
+schiena 11.65
+torsione 1.82
+laterale 31.62
+testa 0
+testa_yaw -0.00
+mani_mondo_dx 0.2809 1.1558 0.2425
+gomiti_dx 0.0243 0.9931 -0.1143
+palmo_dx 0.7746 -0.5568 0.2999
+dita_dx 0.5192 0.8307 0.2010
+scapole_dx 0.0117 0
+mani_mondo_sx -0.5271 0.1829 0.3381
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.39
+tempo 8.800
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 6.57
+bacino_yaw 0.00
+bacino_roll 7.83
+schiena 11.13
+torsione 1.57
+laterale 27.13
+testa 0
+testa_yaw -0.00
+mani_mondo_dx 0.4499 1.0346 0.2483
+gomiti_dx 0.1374 0.9855 -0.0999
+palmo_dx 0.6038 -0.7770 0.1781
+dita_dx 0.7453 0.6295 0.2198
+scapole_dx 0.0056 0
+mani_mondo_sx -0.4967 0.1908 0.3144
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.48
+tempo 8.900
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 6.30
+bacino_yaw 0.00
+bacino_roll 6.52
+schiena 10.61
+torsione 1.30
+laterale 22.61
+testa 0
+testa_yaw -0.00
+mani_mondo_dx 0.5476 0.9167 0.2745
+gomiti_dx 0.2474 0.9640 -0.0972
+palmo_dx 0.4189 -0.8980 0.1344
+dita_dx 0.8551 0.4399 0.2744
+scapole_dx 0.0016 0
+mani_mondo_sx -0.4660 0.1987 0.2905
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.57
+tempo 9.000
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 6.05
+bacino_yaw 0.00
+bacino_roll 5.25
+schiena 10.10
+torsione 1.05
+laterale 18.20
+testa 0
+testa_yaw -0.00
+mani_mondo_dx 0.5792 0.7295 0.3667
+gomiti_dx 0.3756 0.8810 -0.2876
+palmo_dx 0.1237 -0.9903 0.0636
+dita_dx 0.8601 0.1381 0.4419
+scapole_dx 0.0001 0
+mani_mondo_sx -0.4362 0.2065 0.2671
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.65
+tempo 9.100
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 5.81
+bacino_yaw 0.00
+bacino_roll 4.06
+schiena 9.62
+torsione 0.81
+laterale 14.06
+testa 0
+testa_yaw -0.00
+mani_mondo_dx 0.5335 0.5494 0.4045
+gomiti_dx 0.4758 0.6057 -0.6378
+palmo_dx -0.1095 -0.9910 -0.0770
+dita_dx 0.5912 -0.1217 0.4153
 scapole_dx 0.0000 0
-mani_mondo_sx -0.3532 0.2279 0.2024
+mani_mondo_sx -0.4081 0.2137 0.2453
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.73
+tempo 9.200
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 5.60
+bacino_yaw 0.00
+bacino_roll 2.98
+schiena 9.19
+torsione 0.60
+laterale 10.32
+testa 0
+testa_yaw -0.00
+mani_mondo_dx 0.4878 0.4449 0.3639
+gomiti_dx 0.4737 0.3188 -0.8210
+palmo_dx -0.1517 -0.9820 -0.1128
+dita_dx 0.3171 -0.1382 0.2377
+scapole_dx 0.0000 0
+mani_mondo_sx -0.3828 0.2203 0.2255
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
 respiro 0.80
-tempo 8.400
+tempo 9.300
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 5.41
 bacino_yaw 0.00
-bacino_roll 0.76
-schiena 7.62
-torsione 0.76
-laterale 4.66
+bacino_roll 2.05
+schiena 8.82
+torsione 0.41
+laterale 7.10
 testa 0
 testa_yaw -0.00
-mani_mondo_dx 0.4325 0.3674 0.2824
-gomiti_dx 0.4436 0.1760 -0.8788
-palmo_dx -0.0876 -0.9939 -0.0676
-dita_dx 0.4338 -0.0631 0.3383
+mani_mondo_dx 0.4429 0.3724 0.3109
+gomiti_dx 0.4534 0.1833 -0.8722
+palmo_dx -0.1011 -0.9920 -0.0756
+dita_dx 0.3932 -0.0732 0.3048
 scapole_dx 0.0000 0
-mani_mondo_sx -0.3387 0.2317 0.1911
+mani_mondo_sx -0.3610 0.2259 0.2084
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
-respiro 0.87
-tempo 8.500
+respiro 0.86
+tempo 9.400
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 5.26
 bacino_yaw 0.00
-bacino_roll 0.43
-schiena 7.79
-torsione 0.43
-laterale 2.63
+bacino_roll 1.29
+schiena 8.52
+torsione 0.26
+laterale 4.47
 testa 0
 testa_yaw -0.00
-mani_mondo_dx 0.3876 0.3048 0.2425
-gomiti_dx 0.4433 0.1367 -0.8859
-palmo_dx -0.0250 -0.9995 -0.0196
-dita_dx 0.6758 -0.0380 0.5276
+mani_mondo_dx 0.4008 0.3182 0.2629
+gomiti_dx 0.4449 0.1409 -0.8844
+palmo_dx -0.0399 -0.9988 -0.0299
+dita_dx 0.6150 -0.0394 0.4800
 scapole_dx 0.0000 0
-mani_mondo_sx -0.3275 0.2346 0.1823
+mani_mondo_sx -0.3432 0.2305 0.1945
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
-respiro 0.93
-tempo 8.600
+respiro 0.91
+tempo 9.500
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 5.14
 bacino_yaw 0.00
-bacino_roll 0.20
-schiena 7.90
-torsione 0.20
-laterale 1.22
+bacino_roll 0.72
+schiena 8.29
+torsione 0.14
+laterale 2.48
 testa 0
 testa_yaw -0.00
-mani_mondo_dx 0.3495 0.2658 0.2069
+mani_mondo_dx 0.3645 0.2796 0.2239
+gomiti_dx 0.4433 0.1332 -0.8864
+palmo_dx -0.0091 -0.9999 -0.0069
+dita_dx 0.7471 -0.0404 0.5833
+scapole_dx 0.0000 0
+mani_mondo_sx -0.3297 0.2340 0.1840
+gomiti_sx -0.5000 0.1500 -1.0000
+palmo_sx 0.0000 -1.0000 0.0000
+dita_sx -0.7875 -0.0426 0.6148
+scapole_sx 0.0000 0
+respiro 0.95
+tempo 9.600
+bacino 0.0000 0.1250 0.0000
+bacino_pitch 5.07
+bacino_yaw 0.00
+bacino_roll 0.33
+schiena 8.13
+torsione 0.07
+laterale 1.13
+testa 0
+testa_yaw -0.00
+mani_mondo_dx 0.3373 0.2557 0.1957
 gomiti_dx 0.4432 0.1330 -0.8865
-palmo_dx -0.0033 -1.0000 -0.0026
-dita_dx 0.7729 -0.0418 0.6034
+palmo_dx -0.0010 -1.0000 -0.0008
+dita_dx 0.7830 -0.0424 0.6113
 scapole_dx 0.0000 0
-mani_mondo_sx -0.3196 0.2366 0.1762
+mani_mondo_sx -0.3206 0.2364 0.1769
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
-respiro 0.97
-tempo 8.700
+respiro 0.98
+tempo 9.700
 bacino 0.0000 0.1250 0.0000
-bacino_pitch 5.00
+bacino_pitch 5.02
 bacino_yaw 0.00
-bacino_roll 0.06
-schiena 7.97
-torsione 0.06
-laterale 0.39
+bacino_roll 0.10
+schiena 8.04
+torsione 0.02
+laterale 0.36
 testa 0
 testa_yaw -0.00
-mani_mondo_dx 0.3251 0.2464 0.1831
+mani_mondo_dx 0.3208 0.2435 0.1789
 gomiti_dx 0.4432 0.1330 -0.8865
-palmo_dx -0.0001 -1.0000 -0.0001
-dita_dx 0.7869 -0.0426 0.6144
+palmo_dx -0.0000 -1.0000 -0.0000
+dita_dx 0.7874 -0.0426 0.6147
 scapole_dx 0.0000 0
-mani_mondo_sx -0.3151 0.2378 0.1726
+mani_mondo_sx -0.3153 0.2377 0.1728
 gomiti_sx -0.5000 0.1500 -1.0000
 palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
 respiro 0.99
-tempo 8.800
+tempo 9.800
 bacino 0.0000 0.1250 0.0000
 bacino_pitch 5.00
 bacino_yaw 0.00
 bacino_roll 0.01
-schiena 8.00
-torsione 0.01
+schiena 8.01
+torsione 0.00
 laterale 0.05
 testa 0
 testa_yaw -0.00
-mani_mondo_dx 0.3146 0.2394 0.1726
+mani_mondo_dx 0.3140 0.2390 0.1720
 gomiti_dx 0.4432 0.1330 -0.8865
 palmo_dx -0.0000 -1.0000 -0.0000
 dita_dx 0.7875 -0.0426 0.6148
@@ -1887,7 +2097,7 @@ palmo_sx 0.0000 -1.0000 0.0000
 dita_sx -0.7875 -0.0426 0.6148
 scapole_sx 0.0000 0
 respiro 1.00
-tempo 8.900
+tempo 9.900
 bacino 0.0000 0.1250 0.0000
 bacino_pitch 5.00
 bacino_yaw 0.00
