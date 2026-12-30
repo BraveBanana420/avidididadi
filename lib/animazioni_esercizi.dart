@@ -344,6 +344,13 @@ const avatarNellApp = <String, AvatarEsercizio>{
     'muscoli',
   ),
   'Goblet_Lunge': AvatarEsercizio('affondi_goblet', 'muscoli'),
+  'Suspension_Glute_Bridge': AvatarEsercizio('ponte_sospensione', 'muscoli'),
+  'Table_Twist': AvatarEsercizio('tavolo_torsione', 'muscoli'),
+  'Weighted_Single_Leg_Hip_Raise': AvatarEsercizio(
+    'ponte_gamba_disco',
+    'muscoli',
+  ),
+  'Weighted_Wall_Sit': AvatarEsercizio('sedia_muro_disco', 'muscoli'),
   'Plate_Sit_Up': AvatarEsercizio('situp_disco', 'muscoli'),
   'Plate_Triceps_Extension': AvatarEsercizio('tricipiti_disco', 'muscoli'),
   'Band_Reverse_Chop': AvatarEsercizio('chop_elastico', 'muscoli'),

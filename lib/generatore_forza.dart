@@ -53,6 +53,7 @@ const _aTenuta = {
   'High_Plank',
   'Hollow_Hold',
   'Wall_Sit',
+  'Weighted_Wall_Sit',
   'Wall_Handstand_Hold',
   'Worlds_Greatest_Stretch',
   'Cat_Stretch',

@@ -652,6 +652,7 @@ E = [
 # Esercizi da fare prima su un lato e poi sull'altro (non alternati):
 # la modalità allenamento li divide in lato destro e lato sinistro.
 LATI = {
+    'Weighted_Single_Leg_Hip_Raise',
     'Band_Reverse_Chop', 'Lying_Side_Stretch', 'Standing_Side_Stretch',
     'Kettlebell_Goblet_Split_Squat', 'Lunge_And_Reach', 'One_Hand_Push_Up', 'One_Leg_Jump',
     'Cow_Face_Arms', 'Dumbbell_Bulgarian_Split_Squat', 'Elevated_Split_Squat', 'Lying_Glute_Stretch',
@@ -1759,6 +1760,50 @@ NUOVI = [
         'Ξάπλωσε ανάσκελα με τα γόνατα λυγισμένα, τα πέλματα κοντά στους γλουτούς και τα χέρια πίσω από το κεφάλι.',
         'Φέρε τα χέρια μπροστά με φόρα, κάθισε και πέρασε το βάρος στα πέλματα, μέχρι το βαθύ κάθισμα.',
         'Σπρώξε με τις φτέρνες και σήκω όρθιος χωρίς να χρησιμοποιήσεις τα χέρια. Μετά κατέβα με έλεγχο.']),
+    ('Suspension_Glute_Bridge', ('Ponte glutei in sospensione', 'Suspension Glute Bridges', 'Γέφυρα γλουτών σε ιμάντες'), 'trx', 'cerniera', 'intermedio',
+     ['gluteal'], ['hamstring', 'abs'], [
+        'Sdraiati sulla schiena sotto il TRX, con i talloni nelle maniglie, le ginocchia piegate e le braccia a terra lungo i fianchi.',
+        'Premi i talloni nelle maniglie e solleva il bacino finché busto e cosce sono in linea. Tieni ferme le cinghie.',
+        'Stringi i glutei un secondo in alto, poi scendi piano.'], [
+        'Lie on your back under the suspension trainer, heels in the foot loops, knees bent and arms on the floor by your sides.',
+        'Press your heels into the loops and lift your hips until your torso and thighs are in line. Keep the straps still.',
+        'Squeeze your glutes for a second at the top, then lower slowly.'], [
+        'Ξάπλωσε ανάσκελα κάτω από τους ιμάντες, με τις φτέρνες στις θηλιές, τα γόνατα λυγισμένα και τα χέρια στο πάτωμα δίπλα στο σώμα.',
+        'Πίεσε τις φτέρνες στις θηλιές και σήκωσε τη λεκάνη μέχρι ο κορμός και οι μηροί να είναι σε ευθεία. Κράτα τους ιμάντες ακίνητους.',
+        'Σφίξε τους γλουτούς ένα δευτερόλεπτο ψηλά και κατέβα αργά.']),
+    ('Table_Twist', ('Tavolo rovesciato con torsione', 'Table Twists', 'Ανάποδο τραπέζι με στροφή'), '', 'cerniera', 'intermedio',
+     ['gluteal'], ['obliques', 'deltoids', 'triceps'], [
+        'Seduto, piedi a terra alla larghezza delle anche e mani dietro il bacino, dita verso i piedi.',
+        "Alza il bacino e intanto stacca una mano: il braccio passa davanti e va oltre la testa, verso il lato opposto. Il busto ruota, l'altro braccio resta teso a terra.",
+        "Riporta la mano a terra mentre scendi, poi alterna le braccia a ogni ripetizione."], [
+        'Sit with your feet on the floor hip-width apart and your hands behind your hips, fingers towards your feet.',
+        'Lift your hips and take one hand off the floor: the arm travels up in front of you and past your head towards the opposite side. Your torso rotates while the other arm stays straight on the floor.',
+        'Bring your hand back to the floor as you lower and repeat with the other arm, alternating.'], [
+        'Σε καθιστή θέση, πέλματα στο πάτωμα στο άνοιγμα των γοφών και παλάμες πίσω από τη λεκάνη, δάχτυλα προς τα πόδια.',
+        'Σήκωσε τη λεκάνη και ταυτόχρονα το ένα χέρι: περνά μπροστά και πάνω από το κεφάλι, προς την αντίθετη πλευρά. Ο κορμός στρίβει, ενώ το άλλο χέρι μένει τεντωμένο στο πάτωμα.',
+        'Φέρε ξανά την παλάμη στο πάτωμα καθώς κατεβαίνεις και επανάλαβε με το άλλο χέρι, εναλλάξ.']),
+    ('Weighted_Single_Leg_Hip_Raise', ('Ponte su una gamba con peso', 'Weighted Single Leg Hip Raises', 'Γέφυρα στο ένα πόδι με βάρος'), 'dischi', 'cerniera', 'intermedio',
+     ['gluteal'], ['hamstring'], [
+        'Sdraiati sulla schiena con il piede destro a terra e la gamba sinistra tesa in alto. Appoggia il disco sul bacino e tienilo con le mani.',
+        'Spingi sul tallone destro e solleva il bacino, senza farlo ruotare, finché busto e coscia sono in linea.',
+        'Scendi piano. Finisci le ripetizioni, poi cambia gamba.'], [
+        'Lie on your back with your right foot on the floor and your left leg straight and raised. Rest the plate on your hips and hold it with your hands.',
+        'Push through your right heel and lift your hips, without letting them rotate, until your torso and thigh are in line.',
+        'Lower slowly. Finish your reps, then switch legs.'], [
+        'Ξάπλωσε ανάσκελα με το δεξί πέλμα στο πάτωμα και το αριστερό πόδι τεντωμένο ψηλά. Ακούμπησε τον δίσκο στη λεκάνη και κράτα τον με τα χέρια.',
+        'Σπρώξε με τη δεξιά φτέρνα και σήκωσε τη λεκάνη, χωρίς να στρίψει, μέχρι ο κορμός και ο μηρός να είναι σε ευθεία.',
+        'Κατέβα αργά. Τελείωσε τις επαναλήψεις και άλλαξε πόδι.']),
+    ('Weighted_Wall_Sit', ('Sedia al muro con peso', 'Weighted Wall Sit', 'Κάθισμα στον τοίχο με βάρος'), 'dischi', 'squat', 'intermedio',
+     ['quadriceps'], ['gluteal', 'hamstring'], [
+        'Appoggia la schiena al muro, porta i piedi avanti e scivola giù finché le ginocchia sono a circa 90°.',
+        'Appoggia il disco sulle cosce e tienilo ai lati con le mani, così non scivola.',
+        'Tieni la posizione respirando, con schiena e testa contro il muro. Alla fine togli prima il disco, poi rialzati.'], [
+        'Lean your back against the wall, step your feet forward and slide down until your knees are at about 90°.',
+        'Rest the plate on your thighs and hold its sides with your hands so it does not slip.',
+        'Hold the position while breathing, back and head against the wall. When you finish, put the plate down first, then stand up.'], [
+        'Ακούμπησε την πλάτη στον τοίχο, φέρε τα πόδια μπροστά και γλίστρησε κάτω μέχρι τα γόνατα να είναι περίπου στις 90°.',
+        'Ακούμπησε τον δίσκο στους μηρούς και κράτα τον από τα πλάγια με τα χέρια, για να μη γλιστρήσει.',
+        'Κράτα τη θέση αναπνέοντας, με πλάτη και κεφάλι στον τοίχο. Στο τέλος άφησε πρώτα τον δίσκο και μετά σήκω.']),
 ]
 
 
