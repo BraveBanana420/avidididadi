@@ -1,0 +1,163 @@
+# sedia al muro con disco: schiena appoggiata, ginocchia ad angolo retto, un disco sulle cosce tenuto con le mani, si tiene
+muscoli quadricipiti
+muscoli_secondari glutei femorali
+durata 4
+tre_d si
+elastico 0
+morbido 0.05
+vivo 0.2
+camera_yaw 60
+camera_altezza 12
+camera_centro 0 0.75 0.08
+zoom 1.0
+pezzo fermo scatola 0 1.0 -0.20 0.75 1.0 0.03 0 imbottito
+pezzo fermo tubo 0 0.6190 0.262 0 0.6550 0.262 0.15 nero
+pezzo fermo tubo 0 0.6140 0.262 0 0.6600 0.262 0.05 rosso
+piedi 0.13 0.09 0.44
+piedi_yaw 4
+ginocchia 0.06 0.3 1
+gomiti 0.7 -0.4 -1
+pugno 0.45
+mani_mondo 0.1700 0.6490 0.2170
+palmo -1 -0.25 0
+dita -0.25 -0.12 1
+tempo 0.000
+bacino 0 0.5200 0
+bacino_pitch 0
+schiena -0.00
+testa 2.00
+respiro 0.00
+scapole 0.0000 -0.0000
+tempo 0.200
+bacino 0 0.5200 0
+bacino_pitch 0
+schiena -0.02
+testa 1.95
+respiro 0.02
+scapole 0.0002 -0.0001
+tempo 0.400
+bacino 0 0.5198 0
+bacino_pitch 0
+schiena -0.10
+testa 1.81
+respiro 0.10
+scapole 0.0007 -0.0003
+tempo 0.600
+bacino 0 0.5196 0
+bacino_pitch 0
+schiena -0.21
+testa 1.59
+respiro 0.21
+scapole 0.0014 -0.0006
+tempo 0.800
+bacino 0 0.5193 0
+bacino_pitch 0
+schiena -0.35
+testa 1.31
+respiro 0.35
+scapole 0.0024 -0.0010
+tempo 1.000
+bacino 0 0.5190 0
+bacino_pitch 0
+schiena -0.50
+testa 1.00
+respiro 0.50
+scapole 0.0035 -0.0015
+tempo 1.200
+bacino 0 0.5187 0
+bacino_pitch 0
+schiena -0.65
+testa 0.69
+respiro 0.65
+scapole 0.0046 -0.0020
+tempo 1.400
+bacino 0 0.5184 0
+bacino_pitch 0
+schiena -0.79
+testa 0.41
+respiro 0.79
+scapole 0.0056 -0.0024
+tempo 1.600
+bacino 0 0.5182 0
+bacino_pitch 0
+schiena -0.90
+testa 0.19
+respiro 0.90
+scapole 0.0063 -0.0027
+tempo 1.800
+bacino 0 0.5180 0
+bacino_pitch 0
+schiena -0.98
+testa 0.05
+respiro 0.98
+scapole 0.0068 -0.0029
+tempo 2.000
+bacino 0 0.5180 0
+bacino_pitch 0
+schiena -1.00
+testa 0.00
+respiro 1.00
+scapole 0.0070 -0.0030
+tempo 2.200
+bacino 0 0.5180 0
+bacino_pitch 0
+schiena -0.98
+testa 0.05
+respiro 0.98
+scapole 0.0068 -0.0029
+tempo 2.400
+bacino 0 0.5182 0
+bacino_pitch 0
+schiena -0.90
+testa 0.19
+respiro 0.90
+scapole 0.0063 -0.0027
+tempo 2.600
+bacino 0 0.5184 0
+bacino_pitch 0
+schiena -0.79
+testa 0.41
+respiro 0.79
+scapole 0.0056 -0.0024
+tempo 2.800
+bacino 0 0.5187 0
+bacino_pitch 0
+schiena -0.65
+testa 0.69
+respiro 0.65
+scapole 0.0046 -0.0020
+tempo 3.000
+bacino 0 0.5190 0
+bacino_pitch 0
+schiena -0.50
+testa 1.00
+respiro 0.50
+scapole 0.0035 -0.0015
+tempo 3.200
+bacino 0 0.5193 0
+bacino_pitch 0
+schiena -0.35
+testa 1.31
+respiro 0.35
+scapole 0.0024 -0.0010
+tempo 3.400
+bacino 0 0.5196 0
+bacino_pitch 0
+schiena -0.21
+testa 1.59
+respiro 0.21
+scapole 0.0014 -0.0006
+tempo 3.600
+bacino 0 0.5198 0
+bacino_pitch 0
+schiena -0.10
+testa 1.81
+respiro 0.10
+scapole 0.0007 -0.0003
+tempo 3.800
+bacino 0 0.5200 0
+bacino_pitch 0
+schiena -0.02
+testa 1.95
+respiro 0.02
+scapole 0.0002 -0.0001
