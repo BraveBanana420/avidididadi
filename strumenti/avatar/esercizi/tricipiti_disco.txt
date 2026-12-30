@@ -7,8 +7,8 @@ elastico 0
 morbido 0.05
 camera_yaw 100
 camera_altezza 7
-camera_centro 0 1.10 0
-zoom 0.82
+camera_centro 0 1.13 0
+zoom 0.76
 pugno 0.8
 piedi 0.14 0.09 0
 piedi_yaw 12

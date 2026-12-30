@@ -8,8 +8,8 @@ elastico 0
 morbido 0.05
 camera_yaw 12
 camera_altezza 12
-camera_centro 0 0.42 0.20
-zoom 1.0
+camera_centro 0 0.52 0.20
+zoom 0.92
 piedi 0.7780 0.0880 0.5344
 piedi_yaw 52
 piedi_pitch -80
