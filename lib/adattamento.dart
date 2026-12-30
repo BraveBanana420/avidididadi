@@ -395,7 +395,10 @@ String cambiForza(
   for (final a in oggi.where((p) => p.fase == 'principale')) {
     if (a.esercizio.isEmpty || out.length == 2) continue;
     for (final (d, passi) in prossime) {
-      final b = passi.where((p) => p.esercizio == a.esercizio).firstOrNull;
+      final b = passi
+          // Lo stesso esercizio può esserci anche nel riscaldamento.
+          .where((p) => p.fase == 'principale' && p.esercizio == a.esercizio)
+          .firstOrNull;
       if (b == null) continue;
       if (b.ripetizioni != a.ripetizioni) {
         out.add(

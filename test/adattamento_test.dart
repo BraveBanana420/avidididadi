@@ -423,6 +423,7 @@ void main() {
       passo('principale', esercizio: 'Squat', rip: '10-15'),
     ];
     final poi = [
+      passo('riscaldamento', esercizio: 'Squat', rip: '10 lenti'),
       passo('principale', esercizio: 'Pushups', rip: '5-10'),
       passo('principale', esercizio: 'Squat', rip: '10-15'),
     ];
