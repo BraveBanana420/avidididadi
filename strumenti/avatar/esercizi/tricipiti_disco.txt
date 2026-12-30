@@ -1,0 +1,290 @@
+# estensioni dei tricipiti con disco: in piedi, il disco scende dietro la nuca e risale sopra la testa
+muscoli tricipiti
+muscoli_secondari spalle
+durata 3.4
+tre_d si
+elastico 0
+morbido 0.05
+camera_yaw 100
+camera_altezza 7
+camera_centro 0 1.10 0
+zoom 0.82
+pugno 0.8
+piedi 0.14 0.09 0
+piedi_yaw 12
+ginocchia 0.25 0 1
+gomiti 0.45 0.5 1
+pezzo tra_mani tubo 0 0 -0.018 0 0 0.018 0.150 nero
+pezzo tra_mani tubo 0 0 -0.023 0 0 0.023 0.05 rosso
+tempo 0.000
+bacino 0 .957 0
+bacino_pitch 1
+schiena 1.00
+testa 2
+mani_mondo 0.1650 1.6402 -0.1071
+scapole 0.03 0
+respiro 1.00
+tempo 0.100
+bacino 0 .957 0
+bacino_pitch 1
+schiena 1.00
+testa 2
+mani_mondo 0.1650 1.6402 -0.1071
+scapole 0.03 0
+respiro 1.00
+tempo 0.200
+bacino 0 .957 0
+bacino_pitch 1
+schiena 1.00
+testa 2
+mani_mondo 0.1650 1.6405 -0.1073
+scapole 0.03 0
+respiro 1.00
+tempo 0.300
+bacino 0 .957 0
+bacino_pitch 1
+schiena 0.97
+testa 2
+mani_mondo 0.1650 1.6483 -0.1123
+scapole 0.03 0
+respiro 0.98
+tempo 0.400
+bacino 0 .957 0
+bacino_pitch 1
+schiena 0.87
+testa 2
+mani_mondo 0.1650 1.6735 -0.1266
+scapole 0.03 0
+respiro 0.94
+tempo 0.500
+bacino 0 .957 0
+bacino_pitch 1
+schiena 0.70
+testa 2
+mani_mondo 0.1650 1.7219 -0.1465
+scapole 0.03 0
+respiro 0.85
+tempo 0.600
+bacino 0 .957 0
+bacino_pitch 1
+schiena 0.45
+testa 2
+mani_mondo 0.1650 1.7932 -0.1608
+scapole 0.03 0
+respiro 0.72
+tempo 0.700
+bacino 0 .957 0
+bacino_pitch 1
+schiena 0.16
+testa 2
+mani_mondo 0.1650 1.8784 -0.1556
+scapole 0.03 0
+respiro 0.58
+tempo 0.800
+bacino 0 .957 0
+bacino_pitch 1
+schiena -0.16
+testa 2
+mani_mondo 0.1650 1.9605 -0.1238
+scapole 0.03 0
+respiro 0.42
+tempo 0.900
+bacino 0 .957 0
+bacino_pitch 1
+schiena -0.45
+testa 2
+mani_mondo 0.1650 2.0230 -0.0717
+scapole 0.03 0
+respiro 0.28
+tempo 1.000
+bacino 0 .957 0
+bacino_pitch 1
+schiena -0.70
+testa 2
+mani_mondo 0.1650 2.0593 -0.0150
+scapole 0.03 0
+respiro 0.15
+tempo 1.100
+bacino 0 .957 0
+bacino_pitch 1
+schiena -0.87
+testa 2
+mani_mondo 0.1650 2.0745 0.0306
+scapole 0.03 0
+respiro 0.06
+tempo 1.200
+bacino 0 .957 0
+bacino_pitch 1
+schiena -0.97
+testa 2
+mani_mondo 0.1650 2.0788 0.0570
+scapole 0.03 0
+respiro 0.02
+tempo 1.300
+bacino 0 .957 0
+bacino_pitch 1
+schiena -1.00
+testa 2
+mani_mondo 0.1650 2.0795 0.0655
+scapole 0.03 0
+respiro 0.00
+tempo 1.400
+bacino 0 .957 0
+bacino_pitch 1
+schiena -1.00
+testa 2
+mani_mondo 0.1650 2.0795 0.0658
+scapole 0.03 0
+respiro 0.00
+tempo 1.500
+bacino 0 .957 0
+bacino_pitch 1
+schiena -1.00
+testa 2
+mani_mondo 0.1650 2.0795 0.0658
+scapole 0.03 0
+respiro 0.00
+tempo 1.600
+bacino 0 .957 0
+bacino_pitch 1
+schiena -1.00
+testa 2
+mani_mondo 0.1650 2.0795 0.0658
+scapole 0.03 0
+respiro 0.00
+tempo 1.700
+bacino 0 .957 0
+bacino_pitch 1
+schiena -1.00
+testa 2
+mani_mondo 0.1650 2.0795 0.0658
+scapole 0.03 0
+respiro 0.00
+tempo 1.800
+bacino 0 .957 0
+bacino_pitch 1
+schiena -0.99
+testa 2
+mani_mondo 0.1650 2.0793 0.0633
+scapole 0.03 0
+respiro 0.00
+tempo 1.900
+bacino 0 .957 0
+bacino_pitch 1
+schiena -0.94
+testa 2
+mani_mondo 0.1650 2.0777 0.0484
+scapole 0.03 0
+respiro 0.03
+tempo 2.000
+bacino 0 .957 0
+bacino_pitch 1
+schiena -0.81
+testa 2
+mani_mondo 0.1650 2.0706 0.0153
+scapole 0.03 0
+respiro 0.09
+tempo 2.100
+bacino 0 .957 0
+bacino_pitch 1
+schiena -0.62
+testa 2
+mani_mondo 0.1650 2.0498 -0.0337
+scapole 0.03 0
+respiro 0.19
+tempo 2.200
+bacino 0 .957 0
+bacino_pitch 1
+schiena -0.37
+testa 2
+mani_mondo 0.1650 2.0070 -0.0886
+scapole 0.03 0
+respiro 0.32
+tempo 2.300
+bacino 0 .957 0
+bacino_pitch 1
+schiena -0.07
+testa 2
+mani_mondo 0.1650 1.9405 -0.1345
+scapole 0.03 0
+respiro 0.46
+tempo 2.400
+bacino 0 .957 0
+bacino_pitch 1
+schiena 0.22
+testa 2
+mani_mondo 0.1650 1.8592 -0.1589
+scapole 0.03 0
+respiro 0.61
+tempo 2.500
+bacino 0 .957 0
+bacino_pitch 1
+schiena 0.50
+testa 2
+mani_mondo 0.1650 1.7790 -0.1593
+scapole 0.03 0
+respiro 0.75
+tempo 2.600
+bacino 0 .957 0
+bacino_pitch 1
+schiena 0.72
+testa 2
+mani_mondo 0.1650 1.7137 -0.1438
+scapole 0.03 0
+respiro 0.86
+tempo 2.700
+bacino 0 .957 0
+bacino_pitch 1
+schiena 0.88
+testa 2
+mani_mondo 0.1650 1.6700 -0.1247
+scapole 0.03 0
+respiro 0.94
+tempo 2.800
+bacino 0 .957 0
+bacino_pitch 1
+schiena 0.97
+testa 2
+mani_mondo 0.1650 1.6474 -0.1117
+scapole 0.03 0
+respiro 0.99
+tempo 2.900
+bacino 0 .957 0
+bacino_pitch 1
+schiena 1.00
+testa 2
+mani_mondo 0.1650 1.6405 -0.1073
+scapole 0.03 0
+respiro 1.00
+tempo 3.000
+bacino 0 .957 0
+bacino_pitch 1
+schiena 1.00
+testa 2
+mani_mondo 0.1650 1.6402 -0.1071
+scapole 0.03 0
+respiro 1.00
+tempo 3.100
+bacino 0 .957 0
+bacino_pitch 1
+schiena 1.00
+testa 2
+mani_mondo 0.1650 1.6402 -0.1071
+scapole 0.03 0
+respiro 1.00
+tempo 3.200
+bacino 0 .957 0
+bacino_pitch 1
+schiena 1.00
+testa 2
+mani_mondo 0.1650 1.6402 -0.1071
+scapole 0.03 0
+respiro 1.00
+tempo 3.300
+bacino 0 .957 0
+bacino_pitch 1
+schiena 1.00
+testa 2
+mani_mondo 0.1650 1.6402 -0.1071
+scapole 0.03 0
+respiro 1.00
