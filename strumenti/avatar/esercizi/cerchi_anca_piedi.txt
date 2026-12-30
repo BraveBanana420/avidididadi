@@ -23,7 +23,7 @@ bacino_pitch 1.00
 schiena 1.00
 torsione 0.00
 testa 0
-piedi_dx 0.1050 0.0900 0.0000
+piedi_dx 0.1050 0.0901 0.0000
 piedi_pitch_dx 0.00
 piedi_yaw_dx 4.00
 ginocchia_dx 0.0499 0.0000 0.9988
@@ -38,7 +38,7 @@ bacino_pitch 1.00
 schiena 1.00
 torsione 0.00
 testa 0
-piedi_dx 0.1050 0.0900 0.0000
+piedi_dx 0.1050 0.0901 0.0000
 piedi_pitch_dx 0.00
 piedi_yaw_dx 4.00
 ginocchia_dx 0.0499 0.0000 0.9988
@@ -53,7 +53,7 @@ bacino_pitch 0.94
 schiena 1.03
 torsione 0.00
 testa 0
-piedi_dx 0.1050 0.0900 0.0000
+piedi_dx 0.1050 0.0901 0.0000
 piedi_pitch_dx 0.00
 piedi_yaw_dx 4.00
 ginocchia_dx 0.0499 0.0000 0.9988
@@ -68,7 +68,7 @@ bacino_pitch 0.76
 schiena 1.12
 torsione 0.00
 testa 0
-piedi_dx 0.1050 0.0902 0.0002
+piedi_dx 0.1050 0.0902 0.0000
 piedi_pitch_dx 0.00
 piedi_yaw_dx 4.00
 ginocchia_dx 0.0499 0.0000 0.9988
@@ -83,7 +83,7 @@ bacino_pitch 0.47
 schiena 1.26
 torsione 0.00
 testa 0
-piedi_dx 0.1050 0.0921 0.0019
+piedi_dx 0.1050 0.0904 0.0000
 piedi_pitch_dx 0.00
 piedi_yaw_dx 4.00
 ginocchia_dx 0.0499 0.0000 0.9988
@@ -98,7 +98,7 @@ bacino_pitch 0.10
 schiena 1.45
 torsione 0.00
 testa 0
-piedi_dx 0.1049 0.0971 0.0058
+piedi_dx 0.1050 0.0911 0.0000
 piedi_pitch_dx 0.00
 piedi_yaw_dx 4.00
 ginocchia_dx 0.0499 0.0000 0.9988
@@ -113,8 +113,8 @@ bacino_pitch -0.29
 schiena 1.65
 torsione 0.00
 testa 0
-piedi_dx 0.1044 0.1072 0.0127
-piedi_pitch_dx 0.00
+piedi_dx 0.1050 0.0940 0.0000
+piedi_pitch_dx 0.01
 piedi_yaw_dx 4.00
 ginocchia_dx 0.0499 0.0000 0.9988
 piedi_sx -0.105 0.09 0
@@ -128,8 +128,8 @@ bacino_pitch -0.63
 schiena 1.82
 torsione 0.00
 testa 0
-piedi_dx 0.1014 0.1248 0.0245
-piedi_pitch_dx 0.05
+piedi_dx 0.1047 0.1029 0.0004
+piedi_pitch_dx 0.71
 piedi_yaw_dx 4.00
 ginocchia_dx 0.0499 0.0000 0.9988
 piedi_sx -0.105 0.09 0
@@ -143,10 +143,10 @@ bacino_pitch -0.87
 schiena 1.93
 torsione 0.00
 testa 0
-piedi_dx 0.0927 0.1514 0.0460
-piedi_pitch_dx 1.32
+piedi_dx 0.1021 0.1218 0.0047
+piedi_pitch_dx 4.31
 piedi_yaw_dx 4.00
-ginocchia_dx -0.0983 -0.0484 0.9940
+ginocchia_dx 0.0499 0.0000 0.9988
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -158,10 +158,10 @@ bacino_pitch -0.98
 schiena 1.99
 torsione 0.00
 testa 0
-piedi_dx 0.0754 0.1855 0.0854
-piedi_pitch_dx 6.30
+piedi_dx 0.0959 0.1525 0.0207
+piedi_pitch_dx 12.15
 piedi_yaw_dx 4.00
-ginocchia_dx -0.1125 -0.0113 0.9936
+ginocchia_dx 0.0499 0.0000 0.9988
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -173,10 +173,10 @@ bacino_pitch -1.00
 schiena 2.00
 torsione 0.00
 testa 0
-piedi_dx 0.0533 0.2261 0.1550
-piedi_pitch_dx 15.45
+piedi_dx 0.0860 0.1932 0.0583
+piedi_pitch_dx 20.82
 piedi_yaw_dx 4.00
-ginocchia_dx -0.0527 0.1169 0.9918
+ginocchia_dx 0.0499 0.0000 0.9988
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -186,12 +186,12 @@ tempo 1.100
 bacino -0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 0.00
+torsione -0.00
 testa 0
-piedi_dx 0.0380 0.2848 0.2471
-piedi_pitch_dx 23.71
-piedi_yaw_dx 4.00
-ginocchia_dx -0.0073 0.3004 0.9538
+piedi_dx 0.0730 0.2384 0.1234
+piedi_pitch_dx 23.99
+piedi_yaw_dx 4.03
+ginocchia_dx 0.0504 0.0000 0.9987
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -201,12 +201,12 @@ tempo 1.200
 bacino -0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 0.00
+torsione -0.07
 testa 0
-piedi_dx 0.0361 0.3639 0.3347
-piedi_pitch_dx 26.00
-piedi_yaw_dx 4.00
-ginocchia_dx 0.0048 0.4946 0.8691
+piedi_dx 0.0648 0.2862 0.2102
+piedi_pitch_dx 24.00
+piedi_yaw_dx 5.55
+ginocchia_dx 0.0783 0.0000 0.9969
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -216,12 +216,12 @@ tempo 1.300
 bacino -0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 0.00
+torsione -0.25
 testa 0
-piedi_dx 0.0388 0.4717 0.3962
-piedi_pitch_dx 26.00
-piedi_yaw_dx 4.00
-ginocchia_dx 0.0105 0.6355 0.7720
+piedi_dx 0.0753 0.3427 0.2987
+piedi_pitch_dx 24.00
+piedi_yaw_dx 9.27
+ginocchia_dx 0.1459 0.0000 0.9893
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -231,12 +231,12 @@ tempo 1.400
 bacino -0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione -0.02
+torsione -0.52
 testa 0
-piedi_dx 0.0419 0.5551 0.4256
-piedi_pitch_dx 26.00
-piedi_yaw_dx 4.42
-ginocchia_dx 0.0187 0.7295 0.6837
+piedi_dx 0.1111 0.4078 0.3619
+piedi_pitch_dx 24.00
+piedi_yaw_dx 14.90
+ginocchia_dx 0.2462 0.0000 0.9692
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -246,12 +246,12 @@ tempo 1.500
 bacino -0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione -0.22
+torsione -0.86
 testa 0
-piedi_dx 0.0482 0.5791 0.4314
-piedi_pitch_dx 26.00
-piedi_yaw_dx 8.20
-ginocchia_dx 0.0324 0.7546 0.6554
+piedi_dx 0.1654 0.4711 0.3818
+piedi_pitch_dx 24.00
+piedi_yaw_dx 22.05
+ginocchia_dx 0.3691 0.0000 0.9294
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -261,12 +261,12 @@ tempo 1.600
 bacino -0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione -0.68
+torsione -1.25
 testa 0
-piedi_dx 0.1004 0.5767 0.4263
-piedi_pitch_dx 26.00
-piedi_yaw_dx 17.24
-ginocchia_dx 0.1353 0.7522 0.6449
+piedi_dx 0.2236 0.5205 0.3625
+piedi_pitch_dx 24.00
+piedi_yaw_dx 30.22
+ginocchia_dx 0.5012 0.0000 0.8654
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -276,12 +276,12 @@ tempo 1.700
 bacino -0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione -1.37
+torsione -1.67
 testa 0
-piedi_dx 0.1968 0.5690 0.3974
-piedi_pitch_dx 26.00
-piedi_yaw_dx 30.44
-ginocchia_dx 0.3200 0.7426 0.5884
+piedi_dx 0.2786 0.5469 0.3270
+piedi_pitch_dx 24.00
+piedi_yaw_dx 38.85
+ginocchia_dx 0.6281 0.0000 0.7781
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -291,12 +291,12 @@ tempo 1.800
 bacino -0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione -2.09
+torsione -2.07
 testa 0
-piedi_dx 0.3018 0.5553 0.3300
-piedi_pitch_dx 26.00
-piedi_yaw_dx 44.49
-ginocchia_dx 0.5094 0.7254 0.4630
+piedi_dx 0.3267 0.5495 0.2847
+piedi_pitch_dx 24.00
+piedi_yaw_dx 47.31
+ginocchia_dx 0.7376 0.0000 0.6753
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -306,12 +306,12 @@ tempo 1.900
 bacino -0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione -2.66
+torsione -2.44
 testa 0
-piedi_dx 0.3812 0.5401 0.2391
-piedi_pitch_dx 26.00
-piedi_yaw_dx 55.52
-ginocchia_dx 0.6354 0.7090 0.3060
+piedi_dx 0.3643 0.5486 0.2407
+piedi_pitch_dx 24.00
+piedi_yaw_dx 54.96
+ginocchia_dx 0.8218 0.0000 0.5697
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -321,12 +321,12 @@ tempo 2.000
 bacino -0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione -2.95
+torsione -2.73
 testa 0
-piedi_dx 0.4245 0.5291 0.1659
-piedi_pitch_dx 26.00
-piedi_yaw_dx 61.07
-ginocchia_dx 0.6830 0.7033 0.1973
+piedi_dx 0.3906 0.5297 0.2018
+piedi_pitch_dx 24.00
+piedi_yaw_dx 60.68
+ginocchia_dx 0.8750 0.0000 0.4841
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -336,12 +336,12 @@ tempo 2.100
 bacino -0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione -3.00
+torsione -2.88
 testa 0
-piedi_dx 0.4434 0.5213 0.1461
-piedi_pitch_dx 26.00
-piedi_yaw_dx 62.00
-ginocchia_dx 0.6734 0.7078 0.2133
+piedi_dx 0.4039 0.4892 0.1737
+piedi_pitch_dx 24.00
+piedi_yaw_dx 60.81
+ginocchia_dx 0.8762 0.0000 0.4820
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -351,12 +351,12 @@ tempo 2.200
 bacino -0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione -2.99
+torsione -2.78
 testa 0
-piedi_dx 0.4627 0.4970 0.1388
-piedi_pitch_dx 26.00
-piedi_yaw_dx 61.72
-ginocchia_dx 0.6198 0.6224 0.4779
+piedi_dx 0.3919 0.4335 0.1552
+piedi_pitch_dx 24.00
+piedi_yaw_dx 55.22
+ginocchia_dx 0.8245 0.0000 0.5659
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -366,12 +366,12 @@ tempo 2.300
 bacino -0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione -2.81
+torsione -2.52
 testa 0
-piedi_dx 0.4703 0.4670 0.1345
-piedi_pitch_dx 26.00
-piedi_yaw_dx 58.23
-ginocchia_dx 0.5402 0.2517 0.8030
+piedi_dx 0.3510 0.3707 0.1344
+piedi_pitch_dx 24.00
+piedi_yaw_dx 46.22
+ginocchia_dx 0.7244 0.0000 0.6894
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -381,12 +381,12 @@ tempo 2.400
 bacino -0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione -2.38
+torsione -2.21
 testa 0
-piedi_dx 0.4565 0.4136 0.1239
-piedi_pitch_dx 25.83
-piedi_yaw_dx 50.05
-ginocchia_dx 0.5086 0.0277 0.8605
+piedi_dx 0.2902 0.3095 0.1032
+piedi_pitch_dx 24.00
+piedi_yaw_dx 36.39
+ginocchia_dx 0.5934 0.0000 0.8049
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -396,12 +396,12 @@ tempo 2.500
 bacino -0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione -1.80
+torsione -1.86
 testa 0
-piedi_dx 0.4370 0.3449 0.0987
-piedi_pitch_dx 22.13
-piedi_yaw_dx 38.78
-ginocchia_dx 0.5145 0.0000 0.8575
+piedi_dx 0.2238 0.2542 0.0686
+piedi_pitch_dx 24.00
+piedi_yaw_dx 26.70
+ginocchia_dx 0.4456 0.0000 0.8952
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -411,12 +411,12 @@ tempo 2.600
 bacino -0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione -1.19
+torsione -1.51
 testa 0
-piedi_dx 0.4022 0.2677 0.0749
-piedi_pitch_dx 14.18
-piedi_yaw_dx 27.04
-ginocchia_dx 0.4941 0.0000 0.8694
+piedi_dx 0.1675 0.2035 0.0384
+piedi_pitch_dx 23.63
+piedi_yaw_dx 18.02
+ginocchia_dx 0.3006 0.0000 0.9538
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -426,12 +426,12 @@ tempo 2.700
 bacino -0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione -0.67
+torsione -1.17
 testa 0
-piedi_dx 0.3183 0.1900 0.0519
-piedi_pitch_dx 6.13
-piedi_yaw_dx 17.04
-ginocchia_dx 0.4044 0.0000 0.9146
+piedi_dx 0.1303 0.1580 0.0174
+piedi_pitch_dx 18.49
+piedi_yaw_dx 11.03
+ginocchia_dx 0.1774 0.0000 0.9841
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -441,12 +441,12 @@ tempo 2.800
 bacino -0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione -0.31
+torsione -0.85
 testa 0
-piedi_dx 0.1933 0.1371 0.0223
-piedi_pitch_dx 1.35
-piedi_yaw_dx 10.05
-ginocchia_dx 0.2654 0.0000 0.9642
+piedi_dx 0.1118 0.1232 0.0059
+piedi_pitch_dx 9.88
+piedi_yaw_dx 6.26
+ginocchia_dx 0.0913 0.0000 0.9958
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -456,12 +456,12 @@ tempo 2.900
 bacino -0.0619 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione -0.12
+torsione -0.58
 testa 0
-piedi_dx 0.1050 0.1195 0.0000
-piedi_pitch_dx 0.05
-piedi_yaw_dx 6.28
-ginocchia_dx 0.1467 0.0000 0.9892
+piedi_dx 0.1057 0.1019 0.0012
+piedi_pitch_dx 3.29
+piedi_yaw_dx 4.10
+ginocchia_dx 0.0518 0.0000 0.9987
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -471,12 +471,12 @@ tempo 3.000
 bacino -0.0590 0.9582 -0.0038
 bacino_pitch -0.90
 schiena 1.95
-torsione -0.03
+torsione -0.35
 testa 0
-piedi_dx 0.1050 0.1103 0.0000
-piedi_pitch_dx 0.00
-piedi_yaw_dx 4.67
-ginocchia_dx 0.0815 0.0000 0.9967
+piedi_dx 0.1050 0.0924 0.0001
+piedi_pitch_dx 0.51
+piedi_yaw_dx 4.00
+ginocchia_dx 0.0499 0.0000 0.9988
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -486,12 +486,12 @@ tempo 3.100
 bacino -0.0508 0.9587 -0.0033
 bacino_pitch -0.64
 schiena 1.82
-torsione -0.01
+torsione -0.17
 testa 0
-piedi_dx 0.1050 0.1021 0.0000
-piedi_pitch_dx 0.00
-piedi_yaw_dx 4.14
-ginocchia_dx 0.0568 0.0000 0.9984
+piedi_dx 0.1050 0.0902 0.0000
+piedi_pitch_dx 0.01
+piedi_yaw_dx 4.00
+ginocchia_dx 0.0499 0.0000 0.9988
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -501,12 +501,12 @@ tempo 3.200
 bacino -0.0382 0.9595 -0.0025
 bacino_pitch -0.23
 schiena 1.62
-torsione -0.00
+torsione -0.06
 testa 0
-piedi_dx 0.1050 0.0959 0.0000
+piedi_dx 0.1050 0.0905 0.0000
 piedi_pitch_dx 0.00
-piedi_yaw_dx 4.02
-ginocchia_dx 0.0508 0.0000 0.9987
+piedi_yaw_dx 4.00
+ginocchia_dx 0.0499 0.0000 0.9988
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -518,10 +518,10 @@ bacino_pitch 0.23
 schiena 1.38
 torsione -0.00
 testa 0
-piedi_dx 0.1050 0.0920 0.0000
+piedi_dx 0.1050 0.0906 0.0000
 piedi_pitch_dx 0.00
 piedi_yaw_dx 4.00
-ginocchia_dx 0.0500 0.0000 0.9988
+ginocchia_dx 0.0499 0.0000 0.9988
 piedi_sx -0.105 0.09 0
 piedi_pitch_sx 0
 piedi_yaw_sx -4
@@ -531,9 +531,9 @@ tempo 3.400
 bacino -0.0112 0.9613 -0.0007
 bacino_pitch 0.64
 schiena 1.18
-torsione -0.00
+torsione 0.00
 testa 0
-piedi_dx 0.1050 0.0902 0.0000
+piedi_dx 0.1050 0.0903 0.0000
 piedi_pitch_dx 0.00
 piedi_yaw_dx 4.00
 ginocchia_dx 0.0499 0.0000 0.9988
@@ -548,7 +548,7 @@ bacino_pitch 0.90
 schiena 1.05
 torsione 0.00
 testa 0
-piedi_dx 0.1050 0.0900 0.0000
+piedi_dx 0.1050 0.0901 0.0000
 piedi_pitch_dx 0.00
 piedi_yaw_dx 4.00
 ginocchia_dx 0.0499 0.0000 0.9988
@@ -563,7 +563,7 @@ bacino_pitch 1.00
 schiena 1.00
 torsione 0.00
 testa 0
-piedi_dx 0.1050 0.0900 0.0000
+piedi_dx 0.1050 0.0901 0.0000
 piedi_pitch_dx 0.00
 piedi_yaw_dx 4.00
 ginocchia_dx 0.0499 0.0000 0.9988
@@ -578,7 +578,7 @@ bacino_pitch 1.00
 schiena 1.00
 torsione 0.00
 testa 0
-piedi_sx -0.1050 0.0900 0.0000
+piedi_sx -0.1050 0.0901 0.0000
 piedi_pitch_sx 0.00
 piedi_yaw_sx -4.00
 ginocchia_sx -0.0499 0.0000 0.9988
@@ -593,7 +593,7 @@ bacino_pitch 1.00
 schiena 1.00
 torsione 0.00
 testa 0
-piedi_sx -0.1050 0.0900 0.0000
+piedi_sx -0.1050 0.0901 0.0000
 piedi_pitch_sx 0.00
 piedi_yaw_sx -4.00
 ginocchia_sx -0.0499 0.0000 0.9988
@@ -608,7 +608,7 @@ bacino_pitch 0.94
 schiena 1.03
 torsione 0.00
 testa 0
-piedi_sx -0.1050 0.0900 0.0000
+piedi_sx -0.1050 0.0901 0.0000
 piedi_pitch_sx 0.00
 piedi_yaw_sx -4.00
 ginocchia_sx -0.0499 0.0000 0.9988
@@ -623,7 +623,7 @@ bacino_pitch 0.76
 schiena 1.12
 torsione 0.00
 testa 0
-piedi_sx -0.1050 0.0902 0.0002
+piedi_sx -0.1050 0.0902 0.0000
 piedi_pitch_sx 0.00
 piedi_yaw_sx -4.00
 ginocchia_sx -0.0499 0.0000 0.9988
@@ -638,7 +638,7 @@ bacino_pitch 0.47
 schiena 1.26
 torsione 0.00
 testa 0
-piedi_sx -0.1050 0.0921 0.0019
+piedi_sx -0.1050 0.0904 0.0000
 piedi_pitch_sx 0.00
 piedi_yaw_sx -4.00
 ginocchia_sx -0.0499 0.0000 0.9988
@@ -653,7 +653,7 @@ bacino_pitch 0.10
 schiena 1.45
 torsione 0.00
 testa 0
-piedi_sx -0.1049 0.0971 0.0058
+piedi_sx -0.1050 0.0911 0.0000
 piedi_pitch_sx 0.00
 piedi_yaw_sx -4.00
 ginocchia_sx -0.0499 0.0000 0.9988
@@ -668,8 +668,8 @@ bacino_pitch -0.29
 schiena 1.65
 torsione 0.00
 testa 0
-piedi_sx -0.1044 0.1072 0.0127
-piedi_pitch_sx 0.00
+piedi_sx -0.1050 0.0940 0.0000
+piedi_pitch_sx 0.01
 piedi_yaw_sx -4.00
 ginocchia_sx -0.0499 0.0000 0.9988
 piedi_dx 0.105 0.09 0
@@ -683,8 +683,8 @@ bacino_pitch -0.63
 schiena 1.82
 torsione 0.00
 testa 0
-piedi_sx -0.1014 0.1248 0.0245
-piedi_pitch_sx 0.05
+piedi_sx -0.1047 0.1029 0.0004
+piedi_pitch_sx 0.71
 piedi_yaw_sx -4.00
 ginocchia_sx -0.0499 0.0000 0.9988
 piedi_dx 0.105 0.09 0
@@ -698,10 +698,10 @@ bacino_pitch -0.87
 schiena 1.93
 torsione 0.00
 testa 0
-piedi_sx -0.0927 0.1514 0.0460
-piedi_pitch_sx 1.32
+piedi_sx -0.1021 0.1218 0.0047
+piedi_pitch_sx 4.31
 piedi_yaw_sx -4.00
-ginocchia_sx 0.0983 -0.0484 0.9940
+ginocchia_sx -0.0499 0.0000 0.9988
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -713,10 +713,10 @@ bacino_pitch -0.98
 schiena 1.99
 torsione 0.00
 testa 0
-piedi_sx -0.0754 0.1855 0.0854
-piedi_pitch_sx 6.30
+piedi_sx -0.0959 0.1525 0.0207
+piedi_pitch_sx 12.15
 piedi_yaw_sx -4.00
-ginocchia_sx 0.1125 -0.0113 0.9936
+ginocchia_sx -0.0499 0.0000 0.9988
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -728,10 +728,10 @@ bacino_pitch -1.00
 schiena 2.00
 torsione 0.00
 testa 0
-piedi_sx -0.0533 0.2261 0.1550
-piedi_pitch_sx 15.45
+piedi_sx -0.0860 0.1932 0.0583
+piedi_pitch_sx 20.82
 piedi_yaw_sx -4.00
-ginocchia_sx 0.0527 0.1169 0.9918
+ginocchia_sx -0.0499 0.0000 0.9988
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -743,10 +743,10 @@ bacino_pitch -1.00
 schiena 2.00
 torsione 0.00
 testa 0
-piedi_sx -0.0380 0.2848 0.2471
-piedi_pitch_sx 23.71
-piedi_yaw_sx -4.00
-ginocchia_sx 0.0073 0.3004 0.9538
+piedi_sx -0.0730 0.2384 0.1234
+piedi_pitch_sx 23.99
+piedi_yaw_sx -4.03
+ginocchia_sx -0.0504 0.0000 0.9987
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -756,12 +756,12 @@ tempo 4.900
 bacino 0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 0.00
+torsione 0.07
 testa 0
-piedi_sx -0.0361 0.3639 0.3347
-piedi_pitch_sx 26.00
-piedi_yaw_sx -4.00
-ginocchia_sx -0.0048 0.4946 0.8691
+piedi_sx -0.0648 0.2862 0.2102
+piedi_pitch_sx 24.00
+piedi_yaw_sx -5.55
+ginocchia_sx -0.0783 0.0000 0.9969
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -771,12 +771,12 @@ tempo 5.000
 bacino 0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 0.00
+torsione 0.25
 testa 0
-piedi_sx -0.0388 0.4717 0.3962
-piedi_pitch_sx 26.00
-piedi_yaw_sx -4.00
-ginocchia_sx -0.0105 0.6355 0.7720
+piedi_sx -0.0753 0.3427 0.2987
+piedi_pitch_sx 24.00
+piedi_yaw_sx -9.27
+ginocchia_sx -0.1459 0.0000 0.9893
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -786,12 +786,12 @@ tempo 5.100
 bacino 0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 0.02
+torsione 0.52
 testa 0
-piedi_sx -0.0419 0.5551 0.4256
-piedi_pitch_sx 26.00
-piedi_yaw_sx -4.42
-ginocchia_sx -0.0187 0.7295 0.6837
+piedi_sx -0.1111 0.4078 0.3619
+piedi_pitch_sx 24.00
+piedi_yaw_sx -14.90
+ginocchia_sx -0.2462 0.0000 0.9692
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -801,12 +801,12 @@ tempo 5.200
 bacino 0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 0.22
+torsione 0.86
 testa 0
-piedi_sx -0.0482 0.5791 0.4314
-piedi_pitch_sx 26.00
-piedi_yaw_sx -8.20
-ginocchia_sx -0.0324 0.7546 0.6554
+piedi_sx -0.1654 0.4711 0.3818
+piedi_pitch_sx 24.00
+piedi_yaw_sx -22.05
+ginocchia_sx -0.3691 0.0000 0.9294
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -816,12 +816,12 @@ tempo 5.300
 bacino 0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 0.68
+torsione 1.25
 testa 0
-piedi_sx -0.1004 0.5767 0.4263
-piedi_pitch_sx 26.00
-piedi_yaw_sx -17.24
-ginocchia_sx -0.1353 0.7522 0.6449
+piedi_sx -0.2236 0.5205 0.3625
+piedi_pitch_sx 24.00
+piedi_yaw_sx -30.22
+ginocchia_sx -0.5012 0.0000 0.8654
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -831,12 +831,12 @@ tempo 5.400
 bacino 0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 1.37
+torsione 1.67
 testa 0
-piedi_sx -0.1968 0.5690 0.3974
-piedi_pitch_sx 26.00
-piedi_yaw_sx -30.44
-ginocchia_sx -0.3200 0.7426 0.5884
+piedi_sx -0.2786 0.5469 0.3270
+piedi_pitch_sx 24.00
+piedi_yaw_sx -38.85
+ginocchia_sx -0.6281 0.0000 0.7781
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -846,12 +846,12 @@ tempo 5.500
 bacino 0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 2.09
+torsione 2.07
 testa 0
-piedi_sx -0.3018 0.5553 0.3300
-piedi_pitch_sx 26.00
-piedi_yaw_sx -44.49
-ginocchia_sx -0.5094 0.7254 0.4630
+piedi_sx -0.3267 0.5495 0.2847
+piedi_pitch_sx 24.00
+piedi_yaw_sx -47.31
+ginocchia_sx -0.7376 0.0000 0.6753
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -861,12 +861,12 @@ tempo 5.600
 bacino 0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 2.66
+torsione 2.44
 testa 0
-piedi_sx -0.3812 0.5401 0.2391
-piedi_pitch_sx 26.00
-piedi_yaw_sx -55.52
-ginocchia_sx -0.6354 0.7090 0.3060
+piedi_sx -0.3643 0.5486 0.2407
+piedi_pitch_sx 24.00
+piedi_yaw_sx -54.96
+ginocchia_sx -0.8218 0.0000 0.5697
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -876,12 +876,12 @@ tempo 5.700
 bacino 0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 2.95
+torsione 2.73
 testa 0
-piedi_sx -0.4245 0.5291 0.1659
-piedi_pitch_sx 26.00
-piedi_yaw_sx -61.07
-ginocchia_sx -0.6830 0.7033 0.1973
+piedi_sx -0.3906 0.5297 0.2018
+piedi_pitch_sx 24.00
+piedi_yaw_sx -60.68
+ginocchia_sx -0.8750 0.0000 0.4841
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -891,12 +891,12 @@ tempo 5.800
 bacino 0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 3.00
+torsione 2.88
 testa 0
-piedi_sx -0.4434 0.5213 0.1461
-piedi_pitch_sx 26.00
-piedi_yaw_sx -62.00
-ginocchia_sx -0.6734 0.7078 0.2133
+piedi_sx -0.4039 0.4892 0.1737
+piedi_pitch_sx 24.00
+piedi_yaw_sx -60.81
+ginocchia_sx -0.8762 0.0000 0.4820
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -906,12 +906,12 @@ tempo 5.900
 bacino 0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 2.99
+torsione 2.78
 testa 0
-piedi_sx -0.4627 0.4970 0.1388
-piedi_pitch_sx 26.00
-piedi_yaw_sx -61.72
-ginocchia_sx -0.6198 0.6224 0.4779
+piedi_sx -0.3919 0.4335 0.1552
+piedi_pitch_sx 24.00
+piedi_yaw_sx -55.22
+ginocchia_sx -0.8245 0.0000 0.5659
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -921,12 +921,12 @@ tempo 6.000
 bacino 0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 2.81
+torsione 2.52
 testa 0
-piedi_sx -0.4703 0.4670 0.1345
-piedi_pitch_sx 26.00
-piedi_yaw_sx -58.23
-ginocchia_sx -0.5402 0.2517 0.8030
+piedi_sx -0.3510 0.3707 0.1344
+piedi_pitch_sx 24.00
+piedi_yaw_sx -46.22
+ginocchia_sx -0.7244 0.0000 0.6894
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -936,12 +936,12 @@ tempo 6.100
 bacino 0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 2.38
+torsione 2.21
 testa 0
-piedi_sx -0.4565 0.4136 0.1239
-piedi_pitch_sx 25.83
-piedi_yaw_sx -50.05
-ginocchia_sx -0.5086 0.0277 0.8605
+piedi_sx -0.2902 0.3095 0.1032
+piedi_pitch_sx 24.00
+piedi_yaw_sx -36.39
+ginocchia_sx -0.5934 0.0000 0.8049
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -951,12 +951,12 @@ tempo 6.200
 bacino 0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 1.80
+torsione 1.86
 testa 0
-piedi_sx -0.4370 0.3449 0.0987
-piedi_pitch_sx 22.13
-piedi_yaw_sx -38.78
-ginocchia_sx -0.5145 0.0000 0.8575
+piedi_sx -0.2238 0.2542 0.0686
+piedi_pitch_sx 24.00
+piedi_yaw_sx -26.70
+ginocchia_sx -0.4456 0.0000 0.8952
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -966,12 +966,12 @@ tempo 6.300
 bacino 0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 1.19
+torsione 1.51
 testa 0
-piedi_sx -0.4022 0.2677 0.0749
-piedi_pitch_sx 14.18
-piedi_yaw_sx -27.04
-ginocchia_sx -0.4941 0.0000 0.8694
+piedi_sx -0.1675 0.2035 0.0384
+piedi_pitch_sx 23.63
+piedi_yaw_sx -18.02
+ginocchia_sx -0.3006 0.0000 0.9538
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -981,12 +981,12 @@ tempo 6.400
 bacino 0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 0.67
+torsione 1.17
 testa 0
-piedi_sx -0.3183 0.1900 0.0519
-piedi_pitch_sx 6.13
-piedi_yaw_sx -17.04
-ginocchia_sx -0.4044 0.0000 0.9146
+piedi_sx -0.1303 0.1580 0.0174
+piedi_pitch_sx 18.49
+piedi_yaw_sx -11.03
+ginocchia_sx -0.1774 0.0000 0.9841
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -996,12 +996,12 @@ tempo 6.500
 bacino 0.0620 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 0.31
+torsione 0.85
 testa 0
-piedi_sx -0.1933 0.1371 0.0223
-piedi_pitch_sx 1.35
-piedi_yaw_sx -10.05
-ginocchia_sx -0.2654 0.0000 0.9642
+piedi_sx -0.1118 0.1232 0.0059
+piedi_pitch_sx 9.88
+piedi_yaw_sx -6.26
+ginocchia_sx -0.0913 0.0000 0.9958
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -1011,12 +1011,12 @@ tempo 6.600
 bacino 0.0619 0.9580 -0.0040
 bacino_pitch -1.00
 schiena 2.00
-torsione 0.12
+torsione 0.58
 testa 0
-piedi_sx -0.1050 0.1195 0.0000
-piedi_pitch_sx 0.05
-piedi_yaw_sx -6.28
-ginocchia_sx -0.1467 0.0000 0.9892
+piedi_sx -0.1057 0.1019 0.0012
+piedi_pitch_sx 3.29
+piedi_yaw_sx -4.10
+ginocchia_sx -0.0518 0.0000 0.9987
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -1026,12 +1026,12 @@ tempo 6.700
 bacino 0.0590 0.9582 -0.0038
 bacino_pitch -0.90
 schiena 1.95
-torsione 0.03
+torsione 0.35
 testa 0
-piedi_sx -0.1050 0.1103 0.0000
-piedi_pitch_sx 0.00
-piedi_yaw_sx -4.67
-ginocchia_sx -0.0815 0.0000 0.9967
+piedi_sx -0.1050 0.0924 0.0001
+piedi_pitch_sx 0.51
+piedi_yaw_sx -4.00
+ginocchia_sx -0.0499 0.0000 0.9988
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -1041,12 +1041,12 @@ tempo 6.800
 bacino 0.0508 0.9587 -0.0033
 bacino_pitch -0.64
 schiena 1.82
-torsione 0.01
+torsione 0.17
 testa 0
-piedi_sx -0.1050 0.1021 0.0000
-piedi_pitch_sx 0.00
-piedi_yaw_sx -4.14
-ginocchia_sx -0.0568 0.0000 0.9984
+piedi_sx -0.1050 0.0902 0.0000
+piedi_pitch_sx 0.01
+piedi_yaw_sx -4.00
+ginocchia_sx -0.0499 0.0000 0.9988
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -1056,12 +1056,12 @@ tempo 6.900
 bacino 0.0382 0.9595 -0.0025
 bacino_pitch -0.23
 schiena 1.62
-torsione 0.00
+torsione 0.06
 testa 0
-piedi_sx -0.1050 0.0959 0.0000
+piedi_sx -0.1050 0.0905 0.0000
 piedi_pitch_sx 0.00
-piedi_yaw_sx -4.02
-ginocchia_sx -0.0508 0.0000 0.9987
+piedi_yaw_sx -4.00
+ginocchia_sx -0.0499 0.0000 0.9988
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -1073,10 +1073,10 @@ bacino_pitch 0.23
 schiena 1.38
 torsione 0.00
 testa 0
-piedi_sx -0.1050 0.0920 0.0000
+piedi_sx -0.1050 0.0906 0.0000
 piedi_pitch_sx 0.00
 piedi_yaw_sx -4.00
-ginocchia_sx -0.0500 0.0000 0.9988
+ginocchia_sx -0.0499 0.0000 0.9988
 piedi_dx 0.105 0.09 0
 piedi_pitch_dx 0
 piedi_yaw_dx 4
@@ -1088,7 +1088,7 @@ bacino_pitch 0.64
 schiena 1.18
 torsione 0.00
 testa 0
-piedi_sx -0.1050 0.0902 0.0000
+piedi_sx -0.1050 0.0903 0.0000
 piedi_pitch_sx 0.00
 piedi_yaw_sx -4.00
 ginocchia_sx -0.0499 0.0000 0.9988
@@ -1103,7 +1103,7 @@ bacino_pitch 0.90
 schiena 1.05
 torsione 0.00
 testa 0
-piedi_sx -0.1050 0.0900 0.0000
+piedi_sx -0.1050 0.0901 0.0000
 piedi_pitch_sx 0.00
 piedi_yaw_sx -4.00
 ginocchia_sx -0.0499 0.0000 0.9988
@@ -1118,7 +1118,7 @@ bacino_pitch 1.00
 schiena 1.00
 torsione 0.00
 testa 0
-piedi_sx -0.1050 0.0900 0.0000
+piedi_sx -0.1050 0.0901 0.0000
 piedi_pitch_sx 0.00
 piedi_yaw_sx -4.00
 ginocchia_sx -0.0499 0.0000 0.9988
