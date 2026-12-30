@@ -60,6 +60,7 @@ void main() {
     cartellaIcone: '/icone',
     haPassi: (r) => r.sport == 'Forza',
     minutiCircuito: (_) => 23,
+    minutiDi: (r) => r.durataMin,
   );
   final giorni = dati['giorni'] as Map<String, dynamic>;
 

@@ -81,6 +81,9 @@ Esito esito(FeedbackSessione f, int fatica) {
   return Esito.giusto;
 }
 
+/// Giorni minimi tra un livello e quello dopo.
+const _giorniLivello = 28;
+
 const _ordineLivelli = ['principiante', 'intermedio', 'avanzato'];
 
 /// Quanto si spostano i carichi rispetto al piano di partenza: da -3 a +5 passi.
@@ -112,6 +115,13 @@ const regolazioneMin = -3, regolazioneMax = 5;
             : l10n.alleggeriscoPoProssimeSessioni,
       );
     case Esito.giusto:
+      // Una giornata storta non pesa per sempre: due sedute giuste di fila
+      // recuperano un passo perso.
+      if (r < 0 &&
+          storico.length >= 2 &&
+          esito(storico[storico.length - 2], faticaObiettivo) == Esito.giusto) {
+        r++;
+      }
       msg.add(l10n.caricoGiustoSiContinua);
   }
 
@@ -126,7 +136,11 @@ const regolazioneMin = -3, regolazioneMax = 5;
     final i = _ordineLivelli.indexOf(l);
     if (ultimi.every((x) => x == Esito.facile) &&
         i >= 0 &&
-        i < _ordineLivelli.length - 1) {
+        i < _ordineLivelli.length - 1 &&
+        // Un livello al mese al massimo: chi vota sempre "facile" non diventa
+        // avanzato in tre settimane.
+        (dalCambio == null ||
+            ultimo.data.difference(dalCambio).inDays >= _giorniLivello)) {
       l = _ordineLivelli[i + 1];
       r = 0;
       msg.add(l10n.tiAlleniMeglioQuanto(l));

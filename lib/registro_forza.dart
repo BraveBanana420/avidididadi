@@ -255,3 +255,72 @@ List<EsercizioFatto> eserciziDaSerie(List<SerieFatta> serie) {
       ),
   ];
 }
+
+/// Com'è andato un esercizio rispetto alle ripetizioni (o ai secondi) previste.
+enum EsitoEsercizio { insufficiente, giusto, superato }
+
+/// Un esercizio di una seduta passata: quante ripetizioni in media a serie
+/// (secondi se è a tempo) e com'è andato.
+class RisultatoEsercizio {
+  final DateTime data;
+  final String esercizio;
+  final double media;
+  final EsitoEsercizio esito;
+  final double kg; // il peso più alto usato; 0 = a corpo libero o non scritto
+  const RisultatoEsercizio(
+    this.data,
+    this.esercizio,
+    this.media,
+    this.esito, {
+    this.kg = 0,
+  });
+}
+
+/// Sotto l'80% del minimo previsto l'esercizio è ancora troppo difficile: una
+/// ripetizione in meno capita, tre no.
+const quotaInsufficiente = 0.8;
+
+/// Confronta le serie fatte con quelle previste quel giorno in [workout]. Le
+/// serie di sedute che non ci sono più, o di riscaldamento, non contano.
+List<RisultatoEsercizio> risultatiEsercizi(
+  List<SerieFatta> serie,
+  List<WorkoutStep> workout,
+) {
+  final previsti = {
+    for (final w in workout)
+      if (w.fase == 'principale' && w.esercizio.isNotEmpty)
+        (w.id, w.esercizio): w,
+  };
+  final gruppi = <(String, String), List<SerieFatta>>{};
+  for (final s in serie) {
+    final chiave = ('forza_${isoData(s.data)}', s.esercizio);
+    if (previsti.containsKey(chiave)) (gruppi[chiave] ??= []).add(s);
+  }
+  final out = <RisultatoEsercizio>[];
+  for (final MapEntry(key: chiave, value: fatte) in gruppi.entries) {
+    final testo = previsti[chiave]!.ripetizioni;
+    final aTempo = fatte.every((s) => s.aTempo);
+    final rip = ripetizioniPreviste(testo);
+    // Fatto a tempo invece che a ripetizioni, o al contrario: non si confronta.
+    if (aTempo == (rip != null)) continue;
+    final secondi = int.tryParse(RegExp(r'^\d+').stringMatch(testo) ?? '');
+    final (minimo, massimo) = rip ?? (secondi ?? 0, null);
+    if (minimo <= 0) continue;
+    final valori = [for (final s in fatte) aTempo ? s.secondi : s.ripetizioni];
+    final media = valori.reduce((a, b) => a + b) / valori.length;
+    out.add(
+      RisultatoEsercizio(
+        fatte.first.data,
+        chiave.$2,
+        media,
+        media <= minimo * quotaInsufficiente
+            ? EsitoEsercizio.insufficiente
+            : massimo != null && valori.every((v) => v >= massimo)
+            ? EsitoEsercizio.superato
+            : EsitoEsercizio.giusto,
+        kg: fatte.map((s) => s.kg).reduce((a, b) => a > b ? a : b),
+      ),
+    );
+  }
+  return out..sort((a, b) => a.data.compareTo(b.data));
+}

@@ -55,10 +55,62 @@ DateTime inizioDopoPausa(DateTime inizio, DateTime ultimo, DateTime da) {
   return nuovo.isAfter(ripresa) ? ripresa : nuovo;
 }
 
-/// Chi parte da zero arriva pian piano alla corsa continua: per ogni
-/// settimana i minuti di corsa tra un minuto di cammino e l'altro. Ogni
-/// quarta settimana è leggera e torna al passo prima.
-const _corsaDaZero = [2, 2, 3, 2, 3, 4, 5, 4, 6, 8, 10, 8, 12, 15];
+/// Chi parte da zero arriva pian piano alla corsa continua: per ogni tappa i
+/// minuti di corsa tra un minuto di cammino e l'altro. Una tappa a settimana;
+/// ogni quarta settimana è leggera e torna due tappe indietro.
+const _tappeDaZero = [2, 2, 3, 3, 4, 5, 6, 8, 10, 12, 15];
+
+/// La tappa della [settimana], spostata di [spostamento] da com'è andata.
+int _tappaDaZero(int settimana, int spostamento, bool scarico) => math.max(
+  0,
+  settimana -
+      settimana ~/ 4 -
+      (settimana % 4 == 3 ? 2 : 0) +
+      spostamento -
+      (scarico && settimana % 4 != 3 ? 1 : 0),
+);
+
+/// Di quante tappe chi parte da zero è avanti o indietro rispetto al
+/// calendario: una settimana facile ne vale una in più, una pesante o senza
+/// corse una in meno. Mai più di una a settimana: il fiato migliora prima di
+/// tendini e ginocchia.
+int _spostamentoDaZero(
+  List<(DateTime, EsitoSeduta)> esiti,
+  List<Sessione> storico,
+  String sport,
+  DateTime lunInizio,
+  DateTime da,
+) {
+  final oraLunedi = lunediDi(da);
+  final settimane = settimaneTra(lunInizio, oraLunedi);
+  var out = 0;
+  for (var i = 0; i <= settimane; i++) {
+    final lunedi = DateTime(
+      lunInizio.year,
+      lunInizio.month,
+      lunInizio.day + 7 * i,
+    );
+    // Chi comincia nel fine settimana ha già corso prima del primo lunedì.
+    bool dentro(DateTime d) =>
+        lunediDi(d) == lunedi ||
+        (i == 0 && d.isBefore(lunedi) && lunedi.difference(d).inDays <= 3);
+    final suoi = [
+      for (final (d, e) in esiti)
+        if (dentro(d)) e,
+    ];
+    if (suoi.contains(EsitoSeduta.pesante)) {
+      out--;
+    } else if (suoi.contains(EsitoSeduta.facile)) {
+      out++;
+    } else if (suoi.isEmpty &&
+        lunedi.isBefore(oraLunedi) &&
+        !storico.any((s) => stessoSport(s.sport, sport) && dentro(s.data))) {
+      out--;
+    }
+    out = math.max(out, -_tappaDaZero(math.max(0, i), 0, false));
+  }
+  return out;
+}
 
 /// Poi due settimane di corsa continua facile, quattro con qualche allungo e
 /// quattro di fartlek; da qui in avanti il piano è quello di tutti.
@@ -105,6 +157,9 @@ class _Seduta {
     this.tipo = '',
     this.fissa = false,
   });
+
+  _Seduta conDurata(int minuti) =>
+      _Seduta(data, sport, ruolo, minuti, tipo: tipo, fissa: fissa);
 }
 
 const _tipiQualita = {
@@ -192,8 +247,10 @@ PianoEndurance generaPianoEndurance({
     final perSettimana = <DateTime, List<PianoRiga>>{};
     final visti = <DateTime>{};
     for (final r in piano.toList()..sort((a, b) => a.data.compareTo(b.data))) {
+      // Anche le sedute già passate di questa settimana: senza, il giorno del
+      // lungo sembrerebbe l'unica della settimana e cambierebbe ruolo.
       if (!stessoSport(r.sport, sp) ||
-          r.data.isBefore(da) ||
+          r.data.isBefore(lunediDi(da)) ||
           !visti.add(r.data)) {
         continue;
       }
@@ -234,6 +291,13 @@ PianoEndurance generaPianoEndurance({
       sp,
       lunediDi(da).subtract(const Duration(days: 7)),
     );
+    // Una settimana più indietro conta un po' meno: dopo una seduta saltata e
+    // poi lo scarico, senza questa le sedute resterebbero corte per settimane.
+    var prima3 = _volumeFatto(
+      storico,
+      sp,
+      lunediDi(da).subtract(const Duration(days: 14)),
+    );
     // Chi comincia ora ha la prima settimana incompleta: una seduta sola non
     // può fare da riferimento, o il tetto accorcerebbe tutte le successive.
     final primaIntera = inizio.weekday == DateTime.monday
@@ -245,9 +309,27 @@ PianoEndurance generaPianoEndurance({
           s.data.isBefore(esitiDa) &&
           esitiDa.difference(s.data).inDays <= 28,
     );
+    final spostamento = principiante && sp == 'Corsa'
+        ? _spostamentoDaZero(esitiSp, storico, sp, lunInizio, da)
+        : 0;
+    final perData = [...esitiSp]..sort((a, b) => a.$1.compareTo(b.$1));
+    final pesanteDaPoco = perData.any(
+      (x) =>
+          x.$2 == EsitoSeduta.pesante && da.difference(x.$1).inDays.abs() < 10,
+    );
+    final ultimoPesante = perData.lastOrNull?.$2 == EsitoSeduta.pesante;
+    var lungoPrima = lungoFatto; // il più lungo fatto o già messo nel piano
     for (final e in perSettimana.entries) {
       final settimane = math.max(0, settimaneTra(lunInizio, e.key));
-      final daZero = principiante && settimane < _finitoDaZero;
+      // Chi è rimasto indietro con la corsa comincia dopo anche la qualità.
+      // Chi corre già di continuo prima del previsto, invece, la anticipa.
+      final raggiunta = _tappaDaZero(settimane, spostamento, false);
+      final int percorse = spostamento > 0
+          ? raggiunta < _tappeDaZero.length
+                ? settimane
+                : math.max(settimane, 3 + raggiunta)
+          : math.max(0, settimane + spostamento);
+      final daZero = principiante && percorse < _finitoDaZero;
       final sb = settimane % 4; // 0-2 progressione, 3 scarico
       final fase = faseDel(obiettivo, e.key);
       final (passiDurata, passiIntensita) = dividiProgressione(
@@ -265,25 +347,54 @@ PianoEndurance generaPianoEndurance({
             ? 0.7
             : fase == Fase.gara
             ? 0.5
-            : settimanaScarico
+            // Ogni quarta settimana si recupera, anche se va tutto bene.
+            : settimanaScarico || sb == 3
             ? 0.75
             : 1.0;
-        fattore = (f * ad.volume).clamp(0.4, 1.5).toDouble();
+        // Un "va bene" non deve accorciare le sedute previste: il piano cresce
+        // come da calendario, e solo una seduta pesante lo frena.
+        fattore = ad.volume >= 1
+            ? f < 1
+                  ? f
+                  : math.max(ad.volume, _fattore(sb, fase, 0))
+            : f * ad.volume;
+        // Dopo una seduta pesante (o con dolore) le prossime sono più corte
+        // davvero, anche se prima era andata bene.
+        if (ultimoPesante && e.key.difference(lunediDi(da)).inDays <= 7) {
+          fattore = math.min(fattore, 0.85);
+        }
+        fattore = fattore.clamp(0.4, 1.5).toDouble();
         scarico = f < 1;
         intensita = scarico ? math.min(0, ad.intensita) : ad.intensita;
       }
-      List<(_Seduta, (String, List<WorkoutStep>))> costruisci(double fat) => [
-        for (final s in _ruoli(
-          e.value,
-          sp,
-          settimane,
-          fat,
-          base,
-          obiettivo,
-          daZero,
-          lungoFatto,
-          lungo,
-        ))
+      List<_Seduta> ruoli(double fat) => _ruoli(
+        e.value,
+        sp,
+        percorse,
+        fat,
+        base,
+        obiettivo,
+        daZero,
+        lungoFatto,
+        lungo,
+        lungoPrima,
+        pesanteDaPoco && e.key.difference(lunediDi(da)).inDays <= 7,
+      );
+      // Le sedute facili restano facili: il finale svelto va in una sola.
+      final primaFacile = ruoli(1)
+          .where((s) => s.ruolo == 'lento' || s.ruolo == 'z2')
+          .firstOrNull
+          ?.data;
+      int passiDi(_Seduta s) => s.fissa
+          ? 0
+          : (s.ruolo == 'lento' || s.ruolo == 'z2') && s.data != primaFacile
+          ? math.min(0, intensita)
+          : intensita;
+      List<(_Seduta, (String, List<WorkoutStep>))> costruisci(
+        double fat, [
+        List<_Seduta>? sedute,
+      ]) => [
+        for (final s in sedute ?? ruoli(fat).where((s) => !s.data.isBefore(da)))
           (
             s,
             s.ruolo == 'test'
@@ -293,11 +404,13 @@ PianoEndurance generaPianoEndurance({
                       s,
                       fase,
                       sb,
-                      settimane,
+                      percorse,
                       obiettivo,
-                      s.fissa ? 0 : intensita,
+                      passiDi(s),
                       daZero,
-                      scarico,
+                      settimane >= _tappeDaZero.length + 3 && spostamento >= 0
+                          ? null
+                          : _tappaDaZero(settimane, spostamento, scarico),
                     ),
                     'Nuoto' => _nuoto(
                       s,
@@ -306,17 +419,21 @@ PianoEndurance generaPianoEndurance({
                       base,
                       fat,
                       passoCritico,
-                      s.fissa ? 0 : intensita,
+                      passiDi(s),
+                      daZero && !s.fissa ? settimane : null,
                     ),
                     'Camminata' => _camminata(
                       s,
-                      s.fissa ? 0 : intensita,
-                      daZero && !s.fissa ? settimane : null,
+                      passiDi(s),
+                      s.fissa ? null : settimane,
+                      daZero,
                     ),
                     _ => _bici(
                       s,
-                      s.fissa ? 0 : intensita,
+                      passiDi(s),
                       daZero && !s.fissa ? settimane : null,
+                      sb,
+                      settimane ~/ 4,
                     ),
                   },
           ),
@@ -327,23 +444,58 @@ PianoEndurance generaPianoEndurance({
       // La camminata non ne ha bisogno: cresce già poco ed è leggera.
       final senzaTetto =
           sp == 'Camminata' || (daPoco && !e.key.isAfter(primaIntera));
-      final riferimento = senzaTetto ? 0.0 : math.max(prima1, prima2);
+      final riferimento = senzaTetto
+          ? 0.0
+          : math.max(prima3 * 0.9, math.max(prima1, prima2));
+      // Le durate vanno di 5 minuti in 5: con poche sedute corte il 10% è meno
+      // di uno scatto, e senza questo minimo non si crescerebbe mai.
+      final limite = math.max(
+        riferimento * 1.1,
+        riferimento + (sp == 'Nuoto' ? 0 : 5),
+      );
+      // Della settimana in corso contano anche le sedute già fatte.
+      final gia = e.key == lunediDi(da)
+          ? _volumeFatto(
+              storico.where((s) => s.data.isBefore(da)).toList(),
+              sp,
+              e.key.add(const Duration(days: 7)),
+            )
+          : 0.0;
+      // Quanto resta. Un'attività in più non svuota il resto della settimana.
+      final resta = math.max(
+        limite - gia,
+        0.7 * _volumeSettimana(sp, settimana.map((x) => x.$2.$2)),
+      );
+      final desiderate = [for (final (s, _) in settimana) s.durata];
       // Le serie arrotondano i metri: si riduce finché si sta nel limite.
       for (var prova = 0; prova < 6 && riferimento > 0; prova++) {
         final volume = _volumeSettimana(sp, settimana.map((x) => x.$2.$2));
-        if (volume <= riferimento * 1.1) break;
-        fattore *= riferimento * 1.1 / volume * 0.97;
+        if (volume <= resta) break;
+        fattore *= resta / volume * 0.97;
         settimana = costruisci(fattore);
       }
+      // La riduzione accorcia tutte le sedute insieme: i minuti avanzati si
+      // ridanno una seduta alla volta, a cominciare dall'ultima (il lungo).
+      if (riferimento > 0 && sp != 'Nuoto') {
+        final sedute = [for (final (s, _) in settimana) s];
+        var avanzo =
+            resta - _volumeSettimana(sp, settimana.map((x) => x.$2.$2));
+        for (var i = sedute.length - 1; i >= 0; i--) {
+          while (!sedute[i].fissa &&
+              avanzo >= 5 &&
+              sedute[i].durata + 5 <= desiderate[i]) {
+            sedute[i] = sedute[i].conDurata(sedute[i].durata + 5);
+            avanzo -= 5;
+          }
+        }
+        settimana = costruisci(fattore, sedute);
+      }
+      prima3 = prima2;
       prima2 = prima1;
       prima1 = _volumeSettimana(sp, settimana.map((x) => x.$2.$2));
-      // Della settimana in corso contano anche le sedute già fatte.
-      if (e.key == lunediDi(da)) {
-        prima1 += _volumeFatto(
-          storico.where((s) => s.data.isBefore(da)).toList(),
-          sp,
-          e.key.add(const Duration(days: 7)),
-        );
+      prima1 += gia;
+      for (final (s, _) in settimana) {
+        if (s.ruolo == 'lungo') lungoPrima = math.max(lungoPrima, s.durata);
       }
       for (final (s, w) in settimana) {
         passi.addAll(w.$2);
@@ -385,7 +537,13 @@ double _volumeFatto(List<Sessione> storico, String sport, DateTime lunedi) {
       )
       .fold(
         0.0,
-        (t, s) => t + (sport == 'Nuoto' ? s.distanzaKm * 1000 : s.durataMin),
+        // Le sedute vanno di 5 minuti in 5: quella da 30 si chiude spesso a 29,
+        // perché l'ultimo recupero non si conta, e resta una da 30.
+        (t, s) =>
+            t +
+            (sport == 'Nuoto'
+                ? s.distanzaKm * 1000
+                : (s.durataMin / 5).ceil() * 5),
       );
 }
 
@@ -402,14 +560,24 @@ double _volumeFatto(List<Sessione> storico, String sport, DateTime lunedi) {
         s.data.isBefore(da) &&
         da.difference(s.data).inDays <= 28,
   );
-  final lungo = recenti.fold(0, (m, s) => math.max(m, s.durataMin));
-  final conDistanza = recenti.where((s) => s.distanzaKm > 0).toList();
-  final metri = conDistanza.isEmpty
-      ? 0
-      : (conDistanza.fold(0.0, (t, s) => t + s.distanzaKm) /
-                conDistanza.length *
-                1000)
-            .round();
+  // La seduta da 35 si chiude spesso a 34 (l'ultimo recupero non si conta):
+  // vale 35, o la crescita si perderebbe a ogni blocco.
+  final lungo = recenti.fold(
+    0,
+    (m, s) => math.max(
+      m,
+      s.durataMin % 5 >= 3 ? (s.durataMin / 5).ceil() * 5 : s.durataMin,
+    ),
+  );
+  // In piscina la media della settimana migliore: con quella di tutto il mese
+  // la settimana di scarico cancellerebbe la crescita del blocco.
+  final perSettimana = <DateTime, List<double>>{};
+  for (final s in recenti.where((s) => s.distanzaKm > 0)) {
+    (perSettimana[lunediDi(s.data)] ??= []).add(s.distanzaKm);
+  }
+  final metri = perSettimana.values
+      .map((l) => (l.reduce((a, b) => a + b) / l.length * 1000).round())
+      .fold(0, (int a, b) => math.max(a, b));
   return (lungoMin: lungo, metri: metri);
 }
 
@@ -435,6 +603,8 @@ List<_Seduta> _ruoli(
   bool principiante,
   int lungoFatto,
   bool conLungo,
+  int lungoPrima,
+  bool fermo,
 ) {
   final n = righe.length;
   // L'ultima della settimana è il lungo (la corsa anche se è l'unica); la
@@ -491,18 +661,37 @@ List<_Seduta> _ruoli(
           );
         }
         if (i == lungo) {
+          // Mai più di uno scatto (o del 10%) sopra il più lungo già fatto.
+          final fatto = math.max(slot, lungoPrima);
+          final passo = fermo
+              ? fatto
+                    .toDouble() // dopo una seduta dura non si allunga
+              : math.max(fatto * 1.1, fatto + 5.0);
+          final libero = obiettivo == null; // senza gara conta il suo tempo
           if (sport == 'Camminata') {
-            final tetto = math.max(slot, _tettoCamminata);
+            final tetto = math.max(
+              slot,
+              math.min(
+                _tettoCamminata,
+                math.max(lungoFatto, (slot * 2.5).round()),
+              ),
+            );
             final partenza = math.max(slot, lungoFatto);
             return _Seduta(
               r.data,
               sport,
               'lungo',
-              _arrotonda5(math.min(partenza * fattore, tetto.toDouble())),
+              _arrotonda5(
+                math.min(math.min(partenza * fattore, passo), tetto.toDouble()),
+              ),
             );
           }
           final tetto = math.max(
-            sport == 'Corsa' ? (_tettoLungo[obiettivo?.gara] ?? 90) : 240,
+            sport == 'Corsa'
+                ? (libero
+                      ? math.min(90, (slot * (principiante ? 1.5 : 2)).round())
+                      : (_tettoLungo[obiettivo.gara] ?? 90))
+                : (libero ? math.min(240, slot * 2) : 240),
             lungoFatto,
           );
           final partenza = math.max(math.max(slot, base.lungoMin), lungoFatto);
@@ -510,7 +699,9 @@ List<_Seduta> _ruoli(
             r.data,
             sport,
             'lungo',
-            _arrotonda5(math.min(partenza * fattore, tetto.toDouble())),
+            _arrotonda5(
+              math.min(math.min(partenza * fattore, passo), tetto.toDouble()),
+            ),
           );
         }
         if (i == qualita) {
@@ -570,33 +761,58 @@ WorkoutStep _passo(
   Obiettivo? o,
   int k, // passi di intensità, da -3 a +3
   bool principiante,
-  bool scarico, // settimana leggera, anche decisa dai feedback
+  int? tappa, // di chi parte da zero; null: corre già di continuo
 ) {
   final d = s.durata;
   // Chi parte da zero: corsa e camminata alternate, con tratti di corsa che
-  // si allungano poco per volta. In una settimana leggera, un passo indietro.
+  // si allungano poco per volta.
   if (principiante &&
       !s.fissa &&
       s.ruolo != 'qualita' &&
-      settimane < _corsaDaZero.length) {
-    final passo = scarico && settimane % 4 != 3 ? settimane - 1 : settimane;
-    final corsa = _corsaDaZero[math.max(0, passo)];
+      tappa != null &&
+      tappa < _tappeDaZero.length) {
+    final corsa = _tappeDaZero[tappa];
+    // Chi ha tanto tempo non corre subito di più: il resto si cammina.
+    final serie = math.max(
+      1,
+      math.min((d / (corsa + 1)).round(), ((20 + 5 * tappa) / corsa).round()),
+    );
+    final resto = d - serie * (corsa + 1);
+    final cammina = resto >= 4 ? resto ~/ 2 : 0;
     final tipo = s.ruolo == 'lungo' ? 'Lungo' : 'Lento';
     return (
       tipo,
       [
+        if (cammina > 0)
+          _passo(
+            s,
+            l10n.min2(tipo, d),
+            1,
+            'riscaldamento',
+            l10n.camminataPassoComodo,
+            minuti: '${resto - cammina}',
+          ),
         _passo(
           s,
           l10n.min2(tipo, d),
-          1,
+          cammina > 0 ? 2 : 1,
           'principale',
           l10n.corsaLeggeraAlternataCamminata,
-          serie: '${math.max(1, (d / (corsa + 1)).round())}',
+          serie: '$serie',
           minuti: '$corsa',
           intensita: 'zona 2',
           recupero: '60',
           note: l10n.dopoMinutiCorsa(corsa),
         ),
+        if (cammina > 0)
+          _passo(
+            s,
+            l10n.min2(tipo, d),
+            3,
+            'defaticamento',
+            l10n.camminataPassoComodo,
+            minuti: '$cammina',
+          ),
       ],
     );
   }
@@ -672,7 +888,11 @@ WorkoutStep _passo(
         intensita: 'zona 1',
       );
       // Più intensità = recuperi più corti e più minuti veloci nello stesso tempo.
-      final recFartlek = (120 - 30 * k).clamp(60, 180).toInt();
+      final recFartlek = (120 - 30 * k - 15 * math.min(settimane ~/ 8, 3))
+          .clamp(60, 180)
+          .toInt();
+      // Un blocco a tratti da 2 minuti e uno da 3: non sempre la stessa seduta.
+      final trattoFartlek = (settimane ~/ 4).isOdd ? 3 : 2;
       final recRipetute = (120 - 20 * k).clamp(60, 180).toInt();
       final recGara = (180 - 30 * k).clamp(90, 270).toInt();
       final centrale = switch (tipo) {
@@ -683,8 +903,9 @@ WorkoutStep _passo(
             2,
             'principale',
             l10n.corsaVeloce,
-            serie: '${(nucleo * 60 / (120 + recFartlek)).floor().clamp(3, 16)}',
-            minuti: '2',
+            serie:
+                '${(nucleo * 60 / (60 * trattoFartlek + recFartlek)).floor().clamp(3, 16)}',
+            minuti: '$trattoFartlek',
             intensita: 'zona 4',
             recupero: '$recFartlek',
             note: l10n.recuperoCorricchiandoZona2,
@@ -794,7 +1015,12 @@ WorkoutStep _passo(
 /// Camminata: passeggiata, passo svelto a tratti e la più lunga della
 /// settimana. [k]: passi di intensità, da -3 a +3. [daZero]: la settimana del
 /// piano di chi parte da zero, con i tratti svelti che si allungano.
-(String, List<WorkoutStep>) _camminata(_Seduta s, int k, int? daZero) {
+(String, List<WorkoutStep>) _camminata(
+  _Seduta s,
+  int k,
+  int? settimane, // null: seduta decisa dall'assistente
+  bool daZero,
+) {
   final d = s.durata;
   // Minuti finali a passo svelto a parità di durata (al massimo un terzo).
   final finale = k > 0 ? math.min(5 * k, d ~/ 3) : 0;
@@ -804,7 +1030,17 @@ WorkoutStep _passo(
     final margine = d < 30 ? 3 : 5;
     // Più intensità = recuperi più corti e più minuti svelti nello stesso tempo.
     final rec = (120 - 20 * k).clamp(60, 180).toInt();
-    final svelti = daZero == null ? 3 : (daZero - 3).clamp(1, 3);
+    // I tratti svelti si allungano di un minuto ogni blocco; in poco tempo si
+    // accorciano, purché siano almeno due.
+    final previsti = switch (settimane) {
+      null => 3,
+      final w when daZero && w < 8 => (w - 3).clamp(1, 3),
+      final w => 3 + ((w - (daZero ? 4 : 0)) ~/ 4).clamp(0, 2),
+    };
+    var svelti = previsti;
+    while (svelti > 1 && (d - 2 * margine) * 60 < 2 * (60 * svelti + rec)) {
+      svelti--;
+    }
     WorkoutStep comodo(int ordine, String fase) => _passo(
       s,
       nome,
@@ -873,14 +1109,22 @@ WorkoutStep _passo(
   double fattore,
   int? pc,
   int k, // passi di intensità: passo più svelto e recuperi più brevi
+  int? daZero, // la settimana di chi comincia ora
 ) {
+  if (daZero != null && base.metri < 800) {
+    return _nuotoDaZero(s, base.metri, fattore, daZero);
+  }
   // Metri totali: dai dati recenti (o dalla durata), con la progressione.
   final partenza = base.metri > 0 && !s.fissa
       ? base.metri
       : (s.durata * 60 / ((pc ?? 150) + 25) * 100 * 0.7);
   final f = s.fissa ? 1.0 : fattore;
   final totale = math.max(600, ((partenza * f) / 50).round() * 50);
-  final principale = math.max(200, totale - 200 - 200 - 200);
+  // Nelle sedute corte si accorcia il contorno, non la parte che allena.
+  final corta = totale < 900;
+  final contorno = corta ? 100 : 200;
+  final tecnica = corta ? 100 : 200;
+  final principale = math.max(200, totale - tecnica - 2 * contorno);
   String passo({required bool soglia}) => pc == null
       ? ''
       : 'passo ${fmtPasso100(targetNuoto(pc, soglia: soglia, k: k))}';
@@ -898,7 +1142,7 @@ WorkoutStep _passo(
         1,
         'riscaldamento',
         l10n.stileLiberoFacile,
-        metri: '200',
+        metri: '$contorno',
         recupero: '30',
       ),
       _passo(
@@ -907,7 +1151,7 @@ WorkoutStep _passo(
         2,
         'tecnica',
         l10n.gambeTavolettaBraccioSingolo,
-        serie: '4',
+        serie: '${tecnica ~/ 50}',
         metri: '50',
         recupero: '20',
         note: l10n.n2GambeTavoletta1,
@@ -938,7 +1182,7 @@ WorkoutStep _passo(
               : passo(soglia: false),
           recupero: '${(30 - 5 * k).clamp(10, 45)}',
         ),
-      _passo(s, nome, 4, 'defaticamento', l10n.dorsoFacile, metri: '200'),
+      _passo(s, nome, 4, 'defaticamento', l10n.dorsoFacile, metri: '$contorno'),
     ],
   );
 }
@@ -960,15 +1204,91 @@ WorkoutStep _passo(
 /// Bici: Z2, intervalli in zona 4, uscita lunga nel fine settimana.
 /// [daZero]: la settimana del piano di chi parte da zero, con gli intervalli
 /// che si allungano poco per volta.
-(String, List<WorkoutStep>) _bici(_Seduta s, int k, int? daZero) {
+/// Nuoto di chi comincia: vasche brevi con tante pause. Duecento metri di fila
+/// non li fa quasi nessuno all'inizio.
+(String, List<WorkoutStep>) _nuotoDaZero(
+  _Seduta s,
+  int metriFatti,
+  double fattore,
+  int settimana,
+) {
+  // Circa 3:20 ogni 100 m più le pause; due terzi del tempo in movimento.
+  final partenza = metriFatti > 0 ? metriFatti : s.durata * 60 / 225 * 70;
+  final principale = math.max(
+    200,
+    ((partenza * fattore - 250) / 50).round() * 50,
+  );
+  final tratto = settimana < 4 ? 50 : 100;
+  final serie = math.max(2, principale ~/ tratto);
+  final nome = 'Tecnica · ${serie * tratto + 250} m';
+  return (
+    'Tecnica',
+    [
+      _passo(
+        s,
+        nome,
+        1,
+        'riscaldamento',
+        l10n.stileLiberoFacile,
+        serie: '2',
+        metri: '50',
+        recupero: '30',
+      ),
+      _passo(
+        s,
+        nome,
+        2,
+        'tecnica',
+        l10n.gambeTavolettaBraccioSingolo,
+        serie: '4',
+        metri: '25',
+        recupero: '20',
+        note: l10n.n2GambeTavoletta1,
+      ),
+      _passo(
+        s,
+        nome,
+        3,
+        'principale',
+        l10n.stileLiberoAerobico,
+        serie: '$serie',
+        metri: '$tratto',
+        intensita: l10n.medioRespirazioneRegolare,
+        recupero: '${settimana % 4 < 2 ? 40 : 30}',
+      ),
+      _passo(s, nome, 4, 'defaticamento', l10n.dorsoFacile, metri: '50'),
+    ],
+  );
+}
+
+(String, List<WorkoutStep>) _bici(
+  _Seduta s,
+  int k,
+  int? daZero,
+  int sb,
+  int blocco,
+) {
   final d = s.durata;
   final progressivo = k > 0 ? math.min(5 * k, d ~/ 3) : 0;
   switch (s.ruolo) {
     case 'intervalli':
       final nome = l10n.intervalliMin(d);
-      final rec = (180 - 30 * k).clamp(90, 270).toInt();
-      final minuti = daZero == null ? 6 : (daZero - 2).clamp(2, 6);
-      final serie = ((d - 25) * 60 / (60 * minuti + rec)).floor().clamp(2, 8);
+      // A ogni blocco i recuperi si accorciano un po'.
+      final rec = (180 - 30 * k - 15 * math.min(blocco, 4))
+          .clamp(90, 270)
+          .toInt();
+      // L'ultimo recupero non conta: dopo c'è il defaticamento.
+      int quante(int m) => ((d - 24) * 60 + rec) ~/ (60 * m + rec);
+      // Nel blocco i tratti si allungano, se ce ne stanno almeno due.
+      final minuti = daZero != null && daZero < 8
+          ? (daZero - 2).clamp(2, 6)
+          : const [
+              [5, 4, 3],
+              [8, 6, 5],
+              [10, 8, 6],
+              [4, 3, 2],
+            ][sb].firstWhere((m) => quante(m) >= 2, orElse: () => 2);
+      final serie = quante(minuti).clamp(2, 8);
       return (
         'Intervalli',
         [

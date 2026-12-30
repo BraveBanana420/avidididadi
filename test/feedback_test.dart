@@ -78,6 +78,18 @@ void main() {
       expect(r.livello, 'intermedio');
     });
 
+    test('chi vota sempre facile sale al massimo di un livello al mese', () {
+      String livelloIl(List<int> giorni) => regola(
+        storico: [for (final g in giorni) fb(g, 3)],
+        faticaObiettivo: 7,
+        regolazione: 0,
+        livello: 'intermedio',
+        dalCambio: DateTime(2026, 10, 1),
+      ).livello;
+      expect(livelloIl([5, 8, 12]), 'intermedio');
+      expect(livelloIl([24, 27, 30]), 'avanzato');
+    });
+
     test('dopo un cambio di livello servono tre feedback nuovi', () {
       final r = regola(
         storico: [fb(19, 4), fb(21, 5), fb(23, 4), fb(26, 4)],

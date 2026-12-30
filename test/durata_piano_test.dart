@@ -43,7 +43,14 @@ List<WorkoutStep> _passi(PianoEndurance p, String sport, int w, int g) {
 void main() {
   test('da zero alla corsa continua senza gradini', () {
     final p = _genera('Corsa');
-    int corsa(int w) => int.parse(_passi(p, 'Corsa', w, 0).first.durataMin);
+    int corsa(int w) => int.parse(
+      _passi(
+        p,
+        'Corsa',
+        w,
+        0,
+      ).firstWhere((x) => x.fase == 'principale').durataMin,
+    );
     expect(
       [for (var w = 0; w < 14; w++) corsa(w)],
       [
@@ -72,8 +79,20 @@ void main() {
     for (final minuti in [20, 30, 45, 60]) {
       final p = _genera('Corsa', minuti: minuti);
       for (var w = 0; w < 14; w++) {
-        final x = _passi(p, 'Corsa', w, 0).single;
-        final fatti = int.parse(x.serie) * (int.parse(x.durataMin) + 1);
+        final passi = _passi(p, 'Corsa', w, 0);
+        final x = passi.firstWhere((x) => x.fase == 'principale');
+        var fatti = int.parse(x.serie) * (int.parse(x.durataMin) + 1);
+        // Il resto del tempo si cammina, prima e dopo.
+        for (final y in passi.where((y) => y != x)) {
+          fatti += int.parse(y.durataMin);
+        }
+        // All'inizio mai più di venti minuti di corsa, anche con un'ora.
+        if (w == 0) {
+          expect(
+            int.parse(x.serie) * int.parse(x.durataMin),
+            lessThanOrEqualTo(20),
+          );
+        }
         expect(
           fatti,
           closeTo(x.durataTot, 7),
@@ -102,8 +121,21 @@ void main() {
       [
         for (final w in [4, 5, 6, 8]) tratto('Bici', w),
       ],
-      [2, 3, 4, 6],
+      [2, 3, 4, 5],
     );
+    // Poi contano i minuti in salita di tutta la seduta: mai meno di prima.
+    int salita(int w) {
+      final x = _passi(
+        _genera('Bici', minuti: 45),
+        'Bici',
+        w,
+        2,
+      ).firstWhere((x) => x.fase == 'principale');
+      return int.parse(x.serie) * int.parse(x.durataMin);
+    }
+
+    expect(salita(8), greaterThan(salita(6)));
+    expect(salita(9), greaterThanOrEqualTo(salita(8)));
   });
 
   test('la fine del piano è di domenica, dopo settimane intere', () {

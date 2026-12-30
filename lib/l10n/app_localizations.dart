@@ -151,13 +151,31 @@ abstract class AppLocalizations {
   /// adattamento.dart
   ///
   /// In it, this message translates to:
-  /// **'Passo più lento del target del {p0}% (fatica {p1}, attesa {p2}): alleggerisco il {p3}.'**
+  /// **'Passo più lento del target del {p0}% (fatica {p1}, attesa {p2}): alleggerisco le prossime sedute di {p3}.'**
   String passoPiuLentoTarget(Object p0, Object p1, Object p2, Object p3);
+
+  /// No description provided for @doloreAlleggerisco.
+  ///
+  /// In it, this message translates to:
+  /// **'Hai sentito dolore: alleggerisco le prossime sedute di {p0}. Se continua, fermati e chiedi a un medico.'**
+  String doloreAlleggerisco(Object p0);
+
+  /// No description provided for @nonCompletataAlleggerisco.
+  ///
+  /// In it, this message translates to:
+  /// **'Seduta non completata: alleggerisco le prossime sedute di {p0}.'**
+  String nonCompletataAlleggerisco(Object p0);
+
+  /// No description provided for @giaCresciuto.
+  ///
+  /// In it, this message translates to:
+  /// **'Per questa settimana il piano è già cresciuto: un passo alla volta.'**
+  String get giaCresciuto;
 
   /// adattamento.dart
   ///
   /// In it, this message translates to:
-  /// **'Fatica {p0}, sopra l\'attesa ({p1}): alleggerisco il {p2}.'**
+  /// **'Fatica {p0}, sopra l\'attesa ({p1}): alleggerisco le prossime sedute di {p2}.'**
   String faticaSopraAttesaAlleggerisco(Object p0, Object p1, Object p2);
 
   /// adattamento.dart
@@ -175,7 +193,7 @@ abstract class AppLocalizations {
   /// adattamento.dart
   ///
   /// In it, this message translates to:
-  /// **'Due sedute pesanti di fila: settimana di scarico per il {p0}.'**
+  /// **'Due sedute pesanti di fila: settimana di scarico ({p0}).'**
   String dueSedutePesantiFila(Object p0);
 
   /// agente_esterno.dart
@@ -562,17 +580,29 @@ abstract class AppLocalizations {
   /// **'Feedback salvato: conta nel carico di allenamento.'**
   String get feedbackSalvatoContaNel;
 
+  /// No description provided for @poiCambia.
+  ///
+  /// In it, this message translates to:
+  /// **'Da {p0}: {p1}.'**
+  String poiCambia(Object p0, Object p1);
+
+  /// No description provided for @camminaRiprendiFiato.
+  ///
+  /// In it, this message translates to:
+  /// **'Cammina e riprendi fiato.'**
+  String get camminaRiprendiFiato;
+
   /// app_state.dart
   ///
   /// In it, this message translates to:
-  /// **'resta uguale'**
+  /// **'resta come previsto'**
   String get restaUguale;
 
   /// app_state.dart
   ///
   /// In it, this message translates to:
-  /// **'{p0}\n\nProssima seduta ({p1}): {p2}.'**
-  String prossimaSeduta(Object p0, Object p1, Object p2);
+  /// **'Prossima seduta ({p0}): {p1}.'**
+  String prossimaSeduta(Object p0, Object p1);
 
   /// app_state.dart
   ///
@@ -2055,6 +2085,12 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'10 lenti'**
   String get n10Lenti;
+
+  /// No description provided for @settimanaScaricoPiuLeggera.
+  ///
+  /// In it, this message translates to:
+  /// **'Settimana di scarico: si torna alle ripetizioni di partenza, per recuperare.'**
+  String get settimanaScaricoPiuLeggera;
 
   /// generatore_forza.dart
   ///
@@ -14041,6 +14077,24 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Un HIIT molto breve: 20 secondi al massimo e 10 di recupero, per 8 volte. Dura 4 minuti. Nell\'app si fa con \"Giri fissi\": esercizi da 20 secondi e recuperi da 10; con un esercizio solo i giri sono 8, con quattro ne bastano 2. È molto intenso: se inizi ora, fai meno giri o recupera di più.'**
   String get crcGlossarioTabata;
+
+  /// No description provided for @finaleSvelto.
+  ///
+  /// In it, this message translates to:
+  /// **'gli ultimi {p0} min più svelti'**
+  String finaleSvelto(Object p0);
+
+  /// No description provided for @senzaFinaleSvelto.
+  ///
+  /// In it, this message translates to:
+  /// **'senza il finale più svelto'**
+  String get senzaFinaleSvelto;
+
+  /// No description provided for @prossimaVoltaEsercizio.
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}, {p1}: {p2} (oggi {p3}).'**
+  String prossimaVoltaEsercizio(Object p0, Object p1, Object p2, Object p3);
 }
 
 class _AppLocalizationsDelegate

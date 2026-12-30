@@ -72,7 +72,7 @@
       }
     }
   },
-  "passoPiuLentoTarget": "Passo più lento del target del {p0}% (fatica {p1}, attesa {p2}): alleggerisco il {p3}.",
+  "passoPiuLentoTarget": "Passo più lento del target del {p0}% (fatica {p1}, attesa {p2}): alleggerisco le prossime sedute di {p3}.",
   "@passoPiuLentoTarget": {
     "description": "adattamento.dart",
     "placeholders": {
@@ -90,7 +90,25 @@
       }
     }
   },
-  "faticaSopraAttesaAlleggerisco": "Fatica {p0}, sopra l'attesa ({p1}): alleggerisco il {p2}.",
+  "doloreAlleggerisco": "Hai sentito dolore: alleggerisco le prossime sedute di {p0}. Se continua, fermati e chiedi a un medico.",
+  "@doloreAlleggerisco": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "nonCompletataAlleggerisco": "Seduta non completata: alleggerisco le prossime sedute di {p0}.",
+  "@nonCompletataAlleggerisco": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "giaCresciuto": "Per questa settimana il piano è già cresciuto: un passo alla volta.",
+  "@giaCresciuto": {},
+  "faticaSopraAttesaAlleggerisco": "Fatica {p0}, sopra l'attesa ({p1}): alleggerisco le prossime sedute di {p2}.",
   "@faticaSopraAttesaAlleggerisco": {
     "description": "adattamento.dart",
     "placeholders": {
@@ -129,7 +147,7 @@
       }
     }
   },
-  "dueSedutePesantiFila": "Due sedute pesanti di fila: settimana di scarico per il {p0}.",
+  "dueSedutePesantiFila": "Due sedute pesanti di fila: settimana di scarico ({p0}).",
   "@dueSedutePesantiFila": {
     "description": "adattamento.dart",
     "placeholders": {
@@ -551,11 +569,24 @@
   "@feedbackSalvatoContaNel": {
     "description": "app_state.dart"
   },
-  "restaUguale": "resta uguale",
+  "poiCambia": "Da {p0}: {p1}.",
+  "@poiCambia": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "camminaRiprendiFiato": "Cammina e riprendi fiato.",
+  "@camminaRiprendiFiato": {},
+  "restaUguale": "resta come previsto",
   "@restaUguale": {
     "description": "app_state.dart"
   },
-  "prossimaSeduta": "{p0}\n\nProssima seduta ({p1}): {p2}.",
+  "prossimaSeduta": "Prossima seduta ({p0}): {p1}.",
   "@prossimaSeduta": {
     "description": "app_state.dart",
     "placeholders": {
@@ -563,9 +594,6 @@
         "type": "Object"
       },
       "p1": {
-        "type": "Object"
-      },
-      "p2": {
         "type": "Object"
       }
     }
@@ -1821,6 +1849,8 @@
   "@n10Lenti": {
     "description": "generatore_forza.dart"
   },
+  "settimanaScaricoPiuLeggera": "Settimana di scarico: si torna alle ripetizioni di partenza, per recuperare.",
+  "@settimanaScaricoPiuLeggera": {},
   "settimanaScaricoSerieMeno": "Settimana di scarico: una serie in meno, stessa tecnica.",
   "@settimanaScaricoSerieMeno": {
     "description": "generatore_forza.dart"
@@ -12519,5 +12549,31 @@
   "crcGlossarioTabata": "Un HIIT molto breve: 20 secondi al massimo e 10 di recupero, per 8 volte. Dura 4 minuti. Nell'app si fa con \"Giri fissi\": esercizi da 20 secondi e recuperi da 10; con un esercizio solo i giri sono 8, con quattro ne bastano 2. È molto intenso: se inizi ora, fai meno giri o recupera di più.",
   "@crcGlossarioTabata": {
     "description": "glossario"
+  },
+  "finaleSvelto": "gli ultimi {p0} min più svelti",
+  "@finaleSvelto": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "senzaFinaleSvelto": "senza il finale più svelto",
+  "prossimaVoltaEsercizio": "{p0}, {p1}: {p2} (oggi {p3}).",
+  "@prossimaVoltaEsercizio": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      },
+      "p3": {
+        "type": "Object"
+      }
+    }
   }
 }

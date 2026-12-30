@@ -49,6 +49,20 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String doloreAlleggerisco(Object p0) {
+    return 'You felt pain: I\'m easing your next $p0 sessions. If it continues, stop and ask a doctor.';
+  }
+
+  @override
+  String nonCompletataAlleggerisco(Object p0) {
+    return 'Session not completed: I\'m easing your next $p0 sessions.';
+  }
+
+  @override
+  String get giaCresciuto =>
+      'The plan has already grown this week: one step at a time.';
+
+  @override
   String faticaSopraAttesaAlleggerisco(Object p0, Object p1, Object p2) {
     return 'Effort $p0, above the expected ($p1): I\'m easing off the $p2.';
   }
@@ -329,11 +343,19 @@ class AppLocalizationsEn extends AppLocalizations {
       'Feedback saved: it counts toward your training load.';
 
   @override
-  String get restaUguale => 'stays the same';
+  String poiCambia(Object p0, Object p1) {
+    return 'From $p0: $p1.';
+  }
 
   @override
-  String prossimaSeduta(Object p0, Object p1, Object p2) {
-    return '$p0\n\nNext session ($p1): $p2.';
+  String get camminaRiprendiFiato => 'Walk and catch your breath.';
+
+  @override
+  String get restaUguale => 'stays as planned';
+
+  @override
+  String prossimaSeduta(Object p0, Object p1) {
+    return 'Next session ($p0): $p1.';
   }
 
   @override
@@ -1204,6 +1226,10 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get n10Lenti => '10 slow';
+
+  @override
+  String get settimanaScaricoPiuLeggera =>
+      'Recovery week: back to the starting reps, to recover.';
 
   @override
   String get settimanaScaricoSerieMeno =>
@@ -8539,4 +8565,17 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get crcGlossarioTabata =>
       'A very short HIIT: 20 seconds all out and 10 of rest, 8 times. It lasts 4 minutes. In the app you do it with \"Fixed rounds\": 20-second exercises and 10-second rests; with one exercise that is 8 rounds, with four 2 are enough. It is very intense: if you are just starting, do fewer rounds or rest longer.';
+
+  @override
+  String finaleSvelto(Object p0) {
+    return 'the last $p0 min faster';
+  }
+
+  @override
+  String get senzaFinaleSvelto => 'without the faster finish';
+
+  @override
+  String prossimaVoltaEsercizio(Object p0, Object p1, Object p2, Object p3) {
+    return '$p0, $p1: $p2 (today $p3).';
+  }
 }

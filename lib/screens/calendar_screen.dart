@@ -882,7 +882,7 @@ class _RigaProssimo extends StatelessWidget {
     final (titolo, dettaglio) = switch (p) {
       SedutaPrevista(:final riga) => (
         titoloSessione(riga.sport, riga.tipo),
-        riga.durataMin > 0 ? '${riga.durataMin} min' : '',
+        state.minutiDi(riga) > 0 ? '${state.minutiDi(riga)} min' : '',
       ),
       CircuitoDaFare(:final circuito) => (
         '${mostra('Forza')}: ${circuito.nome}',
@@ -1067,7 +1067,7 @@ class _HeroSeduta extends StatelessWidget {
       titolo: mostra(r.tipo.isEmpty ? r.sport : r.tipo),
       sottotitolo: [
         if (r.tipo.isNotEmpty) mostra(r.sport),
-        if (r.durataMin > 0) l10n.quantiMinuti(r.durataMin),
+        if (state.minutiDi(r) > 0) l10n.quantiMinuti(state.minutiDi(r)),
         if (esercizi > 1 && contaEsercizi(r.sport))
           l10n.quantiEsercizi(esercizi),
       ].join(' · '),
@@ -1167,7 +1167,7 @@ class _DaFare extends StatelessWidget {
       segno: IconaQuadrata(iconaSport(r.sport), colore: coloreSport(r.sport)),
       titolo: titoloSessione(r.sport, r.tipo),
       sottotitolo: [
-        if (r.durataMin > 0) l10n.quantiMinuti(r.durataMin),
+        if (state.minutiDi(r) > 0) l10n.quantiMinuti(state.minutiDi(r)),
         mostra(r.fascia).toLowerCase(),
         if (r.importata) l10n.personalizzato.toLowerCase(),
         if (passato) l10n.nonFatto,
