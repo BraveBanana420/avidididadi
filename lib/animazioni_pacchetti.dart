@@ -188,7 +188,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'salto_una_gamba_muscoli': ('bf5fde056432691ade0636219dba8c1da0740c9df924563b8e7327edf34c4f4b', 353),
   'scorpione_muscoli': ('fa8a5f578541a2be0d0d00e56a955948f85c97a276f05510ed19b398876f9e84', 1178),
   'scrollate_muscoli': ('b0a179b147aa3093d6ee4fad0326dfd02e7daafbf937b445f6df98b79625f3fd', 298),
-  'sedia_muro_muscoli': ('67dc391315546d7ffc297f54dfc984736db634f21ce2a6c299e5e88b7d70b259', 287),
+  'sedia_muro_muscoli': ('0b44984be8cd807877e4da7b6c8bc871aafbe516c808af7b92795b1c6e0090d6', 294),
   'sedia_yoga_muscoli': ('d22dc34e398025011533f35b7feab354333035df5ddc5ef8dd835184c960e4c1', 610),
   'sforbiciate_muscoli': ('cc1ff496c27ed7bfb27234c6dc1eb390945581dc9d079761c865d9cafef3bde6', 438),
   'shoulder_press_macchina_muscoli': ('34f3a13352c16d9649df79a934c78524505acc3c2e20cf1c6bcfc0a5c2c1cac1', 384),
@@ -247,13 +247,13 @@ const pacchettiNellApp = <String, (String, int)>{
   'tricipiti_sopra_testa_muscoli': ('b081b36a4e4e86f356eb0d482b4fa6cf812a8ae99045cb265fea02798602e525', 325),
   'twist_disco_muscoli': ('47a73259c95f6c0069aaf5bb833febfb07990b6b2a95e60960431ca46617af3e', 583),
   'v_up_muscoli': ('84f2d5c17ce9c2cd3a4573690aced7ffb7e644c3d1f4e947c69986a7ddf1a301', 613),
-  'verticale_muro_muscoli': ('eb121f94ea694d4351bdcf88c9db2e1a4118bab3b2f235a210702b09e7ae628c', 291),
+  'verticale_muro_muscoli': ('f8859792d856f5c6deaeab5c2647846ab73434d4a385477846ecc39b175f7a16', 295),
   'worlds_greatest_muscoli': ('e20a63b4b829e80b026b55d0b803ab7a359a8011c07412dbe113ba0664dc08b6', 578),
 };
 
 /// Il numero del catalogo (esercizi e animazioni) compreso nell'app: ne vale
 /// uno scaricato solo se è più alto. Sale quando cambia l'impronta.
-const numeroCatalogo = 22;
+const numeroCatalogo = 23;
 // ignore: unused_element
 const _improntaCatalogo =
-    '2e06b1364aad16fe127eff02d9925996d047653bceb7ac3acfe4688af8d47fde';
+    '9642dc0da0370fef47a1d0dc64ccdf0e4b4693c4538f749b059b12b86fc80163';
