@@ -85,6 +85,14 @@ Map<String, dynamic> datiWidget({
       'colore': _argb(coloreSport(sport)),
       'icona': '$cartellaIcone/${_nomeIcona(sport)}.png',
       'passi': passi,
+      // Per la riga "prossima seduta" in fondo al widget largo.
+      'breve': stato == 'previsto'
+          ? [
+              titolo,
+              if (previsti.first.durataMin > 0)
+                '${previsti.first.durataMin} min',
+            ].join(' · ')
+          : '',
       // Il cerchio della settimana: pieno se fatto, bordo se in programma.
       'cerchio': fatti.isNotEmpty
           ? 'fatto'
@@ -104,6 +112,8 @@ Map<String, dynamic> datiWidget({
     // Testi fissi del widget nella lingua dell'app.
     'testi': {
       'oggi': l10n.widgetOggi,
+      'domani': l10n.widgetDomani,
+      'giorni': giorniSettimana,
       'apri': l10n.widgetApri,
       'nessuno': l10n.widgetNessuno,
       'fatti': l10n.widgetFatti('{fatti}', '{totale}'),
@@ -119,7 +129,6 @@ Map<String, dynamic> datiWidget({
           ? 0xFFFF3B47
           : 0xFFC8102E,
       'suHero': neon ? 0xFF14141A : 0xFF160304,
-      'traccia': scuro ? 0xFF3F3F46 : 0xFFB9B9C4,
     },
   };
 }

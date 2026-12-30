@@ -23,8 +23,8 @@
 
         <ImageView
             android:id="@+id/icona"
-            android:layout_width="30dp"
-            android:layout_height="30dp"
+            android:layout_width="36dp"
+            android:layout_height="36dp"
             android:layout_marginTop="6dp"
             android:contentDescription="@null" />
 
@@ -37,9 +37,8 @@
             android:id="@+id/titolo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="44dp"
             android:ellipsize="end"
-            android:maxLines="2"
+            android:maxLines="3"
             android:text="Avidididadi"
             android:textColor="#FF160304"
             android:textSize="18sp"
@@ -49,7 +48,6 @@
             android:id="@+id/sottotitolo"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginEnd="44dp"
             android:ellipsize="end"
             android:maxLines="1"
             android:textColor="#FF160304"
@@ -60,7 +58,8 @@
         android:id="@+id/play"
         android:layout_width="44dp"
         android:layout_height="44dp"
-        android:layout_gravity="bottom|end"
+        android:layout_gravity="top|end"
+        android:layout_marginTop="18dp"
         android:background="@drawable/widget_tondo"
         android:contentDescription="Inizia l'allenamento"
         android:padding="11dp"
