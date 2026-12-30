@@ -187,6 +187,45 @@ void main() {
       expect(con.last, greaterThan(con.first));
     });
 
+    test('saltare una corsa non accorcia quelle della settimana dopo', () {
+      final p = generaPianoEndurance(
+        piano: _piano('Corsa', [1, 5]),
+        storico: [
+          Sessione(id: 'x', data: giorno(0, 1), sport: 'Corsa', durataMin: 30),
+        ],
+        sport: {'Corsa'},
+        inizio: lunedi,
+        da: giorno(1, 0),
+      );
+      for (final g in [1, 5]) {
+        expect(
+          p.passi
+              .firstWhere((x) => x.id == 'corsa_${isoData(giorno(1, g))}')
+              .durataTot,
+          greaterThanOrEqualTo(30),
+        );
+      }
+    });
+
+    test('nuoto da zero pesante: ancora vasche brevi', () {
+      List<int> metri(EsitoSeduta esito) => [
+        for (final x in generaPianoEndurance(
+          piano: _piano('Nuoto', [1, 4]),
+          storico: const [],
+          sport: {'Nuoto'},
+          inizio: lunedi,
+          da: giorno(4, 0),
+          principiante: true,
+          esiti: {
+            'Nuoto': [(giorno(4, 0), esito)],
+          },
+        ).passi)
+          if (x.fase == 'principale') int.parse(x.distanzaM),
+      ];
+      expect(metri(EsitoSeduta.ok).first, 100);
+      expect(metri(EsitoSeduta.pesante).first, 50);
+    });
+
     test('nuoto da zero: vasche brevi, mai 200 metri di fila', () {
       final p = generaPianoEndurance(
         piano: _piano('Nuoto', [1, 4]),

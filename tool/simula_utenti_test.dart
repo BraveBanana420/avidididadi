@@ -241,6 +241,62 @@ final _gruppi = [
       dolore: (g) => g ~/ 7 % 4 == 3,
     ),
   ],
+  [
+    _Persona(
+      'Zoe: 45 minuti da zero, salta la seconda settimana, poi dolore',
+      minuti: 45,
+      forza: 6,
+      salta: (g) => g >= 7 && g < 14,
+      dolore: (g) => g == 16,
+    ),
+    _Persona(
+      'Ugo: cammina, corre e forza, voti a caso',
+      sport: const ['Camminata', 'Corsa', 'Forza'],
+      giorni: 5,
+      livello: 'intermedio',
+      forza: 12,
+      fiato: 8,
+      salta: (g) => g % 11 == 5,
+    ),
+    const _Persona(
+      'Eli: solo quindici minuti, due sport',
+      minuti: 15,
+      giorni: 3,
+      forza: 6,
+    ),
+    const _Persona(
+      'Gio: solo bilanciere, principiante forte',
+      sport: ['Forza'],
+      giorni: 3,
+      minuti: 60,
+      attrezzi: {'bilanciere': []},
+      forza: 18,
+    ),
+    _Persona(
+      'Vera: ha smesso a metà e ricomincia dopo un mese',
+      sport: const ['Corsa'],
+      giorni: 3,
+      salta: (g) => g >= 35 && g < 63,
+      fiato: 3,
+    ),
+    const _Persona(
+      'Leo2: molto in forma ma dice principiante, 60 minuti',
+      sport: ['Corsa', 'Bici'],
+      minuti: 60,
+      fiato: 45,
+    ),
+    const _Persona(
+      'Fio: nuota da zero quattro volte, sempre pesante',
+      sport: ['Nuoto'],
+      umore: 3,
+    ),
+    _Persona(
+      'Ric: forza e corsa, un giorno sì e tre no',
+      forza: 10,
+      fiato: 5,
+      salta: (g) => g % 4 != 0,
+    ),
+  ],
 ];
 
 DateTime _g(int n) => DateTime(_lunedi.year, _lunedi.month, _lunedi.day + n);
@@ -418,7 +474,7 @@ void _simula(
       final d = passi.first.durataTot;
       final tratto = double.tryParse(x.durataMin) ?? d.toDouble();
       final atteso = faticaPrevista(tipo);
-      var fatica = atteso;
+      var fatica = (atteso + p.umore).clamp(1, 10).toInt();
       if (r.sport == 'Corsa') {
         fatica = (atteso + p.umore + 2 * math.log(tratto / fiato) / math.ln2)
             .round()

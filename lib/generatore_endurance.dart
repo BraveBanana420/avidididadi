@@ -449,10 +449,18 @@ PianoEndurance generaPianoEndurance({
           : math.max(prima3 * 0.9, math.max(prima1, prima2));
       // Le durate vanno di 5 minuti in 5: con poche sedute corte il 10% è meno
       // di uno scatto, e senza questo minimo non si crescerebbe mai.
-      final limite = math.max(
+      final crescita = math.max(
         riferimento * 1.1,
         riferimento + (sp == 'Nuoto' ? 0 : 5),
       );
+      // Saltare una seduta non vuol dire essersi persi: se ha fatto almeno metà
+      // del tempo scelto, la settimana dopo quel tempo resta a disposizione.
+      final scelto = sp == 'Nuoto'
+          ? 0
+          : e.value.fold(0, (t, r) => t + r.durataMin);
+      final limite = riferimento >= scelto / 2
+          ? math.max(crescita, scelto.toDouble())
+          : crescita;
       // Della settimana in corso contano anche le sedute già fatte.
       final gia = e.key == lunediDi(da)
           ? _volumeFatto(
@@ -1218,7 +1226,8 @@ WorkoutStep _passo(
     200,
     ((partenza * fattore - 250) / 50).round() * 50,
   );
-  final tratto = settimana < 4 ? 50 : 100;
+  // Se lo sente pesante resta sulle vasche brevi.
+  final tratto = settimana < 4 || fattore < 0.95 ? 50 : 100;
   final serie = math.max(2, principale ~/ tratto);
   final nome = 'Tecnica · ${serie * tratto + 250} m';
   return (
