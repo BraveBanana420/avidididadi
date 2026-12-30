@@ -11,19 +11,20 @@ camera_altezza 8
 camera_centro 0 0.88 -0.10
 zoom 0.95
 piedi_dx 0.11 0.09 0.34
-piedi_sx -0.11 0.507 -0.58
-piedi_pitch_sx 165
+piedi_sx -0.11 0.432 -0.58
+piedi_pitch_sx 148
 piedi_yaw 3
 ginocchia 0.05 -0.15 1
 gomiti 0.45 -1 0
 palmo -1 0 0
 # contatto voluto: mano_dx altra_mano
 # contatto voluto: mano_sx altra_mano
-pezzo fermo scatola 0 0.360 -0.66 0.50 0.04 0.15 imbottito
-pezzo fermo tubo -0.42 0.320 -0.56 -0.42 0 -0.56 0.02
-pezzo fermo tubo 0.42 0.320 -0.56 0.42 0 -0.56 0.02
-pezzo fermo tubo -0.42 0.320 -0.76 -0.42 0 -0.76 0.02
-pezzo fermo tubo 0.42 0.320 -0.76 0.42 0 -0.76 0.02
+pezzo fermo scatola 0 0.360 -0.755 0.50 0.04 0.15 imbottito
+pezzo fermo tubo -0.42 0.320 -0.66 -0.42 0 -0.66 0.02
+pezzo fermo tubo 0.42 0.320 -0.66 0.42 0 -0.66 0.02
+pezzo fermo tubo -0.42 0.320 -0.85 -0.42 0 -0.85 0.02
+pezzo fermo tubo 0.42 0.320 -0.85 0.42 0 -0.85 0.02
+# contatto voluto: piede_sx attrezzo
 tempo 0.000
 bacino 0 0.8650 -0.0450
 bacino_pitch 4.00
