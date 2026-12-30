@@ -20,8 +20,10 @@ import 'assistente.dart';
 import 'backup.dart';
 import 'backup_auto.dart';
 import 'brick.dart';
+import 'carico.dart';
 import 'brick_agente.dart';
 import 'circuito.dart';
+import 'previsti.dart';
 import 'circuito_agente.dart';
 import 'benvenuto.dart';
 import 'condivisione.dart';
@@ -2373,19 +2375,29 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Gli esercizi del catalogo nelle sedute dei prossimi [giorni], oggi
-  /// compreso, dalle più vicine.
+  /// Gli esercizi del catalogo negli allenamenti dei prossimi [giorni], oggi
+  /// compreso, dai più vicini: sedute del piano, circuiti e brick.
   Set<String> eserciziInArrivo(int giorni) {
     final oggi = soloData(DateTime.now());
-    final righe = [
-      for (final r in piano)
-        if (!r.data.isBefore(oggi) && r.data.difference(oggi).inDays < giorni)
-          r,
-    ]..sort((a, b) => a.data.compareTo(b.data));
     return {
-      for (final r in righe)
-        for (final p in passiSeduta(r.data, r.sport, r.tipo))
-          if (p.esercizio.isNotEmpty) p.esercizio,
+      for (var i = 0; i < giorni; i++)
+        for (final p in previstiIl(
+          DateTime(oggi.year, oggi.month, oggi.day + i),
+        ))
+          ...switch (p) {
+            SedutaPrevista(riga: final r) => passiSeduta(
+              r.data,
+              r.sport,
+              r.tipo,
+            ).map((x) => x.esercizio),
+            CircuitoDaFare(:final circuito) => passiDiCircuito(
+              circuito,
+            ).map((x) => x.esercizio),
+            BrickDaFare(:final brick) => [
+              for (final parte in brick.parti)
+                for (final e in parte.esercizi) e.esercizio,
+            ],
+          }.where((e) => e.isNotEmpty),
     };
   }
 
@@ -3544,6 +3556,58 @@ class AppState extends ChangeNotifier {
         if (p.data == d && !p.fatto)
           ...circuiti.where((c) => c.id == p.idCircuito),
     ];
+  }
+
+  /// I passi di un circuito com'è da fare, con riscaldamento e defaticamento.
+  List<WorkoutStep> passiDiCircuito(Circuito c) =>
+      passiCircuitoInteri(c, catalogo: esercizi, attrezzatura: attrezzatura);
+
+  /// Quanto dura più o meno un circuito intero.
+  int minutiCircuito(Circuito c) =>
+      (durataStimata(passiDiCircuito(c)).inSeconds / 60).ceil();
+
+  // ---------------------------------------------------------------------
+  // Tutto il programma: piano, circuiti e brick
+
+  /// Quello che resta da fare quel giorno, di qualunque tipo.
+  List<Previsto> previstiIl(DateTime giorno) {
+    final d = soloData(giorno);
+    return [
+      for (final r in sedutePreviste(piano, sessioni, d)) SedutaPrevista(r),
+      for (final c in circuitiPrevistiIl(d)) CircuitoDaFare(d, c),
+      for (final b in brickPrevistiIl(d)) BrickDaFare(d, b),
+    ];
+  }
+
+  /// Allenamenti fatti e in programma nella settimana del lunedì [lunedi].
+  AvanzamentoSettimana avanzamento(DateTime lunedi, DateTime oggi) {
+    final giorni = [
+      for (var i = 0; i < 7; i++)
+        DateTime(lunedi.year, lunedi.month, lunedi.day + i),
+    ];
+    final fatti = [for (final d in giorni) ...brickFattiIl(d)];
+    return avanzamentoSettimana(
+      confrontaSettimana(piano, sessioni, lunedi, oggi),
+      oggi,
+      altri: [
+        for (final d in giorni)
+          ...previstiIl(d).where((p) => p is! SedutaPrevista),
+      ],
+      altriFatti:
+          circuitiPiano
+              .where((p) => p.fatto && giorni.contains(p.data))
+              .length +
+          fatti
+              .where(
+                (f) => brickPiano.any(
+                  (p) => p.data == f.data && p.idBrick == f.idBrick,
+                ),
+              )
+              .length,
+      brick: [
+        for (final f in fatti) {for (final s in sessioniDelBrick(f)) s.id},
+      ],
+    );
   }
 
   // ---------------------------------------------------------------------

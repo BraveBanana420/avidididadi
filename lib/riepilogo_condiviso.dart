@@ -5,6 +5,7 @@ import 'attivita.dart';
 import 'carico.dart';
 import 'intervalli.dart';
 import 'models.dart';
+import 'previsti.dart';
 import 'percorso.dart';
 import 'registro_forza.dart';
 import 'serie_sessione.dart';
@@ -531,9 +532,15 @@ RiepilogoSettimana riepilogoSettimana(
   List<PianoRiga> piano,
   List<Sessione> sessioni,
   DateTime lunedi,
-  DateTime oggi,
-) {
-  final c = confrontaSettimana(piano, sessioni, lunedi, oggi);
+  DateTime oggi, {
+  AvanzamentoSettimana? avanzamento, // con circuiti e brick
+}) {
+  final c =
+      avanzamento ??
+      avanzamentoSettimana(
+        confrontaSettimana(piano, sessioni, lunedi, oggi),
+        oggi,
+      );
   final fine = lunedi.add(const Duration(days: 7));
   final svolte = sessioni
       .where((s) => !s.data.isBefore(lunedi) && s.data.isBefore(fine))
@@ -552,7 +559,7 @@ RiepilogoSettimana riepilogoSettimana(
     ..sort((a, b) => b.minuti.compareTo(a.minuti));
   return RiepilogoSettimana(
     lunedi: lunedi,
-    fatte: c.fatte.length + c.extra.length,
+    fatte: c.fatte,
     previste: c.previste,
     minuti: svolte.fold(0, (t, s) => t + s.durataMin),
     km: svolte
