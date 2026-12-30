@@ -50,6 +50,7 @@ Map<String, dynamic> datiWidget({
     final String titolo;
     final String sottotitolo;
     var passi = false;
+    var minuti = 0; // per il testo breve; un brick non ha una durata
     if (previsti.isNotEmpty) {
       final p = previsti.first;
       stato = 'previsto';
@@ -63,9 +64,11 @@ Map<String, dynamic> datiWidget({
             mostra(r.fascia).toLowerCase(),
           ].join(' · ');
           passi = haPassi(r);
+          minuti = r.durataMin;
         case CircuitoDaFare(:final circuito):
           titolo = circuito.nome;
-          sottotitolo = '${mostra(sport)} · ${minutiCircuito(circuito)} min';
+          minuti = minutiCircuito(circuito);
+          sottotitolo = '${mostra(sport)} · $minuti min';
           passi = true;
         case BrickDaFare(:final brick):
           titolo = brick.nome;
@@ -96,6 +99,10 @@ Map<String, dynamic> datiWidget({
       'colore': _argb(coloreSport(sport)),
       'icona': '$cartellaIcone/${_nomeIcona(sport)}.png',
       'passi': passi,
+      // Per la riga "prossima seduta" in fondo al widget largo.
+      'breve': stato == 'previsto'
+          ? [titolo, if (minuti > 0) '$minuti min'].join(' · ')
+          : '',
       // Il cerchio della settimana: pieno se fatto, bordo se in programma.
       'cerchio': fatti.isNotEmpty
           ? 'fatto'
@@ -115,6 +122,8 @@ Map<String, dynamic> datiWidget({
     // Testi fissi del widget nella lingua dell'app.
     'testi': {
       'oggi': l10n.widgetOggi,
+      'domani': l10n.widgetDomani,
+      'giorni': giorniSettimana,
       'apri': l10n.widgetApri,
       'nessuno': l10n.widgetNessuno,
       'fatti': l10n.widgetFatti('{fatti}', '{totale}'),
@@ -130,7 +139,6 @@ Map<String, dynamic> datiWidget({
           ? 0xFFFF3B47
           : 0xFFC8102E,
       'suHero': neon ? 0xFF14141A : 0xFF160304,
-      'traccia': scuro ? 0xFF3F3F46 : 0xFFB9B9C4,
     },
   };
 }

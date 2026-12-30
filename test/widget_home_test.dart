@@ -107,6 +107,17 @@ void main() {
     expect(giorni['2026-10-29']['icona'], '/icone/attivita.png');
   });
 
+  test('la prossima seduta ha un testo breve, i giorni fatti e vuoti no', () {
+    expect(giorni['2026-10-24']['breve'], 'Lungo · 60 min');
+    expect(giorni['2026-10-26']['breve'], 'HIIT breve · 23 min');
+    expect(giorni['2026-10-27']['breve'], 'Domenica');
+    expect(giorni['2026-10-22']['breve'], '');
+    expect(giorni['2026-10-25']['breve'], '');
+    final testi = dati['testi'] as Map;
+    expect(testi['domani'], 'Domani');
+    expect((testi['giorni'] as List).length, 7);
+  });
+
   test('i colori seguono il tema scelto nell\'app', () {
     expect(dati['scuro'], true);
     expect((dati['colori'] as Map)['accento'], 0xFFFF3B47);

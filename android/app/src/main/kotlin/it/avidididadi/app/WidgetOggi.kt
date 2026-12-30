@@ -8,6 +8,7 @@ import android.content.Context
 import android.content.Intent
 import android.graphics.BitmapFactory
 import android.graphics.Color
+import android.os.Bundle
 import android.util.Log
 import android.view.View
 import android.widget.RemoteViews
@@ -17,14 +18,22 @@ import java.time.LocalDate
 /** Widget piccolo: la seduta di oggi. */
 class WidgetPiccolo : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, m: AppWidgetManager, ids: IntArray) {
-        for (id in ids) m.updateAppWidget(id, WidgetOggi.crea(ctx, largo = false))
+        for (id in ids) WidgetOggi.aggiorna(ctx, m, id, largo = false)
+    }
+
+    override fun onAppWidgetOptionsChanged(ctx: Context, m: AppWidgetManager, id: Int, opzioni: Bundle) {
+        WidgetOggi.aggiorna(ctx, m, id, largo = false)
     }
 }
 
 /** Widget largo: la seduta di oggi e la settimana. */
 class WidgetLargo : AppWidgetProvider() {
     override fun onUpdate(ctx: Context, m: AppWidgetManager, ids: IntArray) {
-        for (id in ids) m.updateAppWidget(id, WidgetOggi.crea(ctx, largo = true))
+        for (id in ids) WidgetOggi.aggiorna(ctx, m, id, largo = true)
+    }
+
+    override fun onAppWidgetOptionsChanged(ctx: Context, m: AppWidgetManager, id: Int, opzioni: Bundle) {
+        WidgetOggi.aggiorna(ctx, m, id, largo = true)
     }
 }
 
@@ -36,6 +45,8 @@ class WidgetLargo : AppWidgetProvider() {
 object WidgetOggi {
     private const val PREFS = "avidididadi_widget"
     private const val CHIAVE = "dati"
+    /** Altezza (dp) di due righe della schermata home, se non si conosce quella vera. */
+    private const val ALTEZZA_NORMALE = 183
     const val AZIONE_AVVIA = "it.avidididadi.app.AVVIA"
 
     private val CERCHI = intArrayOf(
@@ -45,6 +56,10 @@ object WidgetOggi {
     private val NUMERI = intArrayOf(
         R.id.numero0, R.id.numero1, R.id.numero2, R.id.numero3,
         R.id.numero4, R.id.numero5, R.id.numero6,
+    )
+    private val SPORT = intArrayOf(
+        R.id.sport0, R.id.sport1, R.id.sport2, R.id.sport3,
+        R.id.sport4, R.id.sport5, R.id.sport6,
     )
     private val LETTERE = intArrayOf(
         R.id.lettera0, R.id.lettera1, R.id.lettera2, R.id.lettera3,
@@ -59,8 +74,15 @@ object WidgetOggi {
     fun aggiornaTutti(ctx: Context) {
         val m = AppWidgetManager.getInstance(ctx)
         for ((cls, largo) in listOf(WidgetPiccolo::class.java to false, WidgetLargo::class.java to true)) {
-            for (id in m.getAppWidgetIds(ComponentName(ctx, cls))) m.updateAppWidget(id, crea(ctx, largo))
+            for (id in m.getAppWidgetIds(ComponentName(ctx, cls))) aggiorna(ctx, m, id, largo)
         }
+    }
+
+    /** Ridisegna un widget, adattandolo all'altezza che gli ha dato l'utente. */
+    fun aggiorna(ctx: Context, m: AppWidgetManager, id: Int, largo: Boolean) {
+        // In verticale l'altezza vera è quella massima; 0 = non ancora nota.
+        val alto = m.getAppWidgetOptions(id).getInt(AppWidgetManager.OPTION_APPWIDGET_MAX_HEIGHT)
+        m.updateAppWidget(id, crea(ctx, largo, if (alto > 0) alto else ALTEZZA_NORMALE))
     }
 
     /** Ingresso non esportato da cui passa il pulsante ▶ (vedi il manifest). */
@@ -79,13 +101,7 @@ object WidgetOggi {
         )
     }
 
-    /** Testo chiaro o scuro sopra un colore pieno. */
-    private fun suColore(c: Int): Int {
-        val l = 0.299 * Color.red(c) + 0.587 * Color.green(c) + 0.114 * Color.blue(c)
-        return if (l < 150) Color.WHITE else Color.parseColor("#FF14141A")
-    }
-
-    fun crea(ctx: Context, largo: Boolean): RemoteViews {
+    fun crea(ctx: Context, largo: Boolean, alto: Int = ALTEZZA_NORMALE): RemoteViews {
         val v = RemoteViews(ctx.packageName, if (largo) R.layout.widget_largo else R.layout.widget_piccolo)
         v.setOnClickPendingIntent(R.id.root, intento(ctx, null, 0))
         val dati = try {
@@ -104,7 +120,6 @@ object WidgetOggi {
         val testo2 = colore("testo2", "#FFA1A1AA")
         val accento = colore("accento", "#FFFF3B47")
         val suHero = colore("suHero", "#FF160304")
-        val traccia = colore("traccia", "#FF3F3F46")
 
         // Fondo e colori del testo secondo il tema dell'app.
         if (largo) {
@@ -123,6 +138,8 @@ object WidgetOggi {
             v.setTextColor(R.id.etichetta, suHero)
             v.setTextColor(R.id.titolo, suHero)
             v.setTextColor(R.id.sottotitolo, suHero)
+            v.setInt(R.id.titolo, "setMaxLines", if (alto < 170) 1 else 3)
+            v.setViewVisibility(R.id.sottotitolo, if (alto < 140) View.GONE else View.VISIBLE)
         }
 
         // Testi nella lingua dell'app (in italiano finché l'app non li manda).
@@ -152,8 +169,10 @@ object WidgetOggi {
         }
 
         if (largo) {
-            // La settimana: pieno = fatto, bordo = da fare, colore del tema = oggi.
+            // La settimana: pieno con la spunta = fatto, bordo con l'icona dello
+            // sport = da fare, solo il numero = riposo. Oggi ha il colore del tema.
             val lunedi = oggi.minusDays((oggi.dayOfWeek.value - 1).toLong())
+            val fondo = if (scuro) Color.parseColor("#FF141418") else Color.WHITE
             var fatti = 0
             var totale = 0
             for (i in 0 until 7) {
@@ -161,40 +180,62 @@ object WidgetOggi {
                 val gi = giorni?.optJSONObject(d.toString())
                 val cerchio = gi?.optString("cerchio") ?: "vuoto"
                 val eOggi = d == oggi
-                v.setTextColor(LETTERE[i], if (eOggi) testo else testo2)
+                v.setTextColor(LETTERE[i], if (eOggi) accento else testo2)
                 testi?.optJSONArray("lettere")?.optString(i)?.takeIf { it.isNotEmpty() }
                     ?.let { v.setTextViewText(LETTERE[i], it) }
-                when (cerchio) {
-                    "fatto" -> {
-                        fatti++
-                        totale++
-                        val c = gi!!.optLong("coloreCerchio").toInt()
-                        v.setImageViewResource(CERCHI[i], R.drawable.widget_cerchio)
-                        v.setInt(CERCHI[i], "setColorFilter", c)
-                        v.setTextViewText(NUMERI[i], "✓")
-                        v.setTextColor(NUMERI[i], suColore(c))
-                    }
-                    else -> {
-                        if (cerchio == "previsto") totale++
-                        v.setImageViewResource(CERCHI[i], R.drawable.widget_anello)
-                        v.setInt(CERCHI[i], "setColorFilter",
-                            when {
-                                eOggi -> accento
-                                cerchio == "previsto" -> traccia
-                                else -> Color.TRANSPARENT
-                            })
-                        v.setTextViewText(NUMERI[i], d.dayOfMonth.toString())
-                        v.setTextColor(NUMERI[i], if (eOggi) accento else testo2)
+                v.setViewVisibility(CERCHI[i], if (cerchio == "vuoto") View.INVISIBLE else View.VISIBLE)
+                v.setViewVisibility(SPORT[i], View.GONE)
+                v.setTextViewText(NUMERI[i], d.dayOfMonth.toString())
+                v.setTextColor(NUMERI[i], if (eOggi) accento else testo2)
+                if (cerchio == "fatto") {
+                    fatti++
+                    totale++
+                    v.setImageViewResource(CERCHI[i], R.drawable.widget_cerchio)
+                    v.setInt(CERCHI[i], "setColorFilter", gi!!.optLong("coloreCerchio").toInt())
+                    v.setTextViewText(NUMERI[i], "✓")
+                    v.setTextColor(NUMERI[i], fondo)
+                } else if (cerchio == "previsto") {
+                    totale++
+                    val c = gi!!.optLong("colore").toInt()
+                    v.setImageViewResource(CERCHI[i], R.drawable.widget_anello)
+                    v.setInt(CERCHI[i], "setColorFilter", c)
+                    // Se l'icona non si legge resta il numero del giorno.
+                    BitmapFactory.decodeFile(gi.optString("icona"))?.let {
+                        v.setImageViewBitmap(SPORT[i], it)
+                        v.setInt(SPORT[i], "setColorFilter", c)
+                        v.setViewVisibility(SPORT[i], View.VISIBLE)
+                        v.setTextViewText(NUMERI[i], "")
                     }
                 }
             }
+
+            // In fondo: la prossima seduta dopo oggi e il conto della settimana.
+            val prossima = (1L..13L).map { oggi.plusDays(it) }.firstNotNullOfOrNull { d ->
+                val breve = giorni?.optJSONObject(d.toString())?.optString("breve").orEmpty()
+                val nome = testi?.optJSONArray("giorni")?.optString(d.dayOfWeek.value - 1).orEmpty()
+                when {
+                    breve.isEmpty() -> null
+                    d == oggi.plusDays(1) -> "${scritta("domani", "Domani")}: $breve"
+                    // Dalla settimana dopo il nome da solo può confondere.
+                    d >= lunedi.plusDays(7) -> "$nome ${d.dayOfMonth}: $breve"
+                    else -> "$nome: $breve"
+                }
+            }
+            // Se è basso si tolgono la riga in fondo e poi le lettere, così i
+            // cerchi restano interi; se è alto la settimana sta raccolta al centro.
+            v.setViewVisibility(R.id.fondo, if (alto < 175) View.GONE else View.VISIBLE)
+            for (l in LETTERE) v.setViewVisibility(l, if (alto < 145) View.GONE else View.VISIBLE)
+            val margine = ((alto - 200).coerceAtLeast(0) / 2 * ctx.resources.displayMetrics.density).toInt()
+            v.setViewPadding(R.id.settimana, 0, margine, 0, margine)
+            v.setTextColor(R.id.prossima, testo)
+            v.setTextViewText(R.id.prossima, prossima.orEmpty())
             v.setTextColor(R.id.riepilogo, testo2)
             v.setTextViewText(R.id.riepilogo,
-                if (totale == 0) {
-                    scritta("nessuno", "Nessun allenamento questa settimana")
-                } else {
-                    scritta("fatti", "{fatti} di {totale} fatti questa settimana")
+                when {
+                    totale > 0 -> scritta("fatti", "{fatti} di {totale} fatti")
                         .replace("{fatti}", "$fatti").replace("{totale}", "$totale")
+                    prossima == null -> scritta("nessuno", "Nessun allenamento questa settimana")
+                    else -> ""
                 })
         }
         return v

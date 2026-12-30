@@ -11324,6 +11324,12 @@ abstract class AppLocalizations {
   /// **'OGGI'**
   String get widgetOggi;
 
+  /// widget: giorno della prossima seduta
+  ///
+  /// In it, this message translates to:
+  /// **'Domani'**
+  String get widgetDomani;
+
   /// aggiunta a mano
   ///
   /// In it, this message translates to:
@@ -11339,7 +11345,7 @@ abstract class AppLocalizations {
   /// aggiunta a mano
   ///
   /// In it, this message translates to:
-  /// **'{fatti} di {totale} fatti questa settimana'**
+  /// **'{fatti} di {totale} fatti'**
   String widgetFatti(Object fatti, Object totale);
 
   /// iniziali dei giorni da lunedì, separate da virgole
