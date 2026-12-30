@@ -935,6 +935,8 @@ class SchedaGiorno extends StatelessWidget {
     final quando = giorno == oggi
         ? l10n.oggi
         : maiuscola(quandoGiorno(giorno, oggi));
+    // Con "Torna a oggi" il giorno è già nel titolo: nel riquadro non si ripete.
+    final giornoNelRiquadro = onOggi == null ? quando : '';
     final pronto = giorno == oggi ? state.prontezza : null;
     final hero = !passato && previsti.isNotEmpty ? previsti.first : null;
     final altri = [
@@ -992,10 +994,17 @@ class SchedaGiorno extends StatelessWidget {
           _HeroSeduta(
             state: state,
             riga: hero,
-            etichetta: '$quando · ${mostra(hero.fascia).toLowerCase()}',
+            etichetta: [
+              giornoNelRiquadro,
+              mostra(hero.fascia).toLowerCase(),
+            ].where((s) => s.isNotEmpty).join(' · '),
           ),
         if (heroCircuito != null)
-          HeroCircuito(state: state, circuito: heroCircuito, etichetta: quando),
+          HeroCircuito(
+            state: state,
+            circuito: heroCircuito,
+            etichetta: giornoNelRiquadro,
+          ),
         if (elenco.isNotEmpty)
           SuperficiePulse(
             margine: EdgeInsets.only(top: conHero ? 12 : 0),
