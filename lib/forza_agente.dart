@@ -1,5 +1,6 @@
 import 'circuito.dart';
 import 'esercizi.dart';
+import 'generatore_forza.dart';
 import 'models.dart';
 import 'registro_forza.dart';
 import 'scheda.dart';
@@ -99,7 +100,10 @@ EsercizioScheda esercizioForzaDa(
     esercizio: dalCatalogo?.id ?? (catalogo.isEmpty ? id : ''),
     nome: dalCatalogo?.nomeIt ?? (nome.isEmpty ? id : nome),
     serie: serie,
-    ripetizioni: ripetizioni.isEmpty ? '10' : ripetizioni,
+    ripetizioni: allungamentoATempo(
+      dalCatalogo,
+      ripetizioni.isEmpty ? '10' : ripetizioni,
+    ),
     recuperoS: recupero,
     kg: kg.every((x) => x == 0) ? const [] : kg,
     note: _testo(m['note'], 200),
@@ -481,8 +485,13 @@ List<String> righeForzaAssistente({
     righe.add('- ${e.id}: ${e.nome}, ${e.schema}, ${e.livello}${lato(e)}');
   }
   // Servono per aprire e chiudere schede e brick.
-  righe.add('\nPer riscaldamento e allungamenti finali (id: nome):');
-  for (final e in fattibili.where((e) => e.tipo == 'mobilita')) {
+  final mobilita = fattibili.where((e) => e.tipo == 'mobilita');
+  righe.add('\nMovimenti per il riscaldamento (id: nome):');
+  for (final e in mobilita.where((e) => !aTenuta(e.id))) {
+    righe.add('- ${e.id}: ${e.nome}${lato(e)}');
+  }
+  righe.add('\nAllungamenti per il defaticamento, sempre a tempo (id: nome):');
+  for (final e in mobilita.where((e) => aTenuta(e.id))) {
     righe.add('- ${e.id}: ${e.nome}${lato(e)}');
   }
   return righe;

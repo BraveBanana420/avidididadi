@@ -178,6 +178,7 @@ void main() {
       expect(quantoIniziale(perId['Single_Leg_Glute_Bridge']), '12 per lato');
       expect(quantoIniziale(perId['Plank']), '30 s');
       expect(quantoIniziale(perId['Side_Bridge']), '30 s per lato');
+      expect(quantoIniziale(perId['Worlds_Greatest_Stretch']), '30 s per lato');
       expect(quantoIniziale(null), '12');
     });
   });

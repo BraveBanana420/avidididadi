@@ -504,7 +504,37 @@ void main() {
         righe,
         matches(RegExp(r'- Bodyweight_Squat: [^\n]*(?<!per lato)\n')),
       );
-      expect(righe, contains('- Childs_Pose: '));
+      // Gli allungamenti stanno nel loro elenco, a tempo, non nel riscaldamento.
+      final [prima, dopo] = righe.split('Allungamenti per il defaticamento');
+      expect(dopo, startsWith(', sempre a tempo'));
+      expect(prima, contains('- Arm_Circles: '));
+      for (final id in ['Childs_Pose', 'Worlds_Greatest_Stretch']) {
+        expect(dopo, contains('- $id: '));
+        expect(prima, isNot(contains('- $id: ')));
+      }
+    });
+
+    test('un allungamento scritto a ripetizioni torna a tempo', () {
+      final catalogo = [
+        for (final j in jsonDecode(
+          File('assets/esercizi.json').readAsStringSync(),
+        ) as List)
+          Esercizio.da(j as Map<String, dynamic>),
+      ];
+      String letto(String id, Object? rip) => esercizioForzaDa(
+        {'esercizio': id, 'ripetizioni': rip},
+        '',
+        catalogo,
+      ).ripetizioni;
+      expect(letto('Worlds_Greatest_Stretch', '10 per lato'), '30 s per lato');
+      expect(letto('Worlds_Greatest_Stretch', 5), '30 s per lato');
+      expect(
+        letto('Worlds_Greatest_Stretch', '45 s per lato'),
+        '45 s per lato',
+      );
+      expect(letto('Childs_Pose', null), '60 s');
+      expect(letto('Arm_Circles', '15'), '15');
+      expect(letto('Pushups', '8-10'), '8-10');
     });
 
     test('valori sbagliati: un messaggio, non un circuito a caso', () {
