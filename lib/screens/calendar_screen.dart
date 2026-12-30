@@ -15,6 +15,7 @@ import '../modifica_sessione.dart';
 import '../in_corso.dart';
 import '../models.dart';
 import '../pulse.dart';
+import '../previsti.dart';
 import '../recupero.dart';
 import '../tema.dart';
 import '../test_soglia.dart';
@@ -170,50 +171,25 @@ class _CalendarScreenState extends State<CalendarScreen> {
       listenable: widget.state,
       builder: (context, _) {
         final state = widget.state;
-        final piano = <String, List<PianoRiga>>{};
-        for (final r in state.piano) {
-          (piano[isoData(r.data)] ??= []).add(r);
-        }
         final svolte = <String, List<Sessione>>{};
         for (final s in state.sessioni) {
           (svolte[isoData(s.data)] ??= []).add(s);
         }
         final oggi = soloData(DateTime.now());
-        // Se uno sport è già stato svolto quel giorno, il programma non serve più.
-        List<PianoRiga> previstiDi(DateTime d) => (piano[isoData(d)] ?? [])
-            .where(
-              (p) =>
-                  !stessoSport(p.sport, 'Riposo') &&
-                  !(svolte[isoData(d)] ?? []).any(
-                    (s) => stessoSport(s.sport, p.sport),
-                  ),
-            )
-            .toList();
+        List<PianoRiga> previstiDi(DateTime d) =>
+            sedutePreviste(state.piano, state.sessioni, d);
         List<Sessione> fattiDi(DateTime d) => svolte[isoData(d)] ?? [];
-        // Per le icone della settimana e del mese: anche gli sport dei brick
-        // e i circuiti.
-        List<PianoRiga> conBrick(DateTime d) => [
-          ...previstiDi(d),
-          for (final b in state.brickPrevistiIl(d))
-            for (final p in b.parti)
-              PianoRiga(data: d, fascia: '', sport: p.sport, tipo: p.tipo),
-          for (final _ in state.circuitiPrevistiIl(d))
-            PianoRiga(
-              data: d,
-              fascia: '',
-              sport: 'Forza',
-              tipo: sceltaCircuito,
-            ),
+        // Per le icone della settimana e del mese: piano, circuiti e brick.
+        List<String> sportPrevisti(DateTime d) => [
+          for (final p in state.previstiIl(d)) ...p.sport,
         ];
 
-        // I prossimi giorni con qualcosa in programma, dopo quello scelto.
-        final prossimi = <(DateTime, PianoRiga)>[];
+        // I prossimi allenamenti di ogni tipo, tranne quelli del giorno scelto.
+        final prossimi = <Previsto>[];
         for (var i = 1; i <= 21 && prossimi.length < 4; i++) {
           final d = DateTime(oggi.year, oggi.month, oggi.day + i);
           if (d == selezionato) continue;
-          for (final r in previstiDi(d)) {
-            if (prossimi.length < 4) prossimi.add((d, r));
-          }
+          prossimi.addAll(state.previstiIl(d).take(4 - prossimi.length));
         }
         final nome = state.profilo.nome;
         final pronto = state.prontezza;
@@ -308,7 +284,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                           lunedi: settimanaVista,
                           oggi: oggi,
                           fattiDi: fattiDi,
-                          previstiDi: conBrick,
+                          previstiDi: sportPrevisti,
                           icona: _icona,
                           onTocca: _seleziona,
                           onSettimana: _cambiaSettimana,
@@ -336,7 +312,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                         duration: const Duration(milliseconds: 250),
                         alignment: Alignment.topCenter,
                         child: meseAperto
-                            ? _mese(context, oggi, fattiDi, conBrick)
+                            ? _mese(context, oggi, fattiDi, sportPrevisti)
                             : const SizedBox(width: double.infinity),
                       ),
                       Padding(
@@ -347,27 +323,11 @@ class _CalendarScreenState extends State<CalendarScreen> {
                             if (prossimi.isNotEmpty) ...[
                               TitoloSezione(l10n.prossimi),
                               for (var i = 0; i < prossimi.length; i++)
-                                RigaPulse(
-                                  segno: PallinoPulse(
-                                    coloreSport(prossimi[i].$2.sport),
-                                  ),
-                                  titolo: titoloSessione(
-                                    prossimi[i].$2.sport,
-                                    prossimi[i].$2.tipo,
-                                  ),
-                                  sottotitolo: [
-                                    maiuscola(
-                                      quandoGiorno(prossimi[i].$1, oggi),
-                                    ),
-                                    if (prossimi[i].$2.durataMin > 0)
-                                      '${prossimi[i].$2.durataMin} min',
-                                  ].join(' · '),
+                                _RigaProssimo(
+                                  state: state,
+                                  previsto: prossimi[i],
+                                  oggi: oggi,
                                   linea: i < prossimi.length - 1,
-                                  onTap: () => apriSessione(
-                                    context,
-                                    state,
-                                    prossimi[i].$2,
-                                  ),
                                 ),
                             ],
                             TitoloSezione(l10n.tuoPiano),
@@ -459,7 +419,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
     BuildContext context,
     DateTime oggi,
     List<Sessione> Function(DateTime) fattiDi,
-    List<PianoRiga> Function(DateTime) previstiDi,
+    List<String> Function(DateTime) previstiDi, // gli sport
   ) {
     final t = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
@@ -513,7 +473,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                   children: [
                     for (final (sport, svolta) in [
                       for (final s in fatti) (s.sport, true),
-                      for (final p in previsti) (p.sport, false),
+                      for (final p in previsti) (p, false),
                     ].take(3))
                       _icona(sport, svolta),
                     if (fatti.length + previsti.length > 3)
@@ -688,7 +648,7 @@ class _StripSettimana extends StatelessWidget {
   final DateTime lunedi; // della settimana mostrata
   final DateTime oggi;
   final List<Sessione> Function(DateTime) fattiDi;
-  final List<PianoRiga> Function(DateTime) previstiDi;
+  final List<String> Function(DateTime) previstiDi; // gli sport
   final Widget Function(String, bool, {double size}) icona;
   final void Function(DateTime) onTocca;
   final void Function(int) onSettimana; // -1 precedente, 1 successiva
@@ -708,8 +668,7 @@ class _StripSettimana extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final c = confrontaSettimana(state.piano, state.sessioni, lunedi, oggi);
-    final fatte = c.fatte.length + c.extra.length;
+    final c = state.avanzamento(lunedi, oggi);
     // Scorrendo sulla settimana si passa alla precedente o alla successiva;
     // fuori dalla settimana lo scorrimento cambia pagina come prima.
     return GestureDetector(
@@ -731,7 +690,7 @@ class _StripSettimana extends StatelessWidget {
         ),
         child: KeyedSubtree(
           key: ValueKey(lunedi),
-          child: _contenuto(context, lunedi, c, fatte),
+          child: _contenuto(context, lunedi, c),
         ),
       ),
     );
@@ -740,9 +699,9 @@ class _StripSettimana extends StatelessWidget {
   Widget _contenuto(
     BuildContext context,
     DateTime lunedi,
-    Confronto c,
-    int fatte,
+    AvanzamentoSettimana c,
   ) {
+    final fatte = c.fatte;
     final t = Theme.of(context).textTheme;
     final scheme = Theme.of(context).colorScheme;
     final p = Pulse.di(context);
@@ -767,11 +726,7 @@ class _StripSettimana extends StatelessWidget {
                             color: scheme.onSurface,
                           ),
                         ),
-                        TextSpan(
-                          text: fatte > c.previste
-                              ? ' fatti'
-                              : l10n.fatti(c.previste),
-                        ),
+                        TextSpan(text: l10n.fatti(c.previste)),
                       ],
                     ),
                     style: t.bodyMedium?.copyWith(
@@ -874,7 +829,7 @@ class _StripSettimana extends StatelessWidget {
                               children: [
                                 for (final (sport, svolta) in [
                                   for (final s in fatti) (s.sport, true),
-                                  for (final p in previsti) (p.sport, false),
+                                  for (final p in previsti) (p, false),
                                 ].take(2))
                                   icona(sport, svolta, size: 14),
                               ],
@@ -891,7 +846,7 @@ class _StripSettimana extends StatelessWidget {
         if (c.previste > 0) ...[
           const SizedBox(height: 10),
           BarraAvanzamento(fatte / c.previste),
-          if (fatte >= c.previste)
+          if (c.completata)
             Padding(
               padding: const EdgeInsets.only(top: 8),
               child: Text(
@@ -904,6 +859,57 @@ class _StripSettimana extends StatelessWidget {
             ),
         ],
       ],
+    );
+  }
+}
+
+/// Uno dei prossimi allenamenti: seduta del piano, circuito o brick.
+class _RigaProssimo extends StatelessWidget {
+  final AppState state;
+  final Previsto previsto;
+  final DateTime oggi;
+  final bool linea;
+  const _RigaProssimo({
+    required this.state,
+    required this.previsto,
+    required this.oggi,
+    required this.linea,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final p = previsto;
+    final (titolo, dettaglio) = switch (p) {
+      SedutaPrevista(:final riga) => (
+        titoloSessione(riga.sport, riga.tipo),
+        riga.durataMin > 0 ? '${riga.durataMin} min' : '',
+      ),
+      CircuitoDaFare(:final circuito) => (
+        '${mostra('Forza')}: ${circuito.nome}',
+        '${state.minutiCircuito(circuito)} min',
+      ),
+      BrickDaFare(:final brick) => (
+        brick.nome,
+        sportInFila(brick.parti.map(nomeParte)),
+      ),
+    };
+    return RigaPulse(
+      segno: PallinoPulse(coloreSport(p.sport.first)),
+      titolo: titolo,
+      sottotitolo: [
+        maiuscola(quandoGiorno(p.data, oggi)),
+        if (dettaglio.isNotEmpty) dettaglio,
+      ].join(' · '),
+      linea: linea,
+      onTap: () => switch (p) {
+        SedutaPrevista(:final riga) => apriSessione(context, state, riga),
+        CircuitoDaFare(:final circuito) => guardaCircuito(
+          context,
+          state,
+          circuito,
+        ),
+        BrickDaFare(:final brick) => guardaBrick(context, state, brick),
+      },
     );
   }
 }
@@ -935,6 +941,8 @@ class SchedaGiorno extends StatelessWidget {
     final quando = giorno == oggi
         ? l10n.oggi
         : maiuscola(quandoGiorno(giorno, oggi));
+    // Con "Torna a oggi" il giorno è già nel titolo: nel riquadro non si ripete.
+    final giornoNelRiquadro = onOggi == null ? quando : '';
     final pronto = giorno == oggi ? state.prontezza : null;
     final hero = !passato && previsti.isNotEmpty ? previsti.first : null;
     final altri = [
@@ -992,10 +1000,17 @@ class SchedaGiorno extends StatelessWidget {
           _HeroSeduta(
             state: state,
             riga: hero,
-            etichetta: '$quando · ${mostra(hero.fascia).toLowerCase()}',
+            etichetta: [
+              giornoNelRiquadro,
+              mostra(hero.fascia).toLowerCase(),
+            ].where((s) => s.isNotEmpty).join(' · '),
           ),
         if (heroCircuito != null)
-          HeroCircuito(state: state, circuito: heroCircuito, etichetta: quando),
+          HeroCircuito(
+            state: state,
+            circuito: heroCircuito,
+            etichetta: giornoNelRiquadro,
+          ),
         if (elenco.isNotEmpty)
           SuperficiePulse(
             margine: EdgeInsets.only(top: conHero ? 12 : 0),

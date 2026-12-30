@@ -9764,6 +9764,10 @@
   "@widgetOggi": {
     "description": "aggiunta a mano"
   },
+  "widgetDomani": "Domani",
+  "@widgetDomani": {
+    "description": "widget: giorno della prossima seduta"
+  },
   "widgetApri": "Apri l'app per vedere il piano",
   "@widgetApri": {
     "description": "aggiunta a mano"
@@ -9772,7 +9776,7 @@
   "@widgetNessuno": {
     "description": "aggiunta a mano"
   },
-  "widgetFatti": "{fatti} di {totale} fatti questa settimana",
+  "widgetFatti": "{fatti} di {totale} fatti",
   "@widgetFatti": {
     "description": "aggiunta a mano",
     "placeholders": {

@@ -6812,6 +6812,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get widgetOggi => 'ΣΗΜΕΡΑ';
 
   @override
+  String get widgetDomani => 'Αύριο';
+
+  @override
   String get widgetApri => 'Άνοιξε την εφαρμογή για να δεις το πρόγραμμα';
 
   @override
@@ -6819,7 +6822,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String widgetFatti(Object fatti, Object totale) {
-    return '$fatti από $totale έγιναν αυτή την εβδομάδα';
+    return '$fatti από $totale έγιναν';
   }
 
   @override

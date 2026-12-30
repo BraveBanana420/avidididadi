@@ -713,11 +713,7 @@ class RigaBrickPrevisto extends StatelessWidget {
         if (passato) l10n.nonFatto,
       ].join(' · '),
       linea: false,
-      onTap: () => Navigator.of(context).push(
-        MaterialPageRoute<void>(
-          builder: (_) => EditorBrickScreen(state: state, brick: brick),
-        ),
-      ),
+      onTap: () => guardaBrick(context, state, brick),
       // Si toglie da "Cambia gli allenamenti", come le altre sessioni.
       fine: passato
           ? null
@@ -729,3 +725,11 @@ class RigaBrickPrevisto extends StatelessWidget {
     );
   }
 }
+
+/// Apre il brick con le sue parti, senza farlo partire.
+void guardaBrick(BuildContext context, AppState state, Brick brick) =>
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => EditorBrickScreen(state: state, brick: brick),
+      ),
+    );

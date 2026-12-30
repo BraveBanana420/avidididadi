@@ -6756,6 +6756,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get widgetOggi => 'TODAY';
 
   @override
+  String get widgetDomani => 'Tomorrow';
+
+  @override
   String get widgetApri => 'Open the app to see the plan';
 
   @override
@@ -6763,7 +6766,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String widgetFatti(Object fatti, Object totale) {
-    return '$fatti of $totale done this week';
+    return '$fatti of $totale done';
   }
 
   @override

@@ -66,270 +66,377 @@
             android:src="@drawable/ic_widget_play" />
     </LinearLayout>
 
+    <!-- La settimana prende tutto lo spazio che resta: niente fascia vuota,
+         qualunque altezza abbia il widget. -->
     <LinearLayout
+        android:id="@+id/settimana"
         android:layout_width="match_parent"
-        android:layout_height="wrap_content"
+        android:layout_height="0dp"
         android:layout_marginTop="10dp"
+        android:layout_weight="1"
+        android:baselineAligned="false"
         android:orientation="horizontal">
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center_horizontal"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingHorizontal="2dp">
 
             <TextView
                 android:id="@+id/lettera0"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="L"
-                android:textSize="11sp" />
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <FrameLayout
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:layout_marginTop="4dp">
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="4dp"
+                android:layout_weight="1">
 
                 <ImageView
                     android:id="@+id/cerchio0"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:contentDescription="@null"
+                    android:scaleType="fitCenter"
                     android:src="@drawable/widget_anello" />
+
+                <ImageView
+                    android:id="@+id/sport0"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/numero0"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:textSize="11sp"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
             </FrameLayout>
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center_horizontal"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingHorizontal="2dp">
 
             <TextView
                 android:id="@+id/lettera1"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="M"
-                android:textSize="11sp" />
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <FrameLayout
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:layout_marginTop="4dp">
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="4dp"
+                android:layout_weight="1">
 
                 <ImageView
                     android:id="@+id/cerchio1"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:contentDescription="@null"
+                    android:scaleType="fitCenter"
                     android:src="@drawable/widget_anello" />
+
+                <ImageView
+                    android:id="@+id/sport1"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/numero1"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:textSize="11sp"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
             </FrameLayout>
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center_horizontal"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingHorizontal="2dp">
 
             <TextView
                 android:id="@+id/lettera2"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="M"
-                android:textSize="11sp" />
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <FrameLayout
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:layout_marginTop="4dp">
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="4dp"
+                android:layout_weight="1">
 
                 <ImageView
                     android:id="@+id/cerchio2"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:contentDescription="@null"
+                    android:scaleType="fitCenter"
                     android:src="@drawable/widget_anello" />
+
+                <ImageView
+                    android:id="@+id/sport2"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/numero2"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:textSize="11sp"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
             </FrameLayout>
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center_horizontal"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingHorizontal="2dp">
 
             <TextView
                 android:id="@+id/lettera3"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="G"
-                android:textSize="11sp" />
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <FrameLayout
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:layout_marginTop="4dp">
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="4dp"
+                android:layout_weight="1">
 
                 <ImageView
                     android:id="@+id/cerchio3"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:contentDescription="@null"
+                    android:scaleType="fitCenter"
                     android:src="@drawable/widget_anello" />
+
+                <ImageView
+                    android:id="@+id/sport3"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/numero3"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:textSize="11sp"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
             </FrameLayout>
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center_horizontal"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingHorizontal="2dp">
 
             <TextView
                 android:id="@+id/lettera4"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="V"
-                android:textSize="11sp" />
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <FrameLayout
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:layout_marginTop="4dp">
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="4dp"
+                android:layout_weight="1">
 
                 <ImageView
                     android:id="@+id/cerchio4"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:contentDescription="@null"
+                    android:scaleType="fitCenter"
                     android:src="@drawable/widget_anello" />
+
+                <ImageView
+                    android:id="@+id/sport4"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/numero4"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:textSize="11sp"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
             </FrameLayout>
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center_horizontal"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingHorizontal="2dp">
 
             <TextView
                 android:id="@+id/lettera5"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="S"
-                android:textSize="11sp" />
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <FrameLayout
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:layout_marginTop="4dp">
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="4dp"
+                android:layout_weight="1">
 
                 <ImageView
                     android:id="@+id/cerchio5"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:contentDescription="@null"
+                    android:scaleType="fitCenter"
                     android:src="@drawable/widget_anello" />
+
+                <ImageView
+                    android:id="@+id/sport5"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/numero5"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:textSize="11sp"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
             </FrameLayout>
         </LinearLayout>
 
         <LinearLayout
             android:layout_width="0dp"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:layout_weight="1"
             android:gravity="center_horizontal"
-            android:orientation="vertical">
+            android:orientation="vertical"
+            android:paddingHorizontal="2dp">
 
             <TextView
                 android:id="@+id/lettera6"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="D"
-                android:textSize="11sp" />
+                android:textSize="12sp"
+                android:textStyle="bold" />
 
             <FrameLayout
-                android:layout_width="28dp"
-                android:layout_height="28dp"
-                android:layout_marginTop="4dp">
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_marginTop="4dp"
+                android:layout_weight="1">
 
                 <ImageView
                     android:id="@+id/cerchio6"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:contentDescription="@null"
+                    android:scaleType="fitCenter"
                     android:src="@drawable/widget_anello" />
+
+                <ImageView
+                    android:id="@+id/sport6"
+                    android:layout_width="20dp"
+                    android:layout_height="20dp"
+                    android:layout_gravity="center"
+                    android:contentDescription="@null"
+                    android:visibility="gone" />
 
                 <TextView
                     android:id="@+id/numero6"
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
                     android:gravity="center"
-                    android:textSize="11sp"
+                    android:textSize="14sp"
                     android:textStyle="bold" />
             </FrameLayout>
         </LinearLayout>
-
     </LinearLayout>
 
-    <TextView
-        android:id="@+id/riepilogo"
-        android:layout_width="wrap_content"
+    <LinearLayout
+        android:id="@+id/fondo"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_marginTop="6dp"
-        android:textSize="11sp" />
+        android:layout_marginTop="8dp"
+        android:orientation="horizontal">
+
+        <TextView
+            android:id="@+id/prossima"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="12dp"
+            android:layout_weight="1"
+            android:ellipsize="end"
+            android:maxLines="1"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/riepilogo"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:maxLines="1"
+            android:textSize="12sp" />
+    </LinearLayout>
 </LinearLayout>
