@@ -8890,5 +8890,367 @@
   ],
   "immagini": [],
   "nuovo": true
+ },
+ {
+  "id": "Plate_Sit_Up",
+  "nome": "Sit-up con disco",
+  "nome_en": "Plate Sit-Ups",
+  "nome_el": "Κοιλιακοί sit-up με δίσκο",
+  "tipo": "forza",
+  "schema": "core",
+  "livello": "intermedio",
+  "attrezzi": [
+   [
+    "dischi"
+   ]
+  ],
+  "muscoli": [
+   "abs"
+  ],
+  "muscoli_secondari": [
+   "obliques",
+   "deltoids",
+   "quadriceps"
+  ],
+  "istruzioni": [
+   "Sdraiati sulla schiena con le ginocchia piegate e i piedi a terra. Tieni il disco con due mani, a braccia tese verso il soffitto.",
+   "Stacca prima le spalle e poi la schiena, fino a sederti. Il disco resta sempre puntato verso l'alto.",
+   "Torna giù con controllo, una vertebra alla volta, senza piegare le braccia."
+  ],
+  "istruzioni_en": [
+   "Lie on your back with your knees bent and feet on the floor. Hold the plate with both hands, arms straight towards the ceiling.",
+   "Peel your shoulders and then your back off the floor until you are sitting up. Keep the plate pointing at the ceiling.",
+   "Lower back down with control, one vertebra at a time, without bending your arms."
+  ],
+  "istruzioni_el": [
+   "Ξάπλωσε ανάσκελα με τα γόνατα λυγισμένα και τα πέλματα στο πάτωμα. Κράτα τον δίσκο με τα δύο χέρια, τεντωμένα προς το ταβάνι.",
+   "Σήκωσε πρώτα τους ώμους και μετά την πλάτη, μέχρι να καθίσεις. Ο δίσκος μένει πάντα προς τα πάνω.",
+   "Κατέβα με έλεγχο, έναν σπόνδυλο τη φορά, χωρίς να λυγίσεις τα χέρια."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Plate_Triceps_Extension",
+  "nome": "Estensioni dei tricipiti con disco",
+  "nome_en": "Plate Triceps Extensions",
+  "nome_el": "Εκτάσεις τρικεφάλων με δίσκο",
+  "tipo": "forza",
+  "schema": "braccia",
+  "livello": "principiante",
+  "attrezzi": [
+   [
+    "dischi"
+   ]
+  ],
+  "muscoli": [
+   "triceps"
+  ],
+  "muscoli_secondari": [
+   "deltoids"
+  ],
+  "istruzioni": [
+   "In piedi, tieni il disco ai lati con due mani sopra la testa, a braccia tese.",
+   "Piega i gomiti e fai scendere il disco dietro la nuca. I gomiti restano fermi e puntati in alto.",
+   "Stendi le braccia e riporta il disco sopra la testa, senza inarcare la schiena."
+  ],
+  "istruzioni_en": [
+   "Stand tall and hold the plate by its sides with both hands overhead, arms straight.",
+   "Bend your elbows and lower the plate behind your head. Keep your elbows still and pointing up.",
+   "Straighten your arms to bring the plate back overhead, without arching your back."
+  ],
+  "istruzioni_el": [
+   "Όρθιος, κράτα τον δίσκο από τα πλάγια με τα δύο χέρια πάνω από το κεφάλι, με τα χέρια τεντωμένα.",
+   "Λύγισε τους αγκώνες και κατέβασε τον δίσκο πίσω από το κεφάλι. Οι αγκώνες μένουν σταθεροί και κοιτούν ψηλά.",
+   "Τέντωσε τα χέρια και φέρε ξανά τον δίσκο πάνω από το κεφάλι, χωρίς να λυγίσεις την πλάτη σε τόξο."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Band_Reverse_Chop",
+  "nome": "Taglialegna dal basso con elastico",
+  "nome_en": "Band Reverse Chops",
+  "nome_el": "Αντίστροφο ξυλοκόπημα με λάστιχο",
+  "tipo": "forza",
+  "schema": "core",
+  "livello": "principiante",
+  "lati": true,
+  "attrezzi": [
+   [
+    "elastici"
+   ]
+  ],
+  "muscoli": [
+   "obliques",
+   "abs"
+  ],
+  "muscoli_secondari": [
+   "deltoids",
+   "gluteal"
+  ],
+  "istruzioni": [
+   "Blocca l'elastico sotto il piede destro e afferra l'altro capo con due mani, accanto al ginocchio destro. Ginocchia un po' piegate.",
+   "Con le braccia tese porta le mani in diagonale fino in alto a sinistra. Il busto ruota e il tallone destro si alza e gira.",
+   "Torna giù lentamente, frenando l'elastico. Finisci le ripetizioni, poi cambia lato."
+  ],
+  "istruzioni_en": [
+   "Pin the band under your right foot and hold the other end with both hands next to your right knee. Bend your knees slightly.",
+   "With straight arms, bring your hands diagonally up to the left. Rotate your torso and let your right heel lift and turn.",
+   "Lower slowly, resisting the band. Finish your reps, then switch sides."
+  ],
+  "istruzioni_el": [
+   "Πάτησε το λάστιχο με το δεξί πόδι και πιάσε την άλλη άκρη με τα δύο χέρια, δίπλα στο δεξί γόνατο. Τα γόνατα λίγο λυγισμένα.",
+   "Με τα χέρια τεντωμένα, φέρε τις παλάμες διαγώνια ψηλά αριστερά. Ο κορμός στρίβει και η δεξιά φτέρνα σηκώνεται και γυρίζει.",
+   "Κατέβα αργά, φρενάροντας το λάστιχο. Τελείωσε τις επαναλήψεις και άλλαξε πλευρά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Scorpion",
+  "nome": "Scorpione",
+  "nome_en": "Scorpions",
+  "nome_el": "Σκορπιός",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "intermedio",
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps",
+   "lower-back"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "obliques",
+   "chest"
+  ],
+  "istruzioni": [
+   "Sdraiati a pancia in giù con le braccia aperte a T e i palmi a terra.",
+   "Solleva una gamba, piega il ginocchio e ruota il bacino sul fianco, finché il piede tocca terra dalla parte opposta, vicino alla mano. Le braccia restano tese e ferme.",
+   "Torna al centro con calma e ripeti dall'altra parte, alternando."
+  ],
+  "istruzioni_en": [
+   "Lie face down with your arms out in a T and your palms on the floor.",
+   "Lift one leg, bend the knee and roll your hips onto their side until your foot touches the floor on the opposite side, near your hand. Keep your arms straight and still.",
+   "Return to the centre slowly and repeat on the other side, alternating."
+  ],
+  "istruzioni_el": [
+   "Ξάπλωσε μπρούμυτα με τα χέρια ανοιχτά σε σχήμα Τ και τις παλάμες στο πάτωμα.",
+   "Σήκωσε το ένα πόδι, λύγισε το γόνατο και στρίψε τη λεκάνη στο πλάι, μέχρι το πέλμα να ακουμπήσει στο πάτωμα στην αντίθετη πλευρά, κοντά στο χέρι. Τα χέρια μένουν τεντωμένα και ακίνητα.",
+   "Γύρισε ήρεμα στο κέντρο και επανάλαβε από την άλλη πλευρά, εναλλάξ."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Lying_Side_Stretch",
+  "nome": "Torsione da sdraiati",
+  "nome_en": "Side Stretch",
+  "nome_el": "Στροφή κορμού ξαπλωτός",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "principiante",
+  "lati": true,
+  "attrezzi": [],
+  "muscoli": [
+   "gluteal",
+   "lower-back"
+  ],
+  "muscoli_secondari": [
+   "obliques"
+  ],
+  "istruzioni": [
+   "Sdraiati sulla schiena con la gamba sinistra tesa e il braccio destro aperto di lato.",
+   "Piega il ginocchio destro e portalo verso terra a sinistra, accompagnandolo con la mano sinistra. Lo sguardo va a destra.",
+   "Tieni 20-30 secondi respirando, con le spalle rilassate a terra, poi cambia lato."
+  ],
+  "istruzioni_en": [
+   "Lie on your back with your left leg straight and your right arm out to the side.",
+   "Bend your right knee and guide it towards the floor on your left with your left hand. Look to the right.",
+   "Hold for 20-30 seconds while breathing, shoulders relaxed on the floor, then switch sides."
+  ],
+  "istruzioni_el": [
+   "Ξάπλωσε ανάσκελα με το αριστερό πόδι τεντωμένο και το δεξί χέρι ανοιχτό στο πλάι.",
+   "Λύγισε το δεξί γόνατο και φέρε το προς το πάτωμα αριστερά, οδηγώντας το με το αριστερό χέρι. Κοίτα δεξιά.",
+   "Κράτα 20-30 δευτερόλεπτα αναπνέοντας, με τους ώμους χαλαρούς στο πάτωμα, και άλλαξε πλευρά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Straddle_Side_Reach",
+  "nome": "Allungamento laterale a gambe divaricate",
+  "nome_en": "Side-to-Side Straddle Reaches",
+  "nome_el": "Πλάγια διάταση με ανοιχτά πόδια",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "intermedio",
+  "attrezzi": [],
+  "muscoli": [
+   "adductors",
+   "obliques"
+  ],
+  "muscoli_secondari": [
+   "hamstring",
+   "upper-back"
+  ],
+  "istruzioni": [
+   "Siediti a terra con le gambe tese e larghe e le mani sulle cosce.",
+   "Piegati di lato verso una gamba e passa il braccio opposto sopra la testa, verso l'alluce. L'altra mano scivola fino alla caviglia, a braccio teso.",
+   "Torna al centro e ripeti dall'altra parte, alternando con movimenti lenti."
+  ],
+  "istruzioni_en": [
+   "Sit on the floor with your legs straight and wide apart, hands on your thighs.",
+   "Lean sideways towards one leg and reach the opposite arm over your head towards your big toe. The other hand slides down to your ankle, arm straight.",
+   "Return to the centre and repeat on the other side, alternating with slow movements."
+  ],
+  "istruzioni_el": [
+   "Κάθισε στο πάτωμα με τα πόδια τεντωμένα και ανοιχτά και τις παλάμες στους μηρούς.",
+   "Γείρε στο πλάι προς το ένα πόδι και πέρασε το αντίθετο χέρι πάνω από το κεφάλι, προς το μεγάλο δάχτυλο. Το άλλο χέρι γλιστρά μέχρι τον αστράγαλο, τεντωμένο.",
+   "Γύρισε στο κέντρο και επανάλαβε από την άλλη πλευρά, εναλλάξ με αργές κινήσεις."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Sphinx_Push_Up",
+  "nome": "Piegamenti sfinge",
+  "nome_en": "Sphinx Push-Ups",
+  "nome_el": "Κάμψεις σφίγγας",
+  "tipo": "forza",
+  "schema": "braccia",
+  "livello": "intermedio",
+  "attrezzi": [],
+  "muscoli": [
+   "triceps"
+  ],
+  "muscoli_secondari": [
+   "chest",
+   "deltoids",
+   "abs"
+  ],
+  "istruzioni": [
+   "Mettiti in plank sugli avambracci, con i palmi a terra e i gomiti sotto le spalle.",
+   "Spingi con le mani e stendi le braccia: i due gomiti si alzano insieme e il corpo resta dritto.",
+   "Torna giù piano finché gli avambracci toccano terra, senza lasciarti cadere."
+  ],
+  "istruzioni_en": [
+   "Get into a forearm plank with your palms on the floor and your elbows under your shoulders.",
+   "Push through your hands and straighten your arms: both elbows lift together and your body stays straight.",
+   "Lower slowly until your forearms touch the floor, without dropping."
+  ],
+  "istruzioni_el": [
+   "Πάρε θέση σανίδας στους πήχεις, με τις παλάμες στο πάτωμα και τους αγκώνες κάτω από τους ώμους.",
+   "Σπρώξε με τις παλάμες και τέντωσε τα χέρια: οι δύο αγκώνες σηκώνονται μαζί και το σώμα μένει ίσιο.",
+   "Κατέβα αργά μέχρι οι πήχεις να ακουμπήσουν στο πάτωμα, χωρίς να πέσεις."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Squat_Reverse_Lunge",
+  "nome": "Squat e affondo indietro",
+  "nome_en": "Squat Reverse Lunges",
+  "nome_el": "Κάθισμα και προβολή πίσω",
+  "tipo": "forza",
+  "schema": "affondo",
+  "livello": "intermedio",
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps",
+   "gluteal"
+  ],
+  "muscoli_secondari": [
+   "hamstring",
+   "calves"
+  ],
+  "istruzioni": [
+   "In piedi, piedi larghi quanto le anche. Fai uno squat e torna su.",
+   "Fai un passo indietro con una gamba e scendi in affondo, con il ginocchio dietro vicino a terra.",
+   "Torna in piedi, fai un altro squat e poi l'affondo con l'altra gamba. Continua così, alternando."
+  ],
+  "istruzioni_en": [
+   "Stand with your feet hip-width apart. Do one squat and stand back up.",
+   "Step back with one leg and lower into a lunge, back knee close to the floor.",
+   "Stand up, do another squat, then lunge with the other leg. Keep alternating."
+  ],
+  "istruzioni_el": [
+   "Όρθιος, με τα πέλματα στο άνοιγμα των γοφών. Κάνε ένα κάθισμα και σήκω.",
+   "Κάνε ένα βήμα πίσω με το ένα πόδι και κατέβα σε προβολή, με το πίσω γόνατο κοντά στο πάτωμα.",
+   "Σήκω, κάνε άλλο ένα κάθισμα και μετά προβολή με το άλλο πόδι. Συνέχισε εναλλάξ."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Standing_Side_Stretch",
+  "nome": "Allungamento laterale in piedi",
+  "nome_en": "Standing Side Stretch",
+  "nome_el": "Πλάγια διάταση όρθιος",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "principiante",
+  "lati": true,
+  "attrezzi": [],
+  "muscoli": [
+   "obliques",
+   "upper-back"
+  ],
+  "muscoli_secondari": [
+   "deltoids"
+  ],
+  "istruzioni": [
+   "In piedi, piedi uniti. Unisci le mani sopra la testa con le braccia tese.",
+   "Inclina il busto a destra e sposta un po' le anche a sinistra. Non piegarti in avanti.",
+   "Tieni 20-30 secondi respirando, torna al centro e cambia lato."
+  ],
+  "istruzioni_en": [
+   "Stand with your feet together. Join your hands overhead with your arms straight.",
+   "Lean your torso to the right and shift your hips slightly to the left. Do not bend forward.",
+   "Hold for 20-30 seconds while breathing, return to the centre and switch sides."
+  ],
+  "istruzioni_el": [
+   "Όρθιος, με τα πέλματα ενωμένα. Ένωσε τις παλάμες πάνω από το κεφάλι με τα χέρια τεντωμένα.",
+   "Γείρε τον κορμό δεξιά και μετακίνησε λίγο τους γοφούς αριστερά. Μη σκύβεις μπροστά.",
+   "Κράτα 20-30 δευτερόλεπτα αναπνέοντας, γύρισε στο κέντρο και άλλαξε πλευρά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Stand_Up",
+  "nome": "Alzarsi da terra senza mani",
+  "nome_en": "Standups",
+  "nome_el": "Σήκωμα από το πάτωμα χωρίς χέρια",
+  "tipo": "forza",
+  "schema": "total_body",
+  "livello": "intermedio",
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps",
+   "abs"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "hamstring"
+  ],
+  "istruzioni": [
+   "Sdraiati sulla schiena con le ginocchia piegate, i piedi vicini ai glutei e le braccia oltre la testa.",
+   "Slancia le braccia in avanti, siediti e porta il peso sui piedi, fino allo squat profondo.",
+   "Spingi sui talloni e alzati in piedi senza usare le mani. Poi torna giù con controllo."
+  ],
+  "istruzioni_en": [
+   "Lie on your back with your knees bent, feet close to your glutes and arms beyond your head.",
+   "Swing your arms forward, sit up and shift your weight onto your feet into a deep squat.",
+   "Push through your heels and stand up without using your hands. Then lower back down with control."
+  ],
+  "istruzioni_el": [
+   "Ξάπλωσε ανάσκελα με τα γόνατα λυγισμένα, τα πέλματα κοντά στους γλουτούς και τα χέρια πίσω από το κεφάλι.",
+   "Φέρε τα χέρια μπροστά με φόρα, κάθισε και πέρασε το βάρος στα πέλματα, μέχρι το βαθύ κάθισμα.",
+   "Σπρώξε με τις φτέρνες και σήκω όρθιος χωρίς να χρησιμοποιήσεις τα χέρια. Μετά κατέβα με έλεγχο."
+  ],
+  "immagini": [],
+  "nuovo": true
  }
 ]

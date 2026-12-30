@@ -95,6 +95,8 @@ const _aTenuta = {
   'Forearm_Stretch',
   'Lying_Glute_Stretch',
   'Pancake_Stretch',
+  'Lying_Side_Stretch',
+  'Standing_Side_Stretch',
 };
 
 const _gambe = {'squat', 'affondo', 'cerniera', 'polpacci', 'pliometria'};

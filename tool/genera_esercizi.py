@@ -652,6 +652,7 @@ E = [
 # Esercizi da fare prima su un lato e poi sull'altro (non alternati):
 # la modalità allenamento li divide in lato destro e lato sinistro.
 LATI = {
+    'Band_Reverse_Chop', 'Lying_Side_Stretch', 'Standing_Side_Stretch',
     'Kettlebell_Goblet_Split_Squat', 'Lunge_And_Reach', 'One_Hand_Push_Up', 'One_Leg_Jump',
     'Cow_Face_Arms', 'Dumbbell_Bulgarian_Split_Squat', 'Elevated_Split_Squat', 'Lying_Glute_Stretch',
     'Half_Moon_Pose', 'Shrimp_Squat',
@@ -1648,6 +1649,116 @@ NUOVI = [
         'Ξάπλωσε ανάσκελα με τα πόδια τεντωμένα και ελαφρώς σηκωμένα, κρατώντας τον δίσκο με τα δύο χέρια πίσω από το κεφάλι.',
         'Φέρε μαζί τα γόνατα προς το στήθος και τον δίσκο πάνω από τα γόνατα. Η πλάτη μένει πάντα στο πάτωμα.',
         'Τεντώσου ξανά με έλεγχο, χωρίς να ακουμπήσεις τα πόδια και χωρίς να λυγίσεις την πλάτη σε τόξο.']),
+    ('Plate_Sit_Up', ('Sit-up con disco', 'Plate Sit-Ups', 'Κοιλιακοί sit-up με δίσκο'), 'dischi', 'core', 'intermedio',
+     ['abs'], ['obliques', 'deltoids', 'quadriceps'], [
+        'Sdraiati sulla schiena con le ginocchia piegate e i piedi a terra. Tieni il disco con due mani, a braccia tese verso il soffitto.',
+        "Stacca prima le spalle e poi la schiena, fino a sederti. Il disco resta sempre puntato verso l'alto.",
+        'Torna giù con controllo, una vertebra alla volta, senza piegare le braccia.'], [
+        'Lie on your back with your knees bent and feet on the floor. Hold the plate with both hands, arms straight towards the ceiling.',
+        'Peel your shoulders and then your back off the floor until you are sitting up. Keep the plate pointing at the ceiling.',
+        'Lower back down with control, one vertebra at a time, without bending your arms.'], [
+        'Ξάπλωσε ανάσκελα με τα γόνατα λυγισμένα και τα πέλματα στο πάτωμα. Κράτα τον δίσκο με τα δύο χέρια, τεντωμένα προς το ταβάνι.',
+        'Σήκωσε πρώτα τους ώμους και μετά την πλάτη, μέχρι να καθίσεις. Ο δίσκος μένει πάντα προς τα πάνω.',
+        'Κατέβα με έλεγχο, έναν σπόνδυλο τη φορά, χωρίς να λυγίσεις τα χέρια.']),
+    ('Plate_Triceps_Extension', ('Estensioni dei tricipiti con disco', 'Plate Triceps Extensions', 'Εκτάσεις τρικεφάλων με δίσκο'), 'dischi', 'braccia', 'principiante',
+     ['triceps'], ['deltoids'], [
+        'In piedi, tieni il disco ai lati con due mani sopra la testa, a braccia tese.',
+        'Piega i gomiti e fai scendere il disco dietro la nuca. I gomiti restano fermi e puntati in alto.',
+        'Stendi le braccia e riporta il disco sopra la testa, senza inarcare la schiena.'], [
+        'Stand tall and hold the plate by its sides with both hands overhead, arms straight.',
+        'Bend your elbows and lower the plate behind your head. Keep your elbows still and pointing up.',
+        'Straighten your arms to bring the plate back overhead, without arching your back.'], [
+        'Όρθιος, κράτα τον δίσκο από τα πλάγια με τα δύο χέρια πάνω από το κεφάλι, με τα χέρια τεντωμένα.',
+        'Λύγισε τους αγκώνες και κατέβασε τον δίσκο πίσω από το κεφάλι. Οι αγκώνες μένουν σταθεροί και κοιτούν ψηλά.',
+        'Τέντωσε τα χέρια και φέρε ξανά τον δίσκο πάνω από το κεφάλι, χωρίς να λυγίσεις την πλάτη σε τόξο.']),
+    ('Band_Reverse_Chop', ('Taglialegna dal basso con elastico', 'Band Reverse Chops', 'Αντίστροφο ξυλοκόπημα με λάστιχο'), 'elastici', 'core', 'principiante',
+     ['obliques', 'abs'], ['deltoids', 'gluteal'], [
+        "Blocca l'elastico sotto il piede destro e afferra l'altro capo con due mani, accanto al ginocchio destro. Ginocchia un po' piegate.",
+        'Con le braccia tese porta le mani in diagonale fino in alto a sinistra. Il busto ruota e il tallone destro si alza e gira.',
+        "Torna giù lentamente, frenando l'elastico. Finisci le ripetizioni, poi cambia lato."], [
+        'Pin the band under your right foot and hold the other end with both hands next to your right knee. Bend your knees slightly.',
+        'With straight arms, bring your hands diagonally up to the left. Rotate your torso and let your right heel lift and turn.',
+        'Lower slowly, resisting the band. Finish your reps, then switch sides.'], [
+        'Πάτησε το λάστιχο με το δεξί πόδι και πιάσε την άλλη άκρη με τα δύο χέρια, δίπλα στο δεξί γόνατο. Τα γόνατα λίγο λυγισμένα.',
+        'Με τα χέρια τεντωμένα, φέρε τις παλάμες διαγώνια ψηλά αριστερά. Ο κορμός στρίβει και η δεξιά φτέρνα σηκώνεται και γυρίζει.',
+        'Κατέβα αργά, φρενάροντας το λάστιχο. Τελείωσε τις επαναλήψεις και άλλαξε πλευρά.']),
+    ('Scorpion', ('Scorpione', 'Scorpions', 'Σκορπιός'), '', 'mobilita', 'intermedio',
+     ['quadriceps', 'lower-back'], ['gluteal', 'obliques', 'chest'], [
+        'Sdraiati a pancia in giù con le braccia aperte a T e i palmi a terra.',
+        'Solleva una gamba, piega il ginocchio e ruota il bacino sul fianco, finché il piede tocca terra dalla parte opposta, vicino alla mano. Le braccia restano tese e ferme.',
+        "Torna al centro con calma e ripeti dall'altra parte, alternando."], [
+        'Lie face down with your arms out in a T and your palms on the floor.',
+        'Lift one leg, bend the knee and roll your hips onto their side until your foot touches the floor on the opposite side, near your hand. Keep your arms straight and still.',
+        'Return to the centre slowly and repeat on the other side, alternating.'], [
+        'Ξάπλωσε μπρούμυτα με τα χέρια ανοιχτά σε σχήμα Τ και τις παλάμες στο πάτωμα.',
+        'Σήκωσε το ένα πόδι, λύγισε το γόνατο και στρίψε τη λεκάνη στο πλάι, μέχρι το πέλμα να ακουμπήσει στο πάτωμα στην αντίθετη πλευρά, κοντά στο χέρι. Τα χέρια μένουν τεντωμένα και ακίνητα.',
+        'Γύρισε ήρεμα στο κέντρο και επανάλαβε από την άλλη πλευρά, εναλλάξ.']),
+    ('Lying_Side_Stretch', ('Torsione da sdraiati', 'Side Stretch', 'Στροφή κορμού ξαπλωτός'), '', 'mobilita', 'principiante',
+     ['gluteal', 'lower-back'], ['obliques'], [
+        'Sdraiati sulla schiena con la gamba sinistra tesa e il braccio destro aperto di lato.',
+        'Piega il ginocchio destro e portalo verso terra a sinistra, accompagnandolo con la mano sinistra. Lo sguardo va a destra.',
+        'Tieni 20-30 secondi respirando, con le spalle rilassate a terra, poi cambia lato.'], [
+        'Lie on your back with your left leg straight and your right arm out to the side.',
+        'Bend your right knee and guide it towards the floor on your left with your left hand. Look to the right.',
+        'Hold for 20-30 seconds while breathing, shoulders relaxed on the floor, then switch sides.'], [
+        'Ξάπλωσε ανάσκελα με το αριστερό πόδι τεντωμένο και το δεξί χέρι ανοιχτό στο πλάι.',
+        'Λύγισε το δεξί γόνατο και φέρε το προς το πάτωμα αριστερά, οδηγώντας το με το αριστερό χέρι. Κοίτα δεξιά.',
+        'Κράτα 20-30 δευτερόλεπτα αναπνέοντας, με τους ώμους χαλαρούς στο πάτωμα, και άλλαξε πλευρά.']),
+    ('Straddle_Side_Reach', ('Allungamento laterale a gambe divaricate', 'Side-to-Side Straddle Reaches', 'Πλάγια διάταση με ανοιχτά πόδια'), '', 'mobilita', 'intermedio',
+     ['adductors', 'obliques'], ['hamstring', 'upper-back'], [
+        'Siediti a terra con le gambe tese e larghe e le mani sulle cosce.',
+        "Piegati di lato verso una gamba e passa il braccio opposto sopra la testa, verso l'alluce. L'altra mano scivola fino alla caviglia, a braccio teso.",
+        "Torna al centro e ripeti dall'altra parte, alternando con movimenti lenti."], [
+        'Sit on the floor with your legs straight and wide apart, hands on your thighs.',
+        'Lean sideways towards one leg and reach the opposite arm over your head towards your big toe. The other hand slides down to your ankle, arm straight.',
+        'Return to the centre and repeat on the other side, alternating with slow movements.'], [
+        'Κάθισε στο πάτωμα με τα πόδια τεντωμένα και ανοιχτά και τις παλάμες στους μηρούς.',
+        'Γείρε στο πλάι προς το ένα πόδι και πέρασε το αντίθετο χέρι πάνω από το κεφάλι, προς το μεγάλο δάχτυλο. Το άλλο χέρι γλιστρά μέχρι τον αστράγαλο, τεντωμένο.',
+        'Γύρισε στο κέντρο και επανάλαβε από την άλλη πλευρά, εναλλάξ με αργές κινήσεις.']),
+    ('Sphinx_Push_Up', ('Piegamenti sfinge', 'Sphinx Push-Ups', 'Κάμψεις σφίγγας'), '', 'braccia', 'intermedio',
+     ['triceps'], ['chest', 'deltoids', 'abs'], [
+        'Mettiti in plank sugli avambracci, con i palmi a terra e i gomiti sotto le spalle.',
+        'Spingi con le mani e stendi le braccia: i due gomiti si alzano insieme e il corpo resta dritto.',
+        'Torna giù piano finché gli avambracci toccano terra, senza lasciarti cadere.'], [
+        'Get into a forearm plank with your palms on the floor and your elbows under your shoulders.',
+        'Push through your hands and straighten your arms: both elbows lift together and your body stays straight.',
+        'Lower slowly until your forearms touch the floor, without dropping.'], [
+        'Πάρε θέση σανίδας στους πήχεις, με τις παλάμες στο πάτωμα και τους αγκώνες κάτω από τους ώμους.',
+        'Σπρώξε με τις παλάμες και τέντωσε τα χέρια: οι δύο αγκώνες σηκώνονται μαζί και το σώμα μένει ίσιο.',
+        'Κατέβα αργά μέχρι οι πήχεις να ακουμπήσουν στο πάτωμα, χωρίς να πέσεις.']),
+    ('Squat_Reverse_Lunge', ('Squat e affondo indietro', 'Squat Reverse Lunges', 'Κάθισμα και προβολή πίσω'), '', 'affondo', 'intermedio',
+     ['quadriceps', 'gluteal'], ['hamstring', 'calves'], [
+        'In piedi, piedi larghi quanto le anche. Fai uno squat e torna su.',
+        'Fai un passo indietro con una gamba e scendi in affondo, con il ginocchio dietro vicino a terra.',
+        "Torna in piedi, fai un altro squat e poi l'affondo con l'altra gamba. Continua così, alternando."], [
+        'Stand with your feet hip-width apart. Do one squat and stand back up.',
+        'Step back with one leg and lower into a lunge, back knee close to the floor.',
+        'Stand up, do another squat, then lunge with the other leg. Keep alternating.'], [
+        'Όρθιος, με τα πέλματα στο άνοιγμα των γοφών. Κάνε ένα κάθισμα και σήκω.',
+        'Κάνε ένα βήμα πίσω με το ένα πόδι και κατέβα σε προβολή, με το πίσω γόνατο κοντά στο πάτωμα.',
+        'Σήκω, κάνε άλλο ένα κάθισμα και μετά προβολή με το άλλο πόδι. Συνέχισε εναλλάξ.']),
+    ('Standing_Side_Stretch', ('Allungamento laterale in piedi', 'Standing Side Stretch', 'Πλάγια διάταση όρθιος'), '', 'mobilita', 'principiante',
+     ['obliques', 'upper-back'], ['deltoids'], [
+        'In piedi, piedi uniti. Unisci le mani sopra la testa con le braccia tese.',
+        "Inclina il busto a destra e sposta un po' le anche a sinistra. Non piegarti in avanti.",
+        'Tieni 20-30 secondi respirando, torna al centro e cambia lato.'], [
+        'Stand with your feet together. Join your hands overhead with your arms straight.',
+        'Lean your torso to the right and shift your hips slightly to the left. Do not bend forward.',
+        'Hold for 20-30 seconds while breathing, return to the centre and switch sides.'], [
+        'Όρθιος, με τα πέλματα ενωμένα. Ένωσε τις παλάμες πάνω από το κεφάλι με τα χέρια τεντωμένα.',
+        'Γείρε τον κορμό δεξιά και μετακίνησε λίγο τους γοφούς αριστερά. Μη σκύβεις μπροστά.',
+        'Κράτα 20-30 δευτερόλεπτα αναπνέοντας, γύρισε στο κέντρο και άλλαξε πλευρά.']),
+    ('Stand_Up', ('Alzarsi da terra senza mani', 'Standups', 'Σήκωμα από το πάτωμα χωρίς χέρια'), '', 'total_body', 'intermedio',
+     ['quadriceps', 'abs'], ['gluteal', 'hamstring'], [
+        'Sdraiati sulla schiena con le ginocchia piegate, i piedi vicini ai glutei e le braccia oltre la testa.',
+        'Slancia le braccia in avanti, siediti e porta il peso sui piedi, fino allo squat profondo.',
+        'Spingi sui talloni e alzati in piedi senza usare le mani. Poi torna giù con controllo.'], [
+        'Lie on your back with your knees bent, feet close to your glutes and arms beyond your head.',
+        'Swing your arms forward, sit up and shift your weight onto your feet into a deep squat.',
+        'Push through your heels and stand up without using your hands. Then lower back down with control.'], [
+        'Ξάπλωσε ανάσκελα με τα γόνατα λυγισμένα, τα πέλματα κοντά στους γλουτούς και τα χέρια πίσω από το κεφάλι.',
+        'Φέρε τα χέρια μπροστά με φόρα, κάθισε και πέρασε το βάρος στα πέλματα, μέχρι το βαθύ κάθισμα.',
+        'Σπρώξε με τις φτέρνες και σήκω όρθιος χωρίς να χρησιμοποιήσεις τα χέρια. Μετά κατέβα με έλεγχο.']),
 ]
 
 
