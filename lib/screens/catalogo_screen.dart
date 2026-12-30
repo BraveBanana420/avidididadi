@@ -38,16 +38,18 @@ class _CatalogoScreenState extends State<CatalogoScreen> {
     final state = widget.state;
     final t = Theme.of(context).textTheme;
     final q = cerca.trim().toLowerCase();
-    final lista = state.esercizi.where(
-      (e) =>
-          (tipo == 'tutti' || e.tipo == tipo) &&
-          (!soloMiei || e.fattibile(state.attrezzatura)) &&
-          (q.isEmpty ||
-              e.nome.toLowerCase().contains(q) ||
-              e.nomeEn.toLowerCase().contains(q) ||
-              e.muscoli.any(
-                (m) => (nomiMuscoli[m] ?? m).toLowerCase().contains(q),
-              )),
+    final lista = inOrdineAlfabetico(
+      state.esercizi.where(
+        (e) =>
+            (tipo == 'tutti' || e.tipo == tipo) &&
+            (!soloMiei || e.fattibile(state.attrezzatura)) &&
+            (q.isEmpty ||
+                e.nome.toLowerCase().contains(q) ||
+                e.nomeEn.toLowerCase().contains(q) ||
+                e.muscoli.any(
+                  (m) => (nomiMuscoli[m] ?? m).toLowerCase().contains(q),
+                )),
+      ),
     );
 
     return Scaffold(

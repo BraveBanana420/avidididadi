@@ -291,6 +291,7 @@ static int regione(int part,int lato,float s,float a){a=fmodf(a+540,360)-180;flo
     if(s<.46f-.17f*ss(15,95,o)-.10f*ss(95,180,o))return ID_(DELT,1);
     {float u=(s-.58f)/.40f,w=(a-4)/74;if(s<.98f&&(powf(fabsf(u),2.4f)+powf(fabsf(w),2.4f)<1||(s<.58f&&fabsf(w)<1)))return ID_(BICI,1);}
     {float d=ang(a,180);if(s<.90f-.05f*cosf(d*D2R*4)&&d<88-26*ss(.62f,.95f,s))return ID_(TRIC,1);}
+    if(STILE==2&&ATT[AVAM]&&s>1.07f+.05f*cosf(a*D2R*2)&&s<1.58f+.03f*cosf(a*D2R*2))return ID_(AVAM,1); // si colora solo se lavora, altrimenti resta come il guanto
     return ID_(M_MANO,1);}
   case P_GAMBA:{a*=lato;x=fabsf(a);
     float w=180-x; // dietro

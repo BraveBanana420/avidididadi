@@ -45,13 +45,59 @@ const _parametri = {
   'generale': _Parametri(3, (10, 12), (10, 15), 40, 60, 7),
 };
 
-/// Esercizi a tenuta: si misurano in secondi.
+/// Esercizi a tenuta: si misurano in secondi. Dopo quelli di forza ci sono gli
+/// allungamenti e i rulli, che vanno a fine allenamento e non nel riscaldamento.
 const _aTenuta = {
   'Plank',
   'Side_Bridge',
   'High_Plank',
   'Hollow_Hold',
   'Wall_Sit',
+  'Weighted_Wall_Sit',
+  'Wall_Handstand_Hold',
+  'Worlds_Greatest_Stretch',
+  'Cat_Stretch',
+  'Childs_Pose',
+  'Kneeling_Hip_Flexor',
+  'Seated_Floor_Hamstring_Stretch',
+  'Calf_Stretch_Hands_Against_Wall',
+  'Standing_Soleus_And_Achilles_Stretch',
+  'Runners_Stretch',
+  'Upper_Back_Stretch',
+  'Shoulder_Stretch',
+  'Triceps_Stretch',
+  'Quadriceps-SMR',
+  'Calves-SMR',
+  'Iliotibial_Tract-SMR',
+  'Hamstring-SMR',
+  'Piriformis-SMR',
+  'Rhomboids-SMR',
+  'Cobra_Pose',
+  'Downward_Dog',
+  'Chair_Pose',
+  'Warrior_2',
+  'Deep_Squat_Hold',
+  'Forward_Fold',
+  'Tree_Pose',
+  'Butterfly_Hold',
+  'Warrior_1',
+  'Warrior_3',
+  'On_Your_Side_Quad_Stretch',
+  'Camel_Pose',
+  'Triangle_Pose',
+  'Extended_Side_Angle_Pose',
+  'Happy_Baby_Pose',
+  'Seated_Forward_Bend',
+  'Relaxation_Pose',
+  'Pigeon_Pose',
+  'Advanced_Quad_Stretch',
+  'Half_Moon_Pose',
+  'Cow_Face_Arms',
+  'Forearm_Stretch',
+  'Lying_Glute_Stretch',
+  'Pancake_Stretch',
+  'Lying_Side_Stretch',
+  'Standing_Side_Stretch',
 };
 
 const _gambe = {'squat', 'affondo', 'cerniera', 'polpacci', 'pliometria'};
@@ -122,7 +168,12 @@ const _alternative = {
 /// Corse impegnative: il giorno prima la forza tiene leggere le gambe.
 const _corseImpegnative = {'lungo', 'fartlek', 'tempo run'};
 
-const _riscaldamento = ['Arm_Circles', 'Hip_Circles_prone', 'Bodyweight_Squat'];
+const _riscaldamento = [
+  'Arm_Circles',
+  'Hip_Circles_prone',
+  'Lunge_And_Reach',
+  'Bodyweight_Squat',
+];
 
 const _livelliAmmessi = {
   'principiante': {'principiante'},
@@ -351,7 +402,15 @@ PianoForza generaPianoForza({
 List<(Esercizio, String)> riscaldamentoForza(Map<String, Esercizio> perId) => [
   for (final id in _riscaldamento)
     if (perId[id] case final e?)
-      (e, e.tipo == 'mobilita' ? l10n.n10Lato : l10n.n10Lenti),
+      (
+        e,
+        // L'affondo con apertura è lungo: cinque per lato bastano.
+        id == 'Lunge_And_Reach'
+            ? l10n.ripetizioniPerLato('5')
+            : e.tipo == 'mobilita'
+            ? l10n.n10Lato
+            : l10n.n10Lenti,
+      ),
 ];
 
 /// Vero per gli esercizi in cui si resta fermi: vanno a secondi, gli altri a
@@ -359,6 +418,14 @@ List<(Esercizio, String)> riscaldamentoForza(Map<String, Esercizio> perId) => [
 bool aTenuta(String esercizio) =>
     _aTenuta.contains(esercizio) ||
     (catalogoNuovo?.tenute.contains(esercizio) ?? false);
+
+/// Le [ripetizioni] scritte dall'assistente per [e]: un allungamento va sempre a
+/// tempo, anche se le ha scritte come un movimento ("10 per lato").
+String allungamentoATempo(Esercizio? e, String ripetizioni) {
+  if (e == null || e.tipo != 'mobilita' || !aTenuta(e.id)) return ripetizioni;
+  final aTempo = RegExp(r'\d\s*(s\b|sec|min|δευτ|λεπτ|")');
+  return aTempo.hasMatch(ripetizioni) ? ripetizioni : durataMobilita(e);
+}
 
 String _nomeCorsa(String? tipo) => switch (tipo) {
   'lungo' => l10n.lungo,
@@ -408,7 +475,8 @@ List<Esercizio> mobilitaFinale(
   int quanti,
 ) {
   final opzioni = esercizi
-      .where((e) => e.tipo == 'mobilita' && e.fattibile(a))
+      // Solo allungamenti da fermi: i movimenti servono a scaldarsi.
+      .where((e) => e.tipo == 'mobilita' && aTenuta(e.id) && e.fattibile(a))
       .toList();
   if (opzioni.isEmpty) return [];
   final n = opzioni.length;

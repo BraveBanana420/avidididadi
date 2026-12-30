@@ -374,12 +374,15 @@ List<Scheda> schedeDa(Tabella? schede, Tabella? esercizi) {
         },
         [],
       );
-      final nome = esercizi.v(r, 'nome');
+      final (esercizio, nome) = esercizioAttuale(
+        esercizi.v(r, 'esercizio'),
+        esercizi.v(r, 'nome'),
+      );
       if (nome.isEmpty) continue;
       g.$2.add((
         int.tryParse(esercizi.v(r, 'ordine')) ?? 0,
         EsercizioScheda(
-          esercizio: esercizi.v(r, 'esercizio'),
+          esercizio: esercizio,
           nome: nome,
           serie: (int.tryParse(esercizi.v(r, 'serie')) ?? 3).clamp(1, 50),
           ripetizioni: esercizi.v(r, 'ripetizioni').isEmpty
@@ -578,7 +581,7 @@ List<Esercizio> cercaEsercizi(
   bool tutti = false,
 }) {
   final t = testo.trim().toLowerCase();
-  return [
+  return inOrdineAlfabetico([
     for (final e in catalogo)
       if (e.tipo == 'forza' &&
           (tutti || e.fattibile(attrezzatura)) &&
@@ -586,7 +589,7 @@ List<Esercizio> cercaEsercizi(
               e.nome.toLowerCase().contains(t) ||
               e.nomeEn.toLowerCase().contains(t)))
         e,
-  ]..sort((a, b) => a.nome.compareTo(b.nome));
+  ]);
 }
 
 // ---------------------------------------------------------------------------
