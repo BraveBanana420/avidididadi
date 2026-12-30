@@ -54,7 +54,7 @@ double? _kg(Object? v) {
 /// qualsiasi), senza badare a maiuscole e spazi.
 Esercizio? esercizioDelCatalogo(List<Esercizio> catalogo, String testo) {
   String norm(String s) => s.toLowerCase().replaceAll(RegExp(r'[\s_-]+'), '');
-  final t = norm(testo);
+  final t = norm(esercizioAttuale(testo.trim(), '').$1);
   if (t.isEmpty) return null;
   for (final e in catalogo) {
     if (norm(e.id) == t) return e;

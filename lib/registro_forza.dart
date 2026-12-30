@@ -56,10 +56,14 @@ class SerieFatta {
     final rip = int.tryParse(t.v(r, 'ripetizioni')) ?? 0;
     final sec = int.tryParse(t.v(r, 'secondi')) ?? 0;
     if (d == null || (rip <= 0 && sec <= 0)) return null;
+    final (esercizio, nome) = esercizioAttuale(
+      t.v(r, 'esercizio'),
+      t.v(r, 'nome'),
+    );
     return SerieFatta(
       data: d,
-      esercizio: t.v(r, 'esercizio'),
-      nome: t.v(r, 'nome'),
+      esercizio: esercizio,
+      nome: nome,
       serie: int.tryParse(t.v(r, 'serie')) ?? 1,
       ripetizioni: rip,
       kg: double.tryParse(t.v(r, 'kg').replaceAll(',', '.')) ?? 0,

@@ -645,43 +645,6 @@
   ]
  },
  {
-  "id": "Bodyweight_Walking_Lunge",
-  "nome": "Affondi camminati",
-  "nome_en": "Bodyweight Walking Lunge",
-  "nome_el": "Προβολές με περπάτημα",
-  "tipo": "forza",
-  "schema": "affondo",
-  "livello": "principiante",
-  "attrezzi": [],
-  "muscoli": [
-   "quadriceps"
-  ],
-  "muscoli_secondari": [
-   "calves",
-   "gluteal",
-   "hamstring"
-  ],
-  "istruzioni": [
-   "In piedi, fai un passo lungo in avanti.",
-   "Scendi finché il ginocchio posteriore sfiora il pavimento, busto dritto.",
-   "Spingi sulla gamba anteriore e porta avanti l'altra gamba nel passo successivo."
-  ],
-  "istruzioni_en": [
-   "Standing, take a long step forward.",
-   "Lower yourself until your back knee almost touches the floor, torso upright.",
-   "Push through your front leg and bring the other leg forward into the next step."
-  ],
-  "istruzioni_el": [
-   "Όρθιος, κάνε ένα μεγάλο βήμα μπροστά.",
-   "Κατέβα μέχρι το πίσω γόνατο να αγγίξει σχεδόν το πάτωμα, κορμός ίσιος.",
-   "Σπρώξε με το μπροστινό πόδι και φέρε το άλλο πόδι μπροστά στο επόμενο βήμα."
-  ],
-  "immagini": [
-   "Bodyweight_Walking_Lunge/0.jpg",
-   "Bodyweight_Walking_Lunge/1.jpg"
-  ]
- },
- {
   "id": "Step-up_with_Knee_Raise",
   "nome": "Step-up con ginocchio al petto",
   "nome_en": "Step-up with Knee Raise",

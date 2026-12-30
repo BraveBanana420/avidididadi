@@ -93,10 +93,6 @@ E = [
         'Parti in posizione di squat, piedi alla larghezza delle spalle.',
         'Spingi con forza e salta più in alto che puoi.',
         'Atterra morbido sulle punte e scendi subito nello squat successivo.']),
-    ('Bodyweight_Walking_Lunge', 'Affondi camminati', '', 'affondo', [
-        'In piedi, fai un passo lungo in avanti.',
-        'Scendi finché il ginocchio posteriore sfiora il pavimento, busto dritto.',
-        'Spingi sulla gamba anteriore e porta avanti l\'altra gamba nel passo successivo.']),
     ('Step-up_with_Knee_Raise', 'Step-up con ginocchio al petto', 'rialzo|panca', 'affondo', [
         'Di fronte a un box o a una panca, sali appoggiando un piede sopra.',
         'Distendi la gamba e porta il ginocchio dell\'altra gamba verso il petto.',

@@ -2,6 +2,16 @@ import 'csv.dart';
 import 'l10n/lingua.dart';
 import 'l10n/vocabolario.dart';
 
+/// Gli esercizi tolti dal catalogo, con l'id e il nome di quello che li
+/// sostituisce: schede, sedute e serie già salvate passano da sole al nuovo.
+const _esercizioSostituito = {
+  'Bodyweight_Walking_Lunge': ('Bodyweight_Forward_Lunge', 'Affondi in avanti'),
+};
+
+/// L'id e il nome da usare adesso per un esercizio salvato con [id] e [nome].
+(String, String) esercizioAttuale(String id, String nome) =>
+    _esercizioSostituito[id] ?? (id, nome);
+
 List<String> get giorniSettimana => [
   l10n.lunedi,
   l10n.martedi,
@@ -645,6 +655,10 @@ class WorkoutStep {
   static WorkoutStep? da(Tabella t, List<String> r) {
     final id = t.v(r, 'id_workout');
     if (id.isEmpty) return null;
+    final (esercizio, descrizione) = esercizioAttuale(
+      t.v(r, 'id_esercizio'),
+      t.v(r, 'descrizione'),
+    );
     return WorkoutStep(
       id: id,
       sport: normSport(t.v(r, 'sport')),
@@ -652,7 +666,7 @@ class WorkoutStep {
       durataTot: numero(t.v(r, 'durata_totale_min')).round(),
       ordine: numero(t.v(r, 'ordine')).round(),
       fase: t.v(r, 'fase'),
-      descrizione: t.v(r, 'descrizione'),
+      descrizione: descrizione,
       serie: t.v(r, 'serie'),
       ripetizioni: t.v(r, 'ripetizioni'),
       distanzaM: t.v(r, 'distanza_m'),
@@ -660,7 +674,7 @@ class WorkoutStep {
       intensita: t.v(r, 'intensita'),
       recuperoS: t.v(r, 'recupero_s'),
       note: t.v(r, 'note'),
-      esercizio: t.v(r, 'id_esercizio'),
+      esercizio: esercizio,
       kg: t.v(r, 'kg'),
       obiettivo2: t.v(r, 'obiettivo_2'),
       circuito: numero(t.v(r, 'circuito')).round(),

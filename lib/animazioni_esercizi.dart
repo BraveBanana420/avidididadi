@@ -103,7 +103,6 @@ const avatarNellApp = <String, AvatarEsercizio>{
     'muscoli',
   ),
   'Bench_Dips': AvatarEsercizio('dip_panca', 'muscoli'),
-  'Bodyweight_Walking_Lunge': AvatarEsercizio('affondi_camminati', 'muscoli'),
   'Side_Bridge': AvatarEsercizio('plank_laterale', 'muscoli'),
   'Air_Bike': AvatarEsercizio('bicycle_crunch', 'muscoli'),
   'Star_Jump': AvatarEsercizio('star_jump', 'muscoli'),
