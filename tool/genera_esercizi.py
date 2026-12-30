@@ -1800,6 +1800,50 @@ NUOVI = [
         'Ακούμπησε την πλάτη στον τοίχο, φέρε τα πόδια μπροστά και γλίστρησε κάτω μέχρι τα γόνατα να είναι περίπου στις 90°.',
         'Ακούμπησε τον δίσκο στους μηρούς και κράτα τον από τα πλάγια με τα χέρια, για να μη γλιστρήσει.',
         'Κράτα τη θέση αναπνέοντας, με πλάτη και κεφάλι στον τοίχο. Στο τέλος άφησε πρώτα τον δίσκο και μετά σήκω.']),
+    ('Superman_Pull', ('Superman con trazione', 'Supermen', 'Superman με έλξη'), '', 'core', 'principiante',
+     ['lower-back', 'upper-back'], ['gluteal', 'hamstring', 'deltoids', 'trapezius'], [
+        'A pancia in giù, solleva petto e gambe e guarda il pavimento. Tieni le braccia tese in avanti, con le mani vicine e i palmi verso terra.',
+        'Senza appoggiarti, apri le braccia di lato e portale verso i fianchi: intanto i palmi girano piano e in modo graduale.',
+        "Piega i gomiti e porta le mani sopra i glutei, con i palmi verso l'alto. Torna in avanti con lo stesso giro, tenendo petto e gambe sollevati."], [
+        'Lie face down, lift your chest and legs and look at the floor. Keep your arms straight in front of you, hands close together and palms facing the floor.',
+        'Without resting on the floor, sweep your arms out to the side and down towards your hips, turning your palms gradually as you go.',
+        'Bend your elbows and bring your hands above your glutes, palms facing up. Return along the same path, keeping your chest and legs lifted.'], [
+        'Μπρούμυτα, σήκωσε στήθος και πόδια και κοίτα το πάτωμα. Κράτα τα χέρια τεντωμένα μπροστά, με τις παλάμες κοντά και προς το πάτωμα.',
+        'Χωρίς να ακουμπήσεις κάτω, άνοιξε τα χέρια στο πλάι και φέρε τα προς τους γοφούς, γυρίζοντας σταδιακά τις παλάμες.',
+        'Λύγισε τους αγκώνες και φέρε τα χέρια πάνω από τους γλουτούς, με τις παλάμες προς τα πάνω. Γύρνα μπροστά από την ίδια διαδρομή, με στήθος και πόδια σηκωμένα.']),
+    ('Banded_Bent_Over_Row', ('Rematore con elastico', 'Banded Bent Rows', 'Κωπηλατική με λάστιχο'), 'elastici', 'trazione_orizzontale', 'principiante',
+     ['upper-back'], ['biceps', 'deltoids', 'trapezius'], [
+        "Metti i piedi sull'elastico alla larghezza delle anche e prendi un capo per mano. Piega un po' le ginocchia e inclina il busto in avanti, con la schiena dritta.",
+        'Tira le mani verso la vita tenendo i gomiti vicini al corpo e stringi le scapole.',
+        "Torna piano a braccia tese, senza farti tirare dall'elastico."], [
+        'Stand on the band with your feet hip-width apart and hold one end in each hand. Bend your knees slightly and lean your torso forward with a straight back.',
+        'Pull your hands towards your waist, keeping your elbows close to your body, and squeeze your shoulder blades.',
+        'Return slowly until your arms are straight, without letting the band pull you.'], [
+        'Πάτησε το λάστιχο με τα πέλματα στο άνοιγμα των γοφών και κράτα μία άκρη σε κάθε χέρι. Λύγισε λίγο τα γόνατα και γείρε τον κορμό μπροστά, με ίσια πλάτη.',
+        'Τράβα τα χέρια προς τη μέση με τους αγκώνες κοντά στο σώμα και σφίξε τις ωμοπλάτες.',
+        'Γύρνα αργά μέχρι να τεντώσουν τα χέρια, χωρίς να σε τραβήξει το λάστιχο.']),
+    ('Standing_Hip_Circles', ("Circonduzioni dell'anca in piedi", 'Hip Circles', 'Κύκλοι ισχίου όρθιος'), '', 'mobilita', 'principiante',
+     ['gluteal'], ['quadriceps', 'adductors'], [
+        "In piedi, unisci le mani davanti al petto e solleva un ginocchio davanti a te fino all'altezza dell'anca.",
+        "Apri bene il ginocchio di lato, comincia ad abbassarlo tenendolo aperto e poi riportalo piano in avanti fino a posare il piede. Il busto e la gamba d'appoggio restano fermi.",
+        'Ripeti alternando le gambe, senza fretta.'], [
+        'Standing, clasp your hands in front of your chest and lift one knee in front of you to hip height.',
+        'Open the knee wide to the side, start lowering it while it stays open, then ease it back to the front as your foot lands. Keep your torso and standing leg still.',
+        'Repeat, alternating legs, without rushing.'], [
+        'Όρθιος, ένωσε τα χέρια μπροστά στο στήθος και σήκωσε το ένα γόνατο μπροστά σου μέχρι το ύψος του γοφού.',
+        "Άνοιξε καλά το γόνατο στο πλάι, άρχισε να το κατεβάζεις ανοιχτό και μετά φέρ' το σιγά σιγά μπροστά μέχρι να πατήσει το πέλμα. Ο κορμός και το πόδι στήριξης μένουν ακίνητα.",
+        'Επανάλαβε εναλλάξ, χωρίς βιασύνη.']),
+    ('Knee_Jump', ('Salti dalle ginocchia', 'Knee Jumps', 'Άλματα από τα γόνατα'), '', 'pliometria', 'avanzato',
+     ['quadriceps', 'gluteal'], ['hamstring', 'calves', 'abs'], [
+        'In ginocchio su una superficie morbida, siediti sui talloni e porta le braccia indietro.',
+        'Slancia le braccia in avanti, spingi forte con le anche e salta: raccogli le ginocchia e porta i piedi sotto di te.',
+        'Atterra morbido in accosciata, su tutta la pianta dei piedi. Poi torna giù un ginocchio alla volta.'], [
+        'Kneel on a soft surface, sit back on your heels and swing your arms behind you.',
+        'Swing your arms forward, drive your hips hard and jump: tuck your knees and bring your feet under you.',
+        'Land softly in a squat with your whole foot on the floor. Then go back down one knee at a time.'], [
+        'Γονάτισε σε μαλακή επιφάνεια, κάθισε στις φτέρνες και φέρε τα χέρια πίσω.',
+        'Δώσε φόρα με τα χέρια μπροστά, σπρώξε δυνατά με τους γοφούς και πήδα: μάζεψε τα γόνατα και φέρε τα πέλματα κάτω από το σώμα.',
+        'Προσγειώσου απαλά σε βαθύ κάθισμα, με όλο το πέλμα στο πάτωμα. Μετά κατέβα ένα γόνατο τη φορά.']),
 ]
 
 

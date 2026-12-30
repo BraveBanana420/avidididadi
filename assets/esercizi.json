@@ -9364,5 +9364,151 @@
   ],
   "immagini": [],
   "nuovo": true
+ },
+ {
+  "id": "Superman_Pull",
+  "nome": "Superman con trazione",
+  "nome_en": "Supermen",
+  "nome_el": "Superman με έλξη",
+  "tipo": "forza",
+  "schema": "core",
+  "livello": "principiante",
+  "attrezzi": [],
+  "muscoli": [
+   "lower-back",
+   "upper-back"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "hamstring",
+   "deltoids",
+   "trapezius"
+  ],
+  "istruzioni": [
+   "A pancia in giù, solleva petto e gambe e guarda il pavimento. Tieni le braccia tese in avanti, con le mani vicine e i palmi verso terra.",
+   "Senza appoggiarti, apri le braccia di lato e portale verso i fianchi: intanto i palmi girano piano e in modo graduale.",
+   "Piega i gomiti e porta le mani sopra i glutei, con i palmi verso l'alto. Torna in avanti con lo stesso giro, tenendo petto e gambe sollevati."
+  ],
+  "istruzioni_en": [
+   "Lie face down, lift your chest and legs and look at the floor. Keep your arms straight in front of you, hands close together and palms facing the floor.",
+   "Without resting on the floor, sweep your arms out to the side and down towards your hips, turning your palms gradually as you go.",
+   "Bend your elbows and bring your hands above your glutes, palms facing up. Return along the same path, keeping your chest and legs lifted."
+  ],
+  "istruzioni_el": [
+   "Μπρούμυτα, σήκωσε στήθος και πόδια και κοίτα το πάτωμα. Κράτα τα χέρια τεντωμένα μπροστά, με τις παλάμες κοντά και προς το πάτωμα.",
+   "Χωρίς να ακουμπήσεις κάτω, άνοιξε τα χέρια στο πλάι και φέρε τα προς τους γοφούς, γυρίζοντας σταδιακά τις παλάμες.",
+   "Λύγισε τους αγκώνες και φέρε τα χέρια πάνω από τους γλουτούς, με τις παλάμες προς τα πάνω. Γύρνα μπροστά από την ίδια διαδρομή, με στήθος και πόδια σηκωμένα."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Banded_Bent_Over_Row",
+  "nome": "Rematore con elastico",
+  "nome_en": "Banded Bent Rows",
+  "nome_el": "Κωπηλατική με λάστιχο",
+  "tipo": "forza",
+  "schema": "trazione_orizzontale",
+  "livello": "principiante",
+  "attrezzi": [
+   [
+    "elastici"
+   ]
+  ],
+  "muscoli": [
+   "upper-back"
+  ],
+  "muscoli_secondari": [
+   "biceps",
+   "deltoids",
+   "trapezius"
+  ],
+  "istruzioni": [
+   "Metti i piedi sull'elastico alla larghezza delle anche e prendi un capo per mano. Piega un po' le ginocchia e inclina il busto in avanti, con la schiena dritta.",
+   "Tira le mani verso la vita tenendo i gomiti vicini al corpo e stringi le scapole.",
+   "Torna piano a braccia tese, senza farti tirare dall'elastico."
+  ],
+  "istruzioni_en": [
+   "Stand on the band with your feet hip-width apart and hold one end in each hand. Bend your knees slightly and lean your torso forward with a straight back.",
+   "Pull your hands towards your waist, keeping your elbows close to your body, and squeeze your shoulder blades.",
+   "Return slowly until your arms are straight, without letting the band pull you."
+  ],
+  "istruzioni_el": [
+   "Πάτησε το λάστιχο με τα πέλματα στο άνοιγμα των γοφών και κράτα μία άκρη σε κάθε χέρι. Λύγισε λίγο τα γόνατα και γείρε τον κορμό μπροστά, με ίσια πλάτη.",
+   "Τράβα τα χέρια προς τη μέση με τους αγκώνες κοντά στο σώμα και σφίξε τις ωμοπλάτες.",
+   "Γύρνα αργά μέχρι να τεντώσουν τα χέρια, χωρίς να σε τραβήξει το λάστιχο."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Standing_Hip_Circles",
+  "nome": "Circonduzioni dell'anca in piedi",
+  "nome_en": "Hip Circles",
+  "nome_el": "Κύκλοι ισχίου όρθιος",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "principiante",
+  "attrezzi": [],
+  "muscoli": [
+   "gluteal"
+  ],
+  "muscoli_secondari": [
+   "quadriceps",
+   "adductors"
+  ],
+  "istruzioni": [
+   "In piedi, unisci le mani davanti al petto e solleva un ginocchio davanti a te fino all'altezza dell'anca.",
+   "Apri bene il ginocchio di lato, comincia ad abbassarlo tenendolo aperto e poi riportalo piano in avanti fino a posare il piede. Il busto e la gamba d'appoggio restano fermi.",
+   "Ripeti alternando le gambe, senza fretta."
+  ],
+  "istruzioni_en": [
+   "Standing, clasp your hands in front of your chest and lift one knee in front of you to hip height.",
+   "Open the knee wide to the side, start lowering it while it stays open, then ease it back to the front as your foot lands. Keep your torso and standing leg still.",
+   "Repeat, alternating legs, without rushing."
+  ],
+  "istruzioni_el": [
+   "Όρθιος, ένωσε τα χέρια μπροστά στο στήθος και σήκωσε το ένα γόνατο μπροστά σου μέχρι το ύψος του γοφού.",
+   "Άνοιξε καλά το γόνατο στο πλάι, άρχισε να το κατεβάζεις ανοιχτό και μετά φέρ' το σιγά σιγά μπροστά μέχρι να πατήσει το πέλμα. Ο κορμός και το πόδι στήριξης μένουν ακίνητα.",
+   "Επανάλαβε εναλλάξ, χωρίς βιασύνη."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Knee_Jump",
+  "nome": "Salti dalle ginocchia",
+  "nome_en": "Knee Jumps",
+  "nome_el": "Άλματα από τα γόνατα",
+  "tipo": "forza",
+  "schema": "pliometria",
+  "livello": "avanzato",
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps",
+   "gluteal"
+  ],
+  "muscoli_secondari": [
+   "hamstring",
+   "calves",
+   "abs"
+  ],
+  "istruzioni": [
+   "In ginocchio su una superficie morbida, siediti sui talloni e porta le braccia indietro.",
+   "Slancia le braccia in avanti, spingi forte con le anche e salta: raccogli le ginocchia e porta i piedi sotto di te.",
+   "Atterra morbido in accosciata, su tutta la pianta dei piedi. Poi torna giù un ginocchio alla volta."
+  ],
+  "istruzioni_en": [
+   "Kneel on a soft surface, sit back on your heels and swing your arms behind you.",
+   "Swing your arms forward, drive your hips hard and jump: tuck your knees and bring your feet under you.",
+   "Land softly in a squat with your whole foot on the floor. Then go back down one knee at a time."
+  ],
+  "istruzioni_el": [
+   "Γονάτισε σε μαλακή επιφάνεια, κάθισε στις φτέρνες και φέρε τα χέρια πίσω.",
+   "Δώσε φόρα με τα χέρια μπροστά, σπρώξε δυνατά με τους γοφούς και πήδα: μάζεψε τα γόνατα και φέρε τα πέλματα κάτω από το σώμα.",
+   "Προσγειώσου απαλά σε βαθύ κάθισμα, με όλο το πέλμα στο πάτωμα. Μετά κατέβα ένα γόνατο τη φορά."
+  ],
+  "immagini": [],
+  "nuovo": true
  }
 ]
