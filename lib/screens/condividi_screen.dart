@@ -516,7 +516,7 @@ class _CondividiSessioneState extends State<_CondividiSessione> {
             battito: _serie.fc,
           ),
           kgTotali: kg,
-          esercizi: esercizi.take(5).toList(),
+          esercizi: esercizi,
           ripetizioni: riepilogo.ripetizioni,
           passoNuoto: passoNuoto,
         ),
@@ -2279,7 +2279,7 @@ class _Numero extends StatelessWidget {
 }
 
 /// L'immagine di una sessione: sport, titolo, numeri, il percorso se scelto,
-/// per la forza i primi esercizi.
+/// per la forza gli esercizi.
 class ImmagineSessione extends StatelessWidget {
   final Sessione sessione;
   final Percorso? percorso;
@@ -2349,37 +2349,7 @@ class ImmagineSessione extends StatelessWidget {
               ),
             )
           else if (esercizi.isNotEmpty)
-            Expanded(
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  for (final (nome, fatto) in esercizi)
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 6),
-                      child: Text.rich(
-                        TextSpan(
-                          children: [
-                            TextSpan(
-                              text: '$nome  ',
-                              style: t.bodyMedium?.copyWith(
-                                fontWeight: FontWeight.w700,
-                              ),
-                            ),
-                            TextSpan(
-                              text: fatto,
-                              style: t.bodySmall?.copyWith(
-                                color: scheme.onSurfaceVariant,
-                              ),
-                            ),
-                          ],
-                        ),
-                        maxLines: 1,
-                        overflow: TextOverflow.ellipsis,
-                      ),
-                    ),
-                ],
-              ),
-            )
+            Expanded(child: _ElencoEsercizi(esercizi))
           else if (grafico case final g?)
             Expanded(child: g)
           else
@@ -2395,6 +2365,60 @@ class ImmagineSessione extends StatelessWidget {
           ),
           const SizedBox(height: 16),
         ],
+      ),
+    );
+  }
+}
+
+/// Gli esercizi della seduta, uno per riga. Se sono tanti le righe si
+/// rimpiccioliscono per starci; oltre dieci gli ultimi diventano "+3".
+class _ElencoEsercizi extends StatelessWidget {
+  final List<(String, String)> esercizi; // nome, serie fatte
+  const _ElencoEsercizi(this.esercizi);
+
+  static const _massimo = 10;
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final tenue = t.bodySmall?.copyWith(
+      color: Theme.of(context).colorScheme.onSurfaceVariant,
+    );
+    final troppi = esercizi.length > _massimo;
+    final mostrati = troppi ? esercizi.take(_massimo - 1) : esercizi;
+    return LayoutBuilder(
+      builder: (context, spazio) => FittedBox(
+        fit: BoxFit.scaleDown,
+        alignment: Alignment.topLeft,
+        child: SizedBox(
+          width: spazio.maxWidth,
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              for (final (nome, fatto) in mostrati)
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 6),
+                  child: Text.rich(
+                    TextSpan(
+                      children: [
+                        TextSpan(
+                          text: '$nome  ',
+                          style: t.bodyMedium?.copyWith(
+                            fontWeight: FontWeight.w700,
+                          ),
+                        ),
+                        TextSpan(text: fatto, style: tenue),
+                      ],
+                    ),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
+                  ),
+                ),
+              if (troppi)
+                Text('+${esercizi.length - mostrati.length}', style: tenue),
+            ],
+          ),
+        ),
       ),
     );
   }

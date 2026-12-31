@@ -1,8 +1,11 @@
+import 'package:allenamenti_app/circuito.dart';
+import 'package:allenamenti_app/esecuzione.dart';
 import 'package:allenamenti_app/intervalli.dart';
 import 'package:allenamenti_app/models.dart';
 import 'package:allenamenti_app/registro_forza.dart';
 import 'package:allenamenti_app/riepilogo_forza.dart';
 import 'package:allenamenti_app/righe_forza.dart';
+import 'package:allenamenti_app/scheda.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Il circuito vero del 31 dicembre: finito con la freccia, quindi con tutti i
@@ -120,10 +123,10 @@ void main() {
     expect(r[2].titolo, 'Squat 2/2 x8');
   });
 
-  test('il circuito del 31 dicembre: 508 ripetizioni', () {
+  test('il circuito del 31 dicembre: 488 ripetizioni', () {
     const quante = {
       'Piegamenti sulle braccia': 15,
-      'Superman con trazione': 20,
+      'Superman con trazione': 15,
       'Piegamenti a presa stretta': 10,
       'Alzate a W a pancia in giù': 12,
       'Dead bug': 20,
@@ -138,7 +141,7 @@ void main() {
       for (final e in quante.entries) passo(e.key, '${e.value}', serie: '4'),
     ], giorno);
     final r = riepilogoForza(serie, fatti, const []);
-    expect(r.ripetizioni, 508);
+    expect(r.ripetizioni, 488);
     expect(r.esercizi, hasLength(7));
     final righe = righeForza(fatti, serie);
     expect(righe.first, (
@@ -146,5 +149,62 @@ void main() {
       titolo: 'Piegamenti sulle braccia x15',
     ));
     expect(righe.where((x) => x.giro.isNotEmpty), hasLength(4));
+  });
+
+  test('defaticamento per lato: nessun titolo di serie', () {
+    IntervalloFatto a(String nome) =>
+        t(nome, 30, fase: 'defaticamento', previsto: 30);
+    final r = righeForza([
+      a('Allungamento della spalla 1/2'),
+      a('Allungamento della spalla 1/2'),
+      a('Allungamento dei tricipiti 1/2'),
+      a('Allungamento dei tricipiti 1/2'),
+      a('Cobra'),
+    ], const {});
+    expect(r.every((x) => x.giro.isEmpty), isTrue);
+    expect(r.map((x) => x.titolo), [
+      'Allungamento della spalla · Lato destro',
+      'Allungamento della spalla · Lato sinistro',
+      'Allungamento dei tricipiti · Lato destro',
+      'Allungamento dei tricipiti · Lato sinistro',
+      'Cobra',
+    ]);
+  });
+
+  // Dai blocchi veri dell'allenamento: due giri con un esercizio per lato.
+  test('circuito con un esercizio per lato: un titolo per giro', () {
+    EsercizioScheda e(String nome, String rip) => EsercizioScheda(
+      esercizio: '',
+      nome: nome,
+      serie: 2,
+      ripetizioni: rip,
+      recuperoS: 10,
+      circuito: 1,
+      recuperoGiriS: 60,
+    );
+    final blocchi = blocchiDa(
+      passiCircuito('A', [
+        e('Squat', '20'),
+        e('Plank laterale', '30 s per lato'),
+        e('Mountain climber', '30'),
+      ], id: 'c'),
+    );
+    final fatti = intervalliDaTratti(
+      blocchi,
+      trattiDaTempi({
+        for (var k = 0; k < blocchi.length; k++) k: const Duration(seconds: 30),
+      }, giorno),
+    );
+    final r = righeForza(fatti, const {});
+    expect(r.map((x) => x.giro).where((g) => g.isNotEmpty), [
+      'Serie 1 di 2',
+      'Serie 2 di 2',
+    ]);
+    expect(r.map((x) => x.titolo).where((x) => x.startsWith('Plank')), [
+      'Plank laterale · Lato destro',
+      'Plank laterale · Lato sinistro',
+      'Plank laterale · Lato destro',
+      'Plank laterale · Lato sinistro',
+    ]);
   });
 }
