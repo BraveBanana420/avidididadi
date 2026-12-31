@@ -118,7 +118,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'leg_extension_muscoli': ('f22e80268361e4dfcafdaab80f8491dd10fb71eb259a1e4639c1a65f03c972a1', 423),
   'leg_press_muscoli': ('85b2b1a0c4a7535c56813708b9d5b0c976714242bafbe9d51a7e8165710da185', 444),
   'lento_avanti_muscoli': ('b57752b98b9c9c4aefcff1fd402c2dea79876b1efb494917d3555b11080379d4', 452),
-  'lento_elastico_muscoli': ('b9ea44d9472cc027a79b1152a4336f0e81606df0a36f9d671669bddcfacd9523', 383),
+  'lento_elastico_muscoli': ('4128148b7a695a6ccf57ea246b87e27daff9ba9ff0d9df01bf2e500319d58d4c', 382),
   'lento_manubri_muscoli': ('d381cae78e88418b4cf9617cbe0b2a712edaeccbadb40d89ea5a1dc5a35823b2', 396),
   'mezzaluna_muscoli': ('a15a8210d73c82e813cd2bf104d1a9d468be4c2577c7274f028ec6142b5faf2a', 774),
   'mountain_climber_muscoli': ('ffa8b4d5e13c13be9845665a08db1a3c4fddf27c2efd0e295e0bce94e015af8d', 471),
@@ -290,7 +290,7 @@ const pacchettiNellApp = <String, (String, int)>{
 
 /// Il numero del catalogo (esercizi e animazioni) compreso nell'app: ne vale
 /// uno scaricato solo se è più alto. Sale quando cambia l'impronta.
-const numeroCatalogo = 42;
+const numeroCatalogo = 43;
 // ignore: unused_element
 const _improntaCatalogo =
-    'df69e3c09a700cd1ce2e159d877ba13c7fd6d530a095031ed1f13aa69f4933d5';
+    '74e6fc4bd7f4f8e5c25c271509979ccfb0b38764ae8e966444f483fc90fbc8e8';
