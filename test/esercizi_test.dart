@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:allenamenti_app/animazioni_esercizi.dart';
 import 'package:allenamenti_app/csv.dart';
 import 'package:allenamenti_app/esercizi.dart';
@@ -5,6 +7,7 @@ import 'package:allenamenti_app/forza_agente.dart';
 import 'package:allenamenti_app/l10n/lingua.dart';
 import 'package:allenamenti_app/models.dart';
 import 'package:allenamenti_app/registro_forza.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -137,6 +140,23 @@ void main() {
         }
       }
       expect(esercizi.map((e) => e.id).toSet().length, esercizi.length);
+    });
+
+    test('ogni esercizio di forza ha la difficoltà da 1 a 10', () async {
+      final catalogo = jsonDecode(
+        await rootBundle.loadString('assets/esercizi.json'),
+      ) as List;
+      for (final e in catalogo.cast<Map<String, dynamic>>()) {
+        if (e['tipo'] == 'forza') {
+          expect(e['difficolta'], inInclusiveRange(1, 10), reason: e['id']);
+        } else {
+          expect(e['difficolta'], isNull, reason: e['id']);
+        }
+      }
+      // Un catalogo scaricato con un voto sbagliato: vale il livello.
+      final e = {...catalogo.first as Map<String, dynamic>};
+      expect(Esercizio.da({...e, 'difficolta': 40}).difficolta, 4);
+      expect(Esercizio.da({...e}..remove('difficolta')).difficolta, 4);
     });
 
     test('chi dice di cambiare lato è segnato come esercizio per lato', () {
