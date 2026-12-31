@@ -41,6 +41,7 @@ List<(String, String, String)> numeriSessione(
   Sessione s, {
   double kgTotali = 0,
   int passoNuoto = 0,
+  int ripetizioni = 0,
 }) {
   final r = passoNuoto > 0 && stessoSport(s.sport, 'Nuoto')
       ? passoNuoto / 60
@@ -51,6 +52,7 @@ List<(String, String, String)> numeriSessione(
       (l10n.tempo, '${s.durataMin ~/ 60}:${two(s.durataMin % 60)}', 'h')
     else if (s.durataMin > 0)
       (l10n.tempo, '${s.durataMin}', 'min'),
+    if (ripetizioni > 0) (l10n.ripetizioni, '$ripetizioni', ''),
     if (s.distanzaKm > 0)
       (
         l10n.distanza,
@@ -383,7 +385,7 @@ List<(String, int, bool)> progressiArrampicata(
 }
 
 /// Il poster: la scritta in alto, il numero gigante, cosa vuol dire e i tre
-/// numeri sotto. Forza: i kg sollevati; arrampicata: il grado più alto;
+/// numeri sotto. Forza: i kg sollevati, a corpo libero le ripetizioni; arrampicata: il grado più alto;
 /// altra attività: il nome; gli altri la distanza o il tempo.
 typedef DatiPoster = ({
   String etichetta,
@@ -397,6 +399,7 @@ DatiPoster posterDi(
   double kgTotali = 0,
   SedutaArrampicata? arrampicata,
   int passoNuoto = 0,
+  int ripetizioni = 0,
 }) {
   final etichetta = maiuscole(
     titoloSessione(s.sport, s.tipo).replaceAll(': ', ' · '),
@@ -413,6 +416,7 @@ DatiPoster posterDi(
       s,
       kgTotali: kgTotali,
       passoNuoto: passoNuoto,
+      ripetizioni: ripetizioni,
     ))
       if (n.$1 != nome) n,
   ].take(3).toList();
@@ -422,6 +426,15 @@ DatiPoster posterDi(
       grande: fmtNum(kgTotali.roundToDouble()),
       sotto: l10n.kgSollevatiTutto,
       numeri: senza(l10n.sollevati),
+    );
+  }
+  // A corpo libero i kg non ci sono: in grande le ripetizioni.
+  if (stessoSport(s.sport, 'Forza') && ripetizioni > 0) {
+    return (
+      etichetta: etichetta,
+      grande: '$ripetizioni',
+      sotto: l10n.ripetizioniInTutto,
+      numeri: senza(l10n.ripetizioni),
     );
   }
   if (arrampicata case final a? when a.gradoMax.isNotEmpty) {

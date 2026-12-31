@@ -2030,6 +2030,12 @@ class AppLocalizationsEl extends AppLocalizations {
   String get battitoMedio => 'Μέσοι παλμοί';
 
   @override
+  String get ripetizioniInTutto => 'επαναλήψεις συνολικά';
+
+  @override
+  String get iPiuDuri => 'Οι πιο δύσκολες';
+
+  @override
   String get sollevati => 'Σηκώθηκαν';
 
   @override
