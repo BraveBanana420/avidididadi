@@ -357,7 +357,7 @@ void main() {
     await tester.pump();
 
     expect(find.byType(AnelloPulse), findsOneWidget);
-    expect(find.text('tocca Fatto quando hai finito'), findsOneWidget);
+    expect(find.text('tocca Avanti quando hai finito'), findsOneWidget);
     expect(find.text(_notaLibera), findsNothing);
     await _chiudi(tester);
   });
@@ -407,7 +407,7 @@ void main() {
     // Niente cerchio grande anche senza fascia: il tempo è una barra sotto.
     expect(find.byType(AnelloPulse), findsNothing);
     expect(
-      tester.getTopLeft(find.text('tocca Fatto quando hai finito')).dy,
+      tester.getTopLeft(find.text('tocca Avanti quando hai finito')).dy,
       greaterThan(tester.getBottomLeft(figura).dy),
     );
     expect(find.textContaining('BATTITO'), findsNothing);
@@ -449,7 +449,7 @@ void main() {
     );
     await tester.tap(find.text('Inizia subito'));
     await tester.pump();
-    await tester.tap(find.text('Fatto'));
+    await tester.tap(find.text('Avanti'));
     await tester.pump();
     expect(find.text('Inserisci i dati a mano'), findsOneWidget);
     await _chiudi(tester);
@@ -469,7 +469,7 @@ void main() {
         await tester.tap(find.text('Inizia'));
         await tester.pump();
 
-        expect(find.text('tocca Fatto quando hai finito'), findsOneWidget);
+        expect(find.text('tocca Avanti quando hai finito'), findsOneWidget);
         expect(find.text(_notaLibera), libera ? findsNothing : findsOneWidget);
         await _chiudi(tester);
       },
@@ -550,7 +550,7 @@ void main() {
     await tester.pump(const Duration(seconds: 1));
     await tester.tap(find.text('Inizia subito'));
     await tester.pump();
-    await tester.tap(find.text('Fatto'));
+    await tester.tap(find.text('Avanti'));
     await tester.pump();
     expect(find.text('Chiudi'), findsOneWidget);
 

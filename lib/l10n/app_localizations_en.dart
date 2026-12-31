@@ -561,7 +561,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get nuotoLibero => 'Free swim';
 
   @override
-  String get toccaFattoQuandoHai => 'Tap \"Done\" when you\'ve finished.';
+  String get toccaFattoQuandoHai => 'Tap \"Next\" when you\'ve finished.';
 
   @override
   String get duePagine => 'Two pages';
@@ -2437,7 +2437,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get lavoroVuotoFincheNon =>
-      'Empty work = until you\'ve finished (a route, a problem): you tap \"Done\". Pause: between one rep and the next.';
+      'Empty work = until you\'ve finished (a route, a problem): you tap \"Next\". Pause: between one rep and the next.';
 
   @override
   String get intensitaOGrado => 'Intensity or grade';
@@ -4066,7 +4066,7 @@ class AppLocalizationsEn extends AppLocalizations {
   String get poiPassaSolo => 'then it moves on by itself';
 
   @override
-  String get toccaFattoQuandoHai2 => 'tap Done when you\'ve finished';
+  String get toccaFattoQuandoHai2 => 'tap Next when you\'ve finished';
 
   @override
   String guardaMovimento(Object p0) {
@@ -6300,7 +6300,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get tiGuidoEsercizioEsercizio =>
-      'I\'ll guide you exercise by exercise: tap \"Done\" when you finish, I\'ll count the rests and timed parts.';
+      'I\'ll guide you exercise by exercise: tap \"Next\" when you finish, I\'ll count the rests and timed parts.';
 
   @override
   String allenamentoPrevisto(Object p0) {

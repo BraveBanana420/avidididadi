@@ -563,7 +563,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get nuotoLibero => 'Nuoto libero';
 
   @override
-  String get toccaFattoQuandoHai => 'Tocca \"Fatto\" quando hai finito.';
+  String get toccaFattoQuandoHai => 'Tocca \"Avanti\" quando hai finito.';
 
   @override
   String get duePagine => 'Due pagine';
@@ -2445,7 +2445,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get lavoroVuotoFincheNon =>
-      'Lavoro vuoto = finché non hai finito (una via, un blocco): tocchi \"Fatto\". Pausa: tra una ripetizione e l\'altra.';
+      'Lavoro vuoto = finché non hai finito (una via, un blocco): tocchi \"Avanti\". Pausa: tra una ripetizione e l\'altra.';
 
   @override
   String get intensitaOGrado => 'Intensità o grado';
@@ -4079,7 +4079,7 @@ class AppLocalizationsIt extends AppLocalizations {
   String get poiPassaSolo => 'poi passa da solo';
 
   @override
-  String get toccaFattoQuandoHai2 => 'tocca Fatto quando hai finito';
+  String get toccaFattoQuandoHai2 => 'tocca Avanti quando hai finito';
 
   @override
   String guardaMovimento(Object p0) {
@@ -6326,7 +6326,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get tiGuidoEsercizioEsercizio =>
-      'Ti guido esercizio per esercizio: tocchi \"Fatto\" quando finisci, i recuperi e le parti a tempo li conto io.';
+      'Ti guido esercizio per esercizio: tocchi \"Avanti\" quando finisci, i recuperi e le parti a tempo li conto io.';
 
   @override
   String allenamentoPrevisto(Object p0) {

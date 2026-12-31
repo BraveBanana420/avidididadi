@@ -180,7 +180,7 @@ void main() {
         ),
       ];
     expect(state.forzaApp(copia)?.id, app.id);
-    expect(state.eserciziCircuitoDi(copia), hasLength(1));
+    expect(state.circuitoDi(copia)?.id, 'c');
   });
 
   test('una seduta ripresa tiene i tempi dei blocchi', () {

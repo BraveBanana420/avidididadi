@@ -32,6 +32,7 @@ import '../potenza.dart';
 import '../pulse.dart';
 import '../scarica_animazioni.dart';
 import '../registro_forza.dart';
+import '../righe_forza.dart';
 import '../scheda.dart';
 import '../sensori_bici.dart';
 import '../tema.dart';
@@ -1137,7 +1138,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
     );
   }();
 
-  void _avanti({bool saltato = false, bool daTimer = false}) {
+  void _avanti({bool daTimer = false}) {
     // Appena usciti dal cambio: è il secondo tocco su "Parti".
     if (!preparati &&
         (widget.tappa?.numero ?? 1) > 1 &&
@@ -1145,7 +1146,9 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
       return;
     }
     if (!preparati && _daRegistrare(i)) {
-      if (saltato) {
+      // Un tasto solo per "ho finito" e "lo salto": chi va avanti appena
+      // cominciato non l'ha fatto.
+      if (_tempoBlocco.inSeconds < secondiPerContare) {
         fatte.remove(i);
       } else {
         fatte[i] = _valoriDi(i);
@@ -2214,7 +2217,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
           ),
         // La maniglia per aprire l'app sopra l'allenamento.
         if (!preparati) _Maniglia(onApri: _apriApp),
-        // In basso: indietro, azione principale, +15 s o salta.
+        // In basso: indietro, azione principale e, nei recuperi, +15 s.
         Padding(
           padding: EdgeInsets.fromLTRB(12, preparati ? 8 : 0, 12, 16),
           child: Row(
@@ -2244,9 +2247,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                       ? Icons.play_arrow_rounded
                       : recupero
                       ? Icons.fast_forward_rounded
-                      : b.aTempo
-                      ? Icons.skip_next_rounded
-                      : Icons.check_rounded,
+                      : Icons.skip_next_rounded,
                   testo: inAmrap
                       ? l10n.crcGiroFatto
                       : _aspettaIlVia
@@ -2257,12 +2258,12 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                       ? l10n.saltaRecupero
                       : widget.tappa != null && i == blocchi.length - 1
                       ? _testoCambio
-                      : b.aTempo
-                      ? l10n.avanti
-                      : l10n.fatto,
+                      : l10n.avanti,
                 ),
               ),
-              if (!_aspettaIlVia) ...[
+              // Accanto non c'è un secondo "avanti": confonderebbe. Solo
+              // nell'AMRAP, dove il tasto grande conta i giri.
+              if (recupero || inAmrap) ...[
                 const SizedBox(width: 12),
                 IconButton.filledTonal(
                   tooltip: recupero ? l10n.n15SecondiPiu : l10n.salta,
@@ -2271,7 +2272,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                       ? null
                       : recupero
                       ? () => setState(() => extra += 15)
-                      : () => _avanti(saltato: true),
+                      : _avanti,
                   icon: recupero
                       ? Text(
                           '+15',

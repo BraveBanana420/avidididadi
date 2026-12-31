@@ -234,6 +234,69 @@ void main() {
     await t.pump(const Duration(seconds: 5));
   });
 
+  testWidgets('avanti con la freccia: le ripetizioni fatte restano', (t) async {
+    t.view.physicalSize = const Size(1080, 2340);
+    t.view.devicePixelRatio = 3;
+    addTearDown(t.view.reset);
+    final state = AppState();
+    final prima = state.serieFatte.length;
+    const esercizi = [
+      EsercizioScheda(
+        esercizio: 'Pushups',
+        nome: 'Piegamenti sulle braccia',
+        serie: 2,
+        ripetizioni: '20',
+        recuperoS: 0,
+        circuito: 1,
+      ),
+    ];
+    final nav = GlobalKey<NavigatorState>();
+    await t.pumpWidget(
+      MaterialApp(navigatorKey: nav, home: const Text('casa')),
+    );
+    nav.currentState!.push(
+      MaterialPageRoute<void>(
+        builder: (_) => EsecuzioneScreen(
+          state: state,
+          nome: 'B',
+          sport: 'Forza',
+          tipo: sceltaCircuito,
+          passi: passiCircuito('B', esercizi, id: 'c2'),
+        ),
+      ),
+    );
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    await t.tap(find.text('Inizia subito'));
+    await t.pump();
+    expect(find.text('Fatto'), findsNothing);
+    expect(find.byTooltip('Salta'), findsNothing);
+    // Il cronometro è quello vero: sei secondi di esercizio.
+    await t.runAsync(() => Future<void>.delayed(const Duration(seconds: 6)));
+    await t.tap(find.text('Avanti'));
+    await t.pump(const Duration(seconds: 1));
+    // Il secondo giro si lascia subito: quello è saltato davvero.
+    if (find.text('Salta recupero').evaluate().isNotEmpty) {
+      await t.tap(find.text('Salta recupero'));
+      await t.pump(const Duration(seconds: 1));
+    }
+    await t.tap(find.text('Avanti'));
+    await t.pump(const Duration(seconds: 2));
+    await t.runAsync(() async {
+      final salva = find.text('Chiudi');
+      await t.ensureVisible(salva);
+      await t.tap(salva);
+      for (var k = 0; k < 200 && nav.currentState!.canPop(); k++) {
+        await Future<void>.delayed(const Duration(milliseconds: 25));
+        await t.pump();
+      }
+    });
+    expect(prima, 0);
+    expect(state.serieFatte.map((s) => (s.serie, s.ripetizioni)), [(1, 20)]);
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 5));
+  });
+
   group('assistente', () {
     final domani = DateTime.now().add(const Duration(days: 1));
 

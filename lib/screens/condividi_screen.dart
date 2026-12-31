@@ -359,14 +359,14 @@ class _CondividiSessioneState extends State<_CondividiSessione> {
         : (aMano == null ? null : passoNuotatoDaTratti(aMano)) ?? 0;
     final forza = stessoSport(s.sport, 'Forza');
     final serie = forza
-        ? state.serieDel(s.data)
+        ? state.serieSeduta(s, tratti)
         : const <String, List<SerieFatta>>{};
     final kg = serie.values
         .expand((x) => x)
         .fold(0.0, (t, x) => t + x.ripetizioni * x.kg);
     final riepilogo = riepilogoForza(serie, forza ? tratti : const [], [
       if (forza) ...state.esercizi,
-    ], previsti: forza ? state.eserciziCircuitoDi(s) : const []);
+    ], previsti: forza ? state.circuitoDi(s)?.esercizi ?? const [] : const []);
     final esercizi = forza
         ? [for (final e in riepilogo.esercizi) (e.nome, e.serie)]
         : [
