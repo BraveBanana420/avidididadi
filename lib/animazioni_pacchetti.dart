@@ -7,6 +7,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'abduttori_macchina_muscoli': ('75a27d2f3a010f504c7ab210aeeae5104fc68f8241c086cb9ad0268d5eda6825', 399),
   'abduzioni_piedi_muscoli': ('deb266c8804b7e31a89078b29eddbc82d526cfed1c0cd5b8b3bc8e0590d95b2c', 411),
   'adduttori_macchina_muscoli': ('76a61a42b739e4ad7fafc59e16a829c8aec19d66dc3d876251f54819c7628909', 402),
+  'affondi_assistiti_muscoli': ('c4e89000dd4f33ba55a4f68a5094cffe421ac5885014b99615f15961ea35d5e7', 919),
   'affondi_avanti_muscoli': ('fb8b12e023febdb84e9600c0b036db8ed13c6a12aa5df9a310757709e4a7c186', 754),
   'affondi_bilanciere_muscoli': ('b29e6f1dc5410b6352fc466b0da00a98789e30db15472b3bd619823cbc04f314', 752),
   'affondi_goblet_muscoli': ('a9072554fa3831fe0fd657e519b324a3de9901576b6c6d64d11606464533af68', 703),
@@ -91,6 +92,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'girata_bilanciere_muscoli': ('9b2d6299a8f4524593c9655cfbdf95f055bb0f744aafcd7e70fcbda051a16922', 1026),
   'giro_kettlebell_muscoli': ('c1c9f9c8a3a5b04cc1357a7e2df5501f52afd6d81d2893e7fbcf92288acb521b', 551),
   'goblet_squat_muscoli': ('3972fabffec6bc92517b1d6d513a521ee53768638845313f804f59777fcf97d5', 487),
+  'good_morning_libero_muscoli': ('837f8db6355c9e895feb8f1b96a663e35c6969c830d049936f6c2b387da67a1c', 526),
   'guerriero_1_muscoli': ('29ce09fdd732841176bf3d6a5f4c8a20579a3ad76f06fd5065d058b8ccbdb36b', 680),
   'guerriero_2_muscoli': ('db488a6865c46f58f503e542f6ebac83e9e8ea28b7c95890fc9e567a1a0c7403', 657),
   'guerriero_3_muscoli': ('82804304d3c2a0ca85c7b5fdd61a4daf6f67d9d303a2ff1a76367d754b4bb979', 652),
@@ -226,6 +228,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'sprawl_muscoli': ('25f6ded11f9dbd9aca8d9a020eb1cca3d9d222f2617244e63b59dca7ec9f06cb', 763),
   'squat_muscoli': ('f104cada0d98d9e9391a124d1ca6f5b7b4d1f42f94c0eb76bff0d4b3a7098036', 587),
   'squat_affondo_muscoli': ('6ff0f46bcd36a86c7cb285568979feffad45cd22a30146cc2b04ec8bc969ecda', 1322),
+  'squat_assistito_muscoli': ('fae94e520d3eee3bd7802c49ea7b3f83b16cbc6c2537e6b730f3a7bb7dd077f5', 540),
   'squat_bilanciere_muscoli': ('69c4c17f33d44adc663f1acaacf4f19fc79107a36b918de5882b7c25f4f7f184', 516),
   'squat_cosacco_muscoli': ('83d49db32b100fcdcbff71a966fba7e3fa3b4c441e7b911db7403a1dcd4d9d93', 905),
   'squat_elastico_muscoli': ('aa988999f550b6fdbfead2aa7e4e9baa136ed3b5359e2079c0574e6727d6b2d2', 521),
@@ -274,7 +277,7 @@ const pacchettiNellApp = <String, (String, int)>{
 
 /// Il numero del catalogo (esercizi e animazioni) compreso nell'app: ne vale
 /// uno scaricato solo se è più alto. Sale quando cambia l'impronta.
-const numeroCatalogo = 35;
+const numeroCatalogo = 36;
 // ignore: unused_element
 const _improntaCatalogo =
-    'f28c50634fc48bd9416b312d03ca5f4f9b904ec9d3d71c933346433f3fbe429c';
+    'ae979f8363c8201e1725bef56b66f71dd5d56e7a2926581d540c23417b620227';
