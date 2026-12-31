@@ -218,6 +218,7 @@ Map<String, String> get nomiMuscoli => {
   'adductors': l10n.adduttori,
   'biceps': l10n.bicipiti,
   'calves': l10n.polpacci,
+  'tibialis': l10n.tibiali,
   'chest': l10n.petto,
   'forearm': l10n.avambracci,
   'gluteal': l10n.glutei,

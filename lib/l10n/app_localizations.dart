@@ -1465,6 +1465,12 @@ abstract class AppLocalizations {
   /// esercizi.dart
   ///
   /// In it, this message translates to:
+  /// **'Tibiali'**
+  String get tibiali;
+
+  /// esercizi.dart
+  ///
+  /// In it, this message translates to:
   /// **'Petto'**
   String get petto;
 

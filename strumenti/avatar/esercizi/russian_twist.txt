@@ -3,6 +3,7 @@
 muscoli obliqui addominali
 muscoli_secondari quadricipiti avambracci
 durata 3.4
+tre_d si
 gomiti_max 44
 attrezzo kettlebell
 presa lati

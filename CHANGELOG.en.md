@@ -2,6 +2,12 @@
 
 English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points, one line each. Greek: [CHANGELOG.el.md](CHANGELOG.el.md).
 
+## 1.9.1
+
+- Exercises: 13 new ones, including Nordic curl, barbell hip thrust, kettlebell swing, pistol squat and negative pull-ups, with animation and instructions.
+- Exercises: the shins too, the muscles at the front of the lower leg, with toe raises against the wall.
+- Animations: pull-ups straight up and down, and smoother movement in overhead press, shoulder press and thruster.
+
 ## 1.9.0
 
 - Strength plan: exercises follow the reps you actually do, easier or harder when needed.
