@@ -270,7 +270,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'torsione_sdraiato_muscoli': ('7fbe7f7dcdaf18d6de579d9644eb619f6ab03050dc4d7e0c3cc7a11c4d5a2b5d', 560),
   'torsione_seduto_muscoli': ('b5c55ac24e6d2cc41d897f268d9f9e4518af85b9a7ec8c4562b591a31686a5a4', 530),
   'trazioni_muscoli': ('303a6dae925c1f9af506f46b619f47e8db9bd733381c8d398af165c723f557f0', 405),
-  'trazioni_elastico_muscoli': ('853676dbf18c6d19288c6f8d1a1312193cd8e73486b69980012b07f1c5d256dd', 423),
+  'trazioni_elastico_muscoli': ('792cad8600d1ae8eaac2c1f39ae917952e42bb340089f8bd03de9adbb47e4aa6', 387),
   'trazioni_negative_muscoli': ('2cb0828b99223bb784b53896850f70b6631cadccedb90fd9688c25c52beaa615', 630),
   'trazioni_scapolari_muscoli': ('dac3feca9449c227cf3cc0fda9a3e39ffa61c493bd51bc96884593ce813bb9e8', 346),
   'trazioni_supine_muscoli': ('458543a451a4f8a2a9823ed683e8dd925f9b09c9e6b27a74f92eae155a0326e9', 386),
@@ -290,7 +290,7 @@ const pacchettiNellApp = <String, (String, int)>{
 
 /// Il numero del catalogo (esercizi e animazioni) compreso nell'app: ne vale
 /// uno scaricato solo se è più alto. Sale quando cambia l'impronta.
-const numeroCatalogo = 41;
+const numeroCatalogo = 42;
 // ignore: unused_element
 const _improntaCatalogo =
-    'b1bd429f1c3db92cc22ee42d20693b9382b9ceb6de61eee5c93eb3137052f117';
+    'df69e3c09a700cd1ce2e159d877ba13c7fd6d530a095031ed1f13aa69f4933d5';
