@@ -240,6 +240,16 @@ DateTime _lunedi(DateTime d) =>
 /// Prefisso degli id dei workout generati, per riconoscerli e sostituirli.
 const prefissoForza = 'forza_';
 
+/// Da quante ripetizioni (o secondi, per le tenute) un esercizio a corpo libero
+/// è ormai facile: di più non fa diventare più forti. Per la resistenza venti
+/// ripetizioni sono normali.
+int sogliaFacile(String esercizio, String obiettivo) => aTenuta(esercizio)
+    ? _secondiFacili
+    : math.max(
+        _ripetizioniFacili,
+        (_parametri[obiettivo] ?? _parametri['generale']!).ripCorpoLibero.$2,
+      );
+
 /// Crea i workout di forza per le sessioni Forza del [piano] dal giorno [da] in poi.
 /// I blocchi di 4 settimane si contano da [inizio].
 PianoForza generaPianoForza({
@@ -339,16 +349,9 @@ PianoForza generaPianoForza({
   RisultatoEsercizio? ultimoDi(String id) =>
       fatti.where((f) => f.$1.id == id).lastOrNull?.$2;
 
-  /// A corpo libero, con tante ripetizioni (o un minuto di tenuta) non si
-  /// diventa più forti: è ora di un esercizio più duro. Per la resistenza venti
-  /// ripetizioni sono normali.
   bool ormaiFacile(Esercizio e) {
     final x = e.corpoLibero ? ultimoDi(e.id) : null;
-    if (x == null) return false;
-    return x.media >=
-        (aTenuta(e.id)
-            ? _secondiFacili
-            : math.max(_ripetizioniFacili, par.ripCorpoLibero.$2));
+    return x != null && x.media >= sogliaFacile(e.id, obiettivo);
   }
 
   final primoLunedi = _lunedi(inizio);
@@ -459,6 +462,7 @@ PianoForza generaPianoForza({
       String intensita = '',
       String recupero = '',
       String note = '',
+      int circuito = 0,
     }) => WorkoutStep(
       id: id,
       sport: 'Forza',
@@ -475,6 +479,8 @@ PianoForza generaPianoForza({
       recuperoS: recupero,
       note: note,
       esercizio: e.id,
+      circuito: circuito,
+      recuperoGiriS: circuito > 0 ? _recuperoGiri : 0,
     );
 
     // Riscaldamento: qualche minuto di movimenti leggeri, ogni volta diversi.
@@ -523,6 +529,9 @@ PianoForza generaPianoForza({
     // Quelli ormai facili e già fatti in settimana vanno in fondo: tornano solo
     // se senza di loro la seduta resta corta.
     final coda = [for (final s in schemi) (s, false)];
+    // Gli esercizi facili rimasti, con quante serie: vedi il circuito in fondo.
+    final facili = <(Esercizio, int)>[];
+    final passiPrincipali = passi.length;
     for (var i = 0; i < coda.length; i++) {
       final (schema, rimandato) = coda[i];
       if (rimandato && scelti.length >= almeno && usato >= budget * 0.75) {
@@ -628,6 +637,8 @@ PianoForza generaPianoForza({
       scelti.add(e);
       scelte.fatto(e, data, blocco);
 
+      if (ormaiFacile(e)) facili.add((e, serie));
+
       final (lo, hi) = e.corpoLibero ? par.ripCorpoLibero : par.rip;
       final daFeedback = suPeso ? 0 : 2 * regolazione;
       int minimo = math.max(
@@ -683,6 +694,50 @@ PianoForza generaPianoForza({
           note: note,
         ),
       );
+    }
+
+    // Quelli facili senza uno più duro: aggiungere ripetizioni non serve, di
+    // fila e con poco recupero invece si fatica. Le ripetizioni restano ferme e,
+    // nello stesso tempo, ci sta un giro in più.
+    if (livello != 'principiante' && facili.length >= 2) {
+      final ids = {for (final (e, _) in facili) e.id};
+      final altri = [
+        for (final x in passi.skip(passiPrincipali))
+          if (!ids.contains(x.esercizio)) x,
+      ];
+      passi.removeRange(passiPrincipali, passi.length);
+      ordine = riscaldamento.length;
+      for (final x in altri) {
+        passi.add(x.conId(id, ordine: ++ordine));
+      }
+      final leggera = sb == 3 || gambeLeggere;
+      final serie = facili.map((f) => f.$2).reduce(math.min);
+      final giri = leggera ? serie : math.min(serie + 1, _giriMassimi);
+      for (final (i, (e, _)) in facili.indexed) {
+        final n = sogliaFacile(e.id, obiettivo);
+        passi.add(
+          passo(
+            'principale',
+            e,
+            serie: '$giri',
+            rip: switch ((aTenuta(e.id), e.lati)) {
+              (true, true) => l10n.secondiPerLato(n),
+              (true, false) => '$n s',
+              (false, true) => l10n.ripetizioniPerLato('$n-${n + 5}'),
+              (false, false) => '$n-${n + 5}',
+            },
+            intensita: l10n.n10Fatica(par.rpe),
+            recupero: '$_recuperoCircuito',
+            note: i > 0
+                ? ''
+                : [
+                    l10n.circuitoFacili,
+                    if (sb == 3) l10n.settimanaScaricoPiuLeggera,
+                  ].join(' '),
+            circuito: 1,
+          ),
+        );
+      }
     }
 
     // Mobilità finale sui muscoli allenati (e su anche e polpacci, per la corsa).
@@ -801,6 +856,9 @@ const _cambioEsercizio = 15; // secondi per mettersi in posizione
 const _saltoMassimo = 3; // voti in più, al massimo, lasciando uno facile
 const _ripetizioniFacili = 20; // da qui in su un esercizio è ormai facile
 const _secondiFacili = 60; // e una tenuta anche
+const _recuperoCircuito = 15; // secondi tra gli esercizi facili in circuito
+const _giriMassimi = 4; // di più, con venti ripetizioni, è troppo
+const _recuperoGiri = 60; // e tra un giro e l'altro
 const _ripetizioniMax = 25; // oltre non ha senso: serve un esercizio più duro
 
 /// I movimenti leggeri che aprono ogni seduta di forza, con quanti farne.

@@ -14143,6 +14143,30 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'Macchine, manubri e bilanciere'**
   String get bnvPalestraAiuto;
+
+  /// No description provided for @circuitoFacili.
+  ///
+  /// In it, this message translates to:
+  /// **'Questi ormai ti riescono facili: di fila e con poco recupero, invece di altre ripetizioni.'**
+  String get circuitoFacili;
+
+  /// No description provided for @cnsAttrezzoCosa.
+  ///
+  /// In it, this message translates to:
+  /// **'Prendi un paio di manubri o degli elastici, se vuoi diventare più forte.'**
+  String get cnsAttrezzoCosa;
+
+  /// No description provided for @cnsAttrezzoPerche.
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} esercizi a corpo libero ormai ti riescono facili: da qui si cresce soprattutto aggiungendo peso.'**
+  String cnsAttrezzoPerche(Object p0);
+
+  /// No description provided for @cnsAttrezzoTasto.
+  ///
+  /// In it, this message translates to:
+  /// **'Aggiungi un attrezzo'**
+  String get cnsAttrezzoTasto;
 }
 
 class _AppLocalizationsDelegate

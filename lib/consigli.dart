@@ -1,7 +1,10 @@
 import 'carico.dart';
+import 'esercizi.dart';
+import 'generatore_forza.dart';
 import 'models.dart';
 import 'obiettivo.dart';
 import 'recupero.dart';
+import 'registro_forza.dart';
 import 'riepilogo_condiviso.dart';
 import 'l10n/lingua.dart';
 import 'l10n/vocabolario.dart';
@@ -19,6 +22,7 @@ enum TipoConsiglio {
   bere,
   ripresa,
   sposta,
+  attrezzo,
 }
 
 /// Un consiglio: [cosa] fare e [perche], con i numeri veri.
@@ -254,11 +258,79 @@ Consiglio? _sposta(Spostamento? s) => s == null
         sposta: s,
       );
 
+/// Quanti esercizi a corpo libero devono essere ormai facili prima di
+/// consigliare un attrezzo.
+const faciliPerAttrezzo = 4;
+
+/// Chi chiude il consiglio dell'attrezzo non lo rivede per questi giorni.
+const giorniAttrezzo = 30;
+
+/// Attrezzi con cui si può aggiungere carico.
+const _conCarico = {
+  'manubri',
+  'kettlebell',
+  'bilanciere',
+  'dischi',
+  'palla_medica',
+  'elastici',
+  'mini_band',
+};
+
+/// Quanti esercizi a corpo libero fatti nell'ultimo mese sono ormai facili, per
+/// chi è già al livello più alto e non ha niente con cui aggiungere carico;
+/// 0 se il corpo libero basta ancora.
+int corpoLiberoFinito({
+  required List<RisultatoEsercizio> risultati,
+  required List<Esercizio> catalogo,
+  required Attrezzatura attrezzatura,
+  required String livello,
+  required String obiettivo,
+  required DateTime oggi,
+}) {
+  final palestra = {
+    for (final a in attrezzi)
+      if (a.palestra) a.chiave,
+  };
+  if (livello != 'avanzato' ||
+      attrezzatura.keys.any(
+        (a) => _conCarico.contains(a) || palestra.contains(a),
+      )) {
+    return 0;
+  }
+  final corpoLibero = {
+    for (final e in catalogo)
+      if (e.corpoLibero) e.id,
+  };
+  final meseFa = DateTime(oggi.year, oggi.month, oggi.day - 28);
+  // Conta l'ultima volta di ognuno.
+  final ultimi = {
+    for (final x in risultati)
+      if (x.data.isAfter(meseFa) && corpoLibero.contains(x.esercizio))
+        x.esercizio: x,
+  };
+  final facili = ultimi.values
+      .where((x) => x.media >= sogliaFacile(x.esercizio, obiettivo))
+      .length;
+  // Pochi su tanti: c'è ancora da fare con gli altri.
+  return facili >= faciliPerAttrezzo && facili * 3 >= ultimi.length
+      ? facili
+      : 0;
+}
+
+Consiglio? _attrezzo(int facili) => facili == 0
+    ? null
+    : Consiglio(
+        TipoConsiglio.attrezzo,
+        l10n.cnsAttrezzoCosa,
+        l10n.cnsAttrezzoPerche(facili),
+      );
+
 /// I consigli di oggi, dal più importante; al massimo [consigliMassimi].
 /// [previsti] sono le sedute di oggi ancora da fare (senza il riposo),
 /// [riposoOggi] dice se oggi in programma c'è il riposo, [rapporto] è il
 /// carico degli ultimi 7 giorni sulla media delle ultime 4 settimane,
-/// [settimana] e [piano] servono a capire se un giorno salta sempre.
+/// [settimana] e [piano] servono a capire se un giorno salta sempre, [facili]
+/// viene da [corpoLiberoFinito].
 List<Consiglio> consigliDelGiorno({
   required List<Sessione> sessioni,
   required List<PianoRiga> previsti,
@@ -268,6 +340,7 @@ List<Consiglio> consigliDelGiorno({
   bool riposoOggi = false,
   List<Slot> settimana = const [],
   List<PianoRiga> piano = const [],
+  int facili = 0,
 }) {
   final tutti = [
     _recupero(prontezza, previsti.isNotEmpty),
@@ -284,6 +357,7 @@ List<Consiglio> consigliDelGiorno({
         oggi: oggi,
       ),
     ),
+    _attrezzo(facili),
   ];
   return tutti.whereType<Consiglio>().take(consigliMassimi).toList();
 }

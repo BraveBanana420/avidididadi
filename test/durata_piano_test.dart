@@ -298,6 +298,66 @@ void main() {
       );
     });
 
+    test(
+      'il consiglio dell\'attrezzo, chiuso, non torna per un mese',
+      () async {
+        final s = AppState()..esercizi = await caricaEsercizi();
+        final oggi = soloData(DateTime.now());
+        final ieri = DateTime(oggi.year, oggi.month, oggi.day - 1);
+        final id = '$prefissoForza${isoData(ieri)}';
+        final facili = [
+          for (final e in s.esercizi)
+            if (e.tipo == 'forza' && e.corpoLibero && !aTenuta(e.id)) e,
+        ].take(5).toList();
+        s.profilo
+          ..obiettivo = 'generale'
+          ..livello = 'avanzato';
+        s.workout = [
+          for (final (i, e) in facili.indexed)
+            WorkoutStep(
+              id: id,
+              sport: 'Forza',
+              nome: 'A',
+              durataTot: 45,
+              ordine: i,
+              fase: 'principale',
+              descrizione: e.nome,
+              serie: '1',
+              ripetizioni: '20-25',
+              distanzaM: '',
+              durataMin: '',
+              intensita: '',
+              recuperoS: '',
+              note: '',
+              esercizio: e.id,
+            ),
+        ];
+        s.serieFatte = [
+          for (final e in facili)
+            SerieFatta(
+              data: ieri,
+              esercizio: e.id,
+              nome: e.nome,
+              serie: 1,
+              ripetizioni: 25,
+            ),
+        ];
+        bool consigliato() =>
+            s.consigliOggi.any((c) => c.tipo == TipoConsiglio.attrezzo);
+        expect(consigliato(), isTrue);
+        await s.chiudiConsigli();
+        s.profilo.consigliChiusi = null; // domani
+        expect(consigliato(), isFalse);
+        s.profilo.attrezzoRimandato = oggi; // passato il mese
+        expect(consigliato(), isTrue);
+        // Con un paio di manubri non serve più.
+        s.attrezzatura = {
+          'manubri': [5, 10],
+        };
+        expect(consigliato(), isFalse);
+      },
+    );
+
     test('Gio e Ali: il livello segue le ripetizioni, mai il primo '
         'mese', () async {
       Future<String> dopo({

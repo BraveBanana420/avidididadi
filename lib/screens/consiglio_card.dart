@@ -7,6 +7,7 @@ import '../l10n/lingua.dart';
 import '../l10n/vocabolario.dart';
 import '../models.dart';
 import '../pulse.dart';
+import 'attrezzatura_screen.dart';
 
 /// In Oggi: il consiglio del giorno, con cosa fare e perché. Si spegne dal
 /// Profilo e si nasconde fino a domani con la ×; niente se non c'è nulla.
@@ -22,6 +23,7 @@ class ConsiglioDelGiorno extends StatelessWidget {
     TipoConsiglio.bere: Icons.water_drop_rounded,
     TipoConsiglio.ripresa: Icons.replay_rounded,
     TipoConsiglio.sposta: Icons.event_repeat_rounded,
+    TipoConsiglio.attrezzo: Icons.fitness_center_rounded,
   };
 
   Future<void> _sposta(BuildContext context, Spostamento s) async {
@@ -93,6 +95,18 @@ class ConsiglioDelGiorno extends StatelessWidget {
                             onPressed: () => _sposta(context, s),
                             icon: const Icon(Icons.check_rounded, size: 18),
                             label: Text(l10n.cnsSpostaTasto),
+                          ),
+                        if (c.tipo == TipoConsiglio.attrezzo)
+                          TextButton.icon(
+                            onPressed: () => Navigator.push(
+                              context,
+                              MaterialPageRoute<void>(
+                                builder: (_) =>
+                                    AttrezzaturaScreen(state: state),
+                              ),
+                            ),
+                            icon: const Icon(Icons.add_rounded, size: 18),
+                            label: Text(l10n.cnsAttrezzoTasto),
                           ),
                       ],
                     ),

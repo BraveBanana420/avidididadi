@@ -8609,4 +8609,20 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bnvPalestraAiuto => 'Machines, dumbbells and a barbell';
+
+  @override
+  String get circuitoFacili =>
+      'These are easy for you now: back to back with little rest, instead of more reps.';
+
+  @override
+  String get cnsAttrezzoCosa =>
+      'Get a pair of dumbbells or resistance bands if you want to get stronger.';
+
+  @override
+  String cnsAttrezzoPerche(Object p0) {
+    return '$p0 bodyweight exercises are now easy for you: from here you improve mostly by adding weight.';
+  }
+
+  @override
+  String get cnsAttrezzoTasto => 'Add equipment';
 }
