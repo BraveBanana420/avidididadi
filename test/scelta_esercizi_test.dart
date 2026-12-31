@@ -43,6 +43,7 @@ void main() {
     DateTime? da,
     int settimane = 12,
     List<int> giorni = const [0, 2, 4],
+    int minuti = 45,
     String livello = 'principiante',
     Attrezzatura attrezzi = const {},
     Map<String, DateTime> arrivi = const {},
@@ -56,7 +57,7 @@ void main() {
             data: _giorno(w, g),
             fascia: 'Mattina',
             sport: 'Forza',
-            durataMin: 45,
+            durataMin: minuti,
           ),
     ],
     esercizi: esercizi,
@@ -228,5 +229,135 @@ void main() {
     final vecchio = Tabella.da('id,nuovo_dal\nA,\nB,2027-02-01\n');
     expect(arriviDa(vecchio), {'B': oggi});
     expect(arriviDa(null), isEmpty);
+  });
+
+  group('sempre al massimo', () {
+    const libero = {'A', 'B'};
+    RisultatoEsercizio r(
+      int giorno,
+      String id, {
+      EsitoEsercizio esito = EsitoEsercizio.superato,
+      bool aTempo = false,
+    }) => RisultatoEsercizio(_giorno(0, giorno), id, 15, esito, aTempo: aTempo);
+    bool prova(List<RisultatoEsercizio> x, {int il = 10, DateTime? dopo}) =>
+        sempreAlMassimo(x, libero, il: _giorno(0, il), dopo: dopo);
+    final tre = [
+      for (final g in [2, 4, 6])
+        for (final id in ['A', 'B']) r(g, id),
+    ];
+
+    test('tre sedute con tre quarti al massimo', () {
+      expect(prova(tre), isTrue);
+      expect(prova(tre.take(4).toList()), isFalse); // due sedute sole
+      const giusto = EsitoEsercizio.giusto;
+      // Cinque su sei bastano, quattro su sei no.
+      expect(prova([...tre.take(5), r(6, 'B', esito: giusto)]), isTrue);
+      expect(
+        prova([
+          ...tre.take(4),
+          for (final id in ['A', 'B']) r(6, id, esito: giusto),
+        ]),
+        isFalse,
+      );
+    });
+
+    test('pesi e tenute non contano, le sedute vecchie neanche', () {
+      expect(prova([...tre.take(5), r(6, 'Bilanciere')]), isFalse);
+      expect(prova([...tre.take(5), r(6, 'B', aTempo: true)]), isFalse);
+      expect(prova(tre, il: 40), isFalse);
+      expect(prova(tre, il: 5), isFalse); // un feedback dato in ritardo
+      expect(prova(tre, dopo: _giorno(0, 2)), isFalse);
+    });
+  });
+
+  group('esercizi ormai facili', () {
+    RisultatoEsercizio fatto(String id, double media, {int giorno = 0}) =>
+        RisultatoEsercizio(
+          _giorno(0, giorno),
+          id,
+          media,
+          EsitoEsercizio.superato,
+        );
+    List<String> squat(
+      List<Esercizio> catalogo,
+      List<RisultatoEsercizio> risultati, {
+      int settimane = 1,
+      List<int> giorni = const [0, 2, 4],
+    }) => [
+      for (final x in genera(
+        esercizi: catalogo,
+        settimane: settimane,
+        giorni: giorni,
+        livello: 'intermedio',
+        risultati: risultati,
+      ))
+        if (x.fase == 'principale' && x.esercizio.startsWith('S')) x.esercizio,
+    ];
+
+    test('da venti ripetizioni si passa a uno più duro, senza salti', () {
+      final catalogo = [
+        _finto('S4', 'squat', 4),
+        _finto('S7', 'squat', 7),
+        _finto('S10', 'squat', 10),
+        // Senza un affondo il suo posto lo prenderebbe un altro squat.
+        _finto('Affondo', 'affondo', 4),
+      ];
+      expect(squat(catalogo, [fatto('S4', 19)]), everyElement('S4'));
+      expect(squat(catalogo, [fatto('S4', 20)]), everyElement('S7'));
+      // Il solo più duro è troppo lontano: resta quello facile.
+      expect(
+        squat([catalogo[0], catalogo[2], catalogo[3]], [fatto('S4', 25)]),
+        everyElement('S4'),
+      );
+    });
+
+    test('senza uno più duro torna una volta a settimana', () {
+      final altri = [
+        for (final s in [
+          'spinta_orizzontale',
+          'cerniera',
+          'core',
+          'affondo',
+          'spinta_verticale',
+          'polpacci',
+          'braccia',
+          'spalle',
+        ])
+          for (var i = 0; i < 6; i++)
+            _finto('${s}_$i', s, 4, muscoli: ['petto']),
+      ];
+      final catalogo = [_finto('S4', 'squat', 4), ...altri];
+      expect(squat(catalogo, []).length, greaterThan(1));
+      expect(squat(catalogo, [fatto('S4', 25)]), ['S4']);
+    });
+
+    test('se la seduta resta corta l\'esercizio facile c\'è comunque', () {
+      final catalogo = [_finto('S4', 'squat', 4), _finto('C4', 'core', 4)];
+      expect(
+        squat(catalogo, [fatto('S4', 25)]).length,
+        squat(catalogo, []).length,
+      );
+    });
+  });
+
+  test('Ali: avanzato con sei sedute brevi, più esercizi e due serie', () {
+    ({int serie, int esercizi}) seduta(List<int> giorni) {
+      final p = genera(
+        esercizi: catalogo,
+        settimane: 2,
+        giorni: giorni,
+        minuti: 30,
+        livello: 'avanzato',
+      ).where((x) => x.fase == 'principale').toList();
+      return (
+        serie: int.parse(p.first.serie),
+        esercizi: p.length ~/ {for (final x in p) x.id}.length,
+      );
+    }
+
+    final sei = seduta([0, 1, 2, 3, 4, 5]), tre = seduta([0, 2, 4]);
+    expect(sei.serie, 2);
+    expect(tre.serie, 3);
+    expect(sei.esercizi, greaterThan(tre.esercizi));
   });
 }

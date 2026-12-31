@@ -339,6 +339,18 @@ PianoForza generaPianoForza({
   RisultatoEsercizio? ultimoDi(String id) =>
       fatti.where((f) => f.$1.id == id).lastOrNull?.$2;
 
+  /// A corpo libero, con tante ripetizioni (o un minuto di tenuta) non si
+  /// diventa più forti: è ora di un esercizio più duro. Per la resistenza venti
+  /// ripetizioni sono normali.
+  bool ormaiFacile(Esercizio e) {
+    final x = e.corpoLibero ? ultimoDi(e.id) : null;
+    if (x == null) return false;
+    return x.media >=
+        (aTenuta(e.id)
+            ? _secondiFacili
+            : math.max(_ripetizioniFacili, par.ripCorpoLibero.$2));
+  }
+
   final primoLunedi = _lunedi(inizio);
   DateTime inizioBlocco(int blocco) => DateTime(
     primoLunedi.year,
@@ -352,6 +364,7 @@ PianoForza generaPianoForza({
   final lunediBlocco = inizioBlocco(bloccoOra);
   final daQui = lunediBlocco.isBefore(da) ? lunediBlocco : da;
   final scelte = _Scelte();
+  final fattiDavvero = <(DateTime, String)>[];
   for (final x in precedenti) {
     if (x.fase != 'principale' || !x.id.startsWith(prefissoForza)) continue;
     final d = DateTime.tryParse(x.id.substring(prefissoForza.length));
@@ -359,6 +372,16 @@ PianoForza generaPianoForza({
         when d != null && d.isBefore(daQui) && !d.isBefore(primoLunedi)) {
       scelte.fatto(e, d, settimanaDi(d) ~/ 4);
     }
+    if (d != null && d.isBefore(da)) fattiDavvero.add((d, x.esercizio));
+  }
+
+  /// Se [e] c'è già nei sei giorni prima di [data]. Nei giorni passati conta la
+  /// seduta di allora, non quella ricalcolata adesso.
+  bool inSettimana(Esercizio e, DateTime data) {
+    final settePrima = DateTime(data.year, data.month, data.day - 7);
+    bool vicino(DateTime d) => d.isAfter(settePrima) && d.isBefore(data);
+    return fattiDavvero.any((f) => f.$2 == e.id && vicino(f.$1)) ||
+        scelte.giorniDi(e).any((d) => !d.isBefore(da) && vicino(d));
   }
 
   /// Con gli attrezzi la difficoltà è la tecnica, o quanta forza ci vuole prima
@@ -497,7 +520,14 @@ PianoForza generaPianoForza({
           !_sessioni[nomeSessione]!.contains('pliometria'))
         'pliometria',
     ];
-    for (final schema in schemi) {
+    // Quelli ormai facili e già fatti in settimana vanno in fondo: tornano solo
+    // se senza di loro la seduta resta corta.
+    final coda = [for (final s in schemi) (s, false)];
+    for (var i = 0; i < coda.length; i++) {
+      final (schema, rimandato) = coda[i];
+      if (rimandato && scelti.length >= almeno && usato >= budget * 0.75) {
+        break;
+      }
       final fatte = [...riscaldamento, ...scelti];
       // La scelta vale per tutto il blocco: è ripetendo lo stesso esercizio che
       // si vede il miglioramento.
@@ -516,6 +546,7 @@ PianoForza generaPianoForza({
           ritorno: ritorno,
           difficoltaPer: difficoltaPer,
           superato: (e) => ultimoDi(e.id)?.esito == EsitoEsercizio.superato,
+          ormaiFacile: ormaiFacile,
           appenaArrivato: (e) => arrivi[e.id]?.isAfter(arrivoMassimo) ?? false,
           scelte: scelte,
           data: data,
@@ -524,6 +555,10 @@ PianoForza generaPianoForza({
       }
       final e = scelto;
       if (e == null) continue;
+      if (!rimandato && ormaiFacile(e) && inSettimana(e, data)) {
+        coda.add((schema, true));
+        continue;
+      }
       var serie =
           par.serie +
           // Chi comincia fa una serie in meno solo nel primo mese.
@@ -533,11 +568,16 @@ PianoForza generaPianoForza({
               ? 1
               : 0);
       // Con poco tempo meglio più esercizi e una serie in meno: con tre serie
-      // in 30 minuti resterebbero fuori la schiena o l'addome.
+      // in 30 minuti resterebbero fuori la schiena o l'addome. Chi è avanzato
+      // ne tiene tre, ma non da cinque sedute in su: lì le serie ci sono già e
+      // manca la varietà.
       if (durata < _sedutaBreve &&
           par.serie <= 3 &&
           obiettivo != 'ipertrofia') {
-        serie = math.min(serie, livello == 'avanzato' ? 3 : 2);
+        serie = math.min(
+          serie,
+          livello == 'avanzato' && settimana.length < 5 ? 3 : 2,
+        );
       }
       final serieIntere = serie;
       if (sb == 3) serie--; // settimana di scarico
@@ -684,6 +724,9 @@ class _Scelte {
   void fatto(Esercizio e, DateTime data, int blocco) =>
       _fatti.add((data, blocco, e));
 
+  Iterable<DateTime> giorniDi(Esercizio e) =>
+      _fatti.where((f) => f.$3.id == e.id).map((f) => f.$1);
+
   /// L'ultimo blocco in cui c'era [e], -1 se mai.
   int ultimoBlocco(Esercizio e) =>
       _fatti.fold(-1, (b, f) => f.$3.id == e.id ? math.max(b, f.$2) : b);
@@ -755,6 +798,9 @@ const _sedutaBreve = 40; // minuti
 const _sedutaMinima = 30; // minuti: sotto, ogni secondo conta
 const _recuperoBreve = 45; // secondi
 const _cambioEsercizio = 15; // secondi per mettersi in posizione
+const _saltoMassimo = 3; // voti in più, al massimo, lasciando uno facile
+const _ripetizioniFacili = 20; // da qui in su un esercizio è ormai facile
+const _secondiFacili = 60; // e una tenuta anche
 const _ripetizioniMax = 25; // oltre non ha senso: serve un esercizio più duro
 
 /// I movimenti leggeri che aprono ogni seduta di forza, con quanti farne.
@@ -807,6 +853,7 @@ Esercizio? _scegli(
   required int sessione,
   required int Function(String schema, int blocco) difficoltaPer,
   required bool Function(Esercizio) superato,
+  required bool Function(Esercizio) ormaiFacile,
   required bool Function(Esercizio) appenaArrivato,
   required _Scelte scelte,
   required DateTime data,
@@ -846,9 +893,29 @@ Esercizio? _scegli(
       final caricati = opzioni.where((e) => !e.corpoLibero).toList();
       if (caricati.isNotEmpty) return migliore(caricati);
     }
-    final libere = opzioni.where((e) => e.corpoLibero).toList();
+    var libere = opzioni.where((e) => e.corpoLibero).toList();
     if (libere.isEmpty) return migliore(opzioni);
-    final giusta = difficoltaPer(s, blocco);
+    var giusta = difficoltaPer(s, blocco);
+    // Chi ne fa tante passa a uno almeno pari, senza salti: se non c'è, resta
+    // quello facile.
+    final facili = libere.where(ormaiFacile).map((e) => e.difficolta);
+    if (facili.isNotEmpty) {
+      final facile = facili.reduce(math.max);
+      final nuovi = [
+        for (final e in libere)
+          if (!ormaiFacile(e) &&
+              e.difficolta >= facile - 1 &&
+              e.difficolta <= math.max(giusta, facile + _saltoMassimo))
+            e,
+      ];
+      if (nuovi.isNotEmpty) {
+        libere = nuovi;
+        giusta = math.max(
+          giusta,
+          nuovi.map((e) => e.difficolta).reduce(math.min),
+        );
+      }
+    }
     final sotto = libere.where((e) => e.difficolta <= giusta).toList();
     // Niente di abbastanza facile: il più facile che c'è.
     final cima = sotto.isEmpty

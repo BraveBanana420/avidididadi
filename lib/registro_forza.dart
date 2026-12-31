@@ -267,12 +267,14 @@ class RisultatoEsercizio {
   final double media;
   final EsitoEsercizio esito;
   final double kg; // il peso più alto usato; 0 = a corpo libero o non scritto
+  final bool aTempo;
   const RisultatoEsercizio(
     this.data,
     this.esercizio,
     this.media,
     this.esito, {
     this.kg = 0,
+    this.aTempo = false,
   });
 }
 
@@ -319,8 +321,43 @@ List<RisultatoEsercizio> risultatiEsercizi(
             ? EsitoEsercizio.superato
             : EsitoEsercizio.giusto,
         kg: fatte.map((s) => s.kg).reduce((a, b) => a > b ? a : b),
+        aTempo: aTempo,
       ),
     );
   }
   return out..sort((a, b) => a.data.compareTo(b.data));
+}
+
+/// Vero se nelle ultime tre sedute con le serie segnate, fino al giorno [il],
+/// almeno tre quarti degli esercizi in [corpoLibero] sono arrivati al massimo.
+/// Con i pesi non conta: lì a crescere è il peso. Le tenute non hanno un
+/// massimo. Sedute prima di [dopo] o vecchie di un mese non dicono come si sta
+/// adesso.
+bool sempreAlMassimo(
+  List<RisultatoEsercizio> risultati,
+  Set<String> corpoLibero, {
+  required DateTime il,
+  DateTime? dopo,
+}) {
+  final meseFa = DateTime(il.year, il.month, il.day - 28);
+  final recenti = [
+    for (final x in risultati)
+      if (!x.data.isAfter(il) &&
+          x.data.isAfter(meseFa) &&
+          (dopo == null || x.data.isAfter(dopo)))
+        x,
+  ];
+  final date = {for (final x in recenti) x.data}.toList()..sort();
+  if (date.length < 3) return false;
+  final da = date[date.length - 3];
+  final contati = [
+    for (final x in recenti)
+      if (!x.data.isBefore(da) &&
+          corpoLibero.contains(x.esercizio) &&
+          !x.aTempo)
+        x,
+  ];
+  final superati = contati.where((x) => x.esito == EsitoEsercizio.superato);
+  // Con uno o due esercizi a corpo libero per seduta è troppo poco per dirlo.
+  return contati.length >= 6 && superati.length * 4 >= contati.length * 3;
 }
