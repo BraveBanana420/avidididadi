@@ -23,9 +23,9 @@ bacino 0.0000 0.5060 0.0000
 bacino_pitch 1.0000
 schiena 1.0000
 testa -0.0000
-mani_mondo 0.1700 0.8360 0.2400
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.9360 0.3300
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -1.0000 -0.0000
 pugno 0.0000
 respiro 0.0000
 tempo 0.100
@@ -33,9 +33,9 @@ bacino 0.0000 0.5060 0.0000
 bacino_pitch 1.0000
 schiena 1.0000
 testa -0.0000
-mani_mondo 0.1700 0.8360 0.2400
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.9360 0.3300
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -1.0000 -0.0000
 pugno 0.0000
 respiro 0.0000
 tempo 0.200
@@ -43,9 +43,9 @@ bacino 0.0000 0.5060 0.0000
 bacino_pitch 1.0000
 schiena 1.0000
 testa -0.0000
-mani_mondo 0.1700 0.8360 0.2400
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.9360 0.3300
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -1.0000 -0.0000
 pugno 0.0000
 respiro 0.0000
 tempo 0.300
@@ -53,9 +53,9 @@ bacino 0.0000 0.5060 0.0000
 bacino_pitch 1.0000
 schiena 1.0000
 testa -0.0000
-mani_mondo 0.1700 0.8360 0.2400
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.9360 0.3300
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -1.0000 -0.0000
 pugno 0.0000
 respiro 0.0000
 tempo 0.400
@@ -63,9 +63,9 @@ bacino 0.0000 0.5060 0.0021
 bacino_pitch 1.2690
 schiena 1.0000
 testa -0.0747
-mani_mondo 0.1700 0.8349 0.2436
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.9344 0.3341
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -1.0000 -0.0047
 pugno 0.0000
 respiro 0.0045
 tempo 0.500
@@ -73,9 +73,9 @@ bacino 0.0000 0.5059 0.0081
 bacino_pitch 2.0496
 schiena 1.0000
 testa -0.2915
-mani_mondo 0.1700 0.8315 0.2541
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.9298 0.3459
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.9998 -0.0183
 pugno 0.0000
 respiro 0.0175
 tempo 0.600
@@ -83,9 +83,9 @@ bacino 0.0000 0.5056 0.0177
 bacino_pitch 3.3025
 schiena 1.0000
 testa -0.6396
-mani_mondo 0.1700 0.8257 0.2708
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.9220 0.3647
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.9992 -0.0402
 pugno 0.0000
 respiro 0.0384
 tempo 0.700
@@ -93,9 +93,9 @@ bacino 0.0000 0.5049 0.0307
 bacino_pitch 4.9883
 schiena 1.0000
 testa -1.1079
-mani_mondo 0.1700 0.8174 0.2930
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.9109 0.3898
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.9976 -0.0696
 pugno 0.0000
 respiro 0.0665
 tempo 0.800
@@ -103,9 +103,9 @@ bacino 0.0000 0.5035 0.0466
 bacino_pitch 7.0678
 schiena 1.0000
 testa -1.6855
-mani_mondo 0.1700 0.8063 0.3202
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.8962 0.4202
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.9944 -0.1057
 pugno 0.0000
 respiro 0.1011
 tempo 0.900
@@ -113,9 +113,9 @@ bacino 0.0000 0.5012 0.0652
 bacino_pitch 9.5015
 schiena 1.0000
 testa -2.3615
-mani_mondo 0.1700 0.7920 0.3513
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.8776 0.4551
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.9890 -0.1478
 pugno 0.0000
 respiro 0.1417
 tempo 1.000
@@ -123,9 +123,9 @@ bacino 0.0000 0.4975 0.0860
 bacino_pitch 12.2500
 schiena 1.0000
 testa -3.1250
-mani_mondo 0.1700 0.7744 0.3858
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.8549 0.4936
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.9808 -0.1951
 pugno 0.0000
 respiro 0.1875
 tempo 1.100
@@ -133,9 +133,9 @@ bacino 0.0000 0.4924 0.1087
 bacino_pitch 15.2741
 schiena 1.0000
 testa -3.9650
-mani_mondo 0.1700 0.7530 0.4227
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.8277 0.5346
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.9691 -0.2466
 pugno 0.0000
 respiro 0.2379
 tempo 1.200
@@ -143,9 +143,9 @@ bacino 0.0000 0.4855 0.1329
 bacino_pitch 18.5343
 schiena 1.0000
 testa -4.8706
-mani_mondo 0.1700 0.7279 0.4611
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.7961 0.5771
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.9535 -0.3013
 pugno 0.0000
 respiro 0.2922
 tempo 1.300
@@ -153,9 +153,9 @@ bacino 0.0000 0.4767 0.1580
 bacino_pitch 21.9913
 schiena 1.0000
 testa -5.8309
-mani_mondo 0.1700 0.6989 0.5003
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.7600 0.6201
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.9336 -0.3582
 pugno 0.0000
 respiro 0.3499
 tempo 1.400
@@ -163,9 +163,9 @@ bacino 0.0000 0.4660 0.1836
 bacino_pitch 25.6057
 schiena 1.0000
 testa -6.8349
-mani_mondo 0.1700 0.6661 0.5392
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.7195 0.6627
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.9092 -0.4164
 pugno 0.0000
 respiro 0.4101
 tempo 1.500
@@ -173,9 +173,9 @@ bacino 0.0000 0.4532 0.2093
 bacino_pitch 29.3382
 schiena 1.0000
 testa -7.8717
-mani_mondo 0.1700 0.6297 0.5772
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.6750 0.7039
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.8802 -0.4747
 pugno 0.0000
 respiro 0.4723
 tempo 1.600
@@ -183,9 +183,9 @@ bacino 0.0000 0.4384 0.2347
 bacino_pitch 33.1494
 schiena 1.0000
 testa -8.9304
-mani_mondo 0.1702 0.5888 0.6141
-palmo -0.3492 -0.3016 0.4989
-gomiti 0.4506 -0.9968 -0.1021
+mani_mondo 0.0954 0.6255 0.7432
+palmo -0.9977 -0.0023 0.0000
+gomiti 0.3508 -0.8438 -0.5332
 pugno 0.0000
 respiro 0.5358
 tempo 1.700
@@ -193,9 +193,9 @@ bacino 0.0000 0.4218 0.2592
 bacino_pitch 37.0000
 schiena 1.0000
 testa -10.0000
-mani_mondo 0.1733 0.5259 0.6578
-palmo -0.3355 -0.3290 0.4793
-gomiti 0.4604 -0.9420 -0.1373
+mani_mondo 0.1014 0.5528 0.7840
+palmo -0.9586 -0.0414 0.0000
+gomiti 0.3645 -0.7589 -0.6049
 pugno 0.0000
 respiro 0.6000
 tempo 1.800
@@ -203,9 +203,9 @@ bacino 0.0000 0.4036 0.2826
 bacino_pitch 40.8506
 schiena 1.0000
 testa -11.0696
-mani_mondo 0.1820 0.4312 0.7115
-palmo -0.2976 -0.4048 0.4251
-gomiti 0.4874 -0.7903 -0.2348
+mani_mondo 0.1182 0.4475 0.8247
+palmo -0.8502 -0.1498 0.0000
+gomiti 0.4024 -0.5928 -0.6946
 pugno 0.0000
 respiro 0.6642
 tempo 1.900
@@ -213,9 +213,9 @@ bacino 0.0000 0.3840 0.3045
 bacino_pitch 44.6618
 schiena 1.0000
 testa -12.1283
-mani_mondo 0.1956 0.3179 0.7681
-palmo -0.2378 -0.5244 0.3397
-gomiti 0.5301 -0.5512 -0.3885
+mani_mondo 0.1447 0.3248 0.8593
+palmo -0.6794 -0.3206 0.0000
+gomiti 0.4622 -0.3633 -0.7897
 pugno 0.0000
 respiro 0.7277
 tempo 2.000
@@ -223,9 +223,9 @@ bacino 0.0000 0.3635 0.3246
 bacino_pitch 48.3943
 schiena 1.0000
 testa -13.1651
-mani_mondo 0.2117 0.2082 0.8187
-palmo -0.1674 -0.6652 0.2391
-gomiti 0.5804 -0.2696 -0.5696
+mani_mondo 0.1759 0.2089 0.8830
+palmo -0.4783 -0.5217 0.0000
+gomiti 0.5326 -0.1151 -0.8738
 pugno 0.0000
 respiro 0.7899
 tempo 2.100
@@ -233,9 +233,9 @@ bacino 0.0000 0.3425 0.3428
 bacino_pitch 52.0087
 schiena 1.0000
 testa -14.1691
-mani_mondo 0.2270 0.1207 0.8570
-palmo -0.1004 -0.7991 0.1435
-gomiti 0.6283 -0.0018 -0.7417
+mani_mondo 0.2055 0.1187 0.8956
+palmo -0.2870 -0.7130 0.0000
+gomiti 0.5996 0.1046 -0.9361
 pugno 0.0000
 respiro 0.8501
 tempo 2.200
@@ -243,9 +243,9 @@ bacino 0.0000 0.3213 0.3589
 bacino_pitch 55.4657
 schiena 1.0000
 testa -15.1294
-mani_mondo 0.2389 0.0637 0.8816
-palmo -0.0484 -0.9033 0.0691
-gomiti 0.6655 0.2066 -0.8757
+mani_mondo 0.2286 0.0616 0.9001
+palmo -0.1382 -0.8618 0.0000
+gomiti 0.6516 0.2644 -0.9743
 pugno 0.0000
 respiro 0.9078
 tempo 2.300
@@ -253,9 +253,9 @@ bacino 0.0000 0.3005 0.3729
 bacino_pitch 58.7259
 schiena 1.0000
 testa -16.0350
-mani_mondo 0.2463 0.0347 0.8944
-palmo -0.0164 -0.9673 0.0234
-gomiti 0.6883 0.3346 -0.9579
+mani_mondo 0.2428 0.0337 0.9006
+palmo -0.0467 -0.9533 0.0000
+gomiti 0.6836 0.3564 -0.9928
 pugno 0.0000
 respiro 0.9621
 tempo 2.400
@@ -263,9 +263,9 @@ bacino 0.0000 0.2805 0.3848
 bacino_pitch 61.7500
 schiena 1.0000
 testa -16.8750
-mani_mondo 0.2494 0.0246 0.8992
-palmo -0.0026 -0.9947 0.0038
-gomiti 0.6981 0.3895 -0.9932
+mani_mondo 0.2488 0.0244 0.9002
+palmo -0.0075 -0.9925 0.0000
+gomiti 0.6974 0.3933 -0.9990
 pugno 0.0000
 respiro 1.0000
 tempo 2.500
@@ -413,9 +413,9 @@ bacino 0.0000 0.2818 0.3840
 bacino_pitch 61.5566
 schiena 1.0000
 testa -16.8213
-mani_mondo 0.2493 0.0249 0.8990
-palmo -0.0031 -0.9938 0.0044
-gomiti 0.6978 0.3876 -0.9920
+mani_mondo 0.2486 0.0246 0.9002
+palmo -0.0089 -0.9911 0.0000
+gomiti 0.6969 0.3921 -0.9989
 pugno 0.0000
 respiro 1.0000
 tempo 4.000
@@ -423,9 +423,9 @@ bacino 0.0000 0.3071 0.3686
 bacino_pitch 57.7010
 schiena 1.0000
 testa -15.7503
-mani_mondo 0.2444 0.0415 0.8914
-palmo -0.0244 -0.9511 0.0349
-gomiti 0.6825 0.3023 -0.9372
+mani_mondo 0.2392 0.0401 0.9006
+palmo -0.0698 -0.9302 0.0000
+gomiti 0.6756 0.3337 -0.9885
 pugno 0.0000
 respiro 0.9450
 tempo 4.100
@@ -433,9 +433,9 @@ bacino 0.0000 0.3332 0.3501
 bacino_pitch 53.5419
 schiena 1.0000
 testa -14.5950
-mani_mondo 0.2328 0.0920 0.8694
-palmo -0.0754 -0.8493 0.1077
-gomiti 0.6462 0.0985 -0.8062
+mani_mondo 0.2166 0.0897 0.8983
+palmo -0.2153 -0.7847 0.0000
+gomiti 0.6246 0.1829 -0.9556
 pugno 0.0000
 respiro 0.8757
 tempo 4.200
@@ -443,9 +443,9 @@ bacino 0.0000 0.3591 0.3286
 bacino_pitch 49.1765
 schiena 1.0000
 testa -13.3824
-mani_mondo 0.2152 0.1872 0.8280
-palmo -0.1524 -0.6953 0.2177
-gomiti 0.5912 -0.2095 -0.6082
+mani_mondo 0.1825 0.1871 0.8866
+palmo -0.4353 -0.5647 0.0000
+gomiti 0.5476 -0.0644 -0.8891
 pugno 0.0000
 respiro 0.8029
 tempo 4.300
@@ -453,9 +453,9 @@ bacino 0.0000 0.3838 0.3047
 bacino_pitch 44.7019
 schiena 1.0000
 testa -12.1394
-mani_mondo 0.1958 0.3167 0.7687
-palmo -0.2371 -0.5258 0.3387
-gomiti 0.5307 -0.5483 -0.3904
+mani_mondo 0.1450 0.3235 0.8596
+palmo -0.6774 -0.3226 0.0000
+gomiti 0.4629 -0.3606 -0.7906
 pugno 0.0000
 respiro 0.7284
 tempo 4.400
@@ -463,9 +463,9 @@ bacino 0.0000 0.4067 0.2788
 bacino_pitch 40.2153
 schiena 1.0000
 testa -10.8931
-mani_mondo 0.1802 0.4487 0.7022
-palmo -0.3056 -0.3889 0.4365
-gomiti 0.4817 -0.8223 -0.2142
+mani_mondo 0.1147 0.4667 0.8182
+palmo -0.8731 -0.1269 0.0000
+gomiti 0.3944 -0.6257 -0.6789
 pugno 0.0000
 respiro 0.6536
 tempo 4.500
@@ -473,9 +473,9 @@ bacino 0.0000 0.4271 0.2518
 bacino_pitch 35.8137
 schiena 1.0000
 testa -9.6705
-mani_mondo 0.1718 0.5488 0.6432
-palmo -0.3421 -0.3159 0.4887
-gomiti 0.4557 -0.9682 -0.1204
+mani_mondo 0.0985 0.5788 0.7712
+palmo -0.9773 -0.0227 0.0000
+gomiti 0.3579 -0.7933 -0.5806
 pugno 0.0000
 respiro 0.5802
 tempo 4.600
@@ -483,9 +483,9 @@ bacino 0.0000 0.4446 0.2244
 bacino_pitch 31.5943
 schiena 1.0000
 testa -8.4984
-mani_mondo 0.1700 0.6065 0.5990
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -0.9999 -0.1000
+mani_mondo 0.0950 0.6468 0.7274
+palmo -0.9999 -0.0001 0.0000
+gomiti 0.3500 -0.8607 -0.5090
 pugno 0.0000
 respiro 0.5099
 tempo 4.700
@@ -493,9 +493,9 @@ bacino 0.0000 0.4591 0.1978
 bacino_pitch 27.6541
 schiena 1.0000
 testa -7.4039
-mani_mondo 0.1700 0.6464 0.5604
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.6954 0.6857
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.8937 -0.4486
 pugno 0.0000
 respiro 0.4442
 tempo 4.800
@@ -503,9 +503,9 @@ bacino 0.0000 0.4707 0.1730
 bacino_pitch 24.0903
 schiena 1.0000
 testa -6.4140
-mani_mondo 0.1700 0.6801 0.5231
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.7368 0.6452
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.9199 -0.3922
 pugno 0.0000
 respiro 0.3848
 tempo 4.900
@@ -513,9 +513,9 @@ bacino 0.0000 0.4794 0.1508
 bacino_pitch 21.0000
 schiena 1.0000
 testa -5.5556
-mani_mondo 0.1700 0.7074 0.4892
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.7706 0.6080
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.9397 -0.3420
 pugno 0.0000
 respiro 0.3333
 tempo 5.000
@@ -523,9 +523,9 @@ bacino 0.0000 0.4868 0.1288
 bacino_pitch 17.9806
 schiena 1.0000
 testa -4.7168
-mani_mondo 0.1700 0.7323 0.4547
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.8017 0.5700
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.9564 -0.2920
 pugno 0.0000
 respiro 0.2830
 tempo 5.100
@@ -533,9 +533,9 @@ bacino 0.0000 0.4935 0.1045
 bacino_pitch 14.7012
 schiena 1.0000
 testa -3.8059
-mani_mondo 0.1700 0.7572 0.4158
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.8331 0.5269
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.9715 -0.2369
 pugno 0.0000
 respiro 0.2284
 tempo 5.200
@@ -543,9 +543,9 @@ bacino 0.0000 0.4988 0.0793
 bacino_pitch 11.3658
 schiena 1.0000
 testa -2.8794
-mani_mondo 0.1700 0.7802 0.3748
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.8624 0.4813
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.9837 -0.1799
 pugno 0.0000
 respiro 0.1728
 tempo 5.300
@@ -553,9 +553,9 @@ bacino 0.0000 0.5025 0.0551
 bacino_pitch 8.1788
 schiena 1.0000
 testa -1.9941
-mani_mondo 0.1700 0.8000 0.3345
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.8879 0.4363
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.9922 -0.1250
 pugno 0.0000
 respiro 0.1196
 tempo 5.400
@@ -563,9 +563,9 @@ bacino 0.0000 0.5047 0.0334
 bacino_pitch 5.3445
 schiena 1.0000
 testa -1.2068
-mani_mondo 0.1700 0.8156 0.2977
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.9085 0.3950
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.9971 -0.0758
 pugno 0.0000
 respiro 0.0724
 tempo 5.500
@@ -573,9 +573,9 @@ bacino 0.0000 0.5057 0.0159
 bacino_pitch 3.0671
 schiena 1.0000
 testa -0.5742
-mani_mondo 0.1700 0.8268 0.2677
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.9235 0.3612
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -0.9993 -0.0361
 pugno 0.0000
 respiro 0.0345
 tempo 5.600
@@ -583,9 +583,9 @@ bacino 0.0000 0.5060 0.0042
 bacino_pitch 1.5508
 schiena 1.0000
 testa -0.1530
-mani_mondo 0.1700 0.8337 0.2474
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.9328 0.3384
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -1.0000 -0.0096
 pugno 0.0000
 respiro 0.0092
 tempo 5.700
@@ -593,9 +593,9 @@ bacino 0.0000 0.5060 0.0000
 bacino_pitch 1.0000
 schiena 1.0000
 testa -0.0000
-mani_mondo 0.1700 0.8360 0.2400
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.9360 0.3300
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -1.0000 -0.0000
 pugno 0.0000
 respiro 0.0000
 tempo 5.800
@@ -603,9 +603,9 @@ bacino 0.0000 0.5060 0.0000
 bacino_pitch 1.0000
 schiena 1.0000
 testa -0.0000
-mani_mondo 0.1700 0.8360 0.2400
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.9360 0.3300
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -1.0000 -0.0000
 pugno 0.0000
 respiro 0.0000
 tempo 5.900
@@ -613,8 +613,8 @@ bacino 0.0000 0.5060 0.0000
 bacino_pitch 1.0000
 schiena 1.0000
 testa -0.0000
-mani_mondo 0.1700 0.8360 0.2400
-palmo -0.3500 -0.3000 0.5000
-gomiti 0.4500 -1.0000 -0.1000
+mani_mondo 0.0950 0.9360 0.3300
+palmo -1.0000 0.0000 0.0000
+gomiti 0.3500 -1.0000 -0.0000
 pugno 0.0000
 respiro 0.0000

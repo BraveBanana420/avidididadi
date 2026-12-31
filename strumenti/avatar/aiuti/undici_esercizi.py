@@ -67,13 +67,12 @@ def nordic_curl():
     A1=[(0,0),(.3,0),(3.1,72),(3.35,72),(4.9,20),(5.7,0),(6,0)]
     def p(i):
         t=i*T/N; g=float(curva(t,A1)); r=radians(g); y=.065+.441*cos(r); z=.441*sin(r)+.0
-        # spalle: 0.49 oltre il bacino, sulla stessa linea
-        sp=A([.19,y+.47*cos(r),z+.47*sin(r)])
         k=sm((g-30)/34)                                      # le mani lasciano il petto e vanno verso terra
-        petto=A([.17,y+.33*cos(r)+.06*sin(r)*0-.24*sin(r)*1.0,z+.33*sin(r)+.24*cos(r)]); terra=A([.25,.023,.90])
+        petto=A([.095,y+.43*cos(r)-.33*sin(r),z+.43*sin(r)+.33*cos(r)])   # come in fondo allo squat: gomiti piegati, mani vicine davanti al petto
+        terra=A([.25,.023,.90])
         h=petto*(1-k)+terra*k
-        return testo({'bacino':(0,y,z),'bacino_pitch':g+1,'schiena':1,'testa':-20*g/72,'mani_mondo':h,'palmo':S((-.35,-.3,.5),(0,-1,0),k),
-          'gomiti':S((.45,-1,-.1),(.7,.4,-1),k),'pugno':0,'respiro':min(1,g/60)})
+        return testo({'bacino':(0,y,z),'bacino_pitch':g+1,'schiena':1,'testa':-20*g/72,'mani_mondo':h,'palmo':S((-1,0,0),(0,-1,0),k),
+          'gomiti':S((.35,-cos(r),-sin(r)),(.7,.4,-1),k),'pugno':0,'respiro':min(1,g/60)})
     scrivi('nordic_curl',f'''# nordic curl: in ginocchio con le caviglie bloccate, il corpo dritto scende piano; le mani frenano e aiutano a risalire
 muscoli femorali
 muscoli_secondari glutei polpacci lombari
@@ -129,9 +128,9 @@ pezzo fermo tubo -0.81 0.32 0.24 -0.81 0 0.24 0.02'''
 PIEDE=.447
 
 def lat_elastico():
-    T=3.2; N=32; f=giusu(T,.95,.25,1.5,.2)
+    GANCIO=A([.02,2.05,.50]); FINE=A([.27,1.0,.17]); T=3.2; N=32; f=giusu(T,.95,.25,1.5,.2)
     def p(i):
-        s=f(i*T/N); h=[float(np.interp(s,[0,.35,.7,1],x)) for x in([.20,.27,.29,.27],[1.545,1.36,1.13,.98],[.30,.31,.24,.17])]
+        s=f(i*T/N); h=FINE+(GANCIO-FINE)*.42*(1-s)      # la mano va e viene sulla retta che passa dal gancio: l'elastico tira sempre in quella direzione
         return testo({'bacino':(0,.506,-.02*s),'bacino_pitch':6-9*s,'schiena':2-5*s,'testa':-8+4*s,'mani_mondo':h,'scapole':(.03-.045*s,-.02*s),
           'gomiti':S((.6,-1,.1),(.75,-1,-.35),s),'respiro':1-s})
     scrivi('lat_elastico',f'''# lat pulldown con elastico: in ginocchio davanti a un gancio alto, le mani scendono ai lati del petto
@@ -142,17 +141,17 @@ durata {T}
 pugno 1
 camera_yaw 128
 camera_altezza 7
-camera_centro 0 1.02 0.25
-zoom 0.86
+camera_centro 0 1.07 0.10
+zoom 0.82
 piedi 0.10 0.178 -0.425
 piedi_pitch 92
 ginocchia 0 -1 0.6
 palmo 0 0 0.5
-pezzo fermo scatola 0 1.05 0.90 0.60 1.05 0.03 0 ferro
-pezzo fermo tubo 0 1.95 0.87 0 1.95 0.80 0.014 nero
-pezzo fermo tubo -0.035 1.95 0.80 0.035 1.95 0.80 0.014 nero
-pezzo mano_dx cavo 0 0 0 0.02 1.95 0.80 0.007 rosso
-pezzo mano_sx cavo 0 0 0 -0.02 1.95 0.80 0.007 rosso''',N,T,p)
+pezzo fermo scatola 0 1.10 0.60 0.60 1.10 0.03 0 ferro
+pezzo fermo tubo 0 2.05 0.57 0 2.05 0.50 0.014 nero
+pezzo fermo tubo -0.035 2.05 0.50 0.035 2.05 0.50 0.014 nero
+pezzo mano_dx cavo 0 0 0 0.02 2.05 0.50 0.007 rosso
+pezzo mano_sx cavo 0 0 0 -0.02 2.05 0.50 0.007 rosso''',N,T,p)
 
 def leggi_trazioni():
     """le pose della salita di trazioni.txt, ordinate per altezza del bacino: le negative fanno la stessa strada, piu' piano"""
@@ -201,13 +200,13 @@ ginocchia 0.1 0 1
 palmo 0 0 0.5''',N,T,p)
 
 def hip_thrust():
-    T=3.4; N=34; f=giusu(T,.9,.45,1.3,.25)
+    T=3.4; N=34; f=giusu(T,.9,.45,1.3,.25); B=[A([0,.5,.1])]*N
     def p(i):
         s=f(i*T/N); g=-42-48*s; r=radians(-g)               # inclinazione del busto: -90 = orizzontale
         l=.40; y=.520-l*cos(r); z=-.36+l*sin(r)+.062*(1-s)
-        b=A([0,y,z])+(.150-.040*s)*A([0,sin(r),cos(r)])+A([0,.012*(1-s),.02])
+        b=B[i]
         return testo({'bacino':(0,y,z),'bacino_pitch':g,'schiena':4-4*s,'testa':20-2*s,'mani_mondo':(.36,b[1],b[2]),'respiro':1-s})
-    scrivi('hip_thrust',f'''# hip thrust: schiena sulla panca, bilanciere sul bacino, i glutei lo spingono in alto
+    testa=f'''# hip thrust: schiena sulla panca, bilanciere sul bacino, i glutei lo spingono in alto
 muscoli glutei
 muscoli_secondari femorali quadricipiti
 durata {T}
@@ -228,7 +227,19 @@ pezzo mani tubo -0.20 0 0 0.20 0 0 0.042 imbottito
 pezzo mani tubo -0.78 0 0 -0.73 0 0 0.21 nero
 pezzo mani tubo 0.73 0 0 0.78 0 0 0.21 nero
 pezzo mani tubo -0.80 0 0 -0.78 0 0 0.130 rosso
-pezzo mani tubo 0.78 0 0 0.80 0 0 0.130 rosso''',N,T,p)
+pezzo mani tubo 0.78 0 0 0.80 0 0 0.130 rosso'''
+    scrivi('hip_thrust',testa,N,T,p); P,tri,G=esporta('hip_thrust',N); D=[]
+    for i in range(N):                                      # il cuscino sta nella piega dell'anca: bisettrice tra pancia e coscia, a contatto con la pelle
+        H=(G[i,2,0]+G[i,3,0])/2; K_=(G[i,2,1]+G[i,3,1])/2; g=radians(42+48*f(i*T/N)); su=A([0,cos(g),-sin(g)]); d=nr(su+nr((K_-H)*A([0,1,1])))
+        fr=A([0,sin(g),cos(g)]); d=d if d@fr>0 else -d
+        d=nr(d+fr*.6) if abs(su@nr(K_-H))>.9 else d
+        V=P[i][np.concatenate([tri[0],tri[30],tri[31]])].reshape(-1,3); V=V[abs(V[:,0])<.21][:,1:]
+        x=.40
+        while x>.05 and np.linalg.norm(V-(H+d*x)[1:],axis=1).min()>CUSCINO-.004: x-=.001
+        D.append((H,d,x))
+    for i in range(N): B[i]=D[i][0]+D[i][1]*D[i][2]
+    scrivi('hip_thrust',testa,N,T,p); print('altezza del cuscino sulla piega',[round(x[2],3) for x in D],[x[1].round(2).tolist()[1:] for x in D[::4]])
+CUSCINO=.042
 
 def pistol_squat():
     T=4.6; N=66; f=giusu(T,1.9,.2,1.6,.3)

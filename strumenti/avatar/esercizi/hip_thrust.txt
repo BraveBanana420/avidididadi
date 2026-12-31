@@ -32,236 +32,236 @@ bacino 0.0000 0.2227 -0.0303
 bacino_pitch -42.0000
 schiena 4.0000
 testa 20.0000
-mani_mondo 0.3600 0.3351 0.1011
+mani_mondo 0.3600 0.4259 -0.0120
 respiro 1.0000
 tempo 0.100
 bacino 0.0000 0.2227 -0.0303
 bacino_pitch -42.0000
 schiena 4.0000
 testa 20.0000
-mani_mondo 0.3600 0.3351 0.1011
+mani_mondo 0.3600 0.4259 -0.0120
 respiro 1.0000
 tempo 0.200
 bacino 0.0000 0.2227 -0.0303
 bacino_pitch -42.0000
 schiena 4.0000
 testa 20.0000
-mani_mondo 0.3600 0.3351 0.1011
+mani_mondo 0.3600 0.4260 -0.0120
 respiro 1.0000
 tempo 0.300
 bacino 0.0000 0.2231 -0.0301
 bacino_pitch -42.0756
 schiena 3.9937
 testa 19.9969
-mani_mondo 0.3600 0.3356 0.1012
+mani_mondo 0.3600 0.4274 -0.0108
 respiro 0.9984
 tempo 0.400
 bacino 0.0000 0.2308 -0.0238
 bacino_pitch -43.7037
 schiena 3.8580
 testa 19.9290
-mani_mondo 0.3600 0.3451 0.1036
+mani_mondo 0.3600 0.4334 -0.0058
 respiro 0.9645
 tempo 0.500
 bacino 0.0000 0.2548 -0.0069
 bacino_pitch -48.4777
 schiena 3.4602
 testa 19.7301
-mani_mondo 0.3600 0.3735 0.1090
+mani_mondo 0.3600 0.4471 0.0054
 respiro 0.8650
 tempo 0.600
 bacino 0.0000 0.2982 0.0164
 bacino_pitch -56.3243
 schiena 2.8063
 testa 19.4032
-mani_mondo 0.3600 0.4215 0.1129
+mani_mondo 0.3600 0.4753 0.0218
 respiro 0.7016
 tempo 0.700
 bacino 0.0000 0.3573 0.0364
 bacino_pitch -66.0000
 schiena 2.0000
 testa 19.0000
-mani_mondo 0.3600 0.4821 0.1093
+mani_mondo 0.3600 0.5249 0.0369
 respiro 0.5000
 tempo 0.800
 bacino 0.0000 0.4210 0.0461
 bacino_pitch -75.6757
 schiena 1.1937
 testa 18.5968
-mani_mondo 0.3600 0.5428 0.0962
+mani_mondo 0.3600 0.5827 0.0442
 respiro 0.2984
 tempo 0.900
 bacino 0.0000 0.4749 0.0458
 bacino_pitch -83.5223
 schiena 0.5398
 testa 18.2699
-mani_mondo 0.3600 0.5912 0.0788
+mani_mondo 0.3600 0.6280 0.0509
 respiro 0.1350
 tempo 1.000
 bacino 0.0000 0.5081 0.0420
 bacino_pitch -88.2963
 schiena 0.1420
 testa 18.0710
-mani_mondo 0.3600 0.6199 0.0653
+mani_mondo 0.3600 0.6600 0.0429
 respiro 0.0355
 tempo 1.100
 bacino 0.0000 0.5195 0.0401
 bacino_pitch -89.9244
 schiena 0.0063
 testa 18.0031
-mani_mondo 0.3600 0.6296 0.0602
+mani_mondo 0.3600 0.6719 0.0393
 respiro 0.0016
 tempo 1.200
 bacino 0.0000 0.5200 0.0400
 bacino_pitch -90.0000
 schiena 0.0000
 testa 18.0000
-mani_mondo 0.3600 0.6300 0.0600
+mani_mondo 0.3600 0.6739 0.0390
 respiro 0.0000
 tempo 1.300
 bacino 0.0000 0.5200 0.0400
 bacino_pitch -90.0000
 schiena 0.0000
 testa 18.0000
-mani_mondo 0.3600 0.6300 0.0600
+mani_mondo 0.3600 0.6740 0.0390
 respiro 0.0000
 tempo 1.400
 bacino 0.0000 0.5200 0.0400
 bacino_pitch -90.0000
 schiena 0.0000
 testa 18.0000
-mani_mondo 0.3600 0.6300 0.0600
+mani_mondo 0.3600 0.6740 0.0390
 respiro 0.0000
 tempo 1.500
 bacino 0.0000 0.5200 0.0400
 bacino_pitch -90.0000
 schiena 0.0000
 testa 18.0000
-mani_mondo 0.3600 0.6300 0.0600
+mani_mondo 0.3600 0.6740 0.0390
 respiro 0.0000
 tempo 1.600
 bacino 0.0000 0.5200 0.0400
 bacino_pitch -90.0000
 schiena 0.0000
 testa 18.0000
-mani_mondo 0.3600 0.6300 0.0600
+mani_mondo 0.3600 0.6738 0.0390
 respiro 0.0000
 tempo 1.700
 bacino 0.0000 0.5186 0.0402
 bacino_pitch -89.8060
 schiena 0.0162
 testa 18.0081
-mani_mondo 0.3600 0.6289 0.0606
+mani_mondo 0.3600 0.6716 0.0395
 respiro 0.0040
 tempo 1.800
 bacino 0.0000 0.5104 0.0417
 bacino_pitch -88.6307
 schiena 0.1141
 testa 18.0571
-mani_mondo 0.3600 0.6219 0.0643
+mani_mondo 0.3600 0.6630 0.0421
 respiro 0.0285
 tempo 1.900
 bacino 0.0000 0.4918 0.0442
 bacino_pitch -85.9545
 schiena 0.3371
 testa 18.1686
-mani_mondo 0.3600 0.6059 0.0722
+mani_mondo 0.3600 0.6453 0.0474
 respiro 0.0843
 tempo 2.000
 bacino 0.0000 0.4621 0.0465
 bacino_pitch -81.6766
 schiena 0.6936
 testa 18.3468
-mani_mondo 0.3600 0.5799 0.0835
+mani_mondo 0.3600 0.6177 0.0540
 respiro 0.1734
 tempo 2.100
 bacino 0.0000 0.4234 0.0462
 bacino_pitch -76.0218
 schiena 1.1648
 testa 18.5824
-mani_mondo 0.3600 0.5449 0.0956
+mani_mondo 0.3600 0.5847 0.0453
 respiro 0.2912
 tempo 2.200
 bacino 0.0000 0.3796 0.0411
 bacino_pitch -69.4479
 schiena 1.7127
 testa 18.8563
-mani_mondo 0.3600 0.5038 0.1057
+mani_mondo 0.3600 0.5446 0.0414
 respiro 0.4282
 tempo 2.300
 bacino 0.0000 0.3356 0.0304
 bacino_pitch -62.5521
 schiena 2.2873
 testa 19.1437
-mani_mondo 0.3600 0.4604 0.1117
+mani_mondo 0.3600 0.5052 0.0327
 respiro 0.5718
 tempo 2.400
 bacino 0.0000 0.2962 0.0155
 bacino_pitch -55.9782
 schiena 2.8352
 testa 19.4176
-mani_mondo 0.3600 0.4194 0.1129
+mani_mondo 0.3600 0.4732 0.0210
 respiro 0.7088
 tempo 2.500
 bacino 0.0000 0.2646 -0.0009
 bacino_pitch -50.3234
 schiena 3.3064
 testa 19.6532
-mani_mondo 0.3600 0.3846 0.1105
+mani_mondo 0.3600 0.4507 0.0089
 respiro 0.8266
 tempo 2.600
 bacino 0.0000 0.2424 -0.0153
 bacino_pitch -46.0455
 schiena 3.6629
 testa 19.8314
-mani_mondo 0.3600 0.3589 0.1065
+mani_mondo 0.3600 0.4401 -0.0010
 respiro 0.9157
 tempo 2.700
 bacino 0.0000 0.2292 -0.0251
 bacino_pitch -43.3693
 schiena 3.8859
 testa 19.9429
-mani_mondo 0.3600 0.3431 0.1031
+mani_mondo 0.3600 0.4316 -0.0076
 respiro 0.9715
 tempo 2.800
 bacino 0.0000 0.2237 -0.0296
 bacino_pitch -42.1940
 schiena 3.9838
 testa 19.9919
-mani_mondo 0.3600 0.3362 0.1014
+mani_mondo 0.3600 0.4275 -0.0108
 respiro 0.9960
 tempo 2.900
 bacino 0.0000 0.2227 -0.0303
 bacino_pitch -42.0000
 schiena 4.0000
 testa 20.0000
-mani_mondo 0.3600 0.3351 0.1011
+mani_mondo 0.3600 0.4260 -0.0119
 respiro 1.0000
 tempo 3.000
 bacino 0.0000 0.2227 -0.0303
 bacino_pitch -42.0000
 schiena 4.0000
 testa 20.0000
-mani_mondo 0.3600 0.3351 0.1011
+mani_mondo 0.3600 0.4259 -0.0120
 respiro 1.0000
 tempo 3.100
 bacino 0.0000 0.2227 -0.0303
 bacino_pitch -42.0000
 schiena 4.0000
 testa 20.0000
-mani_mondo 0.3600 0.3351 0.1011
+mani_mondo 0.3600 0.4259 -0.0120
 respiro 1.0000
 tempo 3.200
 bacino 0.0000 0.2227 -0.0303
 bacino_pitch -42.0000
 schiena 4.0000
 testa 20.0000
-mani_mondo 0.3600 0.3351 0.1011
+mani_mondo 0.3600 0.4259 -0.0120
 respiro 1.0000
 tempo 3.300
 bacino 0.0000 0.2227 -0.0303
 bacino_pitch -42.0000
 schiena 4.0000
 testa 20.0000
-mani_mondo 0.3600 0.3351 0.1011
+mani_mondo 0.3600 0.4259 -0.0120
 respiro 1.0000
