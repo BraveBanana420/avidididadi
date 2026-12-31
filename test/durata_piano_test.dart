@@ -5,9 +5,12 @@ import 'package:allenamenti_app/carico.dart';
 import 'package:allenamenti_app/consigli.dart';
 import 'package:allenamenti_app/csv.dart';
 import 'package:allenamenti_app/esercizi.dart';
+import 'package:allenamenti_app/feedback.dart';
 import 'package:allenamenti_app/generatore_endurance.dart';
+import 'package:allenamenti_app/generatore_forza.dart';
 import 'package:allenamenti_app/models.dart';
 import 'package:allenamenti_app/profilo.dart';
+import 'package:allenamenti_app/registro_forza.dart';
 import 'package:allenamenti_app/storage.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -293,6 +296,60 @@ void main() {
         attrezzaturaDa(await Storage.readTabella('attrezzatura.csv')).keys,
         ['manubri'],
       );
+    });
+
+    test('Gio e Ali: il livello segue le ripetizioni, mai il primo '
+        'mese', () async {
+      Future<String> dopo({
+        required int giorni,
+        bool conData = true,
+        int fatica = 7,
+      }) async {
+        final s = AppState()..esercizi = await caricaEsercizi();
+        await s.configuraDaZero(
+          nome: 'Gio',
+          sport: ['Forza'],
+          giorni: 3,
+          minuti: 30,
+          livello: 'principiante',
+        );
+        final oggi = soloData(DateTime.now());
+        DateTime fa(int n) => DateTime(oggi.year, oggi.month, oggi.day - n);
+        s.profilo.cambioLivello = conData ? fa(giorni) : null;
+        // Tre sedute passate, tutte al massimo.
+        final modello = s.workout
+            .where((x) => x.id == s.workout.first.id)
+            .toList();
+        s.workout = [
+          for (final n in [6, 4, 2])
+            for (final x in modello) x.conId('$prefissoForza${isoData(fa(n))}'),
+        ];
+        s.feedback = const [];
+        for (final n in [6, 4, 2]) {
+          await s.salvaSerie(fa(n), [
+            for (final x in modello)
+              if (x.fase == 'principale')
+                if (ripetizioniPreviste(x.ripetizioni) case (_, final massimo))
+                  SerieFatta(
+                    data: fa(n),
+                    esercizio: x.esercizio,
+                    nome: x.descrizione,
+                    serie: 1,
+                    ripetizioni: massimo,
+                  ),
+          ]);
+        }
+        for (final n in [6, 4, 2]) {
+          await s.salvaFeedback(FeedbackSessione(data: fa(n), fatica: fatica));
+        }
+        return s.profilo.livello;
+      }
+
+      expect(await dopo(giorni: 40), 'intermedio');
+      expect(await dopo(giorni: 10), 'principiante');
+      expect(await dopo(giorni: 40, fatica: 9), 'principiante');
+      // Un profilo vecchio, senza data: non sale alla terza seduta.
+      expect(await dopo(giorni: 0, conData: false, fatica: 3), 'principiante');
     });
 
     test(

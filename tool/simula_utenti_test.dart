@@ -355,7 +355,8 @@ void _simula(
   ];
   var forza = p.forza, fiato = p.fiato;
   var regolazione = 0, livello = p.livello;
-  DateTime? cambioLivello;
+  // Come nell'app: creando il piano si scrive il giorno prima.
+  DateTime? cambioLivello = _g(-1);
   final storico = <Sessione>[];
   final esiti = <String, List<(DateTime, EsitoSeduta)>>{};
   final voti = <FeedbackSessione>[];
@@ -407,7 +408,9 @@ void _simula(
           final minimo = int.parse(RegExp(r'\d+').stringMatch(x.ripetizioni)!);
           final massimo = ripetizioniPreviste(x.ripetizioni)?.$2;
           final capace = aTenuta(e.id)
-              ? forza * 5
+              ? forza *
+                    5 *
+                    math.pow(1.6, (3 - e.difficolta) / 2) // plank = 3
               : e.corpoLibero
               ? forza * math.pow(1.6, 2 - e.difficolta / 2)
               : minimo * 1.25;
@@ -457,6 +460,15 @@ void _simula(
             regolazione: regolazione,
             livello: livello,
             dalCambio: cambioLivello,
+            alMassimo: sempreAlMassimo(
+              risultatiEsercizi(serie, passati),
+              {
+                for (final e in catalogo)
+                  if (e.corpoLibero) e.id,
+              },
+              il: oggi,
+              dopo: cambioLivello,
+            ),
           );
           if (n.livello != livello) {
             riga.add('[$livello→${n.livello}]');

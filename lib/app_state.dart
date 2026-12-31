@@ -3995,16 +3995,25 @@ class AppState extends ChangeNotifier {
       notifyListeners();
       return l10n.feedbackSalvato;
     }
+    final storico = feedback
+        .where((x) => stessoSport(x.sport, 'Forza') && !x.data.isAfter(f.data))
+        .toList();
+    final dalCambio = partenzaLivello(profilo.cambioLivello, storico);
     final r = regola(
-      storico: feedback
-          .where(
-            (x) => stessoSport(x.sport, 'Forza') && !x.data.isAfter(f.data),
-          )
-          .toList(),
+      storico: storico,
       faticaObiettivo: faticaObiettivo(profilo.obiettivo),
       regolazione: profilo.regolazione,
       livello: profilo.livello,
-      dalCambio: profilo.cambioLivello,
+      dalCambio: dalCambio,
+      alMassimo: sempreAlMassimo(
+        risultatiEsercizi(serieFatte, workout),
+        {
+          for (final e in esercizi)
+            if (e.corpoLibero) e.id,
+        },
+        il: f.data,
+        dopo: dalCambio,
+      ),
     );
     if (r.livello != profilo.livello) profilo.cambioLivello = f.data;
     profilo.regolazione = r.regolazione;

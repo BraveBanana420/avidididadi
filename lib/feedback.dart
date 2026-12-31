@@ -84,6 +84,21 @@ Esito esito(FeedbackSessione f, int fatica) {
 /// Giorni minimi tra un livello e quello dopo.
 const _giorniLivello = 28;
 
+/// Dopo un dolore o una seduta non finita, per due settimane non si sale.
+const _giorniProblema = 14;
+
+/// Da quando si contano i giorni per salire di livello. I profili vecchi non
+/// hanno la data del [cambio]: vale il primo feedback di forza, altrimenti si
+/// potrebbe salire già alla terza seduta.
+DateTime? partenzaLivello(DateTime? cambio, List<FeedbackSessione> storico) {
+  if (cambio != null || storico.isEmpty) return cambio;
+  final primo = storico
+      .map((f) => f.data)
+      .reduce((a, b) => b.isBefore(a) ? b : a);
+  // Il giorno prima: così conta anche quel feedback.
+  return DateTime(primo.year, primo.month, primo.day - 1);
+}
+
 const _ordineLivelli = ['principiante', 'intermedio', 'avanzato'];
 
 /// Quanto si spostano i carichi rispetto al piano di partenza: da -3 a +5 passi.
@@ -91,12 +106,15 @@ const regolazioneMin = -3, regolazioneMax = 5;
 
 /// Nuova regolazione dopo l'ultimo feedback di [storico] (in ordine di data).
 /// [dalCambio]: solo i feedback dopo l'ultimo cambio di livello contano per il livello.
+/// [alMassimo]: le ripetizioni fatte dicono che gli esercizi sono ormai facili
+/// (`sempreAlMassimo`), anche se i voti sono nella norma.
 ({int regolazione, String livello, String messaggio}) regola({
   required List<FeedbackSessione> storico,
   required int faticaObiettivo,
   required int regolazione,
   required String livello,
   DateTime? dalCambio,
+  bool alMassimo = false,
 }) {
   final ultimo = storico.last;
   final e = esito(ultimo, faticaObiettivo);
@@ -134,7 +152,25 @@ const regolazioneMin = -3, regolazioneMax = 5;
         .sublist(recenti.length - 3)
         .map((f) => esito(f, faticaObiettivo));
     final i = _ordineLivelli.indexOf(l);
-    if (ultimi.every((x) => x == Esito.facile) &&
+    bool negliUltimi(
+      int giorni,
+      bool Function(FeedbackSessione) cosa,
+    ) => storico.any(
+      (f) =>
+          cosa(f) &&
+          // Arrotondato: con l'ora legale un giorno può avere un'ora in meno.
+          (ultimo.data.difference(f.data).inHours / 24).round() < giorni,
+    );
+    final pronto =
+        ultimi.every((x) => x == Esito.facile) ||
+        // Chi fatica o si fa male non sale, anche se le ripetizioni ci sono.
+        (alMassimo &&
+            !negliUltimi(
+              _giorniLivello,
+              (f) => esito(f, faticaObiettivo) == Esito.duro,
+            ));
+    if (pronto &&
+        !negliUltimi(_giorniProblema, (f) => f.dolore || !f.completata) &&
         i >= 0 &&
         i < _ordineLivelli.length - 1 &&
         // Un livello al mese al massimo: chi vota sempre "facile" non diventa
