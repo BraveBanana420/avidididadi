@@ -193,7 +193,7 @@ def trazioni_negative():
         app=sm((t-3.75)/.6)*(1-sm((t-4.98)/.75)); su_=.09*sin(pi*app)*(t<4.7)
         lib=A([.10,y-.70,z-.36]); st=A([.10,PIANO+.09,-.02]); c=lib*(1-app)+st*app+A([0,su_,0])
         h=A([.094,y,z]); w=c-h; d=np.linalg.norm(w); c=h+w/d*(d-.02*log(1+exp((d-.80)/.02)))   # la gamba non si tende mai di colpo
-        q['gomiti']=S((.48,-.25,.70),(.55,-1,-.15),sm((y-giu)/(su-giu)*1.25))   # in basso in fuori e avanti, in alto verso i fianchi: mai uno scatto
+        q['gomiti']=S((.24,-.25,.70),(.32,-1,-.10),sm((y-giu)/(su-giu)*1.25))   # in basso in fuori e avanti, in alto verso i fianchi: mai uno scatto
         d={**q,'piedi':c,'piedi_pitch':55*(1-app),'respiro':chiavi(t,[(0,1),(4.4,0),(5.6,1)])}
         return testo(d)
     PIANO=.30
