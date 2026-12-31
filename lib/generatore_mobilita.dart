@@ -26,8 +26,8 @@ const focusMobilita = {
 /// Ripetizioni di un esercizio di mobilità: tutto a tempo, così la modalità
 /// allenamento passa da sola al successivo. Quelli su un lato solo hanno
 /// 30 secondi per lato, che l'allenamento divide in destra e sinistra; gli
-/// altri lo stesso tempo tutto insieme (le circonduzioni delle braccia, che
-/// scaldano, la metà).
+/// altri lo stesso tempo tutto insieme (le circonduzioni di braccia e collo,
+/// che scaldano, la metà).
 String durataMobilita(Esercizio e) => e.lati
     ? l10n.n30SLato
     : _circonduzione(e)
@@ -36,7 +36,8 @@ String durataMobilita(Esercizio e) => e.lati
 
 /// Le circonduzioni vanno all'inizio: scaldano. Si riconoscono dall'id, che
 /// non cambia con la lingua.
-bool _circonduzione(Esercizio e) => e.id.contains('Circles');
+bool _circonduzione(Esercizio e) =>
+    e.id.contains('Circles') || e.id == 'Neck_Rolls';
 
 /// Una seduta di [minuti] minuti centrata su [focus]. [rotazione] cambia gli
 /// esercizi da una seduta all'altra.

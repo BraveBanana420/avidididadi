@@ -191,6 +191,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'rilassamento_muscoli': ('a757997e20c2015074c02b4adb52b4633196e9a20e187747f3b89d92de37c608', 480),
   'rotazione_anca_muscoli': ('9431cda1a1199a4c0e3990157c05a191a3809a06d92bf24cfa221e9a84352910', 646),
   'rotazione_esterna_muscoli': ('402b5cea44b3840af88eb94f5fe6a948c2781912512a87dc697346f7ee33ea68', 328),
+  'rotazioni_collo_muscoli': ('9e67c4271ac13c751f04c36157e4a1d763537a6af8d4a7bfa38ab2db7a788bf1', 759),
   'rullo_bandelletta_muscoli': ('133f923ba8456f12edd2cc276fe144268804049523efbb33bd1560b8036ec239', 508),
   'rullo_femorali_muscoli': ('bf1201985a53d8ce591a7bcee80e933ec26886cf27065aed6ba81d675bc913ed', 489),
   'rullo_piriforme_muscoli': ('7f8e1deeb090c2c3329e71f823ef05dabfcd133caea6d55244f128ae6f5b64da', 438),
@@ -273,7 +274,7 @@ const pacchettiNellApp = <String, (String, int)>{
 
 /// Il numero del catalogo (esercizi e animazioni) compreso nell'app: ne vale
 /// uno scaricato solo se è più alto. Sale quando cambia l'impronta.
-const numeroCatalogo = 34;
+const numeroCatalogo = 35;
 // ignore: unused_element
 const _improntaCatalogo =
-    '79181f9d9476603a79c4768f8b5e5c4ee04e3d6b3d34ab0e52d2e35736f05a5e';
+    'f28c50634fc48bd9416b312d03ca5f4f9b904ec9d3d71c933346433f3fbe429c';

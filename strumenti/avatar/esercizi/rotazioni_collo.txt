@@ -15,6 +15,8 @@ ginocchia 0.2 0 1
 bacino_pitch 1
 mani_arco 0.25 3 0.545
 pugno 0.35
+# contatto voluto: mano_dx gamba_dx
+# contatto voluto: mano_sx gamba_sx
 tempo 0.000
 testa 35.00 0.00
 testa_yaw 0.00
