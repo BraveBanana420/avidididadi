@@ -16,6 +16,19 @@ Linux, macOS o WSL con `gcc`, Python 3, Pillow e numpy (`pip install pillow nump
 
 Formato: 1440x720 (2:1, quattro campioni per punto), 25 fotogrammi al secondo, H.264 senza audio (lo legge ogni Android e pesa circa un terzo della WebP animata). Dimensioni e qualità si cambiano in cima a `genera.py`.
 
+## dall'idea all'app: il percorso completo (per Claude Code)
+È il metodo chiesto dall'utente: vale per ogni esercizio nuovo, in ogni sessione.
+1. **Proponi e aspetta l'ok**: id, `schema`, livello, muscoli, attrezzi, se è per lato e voto di difficoltà. Prima controlla che non ci sia già con un altro nome. Le schermate di altre app servono solo a capire il gesto: non si copiano né immagini né testi.
+2. **Scheda** in `tool/genera_esercizi.py`: nome e istruzioni brevi in italiano, inglese e greco in `NUOVI`, voto da 1 a 10 in `DIFFICOLTA` (solo forza), `LATI` se si fa per lato. Rigenera `assets/esercizi.json` e controlla che gli altri esercizi non cambino. Le tenute vanno anche in `_aTenuta` (`lib/generatore_forza.dart`).
+3. **Animazione** con questo kit, stile `muscoli`, seguendo il metodo qui sotto. Solo il kit 3D: niente servizi a pagamento.
+4. **Video in chat, uno per uno**, dopo aver controllato tu contatti e misure. Si va avanti solo con l'ok dell'utente.
+5. **Nell'app**: una riga in `lib/animazioni_esercizi.dart`, poi `python3 tool/pacchetti_animazioni.py`.
+6. **Piano**: simula 26 settimane prima e dopo e confronta con `tool/confronta_simulazioni.py`. Di' anche quello che peggiora.
+7. `dart format`, `flutter analyze`, `flutter test`, commit in italiano e PR verso `staging`: **non si unisce senza l'ok**. La versione non si alza e `main` non si tocca.
+8. Riepilogo in parole semplici: che cosa è stato aggiunto, che cosa cambia nel piano, che cosa non è stato provato.
+
+Per correggere un'animazione che c'è già bastano i passi 3, 4, 5, 7 e 8.
+
 ## metodo per un esercizio nuovo (per Claude Code)
 1. Copia in `esercizi/` il file più simile e cambia nome.
 2. Scrivi solo le pose chiave: inizio, punto più basso o più alto, ritorno. L'ultima posa deve portare di nuovo alla prima, così il loop non scatta.
@@ -33,9 +46,21 @@ Formato: 1440x720 (2:1, quattro campioni per punto), 25 fotogrammi al secondo, H
    - **gambe tese quando devono esserlo**: in piedi, nei salti (volo e stacco), nei plank e negli allungamenti dei femorali il ginocchio sta sopra i 165° (distanza anca-caviglia circa 0.877; l'anca è a `bacino` ± 0.094 in x). Le mani arrivano a terra o al piede piegando di piu' il busto (`bacino_pitch` e `schiena`), mai le gambe;
    - **attrezzi sempre uguali**: si riusano gli stessi `pezzo` di un esercizio che c'è già, o i più simili possibile (per mani o piedi rialzati la panca di `piegamenti_mani_rialzate.txt` e `piegamenti_piedi_rialzati.txt`, non una sedia). Fanno eccezione le macchine. L'alternativa di casa, come una sedia stabile, si scrive nelle istruzioni;
    - i video da controllare si mandano all'utente in chat, uno per uno.
+   - polsi dritti e mani naturali: il polso si piega solo quando la mano si appoggia; la caviglia resta in linea con la gamba;
+   - schiena dritta o appena curva, salvo negli esercizi fatti per piegarla;
+   - movimenti fluidi e non troppo veloci: si deve capire il gesto al primo giro;
+   - anche ginocchia e schiena toccano davvero quello su cui si appoggiano: `contatti.py` guarda solo mani, piedi e gomiti, il resto si misura con `aiuti/misure.py`;
+   - la figura resta tutta nell'inquadratura per tutto il ciclo, attrezzi compresi; un muro è grigio chiaro.
 5. Correggi e ripeti. Genera il video solo quando il foglio è a posto e la verifica non segnala nulla.
 6. Non cambiare `figura.c` per sistemare un singolo esercizio: quasi sempre basta il file di testo. Se lo modifichi, rigenera e ricontrolla tutti gli esercizi.
 7. Mostra i video al proprietario del progetto prima di sostituire quelle dell'app.
+
+## programmi di aiuto (`aiuti/`)
+Si lanciano da questa cartella; servono anche `numpy` e `scipy`.
+- `python3 aiuti/misure.py NOME [istanti]`: angoli di gomiti e ginocchia, altezza da terra di mani, gambe, piedi e busto, momenti in cui il movimento scatta, distanza tra mani, gambe e braccia.
+- `python3 aiuti/primi_piani.py NOME "yaw,altezza x,y,z zoom t1 t2 t3 t4" ...`: primi piani veloci da qualunque lato, una riga per inquadratura, senza fare il video. Il foglio è `prova_NOME_piani.png`.
+- `aiuti/pose.py`: funzioni per scrivere le pose con un programma, quando a mano non bastano: `scrivi`, `esporta` (la figura vera, da misurare per correggere le pose), `sm` e `giusu` (passaggi morbidi), `su_coscia` (mano appoggiata sulla coscia).
+- `aiuti/esempio_salto.py` (Mountain climber: spinta, volo con la gravità, arrivo) e `aiuti/esempio_mani_sul_corpo.py` (squat e affondi assistiti, good morning): esempi completi da copiare. Rifanno gli stessi file di `esercizi/`: se cambi un esercizio nato da qui, cambia l'esempio e rilancialo.
 
 ## il file di un esercizio
 Unità: metri e gradi. `x` = destra della figura, `y` = alto, `z` = davanti. Il pavimento è `y 0`. Un valore resta valido finché una posa successiva non lo cambia. Le righe che iniziano con `#` sono commenti.
