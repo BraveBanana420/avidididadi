@@ -102,14 +102,14 @@ const pacchettiNellApp = <String, (String, int)>{
   'hack_squat_muscoli': ('ad7564aab812da5701a6cf0ffab38ce367d1452d164055ff599594ccf4b05ea8', 466),
   'halo_muscoli': ('38140e947deb3cc8d08cb7f1304311892093d65637d153fbb0e69867c2db0dff', 742),
   'happy_baby_muscoli': ('1568703e47413448cdc642421da46cdb5282018ffceea648ff45ac506fc1f031', 493),
-  'hip_thrust_muscoli': ('18fe8799f039afab940311d2d3149495e0052661ae36d994a5907461b4b6c90c', 544),
+  'hip_thrust_muscoli': ('38068a6c3659c73646bbe94f0392161ce219d6a40602ab70b1a79214bccc04d2', 544),
   'hollow_muscoli': ('3089e209aa1c49f84a3a1d2c60e724c008bac65ee628059fe4137aadc2a8e89d', 360),
   'idrante_muscoli': ('b541a5708666531004b1d1161ae125fe3270891e7f8897477a4a2f0c7eba1011', 444),
   'inclinazione_piedi_muscoli': ('448b4b1a3a5c501a648279b09baf1c0ecb3e8bb0f5d77bdc7131db02e8bfc0b0', 622),
   'inclinazioni_laterali_muscoli': ('87d8f4560d4f14e8154b2d1429f3663a17bae62d8126c271f9e220f3d4954c5c', 396),
   'jumping_jack_muscoli': ('6b30333407e8ea873d89f7d0a824d19d5e3482429d8de22415037dc48defbfa9', 444),
   'lancio_palla_muscoli': ('3ca07c53ee30d924dcd67d5004098fdc170b5c0c304dc6e9ea9d8993a3fd8886', 691),
-  'lat_elastico_muscoli': ('cc9e1f8db2e75851b08946bb2d822cc295f6bd1b467ee9a1ab88681bcbcd7402', 423),
+  'lat_elastico_muscoli': ('50d7b2cf85733d3eadabc7474aca1be1c0dc0c3f4df9558674ae7a123c59b783', 383),
   'lat_machine_larga_muscoli': ('c515827740f9ec6fde9c67c3c3b53e357ae525a077e9efd13404027903dbb80f', 398),
   'lat_machine_stretta_muscoli': ('eefe75809685d4c5bb67e0e91bb74f18437647c7bd8cf6643f4a25ee38846542', 383),
   'lat_machine_supina_muscoli': ('68debb63e2ba7043dda42aaf66b54422f0e1192f108ce63bacb2d5d243e719b9', 380),
@@ -123,7 +123,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'mezzaluna_muscoli': ('a15a8210d73c82e813cd2bf104d1a9d468be4c2577c7274f028ec6142b5faf2a', 774),
   'mountain_climber_muscoli': ('ffa8b4d5e13c13be9845665a08db1a3c4fddf27c2efd0e295e0bce94e015af8d', 471),
   'mulino_muscoli': ('dbaaafe17881ce7caa36adb9d866476789f6ade01e0c1aeb7b2aecf11b3b68cd', 515),
-  'nordic_curl_muscoli': ('3ea2c5408ffb0782574f3f3d8d6e4a91d2ad1a001904530207d67f1bd17fb486', 722),
+  'nordic_curl_muscoli': ('50cc8d72c71a310a39e83ea9072fa82d13b46d7d4cb4baa50815d83d23dfbcb8', 734),
   'otto_kettlebell_muscoli': ('f47c96edfd1fbfcb0ab9fd3c0265468c07e961fad42fa4886260c024495d7c05', 777),
   'pallof_press_muscoli': ('0881e25fc1158718b2082ef4dcc5f22440268f8ae89cff2722de64af1aacd0c0', 354),
   'panca_inclinata_multipower_muscoli': ('6ab3e45a00e6faaf5a6603de3c3e974b194a8076ea45f85f263d5c01744e6eb0', 392),
@@ -290,7 +290,7 @@ const pacchettiNellApp = <String, (String, int)>{
 
 /// Il numero del catalogo (esercizi e animazioni) compreso nell'app: ne vale
 /// uno scaricato solo se è più alto. Sale quando cambia l'impronta.
-const numeroCatalogo = 38;
+const numeroCatalogo = 39;
 // ignore: unused_element
 const _improntaCatalogo =
-    '860165be2abeb64d12494e9bb09030f502e06c6dd78b71af6d6b86b7e3095992';
+    '0089c2df76bb4e3403de62e369b550966c2ecd5962449b3222452ba31249bf0c';
