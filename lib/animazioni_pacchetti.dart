@@ -260,7 +260,7 @@ const pacchettiNellApp = <String, (String, int)>{
 
 /// Il numero del catalogo (esercizi e animazioni) compreso nell'app: ne vale
 /// uno scaricato solo se è più alto. Sale quando cambia l'impronta.
-const numeroCatalogo = 31;
+const numeroCatalogo = 32;
 // ignore: unused_element
 const _improntaCatalogo =
-    '51757e3567d573fcb56366e9409621adb46c594b75546745ec0b1463d052528b';
+    '98d6058a4c533b33d681cd7ca1e99d26de591a88da9ce689d55d18887fd50144';

@@ -719,6 +719,86 @@ TRADOTTI = ('nome_el', 'istruzioni_en', 'istruzioni_el')
 # Nomi inglesi diversi da quelli di free-exercise-db: si fa anche con i manubri.
 NOMI_EN = {'Kettlebell_One-Legged_Deadlift': 'Weighted One-Legged Deadlift'}
 
+# Difficoltà da 1 a 10 degli esercizi di forza: decide quando l'app li propone.
+# 1-2 li fa chiunque, 3-4 per chi comincia, 5-6 per chi si allena da qualche
+# mese, 7-8 difficili, 9-10 per esperti. Con i pesi conta la tecnica e quanta
+# forza serve per farlo bene: a quanto carico mettere pensa l'app.
+# Ogni esercizio di forza nuovo va aggiunto qui, o il catalogo non si genera.
+DIFFICOLTA = {id_: voto for voto, ids in {
+    1: '''
+        Butt_Lift_Bridge Leg_Extensions Lying_Leg_Curls Seated_Leg_Curl Thigh_Abductor
+        Thigh_Adductor Band_Clamshell Butterfly Calf_Press_On_The_Leg_Press_Machine
+        Seated_Calf_Raise Standing_Calf_Raises
+    ''',
+    2: '''
+        Bodyweight_Squat Wall_Sit Bodyweight_Reverse_Lunge Glute_Kickback Dead_Bug Bird_Dog
+        Crunches High_Plank Superman Superman_Pull Jumping_Jack Skipping_Jump Incline_Push-Up
+        Band_Fire_Hydrant Band_Standing_Hip_Abduction Leg_Press Leverage_Chest_Press
+        Leverage_Incline_Chest_Press Leverage_High_Row Leverage_Iso_Row Seated_Cable_Rows
+        Wide-Grip_Lat_Pulldown Underhand_Cable_Pulldowns Close-Grip_Front_Lat_Pulldown
+        Reverse_Machine_Flyes Leverage_Shoulder_Press Hammer_Curls Dumbbell_Bicep_Curl
+        Standing_Biceps_Cable_Curl Cable_Hammer_Curls_-_Rope_Attachment Triceps_Pushdown
+        Triceps_Pushdown_-_Rope_Attachment Standing_Dumbbell_Calf_Raise Dumbbell_Shrug
+        Band_Pull_Apart External_Rotation_with_Band Lateral_Raise_-_With_Bands
+        Weighted_Hip_Raise Cable_Crunch Band_Squat Weighted_Crunches Dumbbell_Side_Bend
+    ''',
+    3: '''
+        Bodyweight_Forward_Lunge Reverse_Table Flutter_Kicks Plank Reverse_Crunch
+        Lying_Toe_Reach High_Knees Barbell_Curl Goblet_Squat Dumbbell_Squat Hack_Squat
+        Smith_Machine_Squat Smith_Machine_Bench_Press Smith_Machine_Incline_Bench_Press
+        Dumbbell_Bench_Press Back_Flyes_-_With_Bands Side_Lateral_Raise Front_Dumbbell_Raise
+        Front_Plate_Raise Reverse_Flyes Standing_Low-Pulley_Deltoid_Raise Face_Pull
+        Shoulder_Press_-_With_Bands Banded_Bent_Over_Row One-Arm_Dumbbell_Row
+        Straight-Arm_Pulldown Standing_Dumbbell_Triceps_Extension Tricep_Dumbbell_Kickback
+        Cable_Rope_Overhead_Triceps_Extension Plate_Triceps_Extension Pallof_Press
+        Kettlebell_Sumo_Deadlift Pull_Through One-Legged_Cable_Kickback
+        Kettlebell_Around_The_World Band_Reverse_Chop Cable_Crossover Low_Cable_Crossover
+        Weighted_Wall_Sit Split_Squat_with_Dumbbells Scapular_Pull-Up
+    ''',
+    4: '''
+        Pushups Push-Up_Wide Bodyweight_Side_Lunge Lunge_Rotate Bench_Dips
+        Single_Leg_Glute_Bridge Side_Bridge Air_Bike Sit_Ups Mountain_Climbers Star_Jump
+        Goblet_Lunge Dumbbell_Rear_Lunge Dumbbell_Lunges Step-up_with_Knee_Raise
+        Dumbbell_Step_Ups Smith_Single-Leg_Split_Squat Elevated_Split_Squat Dumbbell_Flyes
+        Dumbbell_Shoulder_Press Bent_Over_Two-Dumbbell_Row One-Arm_Kettlebell_Row
+        Seated_One-arm_Cable_Pulley_Rows Suspended_Row Inverted_Row
+        Stiff-Legged_Dumbbell_Deadlift Smith_Machine_Stiff-Legged_Deadlift Ball_Leg_Curl
+        Kettlebell_Halo Standing_Cable_Wood_Chop Overhead_Slam Plate_Twist Kettlebell_Figure_8
+        Suspension_Glute_Bridge
+    ''',
+    5: '''
+        Push-Ups_With_Feet_Elevated Push_Up_to_Side_Plank Squat_Reverse_Lunge
+        Shoulder_Bridge_Leg_Raise Table_Twist Lying_Leg_Raise Russian_Twist Plank_Shoulder_Taps
+        Plank_Knee_To_Elbow Split_Jump Knee_Tuck_Jump Speed_Skater Freehand_Jump_Squat Frogger
+        Stand_Up Barbell_Bench_Press_-_Medium_Grip Standing_Military_Press Bent_Over_Barbell_Row
+        Barbell_Squat Kettlebell_Goblet_Split_Squat Arnold_Dumbbell_Press
+        Weighted_Single_Leg_Hip_Raise Exercise_Ball_Pull-In Plate_Sit_Up Front_Box_Jump
+        Suspended_Push-Up
+    ''',
+    6: '''
+        Push-Ups_-_Close_Triceps_Position Pike_Push_Up Cossack_Squat Sphinx_Push_Up
+        Side_Plank_Twist Plank_Up_Down Hollow_Hold Sprawl Dumbbell_Bulgarian_Split_Squat
+        Barbell_Lunge Romanian_Deadlift Kettlebell_One-Legged_Deadlift Band_Push_Up
+        Band_Assisted_Pull-Up One-Arm_Kettlebell_Military_Press_To_The_Side Dumbbell_Cuban_Press
+        Plate_Cocoon Kettlebell_Thruster One-Arm_Kettlebell_Swings
+    ''',
+    7: '''
+        Spiderman_Push-Up Jackknife_Sit-Up Burpee One_Leg_Jump Barbell_Deadlift
+        Dips_-_Triceps_Version Kettlebell_Sumo_High_Pull Kettlebell_Windmill
+        One-Arm_Kettlebell_Clean Chin-Up
+    ''',
+    8: '''
+        Hollow_Rocks Corkscrew_Reverse_Crunch Leg_Wipers Pullups
+    ''',
+    9: '''
+        Archer_Push-Up Clapping_Pushup Wall_Handstand_Hold Shrimp_Squat Frogstand Knee_Jump
+        Barbell_Clean
+    ''',
+    10: '''
+        One_Hand_Push_Up Kettlebell_Turkish_Get-Up_Squat_style
+    ''',
+}.items() for id_ in ids.split()}
+
 # Muscoli diversi da quelli di free-exercise-db, corretti a mano.
 CORRETTI = {
     'Barbell_Deadlift': (['lower-back'], ['calves', 'forearm', 'gluteal', 'hamstring', 'upper-back', 'quadriceps', 'trapezius']),
@@ -1874,6 +1954,7 @@ def main():
             'tipo': 'mobilita' if schema in MOBILITA else 'forza',
             'schema': schema,
             'livello': LIVELLI[e['level']],
+            **({'difficolta': DIFFICOLTA[id_]} if id_ in DIFFICOLTA else {}),
             **({'lati': True} if id_ in LATI else {}),
             'attrezzi': [g.split('+') for g in attrezzi.split('|')] if attrezzi else [],
             'muscoli': primari,
@@ -1891,6 +1972,7 @@ def main():
             'id': id_, 'nome': nomi[0], 'nome_en': nomi[1], 'nome_el': nomi[2],
             'tipo': 'mobilita' if schema in MOBILITA else 'forza',
             'schema': schema, 'livello': livello,
+            **({'difficolta': DIFFICOLTA[id_]} if id_ in DIFFICOLTA else {}),
             **({'lati': True} if id_ in LATI else {}),
             'attrezzi': [g.split('+') for g in attrezzi.split('|')] if attrezzi else [],
             'muscoli': primari, 'muscoli_secondari': secondari,
@@ -1900,6 +1982,12 @@ def main():
     sconosciuti = LATI - visti
     if sconosciuti:
         sys.exit('LATI con id sconosciuti: ' + ', '.join(sorted(sconosciuti)))
+    senza_voto = [o['id'] for o in out if o['tipo'] == 'forza' and o['id'] not in DIFFICOLTA]
+    if senza_voto:
+        sys.exit('Manca la difficoltà da 1 a 10 (DIFFICOLTA) di: ' + ', '.join(senza_voto))
+    di_troppo = set(DIFFICOLTA) - {o['id'] for o in out if o['tipo'] == 'forza'}
+    if di_troppo:
+        sys.exit('DIFFICOLTA con id sconosciuti: ' + ', '.join(sorted(di_troppo)))
     mancanti = [o['id'] for o in out if not all(o[k] for k in TRADOTTI)]
     if mancanti:
         print('Da tradurre (nome greco, istruzioni in inglese e greco):', ', '.join(mancanti))

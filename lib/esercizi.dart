@@ -251,6 +251,18 @@ Map<String, String> get nomiSchemi => {
 };
 
 /// Un esercizio del catalogo (selezione in italiano di free-exercise-db).
+/// Il voto scritto nel catalogo. Se manca o non ha senso si stima dal livello.
+int _difficoltaDa(Map<String, dynamic> j) => switch (j['difficolta']) {
+  final int d when d >= 1 && d <= difficoltaMax => d,
+  _ => switch (j['livello']) {
+    'principiante' => 4,
+    'intermedio' => 6,
+    _ => 8,
+  },
+};
+
+const difficoltaMax = 10;
+
 class Esercizio {
   final String id;
   final String nomeIt;
@@ -259,6 +271,10 @@ class Esercizio {
   final String tipo; // forza | mobilita
   final String schema;
   final String livello;
+
+  /// Da 1 (lo fa chiunque) a 10 (per esperti), solo per la forza. Decide quando
+  /// il piano propone l'esercizio (vedi tool/genera_esercizi.py).
+  final int difficolta;
 
   /// Si fa prima su un lato e poi sull'altro (non alternato): in
   /// allenamento il tempo si divide tra lato destro e lato sinistro.
@@ -295,6 +311,7 @@ class Esercizio {
       tipo = j['tipo'],
       schema = j['schema'],
       livello = j['livello'],
+      difficolta = _difficoltaDa(j),
       lati = j['lati'] == true,
       aggiunto = j['nuovo'] == true,
       attrezzi = [

@@ -388,6 +388,7 @@ void _simula(
           da: oggi,
           regolazione: regolazione,
           risultati: risultatiEsercizi(serie, passati),
+          precedenti: passati,
         ).passi.where((x) => x.id == '$prefissoForza${isoData(oggi)}').toList();
         passati.addAll(passi);
         final principali = passi.where((x) => x.fase == 'principale').toList();
@@ -408,7 +409,7 @@ void _simula(
           final capace = aTenuta(e.id)
               ? forza * 5
               : e.corpoLibero
-              ? forza * math.pow(1.6, 2 - difficolta(e))
+              ? forza * math.pow(1.6, 2 - e.difficolta / 2)
               : minimo * 1.25;
           final fatte = math.min(capace.floor(), massimo ?? minimo);
           provati++;
