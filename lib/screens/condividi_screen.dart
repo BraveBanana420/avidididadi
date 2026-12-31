@@ -16,6 +16,7 @@ import '../carico.dart';
 import '../condivisione.dart';
 import '../esercizi.dart';
 import '../figura.dart';
+import '../animazioni_esercizi.dart';
 import '../health_connect.dart';
 import '../intervalli.dart';
 import '../models.dart';
@@ -24,6 +25,7 @@ import '../potenza.dart';
 import '../pulse.dart';
 import '../registro_forza.dart';
 import '../riepilogo_condiviso.dart';
+import '../riepilogo_forza.dart';
 import '../serie_sessione.dart';
 import '../tema.dart';
 import '../widgets.dart';
@@ -274,8 +276,14 @@ class _CondividiSessioneState extends State<_CondividiSessione> {
         }
       });
     }
-    // Bici: i blocchi del poster; nuoto: le ripetute; mobilità: gli esercizi.
-    if (['Bici', 'Nuoto', 'Mobilità'].any((x) => stessoSport(s.sport, x))) {
+    // Bici: i blocchi del poster; nuoto: le ripetute; mobilità: gli esercizi;
+    // forza: quelli a tempo.
+    if ([
+      'Bici',
+      'Nuoto',
+      'Mobilità',
+      'Forza',
+    ].any((x) => stessoSport(s.sport, x))) {
       widget.state.intervalliDi(s).then((l) {
         if (mounted) setState(() => _tratti = l);
       });
@@ -350,16 +358,17 @@ class _CondividiSessioneState extends State<_CondividiSessione> {
     final kg = serie.values
         .expand((x) => x)
         .fold(0.0, (t, x) => t + x.ripetizioni * x.kg);
+    final riepilogo = riepilogoForza(serie, forza ? tratti : const [], [
+      if (forza) ...state.esercizi,
+    ]);
     final esercizi = forza
-        ? [for (final e in serie.entries) (e.key, fmtSerie(e.value))]
+        ? [for (final e in riepilogo.esercizi) (e.nome, e.serie)]
         : [
             for (final (nome, sec) in eserciziDaTratti(tratti))
               (nome, fmtSecondi(sec)),
           ];
-    final ids = {for (final x in serie.values.expand((x) => x)) x.esercizio};
     final muscoli = {
-      for (final e in state.esercizi)
-        if (ids.contains(e.id)) ...e.muscoli,
+      for (final e in riepilogo.esercizi) ...?e.esercizio?.muscoli,
     };
     final arrampicata = stessoSport(s.sport, sportArrampicata)
         ? arrampicataDi(state.arrampicate, s.id, s.data)
@@ -426,9 +435,12 @@ class _CondividiSessioneState extends State<_CondividiSessione> {
             kgTotali: kg,
             arrampicata: arrampicata,
             passoNuoto: passoNuoto,
+            ripetizioni: riepilogo.ripetizioni,
           ),
           grafico: barre.isNotEmpty && zp != null
               ? ProfiloAllenamento(barre: barre, zone: zp, altezza: 96)
+              : riepilogo.esercizi.isNotEmpty
+              ? PiuDuri(riepilogo, record: record)
               : record != null
               ? _Record(record)
               : stessoSport(s.sport, 'Nuoto')
@@ -458,7 +470,8 @@ class _CondividiSessioneState extends State<_CondividiSessione> {
           sesso: state.profilo.sesso,
           muscoli: muscoli,
           kgTotali: kg,
-          esercizi: serie.length,
+          ripetizioni: riepilogo.ripetizioni,
+          esercizi: riepilogo.esercizi.length,
         ),
         GraficaCondivisa.seduta => ImmagineArrampicata(
           sessione: s,
@@ -498,6 +511,7 @@ class _CondividiSessioneState extends State<_CondividiSessione> {
           ),
           kgTotali: kg,
           esercizi: esercizi.take(5).toList(),
+          ripetizioni: riepilogo.ripetizioni,
           passoNuoto: passoNuoto,
         ),
       },
@@ -1045,9 +1059,10 @@ class ImmaginePoster extends StatelessWidget {
               style: t.displayLarge?.copyWith(
                 fontFamily: famigliaTitoli,
                 fontFamilyFallback: ripiegoTitoli,
-                fontSize: 104,
+                // Con gli esercizi sotto il numero lascia il posto.
+                fontSize: grafico is PiuDuri ? 56 : 104,
                 fontWeight: FontWeight.w700,
-                letterSpacing: -4,
+                letterSpacing: grafico is PiuDuri ? -2 : -4,
                 height: 1,
               ),
             ),
@@ -1095,6 +1110,106 @@ class _Record extends StatelessWidget {
             ),
           ],
         ),
+      ),
+    );
+  }
+}
+
+/// Forza: gli esercizi più duri della seduta con la figura, le serie e quante
+/// ripetizioni in tutto. Con un record sono due, per lasciargli il posto.
+class PiuDuri extends StatelessWidget {
+  final RiepilogoForza riepilogo;
+  final String? record;
+  const PiuDuri(this.riepilogo, {super.key, this.record});
+
+  @override
+  Widget build(BuildContext context) {
+    final t = Theme.of(context).textTheme;
+    final scheme = Theme.of(context).colorScheme;
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      mainAxisSize: MainAxisSize.min,
+      spacing: 6,
+      children: [
+        if (record == null)
+          Text(
+            l10n.iPiuDuri,
+            style: t.labelMedium?.copyWith(color: scheme.onSurfaceVariant),
+          ),
+        for (final e in riepilogo.piuDuri(record == null ? 3 : 2))
+          Row(
+            children: [
+              _FiguraPiccola(e.esercizio?.id),
+              const SizedBox(width: 12),
+              Expanded(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      e.nome,
+                      maxLines: 1,
+                      overflow: TextOverflow.ellipsis,
+                      style: t.bodyMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                      ),
+                    ),
+                    // A tempo le serie sono già il totale, a destra.
+                    if (e.ripetizioni > 0)
+                      Text(
+                        e.serie,
+                        maxLines: 1,
+                        overflow: TextOverflow.ellipsis,
+                        style: t.bodySmall?.copyWith(
+                          color: scheme.onSurfaceVariant,
+                        ),
+                      ),
+                  ],
+                ),
+              ),
+              const SizedBox(width: 12),
+              Text(
+                e.ripetizioni > 0 ? '${e.ripetizioni}' : fmtSecondi(e.secondi),
+                style: t.titleLarge?.copyWith(fontWeight: FontWeight.w700),
+              ),
+            ],
+          ),
+        if (record case final r?) _Record(r),
+      ],
+    );
+  }
+}
+
+/// La figura ferma dell'esercizio, piccola; un'icona se non c'è.
+class _FiguraPiccola extends StatelessWidget {
+  final String? id;
+  const _FiguraPiccola(this.id);
+
+  @override
+  Widget build(BuildContext context) {
+    final scheme = Theme.of(context).colorScheme;
+    final file = id == null ? null : animazioneDi(id!);
+    final icona = ColoredBox(
+      color: scheme.surfaceContainerHigh,
+      child: Icon(
+        Icons.fitness_center_rounded,
+        size: 20,
+        color: scheme.onSurfaceVariant,
+      ),
+    );
+    return SizedBox(
+      width: 55,
+      height: 40,
+      child: ClipRRect(
+        borderRadius: BorderRadius.circular(10),
+        child: file == null || file.startsWith('https://')
+            ? icona
+            : Image(
+                image: ResizeImage(immagineFerma(file), height: 240),
+                fit: BoxFit.cover,
+                filterQuality: FilterQuality.medium,
+                excludeFromSemantics: true,
+                errorBuilder: (_, _, _) => icona,
+              ),
       ),
     );
   }
@@ -1453,6 +1568,7 @@ class ImmagineMuscoli extends StatelessWidget {
   final String sesso;
   final Set<String> muscoli;
   final double kgTotali;
+  final int ripetizioni;
   final int esercizi;
   const ImmagineMuscoli({
     super.key,
@@ -1460,6 +1576,7 @@ class ImmagineMuscoli extends StatelessWidget {
     required this.sesso,
     required this.muscoli,
     this.kgTotali = 0,
+    this.ripetizioni = 0,
     this.esercizi = 0,
   });
 
@@ -1496,7 +1613,9 @@ class ImmagineMuscoli extends StatelessWidget {
           _treNumeri([
             (l10n.tempo, fmtDurataBreve(s.durataMin), ''),
             if (kgTotali > 0)
-              (l10n.sollevati, fmtNum(kgTotali.roundToDouble()), 'kg'),
+              (l10n.sollevati, fmtNum(kgTotali.roundToDouble()), 'kg')
+            else if (ripetizioni > 0)
+              (l10n.ripetizioni, '$ripetizioni', ''),
             if (esercizi > 0) (l10n.esercizi, '$esercizi', ''),
           ]),
         ],
@@ -2143,6 +2262,7 @@ class ImmagineSessione extends StatelessWidget {
   final double kgTotali;
   final List<(String, String)> esercizi; // nome, serie fatte
   final int passoNuoto; // secondi ai 100 m; 0 = dalla durata
+  final int ripetizioni; // forza, in tutto
 
   /// Senza percorso né esercizi: un grafico al posto dello spazio vuoto.
   final Widget? grafico;
@@ -2154,6 +2274,7 @@ class ImmagineSessione extends StatelessWidget {
     this.kgTotali = 0,
     this.esercizi = const [],
     this.passoNuoto = 0,
+    this.ripetizioni = 0,
   });
 
   @override
@@ -2166,6 +2287,7 @@ class ImmagineSessione extends StatelessWidget {
       s,
       kgTotali: kgTotali,
       passoNuoto: passoNuoto,
+      ripetizioni: ripetizioni,
     ).take(6).toList();
     return _Cornice(
       data: dataLunga(s.data),

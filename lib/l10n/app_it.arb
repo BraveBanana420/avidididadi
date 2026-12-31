@@ -3011,6 +3011,14 @@
   "@battitoMedio": {
     "description": "riepilogo_condiviso.dart"
   },
+  "ripetizioniInTutto": "ripetizioni in tutto",
+  "@ripetizioniInTutto": {
+    "description": "Immagine da condividere della forza"
+  },
+  "iPiuDuri": "I più duri",
+  "@iPiuDuri": {
+    "description": "Immagine da condividere della forza"
+  },
   "sollevati": "Sollevati",
   "@sollevati": {
     "description": "riepilogo_condiviso.dart"

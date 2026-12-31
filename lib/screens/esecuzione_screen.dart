@@ -319,13 +319,22 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
 
   /// Corsa, bici e camminata hanno tanti dati: il tempo è una barra sempre in
   /// vista, non un cerchio da cercare scorrendo. La bici al chiuso e la mappa a
-  /// tutto schermo hanno già il loro tempo. Anche negli altri sport, con il
-  /// battito: il posto del cerchio serve all'animazione dell'esercizio.
+  /// tutto schermo hanno già il loro tempo. Anche nelle sedute con le figure
+  /// degli esercizi: il posto del cerchio serve a loro.
   bool get _tempoPiatto =>
       !preparati &&
       !(_bici && gps == null) &&
       !(gps != null && vistaMappa.value == VistaMappa.schermo) &&
-      (_conPercorso || (_conBattito && !_senzaTesto));
+      (_conPercorso || (!_senzaTesto && (_conBattito || _conFigure)));
+
+  /// Se almeno un esercizio della seduta ha una figura: vale per tutta la
+  /// seduta, così il tempo non cambia posto da un esercizio all'altro.
+  bool get _conFigure {
+    final ids = {for (final x in blocchi) x.esercizio};
+    return widget.state.esercizi.any(
+      (e) => ids.contains(e.id) && _conAnteprima(e),
+    );
+  }
 
   /// Attività libera: il nome lo sai già e "Fatto" lo dice già il tempo (barra
   /// o cerchio). Nelle sedute programmate il testo resta: dice cosa fare in
@@ -2017,7 +2026,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                                       _AnteprimaEsercizio(
                                         esercizio: esercizio!,
                                         larghezza: 112,
-                                        specchio: b.lato == latoSinistro,
+                                        specchio: daSpecchiare(b.lato),
                                       ),
                                       const SizedBox(width: 14),
                                     ],
@@ -2133,7 +2142,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                                   _AnteprimaEsercizio(
                                     esercizio: esercizioPoi!,
                                     larghezza: 84,
-                                    specchio: prossimo.lato == latoSinistro,
+                                    specchio: daSpecchiare(prossimo.lato),
                                   )
                                 else
                                   const IconaQuadrata(
@@ -2176,7 +2185,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                                 da: const Offset(24, 0),
                                 child: _AnteprimaEsercizio(
                                   esercizio: esercizio!,
-                                  specchio: b.lato == latoSinistro,
+                                  specchio: daSpecchiare(b.lato),
                                 ),
                               ),
                             ),
@@ -3510,13 +3519,14 @@ bool _conAnteprima(Esercizio? e) =>
     e != null && (animazioneDi(e.id) != null || e.immagini.isNotEmpty);
 
 /// Il movimento dell'esercizio in piccolo; un tocco lo apre in grande.
-/// Senza [larghezza] occupa tutto lo spazio che ha.
+/// Senza [larghezza] occupa tutto lo spazio che ha: è già grande e la freccia
+/// del 3D sta lì, senza aprire finestre sopra l'allenamento.
 class _AnteprimaEsercizio extends StatelessWidget {
   final Esercizio esercizio;
   final double? larghezza;
 
-  /// Lato sinistro di un esercizio per lato: le animazioni mostrano il lato
-  /// destro, quindi qui si girano in orizzontale (un video solo per esercizio).
+  /// Per l'altro lato di un esercizio per lato (un video solo per esercizio):
+  /// vedi [daSpecchiare].
   final bool specchio;
   const _AnteprimaEsercizio({
     required this.esercizio,
@@ -3527,7 +3537,18 @@ class _AnteprimaEsercizio extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final e = esercizio;
-    Widget girata(Widget w) => Transform.flip(flipX: specchio, child: w);
+    if (larghezza == null && avatarEsercizi[e.id] != null) {
+      return Semantics(
+        container: true,
+        explicitChildNodes: true,
+        label: l10n.guardaMovimento(e.nome),
+        child: AnimazioneEsercizio(
+          id: e.id,
+          immagini: e.immagini,
+          specchio: specchio,
+        ),
+      );
+    }
     return Semantics(
       button: true,
       label: l10n.guardaMovimento(e.nome),
@@ -3538,13 +3559,10 @@ class _AnteprimaEsercizio extends StatelessWidget {
             title: Text(e.nome),
             content: SizedBox(
               width: double.maxFinite,
-              child: girata(
-                AnimazioneEsercizio(
-                  id: e.id,
-                  immagini: e.immagini,
-                  // Specchiata, il dito girerebbe la figura al contrario.
-                  con3d: !specchio,
-                ),
+              child: AnimazioneEsercizio(
+                id: e.id,
+                immagini: e.immagini,
+                specchio: specchio,
               ),
             ),
             actions: [
@@ -3557,14 +3575,13 @@ class _AnteprimaEsercizio extends StatelessWidget {
         ),
         child: SizedBox(
           width: larghezza,
-          child: girata(
-            AnimazioneEsercizio(
-              id: e.id,
-              immagini: e.immagini,
-              mini: larghezza != null,
-              // Qui un tocco apre l'animazione grande: la freccia è lì.
-              con3d: false,
-            ),
+          child: AnimazioneEsercizio(
+            id: e.id,
+            immagini: e.immagini,
+            mini: larghezza != null,
+            specchio: specchio,
+            // Qui un tocco apre l'animazione grande: la freccia è lì.
+            con3d: false,
           ),
         ),
       ),

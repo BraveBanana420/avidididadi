@@ -2,6 +2,13 @@
 
 English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points, one line each. Greek: [CHANGELOG.el.md](CHANGELOG.el.md).
 
+## 1.9.3
+
+- Workout: the 3D view turns right on the large figure, with no window opening on top.
+- Workout: no more large circle, the time is a line at the bottom and the figure has more room.
+- One-side exercises: the figure shows the correct side, right or left.
+- Sharing strength workouts: total reps and the three toughest exercises of the session.
+
 ## 1.9.1
 
 - Exercises: 13 new ones, including Nordic curl, barbell hip thrust, kettlebell swing, pistol squat and negative pull-ups, with animation and instructions.
