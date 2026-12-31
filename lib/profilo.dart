@@ -66,6 +66,7 @@ class Profilo {
   // Il consiglio del giorno in Oggi: acceso di default.
   bool consigli = true;
   DateTime? consigliChiusi; // nascosto per questo giorno
+  DateTime? attrezzoRimandato; // fino a quando non consigliare un attrezzo
 
   /// Il consiglio del giorno si vede oggi?
   bool consigliIn(DateTime oggi) =>
@@ -152,6 +153,10 @@ class Profilo {
     ['consigli_chiusi', consigliChiusi == null ? '' : isoData(consigliChiusi!)],
     ['da_zero', daZero ? 'si' : 'no'],
     ['piano_settimane', '$pianoSettimane'],
+    [
+      'attrezzo_rimandato',
+      attrezzoRimandato == null ? '' : isoData(attrezzoRimandato!),
+    ],
   ];
 
   static Profilo da(Tabella? t) {
@@ -213,6 +218,7 @@ class Profilo {
     }
     p.consigli = m['consigli'] != 'no';
     p.consigliChiusi = parseData(m['consigli_chiusi'] ?? '');
+    p.attrezzoRimandato = parseData(m['attrezzo_rimandato'] ?? '');
     p.daZero = m['da_zero'] == 'si';
     p.pianoSettimane =
         int.tryParse(m['piano_settimane'] ?? '') ?? settimanePianoPredefinite;

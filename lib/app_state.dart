@@ -1093,9 +1093,18 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Nasconde il consiglio del giorno fino a domani.
+  /// Nasconde il consiglio del giorno fino a domani; quello dell'attrezzo per
+  /// un mese, perché non cambia da un giorno all'altro.
   Future<void> chiudiConsigli() async {
-    profilo.consigliChiusi = soloData(DateTime.now());
+    final oggi = soloData(DateTime.now());
+    if (consigliOggi.any((c) => c.tipo == TipoConsiglio.attrezzo)) {
+      profilo.attrezzoRimandato = DateTime(
+        oggi.year,
+        oggi.month,
+        oggi.day + giorniAttrezzo,
+      );
+    }
+    profilo.consigliChiusi = oggi;
     // Niente ricalcolo delle sedute: cambia solo Oggi.
     await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
     notifyListeners();
@@ -1121,6 +1130,18 @@ class AppState extends ChangeNotifier {
       ),
       settimana: settimana,
       piano: piano,
+      facili:
+          profilo.obiettivo.isEmpty ||
+              (profilo.attrezzoRimandato?.isAfter(oggi) ?? false)
+          ? 0
+          : corpoLiberoFinito(
+              risultati: risultatiEsercizi(serieFatte, workout),
+              catalogo: esercizi,
+              attrezzatura: attrezzatura,
+              livello: profilo.livello,
+              obiettivo: profilo.obiettivo,
+              oggi: oggi,
+            ),
     );
   }
 

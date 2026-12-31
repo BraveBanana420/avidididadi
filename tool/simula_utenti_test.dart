@@ -364,7 +364,10 @@ void _simula(
   final passati = <WorkoutStep>[];
   final usati = <String>{}, allungamenti = <String>{};
   final sedute = <String, int>{};
-  var troppo = 0, facili = 0, provati = 0;
+  var troppo = 0, facili = 0, provati = 0, inCircuito = 0;
+  // Quelli facili fatti con le serie normali: in circuito il recupero breve li
+  // rende più faticosi, ma quanto non si può misurare qui.
+  var faciliNormali = 0;
   final attivi = p.sport.toSet().intersection(sportEndurance.toSet());
   out.writeln('\n## ${p.nome}');
   for (var w = 0; w < _settimane; w++) {
@@ -420,7 +423,11 @@ void _simula(
             troppo++;
             completa = false;
           }
-          if (capace > (massimo ?? minimo) * 1.6) facili++;
+          if (x.circuito > 0) inCircuito++;
+          if (capace > (massimo ?? minimo) * 1.6) {
+            facili++;
+            if (x.circuito == 0) faciliNormali++;
+          }
           sforzo += math.min(1.15, minimo * 1.15 / capace);
           for (var k = 1; k <= n; k++) {
             serie.add(
@@ -538,7 +545,9 @@ void _simula(
       '   esercizi diversi ${usati.length}, allungamenti ${allungamenti.length}, '
       'troppo difficili ${100 * troppo ~/ provati}%, '
       'troppo facili ${100 * facili ~/ provati}%, '
-      'stessa seduta al massimo $ripetuta volte',
+      'stessa seduta al massimo $ripetuta volte, '
+      'in circuito ${100 * inCircuito ~/ provati}%, '
+      'facili fuori dal circuito ${100 * faciliNormali ~/ provati}%',
     );
   }
 }

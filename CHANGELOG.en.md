@@ -2,6 +2,23 @@
 
 English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points, one line each. Greek: [CHANGELOG.el.md](CHANGELOG.el.md).
 
+## 1.9.0
+
+- Strength plan: exercises follow the reps you actually do, easier or harder when needed.
+- Strength plan: more variety, with exercises rotating every four weeks and muscles trained more evenly.
+- Strength plan: bodyweight exercises that have become easy turn into a circuit, instead of adding reps.
+- Level: it also goes up if you always reach the top of the rep range, at most once a month and never right after pain.
+- Running from zero: you progress in stages, a little each week, without getting stuck.
+- Running, cycling and swimming: after months of training the plan keeps changing.
+- Swimming: distances in whole lengths of your pool.
+- Exercises: 55 new ones, many for beginners, with animation and instructions.
+- Exercises: catalogue in alphabetical order.
+- First start: if you choose strength, you say right away what equipment you have.
+- Today: if you always skip the same day, it suggests moving the workout.
+- Today: if bodyweight is no longer enough for you, it suggests a piece of equipment.
+- Today, week and widget: circuits and bricks now count too.
+- Cool-down: only static stretches, always timed.
+
 ## 1.8.0
 
 - Much lighter app: exercise videos are downloaded the first time you need them and stay on your phone, even after updates.

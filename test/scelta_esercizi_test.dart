@@ -1,4 +1,5 @@
 import 'package:allenamenti_app/csv.dart';
+import 'package:allenamenti_app/esecuzione.dart';
 import 'package:allenamenti_app/esercizi.dart';
 import 'package:allenamenti_app/esercizi_nuovi.dart';
 import 'package:allenamenti_app/generatore_forza.dart';
@@ -337,6 +338,102 @@ void main() {
         squat(catalogo, [fatto('S4', 25)]).length,
         squat(catalogo, []).length,
       );
+    });
+  });
+
+  group('gli esercizi facili rimasti diventano un circuito', () {
+    // Due facili (squat e core) senza niente di più duro, due normali.
+    final catalogo = [
+      _finto('S4', 'squat', 4),
+      _finto('C4', 'core', 4),
+      _finto('P4', 'spinta_orizzontale', 4),
+      _finto('H4', 'cerniera', 4),
+    ];
+    RisultatoEsercizio fatto(String id, double media) =>
+        RisultatoEsercizio(_giorno(0, 0), id, media, EsitoEsercizio.superato);
+    List<WorkoutStep> seduta(
+      List<RisultatoEsercizio> risultati, {
+      String livello = 'intermedio',
+      int settimana = 1,
+    }) {
+      final id = '$prefissoForza${isoData(_giorno(settimana, 0))}';
+      return [
+        for (final x in genera(
+          esercizi: catalogo,
+          settimane: 4,
+          giorni: const [0],
+          livello: livello,
+          da: _giorno(0, 1),
+          risultati: risultati,
+        ))
+          if (x.id == id) x,
+      ];
+    }
+
+    final facili = [fatto('S4', 25), fatto('C4', 30)];
+    List<WorkoutStep> centro(List<WorkoutStep> p) => [
+      for (final x in p)
+        if (x.fase == 'principale') x,
+    ];
+
+    test('vanno in fondo, con poco recupero e un giro in più', () {
+      final passi = seduta(facili), prima = centro(seduta(const []));
+      final p = centro(passi);
+      expect(prima.every((x) => x.circuito == 0), isTrue);
+      expect(p.map((x) => x.esercizio).toSet(), {'S4', 'C4', 'P4', 'H4'});
+      expect(p.map((x) => x.circuito), [0, 0, 1, 1]);
+      expect(p.skip(2).map((x) => x.esercizio).toSet(), {'S4', 'C4'});
+      final c = p.last;
+      expect(int.parse(c.serie), int.parse(prima.first.serie) + 1);
+      expect((c.recuperoS, c.recuperoGiriS), ('15', 60));
+      // Chi fa già quattro serie resta a quattro giri.
+      expect(centro(seduta(facili, livello: 'avanzato')).last.serie, '4');
+      // Le ripetizioni restano ferme, anche se ne fa trenta.
+      expect(c.ripetizioni, '20-25');
+      // Stesso ordine da capo a fine seduta: niente buchi né doppioni.
+      expect(passi.map((x) => x.ordine), [
+        for (var i = 1; i <= passi.length; i++) i,
+      ]);
+      // In allenamento si alternano: S4, C4, S4, C4...
+      final giri = [
+        for (final b in blocchiDa(passi))
+          if (b.tipo == TipoBlocco.lavoro && {'S4', 'C4'}.contains(b.esercizio))
+            b.esercizio,
+      ];
+      expect(giri.length, 2 * int.parse(c.serie));
+      expect(giri[0], isNot(giri[1]));
+      expect(giri[0], giri[2]);
+    });
+
+    test('non con uno solo, né per chi comincia', () {
+      bool circuito(List<WorkoutStep> p) => p.any((x) => x.circuito > 0);
+      expect(circuito(seduta(facili)), isTrue);
+      expect(circuito(seduta([facili.first])), isFalse);
+      expect(circuito(seduta(facili, livello: 'principiante')), isFalse);
+    });
+
+    test('nella settimana di scarico niente giro in più', () {
+      final c = centro(seduta(facili, settimana: 3)).last;
+      expect(c.circuito, 1);
+      expect(
+        int.parse(c.serie),
+        lessThan(int.parse(centro(seduta(facili)).last.serie)),
+      );
+    });
+
+    test('le serie del circuito si ritrovano nei risultati', () {
+      final passi = seduta(facili);
+      final r = risultatiEsercizi([
+        for (var g = 1; g <= 3; g++)
+          SerieFatta(
+            data: _giorno(1, 0),
+            esercizio: 'S4',
+            nome: 'S4',
+            serie: g,
+            ripetizioni: 25,
+          ),
+      ], passi).single;
+      expect((r.media, r.esito), (25, EsitoEsercizio.superato));
     });
   });
 
