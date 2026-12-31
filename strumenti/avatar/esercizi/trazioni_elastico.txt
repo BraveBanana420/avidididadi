@@ -18,9 +18,9 @@ pezzo fermo tubo 0.7 0 0 0.7 2.3 0 0.03
 pezzo fermo tubo 0.7 0.03 -0.4 0.7 0.03 0.4 0.03 
 piedi_pitch 40
 palmo 0 0 0.5
-pezzo piedi cavo 0.07 -0.06 0.03 0.03 2.30 0 0.014 rosso
-pezzo piedi cavo -0.07 -0.06 0.03 -0.03 2.30 0 0.014 rosso
-pezzo piedi tubo -0.13 -0.07 0.03 0.13 -0.07 0.03 0.014 rosso
+pezzo piedi cavo 0.012 -0.07 0.07 0.03 2.30 0.022 0.011 rosso
+pezzo piedi cavo -0.012 -0.07 0.07 -0.03 2.30 0.022 0.011 rosso
+pezzo piedi tubo -0.13 -0.075 0.07 0.13 -0.075 0.07 0.012 rosso
 tempo 0.000
 bacino 0.0000 1.1660 -0.0820
 bacino_pitch -4.0000
@@ -28,9 +28,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3170 2.2287 -0.0376
 scapole 0.0300 -0.0080
-piedi 0.0700 0.4200 0.0700
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 1.0000
 gomiti 0.2400 -0.2500 0.7000
 tempo 0.100
@@ -40,9 +40,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3176 2.2282 -0.0352
 scapole 0.0284 -0.0080
-piedi 0.0700 0.4373 0.0700
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.9695
 gomiti 0.2400 -0.2503 0.6996
 tempo 0.200
@@ -52,9 +52,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3193 2.2275 -0.0304
 scapole 0.0255 -0.0080
-piedi 0.0700 0.4690 0.0700
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.9129
 gomiti 0.2408 -0.2571 0.6924
 tempo 0.300
@@ -64,9 +64,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3212 2.2272 -0.0252
 scapole 0.0211 -0.0080
-piedi 0.0700 0.5179 0.0700
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.8268
 gomiti 0.2449 -0.2959 0.6511
 tempo 0.400
@@ -76,9 +76,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3252 2.2277 -0.0202
 scapole 0.0149 -0.0080
-piedi 0.0700 0.5903 0.0700
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.7011
 gomiti 0.2586 -0.4243 0.5141
 tempo 0.500
@@ -88,9 +88,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3329 2.2285 -0.0203
 scapole 0.0085 -0.0080
-piedi 0.0700 0.6677 0.0700
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.5706
 gomiti 0.2799 -0.6238 0.3012
 tempo 0.600
@@ -100,9 +100,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3452 2.2320 -0.0299
 scapole 0.0015 -0.0080
-piedi 0.0700 0.7535 0.0700
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.4294
 gomiti 0.3036 -0.8458 0.0644
 tempo 0.700
@@ -112,9 +112,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3493 2.2376 -0.0431
 scapole -0.0049 -0.0080
-piedi 0.0700 0.8346 0.0697
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.2989
 gomiti 0.3174 -0.9752 -0.0735
 tempo 0.800
@@ -124,9 +124,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3465 2.2391 -0.0493
 scapole -0.0111 -0.0080
-piedi 0.0700 0.9142 0.0672
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.1732
 gomiti 0.3200 -1.0000 -0.1000
 tempo 0.900
@@ -136,9 +136,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3407 2.2379 -0.0527
 scapole -0.0155 -0.0080
-piedi 0.0700 0.9706 0.0655
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.0869
 gomiti 0.3200 -1.0000 -0.1000
 tempo 1.000
@@ -148,9 +148,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3355 2.2377 -0.0556
 scapole -0.0186 -0.0080
-piedi 0.0700 1.0113 0.0650
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.0271
 gomiti 0.3200 -1.0000 -0.1000
 tempo 1.100
@@ -160,9 +160,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3320 2.2379 -0.0572
 scapole -0.0200 -0.0080
-piedi 0.0700 1.0300 0.0650
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.0000
 gomiti 0.3200 -1.0000 -0.1000
 tempo 1.200
@@ -172,9 +172,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3315 2.2380 -0.0575
 scapole -0.0200 -0.0080
-piedi 0.0700 1.0300 0.0650
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.0000
 gomiti 0.3200 -1.0000 -0.1000
 tempo 1.300
@@ -184,9 +184,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3317 2.2380 -0.0574
 scapole -0.0200 -0.0080
-piedi 0.0700 1.0300 0.0650
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.0000
 gomiti 0.3200 -1.0000 -0.1000
 tempo 1.400
@@ -196,9 +196,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3325 2.2379 -0.0570
 scapole -0.0192 -0.0080
-piedi 0.0700 1.0194 0.0650
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.0153
 gomiti 0.3200 -1.0000 -0.1000
 tempo 1.500
@@ -208,9 +208,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3354 2.2377 -0.0556
 scapole -0.0172 -0.0080
-piedi 0.0700 0.9936 0.0651
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.0529
 gomiti 0.3200 -1.0000 -0.1000
 tempo 1.600
@@ -220,9 +220,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3389 2.2380 -0.0539
 scapole -0.0148 -0.0080
-piedi 0.0700 0.9618 0.0656
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.1000
 gomiti 0.3200 -1.0000 -0.1000
 tempo 1.700
@@ -232,9 +232,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3429 2.2386 -0.0520
 scapole -0.0115 -0.0080
-piedi 0.0700 0.9190 0.0670
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.1658
 gomiti 0.3200 -1.0000 -0.1000
 tempo 1.800
@@ -244,9 +244,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3471 2.2399 -0.0503
 scapole -0.0071 -0.0080
-piedi 0.0700 0.8620 0.0690
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.2554
 gomiti 0.3192 -0.9927 -0.0922
 tempo 1.900
@@ -256,9 +256,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3494 2.2405 -0.0489
 scapole -0.0024 -0.0080
-piedi 0.0700 0.8027 0.0700
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.3500
 gomiti 0.3134 -0.9378 -0.0337
 tempo 2.000
@@ -268,9 +268,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3497 2.2389 -0.0453
 scapole 0.0024 -0.0080
-piedi 0.0700 0.7421 0.0700
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.4480
 gomiti 0.3008 -0.8197 0.0923
 tempo 2.100
@@ -280,9 +280,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3469 2.2347 -0.0380
 scapole 0.0076 -0.0080
-piedi 0.0700 0.6789 0.0700
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.5520
 gomiti 0.2832 -0.6546 0.2684
 tempo 2.200
@@ -292,9 +292,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3399 2.2305 -0.0295
 scapole 0.0124 -0.0080
-piedi 0.0700 0.6204 0.0700
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.6500
 gomiti 0.2664 -0.4971 0.4364
 tempo 2.300
@@ -304,9 +304,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3314 2.2282 -0.0248
 scapole 0.0171 -0.0080
-piedi 0.0700 0.5650 0.0700
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.7446
 gomiti 0.2529 -0.3708 0.5711
 tempo 2.400
@@ -316,9 +316,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3250 2.2275 -0.0250
 scapole 0.0215 -0.0080
-piedi 0.0700 0.5137 0.0700
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.8342
 gomiti 0.2444 -0.2911 0.6562
 tempo 2.500
@@ -328,9 +328,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3213 2.2273 -0.0282
 scapole 0.0248 -0.0080
-piedi 0.0700 0.4764 0.0700
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.9000
 gomiti 0.2411 -0.2605 0.6888
 tempo 2.600
@@ -340,9 +340,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3192 2.2277 -0.0317
 scapole 0.0272 -0.0080
-piedi 0.0700 0.4495 0.0700
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.9471
 gomiti 0.2402 -0.2517 0.6982
 tempo 2.700
@@ -352,9 +352,9 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3179 2.2281 -0.0353
 scapole 0.0292 -0.0080
-piedi 0.0700 0.4284 0.0700
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 0.9847
 gomiti 0.2400 -0.2500 0.7000
 tempo 2.800
@@ -364,8 +364,8 @@ schiena -2.0000
 testa -5.0000
 mani_mondo 0.3169 2.2288 -0.0379
 scapole 0.0300 -0.0080
-piedi 0.0700 0.4200 0.0700
+anca_dx 9 -1 6
+anca_sx 9 -1 6
 piedi_pitch 12.0000
-ginocchia 0.1000 0.0000 1.0000
 respiro 1.0000
 gomiti 0.2400 -0.2500 0.7000
