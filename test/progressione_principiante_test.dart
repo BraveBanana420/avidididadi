@@ -82,6 +82,8 @@ List<List<_Corsa>> _corri(
   ];
 }
 
+int difficoltaDi(Esercizio e) => e.difficolta;
+
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
 
@@ -277,8 +279,8 @@ void main() {
     test('si comincia dai piegamenti più facili, poi più difficili', () {
       final p = genera();
       expect(spinta(p, giorno(0, 0)).esercizio, 'Incline_Push-Up');
-      expect(difficolta(perId[spinta(p, giorno(4, 0)).esercizio]!), 2);
-      expect(difficolta(perId[spinta(p, giorno(8, 0)).esercizio]!), 3);
+      expect(perId[spinta(p, giorno(4, 0)).esercizio]!.difficolta, 4);
+      expect(perId[spinta(p, giorno(8, 0)).esercizio]!.difficolta, 5);
     });
 
     List<RisultatoEsercizio> fatte(WorkoutStep x, DateTime d, int ripetizioni) {
@@ -297,7 +299,7 @@ void main() {
     test('sette ripetizioni invece di dieci: un esercizio più facile', () {
       final d = giorno(0, 0);
       final x = spinta(genera(livello: 'intermedio'), d);
-      expect(difficolta(perId[x.esercizio]!), 2);
+      expect(perId[x.esercizio]!.difficolta, 4);
       final r = fatte(x, d, 7);
       expect(r.single.esito, EsitoEsercizio.insufficiente);
       final dopo = genera(
@@ -332,7 +334,7 @@ void main() {
         ),
         giorno(1, 0),
       );
-      expect(difficolta(perId[dopo.esercizio]!), 3);
+      expect(perId[dopo.esercizio]!.difficolta, greaterThan(4));
     });
 
     test('una seduta a settimana: A e B si alternano', () {
@@ -370,7 +372,7 @@ void main() {
 
     test('mancare un numero alzato dai voti non rende più facile', () {
       final x = spinta(genera(livello: 'intermedio'), lunedi);
-      int dopo(double media) => difficolta(
+      int dopo(double media) => difficoltaDi(
         perId[spinta(
           genera(
             da: giorno(1, 0),
@@ -387,8 +389,8 @@ void main() {
           giorno(1, 0),
         ).esercizio]!,
       );
-      expect(dopo(12), 2); // dodici vere bastano, anche se ne chiedeva 18
-      expect(dopo(5), 1);
+      expect(dopo(12), 4); // dodici vere bastano, anche se ne chiedeva 18
+      expect(dopo(5), lessThan(4));
     });
 
     test('il peso parte da quello usato davvero', () {
@@ -414,7 +416,7 @@ void main() {
         final x = gen(da, const []).firstWhere(caricato);
         return gen(da, [
           RisultatoEsercizio(giorno(0, 0), x.esercizio, 12, esito, kg: kg),
-        ]).firstWhere((y) => y.id == x.id && y.esercizio == x.esercizio).note;
+        ]).firstWhere((y) => y.esercizio == x.esercizio).note;
       }
 
       // Stesso blocco: stesso peso; blocco nuovo: uno in più.
@@ -441,7 +443,7 @@ void main() {
         ),
         giorno(4, 0),
       );
-      expect(difficolta(perId[dopo.esercizio]!), lessThanOrEqualTo(2));
+      expect(perId[dopo.esercizio]!.difficolta, lessThanOrEqualTo(4));
     });
 
     test('riscaldamento che cambia e niente pose faticose alla fine', () {

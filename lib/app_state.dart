@@ -111,6 +111,7 @@ class AppState extends ChangeNotifier {
   String cartella = ''; // cartella privata dell'app (per la foto)
   List<Esercizio> esercizi = []; // catalogo, dagli asset o scaricato
   EserciziVisti eserciziVisti = {}; // per l'etichetta "Nuovo"
+  Map<String, DateTime> eserciziArrivati = {}; // e per non cambiare i blocchi
   Attrezzatura attrezzatura = {};
   List<FeedbackSessione> feedback = []; // in ordine di data
   List<SerieFatta> serieFatte = []; // ripetizioni e kg della forza
@@ -727,6 +728,8 @@ class AppState extends ChangeNotifier {
               da: oggi,
               regolazione: profilo.regolazione,
               risultati: risultatiEsercizi(serieFatte, workout),
+              arrivi: eserciziArrivati,
+              precedenti: workout,
             )
           : const PianoForza([], []),
       piano.where((r) => !r.data.isBefore(oggi)).toList(),
@@ -1275,6 +1278,7 @@ class AppState extends ChangeNotifier {
             lungo: !profilo.senzaLungo,
             ftpBici: ftpBici,
             rampaBici: usaRullo,
+            vascaM: _vascaM,
           );
     // Le schede scritte a mano, dove valgono, al posto delle sedute preparate.
     var nuovo = generato;
@@ -2383,20 +2387,25 @@ class AppState extends ChangeNotifier {
 
   /// Segna gli esercizi arrivati con questa versione o con questo catalogo.
   Future<void> _segnaArrivati({required bool primaVolta}) async {
-    final prima = eserciziVistiDa(await Storage.readTabella(fileEserciziVisti));
+    final tabella = await Storage.readTabella(fileEserciziVisti);
+    final prima = eserciziVistiDa(tabella);
     eserciziVisti = aggiornaVisti(
       prima,
       esercizi,
       DateTime.now(),
       primaVolta: primaVolta,
     );
+    eserciziArrivati = {
+      for (final MapEntry(:key, :value) in eserciziVisti.entries) key: ?value,
+      ...arriviDa(tabella),
+    };
     if (eserciziVisti.length != prima?.length) await _salvaVisti();
   }
 
   Future<void> _salvaVisti() => Storage.write(
     fileEserciziVisti,
     eserciziVistiHeader,
-    eserciziVistiRighe(eserciziVisti),
+    eserciziVistiRighe(eserciziVisti, eserciziArrivati),
   );
 
   /// Aperto: non è più nuovo.
@@ -2523,6 +2532,11 @@ class AppState extends ChangeNotifier {
     }
     return out;
   }
+
+  /// La vasca dell'ultima nuotata scritta a mano (25 m se non si sa).
+  int get _vascaM => nuotate.isEmpty
+      ? 25
+      : nuotate.reduce((a, b) => b.data.isBefore(a.data) ? a : b).lunghezzaM;
 
   /// Passo di riferimento in piscina (s/100 m): mediana del passo della parte
   /// principale nelle ultime 3 nuotate (dal feedback o stimato), oppure quello

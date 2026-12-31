@@ -2,6 +2,7 @@
 // riescono, votano la fatica, saltano sedute, hanno dolore. Serve a vedere se
 // l'algoritmo cresce, si adatta e non si ripete. Si lancia a mano:
 //   flutter test tool/simula_utenti_test.dart --dart-define=GRUPPO=1
+// Con SETTIMANE=26 si vedono sei mesi invece di tre.
 // Ogni gruppo ha persone e abitudini diverse; senza GRUPPO si provano tutti.
 import 'dart:math' as math;
 
@@ -17,7 +18,7 @@ import 'package:allenamenti_app/registro_forza.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 final _lunedi = DateTime(2027, 1, 4);
-const _settimane = 12;
+const _settimane = int.fromEnvironment('SETTIMANE', defaultValue: 12);
 
 class _Persona {
   final String nome;
@@ -313,7 +314,7 @@ DateTime _g(int n) => DateTime(_lunedi.year, _lunedi.month, _lunedi.day + n);
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
-  test('12 settimane', () async {
+  test('$_settimane settimane', () async {
     final catalogo = await caricaEsercizi();
     final perId = {for (final e in catalogo) e.id: e};
     final out = StringBuffer();
@@ -387,6 +388,7 @@ void _simula(
           da: oggi,
           regolazione: regolazione,
           risultati: risultatiEsercizi(serie, passati),
+          precedenti: passati,
         ).passi.where((x) => x.id == '$prefissoForza${isoData(oggi)}').toList();
         passati.addAll(passi);
         final principali = passi.where((x) => x.fase == 'principale').toList();
@@ -407,7 +409,7 @@ void _simula(
           final capace = aTenuta(e.id)
               ? forza * 5
               : e.corpoLibero
-              ? forza * math.pow(1.6, 2 - difficolta(e))
+              ? forza * math.pow(1.6, 2 - e.difficolta / 2)
               : minimo * 1.25;
           final fatte = math.min(capace.floor(), massimo ?? minimo);
           provati++;

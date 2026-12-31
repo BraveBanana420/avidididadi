@@ -7,6 +7,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [],
   "muscoli": [
    "chest"
@@ -43,6 +44,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "chest"
@@ -79,6 +81,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "chest"
@@ -115,6 +118,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [],
   "muscoli": [
    "triceps"
@@ -151,6 +155,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [],
   "muscoli": [
    "chest"
@@ -189,6 +194,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "chest"
@@ -227,6 +233,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [],
   "muscoli": [
    "triceps"
@@ -263,6 +270,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "principiante",
+  "difficolta": 7,
   "attrezzi": [
    [
     "parallele"
@@ -303,6 +311,7 @@
   "tipo": "forza",
   "schema": "trazione_verticale",
   "livello": "principiante",
+  "difficolta": 8,
   "attrezzi": [
    [
     "sbarra"
@@ -342,6 +351,7 @@
   "tipo": "forza",
   "schema": "trazione_verticale",
   "livello": "principiante",
+  "difficolta": 7,
   "attrezzi": [
    [
     "sbarra"
@@ -382,6 +392,7 @@
   "tipo": "forza",
   "schema": "trazione_verticale",
   "livello": "principiante",
+  "difficolta": 6,
   "attrezzi": [
    [
     "sbarra",
@@ -424,6 +435,7 @@
   "tipo": "forza",
   "schema": "trazione_verticale",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "sbarra"
@@ -463,6 +475,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "sbarra"
@@ -500,6 +513,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "trx"
@@ -539,6 +553,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [
    [
     "trx"
@@ -579,6 +594,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -615,6 +631,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "intermedio",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -652,6 +669,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "rialzo"
@@ -695,6 +713,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [],
   "muscoli": [
    "gluteal"
@@ -730,6 +749,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 4,
   "lati": true,
   "attrezzi": [],
   "muscoli": [
@@ -766,6 +786,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 2,
   "lati": true,
   "attrezzi": [],
   "muscoli": [
@@ -802,6 +823,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "lower-back"
@@ -838,6 +860,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -872,6 +895,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 4,
   "lati": true,
   "attrezzi": [],
   "muscoli": [
@@ -909,6 +933,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -943,6 +968,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -977,6 +1003,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -1011,6 +1038,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -1047,6 +1075,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -1081,6 +1110,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [],
   "muscoli": [
    "gluteal"
@@ -1116,6 +1146,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -1153,6 +1184,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -1191,6 +1223,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -1228,6 +1261,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "hamstring"
@@ -1266,6 +1300,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [
    [
     "rialzo"
@@ -1308,6 +1343,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "manubri",
@@ -1349,6 +1385,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "manubri",
@@ -1387,6 +1424,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "intermedio",
+  "difficolta": 4,
   "attrezzi": [
    [
     "manubri"
@@ -1426,6 +1464,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "intermedio",
+  "difficolta": 5,
   "attrezzi": [
    [
     "manubri"
@@ -1465,6 +1504,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "manubri"
@@ -1502,6 +1542,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "manubri"
@@ -1539,6 +1580,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "manubri"
@@ -1576,6 +1618,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "principiante",
+  "difficolta": 3,
   "lati": true,
   "attrezzi": [
    [
@@ -1617,6 +1660,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "manubri"
@@ -1657,6 +1701,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "manubri"
@@ -1696,6 +1741,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "manubri"
@@ -1733,6 +1779,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "manubri"
@@ -1770,6 +1817,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "manubri"
@@ -1807,6 +1855,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "kettlebell"
@@ -1855,6 +1904,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "manubri"
@@ -1897,6 +1947,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "manubri"
@@ -1938,6 +1989,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "intermedio",
+  "difficolta": 4,
   "attrezzi": [
    [
     "manubri"
@@ -1979,6 +2031,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "principiante",
+  "difficolta": 3,
   "lati": true,
   "attrezzi": [
    [
@@ -2020,6 +2073,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "intermedio",
+  "difficolta": 4,
   "attrezzi": [
    [
     "manubri",
@@ -2066,6 +2120,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "manubri"
@@ -2106,6 +2161,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "manubri"
@@ -2143,6 +2199,7 @@
   "tipo": "forza",
   "schema": "polpacci",
   "livello": "intermedio",
+  "difficolta": 2,
   "attrezzi": [
    [
     "manubri"
@@ -2180,6 +2237,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 2,
   "lati": true,
   "attrezzi": [
    [
@@ -2219,6 +2277,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [
    [
     "kettlebell"
@@ -2261,6 +2320,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "intermedio",
+  "difficolta": 6,
   "lati": true,
   "attrezzi": [
    [
@@ -2305,6 +2365,7 @@
   "tipo": "forza",
   "schema": "total_body",
   "livello": "intermedio",
+  "difficolta": 10,
   "lati": true,
   "attrezzi": [
    [
@@ -2353,6 +2414,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "intermedio",
+  "difficolta": 4,
   "lati": true,
   "attrezzi": [
    [
@@ -2393,6 +2455,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "intermedio",
+  "difficolta": 6,
   "lati": true,
   "attrezzi": [
    [
@@ -2433,6 +2496,7 @@
   "tipo": "forza",
   "schema": "total_body",
   "livello": "intermedio",
+  "difficolta": 7,
   "lati": true,
   "attrezzi": [
    [
@@ -2476,6 +2540,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 7,
   "lati": true,
   "attrezzi": [
    [
@@ -2520,6 +2585,7 @@
   "tipo": "forza",
   "schema": "total_body",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [
    [
     "kettlebell"
@@ -2560,6 +2626,7 @@
   "tipo": "forza",
   "schema": "total_body",
   "livello": "intermedio",
+  "difficolta": 7,
   "attrezzi": [
    [
     "kettlebell"
@@ -2603,6 +2670,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 4,
   "attrezzi": [
    [
     "kettlebell"
@@ -2644,6 +2712,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [
    [
     "bilanciere"
@@ -2686,6 +2755,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "intermedio",
+  "difficolta": 7,
   "attrezzi": [
    [
     "bilanciere"
@@ -2731,6 +2801,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [
    [
     "bilanciere"
@@ -2772,6 +2843,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [
    [
     "bilanciere",
@@ -2813,6 +2885,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [
    [
     "bilanciere"
@@ -2853,6 +2926,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [
    [
     "bilanciere"
@@ -2892,6 +2966,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "bilanciere"
@@ -2931,6 +3006,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [
    [
     "bilanciere"
@@ -2972,6 +3048,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "intermedio",
+  "difficolta": 3,
   "attrezzi": [
    [
     "dischi"
@@ -3009,6 +3086,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 4,
   "attrezzi": [
    [
     "dischi"
@@ -3047,6 +3125,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "palla_medica"
@@ -3091,6 +3170,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "elastici"
@@ -3131,6 +3211,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 2,
   "lati": true,
   "attrezzi": [
    [
@@ -3169,6 +3250,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "elastici"
@@ -3206,6 +3288,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "elastici"
@@ -3245,6 +3328,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "elastici"
@@ -3285,6 +3369,7 @@
   "tipo": "forza",
   "schema": "total_body",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "palla_medica"
@@ -3322,6 +3407,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "fitball"
@@ -3362,6 +3448,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [
    [
     "fitball"
@@ -4223,6 +4310,7 @@
   "tipo": "forza",
   "schema": "trazione_verticale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "lat_machine"
@@ -4263,6 +4351,7 @@
   "tipo": "forza",
   "schema": "trazione_verticale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "lat_machine"
@@ -4303,6 +4392,7 @@
   "tipo": "forza",
   "schema": "trazione_verticale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "lat_machine"
@@ -4343,6 +4433,7 @@
   "tipo": "forza",
   "schema": "trazione_verticale",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "lat_machine"
@@ -4383,6 +4474,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "pulley"
@@ -4423,6 +4515,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "intermedio",
+  "difficolta": 4,
   "lati": true,
   "attrezzi": [
    [
@@ -4467,6 +4560,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "rematore_macchina"
@@ -4506,6 +4600,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "rematore_macchina"
@@ -4543,6 +4638,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "intermedio",
+  "difficolta": 3,
   "attrezzi": [
    [
     "cavi"
@@ -4582,6 +4678,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "chest_press"
@@ -4622,6 +4719,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "chest_press"
@@ -4662,6 +4760,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [
    [
     "pectoral"
@@ -4699,6 +4798,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "pectoral"
@@ -4736,6 +4836,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "cavi"
@@ -4775,6 +4876,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "cavi"
@@ -4814,6 +4916,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "shoulder_press"
@@ -4853,6 +4956,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 3,
   "lati": true,
   "attrezzi": [
    [
@@ -4893,6 +4997,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "cavi"
@@ -4933,6 +5038,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "cavi"
@@ -4973,6 +5079,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "cavi"
@@ -5010,6 +5117,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "cavi"
@@ -5050,6 +5158,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "cavi"
@@ -5090,6 +5199,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "cavi"
@@ -5131,6 +5241,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 3,
   "lati": true,
   "attrezzi": [
    [
@@ -5177,6 +5288,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 4,
   "lati": true,
   "attrezzi": [
    [
@@ -5218,6 +5330,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "leg_press"
@@ -5259,6 +5372,7 @@
   "tipo": "forza",
   "schema": "polpacci",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [
    [
     "leg_press"
@@ -5296,6 +5410,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "hack_squat"
@@ -5337,6 +5452,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "multipower"
@@ -5379,6 +5495,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "multipower",
@@ -5420,6 +5537,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "multipower",
@@ -5461,6 +5579,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "principiante",
+  "difficolta": 4,
   "lati": true,
   "attrezzi": [
    [
@@ -5503,6 +5622,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "multipower"
@@ -5543,6 +5663,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "cavi"
@@ -5583,6 +5704,7 @@
   "tipo": "forza",
   "schema": "isolamento_gambe",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [
    [
     "leg_extension"
@@ -5620,6 +5742,7 @@
   "tipo": "forza",
   "schema": "isolamento_gambe",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [
    [
     "leg_curl"
@@ -5657,6 +5780,7 @@
   "tipo": "forza",
   "schema": "isolamento_gambe",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [
    [
     "leg_curl"
@@ -5694,6 +5818,7 @@
   "tipo": "forza",
   "schema": "isolamento_gambe",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [
    [
     "adduttori"
@@ -5734,6 +5859,7 @@
   "tipo": "forza",
   "schema": "isolamento_gambe",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [
    [
     "adduttori"
@@ -5771,6 +5897,7 @@
   "tipo": "forza",
   "schema": "isolamento_gambe",
   "livello": "intermedio",
+  "difficolta": 3,
   "lati": true,
   "attrezzi": [
    [
@@ -5811,6 +5938,7 @@
   "tipo": "forza",
   "schema": "polpacci",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [
    [
     "calf_machine"
@@ -5848,6 +5976,7 @@
   "tipo": "forza",
   "schema": "polpacci",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [
    [
     "calf_machine"
@@ -5885,6 +6014,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -5920,6 +6050,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -5954,6 +6085,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "abs"
@@ -5988,6 +6120,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [],
   "muscoli": [
    "abs"
@@ -6022,6 +6155,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 2,
   "lati": true,
   "attrezzi": [],
   "muscoli": [
@@ -6062,6 +6196,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "avanzato",
+  "difficolta": 9,
   "attrezzi": [],
   "muscoli": [
    "chest"
@@ -6099,6 +6234,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -6133,6 +6269,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "deltoids",
@@ -6346,6 +6483,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -6451,6 +6589,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -6523,6 +6662,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [],
   "muscoli": [
    "gluteal"
@@ -6558,6 +6698,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 7,
   "attrezzi": [],
   "muscoli": [
    "abs"
@@ -6625,6 +6766,7 @@
   "tipo": "forza",
   "schema": "isolamento_gambe",
   "livello": "principiante",
+  "difficolta": 1,
   "lati": true,
   "attrezzi": [
    [
@@ -6661,6 +6803,7 @@
   "tipo": "forza",
   "schema": "isolamento_gambe",
   "livello": "principiante",
+  "difficolta": 2,
   "lati": true,
   "attrezzi": [
    [
@@ -6699,6 +6842,7 @@
   "tipo": "forza",
   "schema": "isolamento_gambe",
   "livello": "principiante",
+  "difficolta": 2,
   "lati": true,
   "attrezzi": [
    [
@@ -6735,6 +6879,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "calves"
@@ -6769,6 +6914,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "intermedio",
+  "difficolta": 5,
   "lati": true,
   "attrezzi": [],
   "muscoli": [
@@ -6803,6 +6949,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -6941,6 +7088,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -6976,6 +7124,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -7010,6 +7159,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "avanzato",
+  "difficolta": 8,
   "attrezzi": [],
   "muscoli": [
    "abs"
@@ -7044,6 +7194,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "intermedio",
+  "difficolta": 7,
   "attrezzi": [],
   "muscoli": [
    "chest"
@@ -7219,6 +7370,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "avanzato",
+  "difficolta": 8,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -7253,6 +7405,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "avanzato",
+  "difficolta": 8,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -7287,6 +7440,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -7322,6 +7476,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [],
   "muscoli": [
    "abs"
@@ -7356,6 +7511,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 6,
   "lati": true,
   "attrezzi": [],
   "muscoli": [
@@ -7391,6 +7547,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "dischi"
@@ -7495,6 +7652,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "intermedio",
+  "difficolta": 7,
   "attrezzi": [],
   "muscoli": [
    "quadriceps",
@@ -7532,6 +7690,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [],
   "muscoli": [
    "quadriceps",
@@ -7567,6 +7726,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "intermedio",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "quadriceps",
@@ -7602,6 +7762,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "avanzato",
+  "difficolta": 9,
   "attrezzi": [],
   "muscoli": [
    "chest",
@@ -7637,6 +7798,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "kettlebell"
@@ -7676,6 +7838,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "kettlebell"
@@ -7785,6 +7948,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [],
   "muscoli": [
    "quadriceps",
@@ -7821,6 +7985,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "intermedio",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "quadriceps",
@@ -7857,6 +8022,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "avanzato",
+  "difficolta": 9,
   "attrezzi": [],
   "muscoli": [
    "deltoids",
@@ -7930,6 +8096,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -7966,6 +8133,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "avanzato",
+  "difficolta": 9,
   "lati": true,
   "attrezzi": [],
   "muscoli": [
@@ -8003,6 +8171,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "kettlebell"
@@ -8047,6 +8216,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "manubri"
@@ -8091,6 +8261,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [
    [
     "elastici"
@@ -8129,6 +8300,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "elastici"
@@ -8169,6 +8341,7 @@
   "tipo": "forza",
   "schema": "total_body",
   "livello": "avanzato",
+  "difficolta": 9,
   "attrezzi": [
    [
     "bilanciere"
@@ -8250,6 +8423,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "intermedio",
+  "difficolta": 6,
   "lati": true,
   "attrezzi": [
    [
@@ -8333,6 +8507,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [
    [
     "manubri"
@@ -8372,6 +8547,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "principiante",
+  "difficolta": 4,
   "lati": true,
   "attrezzi": [
    [
@@ -8482,6 +8658,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "avanzato",
+  "difficolta": 9,
   "attrezzi": [],
   "muscoli": [
    "deltoids"
@@ -8518,6 +8695,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "intermedio",
+  "difficolta": 5,
   "lati": true,
   "attrezzi": [
    [
@@ -8641,6 +8819,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [],
   "muscoli": [
    "quadriceps",
@@ -8680,6 +8859,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "avanzato",
+  "difficolta": 10,
   "lati": true,
   "attrezzi": [],
   "muscoli": [
@@ -8717,6 +8897,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "intermedio",
+  "difficolta": 7,
   "lati": true,
   "attrezzi": [],
   "muscoli": [
@@ -8788,6 +8969,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [],
   "muscoli": [
    "deltoids"
@@ -8823,6 +9005,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [
    [
     "dischi"
@@ -8862,6 +9045,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 5,
   "attrezzi": [
    [
     "dischi"
@@ -8901,6 +9085,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "dischi"
@@ -8938,6 +9123,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 3,
   "lati": true,
   "attrezzi": [
    [
@@ -9084,6 +9270,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [],
   "muscoli": [
    "triceps"
@@ -9119,6 +9306,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "intermedio",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "quadriceps",
@@ -9189,6 +9377,7 @@
   "tipo": "forza",
   "schema": "total_body",
   "livello": "intermedio",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "quadriceps",
@@ -9224,6 +9413,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "intermedio",
+  "difficolta": 4,
   "attrezzi": [
    [
     "trx"
@@ -9262,6 +9452,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "intermedio",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "gluteal"
@@ -9297,6 +9488,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "intermedio",
+  "difficolta": 5,
   "lati": true,
   "attrezzi": [
    [
@@ -9335,6 +9527,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "intermedio",
+  "difficolta": 3,
   "attrezzi": [
    [
     "dischi"
@@ -9373,6 +9566,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "lower-back",
@@ -9410,6 +9604,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "elastici"
@@ -9483,6 +9678,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "avanzato",
+  "difficolta": 9,
   "attrezzi": [],
   "muscoli": [
    "quadriceps",
@@ -9519,6 +9715,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [],
   "muscoli": [
    "deltoids"
@@ -9554,6 +9751,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "intermedio",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "deltoids"
@@ -9588,6 +9786,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [],
   "muscoli": [
    "deltoids",
@@ -9624,6 +9823,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "intermedio",
+  "difficolta": 8,
   "attrezzi": [],
   "muscoli": [
    "deltoids"
@@ -9659,6 +9859,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "avanzato",
+  "difficolta": 10,
   "attrezzi": [],
   "muscoli": [
    "deltoids"
