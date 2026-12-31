@@ -319,13 +319,22 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
 
   /// Corsa, bici e camminata hanno tanti dati: il tempo è una barra sempre in
   /// vista, non un cerchio da cercare scorrendo. La bici al chiuso e la mappa a
-  /// tutto schermo hanno già il loro tempo. Anche negli altri sport, con il
-  /// battito: il posto del cerchio serve all'animazione dell'esercizio.
+  /// tutto schermo hanno già il loro tempo. Anche nelle sedute con le figure
+  /// degli esercizi: il posto del cerchio serve a loro.
   bool get _tempoPiatto =>
       !preparati &&
       !(_bici && gps == null) &&
       !(gps != null && vistaMappa.value == VistaMappa.schermo) &&
-      (_conPercorso || (_conBattito && !_senzaTesto));
+      (_conPercorso || (!_senzaTesto && (_conBattito || _conFigure)));
+
+  /// Se almeno un esercizio della seduta ha una figura: vale per tutta la
+  /// seduta, così il tempo non cambia posto da un esercizio all'altro.
+  bool get _conFigure {
+    final ids = {for (final x in blocchi) x.esercizio};
+    return widget.state.esercizi.any(
+      (e) => ids.contains(e.id) && _conAnteprima(e),
+    );
+  }
 
   /// Attività libera: il nome lo sai già e "Fatto" lo dice già il tempo (barra
   /// o cerchio). Nelle sedute programmate il testo resta: dice cosa fare in

@@ -663,6 +663,14 @@ void main() {
         await t.tap(find.text('Avanti'));
         await _assesta(t, 6);
         await _foto(t, nome, '35_forza_ripetizioni_battito');
+        // Senza fascia: stessa pagina, senza la riga del battito.
+        sensoreBattito.stato = StatoSensore.spento;
+        sensoreBattito.azzera();
+        await _assesta(t, 6);
+        await _foto(t, nome, '36_forza_senza_battito');
+        await t.tap(find.text('Fatto'));
+        await _assesta(t, 6);
+        await _foto(t, nome, '37_forza_recupero_senza_battito');
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 3));
       } finally {

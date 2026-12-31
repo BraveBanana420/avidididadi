@@ -404,10 +404,11 @@ void main() {
     expect(figura, findsOneWidget);
     // Molto più larga della miniatura accanto al nome (112).
     expect(tester.getSize(figura).width, greaterThan(250));
-    // Sotto il cerchio del tempo, non accanto al nome.
+    // Niente cerchio grande anche senza fascia: il tempo è una barra sotto.
+    expect(find.byType(AnelloPulse), findsNothing);
     expect(
-      tester.getTopLeft(figura).dy,
-      greaterThan(tester.getBottomLeft(find.byType(AnelloPulse)).dy),
+      tester.getTopLeft(find.text('tocca Fatto quando hai finito')).dy,
+      greaterThan(tester.getBottomLeft(figura).dy),
     );
     expect(find.textContaining('BATTITO'), findsNothing);
 
@@ -422,8 +423,7 @@ void main() {
     expect(find.textContaining('BATTITO'), findsNothing);
     expect(tester.getSize(figura).width, greaterThan(250));
 
-    // Arriva il battito: il tempo diventa una barra in basso e la figura
-    // resta grande.
+    // Arriva il battito: il tempo resta una barra e la figura resta grande.
     sensoreBattito.leggi(0, [0x00, 66]);
     await tester.pump(const Duration(milliseconds: 300));
     expect(find.textContaining('BATTITO'), findsOneWidget);
