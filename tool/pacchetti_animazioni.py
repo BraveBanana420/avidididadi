@@ -52,8 +52,14 @@ def catalogo(righe, fermi):
     dart = (RADICE / 'lib/animazioni_esercizi.dart').read_text('utf-8')
     forza = (RADICE / 'lib/generatore_forza.dart').read_text('utf-8')
     tenute = re.search(r'const _aTenuta = \{(.*?)\};', forza, re.S)[1]
+    esercizi = json.loads((RADICE / 'assets/esercizi.json').read_text('utf-8'))
+    # Senza il voto il piano non saprebbe a chi proporlo: non si pubblica.
+    senza = [e['id'] for e in esercizi
+             if e['tipo'] == 'forza' and e.get('difficolta') not in range(1, 11)]
+    if senza:
+        sys.exit('Manca la difficoltà da 1 a 10 di: ' + ', '.join(senza))
     return {
-        'esercizi': json.loads((RADICE / 'assets/esercizi.json').read_text('utf-8')),
+        'esercizi': esercizi,
         'avatar': {i: [n, s] for i, n, s in re.findall(
             r"'([^']+)':\s*AvatarEsercizio\(\s*'(\w+)',\s*'(\w+)',?\s*\)", dart)},
         'animazioni': {c: [i, k, hashlib.sha256(fermi[f'{c}.webp']).hexdigest()]

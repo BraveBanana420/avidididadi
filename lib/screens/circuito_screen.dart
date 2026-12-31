@@ -31,7 +31,7 @@ String descriviCircuito(List<EsercizioScheda> esercizi) => [
 /// anche riscaldamento e defaticamento.
 String descriviDaSolo(AppState state, Circuito c) => [
   ..._formula(c.esercizi),
-  l10n.crcInTutto(_minuti(_interi(state, c))),
+  l10n.crcInTutto(state.minutiCircuito(c)),
 ].join(' · ');
 
 List<String> _formula(List<EsercizioScheda> esercizi) => [
@@ -46,12 +46,6 @@ List<String> _formula(List<EsercizioScheda> esercizi) => [
 
 int _minuti(List<WorkoutStep> passi) =>
     (durataStimata(passi).inSeconds / 60).ceil();
-
-List<WorkoutStep> _interi(AppState state, Circuito c) => passiCircuitoInteri(
-  c,
-  catalogo: state.esercizi,
-  attrezzatura: state.attrezzatura,
-);
 
 /// I circuiti salvati: farli partire, cambiarli, crearne di nuovi.
 class CircuitiScreen extends StatelessWidget {
@@ -123,7 +117,7 @@ class CircuitiScreen extends StatelessWidget {
                   titolo: c.nome,
                   sottotitolo: descriviDaSolo(state, c),
                   linea: false,
-                  onTap: () => _guarda(context, state, c),
+                  onTap: () => guardaCircuito(context, state, c),
                   fine: Row(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -180,10 +174,11 @@ void avviaCircuito(BuildContext context, AppState state, Circuito c) =>
       sport: 'Forza',
       tipo: sceltaCircuito,
       nome: c.nome,
-      passi: _interi(state, c),
+      passi: state.passiDiCircuito(c),
     );
 
-void _guarda(BuildContext context, AppState state, Circuito c) =>
+/// Apre il circuito con le sue sezioni, senza farlo partire.
+void guardaCircuito(BuildContext context, AppState state, Circuito c) =>
     Navigator.of(context).push(
       MaterialPageRoute<void>(
         builder: (_) => SessioneCircuitoScreen(state: state, circuito: c),
@@ -210,7 +205,7 @@ class SessioneCircuitoScreen extends StatelessWidget {
           state.circuiti.where((x) => x.id == circuito.id).firstOrNull ??
           circuito;
       final primo = c.esercizi.first;
-      final passi = _interi(state, c);
+      final passi = state.passiDiCircuito(c);
       final aGiri = primo.modoCircuito == ModoCircuito.giri;
       return Scaffold(
         appBar: AppBar(title: Text(c.nome)),
@@ -286,7 +281,7 @@ class SessioneCircuitoScreen extends StatelessWidget {
 /// "23 minuti · Giri fissi · 4 giri · 5 esercizi": accanto al tempo il tipo,
 /// che dal nome ("Tabata", "HIIT") non si capisce. AMRAP ed EMOM lo dicono già.
 String _suOggi(AppState state, Circuito c) => [
-  l10n.quantiMinuti(_minuti(_interi(state, c))),
+  l10n.quantiMinuti(state.minutiCircuito(c)),
   if (c.esercizi.first.modoCircuito == ModoCircuito.giri) l10n.crcAGiri,
   ..._formula(c.esercizi),
 ].join(' · ');
@@ -315,7 +310,7 @@ class HeroCircuito extends StatelessWidget {
       ModoCircuito.emom => l10n.crcEmomSpiega,
     },
     onInizia: () => avviaCircuito(context, state, circuito),
-    onDettagli: () => _guarda(context, state, circuito),
+    onDettagli: () => guardaCircuito(context, state, circuito),
   );
 }
 
@@ -343,7 +338,7 @@ class RigaCircuitoPrevisto extends StatelessWidget {
         if (passato) l10n.nonFatto,
       ].join(' · '),
       linea: false,
-      onTap: () => _guarda(context, state, circuito),
+      onTap: () => guardaCircuito(context, state, circuito),
       // Si toglie da "Cambia gli allenamenti", come le altre sessioni.
       fine: passato
           ? null
@@ -517,7 +512,7 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
     final daSolo = _circuito;
     final interi = vuoto
         ? const <WorkoutStep>[]
-        : _interi(widget.state, daSolo);
+        : widget.state.passiDiCircuito(daSolo);
     return PopScope(
       canPop: !_cambiato,
       onPopInvokedWithResult: (fatto, _) {

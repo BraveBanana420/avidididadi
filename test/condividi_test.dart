@@ -98,7 +98,8 @@ void main() {
       final r = riepilogoSettimana(piano, [corsa, bici, nuoto], lunedi, oggi);
       // Corsa e bici previste e fatte, il nuoto in più.
       expect(r.fatte, 3);
-      expect(r.previste, 4);
+      // Restano da fare corsa e forza: il nuoto in più non ne copre una.
+      expect(r.previste, 5);
       expect(r.minuti, 167);
       expect(r.km, closeTo(10.24, 0.001));
       expect(r.perSport.map((x) => x.sport), ['Bici', 'Corsa', 'Nuoto']);
@@ -112,7 +113,7 @@ void main() {
       );
       expect(
         testoSettimana(r),
-        'La mia settimana (2 – 8 novembre) · 3/4 sedute · 2 h 47 min · 10 km',
+        'La mia settimana (2 – 8 novembre) · 3/5 sedute · 2 h 47 min · 10 km',
       );
     });
   });
@@ -207,7 +208,7 @@ void main() {
           ),
           tema,
         );
-        expect(find.text('3/4'), findsOneWidget);
+        expect(find.text('3/5'), findsOneWidget);
         expect(t.takeException(), isNull);
 
         // Il poster di una seduta indoor, con il grafico dei blocchi.

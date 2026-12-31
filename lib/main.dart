@@ -9,6 +9,8 @@ import 'condivisione.dart';
 import 'health_connect.dart';
 import 'in_corso.dart';
 import 'brick.dart';
+import 'previsti.dart';
+import 'screens/circuito_screen.dart';
 import 'catalogo_nuovo.dart';
 import 'screens/brick_in_corso_screen.dart';
 import 'intro_avvio.dart';
@@ -292,27 +294,31 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
     );
   }
 
-  /// Dal pulsante ▶ del widget: la prima seduta di oggi con esercizi parte
-  /// subito nella modalità allenamento.
+  /// Dal pulsante ▶ del widget: il primo allenamento di oggi con esercizi
+  /// (seduta, circuito o brick) parte subito nella modalità allenamento.
   void _avviaOggi() {
     if (!mounted) return;
     final oggi = soloData(DateTime.now());
-    for (final r in state.piano.where((r) => r.data == oggi)) {
-      final fatta = state.sessioni.any(
-        (s) => s.data == oggi && stessoSport(s.sport, r.sport),
-      );
-      final passi = state.passiSeduta(r.data, r.sport, r.tipo);
-      if (fatta || passi.isEmpty) continue;
-      avviaAllenamento(
-        context,
-        state,
-        sport: r.sport,
-        tipo: r.tipo,
-        nome: passi.first.nome.isEmpty
-            ? titoloSessione(r.sport, r.tipo)
-            : passi.first.nome,
-        passi: passi,
-      );
+    for (final p in state.previstiIl(oggi)) {
+      switch (p) {
+        case CircuitoDaFare(:final circuito):
+          avviaCircuito(context, state, circuito);
+        case BrickDaFare(:final brick):
+          avviaBrick(context, state, brick);
+        case SedutaPrevista(riga: final r):
+          final passi = state.passiSeduta(r.data, r.sport, r.tipo);
+          if (passi.isEmpty) continue;
+          avviaAllenamento(
+            context,
+            state,
+            sport: r.sport,
+            tipo: r.tipo,
+            nome: passi.first.nome.isEmpty
+                ? titoloSessione(r.sport, r.tipo)
+                : passi.first.nome,
+            passi: passi,
+          );
+      }
       return;
     }
   }

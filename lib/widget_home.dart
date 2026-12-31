@@ -6,7 +6,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 
 import 'app_state.dart';
+import 'attivita.dart';
+import 'brick.dart';
+import 'circuito.dart';
 import 'models.dart';
+import 'previsti.dart';
 import 'storage.dart';
 import 'tema.dart';
 import 'widgets.dart';
@@ -26,43 +30,54 @@ int _argb(Color c) => c.toARGB32();
 
 /// Dati per il widget, in un formato semplice da leggere in Kotlin.
 Map<String, dynamic> datiWidget({
-  required List<PianoRiga> piano,
+  required List<Previsto> Function(DateTime) previstiIl,
   required List<Sessione> sessioni,
   required DateTime oggi,
   required bool scuro,
   bool neon = false, // accento neon al posto del rosso
   required String cartellaIcone,
   required bool Function(PianoRiga) haPassi,
+  required int Function(Circuito) minutiCircuito,
+  required int Function(PianoRiga) minutiDi,
 }) {
   final lunedi = DateTime(oggi.year, oggi.month, oggi.day - (oggi.weekday - 1));
   final giorni = <String, dynamic>{};
   for (var i = 0; i < 14; i++) {
     final d = DateTime(lunedi.year, lunedi.month, lunedi.day + i);
     final fatti = sessioni.where((s) => s.data == d).toList();
-    final previsti = piano
-        .where(
-          (r) =>
-              r.data == d &&
-              !stessoSport(r.sport, 'Riposo') &&
-              !fatti.any((s) => stessoSport(s.sport, r.sport)),
-        )
-        .toList();
+    final previsti = previstiIl(d);
     final String stato;
     final String sport;
     final String titolo;
     final String sottotitolo;
     var passi = false;
+    var minuti = 0; // per il testo breve; un brick non ha una durata
     if (previsti.isNotEmpty) {
-      final r = previsti.first;
+      final p = previsti.first;
       stato = 'previsto';
-      sport = normSport(r.sport);
-      titolo = mostra(r.tipo.isEmpty ? sport : r.tipo);
-      sottotitolo = [
-        if (r.tipo.isNotEmpty) mostra(sport),
-        if (r.durataMin > 0) '${r.durataMin} min',
-        mostra(r.fascia).toLowerCase(),
-      ].join(' · ');
-      passi = haPassi(r);
+      sport = normSport(p.sport.first);
+      switch (p) {
+        case SedutaPrevista(riga: final r):
+          titolo = mostra(r.tipo.isEmpty ? sport : r.tipo);
+          sottotitolo = [
+            if (r.tipo.isNotEmpty) mostra(sport),
+            if (minutiDi(r) > 0) '${minutiDi(r)} min',
+            mostra(r.fascia).toLowerCase(),
+          ].join(' · ');
+          passi = haPassi(r);
+          minuti = minutiDi(r);
+        case CircuitoDaFare(:final circuito):
+          titolo = circuito.nome;
+          minuti = minutiCircuito(circuito);
+          sottotitolo = '${mostra(sport)} · $minuti min';
+          passi = true;
+        case BrickDaFare(:final brick):
+          titolo = brick.nome;
+          sottotitolo = brick.parti
+              .map((x) => mostra(nomeParte(x)))
+              .join(' → ');
+          passi = true;
+      }
     } else if (fatti.isNotEmpty) {
       final s = fatti.first;
       stato = 'fatto';
@@ -85,6 +100,10 @@ Map<String, dynamic> datiWidget({
       'colore': _argb(coloreSport(sport)),
       'icona': '$cartellaIcone/${_nomeIcona(sport)}.png',
       'passi': passi,
+      // Per la riga "prossima seduta" in fondo al widget largo.
+      'breve': stato == 'previsto'
+          ? [titolo, if (minuti > 0) '$minuti min'].join(' · ')
+          : '',
       // Il cerchio della settimana: pieno se fatto, bordo se in programma.
       'cerchio': fatti.isNotEmpty
           ? 'fatto'
@@ -104,6 +123,8 @@ Map<String, dynamic> datiWidget({
     // Testi fissi del widget nella lingua dell'app.
     'testi': {
       'oggi': l10n.widgetOggi,
+      'domani': l10n.widgetDomani,
+      'giorni': giorniSettimana,
       'apri': l10n.widgetApri,
       'nessuno': l10n.widgetNessuno,
       'fatti': l10n.widgetFatti('{fatti}', '{totale}'),
@@ -119,7 +140,6 @@ Map<String, dynamic> datiWidget({
           ? 0xFFFF3B47
           : 0xFFC8102E,
       'suHero': neon ? 0xFF14141A : 0xFF160304,
-      'traccia': scuro ? 0xFF3F3F46 : 0xFFB9B9C4,
     },
   };
 }
@@ -132,7 +152,8 @@ String _nomeIcona(String sport) => switch (sport.toLowerCase()) {
   'bici' => 'bici',
   'mobilità' => 'mobilita',
   'arrampicata' => 'arrampicata',
-  _ => 'riposo',
+  'riposo' => 'riposo',
+  _ => 'attivita',
 };
 
 const _sportIcone = [
@@ -144,6 +165,7 @@ const _sportIcone = [
   'Mobilità',
   'Arrampicata',
   'Riposo',
+  sportAttivitaLibera,
 ];
 
 /// Icone degli sport in PNG bianchi, da colorare nel widget.
@@ -182,7 +204,9 @@ Future<void> aggiornaWidgetHome(AppState state) async {
   if (!Platform.isAndroid) return;
   try {
     final dati = datiWidget(
-      piano: state.piano,
+      previstiIl: state.previstiIl,
+      minutiCircuito: state.minutiCircuito,
+      minutiDi: state.minutiDi,
       sessioni: state.sessioni,
       oggi: soloData(DateTime.now()),
       scuro: temaScuroAttivo,

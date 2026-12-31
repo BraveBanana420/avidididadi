@@ -8,7 +8,10 @@ import '../tema.dart';
 /// per le sedute del piano e per i circuiti.
 class SchedaHero extends StatelessWidget {
   final IconData icona; // grande e trasparente, come decorazione
-  final String etichetta; // quando: "Oggi · mattina"
+
+  /// Quando: "Oggi · mattina". Vuota se il giorno è già scritto sopra e il
+  /// momento non c'è: allora la riga non si mostra.
+  final String etichetta;
   final String titolo;
   final String sottotitolo;
   final String? spiegazione;
@@ -52,16 +55,18 @@ class SchedaHero extends StatelessWidget {
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(
-                    maiuscole(etichetta),
-                    style: TextStyle(
-                      color: ink,
-                      fontWeight: FontWeight.w800,
-                      fontSize: 12,
-                      letterSpacing: 1.4,
+                  if (etichetta.isNotEmpty) ...[
+                    Text(
+                      maiuscole(etichetta),
+                      style: TextStyle(
+                        color: ink,
+                        fontWeight: FontWeight.w800,
+                        fontSize: 12,
+                        letterSpacing: 1.4,
+                      ),
                     ),
-                  ),
-                  const SizedBox(height: 14),
+                    const SizedBox(height: 14),
+                  ],
                   // Il nome di un circuito lo scrive l'utente: può essere lungo.
                   Text(
                     titolo,

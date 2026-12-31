@@ -1,0 +1,372 @@
+# verticale al muro: mani a terra, corpo dritto e talloni appoggiati al muro, si tiene
+muscoli spalle
+muscoli_secondari tricipiti addominali trapezi avambracci
+durata 4.4
+tre_d si
+elastico 0
+morbido 0.06
+camera_yaw 116
+camera_altezza 5
+camera_centro 0 1.06 0.05
+zoom 0.78
+pezzo fermo scatola 0 1.15 0.313 0.75 1.15 0.03 0 ferro
+mani_mondo 0.20 0.023 0
+palmo 0 -1 0
+gomiti 0.4 0.2 -1
+piede_gamba si
+piedi_pitch 38
+ginocchia 0.05 0 -1
+# contatto voluto: piede_dx attrezzo
+# contatto voluto: piede_sx attrezzo
+tempo 0.000
+bacino 0.0000 1.1365 0.0520
+bacino_pitch 187.6
+schiena -4.00
+testa -12.00
+piedi 0.075 2.0008 0.1673
+respiro 0.00
+scapole 0.0280 0
+tempo 0.100
+bacino 0.0000 1.1365 0.0520
+bacino_pitch 187.6
+schiena -4.00
+testa -11.99
+piedi 0.075 2.0009 0.1673
+respiro 0.01
+scapole 0.0280 0
+tempo 0.200
+bacino 0.0000 1.1366 0.0520
+bacino_pitch 187.6
+schiena -4.01
+testa -11.96
+piedi 0.075 2.0010 0.1673
+respiro 0.02
+scapole 0.0280 0
+tempo 0.300
+bacino 0.0000 1.1368 0.0520
+bacino_pitch 187.6
+schiena -4.01
+testa -11.91
+piedi 0.075 2.0011 0.1673
+respiro 0.05
+scapole 0.0280 0
+tempo 0.400
+bacino 0.0000 1.1370 0.0520
+bacino_pitch 187.6
+schiena -4.02
+testa -11.84
+piedi 0.075 2.0013 0.1673
+respiro 0.08
+scapole 0.0280 0
+tempo 0.500
+bacino 0.0000 1.1372 0.0520
+bacino_pitch 187.6
+schiena -4.04
+testa -11.76
+piedi 0.075 2.0016 0.1673
+respiro 0.12
+scapole 0.0280 0
+tempo 0.600
+bacino 0.0000 1.1375 0.0520
+bacino_pitch 187.6
+schiena -4.05
+testa -11.65
+piedi 0.075 2.0019 0.1673
+respiro 0.17
+scapole 0.0280 0
+tempo 0.700
+bacino 0.0000 1.1379 0.0520
+bacino_pitch 187.6
+schiena -4.07
+testa -11.54
+piedi 0.075 2.0022 0.1673
+respiro 0.23
+scapole 0.0280 0
+tempo 0.800
+bacino 0.0000 1.1383 0.0520
+bacino_pitch 187.6
+schiena -4.09
+testa -11.42
+piedi 0.075 2.0026 0.1673
+respiro 0.29
+scapole 0.0280 0
+tempo 0.900
+bacino 0.0000 1.1387 0.0520
+bacino_pitch 187.6
+schiena -4.11
+testa -11.28
+piedi 0.075 2.0030 0.1673
+respiro 0.36
+scapole 0.0280 0
+tempo 1.000
+bacino 0.0000 1.1391 0.0520
+bacino_pitch 187.6
+schiena -4.13
+testa -11.14
+piedi 0.075 2.0034 0.1673
+respiro 0.43
+scapole 0.0280 0
+tempo 1.100
+bacino 0.0000 1.1395 0.0520
+bacino_pitch 187.6
+schiena -4.15
+testa -11.00
+piedi 0.075 2.0038 0.1673
+respiro 0.50
+scapole 0.0280 0
+tempo 1.200
+bacino 0.0000 1.1399 0.0520
+bacino_pitch 187.6
+schiena -4.17
+testa -10.86
+piedi 0.075 2.0043 0.1673
+respiro 0.57
+scapole 0.0280 0
+tempo 1.300
+bacino 0.0000 1.1403 0.0520
+bacino_pitch 187.6
+schiena -4.19
+testa -10.72
+piedi 0.075 2.0047 0.1673
+respiro 0.64
+scapole 0.0280 0
+tempo 1.400
+bacino 0.0000 1.1407 0.0520
+bacino_pitch 187.6
+schiena -4.21
+testa -10.58
+piedi 0.075 2.0051 0.1673
+respiro 0.71
+scapole 0.0280 0
+tempo 1.500
+bacino 0.0000 1.1411 0.0520
+bacino_pitch 187.6
+schiena -4.23
+testa -10.46
+piedi 0.075 2.0055 0.1673
+respiro 0.77
+scapole 0.0280 0
+tempo 1.600
+bacino 0.0000 1.1415 0.0520
+bacino_pitch 187.6
+schiena -4.25
+testa -10.35
+piedi 0.075 2.0058 0.1673
+respiro 0.83
+scapole 0.0280 0
+tempo 1.700
+bacino 0.0000 1.1418 0.0520
+bacino_pitch 187.6
+schiena -4.26
+testa -10.24
+piedi 0.075 2.0061 0.1673
+respiro 0.88
+scapole 0.0280 0
+tempo 1.800
+bacino 0.0000 1.1420 0.0520
+bacino_pitch 187.6
+schiena -4.28
+testa -10.16
+piedi 0.075 2.0064 0.1673
+respiro 0.92
+scapole 0.0280 0
+tempo 1.900
+bacino 0.0000 1.1422 0.0520
+bacino_pitch 187.6
+schiena -4.29
+testa -10.09
+piedi 0.075 2.0066 0.1673
+respiro 0.95
+scapole 0.0280 0
+tempo 2.000
+bacino 0.0000 1.1424 0.0520
+bacino_pitch 187.6
+schiena -4.29
+testa -10.04
+piedi 0.075 2.0067 0.1673
+respiro 0.98
+scapole 0.0280 0
+tempo 2.100
+bacino 0.0000 1.1425 0.0520
+bacino_pitch 187.6
+schiena -4.30
+testa -10.01
+piedi 0.075 2.0068 0.1673
+respiro 0.99
+scapole 0.0280 0
+tempo 2.200
+bacino 0.0000 1.1425 0.0520
+bacino_pitch 187.6
+schiena -4.30
+testa -10.00
+piedi 0.075 2.0068 0.1673
+respiro 1.00
+scapole 0.0280 0
+tempo 2.300
+bacino 0.0000 1.1425 0.0520
+bacino_pitch 187.6
+schiena -4.30
+testa -10.01
+piedi 0.075 2.0068 0.1673
+respiro 0.99
+scapole 0.0280 0
+tempo 2.400
+bacino 0.0000 1.1424 0.0520
+bacino_pitch 187.6
+schiena -4.29
+testa -10.04
+piedi 0.075 2.0067 0.1673
+respiro 0.98
+scapole 0.0280 0
+tempo 2.500
+bacino 0.0000 1.1422 0.0520
+bacino_pitch 187.6
+schiena -4.29
+testa -10.09
+piedi 0.075 2.0066 0.1673
+respiro 0.95
+scapole 0.0280 0
+tempo 2.600
+bacino 0.0000 1.1420 0.0520
+bacino_pitch 187.6
+schiena -4.28
+testa -10.16
+piedi 0.075 2.0064 0.1673
+respiro 0.92
+scapole 0.0280 0
+tempo 2.700
+bacino 0.0000 1.1418 0.0520
+bacino_pitch 187.6
+schiena -4.26
+testa -10.24
+piedi 0.075 2.0061 0.1673
+respiro 0.88
+scapole 0.0280 0
+tempo 2.800
+bacino 0.0000 1.1415 0.0520
+bacino_pitch 187.6
+schiena -4.25
+testa -10.35
+piedi 0.075 2.0058 0.1673
+respiro 0.83
+scapole 0.0280 0
+tempo 2.900
+bacino 0.0000 1.1411 0.0520
+bacino_pitch 187.6
+schiena -4.23
+testa -10.46
+piedi 0.075 2.0055 0.1673
+respiro 0.77
+scapole 0.0280 0
+tempo 3.000
+bacino 0.0000 1.1407 0.0520
+bacino_pitch 187.6
+schiena -4.21
+testa -10.58
+piedi 0.075 2.0051 0.1673
+respiro 0.71
+scapole 0.0280 0
+tempo 3.100
+bacino 0.0000 1.1403 0.0520
+bacino_pitch 187.6
+schiena -4.19
+testa -10.72
+piedi 0.075 2.0047 0.1673
+respiro 0.64
+scapole 0.0280 0
+tempo 3.200
+bacino 0.0000 1.1399 0.0520
+bacino_pitch 187.6
+schiena -4.17
+testa -10.86
+piedi 0.075 2.0043 0.1673
+respiro 0.57
+scapole 0.0280 0
+tempo 3.300
+bacino 0.0000 1.1395 0.0520
+bacino_pitch 187.6
+schiena -4.15
+testa -11.00
+piedi 0.075 2.0038 0.1673
+respiro 0.50
+scapole 0.0280 0
+tempo 3.400
+bacino 0.0000 1.1391 0.0520
+bacino_pitch 187.6
+schiena -4.13
+testa -11.14
+piedi 0.075 2.0034 0.1673
+respiro 0.43
+scapole 0.0280 0
+tempo 3.500
+bacino 0.0000 1.1387 0.0520
+bacino_pitch 187.6
+schiena -4.11
+testa -11.28
+piedi 0.075 2.0030 0.1673
+respiro 0.36
+scapole 0.0280 0
+tempo 3.600
+bacino 0.0000 1.1383 0.0520
+bacino_pitch 187.6
+schiena -4.09
+testa -11.42
+piedi 0.075 2.0026 0.1673
+respiro 0.29
+scapole 0.0280 0
+tempo 3.700
+bacino 0.0000 1.1379 0.0520
+bacino_pitch 187.6
+schiena -4.07
+testa -11.54
+piedi 0.075 2.0022 0.1673
+respiro 0.23
+scapole 0.0280 0
+tempo 3.800
+bacino 0.0000 1.1375 0.0520
+bacino_pitch 187.6
+schiena -4.05
+testa -11.65
+piedi 0.075 2.0019 0.1673
+respiro 0.17
+scapole 0.0280 0
+tempo 3.900
+bacino 0.0000 1.1372 0.0520
+bacino_pitch 187.6
+schiena -4.04
+testa -11.76
+piedi 0.075 2.0016 0.1673
+respiro 0.12
+scapole 0.0280 0
+tempo 4.000
+bacino 0.0000 1.1370 0.0520
+bacino_pitch 187.6
+schiena -4.02
+testa -11.84
+piedi 0.075 2.0013 0.1673
+respiro 0.08
+scapole 0.0280 0
+tempo 4.100
+bacino 0.0000 1.1368 0.0520
+bacino_pitch 187.6
+schiena -4.01
+testa -11.91
+piedi 0.075 2.0011 0.1673
+respiro 0.05
+scapole 0.0280 0
+tempo 4.200
+bacino 0.0000 1.1366 0.0520
+bacino_pitch 187.6
+schiena -4.01
+testa -11.96
+piedi 0.075 2.0010 0.1673
+respiro 0.02
+scapole 0.0280 0
+tempo 4.300
+bacino 0.0000 1.1365 0.0520
+bacino_pitch 187.6
+schiena -4.00
+testa -11.99
+piedi 0.075 2.0009 0.1673
+respiro 0.01
+scapole 0.0280 0

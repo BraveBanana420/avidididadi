@@ -2,6 +2,16 @@ import 'csv.dart';
 import 'l10n/lingua.dart';
 import 'l10n/vocabolario.dart';
 
+/// Gli esercizi tolti dal catalogo, con l'id e il nome di quello che li
+/// sostituisce: schede, sedute e serie già salvate passano da sole al nuovo.
+const _esercizioSostituito = {
+  'Bodyweight_Walking_Lunge': ('Bodyweight_Forward_Lunge', 'Affondi in avanti'),
+};
+
+/// L'id e il nome da usare adesso per un esercizio salvato con [id] e [nome].
+(String, String) esercizioAttuale(String id, String nome) =>
+    _esercizioSostituito[id] ?? (id, nome);
+
 List<String> get giorniSettimana => [
   l10n.lunedi,
   l10n.martedi,
@@ -11,6 +21,12 @@ List<String> get giorniSettimana => [
   l10n.sabato,
   l10n.domenica,
 ];
+
+/// Il nome del [giorno] (1 = lunedì) dentro una frase: in italiano minuscolo.
+String giornoInFrase(int giorno) => codiceLingua == 'it'
+    ? giorniSettimana[giorno - 1].toLowerCase()
+    : giorniSettimana[giorno - 1];
+
 List<String> get mesiNomi => [
   l10n.parolaGennaio,
   l10n.parolaFebbraio,
@@ -592,6 +608,32 @@ class WorkoutStep {
     this.minutiCircuito = 0,
   });
 
+  /// Lo stesso passo con altre distanze (es. in vasche intere).
+  WorkoutStep copyWith({String? nome, String? serie, String? distanzaM}) =>
+      WorkoutStep(
+        id: id,
+        sport: sport,
+        nome: nome ?? this.nome,
+        durataTot: durataTot,
+        ordine: ordine,
+        fase: fase,
+        descrizione: descrizione,
+        serie: serie ?? this.serie,
+        ripetizioni: ripetizioni,
+        distanzaM: distanzaM ?? this.distanzaM,
+        durataMin: durataMin,
+        intensita: intensita,
+        recuperoS: recuperoS,
+        note: note,
+        esercizio: esercizio,
+        kg: kg,
+        obiettivo2: obiettivo2,
+        circuito: circuito,
+        recuperoGiriS: recuperoGiriS,
+        modoCircuito: modoCircuito,
+        minutiCircuito: minutiCircuito,
+      );
+
   /// Lo stesso passo sotto un altro id (es. la seduta spostata a un altro giorno).
   /// [ordine] se cambia anche il suo posto nella seduta.
   WorkoutStep conId(String nuovo, {int? ordine}) => WorkoutStep(
@@ -645,6 +687,10 @@ class WorkoutStep {
   static WorkoutStep? da(Tabella t, List<String> r) {
     final id = t.v(r, 'id_workout');
     if (id.isEmpty) return null;
+    final (esercizio, descrizione) = esercizioAttuale(
+      t.v(r, 'id_esercizio'),
+      t.v(r, 'descrizione'),
+    );
     return WorkoutStep(
       id: id,
       sport: normSport(t.v(r, 'sport')),
@@ -652,7 +698,7 @@ class WorkoutStep {
       durataTot: numero(t.v(r, 'durata_totale_min')).round(),
       ordine: numero(t.v(r, 'ordine')).round(),
       fase: t.v(r, 'fase'),
-      descrizione: t.v(r, 'descrizione'),
+      descrizione: descrizione,
       serie: t.v(r, 'serie'),
       ripetizioni: t.v(r, 'ripetizioni'),
       distanzaM: t.v(r, 'distanza_m'),
@@ -660,7 +706,7 @@ class WorkoutStep {
       intensita: t.v(r, 'intensita'),
       recuperoS: t.v(r, 'recupero_s'),
       note: t.v(r, 'note'),
-      esercizio: t.v(r, 'id_esercizio'),
+      esercizio: esercizio,
       kg: t.v(r, 'kg'),
       obiettivo2: t.v(r, 'obiettivo_2'),
       circuito: numero(t.v(r, 'circuito')).round(),

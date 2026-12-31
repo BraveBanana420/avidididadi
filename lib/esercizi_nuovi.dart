@@ -7,7 +7,7 @@ import 'models.dart';
 
 const giorniNuovo = 30;
 const fileEserciziVisti = 'esercizi_visti.csv';
-const eserciziVistiHeader = ['id', 'nuovo_dal'];
+const eserciziVistiHeader = ['id', 'nuovo_dal', 'arrivato'];
 
 /// Gli esercizi conosciuti: id e da quando è nuovo (null = non lo è più).
 typedef EserciziVisti = Map<String, DateTime?>;
@@ -20,9 +20,30 @@ EserciziVisti? eserciziVistiDa(Tabella? t) => t == null
             t.v(r, 'id'): DateTime.tryParse(t.v(r, 'nuovo_dal')),
       };
 
-List<List<String>> eserciziVistiRighe(EserciziVisti v) => [
+/// Quando sono arrivati gli esercizi che non c'erano dall'inizio. Resta anche
+/// dopo averli aperti: serve al piano, che non li mette a metà di un blocco.
+Map<String, DateTime> arriviDa(Tabella? t) {
+  final out = <String, DateTime>{};
+  for (final r in t?.righe ?? const <List<String>>[]) {
+    final d =
+        DateTime.tryParse(t!.v(r, 'arrivato')) ??
+        // Nei file di prima c'era solo la data dell'etichetta.
+        DateTime.tryParse(t.v(r, 'nuovo_dal'));
+    if (d != null) out[t.v(r, 'id')] = d;
+  }
+  return out;
+}
+
+List<List<String>> eserciziVistiRighe(
+  EserciziVisti v, [
+  Map<String, DateTime> arrivi = const {},
+]) => [
   for (final MapEntry(:key, :value) in v.entries)
-    [key, value == null ? '' : isoData(value)],
+    [
+      key,
+      value == null ? '' : isoData(value),
+      arrivi[key] == null ? '' : isoData(arrivi[key]!),
+    ],
 ];
 
 /// Aggiunge a [prima] gli esercizi appena arrivati. Senza [prima] (la versione

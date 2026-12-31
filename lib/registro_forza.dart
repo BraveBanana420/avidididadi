@@ -56,10 +56,14 @@ class SerieFatta {
     final rip = int.tryParse(t.v(r, 'ripetizioni')) ?? 0;
     final sec = int.tryParse(t.v(r, 'secondi')) ?? 0;
     if (d == null || (rip <= 0 && sec <= 0)) return null;
+    final (esercizio, nome) = esercizioAttuale(
+      t.v(r, 'esercizio'),
+      t.v(r, 'nome'),
+    );
     return SerieFatta(
       data: d,
-      esercizio: t.v(r, 'esercizio'),
-      nome: t.v(r, 'nome'),
+      esercizio: esercizio,
+      nome: nome,
       serie: int.tryParse(t.v(r, 'serie')) ?? 1,
       ripetizioni: rip,
       kg: double.tryParse(t.v(r, 'kg').replaceAll(',', '.')) ?? 0,
@@ -250,4 +254,110 @@ List<EsercizioFatto> eserciziDaSerie(List<SerieFatta> serie) {
         ],
       ),
   ];
+}
+
+/// Com'è andato un esercizio rispetto alle ripetizioni (o ai secondi) previste.
+enum EsitoEsercizio { insufficiente, giusto, superato }
+
+/// Un esercizio di una seduta passata: quante ripetizioni in media a serie
+/// (secondi se è a tempo) e com'è andato.
+class RisultatoEsercizio {
+  final DateTime data;
+  final String esercizio;
+  final double media;
+  final EsitoEsercizio esito;
+  final double kg; // il peso più alto usato; 0 = a corpo libero o non scritto
+  final bool aTempo;
+  const RisultatoEsercizio(
+    this.data,
+    this.esercizio,
+    this.media,
+    this.esito, {
+    this.kg = 0,
+    this.aTempo = false,
+  });
+}
+
+/// Sotto l'80% del minimo previsto l'esercizio è ancora troppo difficile: una
+/// ripetizione in meno capita, tre no.
+const quotaInsufficiente = 0.8;
+
+/// Confronta le serie fatte con quelle previste quel giorno in [workout]. Le
+/// serie di sedute che non ci sono più, o di riscaldamento, non contano.
+List<RisultatoEsercizio> risultatiEsercizi(
+  List<SerieFatta> serie,
+  List<WorkoutStep> workout,
+) {
+  final previsti = {
+    for (final w in workout)
+      if (w.fase == 'principale' && w.esercizio.isNotEmpty)
+        (w.id, w.esercizio): w,
+  };
+  final gruppi = <(String, String), List<SerieFatta>>{};
+  for (final s in serie) {
+    final chiave = ('forza_${isoData(s.data)}', s.esercizio);
+    if (previsti.containsKey(chiave)) (gruppi[chiave] ??= []).add(s);
+  }
+  final out = <RisultatoEsercizio>[];
+  for (final MapEntry(key: chiave, value: fatte) in gruppi.entries) {
+    final testo = previsti[chiave]!.ripetizioni;
+    final aTempo = fatte.every((s) => s.aTempo);
+    final rip = ripetizioniPreviste(testo);
+    // Fatto a tempo invece che a ripetizioni, o al contrario: non si confronta.
+    if (aTempo == (rip != null)) continue;
+    final secondi = int.tryParse(RegExp(r'^\d+').stringMatch(testo) ?? '');
+    final (minimo, massimo) = rip ?? (secondi ?? 0, null);
+    if (minimo <= 0) continue;
+    final valori = [for (final s in fatte) aTempo ? s.secondi : s.ripetizioni];
+    final media = valori.reduce((a, b) => a + b) / valori.length;
+    out.add(
+      RisultatoEsercizio(
+        fatte.first.data,
+        chiave.$2,
+        media,
+        media <= minimo * quotaInsufficiente
+            ? EsitoEsercizio.insufficiente
+            : massimo != null && valori.every((v) => v >= massimo)
+            ? EsitoEsercizio.superato
+            : EsitoEsercizio.giusto,
+        kg: fatte.map((s) => s.kg).reduce((a, b) => a > b ? a : b),
+        aTempo: aTempo,
+      ),
+    );
+  }
+  return out..sort((a, b) => a.data.compareTo(b.data));
+}
+
+/// Vero se nelle ultime tre sedute con le serie segnate, fino al giorno [il],
+/// almeno tre quarti degli esercizi in [corpoLibero] sono arrivati al massimo.
+/// Con i pesi non conta: lì a crescere è il peso. Le tenute non hanno un
+/// massimo. Sedute prima di [dopo] o vecchie di un mese non dicono come si sta
+/// adesso.
+bool sempreAlMassimo(
+  List<RisultatoEsercizio> risultati,
+  Set<String> corpoLibero, {
+  required DateTime il,
+  DateTime? dopo,
+}) {
+  final meseFa = DateTime(il.year, il.month, il.day - 28);
+  final recenti = [
+    for (final x in risultati)
+      if (!x.data.isAfter(il) &&
+          x.data.isAfter(meseFa) &&
+          (dopo == null || x.data.isAfter(dopo)))
+        x,
+  ];
+  final date = {for (final x in recenti) x.data}.toList()..sort();
+  if (date.length < 3) return false;
+  final da = date[date.length - 3];
+  final contati = [
+    for (final x in recenti)
+      if (!x.data.isBefore(da) &&
+          corpoLibero.contains(x.esercizio) &&
+          !x.aTempo)
+        x,
+  ];
+  final superati = contati.where((x) => x.esito == EsitoEsercizio.superato);
+  // Con uno o due esercizi a corpo libero per seduta è troppo poco per dirlo.
+  return contati.length >= 6 && superati.length * 4 >= contati.length * 3;
 }

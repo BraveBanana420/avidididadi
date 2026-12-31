@@ -1,3 +1,4 @@
+import 'esercizi.dart';
 import 'models.dart';
 import 'l10n/lingua.dart';
 
@@ -21,6 +22,40 @@ Map<String, (String, String)> get livelliBenvenuto => {
   'intermedio': (l10n.ogniTanto, l10n.qualcheAllenamentoAlMese),
   'avanzato': (l10n.regolarmente, l10n.miAllenoQuasiOgni),
 };
+
+/// Gli attrezzi più comuni a casa, da scegliere nelle prime domande: gli altri
+/// si aggiungono dal Profilo.
+const attrezziCasa = [
+  'manubri',
+  'kettlebell',
+  'elastici',
+  'sbarra',
+  'panca',
+  'trx',
+];
+
+/// I manubri che si trovano di solito in palestra (kg).
+const _manubriPalestra = [
+  2.0, 4.0, 6.0, 8.0, 10.0, 12.0, 14.0, 16.0, 18.0, 20.0, 22.0, 24.0, //
+  26.0, 28.0, 30.0,
+];
+
+/// Chi va in palestra trova macchine, manubri e bilanciere: si aggiungono
+/// tutti insieme, senza toccare i pesi già scritti in [casa].
+Attrezzatura conPalestra(Attrezzatura casa) => {
+  for (final a in attrezzi)
+    if (a.palestra) a.chiave: const [],
+  'manubri': _manubriPalestra,
+  'bilanciere': const [20],
+  'panca': const [],
+  'sbarra': const [],
+  'rialzo': const [],
+  ...casa,
+};
+
+/// Vero se in [a] ci sono le macchine della palestra.
+bool haPalestra(Attrezzatura a) =>
+    attrezzi.any((x) => x.palestra && a.containsKey(x.chiave));
 
 /// Giorni della settimana (1 = lunedì) per ogni numero di allenamenti:
 /// distanziati, con il sabato libero per la seduta più lunga.

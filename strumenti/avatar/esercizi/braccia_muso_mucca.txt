@@ -1,0 +1,1738 @@
+# braccia a muso di mucca: una mano scende dietro la testa, l'altra sale dietro la schiena, le dita si agganciano tra le scapole
+muscoli tricipiti spalle
+muscoli_secondari dorsali petto
+durata 8.6
+tre_d si
+elastico 0
+morbido 0.06
+camera_yaw 152
+camera_altezza 7
+camera_centro 0 1.10 0
+zoom 1.0
+piedi 0.11 0.09 0
+piedi_yaw 6
+ginocchia 0.1 0 1
+# contatto voluto: gomito_dx fuori
+# contatto voluto: gomito_sx fuori
+# contatto voluto: mano_dx altra_mano
+# contatto voluto: mano_sx altra_mano
+tempo 0.000
+bacino -0.0000 0.962 0
+bacino_pitch 1
+schiena 1.00
+laterale -0.00
+torsione 0.00
+testa 0.00
+mani_tronco_dx 0.2585 -0.5670 0.0384
+mani_tronco_sx -0.2700 -0.5650 0.0300
+gomiti_dx 0.2800 -0.0000 -1.0000
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0000 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.35
+tempo 0.100
+bacino -0.0000 0.962 0
+bacino_pitch 1
+schiena 1.00
+laterale -0.00
+torsione 0.00
+testa 0.00
+mani_tronco_dx 0.2585 -0.5670 0.0384
+mani_tronco_sx -0.2700 -0.5650 0.0300
+gomiti_dx 0.2800 -0.0000 -1.0000
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0000 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.35
+tempo 0.200
+bacino -0.0000 0.962 0
+bacino_pitch 1
+schiena 1.00
+laterale -0.00
+torsione 0.00
+testa 0.00
+mani_tronco_dx 0.2585 -0.5670 0.0385
+mani_tronco_sx -0.2700 -0.5650 0.0300
+gomiti_dx 0.2800 -0.0002 -1.0000
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0000 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.35
+tempo 0.300
+bacino -0.0000 0.962 0
+bacino_pitch 1
+schiena 1.00
+laterale -0.01
+torsione 0.01
+testa 0.00
+mani_tronco_dx 0.2585 -0.5663 0.0407
+mani_tronco_sx -0.2700 -0.5650 0.0300
+gomiti_dx 0.2800 -0.0053 -1.0000
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0001 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.35
+tempo 0.400
+bacino -0.0001 0.962 0
+bacino_pitch 1
+schiena 0.98
+laterale -0.04
+torsione 0.04
+testa 0.02
+mani_tronco_dx 0.2581 -0.5637 0.0487
+mani_tronco_sx -0.2700 -0.5650 0.0300
+gomiti_dx 0.2800 -0.0233 -0.9997
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0003 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.35
+tempo 0.500
+bacino -0.0001 0.962 0
+bacino_pitch 1
+schiena 0.95
+laterale -0.10
+torsione 0.10
+testa 0.05
+mani_tronco_dx 0.2575 -0.5583 0.0652
+mani_tronco_sx -0.2700 -0.5650 0.0300
+gomiti_dx 0.2800 -0.0605 -0.9982
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0008 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.36
+tempo 0.600
+bacino -0.0003 0.962 0
+bacino_pitch 1
+schiena 0.89
+laterale -0.21
+torsione 0.21
+testa 0.13
+mani_tronco_dx 0.2564 -0.5494 0.0924
+mani_tronco_sx -0.2702 -0.5648 0.0298
+gomiti_dx 0.2800 -0.1214 -0.9926
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0017 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.38
+tempo 0.700
+bacino -0.0005 0.962 0
+bacino_pitch 1
+schiena 0.82
+laterale -0.36
+torsione 0.36
+testa 0.28
+mani_tronco_dx 0.2548 -0.5361 0.1314
+mani_tronco_sx -0.2712 -0.5636 0.0284
+gomiti_dx 0.2800 -0.2084 -0.9780
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0028 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.39
+tempo 0.800
+bacino -0.0007 0.962 0
+bacino_pitch 1
+schiena 0.71
+laterale -0.56
+torsione 0.56
+testa 0.56
+mani_tronco_dx 0.2526 -0.5173 0.1826
+mani_tronco_sx -0.2739 -0.5605 0.0250
+gomiti_dx 0.2800 -0.3213 -0.9470
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0044 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.42
+tempo 0.900
+bacino -0.0010 0.962 0
+bacino_pitch 1
+schiena 0.59
+laterale -0.80
+torsione 0.80
+testa 1.03
+mani_tronco_dx 0.2498 -0.4905 0.2454
+mani_tronco_sx -0.2786 -0.5550 0.0189
+gomiti_dx 0.2800 -0.4559 -0.8900
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0063 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.45
+tempo 1.000
+bacino -0.0014 0.962 0
+bacino_pitch 1
+schiena 0.43
+laterale -1.08
+torsione 1.08
+testa 1.72
+mani_tronco_dx 0.2463 -0.4515 0.3170
+mani_tronco_sx -0.2857 -0.5466 0.0096
+gomiti_dx 0.2800 -0.6037 -0.7972
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0086 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.48
+tempo 1.100
+bacino -0.0019 0.962 0
+bacino_pitch 1
+schiena 0.26
+laterale -1.38
+torsione 1.38
+testa 2.68
+mani_tronco_dx 0.2421 -0.3935 0.3908
+mani_tronco_sx -0.2952 -0.5352 -0.0030
+gomiti_dx 0.2800 -0.7511 -0.6602
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0110 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.52
+tempo 1.200
+bacino -0.0024 0.962 0
+bacino_pitch 1
+schiena 0.06
+laterale -1.68
+torsione 1.68
+testa 3.88
+mani_tronco_dx 0.2371 -0.3106 0.4552
+mani_tronco_sx -0.3066 -0.5205 -0.0190
+gomiti_dx 0.2800 -0.8798 -0.4754
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0136 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.55
+tempo 1.300
+bacino -0.0029 0.962 0
+bacino_pitch 1
+schiena -0.16
+laterale -1.97
+torsione 1.97
+testa 5.22
+mani_tronco_dx 0.2318 -0.2057 0.5015
+mani_tronco_sx -0.3189 -0.5022 -0.0385
+gomiti_dx 0.2800 -0.9692 -0.2464
+gomiti_sx -0.7520 -0.1004 -0.6514
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9951 0.0000 0.0993
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0002 0.0000
+scapole_dx 0.0160 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.59
+tempo 1.400
+bacino -0.0035 0.962 0
+bacino_pitch 1
+schiena -0.39
+laterale -2.22
+torsione 2.22
+testa 6.54
+mani_tronco_dx 0.2267 -0.0853 0.5243
+mani_tronco_sx -0.3299 -0.4800 -0.0614
+gomiti_dx 0.2800 -0.9999 0.0142
+gomiti_sx -0.7559 -0.1060 -0.6447
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9957 0.0000 0.0924
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0008 0.0069 0.0007
+scapole_dx 0.0183 0
+scapole_sx -0.0001 -0.0002
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.62
+tempo 1.500
+bacino -0.0041 0.962 0
+bacino_pitch 1
+schiena -0.63
+laterale -2.39
+torsione 2.39
+testa 7.64
+mani_tronco_dx 0.2223 0.0428 0.5175
+mani_tronco_sx -0.3351 -0.4532 -0.0871
+gomiti_dx 0.2800 -0.9583 0.2857
+gomiti_sx -0.7720 -0.1289 -0.6169
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9980 0.0000 0.0629
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0042 0.0348 0.0035
+scapole_dx 0.0201 0
+scapole_sx -0.0006 -0.0011
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.64
+tempo 1.600
+bacino -0.0047 0.962 0
+bacino_pitch 1
+schiena -0.88
+laterale -2.49
+torsione 2.49
+testa 8.34
+mani_tronco_dx 0.2186 0.1683 0.4772
+mani_tronco_sx -0.3274 -0.4231 -0.1126
+gomiti_dx 0.2800 -0.8404 0.5420
+gomiti_sx -0.8063 -0.1802 -0.5550
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 1.0000 0.0000 -0.0085
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0116 0.0969 0.0097
+scapole_dx 0.0213 0
+scapole_sx -0.0017 -0.0029
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.65
+tempo 1.700
+bacino -0.0053 0.962 0
+bacino_pitch 1
+schiena -1.12
+laterale -2.49
+torsione 2.49
+testa 8.53
+mani_tronco_dx 0.2146 0.2805 0.4060
+mani_tronco_sx -0.3067 -0.3928 -0.1338
+gomiti_dx 0.2800 -0.6537 0.7568
+gomiti_sx -0.8526 -0.2640 -0.4535
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9898 0.0000 -0.1428
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0238 0.1985 0.0199
+scapole_dx 0.0219 0
+scapole_sx -0.0034 -0.0060
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.65
+tempo 1.800
+bacino -0.0059 0.962 0
+bacino_pitch 1
+schiena -1.37
+laterale -2.39
+torsione 2.39
+testa 8.20
+mani_tronco_dx 0.2087 0.3682 0.3079
+mani_tronco_sx -0.2785 -0.3633 -0.1487
+gomiti_dx 0.2800 -0.4163 0.9092
+gomiti_sx -0.8795 -0.3757 -0.3185
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9371 0.0000 -0.3490
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0401 0.3339 0.0334
+scapole_dx 0.0219 0
+scapole_sx -0.0057 -0.0101
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.64
+tempo 1.900
+bacino -0.0065 0.962 0
+bacino_pitch 1
+schiena -1.61
+laterale -2.22
+torsione 2.22
+testa 7.46
+mani_tronco_dx 0.1982 0.4221 0.1921
+mani_tronco_sx -0.2471 -0.3344 -0.1573
+gomiti_dx 0.2800 -0.1532 0.9882
+gomiti_sx -0.8421 -0.5021 -0.1657
+palmo_dx -0.9957 0.0000 -0.0925
+palmo_sx 0.8075 0.0000 -0.5898
+dita_dx -0.0007 -0.0068 0.0007
+dita_sx 0.0585 0.4871 0.0487
+scapole_dx 0.0212 0
+scapole_sx -0.0084 -0.0148
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.62
+tempo 2.000
+bacino -0.0071 0.962 0
+bacino_pitch 1
+schiena -1.84
+laterale -1.97
+torsione 1.97
+testa 6.48
+mani_tronco_dx 0.1799 0.4416 0.0725
+mani_tronco_sx -0.2158 -0.3060 -0.1608
+gomiti_dx 0.2800 0.1091 0.9940
+gomiti_sx -0.7261 -0.6262 -0.0156
+palmo_dx -0.9998 0.0000 0.0184
+palmo_sx 0.6215 0.0000 -0.7834
+dita_dx -0.0105 -0.1052 0.0105
+dita_sx 0.0765 0.6376 0.0638
+scapole_dx 0.0199 0
+scapole_sx -0.0110 -0.0194
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.59
+tempo 2.100
+bacino -0.0076 0.962 0
+bacino_pitch 1
+schiena -2.06
+laterale -1.68
+torsione 1.68
+testa 5.47
+mani_tronco_dx 0.1509 0.4267 -0.0372
+mani_tronco_sx -0.1867 -0.2778 -0.1609
+gomiti_dx 0.2800 0.3483 0.9374
+gomiti_sx -0.5693 -0.7329 0.1135
+palmo_dx -0.9485 0.0000 0.3169
+palmo_sx 0.4492 0.0000 -0.8934
+dita_dx -0.0318 -0.3183 0.0318
+dita_sx 0.0920 0.7669 0.0767
+scapole_dx 0.0183 0
+scapole_sx -0.0132 -0.0233
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.55
+tempo 2.200
+bacino -0.0081 0.962 0
+bacino_pitch 1
+schiena -2.26
+laterale -1.38
+torsione 1.38
+testa 4.57
+mani_tronco_dx 0.1121 0.3754 -0.1196
+mani_tronco_sx -0.1614 -0.2501 -0.1593
+gomiti_dx 0.2800 0.5493 0.8357
+gomiti_sx -0.4255 -0.8131 0.2105
+palmo_dx -0.7316 0.0000 0.6817
+palmo_sx 0.3289 0.0000 -0.9444
+dita_dx -0.0568 -0.5679 0.0568
+dita_sx 0.1037 0.8642 0.0864
+scapole_dx 0.0164 0
+scapole_sx -0.0149 -0.0262
+pugno_dx 0.27
+pugno_sx 0.22
+respiro 0.52
+tempo 2.300
+bacino -0.0086 0.962 0
+bacino_pitch 1
+schiena -2.43
+laterale -1.08
+torsione 1.08
+testa 3.87
+mani_tronco_dx 0.0716 0.3056 -0.1674
+mani_tronco_sx -0.1404 -0.2237 -0.1570
+gomiti_dx 0.2800 0.7054 0.7088
+gomiti_sx -0.3240 -0.8655 0.2739
+palmo_dx -0.4767 0.0000 0.8790
+palmo_sx 0.2577 0.0000 -0.9662
+dita_dx -0.0775 -0.7752 0.0775
+dita_sx 0.1113 0.9277 0.0928
+scapole_dx 0.0144 0
+scapole_sx -0.0160 -0.0282
+pugno_dx 0.40
+pugno_sx 0.32
+respiro 0.48
+tempo 2.400
+bacino -0.0090 0.962 0
+bacino_pitch 1
+schiena -2.59
+laterale -0.80
+torsione 0.80
+testa 3.40
+mani_tronco_dx 0.0359 0.2378 -0.1953
+mani_tronco_sx -0.1233 -0.1999 -0.1545
+gomiti_dx 0.2800 0.8179 0.5753
+gomiti_sx -0.2660 -0.8948 0.3093
+palmo_dx -0.3275 0.0000 0.9448
+palmo_sx 0.2208 0.0000 -0.9753
+dita_dx -0.0906 -0.9056 0.0906
+dita_sx 0.1156 0.9632 0.0963
+scapole_dx 0.0125 0
+scapole_sx -0.0166 -0.0292
+pugno_dx 0.54
+pugno_sx 0.51
+respiro 0.45
+tempo 2.500
+bacino -0.0093 0.962 0
+bacino_pitch 1
+schiena -2.71
+laterale -0.56
+torsione 0.56
+testa 3.13
+mani_tronco_dx 0.0061 0.1789 -0.2132
+mani_tronco_sx -0.1096 -0.1797 -0.1522
+gomiti_dx 0.2800 0.8931 0.4499
+gomiti_sx -0.2387 -0.9085 0.3258
+palmo_dx -0.2648 0.0000 0.9643
+palmo_sx 0.2042 0.0000 -0.9789
+dita_dx -0.0967 -0.9670 0.0967
+dita_sx 0.1176 0.9798 0.0980
+scapole_dx 0.0109 0
+scapole_sx -0.0169 -0.0297
+pugno_dx 0.63
+pugno_sx 0.67
+respiro 0.42
+tempo 2.600
+bacino -0.0095 0.962 0
+bacino_pitch 1
+schiena -2.82
+laterale -0.36
+torsione 0.36
+testa 3.01
+mani_tronco_dx -0.0176 0.1312 -0.2254
+mani_tronco_sx -0.0990 -0.1635 -0.1503
+gomiti_dx 0.2800 0.9395 0.3425
+gomiti_sx -0.2286 -0.9135 0.3320
+palmo_dx -0.2457 0.0000 0.9694
+palmo_sx 0.1981 0.0000 -0.9802
+dita_dx -0.0987 -0.9868 0.0987
+dita_sx 0.1183 0.9859 0.0986
+scapole_dx 0.0094 0
+scapole_sx -0.0170 -0.0299
+pugno_dx 0.68
+pugno_sx 0.76
+respiro 0.39
+tempo 2.700
+bacino -0.0097 0.962 0
+bacino_pitch 1
+schiena -2.89
+laterale -0.21
+torsione 0.21
+testa 2.97
+mani_tronco_dx -0.0354 0.0950 -0.2338
+mani_tronco_sx -0.0913 -0.1515 -0.1488
+gomiti_dx 0.2800 0.9661 0.2584
+gomiti_sx -0.2257 -0.9150 0.3337
+palmo_dx -0.2426 0.0000 0.9701
+palmo_sx 0.1965 0.0000 -0.9805
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1185 0.9877 0.0988
+scapole_dx 0.0084 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.79
+respiro 0.38
+tempo 2.800
+bacino -0.0099 0.962 0
+bacino_pitch 1
+schiena -2.95
+laterale -0.10
+torsione 0.10
+testa 2.97
+mani_tronco_dx -0.0478 0.0699 -0.2395
+mani_tronco_sx -0.0862 -0.1435 -0.1478
+gomiti_dx 0.2800 0.9800 0.1988
+gomiti_sx -0.2252 -0.9152 0.3340
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0076 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.36
+tempo 2.900
+bacino -0.0099 0.962 0
+bacino_pitch 1
+schiena -2.98
+laterale -0.04
+torsione 0.04
+testa 2.99
+mani_tronco_dx -0.0553 0.0546 -0.2429
+mani_tronco_sx -0.0833 -0.1391 -0.1473
+gomiti_dx 0.2800 0.9868 0.1622
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0071 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.35
+tempo 3.000
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -3.00
+laterale -0.01
+torsione 0.01
+testa 3.00
+mani_tronco_dx -0.0589 0.0472 -0.2445
+mani_tronco_sx -0.0822 -0.1373 -0.1470
+gomiti_dx 0.2800 0.9895 0.1444
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0069 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.35
+tempo 3.100
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -3.02
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0452 -0.2450
+mani_tronco_sx -0.0820 -0.1369 -0.1470
+gomiti_dx 0.2800 0.9902 0.1394
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.35
+tempo 3.200
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -3.11
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0455 -0.2450
+mani_tronco_sx -0.0820 -0.1365 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.38
+tempo 3.300
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -3.31
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0463 -0.2450
+mani_tronco_sx -0.0820 -0.1357 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.42
+tempo 3.400
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -3.60
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0474 -0.2450
+mani_tronco_sx -0.0820 -0.1346 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.49
+tempo 3.500
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -3.90
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0486 -0.2450
+mani_tronco_sx -0.0820 -0.1334 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.56
+tempo 3.600
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -4.19
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0497 -0.2450
+mani_tronco_sx -0.0820 -0.1323 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.63
+tempo 3.700
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -4.39
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0505 -0.2450
+mani_tronco_sx -0.0820 -0.1315 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.67
+tempo 3.800
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -4.48
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0509 -0.2450
+mani_tronco_sx -0.0820 -0.1311 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.70
+tempo 3.900
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -4.50
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0510 -0.2450
+mani_tronco_sx -0.0820 -0.1310 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.70
+tempo 4.000
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -4.50
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0510 -0.2450
+mani_tronco_sx -0.0820 -0.1310 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.70
+tempo 4.100
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -4.50
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0510 -0.2450
+mani_tronco_sx -0.0820 -0.1310 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.70
+tempo 4.200
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -4.50
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0510 -0.2450
+mani_tronco_sx -0.0820 -0.1310 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.70
+tempo 4.300
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -4.50
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0510 -0.2450
+mani_tronco_sx -0.0820 -0.1310 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.70
+tempo 4.400
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -4.50
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0510 -0.2450
+mani_tronco_sx -0.0820 -0.1310 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.70
+tempo 4.500
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -4.50
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0510 -0.2450
+mani_tronco_sx -0.0820 -0.1310 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.70
+tempo 4.600
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -4.50
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0510 -0.2450
+mani_tronco_sx -0.0820 -0.1310 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.70
+tempo 4.700
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -4.50
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0510 -0.2450
+mani_tronco_sx -0.0820 -0.1310 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.70
+tempo 4.800
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -4.48
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0509 -0.2450
+mani_tronco_sx -0.0820 -0.1311 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.70
+tempo 4.900
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -4.39
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0505 -0.2450
+mani_tronco_sx -0.0820 -0.1315 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.67
+tempo 5.000
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -4.19
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0497 -0.2450
+mani_tronco_sx -0.0820 -0.1323 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.63
+tempo 5.100
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -3.90
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0486 -0.2450
+mani_tronco_sx -0.0820 -0.1334 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.56
+tempo 5.200
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -3.60
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0474 -0.2450
+mani_tronco_sx -0.0820 -0.1346 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.49
+tempo 5.300
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -3.31
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0463 -0.2450
+mani_tronco_sx -0.0822 -0.1360 -0.1470
+gomiti_dx 0.2800 0.9903 0.1392
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.42
+tempo 5.400
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -3.11
+laterale -0.00
+torsione 0.00
+testa 3.00
+mani_tronco_dx -0.0600 0.0455 -0.2450
+mani_tronco_sx -0.0832 -0.1384 -0.1472
+gomiti_dx 0.2800 0.9902 0.1394
+gomiti_sx -0.2252 -0.9153 0.3341
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0068 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.38
+tempo 5.500
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -3.01
+laterale -0.01
+torsione 0.01
+testa 3.00
+mani_tronco_dx -0.0590 0.0470 -0.2446
+mani_tronco_sx -0.0857 -0.1428 -0.1477
+gomiti_dx 0.2800 0.9896 0.1439
+gomiti_sx -0.2252 -0.9152 0.3340
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1961 0.0000 -0.9806
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1186 0.9880 0.0988
+scapole_dx 0.0069 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.80
+respiro 0.36
+tempo 5.600
+bacino -0.0100 0.962 0
+bacino_pitch 1
+schiena -2.98
+laterale -0.04
+torsione 0.04
+testa 2.99
+mani_tronco_dx -0.0557 0.0537 -0.2431
+mani_tronco_sx -0.0903 -0.1501 -0.1486
+gomiti_dx 0.2800 0.9871 0.1601
+gomiti_sx -0.2256 -0.9150 0.3338
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1964 0.0000 -0.9805
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1185 0.9878 0.0988
+scapole_dx 0.0071 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.79
+respiro 0.35
+tempo 5.700
+bacino -0.0099 0.962 0
+bacino_pitch 1
+schiena -2.95
+laterale -0.09
+torsione 0.09
+testa 2.97
+mani_tronco_dx -0.0489 0.0677 -0.2400
+mani_tronco_sx -0.0973 -0.1609 -0.1499
+gomiti_dx 0.2800 0.9811 0.1936
+gomiti_sx -0.2277 -0.9140 0.3325
+palmo_dx -0.2425 0.0000 0.9701
+palmo_sx 0.1976 0.0000 -0.9803
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1184 0.9865 0.0986
+scapole_dx 0.0075 0
+scapole_sx -0.0170 -0.0300
+pugno_dx 0.70
+pugno_sx 0.77
+respiro 0.36
+tempo 5.800
+bacino -0.0098 0.962 0
+bacino_pitch 1
+schiena -2.90
+laterale -0.19
+torsione 0.19
+testa 2.97
+mani_tronco_dx -0.0376 0.0907 -0.2348
+mani_tronco_sx -0.1070 -0.1757 -0.1517
+gomiti_dx 0.2800 0.9687 0.2482
+gomiti_sx -0.2354 -0.9101 0.3278
+palmo_dx -0.2426 0.0000 0.9701
+palmo_sx 0.2022 0.0000 -0.9793
+dita_dx -0.0990 -0.9901 0.0990
+dita_sx 0.1178 0.9818 0.0982
+scapole_dx 0.0082 0
+scapole_sx -0.0169 -0.0298
+pugno_dx 0.70
+pugno_sx 0.70
+respiro 0.37
+tempo 5.900
+bacino -0.0096 0.962 0
+bacino_pitch 1
+schiena -2.83
+laterale -0.33
+torsione 0.33
+testa 3.00
+mani_tronco_dx -0.0212 0.1240 -0.2271
+mani_tronco_sx -0.1194 -0.1943 -0.1539
+gomiti_dx 0.2800 0.9454 0.3258
+gomiti_sx -0.2565 -0.8995 0.3150
+palmo_dx -0.2445 0.0000 0.9697
+palmo_sx 0.2150 0.0000 -0.9766
+dita_dx -0.0988 -0.9881 0.0988
+dita_sx 0.1163 0.9689 0.0969
+scapole_dx 0.0092 0
+scapole_sx -0.0167 -0.0294
+pugno_dx 0.68
+pugno_sx 0.56
+respiro 0.39
+tempo 6.000
+bacino -0.0093 0.962 0
+bacino_pitch 1
+schiena -2.74
+laterale -0.51
+torsione 0.51
+testa 3.10
+mani_tronco_dx 0.0006 0.1680 -0.2161
+mani_tronco_sx -0.1350 -0.2163 -0.1563
+gomiti_dx 0.2800 0.9049 0.4257
+gomiti_sx -0.3027 -0.8763 0.2869
+palmo_dx -0.2583 0.0000 0.9661
+palmo_sx 0.2439 0.0000 -0.9698
+dita_dx -0.0974 -0.9736 0.0974
+dita_sx 0.1129 0.9408 0.0941
+scapole_dx 0.0105 0
+scapole_sx -0.0162 -0.0286
+pugno_dx 0.64
+pugno_sx 0.37
+respiro 0.41
+tempo 6.100
+bacino -0.0090 0.962 0
+bacino_pitch 1
+schiena -2.62
+laterale -0.74
+torsione 0.74
+testa 3.32
+mani_tronco_dx 0.0281 0.2226 -0.2003
+mani_tronco_sx -0.1540 -0.2411 -0.1586
+gomiti_dx 0.2800 0.8392 0.5438
+gomiti_sx -0.3864 -0.8335 0.2352
+palmo_dx -0.3063 0.0000 0.9520
+palmo_sx 0.3004 0.0000 -0.9538
+dita_dx -0.0926 -0.9258 0.0926
+dita_sx 0.1067 0.8889 0.0889
+scapole_dx 0.0121 0
+scapole_sx -0.0153 -0.0270
+pugno_dx 0.56
+pugno_sx 0.24
+respiro 0.44
+tempo 6.200
+bacino -0.0087 0.962 0
+bacino_pitch 1
+schiena -2.48
+laterale -1.00
+torsione 1.00
+testa 3.72
+mani_tronco_dx 0.0613 0.2863 -0.1765
+mani_tronco_sx -0.1768 -0.2675 -0.1604
+gomiti_dx 0.2800 0.7404 0.6721
+gomiti_sx -0.5122 -0.7659 0.1534
+palmo_dx -0.4246 0.0000 0.9054
+palmo_sx 0.3982 0.0000 -0.9173
+dita_dx -0.0819 -0.8189 0.0819
+dita_sx 0.0968 0.8070 0.0807
+scapole_dx 0.0139 0
+scapole_sx -0.0139 -0.0245
+pugno_dx 0.44
+pugno_sx 0.22
+respiro 0.47
+tempo 6.300
+bacino -0.0083 0.962 0
+bacino_pitch 1
+schiena -2.31
+laterale -1.28
+torsione 1.28
+testa 4.33
+mani_tronco_dx 0.0994 0.3547 -0.1373
+mani_tronco_sx -0.2036 -0.2945 -0.1611
+gomiti_dx 0.2800 0.6019 0.7985
+gomiti_sx -0.6639 -0.6724 0.0404
+palmo_dx -0.6465 0.0000 0.7629
+palmo_sx 0.5462 0.0000 -0.8376
+dita_dx -0.0639 -0.6385 0.0639
+dita_sx 0.0832 0.6936 0.0694
+scapole_dx 0.0158 0
+scapole_sx -0.0119 -0.0211
+pugno_dx 0.31
+pugno_sx 0.22
+respiro 0.50
+tempo 6.400
+bacino -0.0078 0.962 0
+bacino_pitch 1
+schiena -2.13
+laterale -1.58
+torsione 1.58
+testa 5.15
+mani_tronco_dx 0.1386 0.4130 -0.0691
+mani_tronco_sx -0.2331 -0.3217 -0.1594
+gomiti_dx 0.2800 0.4212 0.9070
+gomiti_sx -0.7990 -0.5585 -0.0974
+palmo_dx -0.8940 0.0000 0.4481
+palmo_sx 0.7278 0.0000 -0.6858
+dita_dx -0.0403 -0.4033 0.0403
+dita_sx 0.0667 0.5555 0.0556
+scapole_dx 0.0176 0
+scapole_sx -0.0096 -0.0169
+pugno_dx 0.23
+pugno_sx 0.22
+respiro 0.54
+tempo 6.500
+bacino -0.0073 0.962 0
+bacino_pitch 1
+schiena -1.93
+laterale -1.87
+torsione 1.87
+testa 6.10
+mani_tronco_dx 0.1705 0.4404 0.0298
+mani_tronco_sx -0.2636 -0.3493 -0.1536
+gomiti_dx 0.2800 0.2016 0.9795
+gomiti_sx -0.8717 -0.4357 -0.2459
+palmo_dx -0.9943 0.0000 0.1070
+palmo_sx 0.8850 0.0000 -0.4655
+dita_dx -0.0174 -0.1741 0.0174
+dita_sx 0.0488 0.4067 0.0407
+scapole_dx 0.0193 0
+scapole_sx -0.0070 -0.0123
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.57
+tempo 6.600
+bacino -0.0068 0.962 0
+bacino_pitch 1
+schiena -1.71
+laterale -2.12
+torsione 2.12
+testa 7.08
+mani_tronco_dx 0.1919 0.4340 0.1435
+mani_tronco_sx -0.2927 -0.3774 -0.1423
+gomiti_dx 0.2800 -0.0459 0.9989
+gomiti_sx -0.8719 -0.3191 -0.3869
+palmo_dx -0.9977 0.0000 -0.0675
+palmo_sx 0.9704 0.0000 -0.2415
+dita_dx -0.0031 -0.0305 0.0031
+dita_sx 0.0318 0.2653 0.0265
+scapole_dx 0.0207 0
+scapole_sx -0.0046 -0.0081
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.60
+tempo 6.700
+bacino -0.0062 0.962 0
+bacino_pitch 1
+schiena -1.48
+laterale -2.33
+torsione 2.33
+testa 7.92
+mani_tronco_dx 0.2049 0.3961 0.2588
+mani_tronco_sx -0.3172 -0.4061 -0.1251
+gomiti_dx 0.2800 -0.3033 0.9529
+gomiti_sx -0.8319 -0.2228 -0.5034
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9972 0.0000 -0.0742
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0178 0.1486 0.0149
+scapole_dx 0.0216 0
+scapole_sx -0.0026 -0.0045
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.63
+tempo 6.800
+bacino -0.0056 0.962 0
+bacino_pitch 1
+schiena -1.24
+laterale -2.46
+torsione 2.46
+testa 8.43
+mani_tronco_dx 0.2122 0.3254 0.3631
+mani_tronco_sx -0.3323 -0.4356 -0.1026
+gomiti_dx 0.2800 -0.5475 0.8368
+gomiti_sx -0.7901 -0.1554 -0.5849
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9996 0.0000 0.0270
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0080 0.0669 0.0067
+scapole_dx 0.0220 0
+scapole_sx -0.0012 -0.0020
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.64
+tempo 6.900
+bacino -0.0050 0.962 0
+bacino_pitch 1
+schiena -1.00
+laterale -2.50
+torsione 2.50
+testa 8.50
+mani_tronco_dx 0.2167 0.2267 0.4452
+mani_tronco_sx -0.3343 -0.4637 -0.0774
+gomiti_dx 0.2800 -0.7547 0.6561
+gomiti_sx -0.7641 -0.1176 -0.6306
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9970 0.0000 0.0777
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0025 0.0210 0.0021
+scapole_dx 0.0217 0
+scapole_sx -0.0004 -0.0006
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.65
+tempo 7.000
+bacino -0.0044 0.962 0
+bacino_pitch 1
+schiena -0.76
+laterale -2.46
+torsione 2.46
+testa 8.07
+mani_tronco_dx 0.2203 0.1106 0.5001
+mani_tronco_sx -0.3266 -0.4879 -0.0534
+gomiti_dx 0.2800 -0.9048 0.4257
+gomiti_sx -0.7537 -0.1028 -0.6485
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9953 0.0000 0.0963
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0004 0.0031 0.0003
+scapole_dx 0.0208 0
+scapole_sx -0.0001 -0.0001
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.64
+tempo 7.100
+bacino -0.0038 0.962 0
+bacino_pitch 1
+schiena -0.52
+laterale -2.33
+torsione 2.33
+testa 7.20
+mani_tronco_dx 0.2241 -0.0133 0.5245
+mani_tronco_sx -0.3152 -0.5081 -0.0324
+gomiti_dx 0.2800 -0.9858 0.1677
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0194 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.63
+tempo 7.200
+bacino -0.0032 0.962 0
+bacino_pitch 1
+schiena -0.29
+laterale -2.12
+torsione 2.12
+testa 6.02
+mani_tronco_dx 0.2288 -0.1352 0.5183
+mani_tronco_sx -0.3035 -0.5247 -0.0145
+gomiti_dx 0.2800 -0.9956 -0.0935
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0174 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.60
+tempo 7.300
+bacino -0.0027 0.962 0
+bacino_pitch 1
+schiena -0.07
+laterale -1.87
+torsione 1.87
+testa 4.71
+mani_tronco_dx 0.2338 -0.2468 0.4868
+mani_tronco_sx -0.2929 -0.5380 0.0001
+gomiti_dx 0.2800 -0.9419 -0.3359
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0151 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.57
+tempo 7.400
+bacino -0.0022 0.962 0
+bacino_pitch 1
+schiena 0.13
+laterale -1.58
+torsione 1.58
+testa 3.45
+mani_tronco_dx 0.2388 -0.3414 0.4351
+mani_tronco_sx -0.2842 -0.5484 0.0116
+gomiti_dx 0.2800 -0.8395 -0.5433
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0127 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.54
+tempo 7.500
+bacino -0.0017 0.962 0
+bacino_pitch 1
+schiena 0.31
+laterale -1.28
+torsione 1.28
+testa 2.36
+mani_tronco_dx 0.2434 -0.4137 0.3685
+mani_tronco_sx -0.2778 -0.5560 0.0200
+gomiti_dx 0.2800 -0.7070 -0.7072
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0103 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.50
+tempo 7.600
+bacino -0.0013 0.962 0
+bacino_pitch 1
+schiena 0.48
+laterale -1.00
+torsione 1.00
+testa 1.51
+mani_tronco_dx 0.2474 -0.4637 0.2968
+mani_tronco_sx -0.2735 -0.5610 0.0255
+gomiti_dx 0.2800 -0.5626 -0.8268
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0079 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.47
+tempo 7.700
+bacino -0.0010 0.962 0
+bacino_pitch 1
+schiena 0.62
+laterale -0.74
+torsione 0.74
+testa 0.89
+mani_tronco_dx 0.2506 -0.4979 0.2293
+mani_tronco_sx -0.2711 -0.5637 0.0286
+gomiti_dx 0.2800 -0.4217 -0.9067
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0059 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.44
+tempo 7.800
+bacino -0.0007 0.962 0
+bacino_pitch 1
+schiena 0.74
+laterale -0.51
+torsione 0.51
+testa 0.49
+mani_tronco_dx 0.2531 -0.5218 0.1709
+mani_tronco_sx -0.2701 -0.5648 0.0298
+gomiti_dx 0.2800 -0.2956 -0.9553
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0041 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.41
+tempo 7.900
+bacino -0.0004 0.962 0
+bacino_pitch 1
+schiena 0.83
+laterale -0.33
+torsione 0.33
+testa 0.25
+mani_tronco_dx 0.2551 -0.5389 0.1236
+mani_tronco_sx -0.2700 -0.5650 0.0300
+gomiti_dx 0.2800 -0.1911 -0.9816
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0026 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.39
+tempo 8.000
+bacino -0.0002 0.962 0
+bacino_pitch 1
+schiena 0.90
+laterale -0.19
+torsione 0.19
+testa 0.11
+mani_tronco_dx 0.2566 -0.5510 0.0877
+mani_tronco_sx -0.2700 -0.5650 0.0300
+gomiti_dx 0.2800 -0.1110 -0.9938
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0015 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.37
+tempo 8.100
+bacino -0.0001 0.962 0
+bacino_pitch 1
+schiena 0.95
+laterale -0.09
+torsione 0.09
+testa 0.05
+mani_tronco_dx 0.2576 -0.5591 0.0629
+mani_tronco_sx -0.2700 -0.5650 0.0300
+gomiti_dx 0.2800 -0.0551 -0.9985
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0008 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.36
+tempo 8.200
+bacino -0.0000 0.962 0
+bacino_pitch 1
+schiena 0.98
+laterale -0.04
+torsione 0.04
+testa 0.02
+mani_tronco_dx 0.2582 -0.5640 0.0478
+mani_tronco_sx -0.2700 -0.5650 0.0300
+gomiti_dx 0.2800 -0.0212 -0.9998
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0003 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.35
+tempo 8.300
+bacino -0.0000 0.962 0
+bacino_pitch 1
+schiena 1.00
+laterale -0.01
+torsione 0.01
+testa 0.00
+mani_tronco_dx 0.2585 -0.5663 0.0405
+mani_tronco_sx -0.2700 -0.5650 0.0300
+gomiti_dx 0.2800 -0.0048 -1.0000
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0001 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.35
+tempo 8.400
+bacino -0.0000 0.962 0
+bacino_pitch 1
+schiena 1.00
+laterale -0.00
+torsione 0.00
+testa 0.00
+mani_tronco_dx 0.2585 -0.5670 0.0385
+mani_tronco_sx -0.2700 -0.5650 0.0300
+gomiti_dx 0.2800 -0.0002 -1.0000
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0000 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.35
+tempo 8.500
+bacino -0.0000 0.962 0
+bacino_pitch 1
+schiena 1.00
+laterale -0.00
+torsione 0.00
+testa 0.00
+mani_tronco_dx 0.2585 -0.5670 0.0384
+mani_tronco_sx -0.2700 -0.5650 0.0300
+gomiti_dx 0.2800 -0.0000 -1.0000
+gomiti_sx -0.7519 -0.1003 -0.6516
+palmo_dx -0.9950 0.0000 -0.0995
+palmo_sx 0.9950 0.0000 0.0995
+dita_dx -0.0000 -0.0000 0.0000
+dita_sx 0.0000 0.0000 0.0000
+scapole_dx 0.0000 0
+scapole_sx -0.0000 -0.0000
+pugno_dx 0.22
+pugno_sx 0.22
+respiro 0.35

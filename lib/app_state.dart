@@ -20,8 +20,10 @@ import 'assistente.dart';
 import 'backup.dart';
 import 'backup_auto.dart';
 import 'brick.dart';
+import 'carico.dart';
 import 'brick_agente.dart';
 import 'circuito.dart';
+import 'previsti.dart';
 import 'circuito_agente.dart';
 import 'benvenuto.dart';
 import 'condivisione.dart';
@@ -109,6 +111,7 @@ class AppState extends ChangeNotifier {
   String cartella = ''; // cartella privata dell'app (per la foto)
   List<Esercizio> esercizi = []; // catalogo, dagli asset o scaricato
   EserciziVisti eserciziVisti = {}; // per l'etichetta "Nuovo"
+  Map<String, DateTime> eserciziArrivati = {}; // e per non cambiare i blocchi
   Attrezzatura attrezzatura = {};
   List<FeedbackSessione> feedback = []; // in ordine di data
   List<SerieFatta> serieFatte = []; // ripetizioni e kg della forza
@@ -354,6 +357,7 @@ class AppState extends ChangeNotifier {
 
     // Le sedute future seguono sempre i feedback e i dati più recenti.
     await _aggiornaEndurance();
+    await _aggiornaForza(); // anche dopo un aggiornamento dell'app
     await _caricaWebhook();
     notifyListeners();
   }
@@ -723,6 +727,9 @@ class AppState extends ChangeNotifier {
               inizio: inizio,
               da: oggi,
               regolazione: profilo.regolazione,
+              risultati: risultatiEsercizi(serieFatte, workout),
+              arrivi: eserciziArrivati,
+              precedenti: workout,
             )
           : const PianoForza([], []),
       piano.where((r) => !r.data.isBefore(oggi)).toList(),
@@ -741,6 +748,8 @@ class AppState extends ChangeNotifier {
     final valutate = {
       for (final f in feedback)
         if (stessoSport(f.sport, 'Forza')) f.data,
+      // Le serie segnate si confrontano con quello che era previsto quel giorno.
+      for (final s in serieFatte) soloData(s.data),
     };
     bool daRifare(DateTime d) =>
         !d.isBefore(oggi) &&
@@ -1006,8 +1015,18 @@ class AppState extends ChangeNotifier {
     bool avanzata = false,
     int settimane = settimanePianoPredefinite,
     bool nuovo = false,
+    // Gli attrezzi per la forza; null se non è stato chiesto.
+    Attrezzatura? conAttrezzi,
   }) async {
     final oggi = soloData(DateTime.now());
+    if (conAttrezzi != null) {
+      attrezzatura = conAttrezzi;
+      await Storage.write(
+        'attrezzatura.csv',
+        attrezzaturaHeader,
+        attrezzaturaRighe(attrezzatura),
+      );
+    }
     if (nome.trim().isNotEmpty) profilo.nome = nome.trim();
     profilo.benvenuto = true;
     profilo.attivita = sport.toSet();
@@ -1074,9 +1093,18 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Nasconde il consiglio del giorno fino a domani.
+  /// Nasconde il consiglio del giorno fino a domani; quello dell'attrezzo per
+  /// un mese, perché non cambia da un giorno all'altro.
   Future<void> chiudiConsigli() async {
-    profilo.consigliChiusi = soloData(DateTime.now());
+    final oggi = soloData(DateTime.now());
+    if (consigliOggi.any((c) => c.tipo == TipoConsiglio.attrezzo)) {
+      profilo.attrezzoRimandato = DateTime(
+        oggi.year,
+        oggi.month,
+        oggi.day + giorniAttrezzo,
+      );
+    }
+    profilo.consigliChiusi = oggi;
     // Niente ricalcolo delle sedute: cambia solo Oggi.
     await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
     notifyListeners();
@@ -1100,7 +1128,36 @@ class AppState extends ChangeNotifier {
       riposoOggi: piano.any(
         (r) => soloData(r.data) == oggi && stessoSport(r.sport, 'Riposo'),
       ),
+      settimana: settimana,
+      piano: piano,
+      facili:
+          profilo.obiettivo.isEmpty ||
+              (profilo.attrezzoRimandato?.isAfter(oggi) ?? false)
+          ? 0
+          : corpoLiberoFinito(
+              risultati: risultatiEsercizi(serieFatte, workout),
+              catalogo: esercizi,
+              attrezzatura: attrezzatura,
+              livello: profilo.livello,
+              obiettivo: profilo.obiettivo,
+              oggi: oggi,
+            ),
     );
+  }
+
+  /// Sposta un allenamento della settimana tipo in un altro giorno, anche nel
+  /// calendario da oggi in poi. Restituisce quanti giorni sono cambiati.
+  Future<int> spostaAllenamento(Spostamento s) async {
+    final i = settimana.indexWhere(
+      (x) => x.giorno == s.da && stessoSport(x.sport, s.sport),
+    );
+    if (i < 0) return 0;
+    final prima = [...settimana];
+    settimana = [
+      for (final (j, x) in settimana.indexed)
+        j == i ? (Slot.fromRow(x.toRow())..giorno = s.a) : x,
+    ]..sort((a, b) => a.giorno.compareTo(b.giorno));
+    return salvaSettimana(prima: prima);
   }
 
   /// Seduta lunga di corsa e bici accesa o spenta.
@@ -1242,6 +1299,7 @@ class AppState extends ChangeNotifier {
             lungo: !profilo.senzaLungo,
             ftpBici: ftpBici,
             rampaBici: usaRullo,
+            vascaM: _vascaM,
           );
     // Le schede scritte a mano, dove valgono, al posto delle sedute preparate.
     var nuovo = generato;
@@ -2335,26 +2393,40 @@ class AppState extends ChangeNotifier {
   List<WorkoutStep> passiDel(DateTime d, String sport) =>
       passiSeduta(soloData(d), sport, tipoDel(d, sport));
 
+  /// Quanto dura davvero la seduta: nel piano c'è il tempo a disposizione, ma
+  /// corsa, bici, nuoto e camminata possono essere più corte o più lunghe.
+  int minutiDi(PianoRiga r) {
+    final primo = passiSeduta(r.data, r.sport, r.tipo).firstOrNull;
+    return primo != null && idEndurance(primo.id) && primo.durataTot > 0
+        ? primo.durataTot
+        : r.durataMin;
+  }
+
   /// Se [e] è arrivato da poco e non è ancora stato aperto.
   bool esercizioNuovo(Esercizio e) =>
       eNuovo(eserciziVisti, e.id, DateTime.now());
 
   /// Segna gli esercizi arrivati con questa versione o con questo catalogo.
   Future<void> _segnaArrivati({required bool primaVolta}) async {
-    final prima = eserciziVistiDa(await Storage.readTabella(fileEserciziVisti));
+    final tabella = await Storage.readTabella(fileEserciziVisti);
+    final prima = eserciziVistiDa(tabella);
     eserciziVisti = aggiornaVisti(
       prima,
       esercizi,
       DateTime.now(),
       primaVolta: primaVolta,
     );
+    eserciziArrivati = {
+      for (final MapEntry(:key, :value) in eserciziVisti.entries) key: ?value,
+      ...arriviDa(tabella),
+    };
     if (eserciziVisti.length != prima?.length) await _salvaVisti();
   }
 
   Future<void> _salvaVisti() => Storage.write(
     fileEserciziVisti,
     eserciziVistiHeader,
-    eserciziVistiRighe(eserciziVisti),
+    eserciziVistiRighe(eserciziVisti, eserciziArrivati),
   );
 
   /// Aperto: non è più nuovo.
@@ -2373,19 +2445,29 @@ class AppState extends ChangeNotifier {
     notifyListeners();
   }
 
-  /// Gli esercizi del catalogo nelle sedute dei prossimi [giorni], oggi
-  /// compreso, dalle più vicine.
+  /// Gli esercizi del catalogo negli allenamenti dei prossimi [giorni], oggi
+  /// compreso, dai più vicini: sedute del piano, circuiti e brick.
   Set<String> eserciziInArrivo(int giorni) {
     final oggi = soloData(DateTime.now());
-    final righe = [
-      for (final r in piano)
-        if (!r.data.isBefore(oggi) && r.data.difference(oggi).inDays < giorni)
-          r,
-    ]..sort((a, b) => a.data.compareTo(b.data));
     return {
-      for (final r in righe)
-        for (final p in passiSeduta(r.data, r.sport, r.tipo))
-          if (p.esercizio.isNotEmpty) p.esercizio,
+      for (var i = 0; i < giorni; i++)
+        for (final p in previstiIl(
+          DateTime(oggi.year, oggi.month, oggi.day + i),
+        ))
+          ...switch (p) {
+            SedutaPrevista(riga: final r) => passiSeduta(
+              r.data,
+              r.sport,
+              r.tipo,
+            ).map((x) => x.esercizio),
+            CircuitoDaFare(:final circuito) => passiDiCircuito(
+              circuito,
+            ).map((x) => x.esercizio),
+            BrickDaFare(:final brick) => [
+              for (final parte in brick.parti)
+                for (final e in parte.esercizi) e.esercizio,
+            ],
+          }.where((e) => e.isNotEmpty),
     };
   }
 
@@ -2471,6 +2553,11 @@ class AppState extends ChangeNotifier {
     }
     return out;
   }
+
+  /// La vasca dell'ultima nuotata scritta a mano (25 m se non si sa).
+  int get _vascaM => nuotate.isEmpty
+      ? 25
+      : nuotate.reduce((a, b) => b.data.isBefore(a.data) ? a : b).lunghezzaM;
 
   /// Passo di riferimento in piscina (s/100 m): mediana del passo della parte
   /// principale nelle ultime 3 nuotate (dal feedback o stimato), oppure quello
@@ -3435,6 +3522,7 @@ class AppState extends ChangeNotifier {
       serieHeader,
       serieFatte.map((s) => s.toRow()).toList(),
     );
+    await _aggiornaForza(); // le prossime sedute seguono le ripetizioni fatte
     notifyListeners();
   }
 
@@ -3448,6 +3536,7 @@ class AppState extends ChangeNotifier {
       serieHeader,
       serieFatte.map((s) => s.toRow()).toList(),
     );
+    await _aggiornaForza(); // le prossime sedute seguono le ripetizioni fatte
     notifyListeners();
   }
 
@@ -3544,6 +3633,58 @@ class AppState extends ChangeNotifier {
         if (p.data == d && !p.fatto)
           ...circuiti.where((c) => c.id == p.idCircuito),
     ];
+  }
+
+  /// I passi di un circuito com'è da fare, con riscaldamento e defaticamento.
+  List<WorkoutStep> passiDiCircuito(Circuito c) =>
+      passiCircuitoInteri(c, catalogo: esercizi, attrezzatura: attrezzatura);
+
+  /// Quanto dura più o meno un circuito intero.
+  int minutiCircuito(Circuito c) =>
+      (durataStimata(passiDiCircuito(c)).inSeconds / 60).ceil();
+
+  // ---------------------------------------------------------------------
+  // Tutto il programma: piano, circuiti e brick
+
+  /// Quello che resta da fare quel giorno, di qualunque tipo.
+  List<Previsto> previstiIl(DateTime giorno) {
+    final d = soloData(giorno);
+    return [
+      for (final r in sedutePreviste(piano, sessioni, d)) SedutaPrevista(r),
+      for (final c in circuitiPrevistiIl(d)) CircuitoDaFare(d, c),
+      for (final b in brickPrevistiIl(d)) BrickDaFare(d, b),
+    ];
+  }
+
+  /// Allenamenti fatti e in programma nella settimana del lunedì [lunedi].
+  AvanzamentoSettimana avanzamento(DateTime lunedi, DateTime oggi) {
+    final giorni = [
+      for (var i = 0; i < 7; i++)
+        DateTime(lunedi.year, lunedi.month, lunedi.day + i),
+    ];
+    final fatti = [for (final d in giorni) ...brickFattiIl(d)];
+    return avanzamentoSettimana(
+      confrontaSettimana(piano, sessioni, lunedi, oggi),
+      oggi,
+      altri: [
+        for (final d in giorni)
+          ...previstiIl(d).where((p) => p is! SedutaPrevista),
+      ],
+      altriFatti:
+          circuitiPiano
+              .where((p) => p.fatto && giorni.contains(p.data))
+              .length +
+          fatti
+              .where(
+                (f) => brickPiano.any(
+                  (p) => p.data == f.data && p.idBrick == f.idBrick,
+                ),
+              )
+              .length,
+      brick: [
+        for (final f in fatti) {for (final s in sessioniDelBrick(f)) s.id},
+      ],
+    );
   }
 
   // ---------------------------------------------------------------------
@@ -3830,7 +3971,7 @@ class AppState extends ChangeNotifier {
       }
       // La prossima seduta di questo sport, prima e dopo il ricalcolo.
       final oggi = soloData(DateTime.now());
-      final prossima =
+      final prossime =
           piano
               .where(
                 (r) =>
@@ -3843,8 +3984,7 @@ class AppState extends ChangeNotifier {
               )
               .toList()
             ..sort((a, b) => a.data.compareTo(b.data));
-      final quando = prossima.firstOrNull?.data;
-      final prima = quando == null ? <WorkoutStep>[] : passiDel(quando, sport);
+      final prima = [for (final r in prossime) passiDel(r.data, sport)];
       final v = valutaFeedback(f);
       final esiti = esitiEndurance[sport] ?? const [];
       final scarico =
@@ -3861,33 +4001,40 @@ class AppState extends ChangeNotifier {
         atteso: v.atteso,
         scarto: v.scarto,
         scarico: scarico,
+        dolore: f.dolore,
+        completata: f.completata,
         sport: sport,
       );
-      if (quando == null) return frase;
-      final cambi = cambiSeduta(prima, passiDel(quando, sport));
-      final giorno =
-          '${giorniSettimana[quando.weekday - 1].toLowerCase()} '
-          '${quando.day}/${quando.month}';
-      return l10n.prossimaSeduta(
-        frase,
-        giorno,
-        cambi.isEmpty ? l10n.restaUguale : cambi.join(', '),
-      );
+      if (prossime.isEmpty) return frase;
+      final cambi = cambiProssime([
+        for (final (i, r) in prossime.indexed)
+          (r.data, prima[i], passiDel(r.data, sport)),
+      ], facile: v.esito == EsitoSeduta.facile);
+      return '$frase\n\n$cambi';
     }
     if (profilo.obiettivo.isEmpty) {
       notifyListeners();
       return l10n.feedbackSalvato;
     }
+    final storico = feedback
+        .where((x) => stessoSport(x.sport, 'Forza') && !x.data.isAfter(f.data))
+        .toList();
+    final dalCambio = partenzaLivello(profilo.cambioLivello, storico);
     final r = regola(
-      storico: feedback
-          .where(
-            (x) => stessoSport(x.sport, 'Forza') && !x.data.isAfter(f.data),
-          )
-          .toList(),
+      storico: storico,
       faticaObiettivo: faticaObiettivo(profilo.obiettivo),
       regolazione: profilo.regolazione,
       livello: profilo.livello,
-      dalCambio: profilo.cambioLivello,
+      dalCambio: dalCambio,
+      alMassimo: sempreAlMassimo(
+        risultatiEsercizi(serieFatte, workout),
+        {
+          for (final e in esercizi)
+            if (e.corpoLibero) e.id,
+        },
+        il: f.data,
+        dopo: dalCambio,
+      ),
     );
     if (r.livello != profilo.livello) profilo.cambioLivello = f.data;
     profilo.regolazione = r.regolazione;
@@ -3895,7 +4042,14 @@ class AppState extends ChangeNotifier {
     await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
     await _aggiornaForza();
     notifyListeners();
-    return r.messaggio;
+    final cambi = cambiForza(passiDel(f.data, 'Forza'), [
+      for (final r in piano)
+        if (stessoSport(r.sport, 'Forza') &&
+            r.data.isAfter(f.data) &&
+            r.data.difference(f.data).inDays <= 14)
+          (r.data, passiDel(r.data, 'Forza')),
+    ]);
+    return cambi.isEmpty ? r.messaggio : '${r.messaggio}\n\n$cambi';
   }
 
   /// Import manuale delle sessioni da CSV, per chi non usa app collegate a

@@ -56,6 +56,7 @@ void main() {
       expect(durataMobilita(perId[id]!), '60 s', reason: id);
     }
     expect(durataMobilita(perId['Arm_Circles']!), '30 s');
+    expect(durataMobilita(perId['Neck_Rolls']!), '30 s');
     final s = sedutaMobilita(
       esercizi: catalogo,
       attrezzatura: const {'rullo': []},
@@ -73,6 +74,28 @@ void main() {
     // Le circonduzioni scaldano: vengono prima di tutto il resto.
     final circ = [for (final x in s) x.esercizio.contains('Circles')];
     expect(circ, [...circ]..sort((a, b) => (b ? 1 : 0) - (a ? 1 : 0)));
+  });
+
+  test('le rotazioni del collo scaldano: 30 s, prima degli allungamenti', () {
+    // Con le rotazioni tutti gli esercizi passano prima o poi.
+    var viste = 0;
+    for (var giro = 0; giro < catalogo.length; giro++) {
+      final s = sedutaMobilita(
+        esercizi: catalogo,
+        attrezzatura: const {},
+        data: lunedi,
+        minuti: 20,
+        focus: 'Spalle e petto',
+        rotazione: giro,
+      );
+      final i = s.indexWhere((x) => x.esercizio == 'Neck_Rolls');
+      if (i < 0) continue;
+      viste++;
+      expect(s[i].ripetizioni, '30 s');
+      expect(s[i].fase, 'riscaldamento');
+      expect(s.take(i).every((x) => x.fase == 'riscaldamento'), isTrue);
+    }
+    expect(viste, greaterThan(0));
   });
 
   test('nel piano: dopo la corsa tocca alle gambe, poi le zone ruotano', () {

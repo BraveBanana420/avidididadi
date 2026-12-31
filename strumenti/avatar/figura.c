@@ -225,7 +225,7 @@ static void corpo(Key*k){
   if(getenv("TRACCIA")&&!REG){V hd=add(C0,mul(cu,.25f));fprintf(stderr,"T %.3f",ADESSO);V q[]={P,C0,hd,S[0],E[0],h[0],Kn[0],An_[0],BAR,Kn[1]};for(int i=0;i<10;i++)fprintf(stderr," %.4f %.4f %.4f",q[i].x,q[i].y,q[i].z);fprintf(stderr,"\n");}if(getenv("MISURE")&&!REG){fprintf(stderr,"spalla y%.3f x%.3f gomito %.3f polso %.3f | omero %.3f avambr %.3f | anca %.3f ginocchio %.3f caviglia %.3f\n",S[0].y,S[0].x,E[0].y,h[0].y,len(sub(S[0],E[0])),len(sub(E[0],h[0])),H[0].y,Kn[0].y,An_[0].y);}
   // disegno
   JIT=.045f;JC=100;PARTE(0)int bu0=NT;busto(P,pu,ps,pf,C0,cu,cs,cf);int bu1=NT;
-  #define RH(q) RC(rotX(rotY(q,A1(TESTAY)),A1(TESTA)))
+  #define RH(q) RC(rotZ(rotX(rotY(q,A1(TESTAY)),A1(TESTA)),k->v[TESTA][0][1]*D2R))
   V hu=RH(v(0,1,0)),hf=RH(v(0,0,1)),hs_=RH(v(1,0,0));V nk=add(C0,sub(mul(cu,.065f),mul(cf,.006f)));V hb=add(nk,add(mul(nrm(add(cu,mul(hu,.6f))),.084f),mul(hf,.010f)));V hc=add(hb,add(mul(hu,.098f),mul(hf,.012f)));
   JC=200;{int t0=NT;if(STILE){V q0=sub(nk,mul(cu,.01f)),q3=add(hb,add(mul(hu,.055f),mul(hf,.004f)));V q1=add(q0,mul(cu,.05f)),q2=sub(q3,mul(hu,.05f));int n=12,nc=24;for(int j=0;j<=n;j++){float t=(float)j/n,m=1-t;V p=add(add(mul(q0,m*m*m),mul(q1,3*m*m*t)),add(mul(q2,3*m*t*t),mul(q3,t*t*t)));V sx=nrm(mix(cs,hs_,t)),fx=nrm(mix(cf,hf,t));float r=mixf(.076f,.058f,ss(0,.60f,t))-.012f*ss(.7f,1,t);GU[j]=0;for(int i=0;i<nc;i++){float a=2*PI*(i+.5f)/nc;GP[j][i]=add(p,add(mul(sx,(r+.034f*gau(t,.24f))*sinf(a)),mul(fx,r*1.04f*cosf(a))));}}liscia(n,nc,P_COLLO,1);}else limb(nk,add(hb,mul(hu,.02f)),.068f,.058f,9,SK);}CAPS[NCAP++]=(Cap){add(hb,mul(hu,.03f)),add(hc,mul(hu,.05f)),.088f,"testa"};push();X.o=hc;X.x=hs_;X.y=hu;X.z=hf;JC=220;testa();pop();
   Xf PR[2];PIV=v(0,0,0);V pb[2]={SK,FASCIA},pg[3]={NERO,ROSSO,NERO2};
@@ -291,6 +291,7 @@ static int regione(int part,int lato,float s,float a){a=fmodf(a+540,360)-180;flo
     if(s<.46f-.17f*ss(15,95,o)-.10f*ss(95,180,o))return ID_(DELT,1);
     {float u=(s-.58f)/.40f,w=(a-4)/74;if(s<.98f&&(powf(fabsf(u),2.4f)+powf(fabsf(w),2.4f)<1||(s<.58f&&fabsf(w)<1)))return ID_(BICI,1);}
     {float d=ang(a,180);if(s<.90f-.05f*cosf(d*D2R*4)&&d<88-26*ss(.62f,.95f,s))return ID_(TRIC,1);}
+    if(STILE==2&&ATT[AVAM]&&s>1.07f+.05f*cosf(a*D2R*2)&&s<1.58f+.03f*cosf(a*D2R*2))return ID_(AVAM,1); // si colora solo se lavora, altrimenti resta come il guanto
     return ID_(M_MANO,1);}
   case P_GAMBA:{a*=lato;x=fabsf(a);
     float w=180-x; // dietro

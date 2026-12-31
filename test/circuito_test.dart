@@ -5,6 +5,7 @@ import 'dart:io';
 import 'package:allenamenti_app/app_state.dart';
 import 'package:allenamenti_app/brick.dart';
 import 'package:allenamenti_app/circuito.dart';
+import 'package:allenamenti_app/generatore_forza.dart';
 import 'package:allenamenti_app/csv.dart';
 import 'package:allenamenti_app/esecuzione.dart';
 import 'package:allenamenti_app/esercizi.dart';
@@ -178,6 +179,9 @@ void main() {
       expect(quantoIniziale(perId['Single_Leg_Glute_Bridge']), '12 per lato');
       expect(quantoIniziale(perId['Plank']), '30 s');
       expect(quantoIniziale(perId['Side_Bridge']), '30 s per lato');
+      expect(quantoIniziale(perId['Knee_Side_Plank']), '30 s per lato');
+      expect(quantoIniziale(perId['Dolphin_Hold']), '30 s');
+      expect(quantoIniziale(perId['Worlds_Greatest_Stretch']), '30 s per lato');
       expect(quantoIniziale(null), '12');
     });
   });
@@ -207,33 +211,40 @@ void main() {
       attrezzatura: const {},
     );
     expect(p.map((x) => x.fase), [
-      ...List.filled(3, 'riscaldamento'),
+      ...List.filled(4, 'riscaldamento'),
       ...List.filled(2, 'principale'),
       ...List.filled(4, 'mobilità'),
     ]);
-    expect(p.map((x) => x.ordine), [for (var i = 1; i <= 9; i++) i]);
+    expect(p.map((x) => x.ordine), [for (var i = 1; i <= 10; i++) i]);
+    // Si scalda con l'affondo con apertura, a ripetizioni; alla fine solo
+    // allungamenti da fermi.
+    expect(
+      p.singleWhere((x) => x.esercizio == 'Lunge_And_Reach').ripetizioni,
+      '5 per lato',
+    );
+    expect(p.skip(6).every((x) => aTenuta(x.esercizio)), true);
     expect(idCircuitoDi(p), 'c1');
     final b = blocchiDa(p);
     // Un respiro prima del primo giro e prima degli allungamenti.
-    final primo = b.indexWhere((x) => x.passo == 3);
+    final primo = b.indexWhere((x) => x.passo == 4);
     expect(
       (b[primo - 1].tipo, b[primo - 1].secondi),
       (TipoBlocco.recupero, 20),
     );
     expect(b[primo].dettaglio, 'Giro 1 di 3 · 40 ripetizioni');
-    final fine = b.indexWhere((x) => x.passo == 5);
+    final fine = b.indexWhere((x) => x.passo == 6);
     expect(b[fine - 1].secondi, 60);
-    expect(statoPassi(b, -1), hasLength(9));
+    expect(statoPassi(b, -1), hasLength(10));
     expect(sezioniDi(p), [
-      (tipo: TipoSezione.riscaldamento, primo: 0, quanti: 3),
-      (tipo: TipoSezione.circuito, primo: 3, quanti: 2),
-      (tipo: TipoSezione.defaticamento, primo: 5, quanti: 4),
+      (tipo: TipoSezione.riscaldamento, primo: 0, quanti: 4),
+      (tipo: TipoSezione.circuito, primo: 4, quanti: 2),
+      (tipo: TipoSezione.defaticamento, primo: 6, quanti: 4),
     ]);
     // Un pezzo solo, o parti mescolate: niente sezioni.
     expect(sezioniDi(passiCircuito('Gambe', esercizi)), isEmpty);
     expect(
       sezioniDi([
-        for (final (i, x) in [p[0], p[5], p[3]].indexed)
+        for (final (i, x) in [p[0], p[6], p[4]].indexed)
           x.conId('x', ordine: i),
       ]),
       isEmpty,
@@ -405,7 +416,7 @@ void main() {
     expect(find.text('Defaticamento'), findsOneWidget);
     expect(find.text('40×'), findsOneWidget);
     expect(find.text('30 s'), findsOneWidget);
-    expect(find.byType(FiguraEsercizio), findsNWidgets(3 + 2 + 4));
+    expect(find.byType(FiguraEsercizio), findsNWidgets(4 + 2 + 4));
     await t.tap(find.text('Riscaldamento'));
     await t.pumpAndSettle();
     expect(find.byType(FiguraEsercizio), findsNWidgets(2 + 4));

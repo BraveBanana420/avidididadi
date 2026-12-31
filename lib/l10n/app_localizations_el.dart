@@ -49,6 +49,20 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String doloreAlleggerisco(Object p0) {
+    return 'Ένιωσες πόνο: ελαφραίνω τις επόμενες προπονήσεις ($p0). Αν συνεχιστεί, σταμάτα και ρώτησε γιατρό.';
+  }
+
+  @override
+  String nonCompletataAlleggerisco(Object p0) {
+    return 'Η προπόνηση δεν ολοκληρώθηκε: ελαφραίνω τις επόμενες ($p0).';
+  }
+
+  @override
+  String get giaCresciuto =>
+      'Για αυτή την εβδομάδα το πρόγραμμα έχει ήδη αυξηθεί: ένα βήμα τη φορά.';
+
+  @override
   String faticaSopraAttesaAlleggerisco(Object p0, Object p1, Object p2) {
     return 'Κόπωση $p0, πάνω από την αναμενόμενη ($p1): χαλαρώνω το $p2.';
   }
@@ -333,11 +347,19 @@ class AppLocalizationsEl extends AppLocalizations {
       'Η αξιολόγηση αποθηκεύτηκε: μετράει στο προπονητικό φορτίο.';
 
   @override
-  String get restaUguale => 'μένει ίδιο';
+  String poiCambia(Object p0, Object p1) {
+    return 'Από $p0: $p1.';
+  }
 
   @override
-  String prossimaSeduta(Object p0, Object p1, Object p2) {
-    return '$p0\n\nΕπόμενη προπόνηση ($p1): $p2.';
+  String get camminaRiprendiFiato => 'Περπάτα και πάρε ανάσα.';
+
+  @override
+  String get restaUguale => 'μένει όπως ήταν';
+
+  @override
+  String prossimaSeduta(Object p0, Object p1) {
+    return 'Επόμενη προπόνηση ($p0): $p1.';
   }
 
   @override
@@ -1215,6 +1237,10 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get n10Lenti => '10 αργές';
+
+  @override
+  String get settimanaScaricoPiuLeggera =>
+      'Εβδομάδα αποκατάστασης: πίσω στις αρχικές επαναλήψεις, για ξεκούραση.';
 
   @override
   String get settimanaScaricoSerieMeno =>
@@ -6812,6 +6838,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get widgetOggi => 'ΣΗΜΕΡΑ';
 
   @override
+  String get widgetDomani => 'Αύριο';
+
+  @override
   String get widgetApri => 'Άνοιξε την εφαρμογή για να δεις το πρόγραμμα';
 
   @override
@@ -6819,7 +6848,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String widgetFatti(Object fatti, Object totale) {
-    return '$fatti από $totale έγιναν αυτή την εβδομάδα';
+    return '$fatti από $totale έγιναν';
   }
 
   @override
@@ -8601,4 +8630,64 @@ class AppLocalizationsEl extends AppLocalizations {
   @override
   String get crcGlossarioTabata =>
       'Ένα πολύ σύντομο HIIT: 20 δευτερόλεπτα στο μέγιστο και 10 ξεκούραση, 8 φορές. Διαρκεί 4 λεπτά. Στην εφαρμογή γίνεται με «Σταθεροί γύροι»: ασκήσεις των 20 δευτερολέπτων και διαλείμματα των 10· με μία άσκηση οι γύροι είναι 8, με τέσσερις αρκούν 2. Είναι πολύ έντονο: αν ξεκινάς τώρα, κάνε λιγότερους γύρους ή ξεκουράσου περισσότερο.';
+
+  @override
+  String finaleSvelto(Object p0) {
+    return 'τα τελευταία $p0 λεπτά πιο γρήγορα';
+  }
+
+  @override
+  String get senzaFinaleSvelto => 'χωρίς το πιο γρήγορο τελείωμα';
+
+  @override
+  String prossimaVoltaEsercizio(Object p0, Object p1, Object p2, Object p3) {
+    return '$p0, $p1: $p2 (σήμερα $p3).';
+  }
+
+  @override
+  String cnsSpostaCosa(Object p0, Object p1, Object p2) {
+    return '$p0: μετακίνησε την προπόνηση από $p1 σε $p2.';
+  }
+
+  @override
+  String cnsSpostaPerche(Object p0) {
+    return 'την παρέλειψες τις τελευταίες $p0 φορές, αλλά άλλες μέρες προπονείσαι.';
+  }
+
+  @override
+  String get cnsSpostaTasto => 'Μετακίνηση';
+
+  @override
+  String cnsSpostaFatto(Object p0, Object p1) {
+    return 'Έγινε: $p0 τώρα είναι $p1.';
+  }
+
+  @override
+  String get bnvAttrezziTitolo => 'Τι έχεις για τη δύναμη;';
+
+  @override
+  String get bnvAttrezziAiuto =>
+      'Αν δεν έχεις τίποτα, προχώρα: όλα γίνονται με το βάρος του σώματος. Το αλλάζεις από το Προφίλ όποτε θέλεις.';
+
+  @override
+  String get bnvPalestra => 'Πάω γυμναστήριο';
+
+  @override
+  String get bnvPalestraAiuto => 'Μηχανήματα, αλτήρες και μπάρα';
+
+  @override
+  String get circuitoFacili =>
+      'Αυτές σου βγαίνουν πια εύκολα: στη σειρά και με λίγη ξεκούραση, αντί για περισσότερες επαναλήψεις.';
+
+  @override
+  String get cnsAttrezzoCosa =>
+      'Πάρε ένα ζευγάρι αλτήρες ή λάστιχα, αν θέλεις να δυναμώσεις.';
+
+  @override
+  String cnsAttrezzoPerche(Object p0) {
+    return '$p0 ασκήσεις με το βάρος του σώματος σου είναι πια εύκολες: από εδώ και πέρα προοδεύεις κυρίως προσθέτοντας βάρος.';
+  }
+
+  @override
+  String get cnsAttrezzoTasto => 'Πρόσθεσε εξοπλισμό';
 }

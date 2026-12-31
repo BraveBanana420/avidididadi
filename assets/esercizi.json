@@ -7,6 +7,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [],
   "muscoli": [
    "chest"
@@ -43,6 +44,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "chest"
@@ -79,6 +81,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "chest"
@@ -115,6 +118,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [],
   "muscoli": [
    "triceps"
@@ -151,6 +155,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [],
   "muscoli": [
    "chest"
@@ -189,6 +194,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "chest"
@@ -227,6 +233,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [],
   "muscoli": [
    "triceps"
@@ -263,6 +270,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "principiante",
+  "difficolta": 7,
   "attrezzi": [
    [
     "parallele"
@@ -303,6 +311,7 @@
   "tipo": "forza",
   "schema": "trazione_verticale",
   "livello": "principiante",
+  "difficolta": 8,
   "attrezzi": [
    [
     "sbarra"
@@ -342,6 +351,7 @@
   "tipo": "forza",
   "schema": "trazione_verticale",
   "livello": "principiante",
+  "difficolta": 7,
   "attrezzi": [
    [
     "sbarra"
@@ -382,6 +392,7 @@
   "tipo": "forza",
   "schema": "trazione_verticale",
   "livello": "principiante",
+  "difficolta": 6,
   "attrezzi": [
    [
     "sbarra",
@@ -424,6 +435,7 @@
   "tipo": "forza",
   "schema": "trazione_verticale",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "sbarra"
@@ -463,6 +475,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "sbarra"
@@ -500,6 +513,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "trx"
@@ -539,6 +553,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [
    [
     "trx"
@@ -579,6 +594,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -615,6 +631,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "intermedio",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -645,43 +662,6 @@
   ]
  },
  {
-  "id": "Bodyweight_Walking_Lunge",
-  "nome": "Affondi camminati",
-  "nome_en": "Bodyweight Walking Lunge",
-  "nome_el": "Προβολές με περπάτημα",
-  "tipo": "forza",
-  "schema": "affondo",
-  "livello": "principiante",
-  "attrezzi": [],
-  "muscoli": [
-   "quadriceps"
-  ],
-  "muscoli_secondari": [
-   "calves",
-   "gluteal",
-   "hamstring"
-  ],
-  "istruzioni": [
-   "In piedi, fai un passo lungo in avanti.",
-   "Scendi finché il ginocchio posteriore sfiora il pavimento, busto dritto.",
-   "Spingi sulla gamba anteriore e porta avanti l'altra gamba nel passo successivo."
-  ],
-  "istruzioni_en": [
-   "Standing, take a long step forward.",
-   "Lower yourself until your back knee almost touches the floor, torso upright.",
-   "Push through your front leg and bring the other leg forward into the next step."
-  ],
-  "istruzioni_el": [
-   "Όρθιος, κάνε ένα μεγάλο βήμα μπροστά.",
-   "Κατέβα μέχρι το πίσω γόνατο να αγγίξει σχεδόν το πάτωμα, κορμός ίσιος.",
-   "Σπρώξε με το μπροστινό πόδι και φέρε το άλλο πόδι μπροστά στο επόμενο βήμα."
-  ],
-  "immagini": [
-   "Bodyweight_Walking_Lunge/0.jpg",
-   "Bodyweight_Walking_Lunge/1.jpg"
-  ]
- },
- {
   "id": "Step-up_with_Knee_Raise",
   "nome": "Step-up con ginocchio al petto",
   "nome_en": "Step-up with Knee Raise",
@@ -689,6 +669,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "rialzo"
@@ -732,6 +713,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [],
   "muscoli": [
    "gluteal"
@@ -767,6 +749,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 4,
   "lati": true,
   "attrezzi": [],
   "muscoli": [
@@ -803,6 +786,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 2,
   "lati": true,
   "attrezzi": [],
   "muscoli": [
@@ -839,6 +823,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "lower-back"
@@ -875,6 +860,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -909,6 +895,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 4,
   "lati": true,
   "attrezzi": [],
   "muscoli": [
@@ -946,6 +933,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -980,6 +968,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -1014,6 +1003,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -1048,6 +1038,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -1084,6 +1075,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -1118,6 +1110,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [],
   "muscoli": [
    "gluteal"
@@ -1153,6 +1146,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -1190,6 +1184,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -1228,6 +1223,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -1265,6 +1261,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "hamstring"
@@ -1303,6 +1300,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [
    [
     "rialzo"
@@ -1345,6 +1343,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "manubri",
@@ -1386,6 +1385,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "manubri",
@@ -1424,6 +1424,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "intermedio",
+  "difficolta": 4,
   "attrezzi": [
    [
     "manubri"
@@ -1463,6 +1464,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "intermedio",
+  "difficolta": 5,
   "attrezzi": [
    [
     "manubri"
@@ -1502,6 +1504,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "manubri"
@@ -1539,6 +1542,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "manubri"
@@ -1576,6 +1580,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "manubri"
@@ -1613,6 +1618,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "principiante",
+  "difficolta": 3,
   "lati": true,
   "attrezzi": [
    [
@@ -1654,6 +1660,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "manubri"
@@ -1694,6 +1701,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "manubri"
@@ -1733,6 +1741,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "manubri"
@@ -1770,6 +1779,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "manubri"
@@ -1807,6 +1817,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "manubri"
@@ -1844,6 +1855,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "kettlebell"
@@ -1892,6 +1904,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "manubri"
@@ -1934,6 +1947,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "manubri"
@@ -1975,6 +1989,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "intermedio",
+  "difficolta": 4,
   "attrezzi": [
    [
     "manubri"
@@ -2016,6 +2031,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "principiante",
+  "difficolta": 3,
   "lati": true,
   "attrezzi": [
    [
@@ -2057,6 +2073,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "intermedio",
+  "difficolta": 4,
   "attrezzi": [
    [
     "manubri",
@@ -2103,6 +2120,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "manubri"
@@ -2143,6 +2161,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "manubri"
@@ -2180,6 +2199,7 @@
   "tipo": "forza",
   "schema": "polpacci",
   "livello": "intermedio",
+  "difficolta": 2,
   "attrezzi": [
    [
     "manubri"
@@ -2217,6 +2237,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 2,
   "lati": true,
   "attrezzi": [
    [
@@ -2256,6 +2277,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [
    [
     "kettlebell"
@@ -2292,12 +2314,13 @@
  },
  {
   "id": "Kettlebell_One-Legged_Deadlift",
-  "nome": "Stacco su una gamba con kettlebell",
-  "nome_en": "Kettlebell One-Legged Deadlift",
-  "nome_el": "Άρση σε ένα πόδι με kettlebell",
+  "nome": "Stacco su una gamba con peso",
+  "nome_en": "Weighted One-Legged Deadlift",
+  "nome_el": "Άρση σε ένα πόδι με βάρος",
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "intermedio",
+  "difficolta": 6,
   "lati": true,
   "attrezzi": [
    [
@@ -2315,17 +2338,17 @@
    "lower-back"
   ],
   "istruzioni": [
-   "In piedi su una gamba, kettlebell nella mano opposta.",
+   "In piedi su una gamba, kettlebell o manubrio nella mano opposta.",
    "Inclinati in avanti con la schiena dritta mentre l'altra gamba si alza dietro di te.",
    "Torna in piedi stringendo il gluteo, poi cambia gamba."
   ],
   "istruzioni_en": [
-   "Standing on one leg, kettlebell in the opposite hand.",
+   "Standing on one leg, kettlebell or dumbbell in the opposite hand.",
    "Lean forward with a straight back while your other leg rises behind you.",
    "Stand back up squeezing your glute, then switch legs."
   ],
   "istruzioni_el": [
-   "Όρθιος σε ένα πόδι, kettlebell στο αντίθετο χέρι.",
+   "Όρθιος σε ένα πόδι, kettlebell ή αλτήρας στο αντίθετο χέρι.",
    "Γείρε μπροστά με ίσια πλάτη ενώ το άλλο πόδι σηκώνεται πίσω σου.",
    "Σήκωσε σφίγγοντας τον γλουτό, μετά άλλαξε πόδι."
   ],
@@ -2342,6 +2365,7 @@
   "tipo": "forza",
   "schema": "total_body",
   "livello": "intermedio",
+  "difficolta": 10,
   "lati": true,
   "attrezzi": [
    [
@@ -2390,6 +2414,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "intermedio",
+  "difficolta": 4,
   "lati": true,
   "attrezzi": [
    [
@@ -2430,6 +2455,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "intermedio",
+  "difficolta": 6,
   "lati": true,
   "attrezzi": [
    [
@@ -2470,6 +2496,7 @@
   "tipo": "forza",
   "schema": "total_body",
   "livello": "intermedio",
+  "difficolta": 7,
   "lati": true,
   "attrezzi": [
    [
@@ -2513,6 +2540,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 7,
   "lati": true,
   "attrezzi": [
    [
@@ -2557,6 +2585,7 @@
   "tipo": "forza",
   "schema": "total_body",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [
    [
     "kettlebell"
@@ -2597,6 +2626,7 @@
   "tipo": "forza",
   "schema": "total_body",
   "livello": "intermedio",
+  "difficolta": 7,
   "attrezzi": [
    [
     "kettlebell"
@@ -2640,6 +2670,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 4,
   "attrezzi": [
    [
     "kettlebell"
@@ -2681,6 +2712,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [
    [
     "bilanciere"
@@ -2723,6 +2755,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "intermedio",
+  "difficolta": 7,
   "attrezzi": [
    [
     "bilanciere"
@@ -2768,6 +2801,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [
    [
     "bilanciere"
@@ -2809,6 +2843,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [
    [
     "bilanciere",
@@ -2850,6 +2885,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [
    [
     "bilanciere"
@@ -2890,6 +2926,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [
    [
     "bilanciere"
@@ -2929,6 +2966,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "bilanciere"
@@ -2968,6 +3006,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [
    [
     "bilanciere"
@@ -3009,6 +3048,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "intermedio",
+  "difficolta": 3,
   "attrezzi": [
    [
     "dischi"
@@ -3046,6 +3086,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 4,
   "attrezzi": [
    [
     "dischi"
@@ -3084,6 +3125,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "palla_medica"
@@ -3128,6 +3170,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "elastici"
@@ -3168,6 +3211,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 2,
   "lati": true,
   "attrezzi": [
    [
@@ -3206,6 +3250,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "elastici"
@@ -3243,6 +3288,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "elastici"
@@ -3282,6 +3328,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "elastici"
@@ -3322,6 +3369,7 @@
   "tipo": "forza",
   "schema": "total_body",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "palla_medica"
@@ -3359,6 +3407,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "fitball"
@@ -3399,6 +3448,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [
    [
     "fitball"
@@ -4260,6 +4310,7 @@
   "tipo": "forza",
   "schema": "trazione_verticale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "lat_machine"
@@ -4300,6 +4351,7 @@
   "tipo": "forza",
   "schema": "trazione_verticale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "lat_machine"
@@ -4340,6 +4392,7 @@
   "tipo": "forza",
   "schema": "trazione_verticale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "lat_machine"
@@ -4380,6 +4433,7 @@
   "tipo": "forza",
   "schema": "trazione_verticale",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "lat_machine"
@@ -4420,6 +4474,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "pulley"
@@ -4460,6 +4515,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "intermedio",
+  "difficolta": 4,
   "lati": true,
   "attrezzi": [
    [
@@ -4504,6 +4560,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "rematore_macchina"
@@ -4543,6 +4600,7 @@
   "tipo": "forza",
   "schema": "trazione_orizzontale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "rematore_macchina"
@@ -4580,6 +4638,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "intermedio",
+  "difficolta": 3,
   "attrezzi": [
    [
     "cavi"
@@ -4619,6 +4678,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "chest_press"
@@ -4659,6 +4719,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "chest_press"
@@ -4699,6 +4760,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [
    [
     "pectoral"
@@ -4736,6 +4798,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "pectoral"
@@ -4773,6 +4836,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "cavi"
@@ -4812,6 +4876,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "cavi"
@@ -4851,6 +4916,7 @@
   "tipo": "forza",
   "schema": "spinta_verticale",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "shoulder_press"
@@ -4890,6 +4956,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 3,
   "lati": true,
   "attrezzi": [
    [
@@ -4930,6 +4997,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "cavi"
@@ -4970,6 +5038,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "cavi"
@@ -5010,6 +5079,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "cavi"
@@ -5047,6 +5117,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "cavi"
@@ -5087,6 +5158,7 @@
   "tipo": "forza",
   "schema": "braccia",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "cavi"
@@ -5127,6 +5199,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "cavi"
@@ -5168,6 +5241,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 3,
   "lati": true,
   "attrezzi": [
    [
@@ -5214,6 +5288,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 4,
   "lati": true,
   "attrezzi": [
    [
@@ -5255,6 +5330,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "leg_press"
@@ -5296,6 +5372,7 @@
   "tipo": "forza",
   "schema": "polpacci",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [
    [
     "leg_press"
@@ -5333,6 +5410,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "hack_squat"
@@ -5374,6 +5452,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "multipower"
@@ -5416,6 +5495,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "multipower",
@@ -5457,6 +5537,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "multipower",
@@ -5498,6 +5579,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "principiante",
+  "difficolta": 4,
   "lati": true,
   "attrezzi": [
    [
@@ -5540,6 +5622,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "multipower"
@@ -5580,6 +5663,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "cavi"
@@ -5620,6 +5704,7 @@
   "tipo": "forza",
   "schema": "isolamento_gambe",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [
    [
     "leg_extension"
@@ -5657,6 +5742,7 @@
   "tipo": "forza",
   "schema": "isolamento_gambe",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [
    [
     "leg_curl"
@@ -5694,6 +5780,7 @@
   "tipo": "forza",
   "schema": "isolamento_gambe",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [
    [
     "leg_curl"
@@ -5731,6 +5818,7 @@
   "tipo": "forza",
   "schema": "isolamento_gambe",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [
    [
     "adduttori"
@@ -5771,6 +5859,7 @@
   "tipo": "forza",
   "schema": "isolamento_gambe",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [
    [
     "adduttori"
@@ -5808,6 +5897,7 @@
   "tipo": "forza",
   "schema": "isolamento_gambe",
   "livello": "intermedio",
+  "difficolta": 3,
   "lati": true,
   "attrezzi": [
    [
@@ -5848,6 +5938,7 @@
   "tipo": "forza",
   "schema": "polpacci",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [
    [
     "calf_machine"
@@ -5885,6 +5976,7 @@
   "tipo": "forza",
   "schema": "polpacci",
   "livello": "principiante",
+  "difficolta": 1,
   "attrezzi": [
    [
     "calf_machine"
@@ -5922,6 +6014,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -5957,6 +6050,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -5991,6 +6085,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "abs"
@@ -6025,6 +6120,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [],
   "muscoli": [
    "abs"
@@ -6059,6 +6155,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 2,
   "lati": true,
   "attrezzi": [],
   "muscoli": [
@@ -6099,6 +6196,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "avanzato",
+  "difficolta": 9,
   "attrezzi": [],
   "muscoli": [
    "chest"
@@ -6136,6 +6234,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -6170,6 +6269,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "deltoids",
@@ -6383,6 +6483,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -6488,6 +6589,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -6560,6 +6662,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [],
   "muscoli": [
    "gluteal"
@@ -6595,6 +6698,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 7,
   "attrezzi": [],
   "muscoli": [
    "abs"
@@ -6662,6 +6766,7 @@
   "tipo": "forza",
   "schema": "isolamento_gambe",
   "livello": "principiante",
+  "difficolta": 1,
   "lati": true,
   "attrezzi": [
    [
@@ -6698,6 +6803,7 @@
   "tipo": "forza",
   "schema": "isolamento_gambe",
   "livello": "principiante",
+  "difficolta": 2,
   "lati": true,
   "attrezzi": [
    [
@@ -6736,6 +6842,7 @@
   "tipo": "forza",
   "schema": "isolamento_gambe",
   "livello": "principiante",
+  "difficolta": 2,
   "lati": true,
   "attrezzi": [
    [
@@ -6772,6 +6879,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "calves"
@@ -6806,6 +6914,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "intermedio",
+  "difficolta": 5,
   "lati": true,
   "attrezzi": [],
   "muscoli": [
@@ -6840,6 +6949,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -6978,6 +7088,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -7013,6 +7124,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [],
   "muscoli": [
    "quadriceps"
@@ -7047,6 +7159,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "avanzato",
+  "difficolta": 8,
   "attrezzi": [],
   "muscoli": [
    "abs"
@@ -7081,6 +7194,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "intermedio",
+  "difficolta": 7,
   "attrezzi": [],
   "muscoli": [
    "chest"
@@ -7256,6 +7370,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "avanzato",
+  "difficolta": 8,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -7290,6 +7405,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "avanzato",
+  "difficolta": 8,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -7324,6 +7440,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -7359,6 +7476,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [],
   "muscoli": [
    "abs"
@@ -7393,6 +7511,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 6,
   "lati": true,
   "attrezzi": [],
   "muscoli": [
@@ -7428,6 +7547,7 @@
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 2,
   "attrezzi": [
    [
     "dischi"
@@ -7532,6 +7652,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "intermedio",
+  "difficolta": 7,
   "attrezzi": [],
   "muscoli": [
    "quadriceps",
@@ -7569,6 +7690,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [],
   "muscoli": [
    "quadriceps",
@@ -7604,6 +7726,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "intermedio",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "quadriceps",
@@ -7639,6 +7762,7 @@
   "tipo": "forza",
   "schema": "spinta_orizzontale",
   "livello": "avanzato",
+  "difficolta": 9,
   "attrezzi": [],
   "muscoli": [
    "chest",
@@ -7674,6 +7798,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "kettlebell"
@@ -7713,6 +7838,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "kettlebell"
@@ -7822,6 +7948,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [],
   "muscoli": [
    "quadriceps",
@@ -7858,6 +7985,7 @@
   "tipo": "forza",
   "schema": "pliometria",
   "livello": "intermedio",
+  "difficolta": 5,
   "attrezzi": [],
   "muscoli": [
    "quadriceps",
@@ -7894,6 +8022,7 @@
   "tipo": "forza",
   "schema": "spalle",
   "livello": "avanzato",
+  "difficolta": 9,
   "attrezzi": [],
   "muscoli": [
    "deltoids",
@@ -7967,6 +8096,7 @@
   "tipo": "forza",
   "schema": "core",
   "livello": "intermedio",
+  "difficolta": 6,
   "attrezzi": [],
   "muscoli": [
    "abs",
@@ -8003,6 +8133,7 @@
   "tipo": "forza",
   "schema": "squat",
   "livello": "avanzato",
+  "difficolta": 9,
   "lati": true,
   "attrezzi": [],
   "muscoli": [
@@ -8034,12 +8165,13 @@
  },
  {
   "id": "Kettlebell_Sumo_Deadlift",
-  "nome": "Stacco sumo con kettlebell",
-  "nome_en": "Kettlebell Sumo Deadlifts",
-  "nome_el": "Σούμο άρση θανάτου με kettlebell",
+  "nome": "Stacco sumo con peso",
+  "nome_en": "Weighted Sumo Deadlifts",
+  "nome_el": "Σούμο άρση θανάτου με βάρος",
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
+  "difficolta": 3,
   "attrezzi": [
    [
     "kettlebell"
@@ -8059,17 +8191,17 @@
    "forearm"
   ],
   "istruzioni": [
-   "Piedi molto larghi e punte in fuori, con la kettlebell a terra tra i piedi. Scendi con la schiena dritta e prendi il manico con due mani.",
+   "Piedi molto larghi e punte in fuori, con la kettlebell o un manubrio in verticale a terra tra i piedi. Scendi con la schiena dritta e prendi il peso con due mani.",
    "Spingi con i piedi e sali finché sei in piedi, con le braccia tese e il peso vicino al corpo. Stringi i glutei.",
    "Scendi piano spingendo il bacino indietro, fino a sfiorare terra con il peso."
   ],
   "istruzioni_en": [
-   "Feet very wide, toes turned out, with the kettlebell on the floor between your feet. Lower down with a straight back and grab the handle with both hands.",
+   "Feet very wide, toes turned out, with the kettlebell or an upright dumbbell on the floor between your feet. Lower down with a straight back and grab the weight with both hands.",
    "Push through your feet and stand up, arms straight and the weight close to your body. Squeeze your glutes.",
    "Lower slowly, pushing your hips back, until the weight lightly touches the floor."
   ],
   "istruzioni_el": [
-   "Πέλματα πολύ ανοιχτά και μύτες προς τα έξω, με το kettlebell στο πάτωμα ανάμεσα στα πόδια. Κατέβα με ίσια πλάτη και πιάσε τη λαβή με τα δύο χέρια.",
+   "Πέλματα πολύ ανοιχτά και μύτες προς τα έξω, με το kettlebell ή έναν όρθιο αλτήρα στο πάτωμα ανάμεσα στα πόδια. Κατέβα με ίσια πλάτη και πιάσε το βάρος με τα δύο χέρια.",
    "Σπρώξε με τα πέλματα και σήκω όρθιος, με τεντωμένα χέρια και το βάρος κοντά στο σώμα. Σφίξε τους γλουτούς.",
    "Κατέβα αργά σπρώχνοντας τη λεκάνη πίσω, μέχρι το βάρος να αγγίξει ελαφρά το πάτωμα."
   ],
@@ -8084,6 +8216,7 @@
   "tipo": "forza",
   "schema": "affondo",
   "livello": "principiante",
+  "difficolta": 4,
   "attrezzi": [
    [
     "manubri"
@@ -8116,6 +8249,2063 @@
    "Όρθιος, κράτα έναν αλτήρα κάθετα κοντά στο στήθος, με τα χέρια κάτω από τον πάνω δίσκο και τους αγκώνες χαμηλά.",
    "Κάνε ένα μεγάλο βήμα μπροστά και κατέβα μέχρι το πίσω γόνατο σχεδόν να αγγίξει το πάτωμα. Κράτα τον κορμό ίσιο.",
    "Σπρώξε με το μπροστινό πέλμα για να σηκωθείς και άλλαζε πόδια."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Band_Push_Up",
+  "nome": "Piegamenti con elastico",
+  "nome_en": "Banded Push-Ups",
+  "nome_el": "Κάμψεις με λάστιχο",
+  "tipo": "forza",
+  "schema": "spinta_orizzontale",
+  "livello": "intermedio",
+  "difficolta": 6,
+  "attrezzi": [
+   [
+    "elastici"
+   ]
+  ],
+  "muscoli": [
+   "chest"
+  ],
+  "muscoli_secondari": [
+   "deltoids",
+   "triceps"
+  ],
+  "istruzioni": [
+   "Passa l'elastico dietro la schiena, all'altezza delle scapole, e blocca un capo sotto ogni mano. Mettiti in plank a braccia tese.",
+   "Scendi piegando i gomiti a circa 45 gradi dal busto, con il corpo dritto dalla testa ai talloni.",
+   "Spingi contro la resistenza dell'elastico fino a stendere le braccia."
+  ],
+  "istruzioni_en": [
+   "Run the band across your upper back and hold one end under each hand. Get into a high plank.",
+   "Lower yourself with your elbows at about 45 degrees from your torso, keeping your body straight from head to heels.",
+   "Push against the band until your arms are straight."
+  ],
+  "istruzioni_el": [
+   "Πέρασε το λάστιχο πίσω από την πλάτη, στο ύψος των ωμοπλατών, και κράτα κάθε άκρη κάτω από μία παλάμη. Πάρε θέση σανίδας με τεντωμένα χέρια.",
+   "Κατέβα με τους αγκώνες περίπου 45 μοίρες από τον κορμό και το σώμα ίσιο από το κεφάλι ως τις φτέρνες.",
+   "Σπρώξε κόντρα στο λάστιχο μέχρι να τεντώσουν τα χέρια."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Band_Squat",
+  "nome": "Squat con elastico",
+  "nome_en": "Banded Squats",
+  "nome_el": "Καθίσματα με λάστιχο",
+  "tipo": "forza",
+  "schema": "squat",
+  "livello": "principiante",
+  "difficolta": 2,
+  "attrezzi": [
+   [
+    "elastici"
+   ]
+  ],
+  "muscoli": [
+   "quadriceps"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "hamstring",
+   "adductors",
+   "deltoids"
+  ],
+  "istruzioni": [
+   "Metti i piedi sull'elastico, larghi come le spalle. Tieni i capi all'altezza delle spalle, con i gomiti vicini al busto.",
+   "Scendi portando indietro il bacino finché le cosce sono parallele a terra. Tieni il petto alto e i talloni a terra.",
+   "Spingi con i piedi e torna in piedi contro la resistenza dell'elastico."
+  ],
+  "istruzioni_en": [
+   "Stand on the band with your feet shoulder-width apart. Hold the ends at shoulder height, elbows close to your torso.",
+   "Sit your hips back and lower until your thighs are parallel to the floor. Keep your chest up and your heels down.",
+   "Push through your feet and stand up against the band."
+  ],
+  "istruzioni_el": [
+   "Πάτησε πάνω στο λάστιχο με τα πέλματα στο άνοιγμα των ώμων. Κράτα τις άκρες στο ύψος των ώμων, με τους αγκώνες κοντά στον κορμό.",
+   "Πήγαινε τη λεκάνη πίσω και κατέβα μέχρι οι μηροί να γίνουν παράλληλοι με το πάτωμα. Κράτα το στήθος ψηλά και τις φτέρνες κάτω.",
+   "Σπρώξε με τα πέλματα και σήκω κόντρα στο λάστιχο."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Barbell_Clean",
+  "nome": "Girata con bilanciere",
+  "nome_en": "Clean",
+  "nome_el": "Κλιν με μπάρα",
+  "tipo": "forza",
+  "schema": "total_body",
+  "livello": "avanzato",
+  "difficolta": 9,
+  "attrezzi": [
+   [
+    "bilanciere"
+   ]
+  ],
+  "muscoli": [
+   "quadriceps",
+   "gluteal"
+  ],
+  "muscoli_secondari": [
+   "hamstring",
+   "lower-back",
+   "trapezius",
+   "deltoids",
+   "forearm"
+  ],
+  "istruzioni": [
+   "Piedi larghi come il bacino, bilanciere vicino agli stinchi. Afferralo un po' più largo delle gambe, con la schiena dritta e le braccia tese.",
+   "Solleva il bilanciere vicino al corpo. Superate le ginocchia, stendi con forza anche, ginocchia e caviglie.",
+   "Tira i gomiti in alto, poi passali subito sotto la sbarra e ricevila sulle spalle in squat, con i gomiti avanti.",
+   "Alzati in piedi, poi riporta giù il bilanciere con controllo. Impara il gesto con poco peso."
+  ],
+  "istruzioni_en": [
+   "Feet hip-width apart, barbell close to your shins. Grip it slightly wider than your legs, back straight and arms straight.",
+   "Lift the bar close to your body. Once it passes your knees, powerfully extend your hips, knees and ankles.",
+   "Pull your elbows up, then quickly whip them under the bar and catch it on your shoulders in a squat, elbows forward.",
+   "Stand up, then lower the bar with control. Learn the movement with a light weight."
+  ],
+  "istruzioni_el": [
+   "Πέλματα στο άνοιγμα της λεκάνης, μπάρα κοντά στις κνήμες. Πιάσε την λίγο πιο ανοιχτά από τα πόδια, με ίσια πλάτη και τεντωμένα χέρια.",
+   "Σήκωσε την μπάρα κοντά στο σώμα. Μόλις περάσει τα γόνατα, τέντωσε με δύναμη ισχία, γόνατα και αστραγάλους.",
+   "Τράβα τους αγκώνες ψηλά, πέρασέ τους αμέσως κάτω από την μπάρα και υποδέξου την στους ώμους σε κάθισμα, με τους αγκώνες μπροστά.",
+   "Σήκω όρθιος και κατέβασε την μπάρα με έλεγχο. Μάθε την κίνηση με λίγο βάρος."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Cow_Face_Arms",
+  "nome": "Braccia a muso di mucca",
+  "nome_en": "Cow Face Arms",
+  "nome_el": "Χέρια σε στάση της αγελάδας",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "principiante",
+  "lati": true,
+  "attrezzi": [],
+  "muscoli": [
+   "triceps",
+   "deltoids"
+  ],
+  "muscoli_secondari": [
+   "upper-back",
+   "chest"
+  ],
+  "istruzioni": [
+   "In piedi, alza il braccio destro e piega il gomito, portando la mano dietro la schiena dall'alto.",
+   "Porta la mano sinistra dietro la schiena dal basso, con il palmo verso l'esterno, e aggancia le dita dell'altra mano. Se non ci arrivi, usa un asciugamano.",
+   "Resta 20-30 secondi con il busto dritto, respirando con calma, poi cambia lato."
+  ],
+  "istruzioni_en": [
+   "Standing, raise your right arm and bend the elbow, bringing your hand down behind your back.",
+   "Bring your left hand up behind your back, palm facing out, and hook the fingers of the other hand. If you can't reach, use a towel.",
+   "Hold for 20-30 seconds with your torso upright, breathing calmly, then switch sides."
+  ],
+  "istruzioni_el": [
+   "Όρθιος, σήκωσε το δεξί χέρι και λύγισε τον αγκώνα, φέρνοντας την παλάμη πίσω από την πλάτη από πάνω.",
+   "Φέρε το αριστερό χέρι πίσω από την πλάτη από κάτω, με την παλάμη προς τα έξω, και πιάσε τα δάχτυλα του άλλου χεριού. Αν δεν φτάνεις, χρησιμοποίησε μια πετσέτα.",
+   "Κράτα 20-30 δευτερόλεπτα με ίσιο κορμό, αναπνέοντας ήρεμα, μετά άλλαξε πλευρά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Dumbbell_Bulgarian_Split_Squat",
+  "nome": "Squat bulgaro con manubri",
+  "nome_en": "Double Dumbbell Bulgarian Split Squats",
+  "nome_el": "Βουλγαρικά καθίσματα με αλτήρες",
+  "tipo": "forza",
+  "schema": "affondo",
+  "livello": "intermedio",
+  "difficolta": 6,
+  "lati": true,
+  "attrezzi": [
+   [
+    "manubri",
+    "panca"
+   ],
+   [
+    "manubri",
+    "rialzo"
+   ]
+  ],
+  "muscoli": [
+   "quadriceps",
+   "gluteal"
+  ],
+  "muscoli_secondari": [
+   "hamstring",
+   "adductors",
+   "forearm"
+  ],
+  "istruzioni": [
+   "In piedi davanti a una panca, un manubrio per mano. Appoggia il collo del piede dietro sulla panca e porta avanti l'altro piede.",
+   "Scendi in verticale finché la coscia davanti è parallela a terra. Il ginocchio segue la punta del piede.",
+   "Spingi con tutto il piede davanti per risalire. Finisci le ripetizioni, poi cambia gamba."
+  ],
+  "istruzioni_en": [
+   "Stand in front of a bench with a dumbbell in each hand. Rest the top of your back foot on the bench and step the other foot forward.",
+   "Lower straight down until your front thigh is parallel to the floor. Your knee follows your toes.",
+   "Push through your whole front foot to stand back up. Finish your reps, then switch legs."
+  ],
+  "istruzioni_el": [
+   "Στάσου μπροστά σε έναν πάγκο με έναν αλτήρα σε κάθε χέρι. Ακούμπησε το πάνω μέρος του πίσω πέλματος στον πάγκο και φέρε το άλλο πόδι μπροστά.",
+   "Κατέβα κάθετα μέχρι ο μπροστινός μηρός να γίνει παράλληλος με το πάτωμα. Το γόνατο ακολουθεί τα δάχτυλα του ποδιού.",
+   "Σπρώξε με όλο το μπροστινό πέλμα για να σηκωθείς. Τελείωσε τις επαναλήψεις και άλλαξε πόδι."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Down_Dog_to_Cobra",
+  "nome": "Dal cane al cobra",
+  "nome_en": "Down Dog to Cobra",
+  "nome_el": "Από τον σκύλο στην κόμπρα",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "principiante",
+  "attrezzi": [],
+  "muscoli": [
+   "deltoids",
+   "abs"
+  ],
+  "muscoli_secondari": [
+   "lower-back",
+   "hamstring",
+   "chest",
+   "triceps"
+  ],
+  "istruzioni": [
+   "Parti dal cane a testa in giù: mani e piedi a terra, bacino in alto, braccia e schiena in linea.",
+   "Porta le spalle sopra le mani passando dal plank, poi abbassa piano il bacino e apri il petto in avanti, con le braccia tese.",
+   "Spingi con le mani, riporta il bacino in alto e ripeti seguendo il respiro."
+  ],
+  "istruzioni_en": [
+   "Start in downward dog: hands and feet on the floor, hips high, arms and back in one line.",
+   "Bring your shoulders over your hands through a plank, then slowly lower your hips and open your chest forward, arms straight.",
+   "Push through your hands, lift your hips back up and repeat, following your breath."
+  ],
+  "istruzioni_el": [
+   "Ξεκίνα από τον σκύλο που κοιτάει κάτω: χέρια και πέλματα στο πάτωμα, λεκάνη ψηλά, χέρια και πλάτη σε μία ευθεία.",
+   "Φέρε τους ώμους πάνω από τις παλάμες περνώντας από τη σανίδα, μετά κατέβασε αργά τη λεκάνη και άνοιξε το στήθος μπροστά, με τεντωμένα χέρια.",
+   "Σπρώξε με τις παλάμες, σήκωσε ξανά τη λεκάνη και επανάλαβε ακολουθώντας την αναπνοή."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Dumbbell_Cuban_Press",
+  "nome": "Cuban press con manubri",
+  "nome_en": "Dumbbell Cuban Press",
+  "nome_el": "Κουβανέζικη πίεση με αλτήρες",
+  "tipo": "forza",
+  "schema": "spalle",
+  "livello": "intermedio",
+  "difficolta": 6,
+  "attrezzi": [
+   [
+    "manubri"
+   ]
+  ],
+  "muscoli": [
+   "deltoids"
+  ],
+  "muscoli_secondari": [
+   "trapezius",
+   "upper-back",
+   "triceps"
+  ],
+  "istruzioni": [
+   "In piedi, due manubri leggeri davanti alle cosce. Porta i gomiti in alto e in fuori, fino all'altezza delle spalle.",
+   "Tieni fermi i gomiti e ruota gli avambracci verso l'alto, finché i manubri sono sopra i gomiti.",
+   "Spingi i manubri sopra la testa, poi torna indietro passando dalle stesse posizioni, con calma."
+  ],
+  "istruzioni_en": [
+   "Stand with two light dumbbells in front of your thighs. Lift your elbows up and out to shoulder height.",
+   "Keep your elbows still and rotate your forearms up until the dumbbells are above your elbows.",
+   "Press the dumbbells overhead, then slowly return through the same positions."
+  ],
+  "istruzioni_el": [
+   "Όρθιος, δύο ελαφριοί αλτήρες μπροστά στους μηρούς. Σήκωσε τους αγκώνες προς τα πάνω και έξω, ως το ύψος των ώμων.",
+   "Κράτα σταθερούς τους αγκώνες και στρίψε τους πήχεις προς τα πάνω, μέχρι οι αλτήρες να βρεθούν πάνω από τους αγκώνες.",
+   "Σπρώξε τους αλτήρες πάνω από το κεφάλι και γύρνα αργά από τις ίδιες θέσεις."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Elevated_Split_Squat",
+  "nome": "Split squat con piede rialzato",
+  "nome_en": "Elevated Split Squats",
+  "nome_el": "Προβολή με το πίσω πόδι ψηλά",
+  "tipo": "forza",
+  "schema": "affondo",
+  "livello": "principiante",
+  "difficolta": 4,
+  "lati": true,
+  "attrezzi": [
+   [
+    "panca"
+   ],
+   [
+    "rialzo"
+   ]
+  ],
+  "muscoli": [
+   "quadriceps",
+   "gluteal"
+  ],
+  "muscoli_secondari": [
+   "hamstring",
+   "adductors"
+  ],
+  "istruzioni": [
+   "Appoggia il collo del piede dietro su una panca e porta avanti l'altro piede. Mani unite davanti al petto.",
+   "Scendi in verticale finché la coscia davanti è parallela a terra, con il busto quasi dritto.",
+   "Spingi con il piede davanti per risalire. Finisci le ripetizioni, poi cambia gamba."
+  ],
+  "istruzioni_en": [
+   "Rest the top of your back foot on a bench and step the other foot forward. Hands together in front of your chest.",
+   "Lower straight down until your front thigh is parallel to the floor, torso almost upright.",
+   "Push through your front foot to stand back up. Finish your reps, then switch legs."
+  ],
+  "istruzioni_el": [
+   "Ακούμπησε το πάνω μέρος του πίσω πέλματος σε έναν πάγκο και φέρε το άλλο πόδι μπροστά. Χέρια ενωμένα μπροστά στο στήθος.",
+   "Κατέβα κάθετα μέχρι ο μπροστινός μηρός να γίνει παράλληλος με το πάτωμα, με τον κορμό σχεδόν ίσιο.",
+   "Σπρώξε με το μπροστινό πέλμα για να σηκωθείς. Τελείωσε τις επαναλήψεις και άλλαξε πόδι."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Forearm_Stretch",
+  "nome": "Allungamento degli avambracci",
+  "nome_en": "Forearm Stretch",
+  "nome_el": "Διάταση πήχεων",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "principiante",
+  "attrezzi": [],
+  "muscoli": [
+   "forearm"
+  ],
+  "muscoli_secondari": [
+   "biceps"
+  ],
+  "istruzioni": [
+   "A quattro zampe, gira le mani con le dita verso le ginocchia e i palmi a terra.",
+   "Con le braccia tese, porta piano il bacino indietro finché senti tirare gli avambracci. Tieni i palmi appoggiati.",
+   "Resta qualche secondo, torna avanti e ripeti senza forzare i polsi."
+  ],
+  "istruzioni_en": [
+   "On all fours, turn your hands so your fingers point towards your knees, palms on the floor.",
+   "Keeping your arms straight, slowly move your hips back until you feel a stretch in your forearms. Keep your palms down.",
+   "Hold for a few seconds, come forward and repeat without forcing your wrists."
+  ],
+  "istruzioni_el": [
+   "Στα τέσσερα, γύρισε τα χέρια με τα δάχτυλα προς τα γόνατα και τις παλάμες στο πάτωμα.",
+   "Με τεντωμένα χέρια, πήγαινε αργά τη λεκάνη πίσω μέχρι να νιώσεις διάταση στους πήχεις. Κράτα τις παλάμες κάτω.",
+   "Μείνε λίγα δευτερόλεπτα, γύρνα μπροστά και επανάλαβε χωρίς να πιέζεις τους καρπούς."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Lying_Glute_Stretch",
+  "nome": "Allungamento dei glutei",
+  "nome_en": "Glute Stretch",
+  "nome_el": "Διάταση γλουτών",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "principiante",
+  "lati": true,
+  "attrezzi": [],
+  "muscoli": [
+   "gluteal"
+  ],
+  "muscoli_secondari": [
+   "hamstring"
+  ],
+  "istruzioni": [
+   "Sdraiati sulla schiena e appoggia la caviglia destra sulla coscia sinistra, vicino al ginocchio.",
+   "Prendi la coscia sinistra da dietro con tutte e due le mani. Tieni le braccia distese e lascia la gamba rilassata: bastano le braccia a tenerla in trazione.",
+   "Testa e schiena restano a terra. Resta 20-30 secondi respirando, poi cambia lato."
+  ],
+  "istruzioni_en": [
+   "Lie on your back and rest your right ankle on your left thigh, near the knee.",
+   "Hold the back of your left thigh with both hands. Keep your arms straight and your leg relaxed: your arms alone hold the stretch.",
+   "Keep your head and back on the floor. Hold for 20-30 seconds while breathing, then switch sides."
+  ],
+  "istruzioni_el": [
+   "Ξάπλωσε ανάσκελα και ακούμπησε τον δεξιό αστράγαλο στον αριστερό μηρό, κοντά στο γόνατο.",
+   "Πιάσε τον αριστερό μηρό από πίσω με τα δύο χέρια. Κράτα τα χέρια τεντωμένα και το πόδι χαλαρό: αρκούν τα χέρια για να κρατήσουν τη διάταση.",
+   "Το κεφάλι και η πλάτη μένουν στο πάτωμα. Κράτα 20-30 δευτερόλεπτα αναπνέοντας, μετά άλλαξε πλευρά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Wall_Handstand_Hold",
+  "nome": "Verticale al muro",
+  "nome_en": "Handstand Hold",
+  "nome_el": "Κατακόρυφο στον τοίχο",
+  "tipo": "forza",
+  "schema": "spinta_verticale",
+  "livello": "avanzato",
+  "difficolta": 9,
+  "attrezzi": [],
+  "muscoli": [
+   "deltoids"
+  ],
+  "muscoli_secondari": [
+   "triceps",
+   "abs",
+   "trapezius",
+   "forearm"
+  ],
+  "istruzioni": [
+   "Metti le mani a terra a circa una spanna dal muro, larghe come le spalle, e slancia le gambe fino ad appoggiare i talloni al muro.",
+   "Stendi le braccia e spingi le spalle verso le orecchie. Addome e glutei stretti, corpo in linea.",
+   "Resta così respirando. Quando le spalle cedono, scendi una gamba alla volta."
+  ],
+  "istruzioni_en": [
+   "Place your hands on the floor about a hand's length from the wall, shoulder-width apart, and kick up until your heels rest on the wall.",
+   "Straighten your arms and push your shoulders towards your ears. Brace your abs and glutes, body in line.",
+   "Hold while breathing. When your shoulders give in, come down one leg at a time."
+  ],
+  "istruzioni_el": [
+   "Βάλε τις παλάμες στο πάτωμα περίπου μια πιθαμή από τον τοίχο, στο άνοιγμα των ώμων, και δώσε ώθηση στα πόδια μέχρι οι φτέρνες να ακουμπήσουν στον τοίχο.",
+   "Τέντωσε τα χέρια και σπρώξε τους ώμους προς τα αυτιά. Σφίξε κοιλιά και γλουτούς, με το σώμα σε ευθεία.",
+   "Κράτα τη θέση αναπνέοντας. Όταν κουραστούν οι ώμοι, κατέβα με ένα πόδι τη φορά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Kettlebell_Goblet_Split_Squat",
+  "nome": "Split squat goblet con kettlebell",
+  "nome_en": "Kettlebell Goblet Split Squats",
+  "nome_el": "Προβολή goblet με kettlebell και το πίσω πόδι ψηλά",
+  "tipo": "forza",
+  "schema": "affondo",
+  "livello": "intermedio",
+  "difficolta": 5,
+  "lati": true,
+  "attrezzi": [
+   [
+    "kettlebell",
+    "panca"
+   ],
+   [
+    "kettlebell",
+    "rialzo"
+   ]
+  ],
+  "muscoli": [
+   "quadriceps",
+   "gluteal"
+  ],
+  "muscoli_secondari": [
+   "hamstring",
+   "adductors",
+   "deltoids",
+   "biceps"
+  ],
+  "istruzioni": [
+   "Tieni la kettlebell davanti al petto con due mani. Appoggia il collo del piede dietro sulla panca e porta avanti l'altro piede.",
+   "Scendi in verticale finché la coscia davanti è parallela a terra, con il petto alto e il peso vicino al corpo.",
+   "Spingi con tutto il piede davanti per risalire. Finisci le ripetizioni, poi cambia gamba."
+  ],
+  "istruzioni_en": [
+   "Hold the kettlebell in front of your chest with both hands. Rest the top of your back foot on the bench and step the other foot forward.",
+   "Lower straight down until your front thigh is parallel to the floor, chest up and the weight close to your body.",
+   "Push through your whole front foot to stand back up. Finish your reps, then switch legs."
+  ],
+  "istruzioni_el": [
+   "Κράτα το kettlebell μπροστά στο στήθος με τα δύο χέρια. Ακούμπησε το πάνω μέρος του πίσω πέλματος στον πάγκο και φέρε το άλλο πόδι μπροστά.",
+   "Κατέβα κάθετα μέχρι ο μπροστινός μηρός να γίνει παράλληλος με το πάτωμα, με το στήθος ψηλά και το βάρος κοντά στο σώμα.",
+   "Σπρώξε με όλο το μπροστινό πέλμα για να σηκωθείς. Τελείωσε τις επαναλήψεις και άλλαξε πόδι."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Standing_Knee_Hug",
+  "nome": "Ginocchio al petto in piedi",
+  "nome_en": "Knee Lifts",
+  "nome_el": "Γόνατο στο στήθος όρθιος",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "principiante",
+  "attrezzi": [],
+  "muscoli": [
+   "gluteal"
+  ],
+  "muscoli_secondari": [
+   "quadriceps",
+   "abs",
+   "hamstring"
+  ],
+  "istruzioni": [
+   "In piedi, solleva un ginocchio e prendilo con le mani appena sotto, sullo stinco.",
+   "Tira il ginocchio verso il petto per un attimo. Tieni il busto dritto e la gamba d'appoggio tesa.",
+   "Riporta il piede a terra con controllo e ripeti alternando le gambe."
+  ],
+  "istruzioni_en": [
+   "Standing, lift one knee and hold it with both hands just below, on the shin.",
+   "Pull the knee towards your chest for a moment. Keep your torso upright and your standing leg straight.",
+   "Lower the foot with control and repeat, alternating legs."
+  ],
+  "istruzioni_el": [
+   "Όρθιος, σήκωσε το ένα γόνατο και πιάσε το με τα δύο χέρια λίγο πιο κάτω, στην κνήμη.",
+   "Τράβα το γόνατο προς το στήθος για μια στιγμή. Κράτα τον κορμό ίσιο και το πόδι στήριξης τεντωμένο.",
+   "Κατέβασε το πέλμα με έλεγχο και επανάλαβε εναλλάξ."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Lunge_And_Reach",
+  "nome": "Affondo con apertura",
+  "nome_en": "Lunge and Reach",
+  "nome_el": "Προβολή με άνοιγμα χεριού",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "principiante",
+  "lati": true,
+  "attrezzi": [],
+  "muscoli": [
+   "gluteal",
+   "obliques"
+  ],
+  "muscoli_secondari": [
+   "hamstring",
+   "quadriceps",
+   "deltoids",
+   "upper-back"
+  ],
+  "istruzioni": [
+   "Mettiti in affondo profondo: piede destro avanti, gamba sinistra tesa dietro, mano sinistra a terra all'interno del piede.",
+   "Piega il braccio destro e porta il gomito a terra, accanto al piede davanti.",
+   "Alza il gomito ruotando il busto verso la gamba davanti, con la mano vicino al petto, poi stendi il braccio verso il soffitto. Segui la mano con lo sguardo.",
+   "Ripiega il braccio e torna giù con il gomito, senza fermarti. Finisci le ripetizioni, poi cambia lato."
+  ],
+  "istruzioni_en": [
+   "Get into a deep lunge: right foot forward, left leg straight behind you, left hand on the floor inside your foot.",
+   "Bend your right arm and bring the elbow to the floor, next to your front foot.",
+   "Lift the elbow as you rotate your torso towards your front leg, hand close to your chest, then extend the arm to the ceiling. Follow your hand with your eyes.",
+   "Fold the arm and bring the elbow back down without pausing. Finish your reps, then switch sides."
+  ],
+  "istruzioni_el": [
+   "Πάρε θέση βαθιάς προβολής: δεξί πέλμα μπροστά, αριστερό πόδι τεντωμένο πίσω, αριστερή παλάμη στο πάτωμα από τη μέσα πλευρά του πέλματος.",
+   "Λύγισε το δεξί χέρι και φέρε τον αγκώνα στο πάτωμα, δίπλα στο μπροστινό πέλμα.",
+   "Σήκωσε τον αγκώνα στρέφοντας τον κορμό προς το μπροστινό πόδι, με την παλάμη κοντά στο στήθος, και μετά τέντωσε το χέρι προς το ταβάνι. Ακολούθησε το χέρι με το βλέμμα.",
+   "Δίπλωσε το χέρι και κατέβασε ξανά τον αγκώνα χωρίς παύση. Τελείωσε τις επαναλήψεις και άλλαξε πλευρά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Lunge_Rotate",
+  "nome": "Affondi con torsione",
+  "nome_en": "Lunge Rotate",
+  "nome_el": "Προβολές με στροφή κορμού",
+  "tipo": "forza",
+  "schema": "affondo",
+  "livello": "principiante",
+  "difficolta": 4,
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps",
+   "obliques"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "hamstring",
+   "abs"
+  ],
+  "istruzioni": [
+   "In piedi, unisci le mani davanti al petto con i gomiti aperti.",
+   "Fai un passo avanti e scendi finché il ginocchio dietro sfiora il pavimento.",
+   "Ruota il busto verso la gamba davanti: i gomiti restano aperti e il bacino guarda in avanti.",
+   "Torna al centro, spingi con il piede davanti per rialzarti e alterna le gambe."
+  ],
+  "istruzioni_en": [
+   "Standing, bring your hands together in front of your chest with your elbows wide.",
+   "Step forward and lower until your back knee almost touches the floor.",
+   "Rotate your torso towards your front leg: keep your elbows wide and your hips facing forward.",
+   "Return to the centre, push through your front foot to stand up and alternate legs."
+  ],
+  "istruzioni_el": [
+   "Όρθιος, ένωσε τα χέρια μπροστά στο στήθος με τους αγκώνες ανοιχτούς.",
+   "Κάνε ένα βήμα μπροστά και κατέβα μέχρι το πίσω γόνατο σχεδόν να αγγίξει το πάτωμα.",
+   "Στρέψε τον κορμό προς το μπροστινό πόδι: οι αγκώνες μένουν ανοιχτοί και η λεκάνη κοιτάει μπροστά.",
+   "Γύρνα στο κέντρο, σπρώξε με το μπροστινό πέλμα για να σηκωθείς και συνέχισε εναλλάξ."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "One_Hand_Push_Up",
+  "nome": "Piegamenti su una mano",
+  "nome_en": "One-Handed Push-Ups",
+  "nome_el": "Κάμψεις με ένα χέρι",
+  "tipo": "forza",
+  "schema": "spinta_orizzontale",
+  "livello": "avanzato",
+  "difficolta": 10,
+  "lati": true,
+  "attrezzi": [],
+  "muscoli": [
+   "chest",
+   "triceps"
+  ],
+  "muscoli_secondari": [
+   "deltoids",
+   "abs",
+   "obliques"
+  ],
+  "istruzioni": [
+   "In plank con i piedi ben larghi, metti una mano a terra sotto il petto e porta l'altra dietro la schiena.",
+   "Scendi con il gomito vicino al busto, tenendo spalle e bacino paralleli al pavimento.",
+   "Spingi fino a stendere il braccio. Finisci le ripetizioni, poi cambia braccio. Se è troppo difficile, appoggia la mano su un rialzo."
+  ],
+  "istruzioni_en": [
+   "In a plank with your feet wide apart, place one hand on the floor under your chest and the other behind your back.",
+   "Lower yourself with your elbow close to your torso, keeping shoulders and hips parallel to the floor.",
+   "Push until your arm is straight. Finish your reps, then switch arms. If it is too hard, place your hand on a raised surface."
+  ],
+  "istruzioni_el": [
+   "Σε σανίδα με τα πόδια ανοιχτά, βάλε τη μία παλάμη στο πάτωμα κάτω από το στήθος και το άλλο χέρι πίσω από την πλάτη.",
+   "Κατέβα με τον αγκώνα κοντά στον κορμό, κρατώντας ώμους και λεκάνη παράλληλα με το πάτωμα.",
+   "Σπρώξε μέχρι να τεντώσει το χέρι. Τελείωσε τις επαναλήψεις και άλλαξε χέρι. Αν είναι πολύ δύσκολο, στήριξε την παλάμη σε ψηλότερη επιφάνεια."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "One_Leg_Jump",
+  "nome": "Salti su una gamba",
+  "nome_en": "One-Legged Jumps",
+  "nome_el": "Άλματα στο ένα πόδι",
+  "tipo": "forza",
+  "schema": "pliometria",
+  "livello": "intermedio",
+  "difficolta": 7,
+  "lati": true,
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps",
+   "calves"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "abs",
+   "hamstring"
+  ],
+  "istruzioni": [
+   "In equilibrio su una gamba, piega un po' il ginocchio e porta indietro le braccia.",
+   "Salta spingendo con il piede a terra: l'altro ginocchio sale all'altezza del bacino e le braccia danno slancio.",
+   "Atterra morbido sullo stesso piede, con il ginocchio in linea con la punta. Finisci le ripetizioni, poi cambia gamba."
+  ],
+  "istruzioni_en": [
+   "Balancing on one leg, bend the knee slightly and swing your arms back.",
+   "Jump by pushing off that foot: drive the other knee up to hip height and use your arms for momentum.",
+   "Land softly on the same foot, knee in line with your toes. Finish your reps, then switch legs."
+  ],
+  "istruzioni_el": [
+   "Σε ισορροπία στο ένα πόδι, λύγισε λίγο το γόνατο και φέρε τα χέρια πίσω.",
+   "Πήδα σπρώχνοντας με αυτό το πέλμα: το άλλο γόνατο ανεβαίνει στο ύψος της λεκάνης και τα χέρια δίνουν ώθηση.",
+   "Προσγειώσου μαλακά στο ίδιο πόδι, με το γόνατο στην ευθεία των δαχτύλων. Τελείωσε τις επαναλήψεις και άλλαξε πόδι."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Pancake_Stretch",
+  "nome": "Pancake",
+  "nome_en": "Pancake Stretch",
+  "nome_el": "Διάταση pancake",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "intermedio",
+  "attrezzi": [],
+  "muscoli": [
+   "adductors",
+   "hamstring"
+  ],
+  "muscoli_secondari": [
+   "lower-back"
+  ],
+  "istruzioni": [
+   "Siediti a terra con le gambe tese e ben divaricate, punte dei piedi verso l'alto e mani davanti a te.",
+   "Piegati in avanti dalle anche facendo scivolare le mani sul pavimento. Allunga la schiena invece di incurvarla.",
+   "Fermati dove senti tirare all'interno delle cosce e resta 20-30 secondi respirando."
+  ],
+  "istruzioni_en": [
+   "Sit on the floor with your legs straight and wide apart, toes pointing up and hands in front of you.",
+   "Fold forward from your hips, sliding your hands along the floor. Lengthen your back instead of rounding it.",
+   "Stop where you feel the stretch in your inner thighs and hold for 20-30 seconds while breathing."
+  ],
+  "istruzioni_el": [
+   "Κάθισε στο πάτωμα με τα πόδια τεντωμένα και ανοιχτά, τα δάχτυλα προς τα πάνω και τα χέρια μπροστά σου.",
+   "Σκύψε μπροστά από τα ισχία γλιστρώντας τις παλάμες στο πάτωμα. Μάκρυνε την πλάτη αντί να την καμπουριάζεις.",
+   "Σταμάτα εκεί που νιώθεις διάταση στο εσωτερικό των μηρών και κράτα 20-30 δευτερόλεπτα αναπνέοντας."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Pike_Push_Up",
+  "nome": "Piegamenti a V rovesciata",
+  "nome_en": "Pike Push-Ups",
+  "nome_el": "Κάμψεις pike",
+  "tipo": "forza",
+  "schema": "spinta_verticale",
+  "livello": "intermedio",
+  "difficolta": 6,
+  "attrezzi": [],
+  "muscoli": [
+   "deltoids"
+  ],
+  "muscoli_secondari": [
+   "triceps",
+   "chest",
+   "abs"
+  ],
+  "istruzioni": [
+   "Dal plank cammina con i piedi verso le mani e alza il bacino, formando una V rovesciata.",
+   "Piega i gomiti e porta la testa verso il pavimento, poco davanti alle mani. Il bacino resta alto.",
+   "Spingi con le spalle fino a stendere le braccia."
+  ],
+  "istruzioni_en": [
+   "From a plank, walk your feet towards your hands and lift your hips into an inverted V.",
+   "Bend your elbows and lower your head towards the floor, just in front of your hands. Keep your hips high.",
+   "Push with your shoulders until your arms are straight."
+  ],
+  "istruzioni_el": [
+   "Από τη σανίδα, περπάτησε με τα πόδια προς τα χέρια και σήκωσε τη λεκάνη, σχηματίζοντας ανάποδο V.",
+   "Λύγισε τους αγκώνες και φέρε το κεφάλι προς το πάτωμα, λίγο μπροστά από τις παλάμες. Η λεκάνη μένει ψηλά.",
+   "Σπρώξε με τους ώμους μέχρι να τεντώσουν τα χέρια."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Plate_Cocoon",
+  "nome": "Bozzolo con disco",
+  "nome_en": "Plate Cocoons",
+  "nome_el": "Κουκούλι με δίσκο",
+  "tipo": "forza",
+  "schema": "core",
+  "livello": "intermedio",
+  "difficolta": 6,
+  "attrezzi": [
+   [
+    "dischi"
+   ]
+  ],
+  "muscoli": [
+   "abs"
+  ],
+  "muscoli_secondari": [
+   "quadriceps",
+   "obliques",
+   "deltoids"
+  ],
+  "istruzioni": [
+   "Sdraiati sulla schiena con le gambe tese appena sollevate e il disco tenuto con due mani oltre la testa.",
+   "Porta insieme le ginocchia verso il petto e il disco sopra le ginocchia. La schiena resta sempre a terra.",
+   "Torna a distenderti con controllo, senza appoggiare i piedi e senza inarcare la schiena."
+  ],
+  "istruzioni_en": [
+   "Lie on your back with your legs straight and slightly lifted, holding the plate with both hands beyond your head.",
+   "Bring your knees towards your chest and the plate over your knees at the same time. Keep your back on the floor.",
+   "Stretch out again with control, without resting your feet or arching your back."
+  ],
+  "istruzioni_el": [
+   "Ξάπλωσε ανάσκελα με τα πόδια τεντωμένα και ελαφρώς σηκωμένα, κρατώντας τον δίσκο με τα δύο χέρια πίσω από το κεφάλι.",
+   "Φέρε μαζί τα γόνατα προς το στήθος και τον δίσκο πάνω από τα γόνατα. Η πλάτη μένει πάντα στο πάτωμα.",
+   "Τεντώσου ξανά με έλεγχο, χωρίς να ακουμπήσεις τα πόδια και χωρίς να λυγίσεις την πλάτη σε τόξο."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Plate_Sit_Up",
+  "nome": "Sit-up con disco",
+  "nome_en": "Plate Sit-Ups",
+  "nome_el": "Κοιλιακοί sit-up με δίσκο",
+  "tipo": "forza",
+  "schema": "core",
+  "livello": "intermedio",
+  "difficolta": 5,
+  "attrezzi": [
+   [
+    "dischi"
+   ]
+  ],
+  "muscoli": [
+   "abs"
+  ],
+  "muscoli_secondari": [
+   "obliques",
+   "deltoids",
+   "quadriceps"
+  ],
+  "istruzioni": [
+   "Sdraiati sulla schiena con le ginocchia piegate e i piedi a terra. Tieni il disco con due mani, a braccia tese verso il soffitto.",
+   "Stacca prima le spalle e poi la schiena, fino a sederti. Il disco resta sempre puntato verso l'alto.",
+   "Torna giù con controllo, una vertebra alla volta, senza piegare le braccia."
+  ],
+  "istruzioni_en": [
+   "Lie on your back with your knees bent and feet on the floor. Hold the plate with both hands, arms straight towards the ceiling.",
+   "Peel your shoulders and then your back off the floor until you are sitting up. Keep the plate pointing at the ceiling.",
+   "Lower back down with control, one vertebra at a time, without bending your arms."
+  ],
+  "istruzioni_el": [
+   "Ξάπλωσε ανάσκελα με τα γόνατα λυγισμένα και τα πέλματα στο πάτωμα. Κράτα τον δίσκο με τα δύο χέρια, τεντωμένα προς το ταβάνι.",
+   "Σήκωσε πρώτα τους ώμους και μετά την πλάτη, μέχρι να καθίσεις. Ο δίσκος μένει πάντα προς τα πάνω.",
+   "Κατέβα με έλεγχο, έναν σπόνδυλο τη φορά, χωρίς να λυγίσεις τα χέρια."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Plate_Triceps_Extension",
+  "nome": "Estensioni dei tricipiti con disco",
+  "nome_en": "Plate Triceps Extensions",
+  "nome_el": "Εκτάσεις τρικεφάλων με δίσκο",
+  "tipo": "forza",
+  "schema": "braccia",
+  "livello": "principiante",
+  "difficolta": 3,
+  "attrezzi": [
+   [
+    "dischi"
+   ]
+  ],
+  "muscoli": [
+   "triceps"
+  ],
+  "muscoli_secondari": [
+   "deltoids"
+  ],
+  "istruzioni": [
+   "In piedi, tieni il disco ai lati con due mani sopra la testa, a braccia tese.",
+   "Piega i gomiti e fai scendere il disco dietro la nuca. I gomiti restano fermi e puntati in alto.",
+   "Stendi le braccia e riporta il disco sopra la testa, senza inarcare la schiena."
+  ],
+  "istruzioni_en": [
+   "Stand tall and hold the plate by its sides with both hands overhead, arms straight.",
+   "Bend your elbows and lower the plate behind your head. Keep your elbows still and pointing up.",
+   "Straighten your arms to bring the plate back overhead, without arching your back."
+  ],
+  "istruzioni_el": [
+   "Όρθιος, κράτα τον δίσκο από τα πλάγια με τα δύο χέρια πάνω από το κεφάλι, με τα χέρια τεντωμένα.",
+   "Λύγισε τους αγκώνες και κατέβασε τον δίσκο πίσω από το κεφάλι. Οι αγκώνες μένουν σταθεροί και κοιτούν ψηλά.",
+   "Τέντωσε τα χέρια και φέρε ξανά τον δίσκο πάνω από το κεφάλι, χωρίς να λυγίσεις την πλάτη σε τόξο."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Band_Reverse_Chop",
+  "nome": "Taglialegna dal basso con elastico",
+  "nome_en": "Band Reverse Chops",
+  "nome_el": "Αντίστροφο ξυλοκόπημα με λάστιχο",
+  "tipo": "forza",
+  "schema": "core",
+  "livello": "principiante",
+  "difficolta": 3,
+  "lati": true,
+  "attrezzi": [
+   [
+    "elastici"
+   ]
+  ],
+  "muscoli": [
+   "obliques",
+   "abs"
+  ],
+  "muscoli_secondari": [
+   "deltoids",
+   "gluteal"
+  ],
+  "istruzioni": [
+   "Blocca l'elastico sotto il piede destro e afferra l'altro capo con due mani, accanto al ginocchio destro. Ginocchia un po' piegate.",
+   "Con le braccia tese porta le mani in diagonale fino in alto a sinistra. Il busto ruota e il tallone destro si alza e gira.",
+   "Torna giù lentamente, frenando l'elastico. Finisci le ripetizioni, poi cambia lato."
+  ],
+  "istruzioni_en": [
+   "Pin the band under your right foot and hold the other end with both hands next to your right knee. Bend your knees slightly.",
+   "With straight arms, bring your hands diagonally up to the left. Rotate your torso and let your right heel lift and turn.",
+   "Lower slowly, resisting the band. Finish your reps, then switch sides."
+  ],
+  "istruzioni_el": [
+   "Πάτησε το λάστιχο με το δεξί πόδι και πιάσε την άλλη άκρη με τα δύο χέρια, δίπλα στο δεξί γόνατο. Τα γόνατα λίγο λυγισμένα.",
+   "Με τα χέρια τεντωμένα, φέρε τις παλάμες διαγώνια ψηλά αριστερά. Ο κορμός στρίβει και η δεξιά φτέρνα σηκώνεται και γυρίζει.",
+   "Κατέβα αργά, φρενάροντας το λάστιχο. Τελείωσε τις επαναλήψεις και άλλαξε πλευρά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Scorpion",
+  "nome": "Scorpione",
+  "nome_en": "Scorpions",
+  "nome_el": "Σκορπιός",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "intermedio",
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps",
+   "lower-back"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "obliques",
+   "chest"
+  ],
+  "istruzioni": [
+   "Sdraiati a pancia in giù con le braccia aperte a T e i palmi a terra.",
+   "Solleva una gamba, piega il ginocchio e ruota il bacino sul fianco, finché il piede tocca terra dalla parte opposta, vicino alla mano. Le braccia restano tese e ferme.",
+   "Torna al centro con calma e ripeti dall'altra parte, alternando."
+  ],
+  "istruzioni_en": [
+   "Lie face down with your arms out in a T and your palms on the floor.",
+   "Lift one leg, bend the knee and roll your hips onto their side until your foot touches the floor on the opposite side, near your hand. Keep your arms straight and still.",
+   "Return to the centre slowly and repeat on the other side, alternating."
+  ],
+  "istruzioni_el": [
+   "Ξάπλωσε μπρούμυτα με τα χέρια ανοιχτά σε σχήμα Τ και τις παλάμες στο πάτωμα.",
+   "Σήκωσε το ένα πόδι, λύγισε το γόνατο και στρίψε τη λεκάνη στο πλάι, μέχρι το πέλμα να ακουμπήσει στο πάτωμα στην αντίθετη πλευρά, κοντά στο χέρι. Τα χέρια μένουν τεντωμένα και ακίνητα.",
+   "Γύρισε ήρεμα στο κέντρο και επανάλαβε από την άλλη πλευρά, εναλλάξ."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Lying_Side_Stretch",
+  "nome": "Torsione da sdraiati",
+  "nome_en": "Side Stretch",
+  "nome_el": "Στροφή κορμού ξαπλωτός",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "principiante",
+  "lati": true,
+  "attrezzi": [],
+  "muscoli": [
+   "gluteal",
+   "lower-back"
+  ],
+  "muscoli_secondari": [
+   "obliques"
+  ],
+  "istruzioni": [
+   "Sdraiati sulla schiena con la gamba sinistra tesa e il braccio destro aperto di lato.",
+   "Piega il ginocchio destro e portalo verso terra a sinistra, accompagnandolo con la mano sinistra. Lo sguardo va a destra.",
+   "Tieni 20-30 secondi respirando, con le spalle rilassate a terra, poi cambia lato."
+  ],
+  "istruzioni_en": [
+   "Lie on your back with your left leg straight and your right arm out to the side.",
+   "Bend your right knee and guide it towards the floor on your left with your left hand. Look to the right.",
+   "Hold for 20-30 seconds while breathing, shoulders relaxed on the floor, then switch sides."
+  ],
+  "istruzioni_el": [
+   "Ξάπλωσε ανάσκελα με το αριστερό πόδι τεντωμένο και το δεξί χέρι ανοιχτό στο πλάι.",
+   "Λύγισε το δεξί γόνατο και φέρε το προς το πάτωμα αριστερά, οδηγώντας το με το αριστερό χέρι. Κοίτα δεξιά.",
+   "Κράτα 20-30 δευτερόλεπτα αναπνέοντας, με τους ώμους χαλαρούς στο πάτωμα, και άλλαξε πλευρά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Straddle_Side_Reach",
+  "nome": "Allungamento laterale a gambe divaricate",
+  "nome_en": "Side-to-Side Straddle Reaches",
+  "nome_el": "Πλάγια διάταση με ανοιχτά πόδια",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "intermedio",
+  "attrezzi": [],
+  "muscoli": [
+   "adductors",
+   "obliques"
+  ],
+  "muscoli_secondari": [
+   "hamstring",
+   "upper-back"
+  ],
+  "istruzioni": [
+   "Siediti a terra con le gambe tese e larghe e le mani sulle cosce.",
+   "Piegati di lato verso una gamba e passa il braccio opposto sopra la testa, verso l'alluce. L'altra mano scivola fino alla caviglia, a braccio teso.",
+   "Torna al centro e ripeti dall'altra parte, alternando con movimenti lenti."
+  ],
+  "istruzioni_en": [
+   "Sit on the floor with your legs straight and wide apart, hands on your thighs.",
+   "Lean sideways towards one leg and reach the opposite arm over your head towards your big toe. The other hand slides down to your ankle, arm straight.",
+   "Return to the centre and repeat on the other side, alternating with slow movements."
+  ],
+  "istruzioni_el": [
+   "Κάθισε στο πάτωμα με τα πόδια τεντωμένα και ανοιχτά και τις παλάμες στους μηρούς.",
+   "Γείρε στο πλάι προς το ένα πόδι και πέρασε το αντίθετο χέρι πάνω από το κεφάλι, προς το μεγάλο δάχτυλο. Το άλλο χέρι γλιστρά μέχρι τον αστράγαλο, τεντωμένο.",
+   "Γύρισε στο κέντρο και επανάλαβε από την άλλη πλευρά, εναλλάξ με αργές κινήσεις."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Sphinx_Push_Up",
+  "nome": "Piegamenti sfinge",
+  "nome_en": "Sphinx Push-Ups",
+  "nome_el": "Κάμψεις σφίγγας",
+  "tipo": "forza",
+  "schema": "braccia",
+  "livello": "intermedio",
+  "difficolta": 6,
+  "attrezzi": [],
+  "muscoli": [
+   "triceps"
+  ],
+  "muscoli_secondari": [
+   "chest",
+   "deltoids",
+   "abs"
+  ],
+  "istruzioni": [
+   "Mettiti in plank sugli avambracci, con i palmi a terra e i gomiti sotto le spalle.",
+   "Spingi con le mani e stendi le braccia: i due gomiti si alzano insieme e il corpo resta dritto.",
+   "Torna giù piano finché gli avambracci toccano terra, senza lasciarti cadere."
+  ],
+  "istruzioni_en": [
+   "Get into a forearm plank with your palms on the floor and your elbows under your shoulders.",
+   "Push through your hands and straighten your arms: both elbows lift together and your body stays straight.",
+   "Lower slowly until your forearms touch the floor, without dropping."
+  ],
+  "istruzioni_el": [
+   "Πάρε θέση σανίδας στους πήχεις, με τις παλάμες στο πάτωμα και τους αγκώνες κάτω από τους ώμους.",
+   "Σπρώξε με τις παλάμες και τέντωσε τα χέρια: οι δύο αγκώνες σηκώνονται μαζί και το σώμα μένει ίσιο.",
+   "Κατέβα αργά μέχρι οι πήχεις να ακουμπήσουν στο πάτωμα, χωρίς να πέσεις."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Squat_Reverse_Lunge",
+  "nome": "Squat e affondo indietro",
+  "nome_en": "Squat Reverse Lunges",
+  "nome_el": "Κάθισμα και προβολή πίσω",
+  "tipo": "forza",
+  "schema": "affondo",
+  "livello": "intermedio",
+  "difficolta": 5,
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps",
+   "gluteal"
+  ],
+  "muscoli_secondari": [
+   "hamstring",
+   "calves"
+  ],
+  "istruzioni": [
+   "In piedi, piedi larghi quanto le anche. Fai uno squat e torna su.",
+   "Fai un passo indietro con una gamba e scendi in affondo, con il ginocchio dietro vicino a terra.",
+   "Torna in piedi, fai un altro squat e poi l'affondo con l'altra gamba. Continua così, alternando."
+  ],
+  "istruzioni_en": [
+   "Stand with your feet hip-width apart. Do one squat and stand back up.",
+   "Step back with one leg and lower into a lunge, back knee close to the floor.",
+   "Stand up, do another squat, then lunge with the other leg. Keep alternating."
+  ],
+  "istruzioni_el": [
+   "Όρθιος, με τα πέλματα στο άνοιγμα των γοφών. Κάνε ένα κάθισμα και σήκω.",
+   "Κάνε ένα βήμα πίσω με το ένα πόδι και κατέβα σε προβολή, με το πίσω γόνατο κοντά στο πάτωμα.",
+   "Σήκω, κάνε άλλο ένα κάθισμα και μετά προβολή με το άλλο πόδι. Συνέχισε εναλλάξ."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Standing_Side_Stretch",
+  "nome": "Allungamento laterale in piedi",
+  "nome_en": "Standing Side Stretch",
+  "nome_el": "Πλάγια διάταση όρθιος",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "principiante",
+  "lati": true,
+  "attrezzi": [],
+  "muscoli": [
+   "obliques",
+   "upper-back"
+  ],
+  "muscoli_secondari": [
+   "deltoids"
+  ],
+  "istruzioni": [
+   "In piedi, piedi uniti. Unisci le mani sopra la testa con le braccia tese.",
+   "Inclina il busto a destra e sposta un po' le anche a sinistra. Non piegarti in avanti.",
+   "Tieni 20-30 secondi respirando, torna al centro e cambia lato."
+  ],
+  "istruzioni_en": [
+   "Stand with your feet together. Join your hands overhead with your arms straight.",
+   "Lean your torso to the right and shift your hips slightly to the left. Do not bend forward.",
+   "Hold for 20-30 seconds while breathing, return to the centre and switch sides."
+  ],
+  "istruzioni_el": [
+   "Όρθιος, με τα πέλματα ενωμένα. Ένωσε τις παλάμες πάνω από το κεφάλι με τα χέρια τεντωμένα.",
+   "Γείρε τον κορμό δεξιά και μετακίνησε λίγο τους γοφούς αριστερά. Μη σκύβεις μπροστά.",
+   "Κράτα 20-30 δευτερόλεπτα αναπνέοντας, γύρισε στο κέντρο και άλλαξε πλευρά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Stand_Up",
+  "nome": "Alzarsi da terra senza mani",
+  "nome_en": "Standups",
+  "nome_el": "Σήκωμα από το πάτωμα χωρίς χέρια",
+  "tipo": "forza",
+  "schema": "total_body",
+  "livello": "intermedio",
+  "difficolta": 5,
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps",
+   "abs"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "hamstring"
+  ],
+  "istruzioni": [
+   "Sdraiati sulla schiena con le ginocchia piegate, i piedi vicini ai glutei e le braccia oltre la testa.",
+   "Slancia le braccia in avanti, siediti e porta il peso sui piedi, fino allo squat profondo.",
+   "Spingi sui talloni e alzati in piedi senza usare le mani. Poi torna giù con controllo."
+  ],
+  "istruzioni_en": [
+   "Lie on your back with your knees bent, feet close to your glutes and arms beyond your head.",
+   "Swing your arms forward, sit up and shift your weight onto your feet into a deep squat.",
+   "Push through your heels and stand up without using your hands. Then lower back down with control."
+  ],
+  "istruzioni_el": [
+   "Ξάπλωσε ανάσκελα με τα γόνατα λυγισμένα, τα πέλματα κοντά στους γλουτούς και τα χέρια πίσω από το κεφάλι.",
+   "Φέρε τα χέρια μπροστά με φόρα, κάθισε και πέρασε το βάρος στα πέλματα, μέχρι το βαθύ κάθισμα.",
+   "Σπρώξε με τις φτέρνες και σήκω όρθιος χωρίς να χρησιμοποιήσεις τα χέρια. Μετά κατέβα με έλεγχο."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Suspension_Glute_Bridge",
+  "nome": "Ponte glutei in sospensione",
+  "nome_en": "Suspension Glute Bridges",
+  "nome_el": "Γέφυρα γλουτών σε ιμάντες",
+  "tipo": "forza",
+  "schema": "cerniera",
+  "livello": "intermedio",
+  "difficolta": 4,
+  "attrezzi": [
+   [
+    "trx"
+   ]
+  ],
+  "muscoli": [
+   "gluteal"
+  ],
+  "muscoli_secondari": [
+   "hamstring",
+   "abs"
+  ],
+  "istruzioni": [
+   "Sdraiati sulla schiena sotto il TRX, con i talloni nelle maniglie, le ginocchia piegate e le braccia a terra lungo i fianchi.",
+   "Premi i talloni nelle maniglie e solleva il bacino finché busto e cosce sono in linea. Tieni ferme le cinghie.",
+   "Stringi i glutei un secondo in alto, poi scendi piano."
+  ],
+  "istruzioni_en": [
+   "Lie on your back under the suspension trainer, heels in the foot loops, knees bent and arms on the floor by your sides.",
+   "Press your heels into the loops and lift your hips until your torso and thighs are in line. Keep the straps still.",
+   "Squeeze your glutes for a second at the top, then lower slowly."
+  ],
+  "istruzioni_el": [
+   "Ξάπλωσε ανάσκελα κάτω από τους ιμάντες, με τις φτέρνες στις θηλιές, τα γόνατα λυγισμένα και τα χέρια στο πάτωμα δίπλα στο σώμα.",
+   "Πίεσε τις φτέρνες στις θηλιές και σήκωσε τη λεκάνη μέχρι ο κορμός και οι μηροί να είναι σε ευθεία. Κράτα τους ιμάντες ακίνητους.",
+   "Σφίξε τους γλουτούς ένα δευτερόλεπτο ψηλά και κατέβα αργά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Table_Twist",
+  "nome": "Tavolo rovesciato con torsione",
+  "nome_en": "Table Twists",
+  "nome_el": "Ανάποδο τραπέζι με στροφή",
+  "tipo": "forza",
+  "schema": "cerniera",
+  "livello": "intermedio",
+  "difficolta": 5,
+  "attrezzi": [],
+  "muscoli": [
+   "gluteal"
+  ],
+  "muscoli_secondari": [
+   "obliques",
+   "deltoids",
+   "triceps"
+  ],
+  "istruzioni": [
+   "Seduto, piedi a terra alla larghezza delle anche e mani dietro il bacino, dita verso i piedi.",
+   "Alza il bacino e intanto stacca una mano: il braccio passa davanti e va oltre la testa, verso il lato opposto. Il busto ruota, l'altro braccio resta teso a terra.",
+   "Riporta la mano a terra mentre scendi, poi alterna le braccia a ogni ripetizione."
+  ],
+  "istruzioni_en": [
+   "Sit with your feet on the floor hip-width apart and your hands behind your hips, fingers towards your feet.",
+   "Lift your hips and take one hand off the floor: the arm travels up in front of you and past your head towards the opposite side. Your torso rotates while the other arm stays straight on the floor.",
+   "Bring your hand back to the floor as you lower and repeat with the other arm, alternating."
+  ],
+  "istruzioni_el": [
+   "Σε καθιστή θέση, πέλματα στο πάτωμα στο άνοιγμα των γοφών και παλάμες πίσω από τη λεκάνη, δάχτυλα προς τα πόδια.",
+   "Σήκωσε τη λεκάνη και ταυτόχρονα το ένα χέρι: περνά μπροστά και πάνω από το κεφάλι, προς την αντίθετη πλευρά. Ο κορμός στρίβει, ενώ το άλλο χέρι μένει τεντωμένο στο πάτωμα.",
+   "Φέρε ξανά την παλάμη στο πάτωμα καθώς κατεβαίνεις και επανάλαβε με το άλλο χέρι, εναλλάξ."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Weighted_Single_Leg_Hip_Raise",
+  "nome": "Ponte su una gamba con peso",
+  "nome_en": "Weighted Single Leg Hip Raises",
+  "nome_el": "Γέφυρα στο ένα πόδι με βάρος",
+  "tipo": "forza",
+  "schema": "cerniera",
+  "livello": "intermedio",
+  "difficolta": 5,
+  "lati": true,
+  "attrezzi": [
+   [
+    "dischi"
+   ]
+  ],
+  "muscoli": [
+   "gluteal"
+  ],
+  "muscoli_secondari": [
+   "hamstring"
+  ],
+  "istruzioni": [
+   "Sdraiati sulla schiena con il piede destro a terra e la gamba sinistra tesa in alto. Appoggia il disco sul bacino e tienilo con le mani.",
+   "Spingi sul tallone destro e solleva il bacino, senza farlo ruotare, finché busto e coscia sono in linea.",
+   "Scendi piano. Finisci le ripetizioni, poi cambia gamba."
+  ],
+  "istruzioni_en": [
+   "Lie on your back with your right foot on the floor and your left leg straight and raised. Rest the plate on your hips and hold it with your hands.",
+   "Push through your right heel and lift your hips, without letting them rotate, until your torso and thigh are in line.",
+   "Lower slowly. Finish your reps, then switch legs."
+  ],
+  "istruzioni_el": [
+   "Ξάπλωσε ανάσκελα με το δεξί πέλμα στο πάτωμα και το αριστερό πόδι τεντωμένο ψηλά. Ακούμπησε τον δίσκο στη λεκάνη και κράτα τον με τα χέρια.",
+   "Σπρώξε με τη δεξιά φτέρνα και σήκωσε τη λεκάνη, χωρίς να στρίψει, μέχρι ο κορμός και ο μηρός να είναι σε ευθεία.",
+   "Κατέβα αργά. Τελείωσε τις επαναλήψεις και άλλαξε πόδι."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Weighted_Wall_Sit",
+  "nome": "Sedia al muro con peso",
+  "nome_en": "Weighted Wall Sit",
+  "nome_el": "Κάθισμα στον τοίχο με βάρος",
+  "tipo": "forza",
+  "schema": "squat",
+  "livello": "intermedio",
+  "difficolta": 3,
+  "attrezzi": [
+   [
+    "dischi"
+   ]
+  ],
+  "muscoli": [
+   "quadriceps"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "hamstring"
+  ],
+  "istruzioni": [
+   "Appoggia la schiena al muro, porta i piedi avanti e scivola giù finché le ginocchia sono a circa 90°.",
+   "Appoggia il disco sulle cosce e tienilo ai lati con le mani, così non scivola.",
+   "Tieni la posizione respirando, con schiena e testa contro il muro. Alla fine togli prima il disco, poi rialzati."
+  ],
+  "istruzioni_en": [
+   "Lean your back against the wall, step your feet forward and slide down until your knees are at about 90°.",
+   "Rest the plate on your thighs and hold its sides with your hands so it does not slip.",
+   "Hold the position while breathing, back and head against the wall. When you finish, put the plate down first, then stand up."
+  ],
+  "istruzioni_el": [
+   "Ακούμπησε την πλάτη στον τοίχο, φέρε τα πόδια μπροστά και γλίστρησε κάτω μέχρι τα γόνατα να είναι περίπου στις 90°.",
+   "Ακούμπησε τον δίσκο στους μηρούς και κράτα τον από τα πλάγια με τα χέρια, για να μη γλιστρήσει.",
+   "Κράτα τη θέση αναπνέοντας, με πλάτη και κεφάλι στον τοίχο. Στο τέλος άφησε πρώτα τον δίσκο και μετά σήκω."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Superman_Pull",
+  "nome": "Superman con trazione",
+  "nome_en": "Supermen",
+  "nome_el": "Superman με έλξη",
+  "tipo": "forza",
+  "schema": "core",
+  "livello": "principiante",
+  "difficolta": 2,
+  "attrezzi": [],
+  "muscoli": [
+   "lower-back",
+   "upper-back"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "hamstring",
+   "deltoids",
+   "trapezius"
+  ],
+  "istruzioni": [
+   "A pancia in giù, solleva petto e gambe e guarda il pavimento. Tieni le braccia tese in avanti, con le mani vicine e i palmi verso terra.",
+   "Senza appoggiarti, apri le braccia di lato e portale verso i fianchi: intanto i palmi girano piano e in modo graduale.",
+   "Piega i gomiti e porta le mani sopra i glutei, con i palmi verso l'alto. Torna in avanti con lo stesso giro, tenendo petto e gambe sollevati."
+  ],
+  "istruzioni_en": [
+   "Lie face down, lift your chest and legs and look at the floor. Keep your arms straight in front of you, hands close together and palms facing the floor.",
+   "Without resting on the floor, sweep your arms out to the side and down towards your hips, turning your palms gradually as you go.",
+   "Bend your elbows and bring your hands above your glutes, palms facing up. Return along the same path, keeping your chest and legs lifted."
+  ],
+  "istruzioni_el": [
+   "Μπρούμυτα, σήκωσε στήθος και πόδια και κοίτα το πάτωμα. Κράτα τα χέρια τεντωμένα μπροστά, με τις παλάμες κοντά και προς το πάτωμα.",
+   "Χωρίς να ακουμπήσεις κάτω, άνοιξε τα χέρια στο πλάι και φέρε τα προς τους γοφούς, γυρίζοντας σταδιακά τις παλάμες.",
+   "Λύγισε τους αγκώνες και φέρε τα χέρια πάνω από τους γλουτούς, με τις παλάμες προς τα πάνω. Γύρνα μπροστά από την ίδια διαδρομή, με στήθος και πόδια σηκωμένα."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Banded_Bent_Over_Row",
+  "nome": "Rematore con elastico",
+  "nome_en": "Banded Bent Rows",
+  "nome_el": "Κωπηλατική με λάστιχο",
+  "tipo": "forza",
+  "schema": "trazione_orizzontale",
+  "livello": "principiante",
+  "difficolta": 3,
+  "attrezzi": [
+   [
+    "elastici"
+   ]
+  ],
+  "muscoli": [
+   "upper-back"
+  ],
+  "muscoli_secondari": [
+   "biceps",
+   "deltoids",
+   "trapezius"
+  ],
+  "istruzioni": [
+   "Metti i piedi sull'elastico alla larghezza delle anche e prendi un capo per mano. Piega un po' le ginocchia e inclina il busto in avanti, con la schiena dritta.",
+   "Tira le mani verso la vita tenendo i gomiti vicini al corpo e stringi le scapole.",
+   "Torna piano a braccia tese, senza farti tirare dall'elastico."
+  ],
+  "istruzioni_en": [
+   "Stand on the band with your feet hip-width apart and hold one end in each hand. Bend your knees slightly and lean your torso forward with a straight back.",
+   "Pull your hands towards your waist, keeping your elbows close to your body, and squeeze your shoulder blades.",
+   "Return slowly until your arms are straight, without letting the band pull you."
+  ],
+  "istruzioni_el": [
+   "Πάτησε το λάστιχο με τα πέλματα στο άνοιγμα των γοφών και κράτα μία άκρη σε κάθε χέρι. Λύγισε λίγο τα γόνατα και γείρε τον κορμό μπροστά, με ίσια πλάτη.",
+   "Τράβα τα χέρια προς τη μέση με τους αγκώνες κοντά στο σώμα και σφίξε τις ωμοπλάτες.",
+   "Γύρνα αργά μέχρι να τεντώσουν τα χέρια, χωρίς να σε τραβήξει το λάστιχο."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Standing_Hip_Circles",
+  "nome": "Circonduzioni dell'anca in piedi",
+  "nome_en": "Hip Circles",
+  "nome_el": "Κύκλοι ισχίου όρθιος",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "principiante",
+  "attrezzi": [],
+  "muscoli": [
+   "gluteal"
+  ],
+  "muscoli_secondari": [
+   "quadriceps",
+   "adductors"
+  ],
+  "istruzioni": [
+   "In piedi, unisci le mani davanti al petto e solleva un ginocchio davanti a te fino all'altezza dell'anca.",
+   "Apri bene il ginocchio di lato, comincia ad abbassarlo tenendolo aperto e poi riportalo piano in avanti fino a posare il piede. Il busto e la gamba d'appoggio restano fermi.",
+   "Ripeti alternando le gambe, senza fretta."
+  ],
+  "istruzioni_en": [
+   "Standing, clasp your hands in front of your chest and lift one knee in front of you to hip height.",
+   "Open the knee wide to the side, start lowering it while it stays open, then ease it back to the front as your foot lands. Keep your torso and standing leg still.",
+   "Repeat, alternating legs, without rushing."
+  ],
+  "istruzioni_el": [
+   "Όρθιος, ένωσε τα χέρια μπροστά στο στήθος και σήκωσε το ένα γόνατο μπροστά σου μέχρι το ύψος του γοφού.",
+   "Άνοιξε καλά το γόνατο στο πλάι, άρχισε να το κατεβάζεις ανοιχτό και μετά φέρ' το σιγά σιγά μπροστά μέχρι να πατήσει το πέλμα. Ο κορμός και το πόδι στήριξης μένουν ακίνητα.",
+   "Επανάλαβε εναλλάξ, χωρίς βιασύνη."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Knee_Jump",
+  "nome": "Salti dalle ginocchia",
+  "nome_en": "Knee Jumps",
+  "nome_el": "Άλματα από τα γόνατα",
+  "tipo": "forza",
+  "schema": "pliometria",
+  "livello": "avanzato",
+  "difficolta": 9,
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps",
+   "gluteal"
+  ],
+  "muscoli_secondari": [
+   "hamstring",
+   "calves",
+   "abs"
+  ],
+  "istruzioni": [
+   "In ginocchio su una superficie morbida, siediti sui talloni e porta le braccia indietro.",
+   "Slancia le braccia in avanti, spingi forte con le anche e salta: raccogli le ginocchia e porta i piedi sotto di te.",
+   "Atterra morbido in accosciata, su tutta la pianta dei piedi. Poi torna giù un ginocchio alla volta."
+  ],
+  "istruzioni_en": [
+   "Kneel on a soft surface, sit back on your heels and swing your arms behind you.",
+   "Swing your arms forward, drive your hips hard and jump: tuck your knees and bring your feet under you.",
+   "Land softly in a squat with your whole foot on the floor. Then go back down one knee at a time."
+  ],
+  "istruzioni_el": [
+   "Γονάτισε σε μαλακή επιφάνεια, κάθισε στις φτέρνες και φέρε τα χέρια πίσω.",
+   "Δώσε φόρα με τα χέρια μπροστά, σπρώξε δυνατά με τους γοφούς και πήδα: μάζεψε τα γόνατα και φέρε τα πέλματα κάτω από το σώμα.",
+   "Προσγειώσου απαλά σε βαθύ κάθισμα, με όλο το πέλμα στο πάτωμα. Μετά κατέβα ένα γόνατο τη φορά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Incline_Pike_Push_Up",
+  "nome": "Piegamenti a V rovesciata con mani rialzate",
+  "nome_en": "Incline Pike Push-Ups",
+  "nome_el": "Κάμψεις pike με χέρια ψηλά",
+  "tipo": "forza",
+  "schema": "spinta_verticale",
+  "livello": "principiante",
+  "difficolta": 4,
+  "attrezzi": [],
+  "muscoli": [
+   "deltoids"
+  ],
+  "muscoli_secondari": [
+   "triceps",
+   "chest",
+   "abs"
+  ],
+  "istruzioni": [
+   "Appoggia le mani su una panca, un divano o una sedia ben stabile, larghe come le spalle. Cammina con i piedi verso il rialzo e alza il bacino, formando una V rovesciata.",
+   "Piega i gomiti e porta la testa verso il bordo del rialzo. Il bacino resta alto.",
+   "Spingi con le spalle fino a stendere le braccia. Se usi una sedia, mettila contro il muro perché non scivoli."
+  ],
+  "istruzioni_en": [
+   "Place your hands shoulder-width apart on a bench, a sofa or a very stable chair. Walk your feet towards it and lift your hips into an inverted V.",
+   "Bend your elbows and lower your head towards the edge of the surface. Keep your hips high.",
+   "Push with your shoulders until your arms are straight. If you use a chair, set it against a wall so it cannot slide."
+  ],
+  "istruzioni_el": [
+   "Ακούμπησε τις παλάμες, στο άνοιγμα των ώμων, σε πάγκο, καναπέ ή πολύ σταθερή καρέκλα. Περπάτησε με τα πόδια προς τα εκεί και σήκωσε τη λεκάνη, σχηματίζοντας ανάποδο V.",
+   "Λύγισε τους αγκώνες και φέρε το κεφάλι προς την άκρη της επιφάνειας. Η λεκάνη μένει ψηλά.",
+   "Σπρώξε με τους ώμους μέχρι να τεντώσουν τα χέρια. Αν χρησιμοποιείς καρέκλα, βάλ' την κόντρα στον τοίχο για να μη γλιστρήσει."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Dolphin_Push_Up",
+  "nome": "Piegamenti del delfino",
+  "nome_en": "Dolphin Push-Ups",
+  "nome_el": "Κάμψεις δελφινιού",
+  "tipo": "forza",
+  "schema": "spinta_verticale",
+  "livello": "intermedio",
+  "difficolta": 5,
+  "attrezzi": [],
+  "muscoli": [
+   "deltoids"
+  ],
+  "muscoli_secondari": [
+   "triceps",
+   "abs"
+  ],
+  "istruzioni": [
+   "Appoggia gli avambracci a terra, paralleli e larghi come le spalle. Tieni le gambe tese e alza il bacino, formando una V rovesciata.",
+   "Scivola in avanti e abbassa il bacino fino al plank sugli avambracci, con le spalle poco oltre i gomiti.",
+   "Spingi a terra con gli avambracci e riporta il bacino in alto e indietro. I gomiti restano fermi."
+  ],
+  "istruzioni_en": [
+   "Rest your forearms on the floor, parallel and shoulder-width apart. Keep your legs straight and lift your hips into an inverted V.",
+   "Glide forward and lower your hips into a forearm plank, with your shoulders just past your elbows.",
+   "Press your forearms into the floor and send your hips back up. Keep your elbows still."
+  ],
+  "istruzioni_el": [
+   "Ακούμπησε τους πήχεις στο πάτωμα, παράλληλους και στο άνοιγμα των ώμων. Κράτα τα πόδια τεντωμένα και σήκωσε τη λεκάνη, σχηματίζοντας ανάποδο V.",
+   "Γλίστρησε μπροστά και κατέβασε τη λεκάνη μέχρι τη σανίδα στους πήχεις, με τους ώμους λίγο μπροστά από τους αγκώνες.",
+   "Σπρώξε το πάτωμα με τους πήχεις και φέρε ξανά τη λεκάνη ψηλά και πίσω. Οι αγκώνες μένουν ακίνητοι."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Hindu_Push_Up",
+  "nome": "Piegamenti indù",
+  "nome_en": "Hindu Push-Ups",
+  "nome_el": "Ινδικές κάμψεις",
+  "tipo": "forza",
+  "schema": "spinta_verticale",
+  "livello": "intermedio",
+  "difficolta": 6,
+  "attrezzi": [],
+  "muscoli": [
+   "deltoids",
+   "chest"
+  ],
+  "muscoli_secondari": [
+   "triceps",
+   "abs",
+   "lower-back"
+  ],
+  "istruzioni": [
+   "Parti dalla V rovesciata: mani a terra larghe come le spalle, braccia e gambe tese, bacino alto.",
+   "Piega i gomiti e fai scivolare il petto in avanti tra le mani, vicino a terra. Poi stendi le braccia e solleva il petto nel cobra.",
+   "A braccia tese spingi il bacino in alto e indietro e torna alla V. Se la schiena dà fastidio, solleva meno il petto."
+  ],
+  "istruzioni_en": [
+   "Start in an inverted V: hands on the floor shoulder-width apart, arms and legs straight, hips high.",
+   "Bend your elbows and glide your chest forward between your hands, close to the floor. Then straighten your arms and lift your chest into a cobra.",
+   "With straight arms, push your hips up and back to return to the V. If your back feels uncomfortable, lift your chest less."
+  ],
+  "istruzioni_el": [
+   "Ξεκίνα από το ανάποδο V: παλάμες στο πάτωμα στο άνοιγμα των ώμων, χέρια και πόδια τεντωμένα, λεκάνη ψηλά.",
+   "Λύγισε τους αγκώνες και γλίστρησε το στήθος μπροστά ανάμεσα στις παλάμες, κοντά στο πάτωμα. Μετά τέντωσε τα χέρια και σήκωσε το στήθος στην κόμπρα.",
+   "Με τα χέρια τεντωμένα, σπρώξε τη λεκάνη ψηλά και πίσω και γύρνα στο V. Αν σε ενοχλεί η μέση, σήκωσε λιγότερο το στήθος."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Elevated_Pike_Push_Up",
+  "nome": "Piegamenti a V rovesciata con piedi rialzati",
+  "nome_en": "Elevated Pike Push-Ups",
+  "nome_el": "Κάμψεις pike με πόδια ψηλά",
+  "tipo": "forza",
+  "schema": "spinta_verticale",
+  "livello": "intermedio",
+  "difficolta": 8,
+  "attrezzi": [],
+  "muscoli": [
+   "deltoids"
+  ],
+  "muscoli_secondari": [
+   "triceps",
+   "chest",
+   "abs"
+  ],
+  "istruzioni": [
+   "Metti le punte dei piedi su una panca o una sedia ben stabile e le mani a terra, larghe come le spalle. Avvicina le mani e alza il bacino sopra le spalle.",
+   "Piega i gomiti e porta piano la testa verso il pavimento, poco davanti alle mani.",
+   "Spingi con le spalle fino a stendere le braccia. Se usi una sedia, mettila contro il muro perché non scivoli."
+  ],
+  "istruzioni_en": [
+   "Place your toes on a bench or a very stable chair and your hands on the floor, shoulder-width apart. Walk your hands in and lift your hips above your shoulders.",
+   "Bend your elbows and slowly lower your head towards the floor, just in front of your hands.",
+   "Push with your shoulders until your arms are straight. If you use a chair, set it against a wall so it cannot slide."
+  ],
+  "istruzioni_el": [
+   "Βάλε τις μύτες των ποδιών σε πάγκο ή πολύ σταθερή καρέκλα και τις παλάμες στο πάτωμα, στο άνοιγμα των ώμων. Φέρε τις παλάμες πιο κοντά και σήκωσε τη λεκάνη πάνω από τους ώμους.",
+   "Λύγισε τους αγκώνες και φέρε αργά το κεφάλι προς το πάτωμα, λίγο μπροστά από τις παλάμες.",
+   "Σπρώξε με τους ώμους μέχρι να τεντώσουν τα χέρια. Αν χρησιμοποιείς καρέκλα, βάλ' την κόντρα στον τοίχο για να μη γλιστρήσει."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Wall_Handstand_Push_Up",
+  "nome": "Piegamenti in verticale al muro",
+  "nome_en": "Wall Handstand Push-Ups",
+  "nome_el": "Κάμψεις σε κατακόρυφο στον τοίχο",
+  "tipo": "forza",
+  "schema": "spinta_verticale",
+  "livello": "avanzato",
+  "difficolta": 10,
+  "attrezzi": [],
+  "muscoli": [
+   "deltoids"
+  ],
+  "muscoli_secondari": [
+   "triceps",
+   "trapezius",
+   "abs"
+  ],
+  "istruzioni": [
+   "Metti le mani a terra a circa una spanna dal muro, larghe come le spalle, e slancia le gambe fino ad appoggiare i talloni al muro. Addome e glutei stretti.",
+   "Piega i gomiti e scendi piano, finché la testa sfiora terra. Non lasciarti cadere.",
+   "Spingi forte fino a stendere le braccia: i talloni scorrono sul muro. Fermati prima di essere senza forze e scendi una gamba alla volta."
+  ],
+  "istruzioni_en": [
+   "Place your hands on the floor about a hand's length from the wall, shoulder-width apart, and kick up until your heels rest on the wall. Brace your abs and glutes.",
+   "Bend your elbows and lower yourself slowly until your head almost touches the floor. Do not let yourself drop.",
+   "Push hard until your arms are straight, letting your heels slide along the wall. Stop before you run out of strength and come down one leg at a time."
+  ],
+  "istruzioni_el": [
+   "Βάλε τις παλάμες στο πάτωμα περίπου μια πιθαμή από τον τοίχο, στο άνοιγμα των ώμων, και δώσε ώθηση στα πόδια μέχρι οι φτέρνες να ακουμπήσουν στον τοίχο. Σφίξε κοιλιά και γλουτούς.",
+   "Λύγισε τους αγκώνες και κατέβα αργά, μέχρι το κεφάλι να αγγίξει σχεδόν το πάτωμα. Μην αφεθείς να πέσεις.",
+   "Σπρώξε δυνατά μέχρι να τεντώσουν τα χέρια: οι φτέρνες γλιστρούν στον τοίχο. Σταμάτα πριν εξαντληθείς και κατέβα με ένα πόδι τη φορά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Knee_Pike_Push_Up",
+  "nome": "Piegamenti a V dalle ginocchia",
+  "nome_en": "Kneeling Pike Push-Ups",
+  "nome_el": "Κάμψεις pike στα γόνατα",
+  "tipo": "forza",
+  "schema": "spinta_verticale",
+  "livello": "principiante",
+  "difficolta": 3,
+  "attrezzi": [],
+  "muscoli": [
+   "deltoids"
+  ],
+  "muscoli_secondari": [
+   "triceps",
+   "chest",
+   "abs"
+  ],
+  "istruzioni": [
+   "Mettiti a quattro zampe, con le mani a terra un po' più avanti delle spalle. Tieni le braccia tese e il bacino sopra le ginocchia.",
+   "Piega i gomiti e porta piano la testa verso il pavimento, tra le mani. Il bacino resta alto.",
+   "Spingi con le spalle fino a stendere le braccia. Le ginocchia restano a terra."
+  ],
+  "istruzioni_en": [
+   "Get on all fours with your hands on the floor a little in front of your shoulders. Keep your arms straight and your hips above your knees.",
+   "Bend your elbows and slowly lower your head towards the floor, between your hands. Keep your hips high.",
+   "Push with your shoulders until your arms are straight. Keep your knees on the floor."
+  ],
+  "istruzioni_el": [
+   "Στήσου στα τέσσερα, με τις παλάμες στο πάτωμα λίγο πιο μπροστά από τους ώμους. Κράτα τα χέρια τεντωμένα και τη λεκάνη πάνω από τα γόνατα.",
+   "Λύγισε τους αγκώνες και φέρε αργά το κεφάλι προς το πάτωμα, ανάμεσα στις παλάμες. Η λεκάνη μένει ψηλά.",
+   "Σπρώξε με τους ώμους μέχρι να τεντώσουν τα χέρια. Τα γόνατα μένουν στο πάτωμα."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Dolphin_Hold",
+  "nome": "Tenuta del delfino",
+  "nome_en": "Dolphin Hold",
+  "nome_el": "Στάση δελφινιού",
+  "tipo": "forza",
+  "schema": "spinta_verticale",
+  "livello": "principiante",
+  "difficolta": 3,
+  "attrezzi": [],
+  "muscoli": [
+   "deltoids"
+  ],
+  "muscoli_secondari": [
+   "abs",
+   "triceps"
+  ],
+  "istruzioni": [
+   "Appoggia gli avambracci a terra, paralleli e larghi come le spalle.",
+   "Alza il bacino, formando una V rovesciata. Se le gambe tirano, piega un po' le ginocchia.",
+   "Resta fermo: spingi a terra con gli avambracci e respira piano."
+  ],
+  "istruzioni_en": [
+   "Rest your forearms on the floor, parallel and shoulder-width apart.",
+   "Lift your hips into an inverted V. If your legs feel tight, bend your knees a little.",
+   "Hold still, press your forearms into the floor and breathe slowly."
+  ],
+  "istruzioni_el": [
+   "Ακούμπησε τους πήχεις στο πάτωμα, παράλληλους και στο άνοιγμα των ώμων.",
+   "Σήκωσε τη λεκάνη, σχηματίζοντας ανάποδο V. Αν τραβάνε τα πόδια, λύγισε λίγο τα γόνατα.",
+   "Μείνε ακίνητος, σπρώξε το πάτωμα με τους πήχεις και ανάπνεε αργά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Prone_Y_Raise",
+  "nome": "Alzate a Y a pancia in giù",
+  "nome_en": "Prone Y Raises",
+  "nome_el": "Άρσεις Y μπρούμυτα",
+  "tipo": "forza",
+  "schema": "spalle",
+  "livello": "principiante",
+  "difficolta": 2,
+  "attrezzi": [],
+  "muscoli": [
+   "trapezius",
+   "deltoids"
+  ],
+  "muscoli_secondari": [
+   "upper-back",
+   "lower-back"
+  ],
+  "istruzioni": [
+   "A pancia in giù, stendi le braccia in avanti e un po' larghe, come una Y. I pollici guardano in su.",
+   "Solleva piano le braccia senza piegare i gomiti. Guarda il pavimento e tieni il collo rilassato.",
+   "Fermati un attimo in alto e scendi lentamente."
+  ],
+  "istruzioni_en": [
+   "Lie face down and stretch your arms forward and slightly out, like a Y. Point your thumbs up.",
+   "Slowly lift your arms without bending your elbows. Look at the floor and keep your neck relaxed.",
+   "Pause for a moment at the top and lower slowly."
+  ],
+  "istruzioni_el": [
+   "Μπρούμυτα, τέντωσε τα χέρια μπροστά και λίγο ανοιχτά, σαν Y. Οι αντίχειρες κοιτούν πάνω.",
+   "Σήκωσε αργά τα χέρια χωρίς να λυγίσεις τους αγκώνες. Κοίτα το πάτωμα και κράτα τον αυχένα χαλαρό.",
+   "Σταμάτα για λίγο ψηλά και κατέβα αργά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Prone_T_Raise",
+  "nome": "Alzate a T a pancia in giù",
+  "nome_en": "Prone T Raises",
+  "nome_el": "Άρσεις T μπρούμυτα",
+  "tipo": "forza",
+  "schema": "spalle",
+  "livello": "principiante",
+  "difficolta": 2,
+  "attrezzi": [],
+  "muscoli": [
+   "trapezius",
+   "upper-back"
+  ],
+  "muscoli_secondari": [
+   "deltoids",
+   "lower-back"
+  ],
+  "istruzioni": [
+   "A pancia in giù, stendi le braccia di lato all'altezza delle spalle, come una T. I pollici guardano in su.",
+   "Solleva piano le braccia avvicinando le scapole. Guarda il pavimento e tieni il collo rilassato.",
+   "Fermati un attimo in alto e scendi lentamente."
+  ],
+  "istruzioni_en": [
+   "Lie face down and stretch your arms out to the side at shoulder height, like a T. Point your thumbs up.",
+   "Slowly lift your arms, squeezing your shoulder blades together. Look at the floor and keep your neck relaxed.",
+   "Pause for a moment at the top and lower slowly."
+  ],
+  "istruzioni_el": [
+   "Μπρούμυτα, τέντωσε τα χέρια στο πλάι στο ύψος των ώμων, σαν T. Οι αντίχειρες κοιτούν πάνω.",
+   "Σήκωσε αργά τα χέρια πλησιάζοντας τις ωμοπλάτες. Κοίτα το πάτωμα και κράτα τον αυχένα χαλαρό.",
+   "Σταμάτα για λίγο ψηλά και κατέβα αργά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Prone_W_Raise",
+  "nome": "Alzate a W a pancia in giù",
+  "nome_en": "Prone W Raises",
+  "nome_el": "Άρσεις W μπρούμυτα",
+  "tipo": "forza",
+  "schema": "spalle",
+  "livello": "principiante",
+  "difficolta": 2,
+  "attrezzi": [],
+  "muscoli": [
+   "trapezius",
+   "upper-back"
+  ],
+  "muscoli_secondari": [
+   "deltoids",
+   "lower-back"
+  ],
+  "istruzioni": [
+   "A pancia in giù, piega i gomiti e tieni le mani ai lati della testa, come una W. Mani e gomiti sono poco sopra il pavimento.",
+   "Solleva gomiti e mani insieme avvicinando le scapole. Guarda il pavimento e tieni il collo rilassato.",
+   "Fermati un attimo in alto e scendi lentamente."
+  ],
+  "istruzioni_en": [
+   "Lie face down, bend your elbows and keep your hands on either side of your head, like a W. Your hands and elbows hover just above the floor.",
+   "Lift your elbows and hands together, squeezing your shoulder blades. Look at the floor and keep your neck relaxed.",
+   "Pause for a moment at the top and lower slowly."
+  ],
+  "istruzioni_el": [
+   "Μπρούμυτα, λύγισε τους αγκώνες και κράτα τις παλάμες δεξιά και αριστερά από το κεφάλι, σαν W. Παλάμες και αγκώνες είναι λίγο πάνω από το πάτωμα.",
+   "Σήκωσε μαζί αγκώνες και παλάμες πλησιάζοντας τις ωμοπλάτες. Κοίτα το πάτωμα και κράτα τον αυχένα χαλαρό.",
+   "Σταμάτα για λίγο ψηλά και κατέβα αργά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Bodyweight_Calf_Raise",
+  "nome": "Calf raise a corpo libero",
+  "nome_en": "Bodyweight Calf Raises",
+  "nome_el": "Ανυψώσεις γαστροκνημίων χωρίς βάρη",
+  "tipo": "forza",
+  "schema": "polpacci",
+  "livello": "principiante",
+  "difficolta": 1,
+  "attrezzi": [],
+  "muscoli": [
+   "calves"
+  ],
+  "muscoli_secondari": [],
+  "istruzioni": [
+   "In piedi, piedi larghi come le anche e braccia lungo i fianchi. Se perdi l'equilibrio, appoggia una mano al muro.",
+   "Sali piano sulle punte, il più in alto possibile, e fermati un attimo.",
+   "Scendi lentamente fino a riappoggiare i talloni."
+  ],
+  "istruzioni_en": [
+   "Stand with your feet hip-width apart and your arms at your sides. If you lose your balance, rest a hand on a wall.",
+   "Slowly rise onto your toes, as high as you can, and pause for a moment.",
+   "Lower slowly until your heels are back on the floor."
+  ],
+  "istruzioni_el": [
+   "Όρθιος, πόδια στο άνοιγμα των γοφών και χέρια στο πλάι του σώματος. Αν χάνεις την ισορροπία, ακούμπησε το ένα χέρι στον τοίχο.",
+   "Ανέβα αργά στις μύτες, όσο πιο ψηλά μπορείς, και σταμάτα για λίγο.",
+   "Κατέβα αργά μέχρι να ακουμπήσουν ξανά οι φτέρνες."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Knee_Push_Up",
+  "nome": "Piegamenti sulle ginocchia",
+  "nome_en": "Knee Push-Ups",
+  "nome_el": "Κάμψεις στα γόνατα",
+  "tipo": "forza",
+  "schema": "spinta_orizzontale",
+  "livello": "principiante",
+  "difficolta": 3,
+  "attrezzi": [],
+  "muscoli": [
+   "chest"
+  ],
+  "muscoli_secondari": [
+   "deltoids",
+   "triceps",
+   "abs"
+  ],
+  "istruzioni": [
+   "Mani a terra poco più larghe delle spalle e ginocchia appoggiate. Il corpo è dritto dalla testa alle ginocchia.",
+   "Scendi piegando i gomiti a circa 45°, finché il petto è vicino al pavimento.",
+   "Spingi fino a stendere le braccia. Le ginocchia restano a terra e il bacino non cede."
+  ],
+  "istruzioni_en": [
+   "Place your hands on the floor slightly wider than your shoulders and rest on your knees. Keep your body straight from head to knees.",
+   "Lower yourself by bending your elbows to about 45° until your chest is close to the floor.",
+   "Push until your arms are straight. Keep your knees on the floor and don't let your hips sag."
+  ],
+  "istruzioni_el": [
+   "Παλάμες στο πάτωμα λίγο πιο ανοιχτά από τους ώμους και γόνατα στο έδαφος. Το σώμα είναι ίσιο από το κεφάλι ως τα γόνατα.",
+   "Κατέβα λυγίζοντας τους αγκώνες περίπου στις 45°, μέχρι το στήθος να φτάσει κοντά στο πάτωμα.",
+   "Σπρώξε μέχρι να τεντώσουν τα χέρια. Τα γόνατα μένουν κάτω και η λεκάνη δεν πέφτει."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Knee_Side_Plank",
+  "nome": "Plank laterale sulle ginocchia",
+  "nome_en": "Kneeling Side Plank",
+  "nome_el": "Πλάγια σανίδα στα γόνατα",
+  "tipo": "forza",
+  "schema": "core",
+  "livello": "principiante",
+  "difficolta": 2,
+  "lati": true,
+  "attrezzi": [],
+  "muscoli": [
+   "abs",
+   "obliques"
+  ],
+  "muscoli_secondari": [
+   "deltoids"
+  ],
+  "istruzioni": [
+   "Sul fianco, appoggiato sull'avambraccio con il gomito sotto la spalla. Piega le ginocchia e tieni i piedi indietro.",
+   "Solleva il bacino finché il corpo è dritto dalla testa alle ginocchia.",
+   "Mantieni la posizione, poi cambia lato."
+  ],
+  "istruzioni_en": [
+   "On your side, resting on your forearm with the elbow under the shoulder. Bend your knees and keep your feet behind you.",
+   "Lift your hips until your body is straight from head to knees.",
+   "Hold the position, then switch sides."
+  ],
+  "istruzioni_el": [
+   "Στο πλάι, στηριγμένος στον πήχη με τον αγκώνα κάτω από τον ώμο. Λύγισε τα γόνατα και κράτα τα πέλματα πίσω.",
+   "Σήκωσε τη λεκάνη μέχρι το σώμα να είναι ίσιο από το κεφάλι ως τα γόνατα.",
+   "Κράτα τη θέση, μετά άλλαξε πλευρά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Neck_Rolls",
+  "nome": "Rotazioni del collo",
+  "nome_en": "Neck Rolls",
+  "nome_el": "Κύκλοι του αυχένα",
+  "tipo": "mobilita",
+  "schema": "mobilita",
+  "livello": "principiante",
+  "attrezzi": [],
+  "muscoli": [
+   "neck"
+  ],
+  "muscoli_secondari": [
+   "trapezius"
+  ],
+  "istruzioni": [
+   "In piedi, piedi larghi come le anche, braccia lungo i fianchi e spalle rilassate. Porta piano il mento verso il petto.",
+   "Disegna un cerchio lento con la testa: orecchio verso la spalla destra, testa indietro, orecchio verso la spalla sinistra e di nuovo giù. Poi rifai il giro nell'altro verso.",
+   "Alterna i due versi senza forzare e senza alzare le spalle. Se la testa indietro dà fastidio o fa girare la testa, fai solo mezzo giro davanti."
+  ],
+  "istruzioni_en": [
+   "Stand with your feet hip-width apart, arms at your sides and shoulders relaxed. Slowly bring your chin towards your chest.",
+   "Draw a slow circle with your head: ear towards your right shoulder, head back, ear towards your left shoulder and down again. Then circle the other way.",
+   "Alternate directions without forcing and without lifting your shoulders. If tilting your head back feels uncomfortable or makes you dizzy, do only the front half of the circle."
+  ],
+  "istruzioni_el": [
+   "Όρθιος, πόδια στο άνοιγμα των γοφών, χέρια στο πλάι του σώματος και ώμοι χαλαροί. Φέρε αργά το πηγούνι προς το στήθος.",
+   "Σχημάτισε έναν αργό κύκλο με το κεφάλι: αυτί προς τον δεξιό ώμο, κεφάλι πίσω, αυτί προς τον αριστερό ώμο και ξανά κάτω. Μετά κάνε τον κύκλο προς την άλλη κατεύθυνση.",
+   "Άλλαζε κατεύθυνση χωρίς να πιέζεις και χωρίς να σηκώνεις τους ώμους. Αν το κεφάλι πίσω σε ενοχλεί ή σου φέρνει ζάλη, κάνε μόνο τον μισό κύκλο μπροστά."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Assisted_Squat",
+  "nome": "Squat assistito",
+  "nome_en": "Assisted Squats",
+  "nome_el": "Υποβοηθούμενα καθίσματα",
+  "tipo": "forza",
+  "schema": "squat",
+  "livello": "principiante",
+  "difficolta": 1,
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "hamstring"
+  ],
+  "istruzioni": [
+   "In piedi, piedi larghi come le spalle e punte appena in fuori. Appoggia le mani sulle cosce.",
+   "Scendi portando il bacino indietro, con i talloni a terra e la schiena dritta. Le mani restano sulle cosce e reggono parte del peso.",
+   "Risali spingendo con le gambe e aiutandoti con le mani. Più spingi con le mani, più è facile."
+  ],
+  "istruzioni_en": [
+   "Stand with your feet shoulder-width apart, toes slightly out. Rest your hands on your thighs.",
+   "Lower yourself by moving your hips back, heels on the floor and back straight. Keep your hands on your thighs to take some of the weight.",
+   "Stand up by pushing with your legs and helping with your hands. The more you push with your hands, the easier it gets."
+  ],
+  "istruzioni_el": [
+   "Όρθια στάση, πόδια στο άνοιγμα των ώμων και μύτες ελαφρώς προς τα έξω. Ακούμπησε τα χέρια στους μηρούς.",
+   "Κατέβα πηγαίνοντας τη λεκάνη πίσω, με τις φτέρνες στο πάτωμα και την πλάτη ίσια. Τα χέρια μένουν στους μηρούς και κρατούν μέρος του βάρους.",
+   "Ανέβα σπρώχνοντας με τα πόδια και βοηθώντας με τα χέρια. Όσο περισσότερο σπρώχνεις με τα χέρια, τόσο πιο εύκολο γίνεται."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Assisted_Lunge",
+  "nome": "Affondi assistiti",
+  "nome_en": "Assisted Lunges",
+  "nome_el": "Υποβοηθούμενες προβολές",
+  "tipo": "forza",
+  "schema": "affondo",
+  "livello": "principiante",
+  "difficolta": 1,
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "hamstring",
+   "calves"
+  ],
+  "istruzioni": [
+   "In piedi, piedi larghi come le anche e mani sulle cosce. Fai un passo lungo in avanti.",
+   "Scendi piano e porta tutte e due le mani sulla coscia davanti, finché il ginocchio dietro tocca terra con delicatezza. Il busto resta dritto.",
+   "Spingi con il piede davanti e con le mani per tornare in piedi. Alterna le gambe a ogni ripetizione."
+  ],
+  "istruzioni_en": [
+   "Stand with your feet hip-width apart and your hands on your thighs. Take a long step forward.",
+   "Lower slowly and bring both hands onto your front thigh, until your back knee gently touches the floor. Keep your torso upright.",
+   "Push with your front foot and your hands to stand back up. Alternate legs with every rep."
+  ],
+  "istruzioni_el": [
+   "Όρθια στάση, πόδια στο άνοιγμα των γοφών και χέρια στους μηρούς. Κάνε ένα μεγάλο βήμα μπροστά.",
+   "Κατέβα αργά και φέρε και τα δύο χέρια στον μπροστινό μηρό, μέχρι το πίσω γόνατο να ακουμπήσει απαλά στο πάτωμα. Ο κορμός μένει όρθιος.",
+   "Σπρώξε με το μπροστινό πόδι και με τα χέρια για να σηκωθείς. Άλλαζε πόδι σε κάθε επανάληψη."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Bodyweight_Good_Morning",
+  "nome": "Good morning a corpo libero",
+  "nome_en": "Bodyweight Good Mornings",
+  "nome_el": "Good morning με βάρος σώματος",
+  "tipo": "forza",
+  "schema": "cerniera",
+  "livello": "principiante",
+  "difficolta": 2,
+  "attrezzi": [],
+  "muscoli": [
+   "hamstring"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "lower-back",
+   "adductors"
+  ],
+  "istruzioni": [
+   "In piedi, gambe larghe e ginocchia appena morbide. Tendi le braccia in alto, vicino alle orecchie.",
+   "Porta il bacino indietro e piega il busto in avanti, con la schiena dritta e le braccia in linea. Fermati quando il busto è quasi orizzontale o quando senti tirare dietro le cosce.",
+   "Risali stringendo i glutei, senza inarcare la schiena. Se è troppo, tieni le mani sui fianchi."
+  ],
+  "istruzioni_en": [
+   "Stand with your legs wide and your knees slightly soft. Reach your arms overhead, close to your ears.",
+   "Move your hips back and bend your torso forward, back straight and arms in line with it. Stop when your torso is almost horizontal or when you feel a stretch behind your thighs.",
+   "Come back up by squeezing your glutes, without arching your back. If it's too hard, keep your hands on your hips."
+  ],
+  "istruzioni_el": [
+   "Όρθια στάση, πόδια ανοιχτά και γόνατα ελάχιστα λυγισμένα. Τέντωσε τα χέρια ψηλά, κοντά στα αυτιά.",
+   "Πήγαινε τη λεκάνη πίσω και λύγισε τον κορμό μπροστά, με ίσια πλάτη και τα χέρια στην ίδια ευθεία. Σταμάτα όταν ο κορμός είναι σχεδόν οριζόντιος ή όταν νιώσεις τέντωμα πίσω στους μηρούς.",
+   "Ανέβα σφίγγοντας τους γλουτούς, χωρίς να καμπυλώνεις την πλάτη. Αν είναι δύσκολο, κράτα τα χέρια στη μέση."
   ],
   "immagini": [],
   "nuovo": true

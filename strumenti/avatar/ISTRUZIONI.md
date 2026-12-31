@@ -31,6 +31,7 @@ Formato: 1440x720 (2:1, quattro campioni per punto), 25 fotogrammi al secondo, H
    - con le braccia tese in alto o in avanti il gomito resta un filo piegato verso il davanti del corpo, mai all'indietro (direzione di `gomiti` perpendicolare al braccio: con `mani_arco` ad angolo a, `0.25 -sen(a) -cos(a)`);
    - nei salti niente scatti: bacino con velocità continua tra spinta, volo e atterraggio, braccia che oscillano senza fermarsi;
    - **gambe tese quando devono esserlo**: in piedi, nei salti (volo e stacco), nei plank e negli allungamenti dei femorali il ginocchio sta sopra i 165° (distanza anca-caviglia circa 0.877; l'anca è a `bacino` ± 0.094 in x). Le mani arrivano a terra o al piede piegando di piu' il busto (`bacino_pitch` e `schiena`), mai le gambe;
+   - **attrezzi sempre uguali**: si riusano gli stessi `pezzo` di un esercizio che c'è già, o i più simili possibile (per mani o piedi rialzati la panca di `piegamenti_mani_rialzate.txt` e `piegamenti_piedi_rialzati.txt`, non una sedia). Fanno eccezione le macchine. L'alternativa di casa, come una sedia stabile, si scrive nelle istruzioni;
    - i video da controllare si mandano all'utente in chat, uno per uno.
 5. Correggi e ripeti. Genera il video solo quando il foglio è a posto e la verifica non segnala nulla.
 6. Non cambiare `figura.c` per sistemare un singolo esercizio: quasi sempre basta il file di testo. Se lo modifichi, rigenera e ricontrolla tutti gli esercizi.
@@ -80,7 +81,8 @@ Pose: `tempo 1.3` apre una posa. `tempo 0.85 scatto` rende esplosivo il moviment
 | `respiro` | 0-1 | 1 = torace pieno. Si inspira nella fase facile, si espira nello sforzo |
 | `scapole` | su, avanti (metri) | spalle che salgono (0.02) o si chiudono in avanti; negativo = indietro; `_dx` e `_sx` per una spalla sola |
 | `torsione` `laterale` | gradi | rotazione e inclinazione del busto |
-| `testa` `testa_yaw` | gradi | rispetto al petto; negativo = guarda in su |
+| `testa` | avanti, di lato (gradi) | rispetto al petto. Primo numero: negativo = guarda in su. Il secondo si può omettere: positivo = orecchio verso la spalla destra |
+| `testa_yaw` | gradi | la testa si gira di lato |
 | `mani_arco` | x, angolo, distanza | 0 = braccia giù, 90 = avanti, 180 = in alto; distanza massima 0.56 |
 | `mani_sfera` | piano, alzata, distanza | per alzate e rotazioni delle braccia. Piano: 0 davanti, 90 di lato. Alzata: 0 giù, 90 orizzontale, 175 in verticale. Gomiti e palmi si orientano da soli |
 | `mani_mondo` | x y z | mani ferme nello spazio (piegamenti, plank) |

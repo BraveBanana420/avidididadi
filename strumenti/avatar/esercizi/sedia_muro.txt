@@ -8,7 +8,7 @@ camera_yaw 66
 camera_altezza 7
 camera_centro 0 0.75 0.08
 zoom 1.0
-pezzo fermo scatola 0 1.0 -0.20 0.75 1.0 0.03 0 imbottito
+pezzo fermo scatola 0 1.0 -0.20 0.75 1.0 0.03 0 ferro
 piedi 0.13 0.09 0.44
 piedi_yaw 4
 ginocchia 0.06 0.3 1

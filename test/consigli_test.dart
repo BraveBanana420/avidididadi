@@ -1,7 +1,12 @@
 import 'package:allenamenti_app/consigli.dart';
+import 'package:allenamenti_app/csv.dart';
+import 'package:allenamenti_app/esercizi.dart';
+import 'package:allenamenti_app/generatore_forza.dart';
 import 'package:allenamenti_app/l10n/lingua.dart';
 import 'package:allenamenti_app/models.dart';
+import 'package:allenamenti_app/profilo.dart';
 import 'package:allenamenti_app/recupero.dart';
+import 'package:allenamenti_app/registro_forza.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 void main() {
@@ -253,5 +258,151 @@ void main() {
       [for (final r in previstiOggi(piano, fatti, oggi)) r.sport],
       ['Corsa'],
     );
+  });
+
+  group('un giorno che salta sempre', () {
+    // Settimana tipo lunedì corsa, mercoledì forza, sabato corsa: oggi è
+    // sabato 19 dicembre.
+    Slot slot(int g, String sport) =>
+        Slot(giorno: g, fascia: 'Mattina', sport: sport, durataMin: 30);
+    final settimana = [slot(1, 'Corsa'), slot(3, 'Forza'), slot(6, 'Corsa')];
+    final piano = [
+      for (var i = 28; i >= -7; i--)
+        for (final x in settimana)
+          if (giorni(i).weekday == x.giorno) p(x.sport, 30, giorni(i)),
+    ];
+    Spostamento? prova(List<Sessione> fatte, [List<Slot>? sett]) => daSpostare(
+      settimana: sett ?? settimana,
+      piano: piano,
+      sessioni: fatte,
+      oggi: oggi,
+    );
+    List<Sessione> nei(Set<int> gg, [String sport = 'Corsa']) => [
+      for (var i = 27; i >= 1; i--)
+        if (gg.contains(giorni(i).weekday)) s(giorni(i), sport: sport),
+    ];
+
+    test('solo il fine settimana: la forza va alla domenica', () {
+      final x = prova(nei({6, 7}))!;
+      expect((x.sport, x.da, x.a), ('Forza', 3, 7));
+    });
+
+    test('la forza fatta sempre di giovedì: il giorno giusto è quello', () {
+      final x = prova([
+        ...nei({1, 6}),
+        ...nei({4}, 'Forza'),
+      ])!;
+      expect((x.sport, x.da, x.a), ('Forza', 3, 4));
+    });
+
+    test('chi segue il piano, o è fermo, non riceve niente', () {
+      expect(prova(nei({1, 3, 6})), isNull);
+      expect(prova(const []), isNull);
+      // Tre giorni saltati ma nessun altro giorno libero in cui si allena.
+      expect(prova(nei({1})), isNull);
+    });
+
+    test('dopo lo spostamento non lo chiede più', () {
+      expect(
+        prova(nei({1, 6, 7}), [
+          slot(1, 'Corsa'),
+          slot(6, 'Corsa'),
+          slot(7, 'Forza'),
+        ]),
+        isNull,
+      );
+    });
+
+    test('il consiglio dice cosa spostare e si fa con un tocco', () {
+      final c = consigliDelGiorno(
+        sessioni: nei({6, 7}),
+        previsti: const [],
+        oggi: oggi,
+        settimana: settimana,
+        piano: piano,
+      ).singleWhere((c) => c.tipo == TipoConsiglio.sposta);
+      expect(c.cosa, contains('da mercoledì a domenica'));
+      expect(c.sposta!.a, 7);
+    });
+  });
+
+  group('un attrezzo, quando il corpo libero non basta più', () {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    late List<Esercizio> catalogo;
+    setUpAll(() async => catalogo = await caricaEsercizi());
+
+    int prova({
+      int facili = 4,
+      int altri = 4,
+      int fa = 3,
+      String livello = 'avanzato',
+      Attrezzatura attrezzatura = const {},
+    }) {
+      final libero = [
+        for (final e in catalogo)
+          if (e.tipo == 'forza' && e.corpoLibero && !aTenuta(e.id)) e.id,
+      ];
+      return corpoLiberoFinito(
+        risultati: [
+          for (var i = 0; i < facili + altri; i++)
+            RisultatoEsercizio(
+              giorni(fa),
+              libero[i],
+              i < facili ? 25 : 10,
+              EsitoEsercizio.giusto,
+            ),
+        ],
+        catalogo: catalogo,
+        attrezzatura: attrezzatura,
+        livello: livello,
+        obiettivo: 'generale',
+        oggi: oggi,
+      );
+    }
+
+    test('solo a chi è avanzato, senza pesi e con tanti facili', () {
+      expect(prova(), 4);
+      expect(prova(facili: 3, altri: 0), 0);
+      expect(prova(altri: 20), 0); // c'è ancora tanto da fare
+      expect(prova(fa: 40), 0);
+      expect(prova(livello: 'intermedio'), 0);
+      expect(
+        prova(
+          attrezzatura: {
+            'manubri': [5, 10],
+          },
+        ),
+        0,
+      );
+      // La panca da sola non aggiunge peso.
+      expect(prova(attrezzatura: {'panca': []}), 4);
+    });
+
+    test('dice quanti sono, ed è l\'ultimo dei consigli', () {
+      List<Consiglio> con(List<Sessione> sessioni, int facili) =>
+          consigliDelGiorno(
+            sessioni: sessioni,
+            previsti: const [],
+            oggi: oggi,
+            facili: facili,
+          );
+      final c = con(tranquillo, 5).single;
+      expect(c.tipo, TipoConsiglio.attrezzo);
+      expect(c.perche, startsWith('5 esercizi'));
+      expect(con(tranquillo, 0), isEmpty);
+      expect(con([s(giorni(12))], 5).map((x) => x.tipo), [
+        TipoConsiglio.ripresa,
+        TipoConsiglio.attrezzo,
+      ]);
+    });
+
+    test('la data in cui riproporlo resta nel profilo', () {
+      final p = Profilo()..attrezzoRimandato = DateTime(2027, 1, 18);
+      Tabella tabella(List<List<String>> righe) =>
+          Tabella(const {'chiave': 0, 'valore': 1}, righe);
+      expect(Profilo.da(tabella(p.toRows())).attrezzoRimandato, giorni(-30));
+      // Un profilo scritto prima.
+      expect(Profilo.da(tabella([])).attrezzoRimandato, isNull);
+    });
   });
 }

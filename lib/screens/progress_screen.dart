@@ -7,6 +7,7 @@ import '../glossario.dart';
 import '../models.dart';
 import '../progressi_semplici.dart';
 import '../pulse.dart';
+import '../previsti.dart';
 import '../recupero.dart';
 import '../widgets.dart';
 import 'condividi_screen.dart';
@@ -90,12 +91,13 @@ class _ProgressScreenState extends State<ProgressScreen> {
     children.add(
       _Riassunto(
         questa: confrontaSettimana(state.piano, tutte, lunOggi, oggi),
-        scorsa: confrontaSettimana(
-          state.piano,
-          tutte,
-          lunOggi.subtract(const Duration(days: 7)),
-          oggi,
-        ),
+        avanzamento: state.avanzamento(lunOggi, oggi),
+        fatteScorsa: state
+            .avanzamento(
+              DateTime(lunOggi.year, lunOggi.month, lunOggi.day - 7),
+              oggi,
+            )
+            .fatte,
         kmSettimana: tutte
             .where((s) => !s.data.isBefore(lunOggi) && !s.data.isAfter(oggi))
             .fold(0.0, (a, s) => a + s.distanzaKm),
@@ -521,7 +523,8 @@ String _oreBrevi(int minuti) => minuti < 60
 /// quattro numeri. I calcoli si aprono solo se interessano.
 class _Riassunto extends StatefulWidget {
   final Confronto questa;
-  final Confronto scorsa;
+  final AvanzamentoSettimana avanzamento; // anche circuiti e brick
+  final int fatteScorsa;
   final double kmSettimana;
   final Map<DateTime, double> perGiorno;
   final DateTime oggi;
@@ -529,7 +532,8 @@ class _Riassunto extends StatefulWidget {
   final VoidCallback condividi; // l'immagine della settimana
   const _Riassunto({
     required this.questa,
-    required this.scorsa,
+    required this.avanzamento,
+    required this.fatteScorsa,
     required this.kmSettimana,
     required this.perGiorno,
     required this.oggi,
@@ -592,8 +596,8 @@ class _RiassuntoState extends State<_Riassunto> {
           (e) => w.oggi.difference(e.key).inDays < 7 && !e.key.isAfter(w.oggi),
         )
         .fold(0.0, (a, e) => a + e.value);
-    final fatte = w.questa.fatte.length + w.questa.extra.length;
-    final previste = w.questa.previste;
+    final fatte = w.avanzamento.fatte;
+    final previste = w.avanzamento.previste;
     final pronto = w.pronto;
     Widget numero(String valore, String etichetta, {Color? colore}) => Column(
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -690,9 +694,7 @@ class _RiassuntoState extends State<_Riassunto> {
                   EntrataMorbida(
                     key: ValueKey((fatte, previste)),
                     child: Text(
-                      previste == 0 || fatte > previste
-                          ? '$fatte'
-                          : '$fatte/$previste',
+                      previste == 0 ? '$fatte' : '$fatte/$previste',
                       style: t.headlineSmall?.cifreFisse,
                     ),
                   ),
@@ -735,10 +737,7 @@ class _RiassuntoState extends State<_Riassunto> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Expanded(
-                        child: numero(
-                          '${w.scorsa.fatte.length + w.scorsa.extra.length}',
-                          l10n.settScorsa,
-                        ),
+                        child: numero('${w.fatteScorsa}', l10n.settScorsa),
                       ),
                       const SizedBox(width: 8),
                       Expanded(child: _recupero(context, pronto, numero)),
@@ -749,13 +748,11 @@ class _RiassuntoState extends State<_Riassunto> {
             ),
           ],
         ),
-        if (w.questa.saltate.isNotEmpty)
+        if (w.avanzamento.saltate.isNotEmpty)
           Padding(
             padding: const EdgeInsets.only(top: 12),
             child: Text(
-              l10n.saltati(
-                _giorni(w.questa.saltate.map((r) => (r.data, r.sport))),
-              ),
+              l10n.saltati(_giorni(w.avanzamento.saltate)),
               style: TextStyle(color: scheme.primary),
             ),
           ),

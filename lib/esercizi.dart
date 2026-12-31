@@ -251,6 +251,18 @@ Map<String, String> get nomiSchemi => {
 };
 
 /// Un esercizio del catalogo (selezione in italiano di free-exercise-db).
+/// Il voto scritto nel catalogo. Se manca o non ha senso si stima dal livello.
+int _difficoltaDa(Map<String, dynamic> j) => switch (j['difficolta']) {
+  final int d when d >= 1 && d <= difficoltaMax => d,
+  _ => switch (j['livello']) {
+    'principiante' => 4,
+    'intermedio' => 6,
+    _ => 8,
+  },
+};
+
+const difficoltaMax = 10;
+
 class Esercizio {
   final String id;
   final String nomeIt;
@@ -259,6 +271,10 @@ class Esercizio {
   final String tipo; // forza | mobilita
   final String schema;
   final String livello;
+
+  /// Da 1 (lo fa chiunque) a 10 (per esperti), solo per la forza. Decide quando
+  /// il piano propone l'esercizio (vedi tool/genera_esercizi.py).
+  final int difficolta;
 
   /// Si fa prima su un lato e poi sull'altro (non alternato): in
   /// allenamento il tempo si divide tra lato destro e lato sinistro.
@@ -295,6 +311,7 @@ class Esercizio {
       tipo = j['tipo'],
       schema = j['schema'],
       livello = j['livello'],
+      difficolta = _difficoltaDa(j),
       lati = j['lati'] == true,
       aggiunto = j['nuovo'] == true,
       attrezzi = [
@@ -354,6 +371,25 @@ Future<List<Esercizio>> caricaEsercizi() async {
     registraNomeEsercizio(e.nomeIt, {'en': e.nomeEn, 'el': e.nomeEl});
   }
   return lista;
+}
+
+/// La lettera senza accento, per l'ordine alfabetico (italiano e greco).
+const _senzaAccento = {
+  'à': 'a', 'á': 'a', 'è': 'e', 'é': 'e', 'ì': 'i', 'í': 'i', //
+  'ò': 'o', 'ó': 'o', 'ù': 'u', 'ú': 'u',
+  'ά': 'α', 'έ': 'ε', 'ή': 'η', 'ί': 'ι', 'ϊ': 'ι', 'ΐ': 'ι',
+  'ό': 'ο', 'ύ': 'υ', 'ϋ': 'υ', 'ΰ': 'υ', 'ώ': 'ω', 'ς': 'σ',
+};
+
+String _perOrdine(String s) =>
+    s.toLowerCase().split('').map((c) => _senzaAccento[c] ?? c).join();
+
+/// Gli esercizi dalla A alla Z, con il nome nella lingua in uso: maiuscole e
+/// accenti non contano.
+List<Esercizio> inOrdineAlfabetico(Iterable<Esercizio> esercizi) {
+  final chiavi = [for (final e in esercizi) (_perOrdine(e.nome), e)]
+    ..sort((a, b) => a.$1.compareTo(b.$1));
+  return [for (final (_, e) in chiavi) e];
 }
 
 /// Il conteggio scritto bene: "1 esercizio", "6 esercizi".

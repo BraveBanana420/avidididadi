@@ -72,6 +72,55 @@ void main() {
   List<WorkoutStep> sessione(PianoForza p, DateTime d) =>
       p.passi.where((s) => s.id == '$prefissoForza${isoData(d)}').toList();
 
+  test('in venti minuti ci stanno quattro esercizi', () {
+    for (final a in [const <String, List<double>>{}, palestraCasa]) {
+      final p = genera(
+        pianoDiProva(4, giorniForza: [1, 3, 5], durata: 20),
+        attrezzatura: a,
+        obiettivo: 'generale',
+        livello: 'principiante',
+      );
+      for (final r in p.programma) {
+        final s = sessione(p, r.data);
+        expect(
+          s.where((x) => x.fase == 'principale').length,
+          greaterThanOrEqualTo(4),
+          reason: '${r.data}',
+        );
+        expect(s.where((x) => x.fase == 'mobilità').length, 2);
+      }
+    }
+  });
+
+  test('forza sei giorni a corpo libero: tre parti alte diverse', () {
+    final p = genera(
+      pianoDiProva(12, giorniForza: [1, 2, 3, 4, 5, 6], durata: 30),
+      attrezzatura: const {},
+      obiettivo: 'generale',
+    );
+    for (var w = 0; w < 12; w++) {
+      final spinte = {
+        for (final g in [0, 2, 4])
+          sessione(
+            p,
+            DateTime(2026, 10, 19 + 7 * w + g),
+          ).firstWhere((x) => x.fase == 'principale').esercizio,
+      };
+      expect(spinte.length, 3, reason: 'settimana ${w + 1}');
+    }
+  });
+
+  test('con i manubri nessun esercizio parla solo di kettlebell', () {
+    for (final e in esercizi) {
+      if (e.fattibile(const {
+            'manubri': [8],
+          }) &&
+          !e.corpoLibero) {
+        expect(e.nome.toLowerCase(), isNot(contains('kettlebell')));
+      }
+    }
+  });
+
   test('un workout per ogni giorno di forza, con programma collegato', () {
     final p = genera(pianoDiProva(2));
     expect(p.programma.length, 6);
@@ -192,6 +241,67 @@ void main() {
     final p = genera(pianoDiProva(2), livello: 'principiante');
     for (final s in p.passi.where((s) => s.fase == 'principale')) {
       expect(perId[s.esercizio]!.livello, 'principiante', reason: s.esercizio);
+    }
+  });
+
+  /// Le spinte sopra la testa del piano, una lista per ogni blocco di 4 settimane.
+  List<Set<String>> spinteSopraLaTesta(PianoForza p) => [
+    for (var b = 0; b < 3; b++)
+      {
+        for (final s in p.passi)
+          if (s.fase == 'principale' &&
+              perId[s.esercizio]!.schema == 'spinta_verticale' &&
+              DateTime.parse(s.id.substring(prefissoForza.length))
+                          .difference(lunedi)
+                          .inHours ~/
+                      (24 * 28) ==
+                  b)
+            s.esercizio,
+      },
+  ];
+
+  test('a corpo libero chi comincia ha spinte sopra la testa facili e '
+      'varie', () {
+    final blocchi = spinteSopraLaTesta(
+      genera(
+        pianoDiProva(12),
+        attrezzatura: const {},
+        obiettivo: 'generale',
+        livello: 'principiante',
+      ),
+    );
+    for (final b in blocchi) {
+      expect(b, isNotEmpty);
+      for (final id in b) {
+        expect(perId[id]!.livello, 'principiante', reason: id);
+        expect(perId[id]!.difficolta, lessThanOrEqualTo(4), reason: id);
+      }
+    }
+    expect(blocchi.expand((b) => b).toSet().length, greaterThan(1));
+  });
+
+  test('a corpo libero chi è intermedio cambia spinta sopra la testa', () {
+    // Con tre giorni c'è una sola spinta sopra la testa a settimana.
+    for (final (giorni, almeno) in [
+      ([1, 3, 5], 2),
+      ([1, 2, 3, 4, 5, 6], 4),
+    ]) {
+      final blocchi = spinteSopraLaTesta(
+        genera(
+          pianoDiProva(12, giorniForza: giorni),
+          attrezzatura: const {},
+          obiettivo: 'generale',
+        ),
+      );
+      final tutte = blocchi.expand((b) => b).toSet();
+      expect(
+        tutte.length,
+        greaterThanOrEqualTo(almeno),
+        reason: '$giorni $blocchi',
+      );
+      expect(blocchi[1], isNot(blocchi[0]), reason: '$giorni');
+      // Mai la verticale: è per chi è avanzato.
+      expect(tutte, isNot(contains('Wall_Handstand_Push_Up')));
     }
   });
 
