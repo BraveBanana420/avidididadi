@@ -63,17 +63,23 @@ ginocchia 0.05 0 1
 pugno 0.15''',26,T,p)
 
 def nordic_curl():
-    T=6.0; N=60
-    A1=[(0,0),(.3,0),(3.1,72),(3.35,72),(4.9,20),(5.7,0),(6,0)]
+    T=6.0; N=60; KY=[.045]*N
+    A1=[(0,0),(.3,0),(3.1,GN),(3.35,GN),(4.9,20),(5.7,0),(6,0)]
     def p(i):
-        t=i*T/N; g=float(curva(t,A1)); r=radians(g); y=.065+.441*cos(r); z=.441*sin(r)+.0
-        k=sm((g-30)/34)                                      # le mani lasciano il petto e vanno verso terra
-        petto=A([.095,y+.43*cos(r)-.33*sin(r),z+.43*sin(r)+.33*cos(r)])   # come in fondo allo squat: gomiti piegati, mani vicine davanti al petto
-        terra=A([.25,.023,.90])
-        h=petto*(1-k)+terra*k
-        return testo({'bacino':(0,y,z),'bacino_pitch':g+1,'schiena':1,'testa':-20*g/72,'mani_mondo':h,'palmo':S((-1,0,0),(0,-1,0),k),
-          'gomiti':S((.35,-cos(r),-sin(r)),(.7,.4,-1),k),'pugno':0,'respiro':min(1,g/60)})
-    scrivi('nordic_curl',f'''# nordic curl: in ginocchio con le caviglie bloccate, il corpo dritto scende piano; le mani frenano e aiutano a risalire
+        t=i*T/N; g=float(curva(t,A1)); r=radians(g); y=KY[i]+.441*cos(r); z=.441*sin(r)
+        k1=sm((g-10)/30); k2=sm((g-30)/(GN-6-30))             # prima le mani si aprono davanti al petto, poi vanno a terra; al ritorno il contrario
+        su=lambda x,u,f:A([x,y+u*cos(r)-f*sin(r),z+u*sin(r)+f*cos(r)])   # dal corpo al mondo: u verso la testa, f davanti
+        vd=lambda a:A([a[0],a[1]*cos(r)-a[2]*sin(r),a[1]*sin(r)+a[2]*cos(r)])
+        d={'bacino':(0,y,z),'bacino_pitch':g+1,'schiena':1,'testa':-20*g/GN,'pugno':.2*(1-k1),'respiro':min(1,g/60)}
+        for l,m,((x,u,f),di,pa,go) in(('dx',1,DX),('sx',-1,SX)):
+            fuori=(.02 if m>0 else .12)*sin(pi*k1)                             # si aprono staccandosi dal petto, senza strisciare
+            h=su(m*x,u,f+fuori)*(1-k1)+su(m*.17,.40,.34)*k1; h=h*(1-k2)+A([m*.25,.023,.90])*k2
+            d['mani_mondo_'+l]=h
+            d['palmo_'+l]=S(vd(A([m*pa[0],*pa[1:]])),S(A([-m*.45,0,0]),A([0,-1,0]),k2),k1)
+            if k1<1: d['dita_'+l]=vd(A([m*di[0],*di[1:]]))*(1-k1)
+            d['gomiti_'+l]=S(vd(A([m*go[0],*go[1:]])),S(vd(A([m*.35,-1,0])),A([m*.7,.4,-1]),k2),k1)
+        return testo(d)
+    testa=f'''# nordic curl: in ginocchio con le caviglie bloccate, il corpo dritto scende piano; mani incrociate sul petto, a terra solo per frenare
 muscoli femorali
 muscoli_secondari glutei polpacci lombari
 durata {T}
@@ -89,7 +95,15 @@ pezzo fermo tubo -0.32 0.232 -0.335 0.32 0.232 -0.335 0.016
 pezzo fermo tubo -0.32 0 -0.335 -0.32 0.232 -0.335 0.022
 pezzo fermo tubo 0.32 0 -0.335 0.32 0.232 -0.335 0.022
 pezzo fermo tubo -0.32 0.022 -0.55 -0.32 0.022 -0.12 0.022
-pezzo fermo tubo 0.32 0.022 -0.55 0.32 0.022 -0.12 0.022''',N,T,p)
+pezzo fermo tubo 0.32 0.022 -0.55 0.32 0.022 -0.12 0.022'''
+    for _ in range(4):                                      # le ginocchia poggiano davvero: il punto piu' basso della pelle sta a terra in ogni istante
+        scrivi('nordic_curl',testa,N,T,p); P,tri,G=esporta('nordic_curl',N)
+        for i in range(N):
+            W=P[i][np.concatenate([tri[30],tri[31]])].reshape(-1,3); KY[i]-=W[abs(W[:,2])<.15][:,1].min()+.002
+    scrivi('nordic_curl',testa,N,T,p); print('ginocchia, giunto (cm):',[round(k*100,1) for k in KY[::6]])
+GN=68
+# mani incrociate e stese sul petto: polso (di lato, verso la testa, davanti), dita, palmo, gomito. Trovate cercando la posa in cui il palmo tocca la pelle senza entrarci
+DX=((-.050,.449,.167),(-.568,.725,-.349),(0,0,-.45),(1.059,-1,.867)); SX=((-.038,.471,.213),(-.636,.505,-.551),(-.044,0,-.45),(1.010,-1,1.033))
 
 def copenhagen_plank():
     T=5.2; N=52; alza=[chiavi(i*T/N,[(0,0),(1.2,1),(3.8,1),(5,0),(5.2,0)]) for i in range(N)]
@@ -202,8 +216,8 @@ palmo 0 0 0.5''',N,T,p)
 def hip_thrust():
     T=3.4; N=34; f=giusu(T,.9,.45,1.3,.25); B=[A([0,.5,.1])]*N
     def p(i):
-        s=f(i*T/N); g=-42-48*s; r=radians(-g)               # inclinazione del busto: -90 = orizzontale
-        l=.40; y=.520-l*cos(r); z=-.36+l*sin(r)+.062*(1-s)
+        s=f(i*T/N); g=-GH-(90-GH)*s; r=radians(-g)               # inclinazione del busto: -90 = orizzontale
+        l=.40; y=.520-l*cos(r); z=-.36+l*sin(r)+.062*(1-s)*(90-GH)/48
         b=B[i]
         return testo({'bacino':(0,y,z),'bacino_pitch':g,'schiena':4-4*s,'testa':20-2*s,'mani_mondo':(.36,b[1],b[2]),'respiro':1-s})
     testa=f'''# hip thrust: schiena sulla panca, bilanciere sul bacino, i glutei lo spingono in alto
@@ -229,17 +243,27 @@ pezzo mani tubo 0.73 0 0 0.78 0 0 0.21 nero
 pezzo mani tubo -0.80 0 0 -0.78 0 0 0.130 rosso
 pezzo mani tubo 0.78 0 0 0.80 0 0 0.130 rosso'''
     scrivi('hip_thrust',testa,N,T,p); P,tri,G=esporta('hip_thrust',N); D=[]
-    for i in range(N):                                      # il cuscino sta nella piega dell'anca: bisettrice tra pancia e coscia, a contatto con la pelle
-        H=(G[i,2,0]+G[i,3,0])/2; K_=(G[i,2,1]+G[i,3,1])/2; g=radians(42+48*f(i*T/N)); su=A([0,cos(g),-sin(g)]); d=nr(su+nr((K_-H)*A([0,1,1])))
-        fr=A([0,sin(g),cos(g)]); d=d if d@fr>0 else -d
-        d=nr(d+fr*.6) if abs(su@nr(K_-H))>.9 else d
-        V=P[i][np.concatenate([tri[0],tri[30],tri[31]])].reshape(-1,3); V=V[abs(V[:,0])<.21][:,1:]
-        x=.40
-        while x>.05 and np.linalg.norm(V-(H+d*x)[1:],axis=1).min()>CUSCINO-.004: x-=.001
-        D.append((H,d,x))
-    for i in range(N): B[i]=D[i][0]+D[i][1]*D[i][2]
-    scrivi('hip_thrust',testa,N,T,p); print('altezza del cuscino sulla piega',[round(x[2],3) for x in D],[x[1].round(2).tolist()[1:] for x in D[::4]])
-CUSCINO=.042
+    XS=(.004,.04,.08,.11,.14)
+    def taglio(V,x):                                        # punti della pelle nel piano a distanza x dalla mezzeria
+        s=V[...,0]-x; q=[]
+        for a,b in((0,1),(1,2),(2,0)):
+            k=s[:,a]*s[:,b]<0; u,v=V[k,a],V[k,b]; q.append((u+(v-u)*(s[k,a]/(s[k,a]-s[k,b]))[:,None])[:,1:])
+        return np.concatenate(q)
+    for i in range(N):                                      # il cuscino poggia all'attaccatura delle anche: nel punto dove tocca insieme pancia e cosce
+        Q=[taglio(P[i][np.concatenate([tri[0],tri[30],tri[31]])],x) for x in XS]; H=G[i,2,0][1:]; s=f(i*T/N); D.append((Q,H,s))
+    def poggia(Q,H,a):
+        d=A([sin(radians(a)),cos(radians(a))]); m=.32
+        while min(np.linalg.norm(q-(H+d*m),axis=1).min() for q in Q)>CUSCINO-.003 and m>.08: m-=.0005
+        return H+d*m,[round(float(np.linalg.norm(q-(H+d*m),axis=1).min()-CUSCINO)*100,1) for q in Q]
+    AN=[]
+    for Q,H,s in D[:14]:
+        r_=[(sum(max(0,x) for x in poggia(Q,H,a)[1]),a) for a in range(62,100,1)]; AN.append((s,min(r_)[1]))
+    c1=np.polyfit([a for a,_ in AN],[b for _,b in AN],1); print('angolo',c1.round(1))
+    for i,(Q,H,s) in enumerate(D):
+        c,g=poggia(Q,H,float(np.polyval(c1,s))); B[i]=A([0,*c])
+        if i%3==0: print(i,'spazio tra cuscino e pelle (cm) dal centro in fuori',g)
+    scrivi('hip_thrust',testa,N,T,p)
+CUSCINO=.042; GH=50
 
 def pistol_squat():
     T=4.6; N=66; f=giusu(T,1.9,.2,1.6,.3)
