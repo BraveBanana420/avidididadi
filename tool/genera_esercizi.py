@@ -731,6 +731,7 @@ DIFFICOLTA = {id_: voto for voto, ids in {
         Thigh_Adductor Band_Clamshell Butterfly Calf_Press_On_The_Leg_Press_Machine
         Seated_Calf_Raise Standing_Calf_Raises
         Bodyweight_Calf_Raise
+        Assisted_Squat Assisted_Lunge
     ''',
     2: '''
         Bodyweight_Squat Wall_Sit Bodyweight_Reverse_Lunge Glute_Kickback Dead_Bug Bird_Dog
@@ -744,6 +745,7 @@ DIFFICOLTA = {id_: voto for voto, ids in {
         Band_Pull_Apart External_Rotation_with_Band Lateral_Raise_-_With_Bands
         Weighted_Hip_Raise Cable_Crunch Band_Squat Weighted_Crunches Dumbbell_Side_Bend
         Prone_Y_Raise Prone_T_Raise Prone_W_Raise Knee_Side_Plank
+        Bodyweight_Good_Morning
     ''',
     3: '''
         Bodyweight_Forward_Lunge Reverse_Table Flutter_Kicks Plank Reverse_Crunch
@@ -2090,6 +2092,39 @@ NUOVI = [
         'Όρθιος, πόδια στο άνοιγμα των γοφών, χέρια στο πλάι του σώματος και ώμοι χαλαροί. Φέρε αργά το πηγούνι προς το στήθος.',
         'Σχημάτισε έναν αργό κύκλο με το κεφάλι: αυτί προς τον δεξιό ώμο, κεφάλι πίσω, αυτί προς τον αριστερό ώμο και ξανά κάτω. Μετά κάνε τον κύκλο προς την άλλη κατεύθυνση.',
         'Άλλαζε κατεύθυνση χωρίς να πιέζεις και χωρίς να σηκώνεις τους ώμους. Αν το κεφάλι πίσω σε ενοχλεί ή σου φέρνει ζάλη, κάνε μόνο τον μισό κύκλο μπροστά.']),
+    ('Assisted_Squat', ('Squat assistito', 'Assisted Squats', 'Υποβοηθούμενα καθίσματα'), '', 'squat', 'principiante',
+     ['quadriceps'], ['gluteal', 'hamstring'], [
+        'In piedi, piedi larghi come le spalle e punte appena in fuori. Appoggia le mani sulle cosce.',
+        'Scendi portando il bacino indietro, con i talloni a terra e la schiena dritta. Le mani restano sulle cosce e reggono parte del peso.',
+        'Risali spingendo con le gambe e aiutandoti con le mani. Più spingi con le mani, più è facile.'], [
+        'Stand with your feet shoulder-width apart, toes slightly out. Rest your hands on your thighs.',
+        'Lower yourself by moving your hips back, heels on the floor and back straight. Keep your hands on your thighs to take some of the weight.',
+        'Stand up by pushing with your legs and helping with your hands. The more you push with your hands, the easier it gets.'], [
+        'Όρθια στάση, πόδια στο άνοιγμα των ώμων και μύτες ελαφρώς προς τα έξω. Ακούμπησε τα χέρια στους μηρούς.',
+        'Κατέβα πηγαίνοντας τη λεκάνη πίσω, με τις φτέρνες στο πάτωμα και την πλάτη ίσια. Τα χέρια μένουν στους μηρούς και κρατούν μέρος του βάρους.',
+        'Ανέβα σπρώχνοντας με τα πόδια και βοηθώντας με τα χέρια. Όσο περισσότερο σπρώχνεις με τα χέρια, τόσο πιο εύκολο γίνεται.']),
+    ('Assisted_Lunge', ('Affondi assistiti', 'Assisted Lunges', 'Υποβοηθούμενες προβολές'), '', 'affondo', 'principiante',
+     ['quadriceps'], ['gluteal', 'hamstring', 'calves'], [
+        'In piedi, piedi larghi come le anche e mani sulle cosce. Fai un passo lungo in avanti.',
+        'Scendi piano e porta tutte e due le mani sulla coscia davanti, finché il ginocchio dietro tocca terra con delicatezza. Il busto resta dritto.',
+        'Spingi con il piede davanti e con le mani per tornare in piedi. Alterna le gambe a ogni ripetizione.'], [
+        'Stand with your feet hip-width apart and your hands on your thighs. Take a long step forward.',
+        'Lower slowly and bring both hands onto your front thigh, until your back knee gently touches the floor. Keep your torso upright.',
+        'Push with your front foot and your hands to stand back up. Alternate legs with every rep.'], [
+        'Όρθια στάση, πόδια στο άνοιγμα των γοφών και χέρια στους μηρούς. Κάνε ένα μεγάλο βήμα μπροστά.',
+        'Κατέβα αργά και φέρε και τα δύο χέρια στον μπροστινό μηρό, μέχρι το πίσω γόνατο να ακουμπήσει απαλά στο πάτωμα. Ο κορμός μένει όρθιος.',
+        'Σπρώξε με το μπροστινό πόδι και με τα χέρια για να σηκωθείς. Άλλαζε πόδι σε κάθε επανάληψη.']),
+    ('Bodyweight_Good_Morning', ('Good morning a corpo libero', 'Bodyweight Good Mornings', 'Good morning με βάρος σώματος'), '', 'cerniera', 'principiante',
+     ['hamstring'], ['gluteal', 'lower-back', 'adductors'], [
+        'In piedi, gambe larghe e ginocchia appena morbide. Tendi le braccia in alto, vicino alle orecchie.',
+        'Porta il bacino indietro e piega il busto in avanti, con la schiena dritta e le braccia in linea. Fermati quando il busto è quasi orizzontale o quando senti tirare dietro le cosce.',
+        'Risali stringendo i glutei, senza inarcare la schiena. Se è troppo, tieni le mani sui fianchi.'], [
+        'Stand with your legs wide and your knees slightly soft. Reach your arms overhead, close to your ears.',
+        'Move your hips back and bend your torso forward, back straight and arms in line with it. Stop when your torso is almost horizontal or when you feel a stretch behind your thighs.',
+        "Come back up by squeezing your glutes, without arching your back. If it's too hard, keep your hands on your hips."], [
+        'Όρθια στάση, πόδια ανοιχτά και γόνατα ελάχιστα λυγισμένα. Τέντωσε τα χέρια ψηλά, κοντά στα αυτιά.',
+        'Πήγαινε τη λεκάνη πίσω και λύγισε τον κορμό μπροστά, με ίσια πλάτη και τα χέρια στην ίδια ευθεία. Σταμάτα όταν ο κορμός είναι σχεδόν οριζόντιος ή όταν νιώσεις τέντωμα πίσω στους μηρούς.',
+        'Ανέβα σφίγγοντας τους γλουτούς, χωρίς να καμπυλώνεις την πλάτη. Αν είναι δύσκολο, κράτα τα χέρια στη μέση.']),
 ]
 
 

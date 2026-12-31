@@ -10202,5 +10202,112 @@
   ],
   "immagini": [],
   "nuovo": true
+ },
+ {
+  "id": "Assisted_Squat",
+  "nome": "Squat assistito",
+  "nome_en": "Assisted Squats",
+  "nome_el": "Υποβοηθούμενα καθίσματα",
+  "tipo": "forza",
+  "schema": "squat",
+  "livello": "principiante",
+  "difficolta": 1,
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "hamstring"
+  ],
+  "istruzioni": [
+   "In piedi, piedi larghi come le spalle e punte appena in fuori. Appoggia le mani sulle cosce.",
+   "Scendi portando il bacino indietro, con i talloni a terra e la schiena dritta. Le mani restano sulle cosce e reggono parte del peso.",
+   "Risali spingendo con le gambe e aiutandoti con le mani. Più spingi con le mani, più è facile."
+  ],
+  "istruzioni_en": [
+   "Stand with your feet shoulder-width apart, toes slightly out. Rest your hands on your thighs.",
+   "Lower yourself by moving your hips back, heels on the floor and back straight. Keep your hands on your thighs to take some of the weight.",
+   "Stand up by pushing with your legs and helping with your hands. The more you push with your hands, the easier it gets."
+  ],
+  "istruzioni_el": [
+   "Όρθια στάση, πόδια στο άνοιγμα των ώμων και μύτες ελαφρώς προς τα έξω. Ακούμπησε τα χέρια στους μηρούς.",
+   "Κατέβα πηγαίνοντας τη λεκάνη πίσω, με τις φτέρνες στο πάτωμα και την πλάτη ίσια. Τα χέρια μένουν στους μηρούς και κρατούν μέρος του βάρους.",
+   "Ανέβα σπρώχνοντας με τα πόδια και βοηθώντας με τα χέρια. Όσο περισσότερο σπρώχνεις με τα χέρια, τόσο πιο εύκολο γίνεται."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Assisted_Lunge",
+  "nome": "Affondi assistiti",
+  "nome_en": "Assisted Lunges",
+  "nome_el": "Υποβοηθούμενες προβολές",
+  "tipo": "forza",
+  "schema": "affondo",
+  "livello": "principiante",
+  "difficolta": 1,
+  "attrezzi": [],
+  "muscoli": [
+   "quadriceps"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "hamstring",
+   "calves"
+  ],
+  "istruzioni": [
+   "In piedi, piedi larghi come le anche e mani sulle cosce. Fai un passo lungo in avanti.",
+   "Scendi piano e porta tutte e due le mani sulla coscia davanti, finché il ginocchio dietro tocca terra con delicatezza. Il busto resta dritto.",
+   "Spingi con il piede davanti e con le mani per tornare in piedi. Alterna le gambe a ogni ripetizione."
+  ],
+  "istruzioni_en": [
+   "Stand with your feet hip-width apart and your hands on your thighs. Take a long step forward.",
+   "Lower slowly and bring both hands onto your front thigh, until your back knee gently touches the floor. Keep your torso upright.",
+   "Push with your front foot and your hands to stand back up. Alternate legs with every rep."
+  ],
+  "istruzioni_el": [
+   "Όρθια στάση, πόδια στο άνοιγμα των γοφών και χέρια στους μηρούς. Κάνε ένα μεγάλο βήμα μπροστά.",
+   "Κατέβα αργά και φέρε και τα δύο χέρια στον μπροστινό μηρό, μέχρι το πίσω γόνατο να ακουμπήσει απαλά στο πάτωμα. Ο κορμός μένει όρθιος.",
+   "Σπρώξε με το μπροστινό πόδι και με τα χέρια για να σηκωθείς. Άλλαζε πόδι σε κάθε επανάληψη."
+  ],
+  "immagini": [],
+  "nuovo": true
+ },
+ {
+  "id": "Bodyweight_Good_Morning",
+  "nome": "Good morning a corpo libero",
+  "nome_en": "Bodyweight Good Mornings",
+  "nome_el": "Good morning με βάρος σώματος",
+  "tipo": "forza",
+  "schema": "cerniera",
+  "livello": "principiante",
+  "difficolta": 2,
+  "attrezzi": [],
+  "muscoli": [
+   "hamstring"
+  ],
+  "muscoli_secondari": [
+   "gluteal",
+   "lower-back",
+   "adductors"
+  ],
+  "istruzioni": [
+   "In piedi, gambe larghe e ginocchia appena morbide. Tendi le braccia in alto, vicino alle orecchie.",
+   "Porta il bacino indietro e piega il busto in avanti, con la schiena dritta e le braccia in linea. Fermati quando il busto è quasi orizzontale o quando senti tirare dietro le cosce.",
+   "Risali stringendo i glutei, senza inarcare la schiena. Se è troppo, tieni le mani sui fianchi."
+  ],
+  "istruzioni_en": [
+   "Stand with your legs wide and your knees slightly soft. Reach your arms overhead, close to your ears.",
+   "Move your hips back and bend your torso forward, back straight and arms in line with it. Stop when your torso is almost horizontal or when you feel a stretch behind your thighs.",
+   "Come back up by squeezing your glutes, without arching your back. If it's too hard, keep your hands on your hips."
+  ],
+  "istruzioni_el": [
+   "Όρθια στάση, πόδια ανοιχτά και γόνατα ελάχιστα λυγισμένα. Τέντωσε τα χέρια ψηλά, κοντά στα αυτιά.",
+   "Πήγαινε τη λεκάνη πίσω και λύγισε τον κορμό μπροστά, με ίσια πλάτη και τα χέρια στην ίδια ευθεία. Σταμάτα όταν ο κορμός είναι σχεδόν οριζόντιος ή όταν νιώσεις τέντωμα πίσω στους μηρούς.",
+   "Ανέβα σφίγγοντας τους γλουτούς, χωρίς να καμπυλώνεις την πλάτη. Αν είναι δύσκολο, κράτα τα χέρια στη μέση."
+  ],
+  "immagini": [],
+  "nuovo": true
  }
 ]

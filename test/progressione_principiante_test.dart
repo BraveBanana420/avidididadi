@@ -296,6 +296,25 @@ void main() {
       ], genera(livello: 'intermedio'));
     }
 
+    test('chi comincia trova squat e affondi con le mani sulle cosce', () {
+      final gambe = [
+        for (final p in genera(livello: 'principiante'))
+          if (perId[p.esercizio] case final e?
+              when p.fase == 'principale' && e.corpoLibero)
+            e,
+      ];
+      final id = {for (final e in gambe) e.id};
+      expect(id, contains('Assisted_Squat'));
+      expect(id, contains('Bodyweight_Good_Morning'));
+      // Sono il gradino sotto le versioni normali.
+      int voto(String id) => perId[id]!.difficolta;
+      expect(voto('Assisted_Squat'), lessThan(voto('Bodyweight_Squat')));
+      expect(
+        voto('Assisted_Lunge'),
+        lessThan(voto('Bodyweight_Reverse_Lunge')),
+      );
+    });
+
     test('sette ripetizioni invece di dieci: un esercizio più facile', () {
       final d = giorno(0, 0);
       final x = spinta(genera(livello: 'intermedio'), d);

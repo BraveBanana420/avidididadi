@@ -372,6 +372,9 @@ const avatarNellApp = <String, AvatarEsercizio>{
   'Knee_Push_Up': AvatarEsercizio('piegamenti_ginocchia', 'muscoli'),
   'Knee_Side_Plank': AvatarEsercizio('plank_laterale_ginocchia', 'muscoli'),
   'Neck_Rolls': AvatarEsercizio('rotazioni_collo', 'muscoli'),
+  'Assisted_Squat': AvatarEsercizio('squat_assistito', 'muscoli'),
+  'Assisted_Lunge': AvatarEsercizio('affondi_assistiti', 'muscoli'),
+  'Bodyweight_Good_Morning': AvatarEsercizio('good_morning_libero', 'muscoli'),
   'Weighted_Single_Leg_Hip_Raise': AvatarEsercizio(
     'ponte_gamba_disco',
     'muscoli',
