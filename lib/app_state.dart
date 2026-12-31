@@ -3222,6 +3222,36 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  /// La seduta di forza registrata con l'app dietro a [s]: quella mostrata può
+  /// essere la copia dell'orologio o di intervals.icu, ma i blocchi fatti
+  /// stanno sotto l'id dell'app. Null se l'app non l'ha registrata.
+  Sessione? forzaApp(Sessione s) {
+    if (s.id.startsWith('app-')) return s;
+    Duration distanza(Sessione x) => x.inizio == null || s.inizio == null
+        ? const Duration(days: 1)
+        : x.inizio!.difference(s.inizio!).abs();
+    final sue =
+        storicoCsv
+            .where(
+              (x) =>
+                  x.fonte == fonteApp &&
+                  x.data == soloData(s.data) &&
+                  stessoSport(x.sport, 'Forza'),
+            )
+            .toList()
+          ..sort((a, b) => distanza(a).compareTo(distanza(b)));
+    return sue.firstOrNull;
+  }
+
+  /// Gli esercizi del circuito fatto in [s], dal suo nome. Vuoti se non era un
+  /// circuito o se non c'è più.
+  List<EsercizioScheda> eserciziCircuitoDi(Sessione s) {
+    final app = forzaApp(s);
+    if (app == null || app.note.isEmpty) return const [];
+    return circuiti.where((c) => c.nome == app.note).firstOrNull?.esercizi ??
+        const [];
+  }
+
   /// I giri dell'orologio di un'attività di intervals.icu: la copia già
   /// letta, altrimenti dal file originale (una volta sola: se non ha giri si
   /// segna e non si riscarica).

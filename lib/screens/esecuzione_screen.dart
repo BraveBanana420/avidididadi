@@ -1652,13 +1652,17 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
       await widget.state.registraSvolta(fatta);
       // I blocchi uno per uno: nel riepilogo, divisi in sezioni come la seduta
       // prevista. L'attività libera ha un blocco solo: non servono.
-      if (_trattiCompleti && !widget.libera) {
+      // Ripresa a metà: nella forza bastano i tempi, senza orari né battito.
+      final forza = stessoSport(widget.sport, 'Forza');
+      if ((_trattiCompleti || forza) && !widget.libera) {
         await widget.state.salvaIntervalliApp(
           id,
           intervalliDaTratti(
             blocchi,
-            _tratti,
-            fc: _serieFc,
+            _trattiCompleti
+                ? _tratti
+                : trattiDaTempi(tempi, fatta.inizio ?? fatta.data),
+            fc: _trattiCompleti ? _serieFc : const [],
             potenza: _seriePotenza,
             // Bici: i watt da tenere di ogni blocco, per il riepilogo.
             zone: _bici ? _zonePotenza : null,
