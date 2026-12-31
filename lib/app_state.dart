@@ -1275,6 +1275,7 @@ class AppState extends ChangeNotifier {
             lungo: !profilo.senzaLungo,
             ftpBici: ftpBici,
             rampaBici: usaRullo,
+            vascaM: _vascaM,
           );
     // Le schede scritte a mano, dove valgono, al posto delle sedute preparate.
     var nuovo = generato;
@@ -2523,6 +2524,11 @@ class AppState extends ChangeNotifier {
     }
     return out;
   }
+
+  /// La vasca dell'ultima nuotata scritta a mano (25 m se non si sa).
+  int get _vascaM => nuotate.isEmpty
+      ? 25
+      : nuotate.reduce((a, b) => b.data.isBefore(a.data) ? a : b).lunghezzaM;
 
   /// Passo di riferimento in piscina (s/100 m): mediana del passo della parte
   /// principale nelle ultime 3 nuotate (dal feedback o stimato), oppure quello

@@ -608,6 +608,32 @@ class WorkoutStep {
     this.minutiCircuito = 0,
   });
 
+  /// Lo stesso passo con altre distanze (es. in vasche intere).
+  WorkoutStep copyWith({String? nome, String? serie, String? distanzaM}) =>
+      WorkoutStep(
+        id: id,
+        sport: sport,
+        nome: nome ?? this.nome,
+        durataTot: durataTot,
+        ordine: ordine,
+        fase: fase,
+        descrizione: descrizione,
+        serie: serie ?? this.serie,
+        ripetizioni: ripetizioni,
+        distanzaM: distanzaM ?? this.distanzaM,
+        durataMin: durataMin,
+        intensita: intensita,
+        recuperoS: recuperoS,
+        note: note,
+        esercizio: esercizio,
+        kg: kg,
+        obiettivo2: obiettivo2,
+        circuito: circuito,
+        recuperoGiriS: recuperoGiriS,
+        modoCircuito: modoCircuito,
+        minutiCircuito: minutiCircuito,
+      );
+
   /// Lo stesso passo sotto un altro id (es. la seduta spostata a un altro giorno).
   /// [ordine] se cambia anche il suo posto nella seduta.
   WorkoutStep conId(String nuovo, {int? ordine}) => WorkoutStep(

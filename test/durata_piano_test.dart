@@ -17,7 +17,7 @@ final _lunedi = DateTime(2026, 12, 28);
 
 PianoEndurance _genera(String sport, {int minuti = 30}) => generaPianoEndurance(
   piano: [
-    for (var w = 0; w < 28; w++)
+    for (var w = 0; w < 32; w++)
       for (final g in [0, 2, 5])
         PianoRiga(
           data: DateTime(2026, 12, 28 + 7 * w + g),
@@ -74,7 +74,9 @@ void main() {
     expect(tipo(15), 'Lento');
     expect(tipo(16), 'Allunghi');
     expect(tipo(20), 'Fartlek');
-    expect(tipo(25), 'Tempo run');
+    // Finite le tappe comincia il primo tema di chi è già allenato.
+    expect(tipo(25), 'Fartlek');
+    expect(tipo(29), 'Tempo run');
   });
 
   test('corsa e cammino: la seduta dura circa quanto deve', () {
