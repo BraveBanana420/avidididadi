@@ -1012,8 +1012,18 @@ class AppState extends ChangeNotifier {
     bool avanzata = false,
     int settimane = settimanePianoPredefinite,
     bool nuovo = false,
+    // Gli attrezzi per la forza; null se non è stato chiesto.
+    Attrezzatura? conAttrezzi,
   }) async {
     final oggi = soloData(DateTime.now());
+    if (conAttrezzi != null) {
+      attrezzatura = conAttrezzi;
+      await Storage.write(
+        'attrezzatura.csv',
+        attrezzaturaHeader,
+        attrezzaturaRighe(attrezzatura),
+      );
+    }
     if (nome.trim().isNotEmpty) profilo.nome = nome.trim();
     profilo.benvenuto = true;
     profilo.attivita = sport.toSet();
@@ -1106,7 +1116,24 @@ class AppState extends ChangeNotifier {
       riposoOggi: piano.any(
         (r) => soloData(r.data) == oggi && stessoSport(r.sport, 'Riposo'),
       ),
+      settimana: settimana,
+      piano: piano,
     );
+  }
+
+  /// Sposta un allenamento della settimana tipo in un altro giorno, anche nel
+  /// calendario da oggi in poi. Restituisce quanti giorni sono cambiati.
+  Future<int> spostaAllenamento(Spostamento s) async {
+    final i = settimana.indexWhere(
+      (x) => x.giorno == s.da && stessoSport(x.sport, s.sport),
+    );
+    if (i < 0) return 0;
+    final prima = [...settimana];
+    settimana = [
+      for (final (j, x) in settimana.indexed)
+        j == i ? (Slot.fromRow(x.toRow())..giorno = s.a) : x,
+    ]..sort((a, b) => a.giorno.compareTo(b.giorno));
+    return salvaSettimana(prima: prima);
   }
 
   /// Seduta lunga di corsa e bici accesa o spenta.

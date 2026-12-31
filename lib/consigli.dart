@@ -11,15 +11,39 @@ import 'l10n/vocabolario.dart';
 // Tutto sul telefono, niente assistente. Ogni consiglio dice cosa fare e
 // perché, con il dato che l'ha fatto scattare.
 
-enum TipoConsiglio { recupero, carico, riposo, reintegro, bere, ripresa }
+enum TipoConsiglio {
+  recupero,
+  carico,
+  riposo,
+  reintegro,
+  bere,
+  ripresa,
+  sposta,
+}
 
 /// Un consiglio: [cosa] fare e [perche], con i numeri veri.
 class Consiglio {
   final TipoConsiglio tipo;
   final String cosa;
   final String perche;
-  const Consiglio(this.tipo, this.cosa, this.perche);
+
+  /// Il cambio proposto, da fare con un tocco.
+  final Spostamento? sposta;
+  const Consiglio(this.tipo, this.cosa, this.perche, {this.sposta});
 }
+
+/// Un allenamento della settimana tipo da portare dal giorno [da] al giorno
+/// [a] (1 = lunedì).
+class Spostamento {
+  final String sport;
+  final int da;
+  final int a;
+  const Spostamento(this.sport, this.da, this.a);
+}
+
+/// Quante volte di fila deve saltare lo stesso giorno prima di proporne un
+/// altro: una o due capitano a tutti.
+const volteSaltate = 3;
 
 /// Al massimo tanti consigli insieme: di più non li legge nessuno.
 const consigliMassimi = 2;
@@ -164,10 +188,77 @@ Consiglio? _ripresa(List<Sessione> sessioni, DateTime oggi) {
   );
 }
 
+/// L'allenamento che salta sempre lo stesso giorno, e un giorno libero in cui
+/// invece ci si allena (o l'altro giorno del fine settimana). Null se chi usa
+/// l'app è fermo del tutto: lì il giorno non c'entra.
+Spostamento? daSpostare({
+  required List<Slot> settimana,
+  required List<PianoRiga> piano,
+  required List<Sessione> sessioni,
+  required DateTime oggi,
+}) {
+  final o = soloData(oggi);
+  final da = DateTime(o.year, o.month, o.day - 7 * volteSaltate);
+  final recenti = [
+    for (final s in sessioni)
+      if (!soloData(s.data).isBefore(da) && soloData(s.data).isBefore(o)) s,
+  ];
+  final date = {for (final s in recenti) soloData(s.data)};
+  if (date.length < volteSaltate) return null;
+  final occupati = {for (final s in settimana) s.giorno};
+  int volte(int g) => date.where((d) => d.weekday == g).length;
+  final liberi = [
+    for (var g = 1; g <= 7; g++)
+      if (!occupati.contains(g) &&
+          // Chi si allena il sabato di solito può anche la domenica.
+          (volte(g) >= 2 || g >= 6 && volte(g == 6 ? 7 : 6) >= 2))
+        g,
+  ]..sort((a, b) => volte(b).compareTo(volte(a)));
+  if (liberi.isEmpty) return null;
+  final saltati = [
+    for (final s in settimana)
+      if (!stessoSport(s.sport, 'Riposo') &&
+          volte(s.giorno) == 0 &&
+          piano
+                  .where(
+                    (r) =>
+                        r.data.weekday == s.giorno &&
+                        !r.data.isBefore(da) &&
+                        r.data.isBefore(o) &&
+                        stessoSport(r.sport, s.sport),
+                  )
+                  .length >=
+              volteSaltate)
+        s,
+  ];
+  if (saltati.isEmpty) return null;
+  // Prima lo sport che non si fa mai: è quello che manca di più.
+  final s =
+      saltati
+          .where((x) => !recenti.any((r) => stessoSport(r.sport, x.sport)))
+          .firstOrNull ??
+      saltati.first;
+  return Spostamento(s.sport, s.giorno, liberi.first);
+}
+
+Consiglio? _sposta(Spostamento? s) => s == null
+    ? null
+    : Consiglio(
+        TipoConsiglio.sposta,
+        l10n.cnsSpostaCosa(
+          mostra(s.sport),
+          giornoInFrase(s.da),
+          giornoInFrase(s.a),
+        ),
+        l10n.cnsSpostaPerche(volteSaltate),
+        sposta: s,
+      );
+
 /// I consigli di oggi, dal più importante; al massimo [consigliMassimi].
 /// [previsti] sono le sedute di oggi ancora da fare (senza il riposo),
 /// [riposoOggi] dice se oggi in programma c'è il riposo, [rapporto] è il
-/// carico degli ultimi 7 giorni sulla media delle ultime 4 settimane.
+/// carico degli ultimi 7 giorni sulla media delle ultime 4 settimane,
+/// [settimana] e [piano] servono a capire se un giorno salta sempre.
 List<Consiglio> consigliDelGiorno({
   required List<Sessione> sessioni,
   required List<PianoRiga> previsti,
@@ -175,6 +266,8 @@ List<Consiglio> consigliDelGiorno({
   Prontezza? prontezza,
   double? rapporto,
   bool riposoOggi = false,
+  List<Slot> settimana = const [],
+  List<PianoRiga> piano = const [],
 }) {
   final tutti = [
     _recupero(prontezza, previsti.isNotEmpty),
@@ -183,6 +276,14 @@ List<Consiglio> consigliDelGiorno({
     _reintegro(sessioni, oggi),
     _bere(previsti),
     _ripresa(sessioni, oggi),
+    _sposta(
+      daSpostare(
+        settimana: settimana,
+        piano: piano,
+        sessioni: sessioni,
+        oggi: oggi,
+      ),
+    ),
   ];
   return tutti.whereType<Consiglio>().take(consigliMassimi).toList();
 }

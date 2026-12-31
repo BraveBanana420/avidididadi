@@ -259,6 +259,16 @@ final _gruppi = [
       salta: (g) => g % 11 == 5,
     ),
     const _Persona(
+      'Meg: venti minuti di forza con i manubri',
+      sport: ['Forza'],
+      giorni: 3,
+      minuti: 20,
+      attrezzi: {
+        'manubri': [2, 4, 6, 8, 10],
+      },
+      forza: 8,
+    ),
+    const _Persona(
       'Eli: solo quindici minuti, due sport',
       minuti: 15,
       giorni: 3,

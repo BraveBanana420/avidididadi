@@ -863,6 +863,10 @@ WorkoutStep _passo(
     case 'qualita':
       final tipo = s.fissa && _tipiQualita.contains(s.tipo)
           ? s.tipo
+          // Sotto i venti minuti riscaldamento, tratti veloci e defaticamento
+          // non ci stanno: durerebbe più di quanto c'è scritto.
+          : d < 20
+          ? 'Allunghi'
           : principiante && sb != 3 && fase != Fase.scarico && fase != Fase.gara
           ? (settimane < _fartlekDaZero ? 'Allunghi' : 'Fartlek')
           : switch (fase) {

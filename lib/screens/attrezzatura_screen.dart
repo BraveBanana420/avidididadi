@@ -6,73 +6,72 @@ import '../models.dart';
 import '../widgets.dart';
 import '../l10n/lingua.dart';
 
+/// I pesi che si hanno per [a], scritti a mano; null se si annulla.
+Future<List<double>?> chiediPesi(
+  BuildContext context,
+  Attrezzo a,
+  List<double> attuali,
+) {
+  final c = TextEditingController(text: attuali.map(fmtNum).join(', '));
+  String? errore;
+  return showDialog<List<double>>(
+    context: context,
+    builder: (ctx) => StatefulBuilder(
+      builder: (ctx, aggiorna) {
+        void salva() {
+          final pesi = leggiPesi(c.text);
+          if (pesi.isEmpty) {
+            aggiorna(() => errore = l10n.scriviAlmenoPeso);
+            return;
+          }
+          Navigator.pop(ctx, pesi);
+        }
+
+        final letti = leggiPesi(c.text);
+        return AlertDialog(
+          title: Text(a.nome),
+          content: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              TextField(
+                controller: c,
+                autofocus: true,
+                keyboardType: TextInputType.text,
+                decoration: InputDecoration(
+                  labelText: l10n.pesiDisponibili,
+                  suffixText: 'kg',
+                  helperText: a.aiutoPeso,
+                  helperMaxLines: 3,
+                  errorText: errore,
+                ),
+                onChanged: (_) => aggiorna(() => errore = null),
+                onSubmitted: (_) => salva(),
+              ),
+              const SizedBox(height: 12),
+              // Come sono stati letti i pesi, per accorgersi subito di un errore.
+              Text(
+                letti.isEmpty ? l10n.nessunPeso : l10n.letti(scriviPesi(letti)),
+              ),
+            ],
+          ),
+          actions: [
+            TextButton(
+              onPressed: () => Navigator.pop(ctx),
+              child: Text(l10n.annulla),
+            ),
+            FilledButton(onPressed: salva, child: Text(l10n.salva)),
+          ],
+        );
+      },
+    ),
+  );
+}
+
 /// Scelta dell'attrezzatura disponibile, con i pesi per gli attrezzi che li hanno.
 class AttrezzaturaScreen extends StatelessWidget {
   final AppState state;
   const AttrezzaturaScreen({super.key, required this.state});
-
-  Future<List<double>?> _chiediPesi(
-    BuildContext context,
-    Attrezzo a,
-    List<double> attuali,
-  ) {
-    final c = TextEditingController(text: attuali.map(fmtNum).join(', '));
-    String? errore;
-    return showDialog<List<double>>(
-      context: context,
-      builder: (ctx) => StatefulBuilder(
-        builder: (ctx, aggiorna) {
-          void salva() {
-            final pesi = leggiPesi(c.text);
-            if (pesi.isEmpty) {
-              aggiorna(() => errore = l10n.scriviAlmenoPeso);
-              return;
-            }
-            Navigator.pop(ctx, pesi);
-          }
-
-          final letti = leggiPesi(c.text);
-          return AlertDialog(
-            title: Text(a.nome),
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                TextField(
-                  controller: c,
-                  autofocus: true,
-                  keyboardType: TextInputType.text,
-                  decoration: InputDecoration(
-                    labelText: l10n.pesiDisponibili,
-                    suffixText: 'kg',
-                    helperText: a.aiutoPeso,
-                    helperMaxLines: 3,
-                    errorText: errore,
-                  ),
-                  onChanged: (_) => aggiorna(() => errore = null),
-                  onSubmitted: (_) => salva(),
-                ),
-                const SizedBox(height: 12),
-                // Come sono stati letti i pesi, per accorgersi subito di un errore.
-                Text(
-                  letti.isEmpty
-                      ? l10n.nessunPeso
-                      : l10n.letti(scriviPesi(letti)),
-                ),
-              ],
-            ),
-            actions: [
-              TextButton(
-                onPressed: () => Navigator.pop(ctx),
-                child: Text(l10n.annulla),
-              ),
-              FilledButton(onPressed: salva, child: Text(l10n.salva)),
-            ],
-          );
-        },
-      ),
-    );
-  }
 
   /// In palestra di solito ci sono tutte: si selezionano con un tocco.
   Future<void> _tutteLeMacchine(BuildContext context) async {
@@ -86,7 +85,7 @@ class AttrezzaturaScreen extends StatelessWidget {
     if (!attivo) {
       state.attrezzatura.remove(a.chiave);
     } else if (a.conPeso) {
-      final pesi = await _chiediPesi(context, a, const []);
+      final pesi = await chiediPesi(context, a, const []);
       if (pesi == null) return; // annullato: resta non selezionato
       state.attrezzatura[a.chiave] = pesi;
     } else {
@@ -96,7 +95,7 @@ class AttrezzaturaScreen extends StatelessWidget {
   }
 
   Future<void> _modificaPesi(BuildContext context, Attrezzo a) async {
-    final pesi = await _chiediPesi(
+    final pesi = await chiediPesi(
       context,
       a,
       state.attrezzatura[a.chiave] ?? [],

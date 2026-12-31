@@ -2,7 +2,9 @@ import 'dart:io';
 
 import 'package:allenamenti_app/app_state.dart';
 import 'package:allenamenti_app/carico.dart';
+import 'package:allenamenti_app/consigli.dart';
 import 'package:allenamenti_app/csv.dart';
+import 'package:allenamenti_app/esercizi.dart';
 import 'package:allenamenti_app/generatore_endurance.dart';
 import 'package:allenamenti_app/models.dart';
 import 'package:allenamenti_app/profilo.dart';
@@ -181,6 +183,22 @@ void main() {
     expect(Profilo.da(t).pianoSettimane, 4);
   });
 
+  test('una corsa di 15 minuti ne dura 15, anche se è di qualità', () {
+    final p = _genera('Corsa', minuti: 15);
+    final corse = <String, List<WorkoutStep>>{};
+    for (final x in p.passi) {
+      (corse[x.id] ??= []).add(x);
+    }
+    final brevi = corse.values.where((c) => c.first.durataTot < 20);
+    expect(brevi, isNotEmpty);
+    for (final c in brevi) {
+      expect(
+        c.map((x) => x.nome).first,
+        isNot(anyOf(contains('Tempo run'), contains('Fartlek'))),
+      );
+    }
+  });
+
   group('nell\'app', () {
     TestWidgetsFlutterBinding.ensureInitialized();
     late Directory dati;
@@ -254,6 +272,45 @@ void main() {
       final prima = nuove.firstWhere((r) => !r.data.isBefore(lunedi));
       expect(corsa(s, prima), '3'); // la quinta settimana, non l'ottava
     });
+
+    test('gli attrezzi scelti all\'inizio entrano nel piano', () async {
+      final s = AppState()..esercizi = await caricaEsercizi();
+      await s.configuraDaZero(
+        nome: 'Marco',
+        sport: ['Forza'],
+        giorni: 3,
+        minuti: 30,
+        livello: 'principiante',
+        conAttrezzi: {
+          'manubri': [4, 6, 8],
+        },
+      );
+      expect(s.attrezzatura.keys, ['manubri']);
+      expect(s.workout.any((p) => p.note.contains('kg')), true);
+      expect(
+        attrezzaturaDa(await Storage.readTabella('attrezzatura.csv')).keys,
+        ['manubri'],
+      );
+    });
+
+    test(
+      'la forza che salta si sposta con un tocco, anche in calendario',
+      () async {
+        final s = await configura(sport: ['Corsa', 'Forza']);
+        final forza = s.settimana.singleWhere((x) => x.sport == 'Forza');
+        final n = await s.spostaAllenamento(
+          Spostamento('Forza', forza.giorno, 7),
+        );
+        expect(n, greaterThan(0));
+        expect(s.settimana.singleWhere((x) => x.sport == 'Forza').giorno, 7);
+        final oggi = soloData(DateTime.now());
+        final prossime = s.piano.where(
+          (r) => r.sport == 'Forza' && r.data.isAfter(oggi),
+        );
+        expect(prossime, isNotEmpty);
+        expect(prossime.every((r) => r.data.weekday == 7), true);
+      },
+    );
 
     test('piano nuovo: si riparte, ma le preferenze restano', () async {
       final s = await configura(sport: ['Corsa', 'Forza'], settimane: 12);

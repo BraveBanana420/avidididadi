@@ -8643,4 +8643,35 @@ class AppLocalizationsEl extends AppLocalizations {
   String prossimaVoltaEsercizio(Object p0, Object p1, Object p2, Object p3) {
     return '$p0, $p1: $p2 (σήμερα $p3).';
   }
+
+  @override
+  String cnsSpostaCosa(Object p0, Object p1, Object p2) {
+    return '$p0: μετακίνησε την προπόνηση από $p1 σε $p2.';
+  }
+
+  @override
+  String cnsSpostaPerche(Object p0) {
+    return 'την παρέλειψες τις τελευταίες $p0 φορές, αλλά άλλες μέρες προπονείσαι.';
+  }
+
+  @override
+  String get cnsSpostaTasto => 'Μετακίνηση';
+
+  @override
+  String cnsSpostaFatto(Object p0, Object p1) {
+    return 'Έγινε: $p0 τώρα είναι $p1.';
+  }
+
+  @override
+  String get bnvAttrezziTitolo => 'Τι έχεις για τη δύναμη;';
+
+  @override
+  String get bnvAttrezziAiuto =>
+      'Αν δεν έχεις τίποτα, προχώρα: όλα γίνονται με το βάρος του σώματος. Το αλλάζεις από το Προφίλ όποτε θέλεις.';
+
+  @override
+  String get bnvPalestra => 'Πάω γυμναστήριο';
+
+  @override
+  String get bnvPalestraAiuto => 'Μηχανήματα, αλτήρες και μπάρα';
 }

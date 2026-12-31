@@ -95,6 +95,16 @@ void main() {
       expect(giorniSubito(9), 6);
     });
 
+    test('la palestra aggiunge le macchine e tiene i pesi già scritti', () {
+      final a = conPalestra({
+        'manubri': [5],
+      });
+      expect(a['manubri'], [5]);
+      expect(haPalestra(a), true);
+      expect(a.containsKey('leg_press'), true);
+      expect(haPalestra({'panca': []}), false);
+    });
+
     test('nessuno sport, nessun giorno', () {
       expect(settimanaDa(sport: [], giorni: 3, minuti: 30), isEmpty);
     });

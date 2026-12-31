@@ -1,8 +1,11 @@
 import 'package:flutter/material.dart';
 
 import '../app_state.dart';
+import '../avviso.dart';
 import '../consigli.dart';
 import '../l10n/lingua.dart';
+import '../l10n/vocabolario.dart';
+import '../models.dart';
 import '../pulse.dart';
 
 /// In Oggi: il consiglio del giorno, con cosa fare e perché. Si spegne dal
@@ -18,7 +21,18 @@ class ConsiglioDelGiorno extends StatelessWidget {
     TipoConsiglio.reintegro: Icons.restaurant_rounded,
     TipoConsiglio.bere: Icons.water_drop_rounded,
     TipoConsiglio.ripresa: Icons.replay_rounded,
+    TipoConsiglio.sposta: Icons.event_repeat_rounded,
   };
+
+  Future<void> _sposta(BuildContext context, Spostamento s) async {
+    final messenger = ScaffoldMessenger.of(context);
+    await state.spostaAllenamento(s);
+    messenger.showSnackBar(
+      avviso(
+        content: Text(l10n.cnsSpostaFatto(mostra(s.sport), giornoInFrase(s.a))),
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -74,6 +88,12 @@ class ConsiglioDelGiorno extends StatelessWidget {
                             color: scheme.onSurfaceVariant,
                           ),
                         ),
+                        if (c.sposta case final s?)
+                          TextButton.icon(
+                            onPressed: () => _sposta(context, s),
+                            icon: const Icon(Icons.check_rounded, size: 18),
+                            label: Text(l10n.cnsSpostaTasto),
+                          ),
                       ],
                     ),
                   ),

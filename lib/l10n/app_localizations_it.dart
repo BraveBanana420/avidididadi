@@ -8607,4 +8607,35 @@ class AppLocalizationsIt extends AppLocalizations {
   String prossimaVoltaEsercizio(Object p0, Object p1, Object p2, Object p3) {
     return '$p0, $p1: $p2 (oggi $p3).';
   }
+
+  @override
+  String cnsSpostaCosa(Object p0, Object p1, Object p2) {
+    return '$p0: sposta l\'allenamento da $p1 a $p2.';
+  }
+
+  @override
+  String cnsSpostaPerche(Object p0) {
+    return 'le ultime $p0 volte l\'hai saltato, ma in altri giorni ti alleni.';
+  }
+
+  @override
+  String get cnsSpostaTasto => 'Sposta';
+
+  @override
+  String cnsSpostaFatto(Object p0, Object p1) {
+    return 'Fatto: $p0 ora è di $p1.';
+  }
+
+  @override
+  String get bnvAttrezziTitolo => 'Cosa hai per la forza?';
+
+  @override
+  String get bnvAttrezziAiuto =>
+      'Se non hai niente vai avanti: si fa tutto a corpo libero. Puoi cambiare dal Profilo quando vuoi.';
+
+  @override
+  String get bnvPalestra => 'Vado in palestra';
+
+  @override
+  String get bnvPalestraAiuto => 'Macchine, manubri e bilanciere';
 }

@@ -14095,6 +14095,54 @@ abstract class AppLocalizations {
   /// In it, this message translates to:
   /// **'{p0}, {p1}: {p2} (oggi {p3}).'**
   String prossimaVoltaEsercizio(Object p0, Object p1, Object p2, Object p3);
+
+  /// No description provided for @cnsSpostaCosa.
+  ///
+  /// In it, this message translates to:
+  /// **'{p0}: sposta l\'allenamento da {p1} a {p2}.'**
+  String cnsSpostaCosa(Object p0, Object p1, Object p2);
+
+  /// No description provided for @cnsSpostaPerche.
+  ///
+  /// In it, this message translates to:
+  /// **'le ultime {p0} volte l\'hai saltato, ma in altri giorni ti alleni.'**
+  String cnsSpostaPerche(Object p0);
+
+  /// No description provided for @cnsSpostaTasto.
+  ///
+  /// In it, this message translates to:
+  /// **'Sposta'**
+  String get cnsSpostaTasto;
+
+  /// No description provided for @cnsSpostaFatto.
+  ///
+  /// In it, this message translates to:
+  /// **'Fatto: {p0} ora è di {p1}.'**
+  String cnsSpostaFatto(Object p0, Object p1);
+
+  /// No description provided for @bnvAttrezziTitolo.
+  ///
+  /// In it, this message translates to:
+  /// **'Cosa hai per la forza?'**
+  String get bnvAttrezziTitolo;
+
+  /// No description provided for @bnvAttrezziAiuto.
+  ///
+  /// In it, this message translates to:
+  /// **'Se non hai niente vai avanti: si fa tutto a corpo libero. Puoi cambiare dal Profilo quando vuoi.'**
+  String get bnvAttrezziAiuto;
+
+  /// No description provided for @bnvPalestra.
+  ///
+  /// In it, this message translates to:
+  /// **'Vado in palestra'**
+  String get bnvPalestra;
+
+  /// No description provided for @bnvPalestraAiuto.
+  ///
+  /// In it, this message translates to:
+  /// **'Macchine, manubri e bilanciere'**
+  String get bnvPalestraAiuto;
 }
 
 class _AppLocalizationsDelegate

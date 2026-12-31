@@ -445,10 +445,27 @@ PianoForza generaPianoForza({
     }
 
     // Parte principale: esercizi in ordine di priorità finché c'è tempo.
-    final minMobilita = (durata * 0.2).round().clamp(6, 12).toInt();
+    // In venti minuti gli allungamenti sono due: il tempo serve agli esercizi.
+    final minMobilita = (durata * 0.2)
+        .round()
+        .clamp(durata < _sedutaMinima ? 4 : 6, 12)
+        .toInt();
     final budget = (durata - _minutiRiscaldamento - minMobilita) * 60;
+    // Con poco tempo si recupera un po' meno e ci sta un esercizio in più; la
+    // forza pura e la massa no, lì il recupero serve.
+    final svelta =
+        durata < _sedutaMinima && par.serie <= 3 && obiettivo != 'ipertrofia';
+    final int recupero = svelta
+        ? math.min(par.recupero, _recuperoBreve)
+        : par.recupero;
+    // Quanti esercizi ci sono comunque, anche se il conto del tempo (largo per
+    // quelli da un lato e poi dall'altro) direbbe di fermarsi.
+    final almeno = svelta && durata >= 20 ? 4 : 3;
     var usato = 0;
     final scelti = <Esercizio>[];
+    // Da cinque sedute in su la stessa parte torna tre volte a settimana: a
+    // ogni ritorno cambiano gli esercizi.
+    final ritorno = settimana.length >= 5 ? k ~/ 2 : null;
     final schemi = [
       for (final s in _sessioni[nomeSessione]!)
         if (!(gambeLeggere && s == 'pliometria')) s,
@@ -465,11 +482,8 @@ PianoForza generaPianoForza({
         [...riscaldamento, ...scelti],
         obiettivo,
         blocco: blocco,
-        // Da cinque sedute in su la stessa parte torna tre volte a settimana:
-        // a ogni ritorno cambiano gli esercizi.
-        sessione:
-            _sessioni.keys.toList().indexOf(nomeSessione) +
-            (settimana.length >= 5 ? k ~/ 2 : 0),
+        sessione: _sessioni.keys.toList().indexOf(nomeSessione),
+        ritorno: ritorno,
         difficoltaPer: difficoltaPer,
         superato: (e) => ultimoDi(e.id)?.esito == EsitoEsercizio.superato,
       );
@@ -529,10 +543,11 @@ PianoForza generaPianoForza({
       // Si conta la seduta intera: in quella di scarico non devono entrare più
       // esercizi, o non sarebbe più leggera.
       final int lavoro = (tenuta ? par.secondi : 45) * (e.lati ? 2 : 1);
-      final int tempo =
-          serieIntere * (lavoro + par.recupero) + _cambioEsercizio;
+      final int tempo = serieIntere * (lavoro + recupero) + _cambioEsercizio;
       // Se questo è troppo lungo, uno più breve dopo può starci ancora.
-      if (scelti.length >= 3 && usato + tempo > budget + durata * 6) continue;
+      if (scelti.length >= almeno && usato + tempo > budget + durata * 6) {
+        continue;
+      }
       usato += tempo;
       scelti.add(e);
 
@@ -587,7 +602,7 @@ PianoForza generaPianoForza({
           serie: '$serie',
           rip: rip,
           intensita: l10n.n10Fatica(par.rpe),
-          recupero: '${par.recupero}',
+          recupero: '$recupero',
           note: note,
         ),
       );
@@ -602,7 +617,7 @@ PianoForza generaPianoForza({
       attrezzatura,
       allenati,
       settimane + k,
-      math.max(3, minMobilita ~/ 2),
+      math.max(durata < _sedutaMinima ? 2 : 3, minMobilita ~/ 2),
     )) {
       passi.add(passo('mobilità', e, rip: durataMobilita(e)));
     }
@@ -614,6 +629,8 @@ PianoForza generaPianoForza({
 
 const _minutiRiscaldamento = 4;
 const _sedutaBreve = 40; // minuti
+const _sedutaMinima = 30; // minuti: sotto, ogni secondo conta
+const _recuperoBreve = 45; // secondi
 const _cambioEsercizio = 15; // secondi per mettersi in posizione
 const _ripetizioniMax = 25; // oltre non ha senso: serve un esercizio più duro
 
@@ -667,10 +684,16 @@ Esercizio? _scegli(
   required int sessione,
   required int Function(String schema, int blocco) difficoltaPer,
   required bool Function(Esercizio) superato,
+  // Con cinque o più sedute: quante volte questa parte è già tornata nella
+  // settimana (null con meno sedute).
+  int? ritorno,
 }) {
   /// Con due sole scelte la terza seduta (C) avrebbe quella della prima (A).
   int turno(int quante) =>
-      (blocco + (quante == 2 && sessione == 2 ? 1 : sessione)) % quante;
+      (blocco +
+          (ritorno ?? 0) +
+          (quante == 2 && sessione == 2 ? 1 : sessione)) %
+      quante;
   final schienaFatta = giaScelti.any((e) => _schienaLibera.contains(e.id));
   for (final s in [
     schema,
@@ -701,6 +724,21 @@ Esercizio? _scegli(
         ? libere.map(difficolta).reduce(math.min)
         : sotto.map(difficolta).reduce(math.max);
     final prime = libere.where((e) => difficolta(e) == cima).toList();
+    if (ritorno != null) {
+      // Il più duro si fa a inizio settimana; nei ritorni gli altri, dal più
+      // difficile in giù e anche se già facili: qui conta non ripetere sempre
+      // lo stesso gesto.
+      final primo = prime[blocco % prime.length];
+      if (ritorno == 0) return primo;
+      final altri = [
+        for (final e in prime)
+          if (e != primo) e,
+      ];
+      for (var d = cima - 1; d > 0 && altri.length < 2; d--) {
+        altri.addAll(libere.where((e) => difficolta(e) == d));
+      }
+      return altri.isEmpty ? primo : altri[(blocco + ritorno) % altri.length];
+    }
     // La prima seduta della settimana ha sempre la variante più difficile tra
     // quelle alla portata; le altre, per variare, anche quella subito sotto.
     if (sessione == 0 || prime.length > 1) {

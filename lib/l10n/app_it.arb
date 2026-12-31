@@ -12575,5 +12575,43 @@
         "type": "Object"
       }
     }
-  }
+  },
+  "cnsSpostaCosa": "{p0}: sposta l'allenamento da {p1} a {p2}.",
+  "@cnsSpostaCosa": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      },
+      "p2": {
+        "type": "Object"
+      }
+    }
+  },
+  "cnsSpostaPerche": "le ultime {p0} volte l'hai saltato, ma in altri giorni ti alleni.",
+  "@cnsSpostaPerche": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "cnsSpostaTasto": "Sposta",
+  "cnsSpostaFatto": "Fatto: {p0} ora è di {p1}.",
+  "@cnsSpostaFatto": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      },
+      "p1": {
+        "type": "Object"
+      }
+    }
+  },
+  "bnvAttrezziTitolo": "Cosa hai per la forza?",
+  "bnvAttrezziAiuto": "Se non hai niente vai avanti: si fa tutto a corpo libero. Puoi cambiare dal Profilo quando vuoi.",
+  "bnvPalestra": "Vado in palestra",
+  "bnvPalestraAiuto": "Macchine, manubri e bilanciere"
 }
