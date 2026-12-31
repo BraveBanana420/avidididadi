@@ -2,6 +2,23 @@
 
 Una sezione per ogni versione distribuita: novità rispetto alla precedente, molto in breve, una riga per punto senza a capo interni (il testo va anche sul Desktop come `Avidididadi-<versione>-novita.txt`).
 
+## 1.9.0
+
+- Piano di forza: gli esercizi seguono le ripetizioni che fai davvero, più facili o più difficili quando serve.
+- Piano di forza: più varietà, con esercizi che ruotano ogni quattro settimane e muscoli allenati in modo più equilibrato.
+- Piano di forza: gli esercizi a corpo libero ormai facili diventano un circuito, invece di aggiungere ripetizioni.
+- Livello: sale anche se arrivi sempre al massimo delle ripetizioni, al massimo una volta al mese e mai subito dopo un dolore.
+- Corsa da zero: si avanza a tappe, un po' ogni settimana, senza restare fermi.
+- Corsa, bici e nuoto: dopo mesi di allenamento il piano continua a cambiare.
+- Nuoto: distanze in vasche intere della tua piscina.
+- Esercizi: 55 nuovi, molti per chi comincia, con animazione e istruzioni.
+- Esercizi: catalogo in ordine alfabetico.
+- Primo avvio: se scegli la forza, dici subito quali attrezzi hai.
+- Oggi: se salti sempre lo stesso giorno, ti propone di spostare l'allenamento.
+- Oggi: se il corpo libero non ti basta più, ti consiglia un attrezzo.
+- Oggi, settimana e widget: contano anche circuiti e brick.
+- Defaticamento: solo allungamenti da fermi, sempre a tempo.
+
 ## 1.8.0
 
 - App molto più leggera: i video degli esercizi si scaricano la prima volta che servono e restano sul telefono, anche dopo gli aggiornamenti.
