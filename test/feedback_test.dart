@@ -102,6 +102,84 @@ void main() {
       expect(r.regolazione, 1);
     });
 
+    group('contano anche le ripetizioni', () {
+      final inizio = DateTime(2026, 9, 1);
+      FeedbackSessione il(
+        int giorno, {
+        int fatica = 7,
+        bool completata = true,
+        bool dolore = false,
+      }) => FeedbackSessione(
+        data: DateTime(2026, 9, 1 + giorno),
+        fatica: fatica,
+        completata: completata,
+        dolore: dolore,
+      );
+      String livello(
+        List<FeedbackSessione> storico, {
+        bool alMassimo = true,
+        String da = 'principiante',
+      }) => regola(
+        storico: storico,
+        faticaObiettivo: 7,
+        regolazione: 0,
+        livello: da,
+        dalCambio: inizio,
+        alMassimo: alMassimo,
+      ).livello;
+
+      test('Gio: voti giusti ma sempre al massimo, sale dopo 28 giorni', () {
+        final voti = [
+          for (final g in [1, 10, 20, 28]) il(g),
+        ];
+        expect(livello(voti), 'intermedio');
+        expect(livello(voti, alMassimo: false), 'principiante');
+        expect(livello(voti.take(3).toList()), 'principiante');
+        expect(livello(voti, da: 'avanzato'), 'avanzato');
+      });
+
+      test('chi fatica o ha dolore non sale per un mese', () {
+        for (final storto in [
+          il(20, fatica: 9),
+          il(20, dolore: true),
+          il(20, completata: false),
+        ]) {
+          expect(
+            livello([il(1), storto, il(25), il(28), il(30)]),
+            'principiante',
+          );
+          expect(livello([storto, il(42), il(45), il(48)]), 'intermedio');
+        }
+        // Una sola seduta dura vale quanto il giorno in cui capita.
+        expect(livello([il(1), il(25), il(30, fatica: 10)]), 'principiante');
+      });
+
+      test('mai subito dopo dolore, neanche con tre "facile" di fila', () {
+        List<FeedbackSessione> dopo(int g) => [
+          il(28, dolore: true),
+          for (var i = 0; i < 3; i++) il(g + i, fatica: 3),
+        ];
+        expect(livello(dopo(30), alMassimo: false), 'principiante');
+        expect(livello(dopo(41), alMassimo: false), 'intermedio');
+      });
+    });
+
+    test('profilo senza data: i 28 giorni partono dal primo feedback', () {
+      final storico = [fb(1, 4), fb(3, 4), fb(5, 4)];
+      expect(partenzaLivello(null, const []), isNull);
+      expect(partenzaLivello(null, storico), DateTime(2026, 9, 30));
+      expect(partenzaLivello(DateTime(2026, 10, 2), storico), fb(2, 1).data);
+      String dopo(List<FeedbackSessione> s) => regola(
+        storico: s,
+        faticaObiettivo: 7,
+        regolazione: 0,
+        livello: 'intermedio',
+        dalCambio: partenzaLivello(null, s),
+      ).livello;
+      expect(dopo(storico), 'intermedio');
+      expect(dopo([...storico, fb(30, 4)]), 'avanzato');
+    });
+
     test('la regolazione resta nei limiti', () {
       final r = regola(
         storico: [fb(19, 2)],
