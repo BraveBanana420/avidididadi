@@ -531,6 +531,11 @@ void main() {
         onPagina: (_) {},
         foto: png,
       ),
+      'classica con dodici esercizi': ImmagineSessione(
+        sessione: camminata,
+        ripetizioni: 508,
+        esercizi: [for (var i = 1; i <= 12; i++) ('Esercizio $i', '4 × 15')],
+      ),
       'classica con la salita': ImmagineSessione(
         sessione: camminata,
         grafico: graficoClassica(
@@ -562,6 +567,29 @@ void main() {
         ),
       ),
     };
+    testWidgets('elenco degli esercizi: sette tutti, dodici con il resto', (
+      t,
+    ) async {
+      Future<void> mostra(int quanti) => t.pumpWidget(
+        MaterialApp(
+          theme: creaTema(Brightness.dark),
+          home: Scaffold(
+            body: ImmagineSessione(
+              sessione: camminata,
+              esercizi: [
+                for (var i = 1; i <= quanti; i++) ('Esercizio $i', '4 × 15'),
+              ],
+            ),
+          ),
+        ),
+      );
+      await mostra(7);
+      expect(find.textContaining('Esercizio'), findsNWidgets(7));
+      expect(find.textContaining('+'), findsNothing);
+      await mostra(12);
+      expect(find.textContaining('Esercizio'), findsNWidgets(9));
+      expect(find.text('+3'), findsOneWidget);
+    });
     for (final (nome, tema) in [
       ('scuro rosso', creaTema(Brightness.dark)),
       ('chiaro rosso', creaTema(Brightness.light)),

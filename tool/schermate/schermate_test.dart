@@ -819,8 +819,12 @@ void main() {
               id: 'c',
               nome: nomeCircuito,
               esercizi: [
-                e('Pushups', '20'),
-                e('Dead_Bug', '12 per lato'),
+                e('Pushups', '15'),
+                e('Superman_Pull', '15'),
+                e('Push-Ups_-_Close_Triceps_Position', '10'),
+                e('Prone_W_Raise', '12'),
+                e('Dead_Bug', '20'),
+                e('Plank_Shoulder_Taps', '20'),
                 e('Mountain_Climbers', '30'),
               ],
             ),
@@ -874,6 +878,7 @@ void main() {
         await _assesta(t, 6);
         await t.tap(find.text('condividi'));
         await _assesta(t, 8);
+        await _foto(t, nome, '44_condividi_esercizi');
         await t.tap(find.text('Poster'));
         await _assesta(t, 8);
         await _foto(t, nome, '43_condividi_senza_ripetizioni');
