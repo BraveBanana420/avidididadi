@@ -2079,6 +2079,17 @@ NUOVI = [
         'Στο πλάι, στηριγμένος στον πήχη με τον αγκώνα κάτω από τον ώμο. Λύγισε τα γόνατα και κράτα τα πέλματα πίσω.',
         'Σήκωσε τη λεκάνη μέχρι το σώμα να είναι ίσιο από το κεφάλι ως τα γόνατα.',
         'Κράτα τη θέση, μετά άλλαξε πλευρά.']),
+    ('Neck_Rolls', ('Rotazioni del collo', 'Neck Rolls', 'Κύκλοι του αυχένα'), '', 'mobilita', 'principiante',
+     ['neck'], ['trapezius'], [
+        'In piedi, piedi larghi come le anche, braccia lungo i fianchi e spalle rilassate. Porta piano il mento verso il petto.',
+        "Disegna un cerchio lento con la testa: orecchio verso la spalla destra, testa indietro, orecchio verso la spalla sinistra e di nuovo giù. Poi rifai il giro nell'altro verso.",
+        'Alterna i due versi senza forzare e senza alzare le spalle. Se la testa indietro dà fastidio o fa girare la testa, fai solo mezzo giro davanti.'], [
+        'Stand with your feet hip-width apart, arms at your sides and shoulders relaxed. Slowly bring your chin towards your chest.',
+        'Draw a slow circle with your head: ear towards your right shoulder, head back, ear towards your left shoulder and down again. Then circle the other way.',
+        'Alternate directions without forcing and without lifting your shoulders. If tilting your head back feels uncomfortable or makes you dizzy, do only the front half of the circle.'], [
+        'Όρθιος, πόδια στο άνοιγμα των γοφών, χέρια στο πλάι του σώματος και ώμοι χαλαροί. Φέρε αργά το πηγούνι προς το στήθος.',
+        'Σχημάτισε έναν αργό κύκλο με το κεφάλι: αυτί προς τον δεξιό ώμο, κεφάλι πίσω, αυτί προς τον αριστερό ώμο και ξανά κάτω. Μετά κάνε τον κύκλο προς την άλλη κατεύθυνση.',
+        'Άλλαζε κατεύθυνση χωρίς να πιέζεις και χωρίς να σηκώνεις τους ώμους. Αν το κεφάλι πίσω σε ενοχλεί ή σου φέρνει ζάλη, κάνε μόνο τον μισό κύκλο μπροστά.']),
 ]
 
 
