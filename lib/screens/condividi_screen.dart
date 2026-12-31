@@ -31,6 +31,7 @@ import '../tema.dart';
 import '../widgets.dart';
 import 'mappa_percorso.dart';
 import 'profilo_allenamento.dart';
+import 'serie_a_mano_screen.dart';
 import '../l10n/lingua.dart';
 import '../l10n/vocabolario.dart';
 
@@ -284,7 +285,12 @@ class _CondividiSessioneState extends State<_CondividiSessione> {
       'Mobilità',
       'Forza',
     ].any((x) => stessoSport(s.sport, x))) {
-      widget.state.intervalliDi(s).then((l) {
+      // Forza: i blocchi stanno con la seduta dell'app, non con la copia
+      // dell'orologio.
+      final fatta = stessoSport(s.sport, 'Forza')
+          ? widget.state.forzaApp(s) ?? s
+          : s;
+      widget.state.intervalliDi(fatta).then((l) {
         if (mounted) setState(() => _tratti = l);
       });
     }
@@ -353,14 +359,14 @@ class _CondividiSessioneState extends State<_CondividiSessione> {
         : (aMano == null ? null : passoNuotatoDaTratti(aMano)) ?? 0;
     final forza = stessoSport(s.sport, 'Forza');
     final serie = forza
-        ? state.serieDel(s.data)
+        ? state.serieSeduta(s, tratti)
         : const <String, List<SerieFatta>>{};
     final kg = serie.values
         .expand((x) => x)
         .fold(0.0, (t, x) => t + x.ripetizioni * x.kg);
     final riepilogo = riepilogoForza(serie, forza ? tratti : const [], [
       if (forza) ...state.esercizi,
-    ]);
+    ], previsti: forza ? state.circuitoDi(s)?.esercizi ?? const [] : const []);
     final esercizi = forza
         ? [for (final e in riepilogo.esercizi) (e.nome, e.serie)]
         : [
@@ -539,6 +545,24 @@ class _CondividiSessioneState extends State<_CondividiSessione> {
           ],
         ),
         const SizedBox(height: 12),
+        // Nessun esercizio trovato: si scrivono a mano, invece di lasciare
+        // l'immagine vuota.
+        if (forza && riepilogo.esercizi.isEmpty) ...[
+          OutlinedButton.icon(
+            onPressed: () async {
+              await Navigator.of(context).push(
+                MaterialPageRoute<void>(
+                  builder: (_) =>
+                      SerieAManoScreen(state: state, giorno: s.data),
+                ),
+              );
+              if (mounted) setState(() {});
+            },
+            icon: const Icon(Icons.fitness_center_rounded),
+            label: Text(l10n.eserciziSerieKg),
+          ),
+          const SizedBox(height: 12),
+        ],
         if (grafica == GraficaCondivisa.mappa) ...[
           Text(l10n.tipoMappa, style: t.titleSmall),
           const SizedBox(height: 8),

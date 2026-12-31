@@ -551,6 +551,26 @@ typedef TrattoApp = ({
   double metri,
 });
 
+/// I tratti dai soli tempi dei blocchi, uno dopo l'altro: per una seduta
+/// interrotta e ripresa, dove gli orari veri di prima non ci sono più.
+List<TrattoApp> trattiDaTempi(Map<int, Duration> tempi, DateTime partenza) {
+  var inizio = partenza;
+  return [
+    for (final k in tempi.keys.toList()..sort())
+      () {
+        final da = inizio;
+        inizio = inizio.add(tempi[k]!);
+        return (
+          blocco: k,
+          inizio: da,
+          fine: inizio,
+          secondi: tempi[k]!.inSeconds,
+          metri: 0.0,
+        );
+      }(),
+  ];
+}
+
 /// La media dei valori tra [da] e [a]; 0 se non ce ne sono.
 int _mediaTra(List<Campione> serie, DateTime da, DateTime a) {
   var somma = 0.0;
