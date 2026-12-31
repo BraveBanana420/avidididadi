@@ -12613,5 +12613,16 @@
   "bnvAttrezziTitolo": "Cosa hai per la forza?",
   "bnvAttrezziAiuto": "Se non hai niente vai avanti: si fa tutto a corpo libero. Puoi cambiare dal Profilo quando vuoi.",
   "bnvPalestra": "Vado in palestra",
-  "bnvPalestraAiuto": "Macchine, manubri e bilanciere"
+  "bnvPalestraAiuto": "Macchine, manubri e bilanciere",
+  "circuitoFacili": "Questi ormai ti riescono facili: di fila e con poco recupero, invece di altre ripetizioni.",
+  "cnsAttrezzoCosa": "Prendi un paio di manubri o degli elastici, se vuoi diventare più forte.",
+  "cnsAttrezzoPerche": "{p0} esercizi a corpo libero ormai ti riescono facili: da qui si cresce soprattutto aggiungendo peso.",
+  "@cnsAttrezzoPerche": {
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "cnsAttrezzoTasto": "Aggiungi un attrezzo"
 }

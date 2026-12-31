@@ -8638,4 +8638,20 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bnvPalestraAiuto => 'Macchine, manubri e bilanciere';
+
+  @override
+  String get circuitoFacili =>
+      'Questi ormai ti riescono facili: di fila e con poco recupero, invece di altre ripetizioni.';
+
+  @override
+  String get cnsAttrezzoCosa =>
+      'Prendi un paio di manubri o degli elastici, se vuoi diventare più forte.';
+
+  @override
+  String cnsAttrezzoPerche(Object p0) {
+    return '$p0 esercizi a corpo libero ormai ti riescono facili: da qui si cresce soprattutto aggiungendo peso.';
+  }
+
+  @override
+  String get cnsAttrezzoTasto => 'Aggiungi un attrezzo';
 }

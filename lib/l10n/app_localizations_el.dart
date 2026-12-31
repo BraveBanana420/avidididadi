@@ -8674,4 +8674,20 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get bnvPalestraAiuto => 'Μηχανήματα, αλτήρες και μπάρα';
+
+  @override
+  String get circuitoFacili =>
+      'Αυτές σου βγαίνουν πια εύκολα: στη σειρά και με λίγη ξεκούραση, αντί για περισσότερες επαναλήψεις.';
+
+  @override
+  String get cnsAttrezzoCosa =>
+      'Πάρε ένα ζευγάρι αλτήρες ή λάστιχα, αν θέλεις να δυναμώσεις.';
+
+  @override
+  String cnsAttrezzoPerche(Object p0) {
+    return '$p0 ασκήσεις με το βάρος του σώματος σου είναι πια εύκολες: από εδώ και πέρα προοδεύεις κυρίως προσθέτοντας βάρος.';
+  }
+
+  @override
+  String get cnsAttrezzoTasto => 'Πρόσθεσε εξοπλισμό';
 }

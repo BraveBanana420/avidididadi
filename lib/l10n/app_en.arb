@@ -2338,5 +2338,9 @@
   "bnvAttrezziTitolo": "What do you have for strength?",
   "bnvAttrezziAiuto": "If you have nothing, just go on: everything works with your body weight. You can change this in your Profile at any time.",
   "bnvPalestra": "I go to the gym",
-  "bnvPalestraAiuto": "Machines, dumbbells and a barbell"
+  "bnvPalestraAiuto": "Machines, dumbbells and a barbell",
+  "circuitoFacili": "These are easy for you now: back to back with little rest, instead of more reps.",
+  "cnsAttrezzoCosa": "Get a pair of dumbbells or resistance bands if you want to get stronger.",
+  "cnsAttrezzoPerche": "{p0} bodyweight exercises are now easy for you: from here you improve mostly by adding weight.",
+  "cnsAttrezzoTasto": "Add equipment"
 }
