@@ -81,7 +81,8 @@ Pose: `tempo 1.3` apre una posa. `tempo 0.85 scatto` rende esplosivo il moviment
 | `respiro` | 0-1 | 1 = torace pieno. Si inspira nella fase facile, si espira nello sforzo |
 | `scapole` | su, avanti (metri) | spalle che salgono (0.02) o si chiudono in avanti; negativo = indietro; `_dx` e `_sx` per una spalla sola |
 | `torsione` `laterale` | gradi | rotazione e inclinazione del busto |
-| `testa` `testa_yaw` | gradi | rispetto al petto; negativo = guarda in su |
+| `testa` | avanti, di lato (gradi) | rispetto al petto. Primo numero: negativo = guarda in su. Il secondo si può omettere: positivo = orecchio verso la spalla destra |
+| `testa_yaw` | gradi | la testa si gira di lato |
 | `mani_arco` | x, angolo, distanza | 0 = braccia giù, 90 = avanti, 180 = in alto; distanza massima 0.56 |
 | `mani_sfera` | piano, alzata, distanza | per alzate e rotazioni delle braccia. Piano: 0 davanti, 90 di lato. Alzata: 0 giù, 90 orizzontale, 175 in verticale. Gomiti e palmi si orientano da soli |
 | `mani_mondo` | x y z | mani ferme nello spazio (piegamenti, plank) |

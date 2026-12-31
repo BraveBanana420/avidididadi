@@ -1,0 +1,569 @@
+# rotazioni del collo in piedi: la testa disegna un cerchio completo (destra, dietro, sinistra, giu'), poi torna nel verso opposto
+muscoli collo
+muscoli_secondari trapezi
+durata 9.2
+tre_d si
+elastico 0
+morbido 0.05
+camera_yaw 28
+camera_altezza 6
+camera_centro 0 1.30 0.02
+zoom 1.75
+piedi 0.10 0.09 0
+piedi_yaw 6
+ginocchia 0.2 0 1
+bacino_pitch 1
+mani_arco 0.25 3 0.545
+pugno 0.35
+tempo 0.000
+testa 35.00 0.00
+testa_yaw 0.00
+bacino 0 0.9640 0
+schiena 1.00
+respiro 0.10
+tempo 0.100
+testa 35.00 0.00
+testa_yaw 0.00
+bacino 0 0.9640 0
+schiena 1.00
+respiro 0.10
+tempo 0.200
+testa 35.00 0.07
+testa_yaw 0.02
+bacino 0 0.9640 0
+schiena 1.00
+respiro 0.10
+tempo 0.300
+testa 34.99 0.65
+testa_yaw 0.22
+bacino 0 0.9640 0
+schiena 1.00
+respiro 0.10
+tempo 0.400
+testa 34.94 1.81
+testa_yaw 0.60
+bacino 0 0.9640 0
+schiena 1.00
+respiro 0.10
+tempo 0.500
+testa 34.78 3.55
+testa_yaw 1.18
+bacino 0 0.9640 0
+schiena 0.99
+respiro 0.10
+tempo 0.600
+testa 34.41 5.84
+testa_yaw 1.95
+bacino 0 0.9640 0
+schiena 0.98
+respiro 0.11
+tempo 0.700
+testa 33.68 8.66
+testa_yaw 2.89
+bacino 0 0.9640 0
+schiena 0.96
+respiro 0.12
+tempo 0.800
+testa 32.45 11.92
+testa_yaw 3.97
+bacino 0 0.9640 0
+schiena 0.92
+respiro 0.13
+tempo 0.900
+testa 30.52 15.53
+testa_yaw 5.18
+bacino 0 0.9640 0
+schiena 0.86
+respiro 0.16
+tempo 1.000
+testa 27.73 19.30
+testa_yaw 6.43
+bacino 0 0.9640 0
+schiena 0.77
+respiro 0.19
+tempo 1.100
+testa 23.91 22.99
+testa_yaw 7.66
+bacino 0 0.9640 0
+schiena 0.64
+respiro 0.24
+tempo 1.200
+testa 19.20 26.15
+testa_yaw 8.72
+bacino 0 0.9640 0
+schiena 0.49
+respiro 0.30
+tempo 1.300
+testa 13.97 28.41
+testa_yaw 9.47
+bacino 0 0.9640 0
+schiena 0.32
+respiro 0.37
+tempo 1.400
+testa 8.39 29.70
+testa_yaw 9.90
+bacino 0 0.9640 0
+schiena 0.14
+respiro 0.44
+tempo 1.500
+testa 2.75 29.97
+testa_yaw 9.99
+bacino 0 0.9640 0
+schiena -0.04
+respiro 0.52
+tempo 1.600
+testa -2.56 29.22
+testa_yaw 9.74
+bacino 0 0.9640 0
+schiena -0.23
+respiro 0.59
+tempo 1.700
+testa -7.65 27.47
+testa_yaw 9.16
+bacino 0 0.9640 0
+schiena -0.40
+respiro 0.66
+tempo 1.800
+testa -12.34 24.78
+testa_yaw 8.26
+bacino 0 0.9640 0
+schiena -0.56
+respiro 0.73
+tempo 1.900
+testa -16.47 21.25
+testa_yaw 7.08
+bacino 0 0.9640 0
+schiena -0.71
+respiro 0.78
+tempo 2.000
+testa -19.90 16.98
+testa_yaw 5.66
+bacino 0 0.9640 0
+schiena -0.82
+respiro 0.83
+tempo 2.100
+testa -22.52 12.14
+testa_yaw 4.05
+bacino 0 0.9640 0
+schiena -0.91
+respiro 0.87
+tempo 2.200
+testa -24.23 6.88
+testa_yaw 2.29
+bacino 0 0.9640 0
+schiena -0.97
+respiro 0.89
+tempo 2.300
+testa -24.97 1.39
+testa_yaw 0.46
+bacino 0 0.9640 0
+schiena -1.00
+respiro 0.90
+tempo 2.400
+testa -24.72 -4.15
+testa_yaw -1.38
+bacino 0 0.9640 0
+schiena -0.99
+respiro 0.90
+tempo 2.500
+testa -23.49 -9.55
+testa_yaw -3.18
+bacino 0 0.9640 0
+schiena -0.95
+respiro 0.88
+tempo 2.600
+testa -21.32 -14.63
+testa_yaw -4.88
+bacino 0 0.9640 0
+schiena -0.87
+respiro 0.85
+tempo 2.700
+testa -18.28 -19.20
+testa_yaw -6.40
+bacino 0 0.9640 0
+schiena -0.77
+respiro 0.81
+tempo 2.800
+testa -14.49 -23.11
+testa_yaw -7.70
+bacino 0 0.9640 0
+schiena -0.64
+respiro 0.75
+tempo 2.900
+testa -10.06 -26.24
+testa_yaw -8.75
+bacino 0 0.9640 0
+schiena -0.48
+respiro 0.69
+tempo 3.000
+testa -5.15 -28.47
+testa_yaw -9.49
+bacino 0 0.9640 0
+schiena -0.32
+respiro 0.63
+tempo 3.100
+testa 0.08 -29.72
+testa_yaw -9.91
+bacino 0 0.9640 0
+schiena -0.14
+respiro 0.55
+tempo 3.200
+testa 5.53 -29.96
+testa_yaw -9.99
+bacino 0 0.9640 0
+schiena 0.05
+respiro 0.48
+tempo 3.300
+testa 11.21 -29.18
+testa_yaw -9.73
+bacino 0 0.9640 0
+schiena 0.23
+respiro 0.41
+tempo 3.400
+testa 16.64 -27.39
+testa_yaw -9.13
+bacino 0 0.9640 0
+schiena 0.41
+respiro 0.34
+tempo 3.500
+testa 21.63 -24.67
+testa_yaw -8.22
+bacino 0 0.9640 0
+schiena 0.57
+respiro 0.27
+tempo 3.600
+testa 25.96 -21.18
+testa_yaw -7.06
+bacino 0 0.9640 0
+schiena 0.71
+respiro 0.22
+tempo 3.700
+testa 29.24 -17.41
+testa_yaw -5.80
+bacino 0 0.9640 0
+schiena 0.81
+respiro 0.17
+tempo 3.800
+testa 31.58 -13.70
+testa_yaw -4.57
+bacino 0 0.9640 0
+schiena 0.89
+respiro 0.14
+tempo 3.900
+testa 33.14 -10.24
+testa_yaw -3.41
+bacino 0 0.9640 0
+schiena 0.94
+respiro 0.12
+tempo 4.000
+testa 34.10 -7.19
+testa_yaw -2.40
+bacino 0 0.9640 0
+schiena 0.97
+respiro 0.11
+tempo 4.100
+testa 34.63 -4.63
+testa_yaw -1.54
+bacino 0 0.9640 0
+schiena 0.99
+respiro 0.10
+tempo 4.200
+testa 34.88 -2.61
+testa_yaw -0.87
+bacino 0 0.9640 0
+schiena 1.00
+respiro 0.10
+tempo 4.300
+testa 34.98 -1.16
+testa_yaw -0.39
+bacino 0 0.9640 0
+schiena 1.00
+respiro 0.10
+tempo 4.400
+testa 35.00 -0.29
+testa_yaw -0.10
+bacino 0 0.9640 0
+schiena 1.00
+respiro 0.10
+tempo 4.500
+testa 35.00 -0.00
+testa_yaw -0.00
+bacino 0 0.9640 0
+schiena 1.00
+respiro 0.10
+tempo 4.600
+testa 35.00 -0.00
+testa_yaw -0.00
+bacino 0 0.9640 0
+schiena 1.00
+respiro 0.10
+tempo 4.700
+testa 35.00 -0.00
+testa_yaw -0.00
+bacino 0 0.9640 0
+schiena 1.00
+respiro 0.10
+tempo 4.800
+testa 35.00 -0.29
+testa_yaw -0.10
+bacino 0 0.9640 0
+schiena 1.00
+respiro 0.10
+tempo 4.900
+testa 34.98 -1.16
+testa_yaw -0.39
+bacino 0 0.9640 0
+schiena 1.00
+respiro 0.10
+tempo 5.000
+testa 34.88 -2.61
+testa_yaw -0.87
+bacino 0 0.9640 0
+schiena 1.00
+respiro 0.10
+tempo 5.100
+testa 34.63 -4.63
+testa_yaw -1.54
+bacino 0 0.9640 0
+schiena 0.99
+respiro 0.10
+tempo 5.200
+testa 34.10 -7.19
+testa_yaw -2.40
+bacino 0 0.9640 0
+schiena 0.97
+respiro 0.11
+tempo 5.300
+testa 33.14 -10.24
+testa_yaw -3.41
+bacino 0 0.9640 0
+schiena 0.94
+respiro 0.12
+tempo 5.400
+testa 31.58 -13.70
+testa_yaw -4.57
+bacino 0 0.9640 0
+schiena 0.89
+respiro 0.14
+tempo 5.500
+testa 29.24 -17.41
+testa_yaw -5.80
+bacino 0 0.9640 0
+schiena 0.81
+respiro 0.17
+tempo 5.600
+testa 25.96 -21.18
+testa_yaw -7.06
+bacino 0 0.9640 0
+schiena 0.71
+respiro 0.22
+tempo 5.700
+testa 21.63 -24.67
+testa_yaw -8.22
+bacino 0 0.9640 0
+schiena 0.57
+respiro 0.27
+tempo 5.800
+testa 16.64 -27.39
+testa_yaw -9.13
+bacino 0 0.9640 0
+schiena 0.41
+respiro 0.34
+tempo 5.900
+testa 11.21 -29.18
+testa_yaw -9.73
+bacino 0 0.9640 0
+schiena 0.23
+respiro 0.41
+tempo 6.000
+testa 5.53 -29.96
+testa_yaw -9.99
+bacino 0 0.9640 0
+schiena 0.05
+respiro 0.48
+tempo 6.100
+testa 0.08 -29.72
+testa_yaw -9.91
+bacino 0 0.9640 0
+schiena -0.14
+respiro 0.55
+tempo 6.200
+testa -5.15 -28.47
+testa_yaw -9.49
+bacino 0 0.9640 0
+schiena -0.32
+respiro 0.63
+tempo 6.300
+testa -10.06 -26.24
+testa_yaw -8.75
+bacino 0 0.9640 0
+schiena -0.48
+respiro 0.69
+tempo 6.400
+testa -14.49 -23.11
+testa_yaw -7.70
+bacino 0 0.9640 0
+schiena -0.64
+respiro 0.75
+tempo 6.500
+testa -18.28 -19.20
+testa_yaw -6.40
+bacino 0 0.9640 0
+schiena -0.77
+respiro 0.81
+tempo 6.600
+testa -21.32 -14.63
+testa_yaw -4.88
+bacino 0 0.9640 0
+schiena -0.87
+respiro 0.85
+tempo 6.700
+testa -23.49 -9.55
+testa_yaw -3.18
+bacino 0 0.9640 0
+schiena -0.95
+respiro 0.88
+tempo 6.800
+testa -24.72 -4.15
+testa_yaw -1.38
+bacino 0 0.9640 0
+schiena -0.99
+respiro 0.90
+tempo 6.900
+testa -24.97 1.39
+testa_yaw 0.46
+bacino 0 0.9640 0
+schiena -1.00
+respiro 0.90
+tempo 7.000
+testa -24.23 6.88
+testa_yaw 2.29
+bacino 0 0.9640 0
+schiena -0.97
+respiro 0.89
+tempo 7.100
+testa -22.52 12.14
+testa_yaw 4.05
+bacino 0 0.9640 0
+schiena -0.91
+respiro 0.87
+tempo 7.200
+testa -19.90 16.98
+testa_yaw 5.66
+bacino 0 0.9640 0
+schiena -0.82
+respiro 0.83
+tempo 7.300
+testa -16.47 21.25
+testa_yaw 7.08
+bacino 0 0.9640 0
+schiena -0.71
+respiro 0.78
+tempo 7.400
+testa -12.34 24.78
+testa_yaw 8.26
+bacino 0 0.9640 0
+schiena -0.56
+respiro 0.73
+tempo 7.500
+testa -7.65 27.47
+testa_yaw 9.16
+bacino 0 0.9640 0
+schiena -0.40
+respiro 0.66
+tempo 7.600
+testa -2.56 29.22
+testa_yaw 9.74
+bacino 0 0.9640 0
+schiena -0.23
+respiro 0.59
+tempo 7.700
+testa 2.75 29.97
+testa_yaw 9.99
+bacino 0 0.9640 0
+schiena -0.04
+respiro 0.52
+tempo 7.800
+testa 8.39 29.70
+testa_yaw 9.90
+bacino 0 0.9640 0
+schiena 0.14
+respiro 0.44
+tempo 7.900
+testa 13.97 28.41
+testa_yaw 9.47
+bacino 0 0.9640 0
+schiena 0.32
+respiro 0.37
+tempo 8.000
+testa 19.20 26.15
+testa_yaw 8.72
+bacino 0 0.9640 0
+schiena 0.49
+respiro 0.30
+tempo 8.100
+testa 23.91 22.99
+testa_yaw 7.66
+bacino 0 0.9640 0
+schiena 0.64
+respiro 0.24
+tempo 8.200
+testa 27.73 19.30
+testa_yaw 6.43
+bacino 0 0.9640 0
+schiena 0.77
+respiro 0.19
+tempo 8.300
+testa 30.52 15.53
+testa_yaw 5.18
+bacino 0 0.9640 0
+schiena 0.86
+respiro 0.16
+tempo 8.400
+testa 32.45 11.92
+testa_yaw 3.97
+bacino 0 0.9640 0
+schiena 0.92
+respiro 0.13
+tempo 8.500
+testa 33.68 8.66
+testa_yaw 2.89
+bacino 0 0.9640 0
+schiena 0.96
+respiro 0.12
+tempo 8.600
+testa 34.41 5.84
+testa_yaw 1.95
+bacino 0 0.9640 0
+schiena 0.98
+respiro 0.11
+tempo 8.700
+testa 34.78 3.55
+testa_yaw 1.18
+bacino 0 0.9640 0
+schiena 0.99
+respiro 0.10
+tempo 8.800
+testa 34.94 1.81
+testa_yaw 0.60
+bacino 0 0.9640 0
+schiena 1.00
+respiro 0.10
+tempo 8.900
+testa 34.99 0.65
+testa_yaw 0.22
+bacino 0 0.9640 0
+schiena 1.00
+respiro 0.10
+tempo 9.000
+testa 35.00 0.07
+testa_yaw 0.02
+bacino 0 0.9640 0
+schiena 1.00
+respiro 0.10
+tempo 9.100
+testa 35.00 0.00
+testa_yaw 0.00
+bacino 0 0.9640 0
+schiena 1.00
+respiro 0.10
