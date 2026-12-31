@@ -1847,6 +1847,61 @@ NUOVI = [
         'Γονάτισε σε μαλακή επιφάνεια, κάθισε στις φτέρνες και φέρε τα χέρια πίσω.',
         'Δώσε φόρα με τα χέρια μπροστά, σπρώξε δυνατά με τους γοφούς και πήδα: μάζεψε τα γόνατα και φέρε τα πέλματα κάτω από το σώμα.',
         'Προσγειώσου απαλά σε βαθύ κάθισμα, με όλο το πέλμα στο πάτωμα. Μετά κατέβα ένα γόνατο τη φορά.']),
+    ('Incline_Pike_Push_Up', ('Piegamenti a V rovesciata con mani rialzate', 'Incline Pike Push-Ups', 'Κάμψεις pike με χέρια ψηλά'), '', 'spinta_verticale', 'principiante',
+     ['deltoids'], ['triceps', 'chest', 'abs'], [
+        'Appoggia le mani su una panca, un divano o una sedia ben stabile, larghe come le spalle. Cammina con i piedi verso il rialzo e alza il bacino, formando una V rovesciata.',
+        'Piega i gomiti e porta la testa verso il bordo del rialzo. Il bacino resta alto.',
+        'Spingi con le spalle fino a stendere le braccia. Se usi una sedia, mettila contro il muro perché non scivoli.'], [
+        'Place your hands shoulder-width apart on a bench, a sofa or a very stable chair. Walk your feet towards it and lift your hips into an inverted V.',
+        'Bend your elbows and lower your head towards the edge of the surface. Keep your hips high.',
+        'Push with your shoulders until your arms are straight. If you use a chair, set it against a wall so it cannot slide.'], [
+        'Ακούμπησε τις παλάμες, στο άνοιγμα των ώμων, σε πάγκο, καναπέ ή πολύ σταθερή καρέκλα. Περπάτησε με τα πόδια προς τα εκεί και σήκωσε τη λεκάνη, σχηματίζοντας ανάποδο V.',
+        'Λύγισε τους αγκώνες και φέρε το κεφάλι προς την άκρη της επιφάνειας. Η λεκάνη μένει ψηλά.',
+        "Σπρώξε με τους ώμους μέχρι να τεντώσουν τα χέρια. Αν χρησιμοποιείς καρέκλα, βάλ' την κόντρα στον τοίχο για να μη γλιστρήσει."]),
+    ('Dolphin_Push_Up', ('Piegamenti del delfino', 'Dolphin Push-Ups', 'Κάμψεις δελφινιού'), '', 'spinta_verticale', 'intermedio',
+     ['deltoids'], ['triceps', 'abs'], [
+        'Appoggia gli avambracci a terra, paralleli e larghi come le spalle. Tieni le gambe tese e alza il bacino, formando una V rovesciata.',
+        'Scivola in avanti e abbassa il bacino fino al plank sugli avambracci, con le spalle poco oltre i gomiti.',
+        'Spingi a terra con gli avambracci e riporta il bacino in alto e indietro. I gomiti restano fermi.'], [
+        'Rest your forearms on the floor, parallel and shoulder-width apart. Keep your legs straight and lift your hips into an inverted V.',
+        'Glide forward and lower your hips into a forearm plank, with your shoulders just past your elbows.',
+        'Press your forearms into the floor and send your hips back up. Keep your elbows still.'], [
+        'Ακούμπησε τους πήχεις στο πάτωμα, παράλληλους και στο άνοιγμα των ώμων. Κράτα τα πόδια τεντωμένα και σήκωσε τη λεκάνη, σχηματίζοντας ανάποδο V.',
+        'Γλίστρησε μπροστά και κατέβασε τη λεκάνη μέχρι τη σανίδα στους πήχεις, με τους ώμους λίγο μπροστά από τους αγκώνες.',
+        'Σπρώξε το πάτωμα με τους πήχεις και φέρε ξανά τη λεκάνη ψηλά και πίσω. Οι αγκώνες μένουν ακίνητοι.']),
+    ('Hindu_Push_Up', ('Piegamenti indù', 'Hindu Push-Ups', 'Ινδικές κάμψεις'), '', 'spinta_verticale', 'intermedio',
+     ['deltoids', 'chest'], ['triceps', 'abs', 'lower-back'], [
+        'Parti dalla V rovesciata: mani a terra larghe come le spalle, braccia e gambe tese, bacino alto.',
+        'Piega i gomiti e fai scivolare il petto in avanti tra le mani, vicino a terra. Poi stendi le braccia e solleva il petto nel cobra.',
+        'A braccia tese spingi il bacino in alto e indietro e torna alla V. Se la schiena dà fastidio, solleva meno il petto.'], [
+        'Start in an inverted V: hands on the floor shoulder-width apart, arms and legs straight, hips high.',
+        'Bend your elbows and glide your chest forward between your hands, close to the floor. Then straighten your arms and lift your chest into a cobra.',
+        'With straight arms, push your hips up and back to return to the V. If your back feels uncomfortable, lift your chest less.'], [
+        'Ξεκίνα από το ανάποδο V: παλάμες στο πάτωμα στο άνοιγμα των ώμων, χέρια και πόδια τεντωμένα, λεκάνη ψηλά.',
+        'Λύγισε τους αγκώνες και γλίστρησε το στήθος μπροστά ανάμεσα στις παλάμες, κοντά στο πάτωμα. Μετά τέντωσε τα χέρια και σήκωσε το στήθος στην κόμπρα.',
+        'Με τα χέρια τεντωμένα, σπρώξε τη λεκάνη ψηλά και πίσω και γύρνα στο V. Αν σε ενοχλεί η μέση, σήκωσε λιγότερο το στήθος.']),
+    ('Elevated_Pike_Push_Up', ('Piegamenti a V rovesciata con piedi rialzati', 'Elevated Pike Push-Ups', 'Κάμψεις pike με πόδια ψηλά'), '', 'spinta_verticale', 'intermedio',
+     ['deltoids'], ['triceps', 'chest', 'abs'], [
+        'Metti le punte dei piedi su una panca o una sedia ben stabile e le mani a terra, larghe come le spalle. Avvicina le mani e alza il bacino sopra le spalle.',
+        'Piega i gomiti e porta piano la testa verso il pavimento, poco davanti alle mani.',
+        'Spingi con le spalle fino a stendere le braccia. Se usi una sedia, mettila contro il muro perché non scivoli.'], [
+        'Place your toes on a bench or a very stable chair and your hands on the floor, shoulder-width apart. Walk your hands in and lift your hips above your shoulders.',
+        'Bend your elbows and slowly lower your head towards the floor, just in front of your hands.',
+        'Push with your shoulders until your arms are straight. If you use a chair, set it against a wall so it cannot slide.'], [
+        'Βάλε τις μύτες των ποδιών σε πάγκο ή πολύ σταθερή καρέκλα και τις παλάμες στο πάτωμα, στο άνοιγμα των ώμων. Φέρε τις παλάμες πιο κοντά και σήκωσε τη λεκάνη πάνω από τους ώμους.',
+        'Λύγισε τους αγκώνες και φέρε αργά το κεφάλι προς το πάτωμα, λίγο μπροστά από τις παλάμες.',
+        "Σπρώξε με τους ώμους μέχρι να τεντώσουν τα χέρια. Αν χρησιμοποιείς καρέκλα, βάλ' την κόντρα στον τοίχο για να μη γλιστρήσει."]),
+    ('Wall_Handstand_Push_Up', ('Piegamenti in verticale al muro', 'Wall Handstand Push-Ups', 'Κάμψεις σε κατακόρυφο στον τοίχο'), '', 'spinta_verticale', 'avanzato',
+     ['deltoids'], ['triceps', 'trapezius', 'abs'], [
+        'Metti le mani a terra a circa una spanna dal muro, larghe come le spalle, e slancia le gambe fino ad appoggiare i talloni al muro. Addome e glutei stretti.',
+        'Piega i gomiti e scendi piano, finché la testa sfiora terra. Non lasciarti cadere.',
+        'Spingi forte fino a stendere le braccia: i talloni scorrono sul muro. Fermati prima di essere senza forze e scendi una gamba alla volta.'], [
+        "Place your hands on the floor about a hand's length from the wall, shoulder-width apart, and kick up until your heels rest on the wall. Brace your abs and glutes.",
+        'Bend your elbows and lower yourself slowly until your head almost touches the floor. Do not let yourself drop.',
+        'Push hard until your arms are straight, letting your heels slide along the wall. Stop before you run out of strength and come down one leg at a time.'], [
+        'Βάλε τις παλάμες στο πάτωμα περίπου μια πιθαμή από τον τοίχο, στο άνοιγμα των ώμων, και δώσε ώθηση στα πόδια μέχρι οι φτέρνες να ακουμπήσουν στον τοίχο. Σφίξε κοιλιά και γλουτούς.',
+        'Λύγισε τους αγκώνες και κατέβα αργά, μέχρι το κεφάλι να αγγίξει σχεδόν το πάτωμα. Μην αφεθείς να πέσεις.',
+        'Σπρώξε δυνατά μέχρι να τεντώσουν τα χέρια: οι φτέρνες γλιστρούν στον τοίχο. Σταμάτα πριν εξαντληθείς και κατέβα με ένα πόδι τη φορά.']),
 ]
 
 

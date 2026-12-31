@@ -244,6 +244,62 @@ void main() {
     }
   });
 
+  /// Le spinte sopra la testa del piano, una lista per ogni blocco di 4 settimane.
+  List<Set<String>> spinteSopraLaTesta(PianoForza p) => [
+    for (var b = 0; b < 3; b++)
+      {
+        for (final s in p.passi)
+          if (s.fase == 'principale' &&
+              perId[s.esercizio]!.schema == 'spinta_verticale' &&
+              DateTime.parse(s.id.substring(prefissoForza.length))
+                          .difference(lunedi)
+                          .inHours ~/
+                      (24 * 28) ==
+                  b)
+            s.esercizio,
+      },
+  ];
+
+  test('a corpo libero chi comincia spinge sopra la testa con le mani '
+      'rialzate', () {
+    final blocchi = spinteSopraLaTesta(
+      genera(
+        pianoDiProva(12),
+        attrezzatura: const {},
+        obiettivo: 'generale',
+        livello: 'principiante',
+      ),
+    );
+    for (final b in blocchi) {
+      expect(b, {'Incline_Pike_Push_Up'});
+    }
+  });
+
+  test('a corpo libero chi è intermedio cambia spinta sopra la testa', () {
+    // Con tre giorni c'è una sola spinta sopra la testa a settimana.
+    for (final (giorni, almeno) in [
+      ([1, 3, 5], 2),
+      ([1, 2, 3, 4, 5, 6], 4),
+    ]) {
+      final blocchi = spinteSopraLaTesta(
+        genera(
+          pianoDiProva(12, giorniForza: giorni),
+          attrezzatura: const {},
+          obiettivo: 'generale',
+        ),
+      );
+      final tutte = blocchi.expand((b) => b).toSet();
+      expect(
+        tutte.length,
+        greaterThanOrEqualTo(almeno),
+        reason: '$giorni $blocchi',
+      );
+      expect(blocchi[1], isNot(blocchi[0]), reason: '$giorni');
+      // Mai la verticale: è per chi è avanzato.
+      expect(tutte, isNot(contains('Wall_Handstand_Push_Up')));
+    }
+  });
+
   test('con 4 sessioni a settimana alterna parte alta e parte bassa', () {
     final p = genera(pianoDiProva(1, giorniForza: [1, 2, 4, 5]));
     expect(sessione(p, lunedi).first.nome, startsWith('Parte alta'));
