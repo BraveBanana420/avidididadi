@@ -1,5 +1,6 @@
 # shoulder press alla macchina
 # stessi muscoli della scheda (Leverage_Shoulder_Press)
+# contatto voluto: corpo attrezzo
 muscoli spalle
 muscoli_secondari tricipiti
 durata 3.0
