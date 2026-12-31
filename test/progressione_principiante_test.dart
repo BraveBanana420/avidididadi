@@ -307,7 +307,10 @@ void main() {
         risultati: r,
         livello: 'intermedio',
       );
-      expect(spinta(dopo, giorno(1, 0)).esercizio, 'Incline_Push-Up');
+      // Il gradino subito sotto i piegamenti a terra: sulle ginocchia.
+      final facile = spinta(dopo, giorno(1, 0)).esercizio;
+      expect(facile, 'Knee_Push_Up');
+      expect(perId[facile]!.difficolta, lessThan(4));
     });
 
     test('nove invece di dieci: stesso esercizio, da dove si è arrivati', () {

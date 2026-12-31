@@ -260,8 +260,8 @@ void main() {
       },
   ];
 
-  test('a corpo libero chi comincia spinge sopra la testa con le mani '
-      'rialzate', () {
+  test('a corpo libero chi comincia ha spinte sopra la testa facili e '
+      'varie', () {
     final blocchi = spinteSopraLaTesta(
       genera(
         pianoDiProva(12),
@@ -271,8 +271,13 @@ void main() {
       ),
     );
     for (final b in blocchi) {
-      expect(b, {'Incline_Pike_Push_Up'});
+      expect(b, isNotEmpty);
+      for (final id in b) {
+        expect(perId[id]!.livello, 'principiante', reason: id);
+        expect(perId[id]!.difficolta, lessThanOrEqualTo(4), reason: id);
+      }
     }
+    expect(blocchi.expand((b) => b).toSet().length, greaterThan(1));
   });
 
   test('a corpo libero chi è intermedio cambia spinta sopra la testa', () {

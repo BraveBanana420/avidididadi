@@ -51,6 +51,8 @@ const _parametri = {
 const _aTenuta = {
   'Plank',
   'Side_Bridge',
+  'Knee_Side_Plank',
+  'Dolphin_Hold',
   'High_Plank',
   'Hollow_Hold',
   'Wall_Sit',
