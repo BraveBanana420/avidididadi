@@ -90,6 +90,11 @@ String titoloRecupero(Blocco b) => b.cambioLato
 const latoDestro = 1;
 const latoSinistro = 2;
 
+/// Se la figura va specchiata per mostrare il [lato]. Le animazioni degli
+/// esercizi per lato fanno vedere il sinistro: nel kit 3D "dx" è la destra di
+/// chi guarda la figura di fronte, non quella della figura.
+bool daSpecchiare(int lato) => lato == latoDestro;
+
 /// Secondi per girarsi dall'altro lato, tra i due blocchi di "per lato".
 const pausaCambioLato = 5;
 

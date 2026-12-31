@@ -2,7 +2,12 @@ import 'dart:io';
 
 import 'package:allenamenti_app/animazione_avatar.dart';
 import 'package:allenamenti_app/animazioni_esercizi.dart';
+import 'package:allenamenti_app/app_state.dart';
 import 'package:allenamenti_app/catalogo_nuovo.dart';
+import 'package:allenamenti_app/esercizi.dart';
+import 'package:allenamenti_app/models.dart';
+import 'package:allenamenti_app/pulse.dart';
+import 'package:allenamenti_app/screens/esecuzione_screen.dart';
 import 'package:allenamenti_app/scarica_animazioni.dart';
 import 'package:allenamenti_app/immagini.dart';
 import 'package:allenamenti_app/tema.dart';
@@ -102,6 +107,7 @@ void main() {
     WidgetTester t, {
     String id = 'Bodyweight_Squat',
     bool con3d = true,
+    bool specchio = false,
     ThemeData? tema,
   }) async {
     await t.pumpWidget(
@@ -110,7 +116,12 @@ void main() {
         home: Scaffold(
           body: ListView(
             children: [
-              AnimazioneEsercizio(id: id, immagini: const [], con3d: con3d),
+              AnimazioneEsercizio(
+                id: id,
+                immagini: const [],
+                con3d: con3d,
+                specchio: specchio,
+              ),
               const SizedBox(height: 3000),
             ],
           ),
@@ -178,6 +189,113 @@ void main() {
     await t.pump(const Duration(seconds: 20));
     expect(freccia, findsOneWidget);
   });
+
+  testWidgets('per l\'altro lato si specchiano video e 3D, non i tasti', (
+    t,
+  ) async {
+    await mostra(t, specchio: true);
+    bool girato(Finder f) => t
+        .widgetList<Transform>(
+          find.ancestor(of: f, matching: find.byType(Transform)),
+        )
+        .any((w) => w.transform.entry(0, 0) == -1);
+    expect(girato(find.byType(Image)), isTrue);
+    expect(girato(freccia), isFalse);
+
+    await apri(t);
+    expect(web.create.single.comandi.last, "apri('squat','muscoli',true)");
+    expect(girato(vista), isFalse);
+
+    // Cambia lato a 3D aperto: si torna al video giusto.
+    await mostra(t);
+    expect(vista, findsNothing);
+    expect(girato(find.byType(Image)), isFalse);
+  });
+
+  testWidgets(
+    'in allenamento il 3D si apre lì, senza finestre, sul lato giusto',
+    (t) async {
+      cartella.deleteSync(recursive: true);
+      cartella = cartellaConAnimazioni(['Triceps_Stretch']);
+      t.view.physicalSize = const Size(1080, 2400);
+      t.view.devicePixelRatio = 2.625;
+      addTearDown(t.view.reset);
+      final state = AppState()
+        ..esercizi = [
+          Esercizio.da({
+            'id': 'Triceps_Stretch',
+            'nome': 'Allungamento dei tricipiti',
+            'nome_en': 'Triceps Stretch',
+            'tipo': 'mobilita',
+            'schema': 'mobilita',
+            'livello': 'principiante',
+            'lati': true,
+            'attrezzi': <String>[],
+            'muscoli': ['triceps'],
+            'muscoli_secondari': <String>[],
+            'istruzioni': <String>[],
+            'immagini': <String>[],
+          }),
+        ];
+      await t.pumpWidget(
+        MaterialApp(
+          home: EsecuzioneScreen(
+            state: state,
+            sport: 'Forza',
+            tipo: '',
+            nome: 'Prova',
+            passi: const [
+              WorkoutStep(
+                id: 'prova',
+                sport: 'Forza',
+                nome: 'Prova',
+                durataTot: 1,
+                ordine: 1,
+                fase: 'principale',
+                descrizione: 'Allungamento dei tricipiti',
+                serie: '1',
+                ripetizioni: '30 s per lato',
+                distanzaM: '',
+                durataMin: '',
+                intensita: '',
+                recuperoS: '',
+                note: '',
+                esercizio: 'Triceps_Stretch',
+              ),
+            ],
+          ),
+        ),
+      );
+      await t.pump();
+      await t.tap(find.text('Inizia subito'));
+      await disco(t, finche: freccia);
+      await t.pump(const Duration(seconds: 1));
+
+      // Il video mostra il sinistro: per il destro si specchia.
+      expect(find.text('Lato destro'), findsOneWidget);
+      await apri(t);
+      expect(find.byType(AlertDialog), findsNothing);
+      expect(vista, findsOneWidget);
+      expect(
+        web.create.single.comandi.last,
+        "apri('tricipiti','muscoli',true)",
+      );
+
+      // Cambia lato, poi il sinistro: com'è.
+      for (var k = 0; k < 2; k++) {
+        await t.tap(find.byType(PulsantePrincipale));
+        await t.pump(const Duration(milliseconds: 500));
+      }
+      expect(find.text('Lato sinistro'), findsOneWidget);
+      expect(vista, findsNothing);
+      await disco(t, finche: freccia);
+      await t.pump(const Duration(seconds: 1)); // finita l'entrata
+      await apri(t);
+      expect(web.create.last.comandi.last, "apri('tricipiti','muscoli')");
+      await t.pumpWidget(const SizedBox());
+      await t.pump(const Duration(seconds: 1));
+    },
+  );
 
   testWidgets('se il 3D dà errore resta il video, senza freccia', (t) async {
     await mostra(t);

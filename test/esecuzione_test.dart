@@ -76,6 +76,10 @@ void main() {
       (TipoBlocco.lavoro, 30, latoSinistro, 2),
     ]);
     expect(b.first.dettaglio, 'Serie 1 di 2 · Lato destro · 30 s');
+    // I video mostrano il lato sinistro: si specchia il destro.
+    expect(daSpecchiare(b.first.lato), isTrue);
+    expect(daSpecchiare(b[2].lato), isFalse);
+    expect(daSpecchiare(0), isFalse);
     expect(dettaglioBreve(b[2]), 'Serie 1 di 2 · Lato sinistro');
     // La pausa si chiama "Cambia lato", non "Recupero".
     expect(b[1].cambioLato, isTrue);

@@ -2017,7 +2017,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                                       _AnteprimaEsercizio(
                                         esercizio: esercizio!,
                                         larghezza: 112,
-                                        specchio: b.lato == latoSinistro,
+                                        specchio: daSpecchiare(b.lato),
                                       ),
                                       const SizedBox(width: 14),
                                     ],
@@ -2133,7 +2133,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                                   _AnteprimaEsercizio(
                                     esercizio: esercizioPoi!,
                                     larghezza: 84,
-                                    specchio: prossimo.lato == latoSinistro,
+                                    specchio: daSpecchiare(prossimo.lato),
                                   )
                                 else
                                   const IconaQuadrata(
@@ -2176,7 +2176,7 @@ class _EsecuzioneScreenState extends State<EsecuzioneScreen> {
                                 da: const Offset(24, 0),
                                 child: _AnteprimaEsercizio(
                                   esercizio: esercizio!,
-                                  specchio: b.lato == latoSinistro,
+                                  specchio: daSpecchiare(b.lato),
                                 ),
                               ),
                             ),
@@ -3510,13 +3510,14 @@ bool _conAnteprima(Esercizio? e) =>
     e != null && (animazioneDi(e.id) != null || e.immagini.isNotEmpty);
 
 /// Il movimento dell'esercizio in piccolo; un tocco lo apre in grande.
-/// Senza [larghezza] occupa tutto lo spazio che ha.
+/// Senza [larghezza] occupa tutto lo spazio che ha: è già grande e la freccia
+/// del 3D sta lì, senza aprire finestre sopra l'allenamento.
 class _AnteprimaEsercizio extends StatelessWidget {
   final Esercizio esercizio;
   final double? larghezza;
 
-  /// Lato sinistro di un esercizio per lato: le animazioni mostrano il lato
-  /// destro, quindi qui si girano in orizzontale (un video solo per esercizio).
+  /// Per l'altro lato di un esercizio per lato (un video solo per esercizio):
+  /// vedi [daSpecchiare].
   final bool specchio;
   const _AnteprimaEsercizio({
     required this.esercizio,
@@ -3527,7 +3528,18 @@ class _AnteprimaEsercizio extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final e = esercizio;
-    Widget girata(Widget w) => Transform.flip(flipX: specchio, child: w);
+    if (larghezza == null && avatarEsercizi[e.id] != null) {
+      return Semantics(
+        container: true,
+        explicitChildNodes: true,
+        label: l10n.guardaMovimento(e.nome),
+        child: AnimazioneEsercizio(
+          id: e.id,
+          immagini: e.immagini,
+          specchio: specchio,
+        ),
+      );
+    }
     return Semantics(
       button: true,
       label: l10n.guardaMovimento(e.nome),
@@ -3538,13 +3550,10 @@ class _AnteprimaEsercizio extends StatelessWidget {
             title: Text(e.nome),
             content: SizedBox(
               width: double.maxFinite,
-              child: girata(
-                AnimazioneEsercizio(
-                  id: e.id,
-                  immagini: e.immagini,
-                  // Specchiata, il dito girerebbe la figura al contrario.
-                  con3d: !specchio,
-                ),
+              child: AnimazioneEsercizio(
+                id: e.id,
+                immagini: e.immagini,
+                specchio: specchio,
               ),
             ),
             actions: [
@@ -3557,14 +3566,13 @@ class _AnteprimaEsercizio extends StatelessWidget {
         ),
         child: SizedBox(
           width: larghezza,
-          child: girata(
-            AnimazioneEsercizio(
-              id: e.id,
-              immagini: e.immagini,
-              mini: larghezza != null,
-              // Qui un tocco apre l'animazione grande: la freccia è lì.
-              con3d: false,
-            ),
+          child: AnimazioneEsercizio(
+            id: e.id,
+            immagini: e.immagini,
+            mini: larghezza != null,
+            specchio: specchio,
+            // Qui un tocco apre l'animazione grande: la freccia è lì.
+            con3d: false,
           ),
         ),
       ),
