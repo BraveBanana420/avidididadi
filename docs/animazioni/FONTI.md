@@ -187,6 +187,7 @@ credenziali del generatore (C2PA), che la conversione in WebP perde.
 | `assets/avatar/punte_al_muro_muscoli.mp4` | `Wall_Tibialis_Raise` | 3D avatar kit / kit dell'avatar 3D ([`strumenti/avatar`](../../strumenti/avatar/ISTRUZIONI.md)), style / stile `muscoli` | 2026-12-31 | [`punte_al_muro.txt`](../../strumenti/avatar/esercizi/punte_al_muro.txt) |
 | `assets/avatar/sospensione_sbarra_muscoli.mp4` | `Dead_Hang` | 3D avatar kit / kit dell'avatar 3D ([`strumenti/avatar`](../../strumenti/avatar/ISTRUZIONI.md)), style / stile `muscoli` | 2026-12-31 | [`sospensione_sbarra.txt`](../../strumenti/avatar/esercizi/sospensione_sbarra.txt) |
 | `assets/avatar/swing_muscoli.mp4` | `Kettlebell_Swing` | 3D avatar kit / kit dell'avatar 3D ([`strumenti/avatar`](../../strumenti/avatar/ISTRUZIONI.md)), style / stile `muscoli` | 2026-12-25 | [`swing.txt`](../../strumenti/avatar/esercizi/swing.txt) |
+| `assets/avatar/russian_twist_muscoli.mp4` | `Kettlebell_Russian_Twist` | 3D avatar kit / kit dell'avatar 3D ([`strumenti/avatar`](../../strumenti/avatar/ISTRUZIONI.md)), style / stile `muscoli` | 2026-12-25 | [`russian_twist.txt`](../../strumenti/avatar/esercizi/russian_twist.txt) |
 | `assets/avatar/trazioni_negative_muscoli.mp4` | `Negative_Pull_Up` | 3D avatar kit / kit dell'avatar 3D ([`strumenti/avatar`](../../strumenti/avatar/ISTRUZIONI.md)), style / stile `muscoli` | 2026-12-31 | [`trazioni_negative.txt`](../../strumenti/avatar/esercizi/trazioni_negative.txt) |
 
 ## Avatar views / Viste degli avatar

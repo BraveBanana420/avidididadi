@@ -10774,5 +10774,45 @@
   ],
   "immagini": [],
   "nuovo": true
+ },
+ {
+  "id": "Kettlebell_Russian_Twist",
+  "nome": "Russian twist con kettlebell",
+  "nome_en": "Kettlebell Russian Twist",
+  "nome_el": "Ρωσικές στροφές με kettlebell",
+  "tipo": "forza",
+  "schema": "core",
+  "livello": "intermedio",
+  "difficolta": 6,
+  "attrezzi": [
+   [
+    "kettlebell"
+   ]
+  ],
+  "muscoli": [
+   "obliques",
+   "abs"
+  ],
+  "muscoli_secondari": [
+   "quadriceps",
+   "forearm"
+  ],
+  "istruzioni": [
+   "Seduto, ginocchia piegate e busto inclinato indietro con la schiena dritta. Tieni la kettlebell ai lati della maniglia, davanti al petto.",
+   "Ruota il busto e porta la kettlebell verso un fianco. Si muovono le spalle, non solo le braccia.",
+   "Torna al centro e ruota dall'altra parte, con calma. Se la schiena si incurva, usa meno peso o appoggia i talloni."
+  ],
+  "istruzioni_en": [
+   "Sit with your knees bent and lean your torso back, keeping your back straight. Hold the kettlebell by the sides of its handle, in front of your chest.",
+   "Rotate your torso and bring the kettlebell towards one hip. Your shoulders should turn, not just your arms.",
+   "Return to the centre and rotate to the other side, without rushing. If your back rounds, use less weight or rest your heels on the floor."
+  ],
+  "istruzioni_el": [
+   "Σε καθιστή θέση, γόνατα λυγισμένα και κορμός γερμένος πίσω με ίσια πλάτη. Κράτα το kettlebell από τα πλάγια της λαβής, μπροστά στο στήθος.",
+   "Στρίψε τον κορμό και φέρε το kettlebell προς τον έναν γοφό. Στρίβουν οι ώμοι, όχι μόνο τα χέρια.",
+   "Γύρισε στο κέντρο και στρίψε από την άλλη πλευρά, χωρίς βιασύνη. Αν η πλάτη καμπυλώνει, βάλε λιγότερο βάρος ή ακούμπησε τις φτέρνες στο πάτωμα."
+  ],
+  "immagini": [],
+  "nuovo": true
  }
 ]

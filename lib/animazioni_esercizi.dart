@@ -435,6 +435,7 @@ const avatarNellApp = <String, AvatarEsercizio>{
   'Pistol_Squat': AvatarEsercizio('pistol_squat', 'muscoli'),
   'Eccentric_Step_Down': AvatarEsercizio('discesa_gradino', 'muscoli'),
   'Hanging_Knee_Raise': AvatarEsercizio('ginocchia_sbarra', 'muscoli'),
+  'Kettlebell_Russian_Twist': AvatarEsercizio('russian_twist', 'muscoli'),
   'Dead_Hang': AvatarEsercizio('sospensione_sbarra', 'muscoli'),
 };
 

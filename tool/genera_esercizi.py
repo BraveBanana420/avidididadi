@@ -800,6 +800,7 @@ DIFFICOLTA = {id_: voto for voto, ids in {
         Band_Assisted_Pull-Up One-Arm_Kettlebell_Military_Press_To_The_Side Dumbbell_Cuban_Press
         Plate_Cocoon Kettlebell_Thruster One-Arm_Kettlebell_Swings
         Hindu_Push_Up
+        Kettlebell_Russian_Twist
     ''',
     7: '''
         Spiderman_Push-Up Jackknife_Sit-Up Burpee One_Leg_Jump Barbell_Deadlift
@@ -2270,6 +2271,17 @@ NUOVI = [
         'Πιάσε τη μπάρα με τις παλάμες μπροστά, τα χέρια λίγο πιο ανοιχτά από τους ώμους, και σήκωσε τα πέλματα από το πάτωμα.',
         'Μείνε κρεμασμένος με τεντωμένα χέρια, τους ώμους λίγο χαμηλωμένους και σταθερή λαβή.',
         'Ανάπνεε ήρεμα. Πριν χαλαρώσει η λαβή, πάτησε ξανά κάτω χωρίς να πηδήξεις.']),
+    ('Kettlebell_Russian_Twist', ('Russian twist con kettlebell', 'Kettlebell Russian Twist', 'Ρωσικές στροφές με kettlebell'), 'kettlebell', 'core', 'intermedio',
+     ['obliques', 'abs'], ['quadriceps', 'forearm'], [
+        'Seduto, ginocchia piegate e busto inclinato indietro con la schiena dritta. Tieni la kettlebell ai lati della maniglia, davanti al petto.',
+        'Ruota il busto e porta la kettlebell verso un fianco. Si muovono le spalle, non solo le braccia.',
+        'Torna al centro e ruota dall\'altra parte, con calma. Se la schiena si incurva, usa meno peso o appoggia i talloni.'], [
+        'Sit with your knees bent and lean your torso back, keeping your back straight. Hold the kettlebell by the sides of its handle, in front of your chest.',
+        'Rotate your torso and bring the kettlebell towards one hip. Your shoulders should turn, not just your arms.',
+        'Return to the centre and rotate to the other side, without rushing. If your back rounds, use less weight or rest your heels on the floor.'], [
+        'Σε καθιστή θέση, γόνατα λυγισμένα και κορμός γερμένος πίσω με ίσια πλάτη. Κράτα το kettlebell από τα πλάγια της λαβής, μπροστά στο στήθος.',
+        'Στρίψε τον κορμό και φέρε το kettlebell προς τον έναν γοφό. Στρίβουν οι ώμοι, όχι μόνο τα χέρια.',
+        'Γύρισε στο κέντρο και στρίψε από την άλλη πλευρά, χωρίς βιασύνη. Αν η πλάτη καμπυλώνει, βάλε λιγότερο βάρος ή ακούμπησε τις φτέρνες στο πάτωμα.']),
 ]
 
 

@@ -304,6 +304,7 @@ static int regione(int part,int lato,float s,float a){a=fmodf(a+540,360)-180;flo
       if(STILE==2){float u=cl(s/.70f,0,1),da=mixf(-42,-112,powf(u,.85f)),di=mixf(-142,-112,u*u),fe=98+36*powf(cl(1-s/.26f,0,1),.8f); // adduttori: larghi all'inguine, a punta verso l'interno del ginocchio
         if(a>fe||a<fminf(di,-112))return ID_(FEMO,1);if(s<.70f&&a<da)return ID_(ADDU,8);return ID_(QUAD,8);}
       if(a>98||a<-128)return ID_(FEMO,1);return ID_(QUAD,8);}
+    if(STILE==2&&ATT[TIBI]){float u=(s-1.33f)/.31f,m=a-24+10*u;if(fabsf(u)<1&&fabsf(m)<40*powf(1-u*u,.45f)*(1-.25f*u))return ID_(TIBI,1);} // davanti alla tibia, un po' in fuori: solo se lavora
     {float q=w/96,up=1.04f+.11f*q*q,e=1.66f-.12f*ss(-70,70,a>0?w:-w)-.36f*q*q*q;if(w<96&&s>up&&s<e)return ID_(POLP,1);}
     return ID_(M_BASE,0);}
   case P_BUSTO:{

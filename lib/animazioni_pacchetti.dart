@@ -57,6 +57,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'clean_kettlebell_muscoli': ('3274b8bcc56a6b3947238c7d4c0b68153ac014d664962957d83d09d2aaf065a7', 598),
   'cobra_muscoli': ('99fb4c359fe6b2a4adb564b8c89519db5d41ef447fa85c8b563e6d33d31d40df', 603),
   'conchiglia_muscoli': ('7bc070673be50343ab89e6b5e5797bba190847a88f89112b5f0d32228f0fd000', 405),
+  'copenhagen_plank_muscoli': ('557d6af82e2d572982a7fa40e57ba7115dd37165a647bb326e30b1335bd65b5c', 528),
   'croci_cavi_alti_muscoli': ('9522e3abebca957c818a028b475bc9ae47b5c81e215f4dc82381831a1a2138b0', 418),
   'croci_cavi_bassi_muscoli': ('6021735eab4ea6494314dc90c3b098e72f18ee881c1ec5a6caacf2fb55df3b0f', 388),
   'croci_inverse_muscoli': ('300a2f67b289e7aa8339ecd1a08d85196dedfd3a0247faecf051ae13f3d9e2ef', 460),
@@ -76,6 +77,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'delfino_tenuta_muscoli': ('1b4fffc0ec8862661a37d9fd642c4ca0c0e48a04dcffebcb2442f6d1c2a2434c', 325),
   'dip_panca_muscoli': ('f4a55d15c5cef9bc7f8c17279fd456692e69a9d279a57d2544bdb4ea0255c647', 408),
   'dip_parallele_muscoli': ('288286ce460b2463ead33fed82cd493f4479a04179fd1e8e0fae4607567b4180', 362),
+  'discesa_gradino_muscoli': ('c0df61c229d1d924c77fb3a3779d19879acfdc2579213241774f572226cc23b1', 518),
   'divaricata_laterale_muscoli': ('ab9b082a265bac1c14c931fcb3be3a1a8a84707c29fd1156fd8839aba0f5050c', 1141),
   'dondolio_hollow_muscoli': ('35ff9edf4bf8165b4e1f50f86c09ea0ee44024563de60f87ede1d3f3ddd9ed76', 377),
   'elastico_aperture_muscoli': ('5721112e2c66b2b071f1245418e2e237bcc56b724350c0302ae03c11ec641aaf', 344),
@@ -88,6 +90,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'frogger_muscoli': ('7776e4b50fd868121bca58b9f9dd7208925fed044bc488bd2391d9f1ab979082', 754),
   'gatto_muscoli': ('f6d77d153746e5eea2c0093bcfee06ba89dddb8c6f8adf3ba32d30a3971bbdb7', 513),
   'ginocchia_alte_muscoli': ('e17577f0eb4794000e915ba1808c0b8be649827f65ba22c0f8dc4fbda6a06cd7', 414),
+  'ginocchia_sbarra_muscoli': ('aa3c1cd7c172b6846a42e7b174a8dad1061b82f0591149738bd1aa41e9c139d2', 477),
   'ginocchio_petto_muscoli': ('7dc8b1632a0a23379458ef45a69cee200851fa18144307e9cf2618bbfa2c000c', 807),
   'girata_bilanciere_muscoli': ('9b2d6299a8f4524593c9655cfbdf95f055bb0f744aafcd7e70fcbda051a16922', 1026),
   'giro_kettlebell_muscoli': ('c1c9f9c8a3a5b04cc1357a7e2df5501f52afd6d81d2893e7fbcf92288acb521b', 551),
@@ -99,12 +102,14 @@ const pacchettiNellApp = <String, (String, int)>{
   'hack_squat_muscoli': ('ad7564aab812da5701a6cf0ffab38ce367d1452d164055ff599594ccf4b05ea8', 466),
   'halo_muscoli': ('38140e947deb3cc8d08cb7f1304311892093d65637d153fbb0e69867c2db0dff', 742),
   'happy_baby_muscoli': ('1568703e47413448cdc642421da46cdb5282018ffceea648ff45ac506fc1f031', 493),
+  'hip_thrust_muscoli': ('18fe8799f039afab940311d2d3149495e0052661ae36d994a5907461b4b6c90c', 544),
   'hollow_muscoli': ('3089e209aa1c49f84a3a1d2c60e724c008bac65ee628059fe4137aadc2a8e89d', 360),
   'idrante_muscoli': ('b541a5708666531004b1d1161ae125fe3270891e7f8897477a4a2f0c7eba1011', 444),
   'inclinazione_piedi_muscoli': ('448b4b1a3a5c501a648279b09baf1c0ecb3e8bb0f5d77bdc7131db02e8bfc0b0', 622),
   'inclinazioni_laterali_muscoli': ('87d8f4560d4f14e8154b2d1429f3663a17bae62d8126c271f9e220f3d4954c5c', 396),
   'jumping_jack_muscoli': ('6b30333407e8ea873d89f7d0a824d19d5e3482429d8de22415037dc48defbfa9', 444),
   'lancio_palla_muscoli': ('3ca07c53ee30d924dcd67d5004098fdc170b5c0c304dc6e9ea9d8993a3fd8886', 691),
+  'lat_elastico_muscoli': ('cc9e1f8db2e75851b08946bb2d822cc295f6bd1b467ee9a1ab88681bcbcd7402', 423),
   'lat_machine_larga_muscoli': ('c515827740f9ec6fde9c67c3c3b53e357ae525a077e9efd13404027903dbb80f', 398),
   'lat_machine_stretta_muscoli': ('eefe75809685d4c5bb67e0e91bb74f18437647c7bd8cf6643f4a25ee38846542', 383),
   'lat_machine_supina_muscoli': ('68debb63e2ba7043dda42aaf66b54422f0e1192f108ce63bacb2d5d243e719b9', 380),
@@ -118,6 +123,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'mezzaluna_muscoli': ('a15a8210d73c82e813cd2bf104d1a9d468be4c2577c7274f028ec6142b5faf2a', 774),
   'mountain_climber_muscoli': ('ffa8b4d5e13c13be9845665a08db1a3c4fddf27c2efd0e295e0bce94e015af8d', 471),
   'mulino_muscoli': ('dbaaafe17881ce7caa36adb9d866476789f6ade01e0c1aeb7b2aecf11b3b68cd', 515),
+  'nordic_curl_muscoli': ('3ea2c5408ffb0782574f3f3d8d6e4a91d2ad1a001904530207d67f1bd17fb486', 722),
   'otto_kettlebell_muscoli': ('f47c96edfd1fbfcb0ab9fd3c0265468c07e961fad42fa4886260c024495d7c05', 777),
   'pallof_press_muscoli': ('0881e25fc1158718b2082ef4dcc5f22440268f8ae89cff2722de64af1aacd0c0', 354),
   'panca_inclinata_multipower_muscoli': ('6ab3e45a00e6faaf5a6603de3c3e974b194a8076ea45f85f263d5c01744e6eb0', 392),
@@ -151,6 +157,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'piegamenti_verticale_muro_muscoli': ('c1e47254f4f3523fb45f99e6cdfb0c1fec59c1d11002dcb959b21bfae3083245', 427),
   'piegamento_avanti_muscoli': ('da43e70a9320a09fd52c198967d13d9d5ef943a37829ecf27fda8cacba9eced1', 638),
   'piegamento_plank_laterale_muscoli': ('79ea55486ab84fd84357b49757e9dbf57a56a4dd5fe8bba2ec96a6d53abb3e1e', 1163),
+  'pistol_squat_muscoli': ('3061d21e4b83eef867a9c37972f7b50d18813e2a1c01e46d025ee29df3b32310', 663),
   'plank_muscoli': ('5fef94c27318f11298bc135eb3c38b7521c16996a8fd7a9d1adde42d004e1db6', 370),
   'plank_alto_muscoli': ('f42fadda834a72b5d0d2fcc437a8b07a2701a4ca2d8c5034dc9ec6fa9aa2e511', 361),
   'plank_alto_basso_muscoli': ('291039a7287661eccf864f72cdeaf2fa69c62c16f573739720e33394f328e7dd', 958),
@@ -165,6 +172,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'polpacci_manubri_muscoli': ('39fd6c78065e08b829df8adacbf325dcb60950e71443af28e08ab22d3c8aab27', 359),
   'polpacci_muro_muscoli': ('abd05677d64a2eae77728866f07b5ccae88a2140ddb4d88c6b497e5ef0ef86d5', 454),
   'polpacci_seduto_muscoli': ('a87e9f04694ea9b13217c108e28b3c7d42d81df93c3a138a81ef2ddddedc07cf', 363),
+  'polpacci_una_gamba_muscoli': ('0bbb984c725ca7c2be7026a3f70c99163da06c235d6067a7273c33051225fcaa', 371),
   'ponte_gamba_disco_muscoli': ('6b7c07f145a7037ca5ca88d2bc403a7ea4abaa895fc625db592d51b837aa171c', 485),
   'ponte_gamba_sale_muscoli': ('14bfe9a0f5554ad8858f861415c8e1937a515fa069852bd8efb88d64fb791c25', 400),
   'ponte_glutei_muscoli': ('0a505fdeb7f3581a70a56a84432f07d47943ee5f36a7f77d2d7492b55f22463d', 495),
@@ -177,6 +185,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'pulldown_braccia_tese_muscoli': ('bf43b65969c9766adfa23bb6c668de3897e4246566a4e7579ef966df12660f76', 396),
   'pulley_muscoli': ('2da37ddbd2a69ac6a1bad3f3d2a0a644a19c54d9af66dcbe4f754f460200018f', 416),
   'pulley_un_braccio_muscoli': ('f4c46a108502c56c3d432783108d3dd9326dc913957f6e4eb75bab08b15ffc61', 380),
+  'punte_al_muro_muscoli': ('c97b2df11797eb5ebc8da558da88ff1f26a0df4747b0927f06cb0c8e907e45db', 327),
   'quadricipite_avanzato_muscoli': ('abbafc0213f7ca9ccec01a7375a1c88ec1f45ae4a0771ae873a849dd9596de4f', 583),
   'quadricipiti_piedi_muscoli': ('b4ec8a3dd3ba7100b82e15cc8da67c6803aba5233bcb1be2c9c41d10fe0c9490', 427),
   'rana_equilibrio_muscoli': ('9d56d3d98d047e0aaf9256411103d3f07cc235cd1b6565bcaedca5a8ca7bdc97', 744),
@@ -200,6 +209,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'rullo_polpacci_muscoli': ('57c427c1213bf0aca6078711b88f230c9fbc22aa6e82ab6c69a6f2843893742c', 493),
   'rullo_quadricipiti_muscoli': ('0cdd839e2ff8afe5c76f2519192ff02ea4d339896fd0e4b7b795976993fcdb17', 529),
   'rullo_schiena_muscoli': ('f4f78fa0d9341c7103cfc880b3c3c206a0f6ee8c963dd520bb5b57f150820acd', 491),
+  'russian_twist_muscoli': ('4b96c783d26d54c3e583618625653589058cd207c91d3c9d20ea866b23b75b76', 664),
   'russian_twist_corpo_muscoli': ('06ee70fd3424a8fd2ce9cf37a54cfdb919d4b3592ebc2ed8f0c6f5b2e5e553dd', 563),
   'saltelli_corda_muscoli': ('518cb67a86d21dcec0fee7a97a904540bb193dff5a709d0d951b7d26ae2c8609', 306),
   'salti_ginocchia_muscoli': ('c4f717c61fbe4fddd30f4fdd781deacebd5f1cc0bae613dc188945798cc1bb22', 523),
@@ -220,6 +230,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'slancio_dietro_cavo_muscoli': ('497b394e7068d7576e5430f34c191b3797748356d377e6674971cfb5500fed74', 428),
   'soleo_muscoli': ('5dbf395b3f00641675eab9e6280db9a33b6188ee174e016dc90249b245b375bd', 452),
   'sollevamento_gambe_muscoli': ('ceecd5d1c5153e94db6b0018f8540124b9a0ee80947b3ed5253059a1210ceff0', 508),
+  'sospensione_sbarra_muscoli': ('ae3be4ec31c359cd9de4a83d986bfe923ec161ecb8a13718c191922d66224cab', 406),
   'spalla_muscoli': ('51f732c3f232ac098083f06634db319284bf4928620c647c3130dd2a3f9d8384', 398),
   'split_squat_muscoli': ('7ec19c09034e15f5f2342b53b3644eab2dd51f565c138dbe18f9e1f65569b67b', 415),
   'split_squat_goblet_muscoli': ('56d94286f5ddae33fe15351acfaca6100ac48b6aa40c3e57677d854df6316c7b', 461),
@@ -247,6 +258,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'step_up_manubri_muscoli': ('63f31b7a066d1986a9111391c09f54d3b53dba4695780085c67f9637dda6006a', 740),
   'superman_muscoli': ('4ec474ef1ac315e13bd2fb41d69912eebe74fa64ec0d6eb9d9d8ebc9952eaf53', 480),
   'superman_trazione_muscoli': ('1300e30626d2b4ed833d83fd2d84c5e86bcc2a1f7c631fe59c90fabeb5dd75f1', 861),
+  'swing_muscoli': ('7eb14d7d8bbbee705349fd3a51de3bcdb38b69af4a2d23d9b608c447e3f1b55b', 542),
   'swing_un_braccio_muscoli': ('3658c910d5bd46d98f5d15bb85c628fded9554ef209b18179b3b0fd8df848207', 478),
   'tavolo_rovesciato_muscoli': ('98f39c609bcc3445251a1687df71c84332d64fcd0eb5a0ac92ce5dda6bbd8134', 620),
   'tavolo_torsione_muscoli': ('b632c771e9bf79de0e51c342edd09f64367989887fd4b930ad990d795f4c0cab', 1179),
@@ -259,6 +271,7 @@ const pacchettiNellApp = <String, (String, int)>{
   'torsione_seduto_muscoli': ('b5c55ac24e6d2cc41d897f268d9f9e4518af85b9a7ec8c4562b591a31686a5a4', 530),
   'trazioni_muscoli': ('673f6d017bd3627ed152a8f8229ec93c91ac4e8d0b47e0d91c6123d8437f5d1b', 444),
   'trazioni_elastico_muscoli': ('b90fa005972ff8b8ab1d6a1e66076ab78135c607f33d2fb60920672b28992d68', 449),
+  'trazioni_negative_muscoli': ('e81bbfb854c15f0b828bd99481b56656ee74bdedf54d5cf5466f07ff281f8b61', 672),
   'trazioni_scapolari_muscoli': ('dac3feca9449c227cf3cc0fda9a3e39ffa61c493bd51bc96884593ce813bb9e8', 346),
   'trazioni_supine_muscoli': ('0130057a04224db014787292d79dbb2f2793e4d95c8f1cdcd2d66f3638198d98', 409),
   'triangolo_muscoli': ('a1c3d0734ad1ca273cef303604cb3e1d5e91af7fb7179b67eddfd83859bba5d0', 691),
@@ -277,7 +290,7 @@ const pacchettiNellApp = <String, (String, int)>{
 
 /// Il numero del catalogo (esercizi e animazioni) compreso nell'app: ne vale
 /// uno scaricato solo se è più alto. Sale quando cambia l'impronta.
-const numeroCatalogo = 37;
+const numeroCatalogo = 38;
 // ignore: unused_element
 const _improntaCatalogo =
-    '7a2b58dced51a0ed5d4fc1ab9026ea27a4cd0e90134df97469b9bf241ba93588';
+    '860165be2abeb64d12494e9bb09030f502e06c6dd78b71af6d6b86b7e3095992';
