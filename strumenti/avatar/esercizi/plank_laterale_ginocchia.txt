@@ -1,0 +1,488 @@
+# plank laterale sulle ginocchia, lato destro: avambraccio e ginocchio a terra, il bacino sale, tiene e scende
+muscoli addominali obliqui
+muscoli_secondari spalle
+durata 5.2
+tre_d si
+elastico 0
+morbido 0.05
+assi_mondo 1
+camera_yaw 14
+camera_altezza 9
+camera_centro 0.05 0.32 0
+zoom 1.5
+mani_mondo_dx 0.500 0.023 0.26
+palmo_dx 0 -1 0
+gomiti_dx 0 -1 -0.3
+gomiti_sx 0.2 0.6 -1
+pugno_sx 0.3
+piedi_pitch 55
+# contatto voluto: braccio_dx pavimento
+# contatto voluto: avambraccio_dx pavimento
+tempo 0.000
+bacino -0.0133 0.2150 0
+bacino_roll -59.70
+anca_dx 0 -20.90 88
+anca_sx 0 11.90 88
+laterale 12.30
+testa -2
+mani_mondo_sx -0.0483 0.4050 0.05
+respiro 0.80
+tempo 0.100
+bacino -0.0133 0.2150 0
+bacino_roll -59.70
+anca_dx 0 -20.90 88
+anca_sx 0 11.90 88
+laterale 12.30
+testa -2
+mani_mondo_sx -0.0483 0.4050 0.05
+respiro 0.80
+tempo 0.200
+bacino -0.0133 0.2151 0
+bacino_roll -59.70
+anca_dx 0 -20.89 88
+anca_sx 0 11.89 88
+laterale 12.30
+testa -2
+mani_mondo_sx -0.0483 0.4051 0.05
+respiro 0.80
+tempo 0.300
+bacino -0.0135 0.2164 0
+bacino_roll -59.76
+anca_dx 0 -20.66 88
+anca_sx 0 11.66 88
+laterale 12.12
+testa -2
+mani_mondo_sx -0.0485 0.4064 0.05
+respiro 0.79
+tempo 0.400
+bacino -0.0139 0.2207 0
+bacino_roll -59.97
+anca_dx 0 -19.92 88
+anca_sx 0 10.92 88
+laterale 11.62
+testa -2
+mani_mondo_sx -0.0489 0.4107 0.05
+respiro 0.75
+tempo 0.500
+bacino -0.0146 0.2280 0
+bacino_roll -60.37
+anca_dx 0 -18.58 88
+anca_sx 0 9.58 88
+laterale 10.83
+testa -2
+mani_mondo_sx -0.0496 0.4180 0.05
+respiro 0.67
+tempo 0.600
+bacino -0.0156 0.2378 0
+bacino_roll -61.00
+anca_dx 0 -16.72 88
+anca_sx 0 7.72 88
+laterale 9.95
+testa -2
+mani_mondo_sx -0.0506 0.4278 0.05
+respiro 0.58
+tempo 0.700
+bacino -0.0169 0.2488 0
+bacino_roll -61.81
+anca_dx 0 -14.53 88
+anca_sx 0 5.53 88
+laterale 9.18
+testa -2
+mani_mondo_sx -0.0519 0.4388 0.05
+respiro 0.47
+tempo 0.800
+bacino -0.0181 0.2593 0
+bacino_roll -62.70
+anca_dx 0 -12.31 88
+anca_sx 0 3.31 88
+laterale 8.65
+testa -2
+mani_mondo_sx -0.0531 0.4493 0.05
+respiro 0.37
+tempo 0.900
+bacino -0.0191 0.2680 0
+bacino_roll -63.52
+anca_dx 0 -10.40 88
+anca_sx 0 1.40 88
+laterale 8.36
+testa -2
+mani_mondo_sx -0.0541 0.4580 0.05
+respiro 0.29
+tempo 1.000
+bacino -0.0199 0.2738 0
+bacino_roll -64.10
+anca_dx 0 -9.09 88
+anca_sx 0 0.09 88
+laterale 8.25
+testa -2
+mani_mondo_sx -0.0549 0.4638 0.05
+respiro 0.23
+tempo 1.100
+bacino -0.0202 0.2765 0
+bacino_roll -64.38
+anca_dx 0 -8.47 88
+anca_sx 0 -0.53 88
+laterale 8.22
+testa -2
+mani_mondo_sx -0.0552 0.4665 0.05
+respiro 0.20
+tempo 1.200
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 1.300
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 1.400
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 1.500
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 1.600
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 1.700
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 1.800
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 1.900
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 2.000
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 2.100
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 2.200
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 2.300
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 2.400
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 2.500
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 2.600
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 2.700
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 2.800
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 2.900
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 3.000
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 3.100
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 3.200
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 3.300
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 3.400
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 3.500
+bacino -0.0203 0.2770 0
+bacino_roll -64.43
+anca_dx 0 -8.36 88
+anca_sx 0 -0.64 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4670 0.05
+respiro 0.20
+tempo 3.600
+bacino -0.0203 0.2768 0
+bacino_roll -64.41
+anca_dx 0 -8.40 88
+anca_sx 0 -0.60 88
+laterale 8.21
+testa -2
+mani_mondo_sx -0.0553 0.4668 0.05
+respiro 0.20
+tempo 3.700
+bacino -0.0201 0.2758 0
+bacino_roll -64.30
+anca_dx 0 -8.64 88
+anca_sx 0 -0.36 88
+laterale 8.22
+testa -2
+mani_mondo_sx -0.0551 0.4658 0.05
+respiro 0.21
+tempo 3.800
+bacino -0.0198 0.2734 0
+bacino_roll -64.05
+anca_dx 0 -9.19 88
+anca_sx 0 0.19 88
+laterale 8.26
+testa -2
+mani_mondo_sx -0.0548 0.4634 0.05
+respiro 0.23
+tempo 3.900
+bacino -0.0193 0.2694 0
+bacino_roll -63.65
+anca_dx 0 -10.08 88
+anca_sx 0 1.08 88
+laterale 8.33
+testa -2
+mani_mondo_sx -0.0543 0.4594 0.05
+respiro 0.27
+tempo 4.000
+bacino -0.0186 0.2640 0
+bacino_roll -63.13
+anca_dx 0 -11.30 88
+anca_sx 0 2.30 88
+laterale 8.48
+testa -2
+mani_mondo_sx -0.0536 0.4540 0.05
+respiro 0.33
+tempo 4.100
+bacino -0.0178 0.2573 0
+bacino_roll -62.52
+anca_dx 0 -12.74 88
+anca_sx 0 3.74 88
+laterale 8.74
+testa -2
+mani_mondo_sx -0.0528 0.4473 0.05
+respiro 0.39
+tempo 4.200
+bacino -0.0170 0.2499 0
+bacino_roll -61.90
+anca_dx 0 -14.30 88
+anca_sx 0 5.30 88
+laterale 9.12
+testa -2
+mani_mondo_sx -0.0520 0.4399 0.05
+respiro 0.46
+tempo 4.300
+bacino -0.0161 0.2421 0
+bacino_roll -61.30
+anca_dx 0 -15.87 88
+anca_sx 0 6.87 88
+laterale 9.62
+testa -2
+mani_mondo_sx -0.0511 0.4321 0.05
+respiro 0.54
+tempo 4.400
+bacino -0.0153 0.2347 0
+bacino_roll -60.79
+anca_dx 0 -17.33 88
+anca_sx 0 8.33 88
+laterale 10.21
+testa -2
+mani_mondo_sx -0.0503 0.4247 0.05
+respiro 0.61
+tempo 4.500
+bacino -0.0146 0.2280 0
+bacino_roll -60.37
+anca_dx 0 -18.58 88
+anca_sx 0 9.58 88
+laterale 10.83
+testa -2
+mani_mondo_sx -0.0496 0.4180 0.05
+respiro 0.67
+tempo 4.600
+bacino -0.0141 0.2226 0
+bacino_roll -60.07
+anca_dx 0 -19.58 88
+anca_sx 0 10.58 88
+laterale 11.41
+testa -2
+mani_mondo_sx -0.0491 0.4126 0.05
+respiro 0.73
+tempo 4.700
+bacino -0.0137 0.2186 0
+bacino_roll -59.86
+anca_dx 0 -20.28 88
+anca_sx 0 11.28 88
+laterale 11.86
+testa -2
+mani_mondo_sx -0.0487 0.4086 0.05
+respiro 0.77
+tempo 4.800
+bacino -0.0134 0.2162 0
+bacino_roll -59.75
+anca_dx 0 -20.70 88
+anca_sx 0 11.70 88
+laterale 12.15
+testa -2
+mani_mondo_sx -0.0484 0.4062 0.05
+respiro 0.79
+tempo 4.900
+bacino -0.0133 0.2152 0
+bacino_roll -59.71
+anca_dx 0 -20.88 88
+anca_sx 0 11.88 88
+laterale 12.28
+testa -2
+mani_mondo_sx -0.0483 0.4052 0.05
+respiro 0.80
+tempo 5.000
+bacino -0.0133 0.2150 0
+bacino_roll -59.70
+anca_dx 0 -20.90 88
+anca_sx 0 11.90 88
+laterale 12.30
+testa -2
+mani_mondo_sx -0.0483 0.4050 0.05
+respiro 0.80
+tempo 5.100
+bacino -0.0133 0.2150 0
+bacino_roll -59.70
+anca_dx 0 -20.90 88
+anca_sx 0 11.90 88
+laterale 12.30
+testa -2
+mani_mondo_sx -0.0483 0.4050 0.05
+respiro 0.80
