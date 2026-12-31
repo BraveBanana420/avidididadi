@@ -9,343 +9,343 @@ camera_yaw 62
 camera_altezza 9
 camera_centro 0 0.32 0.32
 zoom 1.35
-mani_mondo 0.2350 0.0230 0.7450
+mani_mondo 0.2350 0.0230 0.7400
 palmo 0 -1 0
 piedi 0.10 0.178 -0.43
 piedi_pitch 92
 ginocchia 0 -1 0.4
 tempo 0.000
-gomiti 0.8 -0.6538 -0.7567
-bacino 0.0000 0.4988 -0.1286
-bacino_pitch 94.01
+gomiti 0.8 -0.6652 -0.7467
+bacino 0.0000 0.4678 -0.1406
+bacino_pitch 91.03
 schiena -4.00
 testa -12.00
 respiro 0.00
 scapole 0.0120 0
 tempo 0.100
-gomiti 0.8 -0.6538 -0.7567
-bacino 0.0000 0.4988 -0.1286
-bacino_pitch 94.01
+gomiti 0.8 -0.6652 -0.7467
+bacino 0.0000 0.4678 -0.1406
+bacino_pitch 91.03
 schiena -4.00
 testa -12.00
 respiro 0.00
 scapole 0.0120 0
 tempo 0.200
-gomiti 0.8 -0.6538 -0.7567
-bacino 0.0000 0.4988 -0.1286
-bacino_pitch 94.01
+gomiti 0.8 -0.6652 -0.7467
+bacino 0.0000 0.4678 -0.1406
+bacino_pitch 91.03
 schiena -4.00
 testa -12.00
 respiro 0.00
 scapole 0.0120 0
 tempo 0.300
-gomiti 0.8 -0.6528 -0.7576
-bacino 0.0000 0.4996 -0.1260
-bacino_pitch 94.29
+gomiti 0.8 -0.6641 -0.7477
+bacino 0.0000 0.4686 -0.1380
+bacino_pitch 91.31
 schiena -3.96
 testa -11.91
 respiro 0.01
 scapole 0.0119 0
 tempo 0.400
-gomiti 0.8 -0.6498 -0.7601
-bacino 0.0000 0.5018 -0.1183
-bacino_pitch 95.10
+gomiti 0.8 -0.6608 -0.7506
+bacino 0.0000 0.4708 -0.1303
+bacino_pitch 92.10
 schiena -3.86
 testa -11.66
 respiro 0.03
 scapole 0.0116 0
 tempo 0.500
-gomiti 0.8 -0.6450 -0.7642
-bacino 0.0000 0.5050 -0.1062
-bacino_pitch 96.34
+gomiti 0.8 -0.6556 -0.7551
+bacino 0.0000 0.4740 -0.1182
+bacino_pitch 93.30
 schiena -3.70
 testa -11.26
 respiro 0.07
 scapole 0.0111 0
 tempo 0.600
-gomiti 0.8 -0.6386 -0.7695
-bacino 0.0000 0.5087 -0.0902
-bacino_pitch 97.89
+gomiti 0.8 -0.6485 -0.7612
+bacino 0.0000 0.4777 -0.1022
+bacino_pitch 94.81
 schiena -3.50
 testa -10.74
 respiro 0.13
 scapole 0.0105 0
 tempo 0.700
-gomiti 0.8 -0.6306 -0.7761
-bacino 0.0000 0.5123 -0.0709
-bacino_pitch 99.67
+gomiti 0.8 -0.6396 -0.7687
+bacino 0.0000 0.4813 -0.0829
+bacino_pitch 96.53
 schiena -3.25
 testa -10.11
 respiro 0.19
 scapole 0.0097 0
 tempo 0.800
-gomiti 0.8 -0.6211 -0.7837
-bacino 0.0000 0.5153 -0.0488
-bacino_pitch 101.57
+gomiti 0.8 -0.6290 -0.7774
+bacino 0.0000 0.4843 -0.0608
+bacino_pitch 98.36
 schiena -2.96
 testa -9.41
 respiro 0.26
 scapole 0.0089 0
 tempo 0.900
-gomiti 0.8 -0.6100 -0.7924
-bacino 0.0000 0.5173 -0.0247
-bacino_pitch 103.49
+gomiti 0.8 -0.6165 -0.7873
+bacino 0.0000 0.4863 -0.0367
+bacino_pitch 100.20
 schiena -2.66
 testa -8.64
 respiro 0.34
 scapole 0.0080 0
 tempo 1.000
-gomiti 0.8 -0.5972 -0.8021
-bacino 0.0000 0.5180 0.0007
-bacino_pitch 105.35
+gomiti 0.8 -0.6022 -0.7984
+bacino 0.0000 0.4870 -0.0113
+bacino_pitch 101.98
 schiena -2.33
 testa -7.83
 respiro 0.42
 scapole 0.0070 0
 tempo 1.100
-gomiti 0.8 -0.5827 -0.8127
-bacino 0.0000 0.5172 0.0269
-bacino_pitch 107.08
+gomiti 0.8 -0.5858 -0.8104
+bacino 0.0000 0.4862 0.0149
+bacino_pitch 103.62
 schiena -2.00
 testa -7.00
 respiro 0.50
 scapole 0.0060 0
 tempo 1.200
-gomiti 0.8 -0.5665 -0.8241
-bacino 0.0000 0.5148 0.0529
-bacino_pitch 108.64
+gomiti 0.8 -0.5675 -0.8234
+bacino 0.0000 0.4838 0.0409
+bacino_pitch 105.09
 schiena -1.67
 testa -6.17
 respiro 0.58
 scapole 0.0050 0
 tempo 1.300
-gomiti 0.8 -0.5485 -0.8361
-bacino 0.0000 0.5110 0.0781
-bacino_pitch 109.99
+gomiti 0.8 -0.5472 -0.8370
+bacino 0.0000 0.4800 0.0661
+bacino_pitch 106.35
 schiena -1.34
 testa -5.36
 respiro 0.66
 scapole 0.0040 0
 tempo 1.400
-gomiti 0.8 -0.5291 -0.8486
-bacino 0.0000 0.5061 0.1017
-bacino_pitch 111.11
+gomiti 0.8 -0.5253 -0.8509
+bacino 0.0000 0.4751 0.0897
+bacino_pitch 107.38
 schiena -1.04
 testa -4.59
 respiro 0.74
 scapole 0.0031 0
 tempo 1.500
-gomiti 0.8 -0.5087 -0.8609
-bacino 0.0000 0.5004 0.1232
-bacino_pitch 112.00
+gomiti 0.8 -0.5023 -0.8647
+bacino 0.0000 0.4694 0.1112
+bacino_pitch 108.19
 schiena -0.75
 testa -3.89
 respiro 0.81
 scapole 0.0023 0
 tempo 1.600
-gomiti 0.8 -0.4884 -0.8726
-bacino 0.0000 0.4945 0.1420
-bacino_pitch 112.68
+gomiti 0.8 -0.4795 -0.8776
+bacino 0.0000 0.4635 0.1300
+bacino_pitch 108.80
 schiena -0.50
 testa -3.26
 respiro 0.87
 scapole 0.0015 0
 tempo 1.700
-gomiti 0.8 -0.4694 -0.8830
-bacino 0.0000 0.4889 0.1574
-bacino_pitch 113.16
+gomiti 0.8 -0.4582 -0.8889
+bacino 0.0000 0.4579 0.1454
+bacino_pitch 109.23
 schiena -0.30
 testa -2.74
 respiro 0.93
 scapole 0.0009 0
 tempo 1.800
-gomiti 0.8 -0.4535 -0.8913
-bacino 0.0000 0.4842 0.1690
-bacino_pitch 113.49
+gomiti 0.8 -0.4404 -0.8978
+bacino 0.0000 0.4532 0.1570
+bacino_pitch 109.51
 schiena -0.14
 testa -2.34
 respiro 0.97
 scapole 0.0004 0
 tempo 1.900
-gomiti 0.8 -0.4426 -0.8967
-bacino 0.0000 0.4811 0.1764
-bacino_pitch 113.67
+gomiti 0.8 -0.4283 -0.9037
+bacino 0.0000 0.4501 0.1644
+bacino_pitch 109.67
 schiena -0.04
 testa -2.09
 respiro 0.99
 scapole 0.0001 0
 tempo 2.000
-gomiti 0.8 -0.4387 -0.8986
-bacino 0.0000 0.4800 0.1790
-bacino_pitch 113.73
+gomiti 0.8 -0.4239 -0.9057
+bacino 0.0000 0.4490 0.1670
+bacino_pitch 109.72
 schiena 0.00
 testa -2.00
 respiro 1.00
 scapole 0.0000 0
 tempo 2.100
-gomiti 0.8 -0.4387 -0.8986
-bacino 0.0000 0.4800 0.1790
-bacino_pitch 113.73
+gomiti 0.8 -0.4239 -0.9057
+bacino 0.0000 0.4490 0.1670
+bacino_pitch 109.72
 schiena 0.00
 testa -2.00
 respiro 1.00
 scapole 0.0000 0
 tempo 2.200
-gomiti 0.8 -0.4412 -0.8974
-bacino 0.0000 0.4807 0.1773
-bacino_pitch 113.69
+gomiti 0.8 -0.4267 -0.9044
+bacino 0.0000 0.4497 0.1653
+bacino_pitch 109.69
 schiena -0.02
 testa -2.06
 respiro 0.99
 scapole 0.0001 0
 tempo 2.300
-gomiti 0.8 -0.4509 -0.8926
-bacino 0.0000 0.4835 0.1709
-bacino_pitch 113.53
+gomiti 0.8 -0.4374 -0.8993
+bacino 0.0000 0.4525 0.1589
+bacino_pitch 109.55
 schiena -0.11
 testa -2.28
 respiro 0.97
 scapole 0.0003 0
 tempo 2.400
-gomiti 0.8 -0.4659 -0.8848
-bacino 0.0000 0.4879 0.1601
-bacino_pitch 113.24
+gomiti 0.8 -0.4543 -0.8909
+bacino 0.0000 0.4569 0.1481
+bacino_pitch 109.30
 schiena -0.26
 testa -2.65
 respiro 0.93
 scapole 0.0008 0
 tempo 2.500
-gomiti 0.8 -0.4844 -0.8748
-bacino 0.0000 0.4933 0.1454
-bacino_pitch 112.79
+gomiti 0.8 -0.4750 -0.8800
+bacino 0.0000 0.4623 0.1334
+bacino_pitch 108.90
 schiena -0.46
 testa -3.15
 respiro 0.89
 scapole 0.0014 0
 tempo 2.600
-gomiti 0.8 -0.5046 -0.8633
-bacino 0.0000 0.4992 0.1272
-bacino_pitch 112.15
+gomiti 0.8 -0.4977 -0.8673
+bacino 0.0000 0.4682 0.1152
+bacino_pitch 108.33
 schiena -0.70
 testa -3.75
 respiro 0.82
 scapole 0.0021 0
 tempo 2.700
-gomiti 0.8 -0.5251 -0.8511
-bacino 0.0000 0.5050 0.1062
-bacino_pitch 111.30
+gomiti 0.8 -0.5207 -0.8537
+bacino 0.0000 0.4740 0.0942
+bacino_pitch 107.56
 schiena -0.98
 testa -4.45
 respiro 0.76
 scapole 0.0029 0
 tempo 2.800
-gomiti 0.8 -0.5447 -0.8386
-bacino 0.0000 0.5101 0.0830
-bacino_pitch 110.23
+gomiti 0.8 -0.5429 -0.8398
+bacino 0.0000 0.4791 0.0710
+bacino_pitch 106.57
 schiena -1.28
 testa -5.20
 respiro 0.68
 scapole 0.0038 0
 tempo 2.900
-gomiti 0.8 -0.5630 -0.8265
-bacino 0.0000 0.5142 0.0580
-bacino_pitch 108.93
+gomiti 0.8 -0.5636 -0.8261
+bacino 0.0000 0.4832 0.0460
+bacino_pitch 105.36
 schiena -1.60
 testa -6.01
 respiro 0.60
 scapole 0.0048 0
 tempo 3.000
-gomiti 0.8 -0.5796 -0.8149
-bacino 0.0000 0.5168 0.0321
-bacino_pitch 107.41
+gomiti 0.8 -0.5823 -0.8129
+bacino 0.0000 0.4858 0.0201
+bacino_pitch 103.93
 schiena -1.93
 testa -6.83
 respiro 0.52
 scapole 0.0058 0
 tempo 3.100
-gomiti 0.8 -0.5944 -0.8041
-bacino 0.0000 0.5180 0.0059
-bacino_pitch 105.71
+gomiti 0.8 -0.5991 -0.8007
+bacino 0.0000 0.4870 -0.0061
+bacino_pitch 102.32
 schiena -2.27
 testa -7.66
 respiro 0.43
 scapole 0.0068 0
 tempo 3.200
-gomiti 0.8 -0.6075 -0.7943
-bacino 0.0000 0.5176 -0.0197
-bacino_pitch 103.86
+gomiti 0.8 -0.6138 -0.7894
+bacino 0.0000 0.4866 -0.0317
+bacino_pitch 100.56
 schiena -2.59
 testa -8.48
 respiro 0.35
 scapole 0.0078 0
 tempo 3.300
-gomiti 0.8 -0.6190 -0.7854
-bacino 0.0000 0.5158 -0.0441
-bacino_pitch 101.95
+gomiti 0.8 -0.6266 -0.7793
+bacino 0.0000 0.4848 -0.0561
+bacino_pitch 98.73
 schiena -2.90
 testa -9.26
 respiro 0.27
 scapole 0.0087 0
 tempo 3.400
-gomiti 0.8 -0.6288 -0.7775
-bacino 0.0000 0.5129 -0.0666
-bacino_pitch 100.04
+gomiti 0.8 -0.6376 -0.7703
+bacino 0.0000 0.4819 -0.0786
+bacino_pitch 96.89
 schiena -3.19
 testa -9.98
 respiro 0.20
 scapole 0.0096 0
 tempo 3.500
-gomiti 0.8 -0.6371 -0.7708
-bacino 0.0000 0.5094 -0.0866
-bacino_pitch 98.24
+gomiti 0.8 -0.6468 -0.7626
+bacino 0.0000 0.4784 -0.0986
+bacino_pitch 95.14
 schiena -3.45
 testa -10.62
 respiro 0.14
 scapole 0.0103 0
 tempo 3.600
-gomiti 0.8 -0.6439 -0.7651
-bacino 0.0000 0.5057 -0.1033
-bacino_pitch 96.63
+gomiti 0.8 -0.6543 -0.7563
+bacino 0.0000 0.4747 -0.1153
+bacino_pitch 93.58
 schiena -3.67
 testa -11.16
 respiro 0.08
 scapole 0.0110 0
 tempo 3.700
-gomiti 0.8 -0.6490 -0.7608
-bacino 0.0000 0.5024 -0.1162
-bacino_pitch 95.32
+gomiti 0.8 -0.6599 -0.7514
+bacino 0.0000 0.4714 -0.1282
+bacino_pitch 92.31
 schiena -3.84
 testa -11.59
 respiro 0.04
 scapole 0.0115 0
 tempo 3.800
-gomiti 0.8 -0.6523 -0.7580
-bacino 0.0000 0.4999 -0.1248
-bacino_pitch 94.42
+gomiti 0.8 -0.6636 -0.7481
+bacino 0.0000 0.4689 -0.1368
+bacino_pitch 91.43
 schiena -3.95
 testa -11.87
 respiro 0.01
 scapole 0.0118 0
 tempo 3.900
-gomiti 0.8 -0.6538 -0.7567
-bacino 0.0000 0.4988 -0.1285
-bacino_pitch 94.02
+gomiti 0.8 -0.6652 -0.7467
+bacino 0.0000 0.4678 -0.1405
+bacino_pitch 91.04
 schiena -4.00
 testa -12.00
 respiro 0.00
 scapole 0.0120 0
 tempo 4.000
-gomiti 0.8 -0.6538 -0.7567
-bacino 0.0000 0.4988 -0.1286
-bacino_pitch 94.01
+gomiti 0.8 -0.6652 -0.7467
+bacino 0.0000 0.4678 -0.1406
+bacino_pitch 91.03
 schiena -4.00
 testa -12.00
 respiro 0.00
 scapole 0.0120 0
 tempo 4.100
-gomiti 0.8 -0.6538 -0.7567
-bacino 0.0000 0.4988 -0.1286
-bacino_pitch 94.01
+gomiti 0.8 -0.6652 -0.7467
+bacino 0.0000 0.4678 -0.1406
+bacino_pitch 91.03
 schiena -4.00
 testa -12.00
 respiro 0.00
