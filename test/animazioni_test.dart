@@ -131,6 +131,7 @@ void main() {
       'trapezi': 'trapezius',
       'adduttori': 'adductors',
       'polpacci': 'calves',
+      'tibiali': 'tibialis',
       'collo': 'neck',
     };
     final esercizi = (jsonDecode(

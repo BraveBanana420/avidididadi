@@ -424,6 +424,18 @@ const avatarNellApp = <String, AvatarEsercizio>{
   'Kettlebell_Around_The_World': AvatarEsercizio('giro_kettlebell', 'muscoli'),
   'Pigeon_Pose': AvatarEsercizio('piccione', 'muscoli'),
   'Advanced_Quad_Stretch': AvatarEsercizio('quadricipite_avanzato', 'muscoli'),
+  'Single_Leg_Calf_Raise': AvatarEsercizio('polpacci_una_gamba', 'muscoli'),
+  'Wall_Tibialis_Raise': AvatarEsercizio('punte_al_muro', 'muscoli'),
+  'Nordic_Curl': AvatarEsercizio('nordic_curl', 'muscoli'),
+  'Copenhagen_Plank': AvatarEsercizio('copenhagen_plank', 'muscoli'),
+  'Band_Lat_Pulldown': AvatarEsercizio('lat_elastico', 'muscoli'),
+  'Negative_Pull_Up': AvatarEsercizio('trazioni_negative', 'muscoli'),
+  'Hip_Thrust': AvatarEsercizio('hip_thrust', 'muscoli'),
+  'Kettlebell_Swing': AvatarEsercizio('swing', 'muscoli'),
+  'Pistol_Squat': AvatarEsercizio('pistol_squat', 'muscoli'),
+  'Eccentric_Step_Down': AvatarEsercizio('discesa_gradino', 'muscoli'),
+  'Hanging_Knee_Raise': AvatarEsercizio('ginocchia_sbarra', 'muscoli'),
+  'Dead_Hang': AvatarEsercizio('sospensione_sbarra', 'muscoli'),
 };
 
 /// Cartella delle animazioni del kit negli asset dell'app.

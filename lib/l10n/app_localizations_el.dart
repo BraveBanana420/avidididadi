@@ -874,6 +874,9 @@ class AppLocalizationsEl extends AppLocalizations {
   String get polpacci => 'Γάμπες';
 
   @override
+  String get tibiali => 'Κνήμες';
+
+  @override
   String get petto => 'Στήθος';
 
   @override
