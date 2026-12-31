@@ -7,6 +7,7 @@ import 'package:allenamenti_app/models.dart';
 import 'package:allenamenti_app/percorso.dart';
 import 'package:allenamenti_app/registro_forza.dart';
 import 'package:allenamenti_app/riepilogo_condiviso.dart';
+import 'package:allenamenti_app/riepilogo_forza.dart';
 import 'package:allenamenti_app/screens/condividi_screen.dart';
 import 'package:allenamenti_app/serie_sessione.dart';
 import 'package:allenamenti_app/tema.dart';
@@ -474,6 +475,41 @@ void main() {
         muscoli: const {'quadricipiti', 'glutei'},
         kgTotali: 4520,
         esercizi: 5,
+      ),
+      'poster forza': ImmaginePoster(
+        sessione: forza,
+        dati: posterDi(forza, ripetizioni: 252),
+        grafico: PiuDuri(
+          RiepilogoForza([
+            for (final n in ['Squat su una gamba sola', 'Trazioni', 'Plank'])
+              (
+                esercizio: null,
+                nome: n,
+                serie: n == 'Plank' ? '1:20' : '4 × 10',
+                ripetizioni: n == 'Plank' ? 0 : 40,
+                secondi: n == 'Plank' ? 80 : 0,
+                kg: 0,
+              ),
+          ]),
+        ),
+      ),
+      'poster forza con record': ImmaginePoster(
+        sessione: forza,
+        dati: posterDi(forza, ripetizioni: 252),
+        grafico: PiuDuri(
+          RiepilogoForza([
+            for (final n in ['Squat su una gamba sola', 'Trazioni', 'Plank'])
+              (
+                esercizio: null,
+                nome: n,
+                serie: n == 'Plank' ? '1:20' : '4 × 10',
+                ripetizioni: n == 'Plank' ? 0 : 40,
+                secondi: n == 'Plank' ? 80 : 0,
+                kg: 0,
+              ),
+          ]),
+          record: 'Panca piana con bilanciere 62,5 kg (prima 60 kg)',
+        ),
       ),
       'seduta': ImmagineArrampicata(sessione: arrampicata, seduta: scheda),
       'progressi': ImmagineProgressi(

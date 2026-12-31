@@ -2019,6 +2019,12 @@ class AppLocalizationsIt extends AppLocalizations {
   String get battitoMedio => 'Battito medio';
 
   @override
+  String get ripetizioniInTutto => 'ripetizioni in tutto';
+
+  @override
+  String get iPiuDuri => 'I più duri';
+
+  @override
   String get sollevati => 'Sollevati';
 
   @override

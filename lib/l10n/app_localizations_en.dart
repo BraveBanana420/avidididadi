@@ -2012,6 +2012,12 @@ class AppLocalizationsEn extends AppLocalizations {
   String get battitoMedio => 'Average HR';
 
   @override
+  String get ripetizioniInTutto => 'reps in total';
+
+  @override
+  String get iPiuDuri => 'The toughest';
+
+  @override
   String get sollevati => 'Lifted';
 
   @override

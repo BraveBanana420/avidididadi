@@ -2,6 +2,13 @@
 
 Una sezione per ogni versione distribuita: novità rispetto alla precedente, molto in breve, una riga per punto senza a capo interni (il testo va anche sul Desktop come `Avidididadi-<versione>-novita.txt`).
 
+## 1.9.3
+
+- Allenamento: la vista 3D si gira direttamente sulla figura grande, senza finestre che si aprono sopra.
+- Allenamento: niente più cerchio grande, il tempo è una riga in basso e la figura ha più spazio.
+- Esercizi per lato: la figura mostra il lato giusto, destro o sinistro.
+- Condivisione della forza: ripetizioni in tutto e i tre esercizi più duri della seduta.
+
 ## 1.9.1
 
 - Esercizi: 13 nuovi, tra cui Nordic curl, hip thrust con bilanciere, swing con kettlebell, pistol squat e trazioni negative, con animazione e istruzioni.

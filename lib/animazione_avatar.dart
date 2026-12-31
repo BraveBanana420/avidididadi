@@ -54,7 +54,16 @@ class AnimazioneAvatar extends StatefulWidget {
 
   /// Senza freccia: per le anteprime, dove un tocco apre l'animazione grande.
   final bool con3d;
-  const AnimazioneAvatar(this.avatar, {super.key, this.con3d = true});
+
+  /// Girata in orizzontale, per l'altro lato. Il 3D si specchia da solo dentro
+  /// la sua pagina, così il dito la gira dal verso giusto.
+  final bool specchio;
+  const AnimazioneAvatar(
+    this.avatar, {
+    super.key,
+    this.con3d = true,
+    this.specchio = false,
+  });
 
   @override
   State<AnimazioneAvatar> createState() => _AnimazioneAvatarState();
@@ -137,7 +146,9 @@ class _AnimazioneAvatarState extends State<AnimazioneAvatar> {
   @override
   void didUpdateWidget(AnimazioneAvatar vecchio) {
     super.didUpdateWidget(vecchio);
-    if (vecchio.avatar != widget.avatar || !widget.con3d) {
+    if (vecchio.avatar != widget.avatar ||
+        vecchio.specchio != widget.specchio ||
+        !widget.con3d) {
       _spegni();
       _guasto = false;
     }
@@ -203,7 +214,9 @@ class _AnimazioneAvatarState extends State<AnimazioneAvatar> {
       await web.setNavigationDelegate(
         NavigationDelegate(
           onPageFinished: (_) {
-            if (_web == web) _esegui("apri('${a.nome}','${a.stile}')");
+            if (_web != web) return;
+            final specchio = widget.specchio ? ',true' : '';
+            _esegui("apri('${a.nome}','${a.stile}'$specchio)");
           },
         ),
       );
@@ -300,10 +313,13 @@ class _AnimazioneAvatarState extends State<AnimazioneAvatar> {
                   duration: durataMovimento(context),
                   child: TickerMode(
                     enabled: !_pronto,
-                    child: VideoAvatar(
-                      widget.avatar,
-                      key: ValueKey(widget.avatar.chiave),
-                      file: _scaricata?.video,
+                    child: Transform.flip(
+                      flipX: widget.specchio,
+                      child: VideoAvatar(
+                        widget.avatar,
+                        key: ValueKey(widget.avatar.chiave),
+                        file: _scaricata?.video,
+                      ),
                     ),
                   ),
                 ),

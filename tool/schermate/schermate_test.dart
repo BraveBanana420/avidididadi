@@ -30,6 +30,8 @@ import 'package:allenamenti_app/screens/privacy_screen.dart';
 import 'package:allenamenti_app/screens/tour.dart';
 import 'package:allenamenti_app/sensori_bici.dart';
 import 'package:allenamenti_app/storage.dart';
+import 'package:allenamenti_app/registro_forza.dart';
+import 'package:allenamenti_app/screens/condividi_screen.dart';
 import 'package:allenamenti_app/tema.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -663,8 +665,100 @@ void main() {
         await t.tap(find.text('Avanti'));
         await _assesta(t, 6);
         await _foto(t, nome, '35_forza_ripetizioni_battito');
+        // Senza fascia: stessa pagina, senza la riga del battito.
+        sensoreBattito.stato = StatoSensore.spento;
+        sensoreBattito.azzera();
+        await _assesta(t, 6);
+        await _foto(t, nome, '36_forza_senza_battito');
+        await t.tap(find.text('Fatto'));
+        await _assesta(t, 6);
+        await _foto(t, nome, '37_forza_recupero_senza_battito');
         await t.pumpWidget(const SizedBox());
         await t.pump(const Duration(seconds: 3));
+      } finally {
+        debugDisableShadows = true;
+      }
+    });
+  }
+
+  // L'immagine da condividere di una seduta a corpo libero.
+  for (final (nome, scuro, conNeon) in const [
+    ('scuro_neon', true, true),
+    ('scuro_rosso', true, false),
+    ('chiaro_neon', false, true),
+    ('chiaro_rosso', false, false),
+  ]) {
+    testWidgets('condividi forza: $nome', (t) async {
+      t.view.physicalSize = const Size(1080, 2340);
+      t.view.devicePixelRatio = 3;
+      addTearDown(t.view.reset);
+      addTearDown(() => formatoCondiviso.value = FormatoCondiviso.post);
+      temaScuroAttivo = scuro;
+      neonAttivo = conNeon;
+      debugDisableShadows = false;
+      final giorno = DateTime(2026, 12, 31);
+      final state = AppState();
+      try {
+        await t.runAsync(state.load);
+        state.serieFatte = [
+          for (final (id, rip) in const [
+            ('Ankle_Circles', [10]),
+            ('Bodyweight_Squat', [40, 40, 40, 40]),
+            ('Pushups', [20, 20, 18, 15]),
+            ('Pullups', [8, 7, 6, 6]),
+            ('Pistol_Squat', [6, 6, 5]),
+          ])
+            for (final (k, r) in rip.indexed)
+              SerieFatta(
+                data: giorno,
+                esercizio: id,
+                nome: state.esercizi.firstWhere((e) => e.id == id).nome,
+                serie: k + 1,
+                ripetizioni: r,
+              ),
+        ];
+        await t.pumpWidget(
+          RepaintBoundary(
+            key: _cornice,
+            child: MaterialApp(
+              debugShowCheckedModeBanner: false,
+              theme: creaTema(
+                scuro ? Brightness.dark : Brightness.light,
+                neon: conNeon,
+              ),
+              home: Builder(
+                builder: (c) => TextButton(
+                  onPressed: () => apriCondividiSessione(
+                    c,
+                    state,
+                    Sessione(
+                      id: 'f',
+                      data: giorno,
+                      sport: 'Forza',
+                      tipo: 'Circuito',
+                      durataMin: 35,
+                      fcMedia: 138,
+                      calorieAttive: 310,
+                    ),
+                  ),
+                  child: const Text('apri'),
+                ),
+              ),
+            ),
+          ),
+        );
+        await t.tap(find.text('apri'));
+        await _assesta(t, 8);
+        await _foto(t, nome, '38_condividi_esercizi');
+        await t.tap(find.text('Muscoli'));
+        await _assesta(t, 6);
+        await _foto(t, nome, '39_condividi_muscoli');
+        await t.tap(find.text('Poster'));
+        await _assesta(t, 8);
+        await _foto(t, nome, '40_condividi_poster');
+        formatoCondiviso.value = FormatoCondiviso.storia;
+        await _assesta(t, 8);
+        await _foto(t, nome, '41_condividi_storia');
       } finally {
         debugDisableShadows = true;
       }

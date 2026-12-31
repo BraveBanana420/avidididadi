@@ -3340,6 +3340,18 @@ abstract class AppLocalizations {
   /// **'Battito medio'**
   String get battitoMedio;
 
+  /// Immagine da condividere della forza
+  ///
+  /// In it, this message translates to:
+  /// **'ripetizioni in tutto'**
+  String get ripetizioniInTutto;
+
+  /// Immagine da condividere della forza
+  ///
+  /// In it, this message translates to:
+  /// **'I più duri'**
+  String get iPiuDuri;
+
   /// riepilogo_condiviso.dart
   ///
   /// In it, this message translates to:
