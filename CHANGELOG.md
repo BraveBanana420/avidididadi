@@ -2,6 +2,12 @@
 
 Una sezione per ogni versione distribuita: novità rispetto alla precedente, molto in breve, una riga per punto senza a capo interni (il testo va anche sul Desktop come `Avidididadi-<versione>-novita.txt`).
 
+## 1.9.1
+
+- Esercizi: 13 nuovi, tra cui Nordic curl, hip thrust con bilanciere, swing con kettlebell, pistol squat e trazioni negative, con animazione e istruzioni.
+- Esercizi: anche i tibiali, i muscoli davanti alla tibia, con le alzate delle punte al muro.
+- Animazioni: trazioni dritte in verticale e movimenti più fluidi in lento, shoulder press e thruster.
+
 ## 1.9.0
 
 - Piano di forza: gli esercizi seguono le ripetizioni che fai davvero, più facili o più difficili quando serve.
