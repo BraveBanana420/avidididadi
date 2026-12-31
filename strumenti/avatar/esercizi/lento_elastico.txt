@@ -3,7 +3,6 @@
 muscoli spalle
 muscoli_secondari tricipiti
 durata 3.0
-gomiti_max 44
 tre_d si
 elastico 0.8
 morbido 0.06
@@ -15,7 +14,6 @@ zoom 0.82
 piedi 0.14 0.09 0
 piedi_yaw 12
 ginocchia 0.25 0 1
-gomiti 1 -0.7 -0.1
 palmo 0 0 0.5
 pezzo mano_dx cavo 0 0 0 0.20 0.02 0.15 0.007 rosso
 pezzo mano_sx cavo 0 0 0 -0.20 0.02 0.15 0.007 rosso
@@ -27,6 +25,7 @@ testa 0
 scapole 0.0000 0
 mani_mondo 0.3000 1.5000 0.1700
 respiro 1.00
+gomiti 0.4200 -1.0000 0.4500
 tempo 0.190
 bacino 0 0.9572 -0.0000
 bacino_pitch 1.00
@@ -35,6 +34,7 @@ testa 0
 scapole 0.0036 0
 mani_mondo 0.2943 1.5560 0.1669
 respiro 0.90
+gomiti 0.4194 -0.9938 0.4529
 tempo 0.380
 bacino 0 0.9577 -0.0000
 bacino_pitch 1.00
@@ -43,6 +43,7 @@ testa 0
 scapole 0.0123 0
 mani_mondo 0.2806 1.6894 0.1594
 respiro 0.65
+gomiti 0.4057 -0.8451 0.5215
 tempo 0.570
 bacino 0 0.9583 -0.0000
 bacino_pitch 1.00
@@ -51,6 +52,7 @@ testa 0
 scapole 0.0227 0
 mani_mondo 0.2644 1.8486 0.1506
 respiro 0.35
+gomiti 0.3743 -0.5049 0.6785
 tempo 0.760
 bacino 0 0.9588 -0.0000
 bacino_pitch 1.00
@@ -59,6 +61,7 @@ testa 0
 scapole 0.0314 0
 mani_mondo 0.2507 1.9820 0.1431
 respiro 0.10
+gomiti 0.3606 -0.3562 0.7471
 tempo 0.950
 bacino 0 0.9590 -0.0000
 bacino_pitch 1.00
@@ -67,6 +70,7 @@ testa 0
 scapole 0.0350 0
 mani_mondo 0.2450 2.0380 0.1400
 respiro 0.00
+gomiti 0.3600 -0.3500 0.7500
 tempo 1.150
 bacino 0 0.9590 -0.0000
 bacino_pitch 1.00
@@ -75,6 +79,7 @@ testa 0
 scapole 0.0350 0
 mani_mondo 0.2450 2.0380 0.1400
 respiro 0.00
+gomiti 0.3600 -0.3500 0.7500
 tempo 1.400
 bacino 0 0.9588 -0.0000
 bacino_pitch 1.00
@@ -83,6 +88,7 @@ testa 0
 scapole 0.0314 0
 mani_mondo 0.2507 1.9820 0.1431
 respiro 0.10
+gomiti 0.3606 -0.3562 0.7471
 tempo 1.650
 bacino 0 0.9583 -0.0000
 bacino_pitch 1.00
@@ -91,6 +97,7 @@ testa 0
 scapole 0.0227 0
 mani_mondo 0.2644 1.8486 0.1506
 respiro 0.35
+gomiti 0.3743 -0.5049 0.6785
 tempo 1.900
 bacino 0 0.9577 -0.0000
 bacino_pitch 1.00
@@ -99,6 +106,7 @@ testa 0
 scapole 0.0123 0
 mani_mondo 0.2806 1.6894 0.1594
 respiro 0.65
+gomiti 0.4057 -0.8451 0.5215
 tempo 2.150
 bacino 0 0.9572 -0.0000
 bacino_pitch 1.00
@@ -107,6 +115,7 @@ testa 0
 scapole 0.0036 0
 mani_mondo 0.2943 1.5560 0.1669
 respiro 0.90
+gomiti 0.4194 -0.9938 0.4529
 tempo 2.400
 bacino 0 0.9570 -0.0000
 bacino_pitch 1.00
@@ -115,3 +124,4 @@ testa 0
 scapole 0.0000 0
 mani_mondo 0.3000 1.5000 0.1700
 respiro 1.00
+gomiti 0.4200 -1.0000 0.4500
