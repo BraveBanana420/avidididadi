@@ -72,6 +72,55 @@ void main() {
   List<WorkoutStep> sessione(PianoForza p, DateTime d) =>
       p.passi.where((s) => s.id == '$prefissoForza${isoData(d)}').toList();
 
+  test('in venti minuti ci stanno quattro esercizi', () {
+    for (final a in [const <String, List<double>>{}, palestraCasa]) {
+      final p = genera(
+        pianoDiProva(4, giorniForza: [1, 3, 5], durata: 20),
+        attrezzatura: a,
+        obiettivo: 'generale',
+        livello: 'principiante',
+      );
+      for (final r in p.programma) {
+        final s = sessione(p, r.data);
+        expect(
+          s.where((x) => x.fase == 'principale').length,
+          greaterThanOrEqualTo(4),
+          reason: '${r.data}',
+        );
+        expect(s.where((x) => x.fase == 'mobilità').length, 2);
+      }
+    }
+  });
+
+  test('forza sei giorni a corpo libero: tre parti alte diverse', () {
+    final p = genera(
+      pianoDiProva(12, giorniForza: [1, 2, 3, 4, 5, 6], durata: 30),
+      attrezzatura: const {},
+      obiettivo: 'generale',
+    );
+    for (var w = 0; w < 12; w++) {
+      final spinte = {
+        for (final g in [0, 2, 4])
+          sessione(
+            p,
+            DateTime(2026, 10, 19 + 7 * w + g),
+          ).firstWhere((x) => x.fase == 'principale').esercizio,
+      };
+      expect(spinte.length, 3, reason: 'settimana ${w + 1}');
+    }
+  });
+
+  test('con i manubri nessun esercizio parla solo di kettlebell', () {
+    for (final e in esercizi) {
+      if (e.fattibile(const {
+            'manubri': [8],
+          }) &&
+          !e.corpoLibero) {
+        expect(e.nome.toLowerCase(), isNot(contains('kettlebell')));
+      }
+    }
+  });
+
   test('un workout per ogni giorno di forza, con programma collegato', () {
     final p = genera(pianoDiProva(2));
     expect(p.programma.length, 6);

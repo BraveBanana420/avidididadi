@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../avviso.dart';
 import '../app_state.dart';
 import '../benvenuto.dart';
+import '../esercizi.dart';
 import '../generatore_endurance.dart';
 import '../models.dart';
 import '../profilo.dart';
@@ -11,6 +12,7 @@ import '../tema.dart';
 import '../widgets.dart';
 import '../l10n/lingua.dart';
 import '../l10n/vocabolario.dart';
+import 'attrezzatura_screen.dart';
 
 /// Configurazione guidata: scelti gli sport si parte subito ("Inizia oggi"),
 /// oppure si risponde a qualche domanda in più e il piano è su misura.
@@ -28,7 +30,7 @@ class BenvenutoScreen extends StatefulWidget {
 }
 
 class _BenvenutoScreenState extends State<BenvenutoScreen> {
-  static const _passi = 7;
+  static const _passi = 8;
   late final _pagine = PageController(initialPage: passo);
   late final _nome = TextEditingController(text: widget.state.profilo.nome);
   late int passo = widget.nuovo ? 2 : 0;
@@ -48,6 +50,11 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
   bool? orologio; // ha un orologio o una fascia? null = non ancora detto
   bool inCorso = false;
 
+  /// Gli attrezzi per la forza, come sono adesso e com'erano prima di toccare
+  /// "Vado in palestra" (per tornare indietro).
+  late Attrezzatura attrezzatura = {...widget.state.attrezzatura};
+  Attrezzatura? _senzaPalestra;
+
   /// Quanti giorni ci si allena adesso, per il piano nuovo.
   int? get _giorniAdesso {
     if (!widget.nuovo) return null;
@@ -55,15 +62,49 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
     return n == 0 ? null : n.clamp(2, 6);
   }
 
-  /// La pagina dopo o prima di questa; null se prima non ce n'è.
-  int get _dopo => widget.nuovo && passo == 4 ? 6 : passo + 1;
-  int? get _prima => !widget.nuovo
-      ? passo - 1
-      : passo == 2
-      ? null
-      : passo == 6
-      ? 4
-      : passo - 1;
+  /// Le pagine da mostrare: gli attrezzi solo a chi fa forza, nome e orologio
+  /// solo la prima volta.
+  List<int> get _percorso => [
+    if (!widget.nuovo) ...[0, 1],
+    2,
+    3,
+    4,
+    if (sport.contains('Forza')) 5,
+    if (!widget.nuovo) 6,
+    7,
+  ];
+  int get _dopo => _percorso[_percorso.indexOf(passo) + 1];
+
+  /// Null se prima non ce n'è.
+  int? get _prima {
+    final i = _percorso.indexOf(passo);
+    return i <= 0 ? null : _percorso[i - 1];
+  }
+
+  Future<void> _tocca(Attrezzo a) async {
+    if (attrezzatura.containsKey(a.chiave)) {
+      setState(() => attrezzatura.remove(a.chiave));
+      return;
+    }
+    final pesi = a.conPeso
+        ? await chiediPesi(context, a, const [])
+        : const <double>[];
+    if (pesi == null || !mounted) return;
+    setState(() => attrezzatura[a.chiave] = pesi);
+  }
+
+  void _toccaPalestra() => setState(() {
+    if (haPalestra(attrezzatura)) {
+      attrezzatura = _senzaPalestra ?? {...attrezzatura}
+        ..removeWhere(
+          (k, _) => attrezzi.any((x) => x.palestra && x.chiave == k),
+        );
+      _senzaPalestra = null;
+    } else {
+      _senzaPalestra = {...attrezzatura};
+      attrezzatura = conPalestra(attrezzatura);
+    }
+  });
 
   @override
   void dispose() {
@@ -119,6 +160,7 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
       avanzata: !subito && orologio == true,
       settimane: settimane,
       nuovo: widget.nuovo,
+      conAttrezzi: !subito && sport.contains('Forza') ? attrezzatura : null,
     );
     navigator.pop();
     messenger.showSnackBar(
@@ -287,6 +329,7 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                       ],
                     ),
                   ),
+                  _attrezzi(t),
                   _orologio(t),
                   _riepilogo(t),
                 ],
@@ -390,6 +433,32 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
       ),
     );
   }
+
+  /// Cosa si ha per la forza: senza, il piano sarebbe tutto a corpo libero
+  /// anche per chi ha i manubri in casa.
+  Widget _attrezzi(TextTheme t) => _domanda(
+    t,
+    l10n.bnvAttrezziTitolo,
+    l10n.bnvAttrezziAiuto,
+    Column(
+      children: [
+        _Scelta(
+          titolo: l10n.bnvPalestra,
+          testo: l10n.bnvPalestraAiuto,
+          scelta: haPalestra(attrezzatura),
+          onTap: _toccaPalestra,
+        ),
+        for (final a in attrezzi)
+          if (attrezziCasa.contains(a.chiave))
+            _Scelta(
+              titolo: a.nome,
+              testo: scriviPesi(attrezzatura[a.chiave] ?? const []),
+              scelta: attrezzatura.containsKey(a.chiave),
+              onTap: () => _tocca(a),
+            ),
+      ],
+    ),
+  );
 
   /// Con o senza orologio: cosa cambia, così chi ha solo il telefono sa
   /// cosa aspettarsi e come far adattare il piano.
@@ -550,12 +619,15 @@ class _Scelta extends StatelessWidget {
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
                         Text(titolo, style: t.titleMedium),
-                        Text(
-                          testo,
-                          style: t.bodySmall?.copyWith(
-                            color: scheme.onSurfaceVariant,
+                        if (testo.isNotEmpty)
+                          Text(
+                            testo,
+                            maxLines: 2,
+                            overflow: TextOverflow.ellipsis,
+                            style: t.bodySmall?.copyWith(
+                              color: scheme.onSurfaceVariant,
+                            ),
                           ),
-                        ),
                       ],
                     ),
                   ),

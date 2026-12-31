@@ -269,8 +269,32 @@ List<String> cambiSeduta(List<WorkoutStep> prima, List<WorkoutStep> dopo) {
   WorkoutStep? principale(List<WorkoutStep> l) =>
       l.where((p) => p.fase == 'principale').firstOrNull;
   final a = principale(prima), b = principale(dopo);
+  // Gli ultimi minuti più svelti di una seduta continua.
+  int finale(List<WorkoutStep> l) =>
+      int.tryParse(
+        l.where((p) => p.fase == 'principale').skip(1).firstOrNull?.durataMin ??
+            '',
+      ) ??
+      0;
+  final conFinale = finale(prima) > 0 || finale(dopo) > 0;
+  final durataCambia =
+      prima.isNotEmpty &&
+      dopo.isNotEmpty &&
+      dopo.first.durataTot > 0 &&
+      prima.first.durataTot != dopo.first.durataTot;
   if (a != null && b != null) {
-    if (_quantita(a) != _quantita(b)) {
+    // Per una seduta continua bastano la durata e il finale: "40 minuti invece
+    // di 45" sembrerebbe un passo indietro, quando i 5 che mancano sono svelti.
+    final continua = a.serie.isEmpty && b.serie.isEmpty;
+    if (conFinale) {
+      if (finale(prima) != finale(dopo)) {
+        out.add(
+          finale(dopo) == 0
+              ? l10n.senzaFinaleSvelto
+              : l10n.finaleSvelto(finale(dopo)),
+        );
+      }
+    } else if (_quantita(a) != _quantita(b) && !(continua && durataCambia)) {
       out.add(l10n.principaleInvece(_quantita(b), _quantita(a)));
     }
     final pa = _passoTesto.firstMatch(a.intensita)?[0];
@@ -306,11 +330,17 @@ String fraseEsito({
   required int atteso,
   double? scarto,
   bool scarico = false,
+  bool dolore = false,
+  bool completata = true,
   required String sport,
 }) {
   final s = sport.toLowerCase();
   final parti = <String>[
     switch (esito) {
+      // Il motivo vero: la fatica può anche essere stata quella attesa.
+      EsitoSeduta.pesante when dolore => l10n.doloreAlleggerisco(s),
+      EsitoSeduta.pesante when !completata && fatica < atteso + 2 =>
+        l10n.nonCompletataAlleggerisco(s),
       EsitoSeduta.pesante =>
         scarto != null && scarto > 0.05
             ? l10n.passoPiuLentoTarget(
@@ -326,6 +356,64 @@ String fraseEsito({
     if (scarico) l10n.dueSedutePesantiFila(s),
   ];
   return parti.join(' ');
+}
+
+/// Cosa cambia nelle prossime sedute, in parole: la prima, e se resta com'è
+/// anche la prima dopo che cambia davvero. Ogni seduta è (giorno, passi prima,
+/// passi dopo il ricalcolo), in ordine di data.
+String cambiProssime(
+  List<(DateTime, List<WorkoutStep>, List<WorkoutStep>)> sedute, {
+  bool facile = false,
+}) {
+  String giorno(DateTime d) =>
+      '${giorniSettimana[d.weekday - 1].toLowerCase()} ${d.day}/${d.month}';
+  final (data, prima, dopo) = sedute.first;
+  final cambi = cambiSeduta(prima, dopo);
+  if (cambi.isNotEmpty) {
+    return l10n.prossimaSeduta(giorno(data), cambi.join(', '));
+  }
+  final ferma = l10n.prossimaSeduta(giorno(data), l10n.restaUguale);
+  for (final (d, a, b) in sedute.skip(1)) {
+    // Più in là di due settimane cambierà ancora: non serve dirlo adesso.
+    if (d.difference(data).inDays > 14) break;
+    final c = cambiSeduta(a, b);
+    if (c.isNotEmpty) {
+      return '$ferma ${l10n.poiCambia(giorno(d), c.join(', '))}';
+    }
+  }
+  // È andata facile ma non cambia niente: per questa settimana basta così.
+  return facile ? '$ferma ${l10n.giaCresciuto}' : ferma;
+}
+
+/// Gli esercizi di [oggi] che la prossima volta avranno numeri diversi, in
+/// parole: al massimo due, con il giorno.
+String cambiForza(
+  List<WorkoutStep> oggi,
+  List<(DateTime, List<WorkoutStep>)> prossime,
+) {
+  final out = <String>[];
+  for (final a in oggi.where((p) => p.fase == 'principale')) {
+    if (a.esercizio.isEmpty || out.length == 2) continue;
+    for (final (d, passi) in prossime) {
+      final b = passi
+          // Lo stesso esercizio può esserci anche nel riscaldamento.
+          .where((p) => p.fase == 'principale' && p.esercizio == a.esercizio)
+          .firstOrNull;
+      if (b == null) continue;
+      if (b.ripetizioni != a.ripetizioni) {
+        out.add(
+          l10n.prossimaVoltaEsercizio(
+            a.descrizione,
+            '${giorniSettimana[d.weekday - 1].toLowerCase()} ${d.day}/${d.month}',
+            b.ripetizioni,
+            a.ripetizioni,
+          ),
+        );
+      }
+      break;
+    }
+  }
+  return out.join('\n');
 }
 
 /// Metri previsti in una seduta (serie × distanza).

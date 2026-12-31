@@ -2255,9 +2255,9 @@
  },
  {
   "id": "Kettlebell_One-Legged_Deadlift",
-  "nome": "Stacco su una gamba con kettlebell",
-  "nome_en": "Kettlebell One-Legged Deadlift",
-  "nome_el": "Άρση σε ένα πόδι με kettlebell",
+  "nome": "Stacco su una gamba con peso",
+  "nome_en": "Weighted One-Legged Deadlift",
+  "nome_el": "Άρση σε ένα πόδι με βάρος",
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "intermedio",
@@ -2278,17 +2278,17 @@
    "lower-back"
   ],
   "istruzioni": [
-   "In piedi su una gamba, kettlebell nella mano opposta.",
+   "In piedi su una gamba, kettlebell o manubrio nella mano opposta.",
    "Inclinati in avanti con la schiena dritta mentre l'altra gamba si alza dietro di te.",
    "Torna in piedi stringendo il gluteo, poi cambia gamba."
   ],
   "istruzioni_en": [
-   "Standing on one leg, kettlebell in the opposite hand.",
+   "Standing on one leg, kettlebell or dumbbell in the opposite hand.",
    "Lean forward with a straight back while your other leg rises behind you.",
    "Stand back up squeezing your glute, then switch legs."
   ],
   "istruzioni_el": [
-   "Όρθιος σε ένα πόδι, kettlebell στο αντίθετο χέρι.",
+   "Όρθιος σε ένα πόδι, kettlebell ή αλτήρας στο αντίθετο χέρι.",
    "Γείρε μπροστά με ίσια πλάτη ενώ το άλλο πόδι σηκώνεται πίσω σου.",
    "Σήκωσε σφίγγοντας τον γλουτό, μετά άλλαξε πόδι."
   ],
@@ -7997,9 +7997,9 @@
  },
  {
   "id": "Kettlebell_Sumo_Deadlift",
-  "nome": "Stacco sumo con kettlebell",
-  "nome_en": "Kettlebell Sumo Deadlifts",
-  "nome_el": "Σούμο άρση θανάτου με kettlebell",
+  "nome": "Stacco sumo con peso",
+  "nome_en": "Weighted Sumo Deadlifts",
+  "nome_el": "Σούμο άρση θανάτου με βάρος",
   "tipo": "forza",
   "schema": "cerniera",
   "livello": "principiante",
@@ -8022,17 +8022,17 @@
    "forearm"
   ],
   "istruzioni": [
-   "Piedi molto larghi e punte in fuori, con la kettlebell a terra tra i piedi. Scendi con la schiena dritta e prendi il manico con due mani.",
+   "Piedi molto larghi e punte in fuori, con la kettlebell o un manubrio in verticale a terra tra i piedi. Scendi con la schiena dritta e prendi il peso con due mani.",
    "Spingi con i piedi e sali finché sei in piedi, con le braccia tese e il peso vicino al corpo. Stringi i glutei.",
    "Scendi piano spingendo il bacino indietro, fino a sfiorare terra con il peso."
   ],
   "istruzioni_en": [
-   "Feet very wide, toes turned out, with the kettlebell on the floor between your feet. Lower down with a straight back and grab the handle with both hands.",
+   "Feet very wide, toes turned out, with the kettlebell or an upright dumbbell on the floor between your feet. Lower down with a straight back and grab the weight with both hands.",
    "Push through your feet and stand up, arms straight and the weight close to your body. Squeeze your glutes.",
    "Lower slowly, pushing your hips back, until the weight lightly touches the floor."
   ],
   "istruzioni_el": [
-   "Πέλματα πολύ ανοιχτά και μύτες προς τα έξω, με το kettlebell στο πάτωμα ανάμεσα στα πόδια. Κατέβα με ίσια πλάτη και πιάσε τη λαβή με τα δύο χέρια.",
+   "Πέλματα πολύ ανοιχτά και μύτες προς τα έξω, με το kettlebell ή έναν όρθιο αλτήρα στο πάτωμα ανάμεσα στα πόδια. Κατέβα με ίσια πλάτη και πιάσε το βάρος με τα δύο χέρια.",
    "Σπρώξε με τα πέλματα και σήκω όρθιος, με τεντωμένα χέρια και το βάρος κοντά στο σώμα. Σφίξε τους γλουτούς.",
    "Κατέβα αργά σπρώχνοντας τη λεκάνη πίσω, μέχρι το βάρος να αγγίξει ελαφρά το πάτωμα."
   ],

@@ -263,8 +263,8 @@ E = [
         'Kettlebell tra i piedi, piedi poco più larghi delle spalle.',
         'Spingi indietro il bacino, porta il kettlebell tra le gambe, poi distendi le anche con forza.',
         'Il kettlebell sale fino al petto grazie alla spinta delle anche, non delle braccia.']),
-    ('Kettlebell_One-Legged_Deadlift', 'Stacco su una gamba con kettlebell', 'kettlebell|manubri', 'cerniera', [
-        'In piedi su una gamba, kettlebell nella mano opposta.',
+    ('Kettlebell_One-Legged_Deadlift', 'Stacco su una gamba con peso', 'kettlebell|manubri', 'cerniera', [
+        'In piedi su una gamba, kettlebell o manubrio nella mano opposta.',
         'Inclinati in avanti con la schiena dritta mentre l\'altra gamba si alza dietro di te.',
         'Torna in piedi stringendo il gluteo, poi cambia gamba.']),
     ('Kettlebell_Turkish_Get-Up_Squat_style', 'Turkish get-up', 'kettlebell|manubri', 'total_body', [
@@ -715,6 +715,9 @@ def muscoli(lista):
 # e il generatore le conserva. Per un esercizio nuovo vanno aggiunte a mano.
 TRADOTTI = ('nome_el', 'istruzioni_en', 'istruzioni_el')
 
+
+# Nomi inglesi diversi da quelli di free-exercise-db: si fa anche con i manubri.
+NOMI_EN = {'Kettlebell_One-Legged_Deadlift': 'Weighted One-Legged Deadlift'}
 
 # Muscoli diversi da quelli di free-exercise-db, corretti a mano.
 CORRETTI = {
@@ -1395,15 +1398,15 @@ NUOVI = [
         'Στάσου στο δεξί πόδι, με το αριστερό γόνατο λυγισμένο και το πέλμα πίσω σου.',
         'Λύγισε αργά το δεξί πόδι, με τα χέρια μπροστά για ισορροπία, μέχρι το αριστερό γόνατο να αγγίξει ελαφρά το πάτωμα. Κράτα τη δεξιά φτέρνα κάτω.',
         'Σπρώξε με το δεξί πέλμα για να ανέβεις. Όταν τελειώσεις τις επαναλήψεις, άλλαξε πόδι.']),
-    ('Kettlebell_Sumo_Deadlift', ('Stacco sumo con kettlebell', 'Kettlebell Sumo Deadlifts', 'Σούμο άρση θανάτου με kettlebell'), 'kettlebell|manubri', 'cerniera', 'principiante',
+    ('Kettlebell_Sumo_Deadlift', ('Stacco sumo con peso', 'Weighted Sumo Deadlifts', 'Σούμο άρση θανάτου με βάρος'), 'kettlebell|manubri', 'cerniera', 'principiante',
      ['gluteal', 'quadriceps'], ['adductors', 'hamstring', 'lower-back', 'forearm'], [
-        'Piedi molto larghi e punte in fuori, con la kettlebell a terra tra i piedi. Scendi con la schiena dritta e prendi il manico con due mani.',
+        'Piedi molto larghi e punte in fuori, con la kettlebell o un manubrio in verticale a terra tra i piedi. Scendi con la schiena dritta e prendi il peso con due mani.',
         'Spingi con i piedi e sali finché sei in piedi, con le braccia tese e il peso vicino al corpo. Stringi i glutei.',
         'Scendi piano spingendo il bacino indietro, fino a sfiorare terra con il peso.'], [
-        'Feet very wide, toes turned out, with the kettlebell on the floor between your feet. Lower down with a straight back and grab the handle with both hands.',
+        'Feet very wide, toes turned out, with the kettlebell or an upright dumbbell on the floor between your feet. Lower down with a straight back and grab the weight with both hands.',
         'Push through your feet and stand up, arms straight and the weight close to your body. Squeeze your glutes.',
         'Lower slowly, pushing your hips back, until the weight lightly touches the floor.'], [
-        'Πέλματα πολύ ανοιχτά και μύτες προς τα έξω, με το kettlebell στο πάτωμα ανάμεσα στα πόδια. Κατέβα με ίσια πλάτη και πιάσε τη λαβή με τα δύο χέρια.',
+        'Πέλματα πολύ ανοιχτά και μύτες προς τα έξω, με το kettlebell ή έναν όρθιο αλτήρα στο πάτωμα ανάμεσα στα πόδια. Κατέβα με ίσια πλάτη και πιάσε το βάρος με τα δύο χέρια.',
         'Σπρώξε με τα πέλματα και σήκω όρθιος, με τεντωμένα χέρια και το βάρος κοντά στο σώμα. Σφίξε τους γλουτούς.',
         'Κατέβα αργά σπρώχνοντας τη λεκάνη πίσω, μέχρι το βάρος να αγγίξει ελαφρά το πάτωμα.']),
     ('Goblet_Lunge', ('Affondi goblet', 'Goblet Lunges', 'Προβολές goblet'), 'manubri|kettlebell', 'affondo', 'principiante',
@@ -1866,7 +1869,7 @@ def main():
         out.append({
             'id': id_,
             'nome': nome,
-            'nome_en': e['name'],
+            'nome_en': NOMI_EN.get(id_, e['name']),
             'nome_el': prima.get(id_, {}).get('nome_el', ''),
             'tipo': 'mobilita' if schema in MOBILITA else 'forza',
             'schema': schema,

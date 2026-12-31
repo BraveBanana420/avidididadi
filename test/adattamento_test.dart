@@ -369,4 +369,67 @@ void main() {
       9,
     );
   });
+
+  WorkoutStep passo(
+    String fase, {
+    String minuti = '',
+    String esercizio = '',
+    String rip = '',
+    int durata = 45,
+  }) => WorkoutStep(
+    id: 'x',
+    sport: 'Bici',
+    nome: 'Uscita',
+    durataTot: durata,
+    ordine: 1,
+    fase: fase,
+    descrizione: esercizio,
+    serie: '',
+    ripetizioni: rip,
+    distanzaM: '',
+    durataMin: minuti,
+    intensita: 'zona 2',
+    recuperoS: '',
+    note: '',
+    esercizio: esercizio,
+  );
+
+  test('un finale più svelto non si racconta come una seduta più corta', () {
+    final prima = [passo('principale', minuti: '45')];
+    final dopo = [
+      passo('principale', minuti: '40'),
+      passo('principale', minuti: '5'),
+    ];
+    expect(cambiSeduta(prima, dopo), ['gli ultimi 5 min più svelti']);
+    // Una seduta continua più lunga si dice una volta sola.
+    expect(
+      cambiSeduta(prima, [passo('principale', minuti: '50', durata: 50)]),
+      hasLength(1),
+    );
+  });
+
+  test('i cambi lontani più di due settimane non si annunciano', () {
+    final a = [passo('principale', minuti: '45')];
+    final b = [passo('principale', minuti: '50', durata: 50)];
+    String frase(int giorni) =>
+        cambiProssime([(giorno(0, 0), a, a), (giorno(0, giorni), a, b)]);
+    expect(frase(7), contains('50'));
+    expect(frase(28), isNot(contains('50')));
+  });
+
+  test('forza: si dice cosa cambia la prossima volta', () {
+    final oggi = [
+      passo('principale', esercizio: 'Pushups', rip: '10-15'),
+      passo('principale', esercizio: 'Squat', rip: '10-15'),
+    ];
+    final poi = [
+      passo('riscaldamento', esercizio: 'Squat', rip: '10 lenti'),
+      passo('principale', esercizio: 'Pushups', rip: '5-10'),
+      passo('principale', esercizio: 'Squat', rip: '10-15'),
+    ];
+    final frase = cambiForza(oggi, [(giorno(1, 0), poi)]);
+    expect(frase, contains('5-10'));
+    expect(frase, isNot(contains('Squat')));
+    expect(cambiForza(oggi, [(giorno(1, 0), oggi)]), isEmpty);
+  });
 }

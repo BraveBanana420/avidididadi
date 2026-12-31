@@ -356,6 +356,7 @@ class AppState extends ChangeNotifier {
 
     // Le sedute future seguono sempre i feedback e i dati più recenti.
     await _aggiornaEndurance();
+    await _aggiornaForza(); // anche dopo un aggiornamento dell'app
     await _caricaWebhook();
     notifyListeners();
   }
@@ -725,6 +726,7 @@ class AppState extends ChangeNotifier {
               inizio: inizio,
               da: oggi,
               regolazione: profilo.regolazione,
+              risultati: risultatiEsercizi(serieFatte, workout),
             )
           : const PianoForza([], []),
       piano.where((r) => !r.data.isBefore(oggi)).toList(),
@@ -743,6 +745,8 @@ class AppState extends ChangeNotifier {
     final valutate = {
       for (final f in feedback)
         if (stessoSport(f.sport, 'Forza')) f.data,
+      // Le serie segnate si confrontano con quello che era previsto quel giorno.
+      for (final s in serieFatte) soloData(s.data),
     };
     bool daRifare(DateTime d) =>
         !d.isBefore(oggi) &&
@@ -1008,8 +1012,18 @@ class AppState extends ChangeNotifier {
     bool avanzata = false,
     int settimane = settimanePianoPredefinite,
     bool nuovo = false,
+    // Gli attrezzi per la forza; null se non è stato chiesto.
+    Attrezzatura? conAttrezzi,
   }) async {
     final oggi = soloData(DateTime.now());
+    if (conAttrezzi != null) {
+      attrezzatura = conAttrezzi;
+      await Storage.write(
+        'attrezzatura.csv',
+        attrezzaturaHeader,
+        attrezzaturaRighe(attrezzatura),
+      );
+    }
     if (nome.trim().isNotEmpty) profilo.nome = nome.trim();
     profilo.benvenuto = true;
     profilo.attivita = sport.toSet();
@@ -1102,7 +1116,24 @@ class AppState extends ChangeNotifier {
       riposoOggi: piano.any(
         (r) => soloData(r.data) == oggi && stessoSport(r.sport, 'Riposo'),
       ),
+      settimana: settimana,
+      piano: piano,
     );
+  }
+
+  /// Sposta un allenamento della settimana tipo in un altro giorno, anche nel
+  /// calendario da oggi in poi. Restituisce quanti giorni sono cambiati.
+  Future<int> spostaAllenamento(Spostamento s) async {
+    final i = settimana.indexWhere(
+      (x) => x.giorno == s.da && stessoSport(x.sport, s.sport),
+    );
+    if (i < 0) return 0;
+    final prima = [...settimana];
+    settimana = [
+      for (final (j, x) in settimana.indexed)
+        j == i ? (Slot.fromRow(x.toRow())..giorno = s.a) : x,
+    ]..sort((a, b) => a.giorno.compareTo(b.giorno));
+    return salvaSettimana(prima: prima);
   }
 
   /// Seduta lunga di corsa e bici accesa o spenta.
@@ -2337,6 +2368,15 @@ class AppState extends ChangeNotifier {
   List<WorkoutStep> passiDel(DateTime d, String sport) =>
       passiSeduta(soloData(d), sport, tipoDel(d, sport));
 
+  /// Quanto dura davvero la seduta: nel piano c'è il tempo a disposizione, ma
+  /// corsa, bici, nuoto e camminata possono essere più corte o più lunghe.
+  int minutiDi(PianoRiga r) {
+    final primo = passiSeduta(r.data, r.sport, r.tipo).firstOrNull;
+    return primo != null && idEndurance(primo.id) && primo.durataTot > 0
+        ? primo.durataTot
+        : r.durataMin;
+  }
+
   /// Se [e] è arrivato da poco e non è ancora stato aperto.
   bool esercizioNuovo(Esercizio e) =>
       eNuovo(eserciziVisti, e.id, DateTime.now());
@@ -3447,6 +3487,7 @@ class AppState extends ChangeNotifier {
       serieHeader,
       serieFatte.map((s) => s.toRow()).toList(),
     );
+    await _aggiornaForza(); // le prossime sedute seguono le ripetizioni fatte
     notifyListeners();
   }
 
@@ -3460,6 +3501,7 @@ class AppState extends ChangeNotifier {
       serieHeader,
       serieFatte.map((s) => s.toRow()).toList(),
     );
+    await _aggiornaForza(); // le prossime sedute seguono le ripetizioni fatte
     notifyListeners();
   }
 
@@ -3894,7 +3936,7 @@ class AppState extends ChangeNotifier {
       }
       // La prossima seduta di questo sport, prima e dopo il ricalcolo.
       final oggi = soloData(DateTime.now());
-      final prossima =
+      final prossime =
           piano
               .where(
                 (r) =>
@@ -3907,8 +3949,7 @@ class AppState extends ChangeNotifier {
               )
               .toList()
             ..sort((a, b) => a.data.compareTo(b.data));
-      final quando = prossima.firstOrNull?.data;
-      final prima = quando == null ? <WorkoutStep>[] : passiDel(quando, sport);
+      final prima = [for (final r in prossime) passiDel(r.data, sport)];
       final v = valutaFeedback(f);
       final esiti = esitiEndurance[sport] ?? const [];
       final scarico =
@@ -3925,18 +3966,16 @@ class AppState extends ChangeNotifier {
         atteso: v.atteso,
         scarto: v.scarto,
         scarico: scarico,
+        dolore: f.dolore,
+        completata: f.completata,
         sport: sport,
       );
-      if (quando == null) return frase;
-      final cambi = cambiSeduta(prima, passiDel(quando, sport));
-      final giorno =
-          '${giorniSettimana[quando.weekday - 1].toLowerCase()} '
-          '${quando.day}/${quando.month}';
-      return l10n.prossimaSeduta(
-        frase,
-        giorno,
-        cambi.isEmpty ? l10n.restaUguale : cambi.join(', '),
-      );
+      if (prossime.isEmpty) return frase;
+      final cambi = cambiProssime([
+        for (final (i, r) in prossime.indexed)
+          (r.data, prima[i], passiDel(r.data, sport)),
+      ], facile: v.esito == EsitoSeduta.facile);
+      return '$frase\n\n$cambi';
     }
     if (profilo.obiettivo.isEmpty) {
       notifyListeners();
@@ -3959,7 +3998,14 @@ class AppState extends ChangeNotifier {
     await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
     await _aggiornaForza();
     notifyListeners();
-    return r.messaggio;
+    final cambi = cambiForza(passiDel(f.data, 'Forza'), [
+      for (final r in piano)
+        if (stessoSport(r.sport, 'Forza') &&
+            r.data.isAfter(f.data) &&
+            r.data.difference(f.data).inDays <= 14)
+          (r.data, passiDel(r.data, 'Forza')),
+    ]);
+    return cambi.isEmpty ? r.messaggio : '${r.messaggio}\n\n$cambi';
   }
 
   /// Import manuale delle sessioni da CSV, per chi non usa app collegate a

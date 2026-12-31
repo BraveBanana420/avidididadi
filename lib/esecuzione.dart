@@ -264,7 +264,9 @@ List<Blocco> _blocchi(List<WorkoutStep> ordinati) {
                 : s.sport == 'Arrampicata'
                 ? l10n.poiRipetizione(i + 1, n)
                 : l10n.poiSerie(i + 1, n),
-            note: s.sport == 'Corsa' || s.sport == 'Bici'
+            note: s.descrizione == l10n.corsaLeggeraAlternataCamminata
+                ? l10n.camminaRiprendiFiato
+                : s.sport == 'Corsa' || s.sport == 'Bici'
                 ? l10n.continuaPianoSenzaFermarti
                 : l10n.respiraBeviSorsoAcqua,
             fase: s.fase,

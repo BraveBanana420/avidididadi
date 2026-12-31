@@ -38,6 +38,7 @@ Map<String, dynamic> datiWidget({
   required String cartellaIcone,
   required bool Function(PianoRiga) haPassi,
   required int Function(Circuito) minutiCircuito,
+  required int Function(PianoRiga) minutiDi,
 }) {
   final lunedi = DateTime(oggi.year, oggi.month, oggi.day - (oggi.weekday - 1));
   final giorni = <String, dynamic>{};
@@ -60,11 +61,11 @@ Map<String, dynamic> datiWidget({
           titolo = mostra(r.tipo.isEmpty ? sport : r.tipo);
           sottotitolo = [
             if (r.tipo.isNotEmpty) mostra(sport),
-            if (r.durataMin > 0) '${r.durataMin} min',
+            if (minutiDi(r) > 0) '${minutiDi(r)} min',
             mostra(r.fascia).toLowerCase(),
           ].join(' · ');
           passi = haPassi(r);
-          minuti = r.durataMin;
+          minuti = minutiDi(r);
         case CircuitoDaFare(:final circuito):
           titolo = circuito.nome;
           minuti = minutiCircuito(circuito);
@@ -205,6 +206,7 @@ Future<void> aggiornaWidgetHome(AppState state) async {
     final dati = datiWidget(
       previstiIl: state.previstiIl,
       minutiCircuito: state.minutiCircuito,
+      minutiDi: state.minutiDi,
       sessioni: state.sessioni,
       oggi: soloData(DateTime.now()),
       scuro: temaScuroAttivo,

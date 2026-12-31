@@ -17,22 +17,43 @@ Future<void> apriFeedback(
   DateTime data, [
   String sport = 'Forza',
   Sessione? attivita, // l'attività davvero svolta, se c'è
-]) => showModalBottomSheet<void>(
-  context: context,
-  isScrollControlled: true,
-  builder: (_) => _FeedbackSheet(
-    state: state,
-    data: soloData(data),
-    sport: normSport(sport),
-    attivita:
-        attivita ??
-        state.sessioni
-            .where(
-              (s) => s.data == soloData(data) && stessoSport(s.sport, sport),
-            )
-            .firstOrNull,
-  ),
-);
+]) async {
+  final navigator = Navigator.of(context);
+  final messenger = ScaffoldMessenger.of(context);
+  final messaggio = await showModalBottomSheet<String>(
+    context: context,
+    isScrollControlled: true,
+    builder: (_) => _FeedbackSheet(
+      state: state,
+      data: soloData(data),
+      sport: normSport(sport),
+      attivita:
+          attivita ??
+          state.sessioni
+              .where(
+                (s) => s.data == soloData(data) && stessoSport(s.sport, sport),
+              )
+              .firstOrNull,
+    ),
+  );
+  if (messaggio == null) return;
+  // Corsa, nuoto e bici: cosa cambia davvero nelle prossime sedute. Si aspetta
+  // che sia stato letto: a fine allenamento chi chiama chiude tutte le pagine.
+  if (messaggio.contains('\n') && navigator.mounted) {
+    await showDialog<void>(
+      context: navigator.context,
+      builder: (c) => AlertDialog(
+        title: Text(l10n.feedbackSalvato2),
+        content: Text(messaggio),
+        actions: [
+          TextButton(onPressed: () => Navigator.pop(c), child: Text(l10n.ok2)),
+        ],
+      ),
+    );
+    return;
+  }
+  messenger.showSnackBar(avviso(content: Text(messaggio)));
+}
 
 String _descrizioneFatica(int f) => switch (f) {
   <= 2 => l10n.moltoLeggera,
@@ -112,7 +133,6 @@ class _FeedbackSheetState extends State<_FeedbackSheet> {
   }
 
   Future<void> _salva() async {
-    final messenger = ScaffoldMessenger.of(context);
     final navigator = Navigator.of(context);
     setState(() => inCorso = true);
     final messaggio = await widget.state.salvaFeedback(
@@ -129,25 +149,7 @@ class _FeedbackSheetState extends State<_FeedbackSheet> {
       ),
     );
     if (!mounted) return;
-    navigator.pop();
-    // Corsa, nuoto e bici: cosa cambia davvero nelle prossime sedute.
-    if (messaggio.contains('\n')) {
-      await showDialog<void>(
-        context: navigator.context,
-        builder: (c) => AlertDialog(
-          title: Text(l10n.feedbackSalvato2),
-          content: Text(messaggio),
-          actions: [
-            TextButton(
-              onPressed: () => Navigator.pop(c),
-              child: Text(l10n.ok2),
-            ),
-          ],
-        ),
-      );
-      return;
-    }
-    messenger.showSnackBar(avviso(content: Text(messaggio)));
+    navigator.pop(messaggio);
   }
 
   @override

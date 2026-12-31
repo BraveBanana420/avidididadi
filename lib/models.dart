@@ -21,6 +21,12 @@ List<String> get giorniSettimana => [
   l10n.sabato,
   l10n.domenica,
 ];
+
+/// Il nome del [giorno] (1 = lunedì) dentro una frase: in italiano minuscolo.
+String giornoInFrase(int giorno) => codiceLingua == 'it'
+    ? giorniSettimana[giorno - 1].toLowerCase()
+    : giorniSettimana[giorno - 1];
+
 List<String> get mesiNomi => [
   l10n.parolaGennaio,
   l10n.parolaFebbraio,

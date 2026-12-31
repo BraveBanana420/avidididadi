@@ -45,12 +45,26 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String passoPiuLentoTarget(Object p0, Object p1, Object p2, Object p3) {
-    return 'Passo più lento del target del $p0% (fatica $p1, attesa $p2): alleggerisco il $p3.';
+    return 'Passo più lento del target del $p0% (fatica $p1, attesa $p2): alleggerisco le prossime sedute di $p3.';
   }
 
   @override
+  String doloreAlleggerisco(Object p0) {
+    return 'Hai sentito dolore: alleggerisco le prossime sedute di $p0. Se continua, fermati e chiedi a un medico.';
+  }
+
+  @override
+  String nonCompletataAlleggerisco(Object p0) {
+    return 'Seduta non completata: alleggerisco le prossime sedute di $p0.';
+  }
+
+  @override
+  String get giaCresciuto =>
+      'Per questa settimana il piano è già cresciuto: un passo alla volta.';
+
+  @override
   String faticaSopraAttesaAlleggerisco(Object p0, Object p1, Object p2) {
-    return 'Fatica $p0, sopra l\'attesa ($p1): alleggerisco il $p2.';
+    return 'Fatica $p0, sopra l\'attesa ($p1): alleggerisco le prossime sedute di $p2.';
   }
 
   @override
@@ -65,7 +79,7 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String dueSedutePesantiFila(Object p0) {
-    return 'Due sedute pesanti di fila: settimana di scarico per il $p0.';
+    return 'Due sedute pesanti di fila: settimana di scarico ($p0).';
   }
 
   @override
@@ -331,11 +345,19 @@ class AppLocalizationsIt extends AppLocalizations {
       'Feedback salvato: conta nel carico di allenamento.';
 
   @override
-  String get restaUguale => 'resta uguale';
+  String poiCambia(Object p0, Object p1) {
+    return 'Da $p0: $p1.';
+  }
 
   @override
-  String prossimaSeduta(Object p0, Object p1, Object p2) {
-    return '$p0\n\nProssima seduta ($p1): $p2.';
+  String get camminaRiprendiFiato => 'Cammina e riprendi fiato.';
+
+  @override
+  String get restaUguale => 'resta come previsto';
+
+  @override
+  String prossimaSeduta(Object p0, Object p1) {
+    return 'Prossima seduta ($p0): $p1.';
   }
 
   @override
@@ -1206,6 +1228,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get n10Lenti => '10 lenti';
+
+  @override
+  String get settimanaScaricoPiuLeggera =>
+      'Settimana di scarico: si torna alle ripetizioni di partenza, per recuperare.';
 
   @override
   String get settimanaScaricoSerieMeno =>
@@ -8568,4 +8594,48 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get crcGlossarioTabata =>
       'Un HIIT molto breve: 20 secondi al massimo e 10 di recupero, per 8 volte. Dura 4 minuti. Nell\'app si fa con \"Giri fissi\": esercizi da 20 secondi e recuperi da 10; con un esercizio solo i giri sono 8, con quattro ne bastano 2. È molto intenso: se inizi ora, fai meno giri o recupera di più.';
+
+  @override
+  String finaleSvelto(Object p0) {
+    return 'gli ultimi $p0 min più svelti';
+  }
+
+  @override
+  String get senzaFinaleSvelto => 'senza il finale più svelto';
+
+  @override
+  String prossimaVoltaEsercizio(Object p0, Object p1, Object p2, Object p3) {
+    return '$p0, $p1: $p2 (oggi $p3).';
+  }
+
+  @override
+  String cnsSpostaCosa(Object p0, Object p1, Object p2) {
+    return '$p0: sposta l\'allenamento da $p1 a $p2.';
+  }
+
+  @override
+  String cnsSpostaPerche(Object p0) {
+    return 'le ultime $p0 volte l\'hai saltato, ma in altri giorni ti alleni.';
+  }
+
+  @override
+  String get cnsSpostaTasto => 'Sposta';
+
+  @override
+  String cnsSpostaFatto(Object p0, Object p1) {
+    return 'Fatto: $p0 ora è di $p1.';
+  }
+
+  @override
+  String get bnvAttrezziTitolo => 'Cosa hai per la forza?';
+
+  @override
+  String get bnvAttrezziAiuto =>
+      'Se non hai niente vai avanti: si fa tutto a corpo libero. Puoi cambiare dal Profilo quando vuoi.';
+
+  @override
+  String get bnvPalestra => 'Vado in palestra';
+
+  @override
+  String get bnvPalestraAiuto => 'Macchine, manubri e bilanciere';
 }

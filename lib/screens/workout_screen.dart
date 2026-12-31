@@ -59,7 +59,7 @@ void apriSessione(BuildContext context, AppState state, PianoRiga r) {
         sport: r.sport,
         tipo: r.tipo,
         fascia: r.fascia,
-        durataMin: r.durataMin,
+        durataMin: state.minutiDi(r),
       ),
     ),
   );
