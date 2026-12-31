@@ -52,6 +52,8 @@ const _aTenuta = {
   'Plank',
   'Side_Bridge',
   'Knee_Side_Plank',
+  'Copenhagen_Plank',
+  'Dead_Hang',
   'Dolphin_Hold',
   'High_Plank',
   'Hollow_Hold',

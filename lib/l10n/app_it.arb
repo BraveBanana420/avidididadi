@@ -1342,6 +1342,10 @@
   "@polpacci": {
     "description": "esercizi.dart"
   },
+  "tibiali": "Tibiali",
+  "@tibiali": {
+    "description": "esercizi.dart"
+  },
   "petto": "Petto",
   "@petto": {
     "description": "esercizi.dart"

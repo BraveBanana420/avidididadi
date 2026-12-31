@@ -867,6 +867,9 @@ class AppLocalizationsEn extends AppLocalizations {
   String get polpacci => 'Calves';
 
   @override
+  String get tibiali => 'Shins';
+
+  @override
   String get petto => 'Chest';
 
   @override

@@ -3,7 +3,6 @@
 muscoli dorsali
 muscoli_secondari bicipiti
 durata 3.2
-gomiti_max 44
 tre_d si
 elastico 0.8
 morbido 0.06
@@ -20,321 +19,321 @@ pezzo fermo tubo 0.7 0.03 -0.4 0.7 0.03 0.4 0.03
 piedi_pitch 40
 palmo 0 0 0.5
 tempo 0.000
-bacino 0.0000 1.1240 -0.0200
-bacino_pitch 0.0000
-schiena 0.0000
-testa -4.0000
-mani_mondo 0.3069 2.2215 -0.0244
-scapole 0.0300 0.0000
+bacino 0.0000 1.1460 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3173 2.2277 -0.0347
+scapole 0.0300 -0.0080
 anca_dx 4.0000 0.0000 42.0000
 anca_sx 0.0000 0.0000 30.0000
 respiro 1.0000
-gomiti 1.0000 -0.8000 0.1000
+gomiti 0.2400 -0.2500 0.7000
 tempo 0.100
-bacino 0.0000 1.1420 -0.0239
-bacino_pitch -0.4241
-schiena -0.1942
-testa -3.8058
-mani_mondo 0.3135 2.2213 -0.0243
-scapole 0.0284 -0.0007
+bacino 0.0000 1.1634 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3183 2.2265 -0.0314
+scapole 0.0284 -0.0080
 anca_dx 4.1942 0.0000 42.0000
 anca_sx 0.1637 0.0000 30.0000
 respiro 0.9695
-gomiti 1.0000 -0.8000 0.1000
+gomiti 0.2400 -0.2503 0.6997
 tempo 0.200
-bacino 0.0000 1.1749 -0.0309
-bacino_pitch -1.1786
-schiena -0.5412
-testa -3.4588
-mani_mondo 0.3225 2.2224 -0.0247
-scapole 0.0255 -0.0018
+bacino 0.0000 1.1951 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3201 2.2253 -0.0255
+scapole 0.0255 -0.0080
 anca_dx 4.5412 0.0000 42.0000
 anca_sx 0.4540 0.0000 30.0000
 respiro 0.9129
-gomiti 1.0000 -0.8000 0.1000
+gomiti 0.2407 -0.2566 0.6930
 tempo 0.300
-bacino 0.0000 1.2256 -0.0413
-bacino_pitch -2.3059
-schiena -1.0602
-testa -2.9398
-mani_mondo 0.3312 2.2245 -0.0256
-scapole 0.0211 -0.0036
+bacino 0.0000 1.2441 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3223 2.2244 -0.0194
+scapole 0.0211 -0.0080
 anca_dx 5.0602 0.0000 42.0000
 anca_sx 0.8870 0.0000 30.0000
 respiro 0.8268
-gomiti 1.0000 -0.8000 0.1000
+gomiti 0.2447 -0.2942 0.6529
 tempo 0.400
-bacino 0.0000 1.3006 -0.0564
-bacino_pitch -3.9229
-schiena -1.8064
-testa -2.1936
-mani_mondo 0.3399 2.2282 -0.0270
-scapole 0.0149 -0.0060
+bacino 0.0000 1.3164 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3264 2.2247 -0.0133
+scapole 0.0149 -0.0080
 anca_dx 5.8064 0.0000 42.0000
 anca_sx 1.5075 0.0000 30.0000
 respiro 0.7011
-gomiti 1.0000 -0.8000 0.1000
+gomiti 0.2588 -0.4262 0.5121
 tempo 0.500
-bacino 0.0000 1.3808 -0.0905
-bacino_pitch -5.5974
-schiena -2.5812
-testa -1.4188
-mani_mondo 0.3448 2.2317 -0.0300
-scapole 0.0085 -0.0086
+bacino 0.0000 1.3938 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3344 2.2254 -0.0128
+scapole 0.0085 -0.0080
 anca_dx 6.5812 0.0000 42.0000
 anca_sx 2.1519 0.0000 30.0000
 respiro 0.5706
-gomiti 1.0000 -0.8000 0.1000
+gomiti 0.2813 -0.6373 0.2869
 tempo 0.600
-bacino 0.0000 1.4695 -0.1180
-bacino_pitch -7.4026
-schiena -3.4188
-testa -0.5812
-mani_mondo 0.3457 2.2347 -0.0351
-scapole 0.0015 -0.0114
+bacino 0.0000 1.4795 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3468 2.2291 -0.0226
+scapole 0.0015 -0.0080
 anca_dx 7.4188 0.0000 42.0000
 anca_sx 2.8481 0.0000 30.0000
 respiro 0.4294
-gomiti 1.0000 -0.8000 0.1000
+gomiti 0.3053 -0.8618 0.0474
 tempo 0.700
-bacino 0.0000 1.5533 -0.1214
-bacino_pitch -9.0771
-schiena -4.1936
-testa -0.1853
-mani_mondo 0.3451 2.2373 -0.0400
-scapole -0.0049 -0.0140
+bacino 0.0000 1.5603 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3505 2.2347 -0.0350
+scapole -0.0049 -0.0080
 anca_dx 8.1936 0.0000 42.0000
 anca_sx 3.4925 0.0000 30.0000
 respiro 0.2989
-gomiti 0.9811 -0.8126 0.0842
+gomiti 0.3179 -0.9802 -0.0789
 tempo 0.800
-bacino 0.0000 1.6354 -0.0546
-bacino_pitch -10.6941
-schiena -4.9398
-testa -2.4335
-mani_mondo 0.3460 2.2381 -0.0404
-scapole -0.0111 -0.0164
+bacino 0.0000 1.6396 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3476 2.2359 -0.0406
+scapole -0.0111 -0.0080
 anca_dx 8.9398 0.0000 42.0000
 anca_sx 4.1130 0.0000 30.0000
 respiro 0.1732
-gomiti 0.8313 -0.9124 -0.0406
+gomiti 0.3200 -1.0000 -0.1000
 tempo 0.900
-bacino 0.0000 1.6937 -0.0065
-bacino_pitch -11.8245
-schiena -5.4602
-testa -3.9908
-mani_mondo 0.3449 2.2366 -0.0391
-scapole -0.0155 -0.0182
+bacino 0.0000 1.6958 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3418 2.2349 -0.0441
+scapole -0.0155 -0.0080
 anca_dx 9.4602 0.0000 42.0000
 anca_sx 4.5472 0.0000 30.0000
 respiro 0.0869
-gomiti 0.7274 -0.9817 -0.1271
+gomiti 0.3200 -1.0000 -0.1000
 tempo 1.000
-bacino 0.0000 1.7357 -0.0021
-bacino_pitch -12.6314
-schiena -5.8308
-testa -4.1468
-mani_mondo 0.3405 2.2364 -0.0424
-scapole -0.0186 -0.0194
+bacino 0.0000 1.7364 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3367 2.2351 -0.0472
+scapole -0.0186 -0.0080
 anca_dx 9.8308 0.0000 42.0000
 anca_sx 4.8579 0.0000 30.0000
 respiro 0.0271
-gomiti 0.7011 -0.9993 -0.1491
+gomiti 0.3200 -1.0000 -0.1000
 tempo 1.100
-bacino 0.0000 1.7550 -0.0050
-bacino_pitch -13.0000
-schiena -6.0000
-testa -4.0000
-mani_mondo 0.3379 2.2368 -0.0446
-scapole -0.0200 -0.0200
+bacino 0.0000 1.7550 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3334 2.2354 -0.0489
+scapole -0.0200 -0.0080
 anca_dx 10.0000 0.0000 42.0000
 anca_sx 5.0000 0.0000 30.0000
 respiro 0.0000
-gomiti 0.7000 -1.0000 -0.1500
+gomiti 0.3200 -1.0000 -0.1000
 tempo 1.200
-bacino 0.0000 1.7550 -0.0050
-bacino_pitch -13.0000
-schiena -6.0000
-testa -4.0000
-mani_mondo 0.3376 2.2370 -0.0450
-scapole -0.0200 -0.0200
+bacino 0.0000 1.7550 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3330 2.2355 -0.0492
+scapole -0.0200 -0.0080
 anca_dx 10.0000 0.0000 42.0000
 anca_sx 5.0000 0.0000 30.0000
 respiro 0.0000
-gomiti 0.7000 -1.0000 -0.1500
+gomiti 0.3200 -1.0000 -0.1000
 tempo 1.300
-bacino 0.0000 1.7550 -0.0050
-bacino_pitch -13.0000
-schiena -6.0000
-testa -4.0000
-mani_mondo 0.3377 2.2370 -0.0450
-scapole -0.0200 -0.0200
+bacino 0.0000 1.7550 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3331 2.2355 -0.0492
+scapole -0.0200 -0.0080
 anca_dx 10.0000 0.0000 42.0000
 anca_sx 5.0000 0.0000 30.0000
 respiro 0.0000
-gomiti 0.7000 -1.0000 -0.1500
+gomiti 0.3200 -1.0000 -0.1000
 tempo 1.400
-bacino 0.0000 1.7440 -0.0032
-bacino_pitch -12.7910
-schiena -5.9041
-testa -4.0916
-mani_mondo 0.3384 2.2369 -0.0443
-scapole -0.0192 -0.0197
+bacino 0.0000 1.7444 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3339 2.2354 -0.0488
+scapole -0.0192 -0.0080
 anca_dx 9.9041 0.0000 42.0000
 anca_sx 4.9195 0.0000 30.0000
 respiro 0.0153
-gomiti 0.7002 -0.9999 -0.1498
+gomiti 0.3200 -1.0000 -0.1000
 tempo 1.500
-bacino 0.0000 1.7175 -0.0017
-bacino_pitch -12.2821
-schiena -5.6705
-testa -4.1826
-mani_mondo 0.3407 2.2365 -0.0424
-scapole -0.0172 -0.0189
+bacino 0.0000 1.7188 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3367 2.2351 -0.0472
+scapole -0.0172 -0.0080
 anca_dx 9.6705 0.0000 42.0000
 anca_sx 4.7234 0.0000 30.0000
 respiro 0.0529
-gomiti 0.7073 -0.9951 -0.1439
+gomiti 0.3200 -1.0000 -0.1000
 tempo 1.600
-bacino 0.0000 1.6846 -0.0107
-bacino_pitch -11.6500
-schiena -5.3800
-testa -3.8405
-mani_mondo 0.3435 2.2367 -0.0404
-scapole -0.0148 -0.0179
+bacino 0.0000 1.6871 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3401 2.2351 -0.0454
+scapole -0.0148 -0.0080
 anca_dx 9.3800 0.0000 42.0000
 anca_sx 4.4800 0.0000 30.0000
 respiro 0.1000
-gomiti 0.7390 -0.9740 -0.1175
+gomiti 0.3200 -1.0000 -0.1000
 tempo 1.700
-bacino 0.0000 1.6404 -0.0496
-bacino_pitch -10.7904
-schiena -4.9841
-testa -2.6045
-mani_mondo 0.3459 2.2372 -0.0391
-scapole -0.0115 -0.0166
+bacino 0.0000 1.6444 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3441 2.2355 -0.0434
+scapole -0.0115 -0.0080
 anca_dx 8.9841 0.0000 42.0000
 anca_sx 4.1499 0.0000 30.0000
 respiro 0.1658
-gomiti 0.8206 -0.9196 -0.0495
+gomiti 0.3200 -1.0000 -0.1000
 tempo 1.800
-bacino 0.0000 1.5816 -0.1055
-bacino_pitch -9.6362
-schiena -4.4518
-testa -0.6883
-mani_mondo 0.3455 2.2379 -0.0405
-scapole -0.0071 -0.0149
+bacino 0.0000 1.5876 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3482 2.2366 -0.0414
+scapole -0.0071 -0.0080
 anca_dx 8.4518 0.0000 42.0000
 anca_sx 3.7071 0.0000 30.0000
 respiro 0.2554
-gomiti 0.9430 -0.8380 0.0525
+gomiti 0.3194 -0.9947 -0.0943
 tempo 1.900
-bacino 0.0000 1.5203 -0.1264
-bacino_pitch -8.4200
-schiena -3.8900
-testa -0.1315
-mani_mondo 0.3442 2.2379 -0.0417
-scapole -0.0024 -0.0130
+bacino 0.0000 1.5285 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3507 2.2373 -0.0400
+scapole -0.0024 -0.0080
 anca_dx 7.8900 0.0000 42.0000
 anca_sx 3.2400 0.0000 30.0000
 respiro 0.3500
-gomiti 0.9989 -0.8007 0.0991
+gomiti 0.3144 -0.9475 -0.0440
 tempo 2.000
-bacino 0.0000 1.4577 -0.1152
-bacino_pitch -7.1645
-schiena -3.3084
-testa -0.6916
-mani_mondo 0.3442 2.2361 -0.0389
-scapole 0.0024 -0.0110
+bacino 0.0000 1.4681 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3510 2.2359 -0.0369
+scapole 0.0024 -0.0080
 anca_dx 7.3084 0.0000 42.0000
 anca_sx 2.7563 0.0000 30.0000
 respiro 0.4480
-gomiti 1.0000 -0.8000 0.1000
+gomiti 0.3025 -0.8363 0.0746
 tempo 2.100
-bacino 0.0000 1.3923 -0.0949
-bacino_pitch -5.8355
-schiena -2.6916
-testa -1.3084
-mani_mondo 0.3442 2.2339 -0.0352
-scapole 0.0076 -0.0090
+bacino 0.0000 1.4049 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3483 2.2320 -0.0304
+scapole 0.0076 -0.0080
 anca_dx 6.6916 0.0000 42.0000
 anca_sx 2.2437 0.0000 30.0000
 respiro 0.5520
-gomiti 1.0000 -0.8000 0.1000
+gomiti 0.2847 -0.6692 0.2529
 tempo 2.200
-bacino 0.0000 1.3318 -0.0703
-bacino_pitch -4.5800
-schiena -2.1100
-testa -1.8900
-mani_mondo 0.3431 2.2317 -0.0316
-scapole 0.0124 -0.0070
+bacino 0.0000 1.3466 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3414 2.2276 -0.0221
+scapole 0.0124 -0.0080
 anca_dx 6.1100 0.0000 42.0000
 anca_sx 1.7600 0.0000 30.0000
 respiro 0.6500
-gomiti 1.0000 -0.8000 0.1000
+gomiti 0.2670 -0.5033 0.4298
 tempo 2.300
-bacino 0.0000 1.2744 -0.0510
-bacino_pitch -3.3638
-schiena -1.5482
-testa -2.4518
-mani_mondo 0.3401 2.2290 -0.0289
-scapole 0.0171 -0.0051
+bacino 0.0000 1.2912 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3326 2.2253 -0.0176
+scapole 0.0171 -0.0080
 anca_dx 5.5482 0.0000 42.0000
 anca_sx 1.2929 0.0000 30.0000
 respiro 0.7446
-gomiti 1.0000 -0.8000 0.1000
+gomiti 0.2528 -0.3703 0.5717
 tempo 2.400
-bacino 0.0000 1.2213 -0.0404
-bacino_pitch -2.2096
-schiena -1.0159
-testa -2.9841
-mani_mondo 0.3345 2.2264 -0.0273
-scapole 0.0215 -0.0034
+bacino 0.0000 1.2399 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3258 2.2246 -0.0186
+scapole 0.0215 -0.0080
 anca_dx 5.0159 0.0000 42.0000
 anca_sx 0.8501 0.0000 30.0000
 respiro 0.8342
-gomiti 1.0000 -0.8000 0.1000
+gomiti 0.2442 -0.2894 0.6580
 tempo 2.500
-bacino 0.0000 1.1826 -0.0325
-bacino_pitch -1.3500
-schiena -0.6200
-testa -3.3800
-mani_mondo 0.3280 2.2241 -0.0265
-scapole 0.0248 -0.0021
+bacino 0.0000 1.2026 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3221 2.2248 -0.0228
+scapole 0.0248 -0.0080
 anca_dx 4.6200 0.0000 42.0000
 anca_sx 0.5200 0.0000 30.0000
 respiro 0.9000
-gomiti 1.0000 -0.8000 0.1000
+gomiti 0.2410 -0.2598 0.6896
 tempo 2.600
-bacino 0.0000 1.1547 -0.0267
-bacino_pitch -0.7179
-schiena -0.3295
-testa -3.6705
-mani_mondo 0.3215 2.2227 -0.0256
-scapole 0.0272 -0.0011
+bacino 0.0000 1.1756 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3198 2.2255 -0.0270
+scapole 0.0272 -0.0080
 anca_dx 4.3295 0.0000 42.0000
 anca_sx 0.2766 0.0000 30.0000
 respiro 0.9471
-gomiti 1.0000 -0.8000 0.1000
+gomiti 0.2402 -0.2515 0.6984
 tempo 2.700
-bacino 0.0000 1.1328 -0.0219
-bacino_pitch -0.2090
-schiena -0.0959
-testa -3.9041
-mani_mondo 0.3150 2.2217 -0.0251
-scapole 0.0292 -0.0003
+bacino 0.0000 1.1545 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3185 2.2265 -0.0314
+scapole 0.0292 -0.0080
 anca_dx 4.0959 0.0000 42.0000
 anca_sx 0.0805 0.0000 30.0000
 respiro 0.9847
-gomiti 1.0000 -0.8000 0.1000
+gomiti 0.2400 -0.2500 0.7000
 tempo 2.800
-bacino 0.0000 1.1240 -0.0200
-bacino_pitch 0.0000
-schiena 0.0000
-testa -4.0000
-mani_mondo 0.3077 2.2216 -0.0248
-scapole 0.0300 0.0000
+bacino 0.0000 1.1460 -0.0820
+bacino_pitch -4.0000
+schiena -2.0000
+testa -5.0000
+mani_mondo 0.3172 2.2278 -0.0351
+scapole 0.0300 -0.0080
 anca_dx 4.0000 0.0000 42.0000
 anca_sx 0.0000 0.0000 30.0000
 respiro 1.0000
-gomiti 1.0000 -0.8000 0.1000
+gomiti 0.2400 -0.2500 0.7000

@@ -60,6 +60,8 @@ Si lanciano da questa cartella; servono anche `numpy` e `scipy`.
 - `python3 aiuti/misure.py NOME [istanti]`: angoli di gomiti e ginocchia, altezza da terra di mani, gambe, piedi e busto, momenti in cui il movimento scatta, distanza tra mani, gambe e braccia.
 - `python3 aiuti/primi_piani.py NOME "yaw,altezza x,y,z zoom t1 t2 t3 t4" ...`: primi piani veloci da qualunque lato, una riga per inquadratura, senza fare il video. Il foglio è `prova_NOME_piani.png`.
 - `aiuti/pose.py`: funzioni per scrivere le pose con un programma, quando a mano non bastano: `scrivi`, `esporta` (la figura vera, da misurare per correggere le pose), `sm` e `giusu` (passaggi morbidi), `su_coscia` (mano appoggiata sulla coscia).
+- `aiuti/undici_esercizi.py`: undici esercizi scritti da un programma (sbarra, panca, gradino, muro, elastico in alto); se ne cambi uno, cambialo qui e rilancialo.
+- `aiuti/trazioni_verticali.py`: raddrizza le trazioni. Il corpo sale e scende su una linea verticale appena dietro la sbarra (mai indietro e poi avanti) e il pugno resta fermo; `trazioni_negative` prende le pose da `trazioni.txt`.
 - `aiuti/esempio_salto.py` (Mountain climber: spinta, volo con la gravità, arrivo) e `aiuti/esempio_mani_sul_corpo.py` (squat e affondi assistiti, good morning): esempi completi da copiare. Rifanno gli stessi file di `esercizi/`: se cambi un esercizio nato da qui, cambia l'esempio e rilancialo.
 
 ## il file di un esercizio

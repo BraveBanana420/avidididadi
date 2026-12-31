@@ -2,6 +2,7 @@
 muscoli glutei femorali
 muscoli_secondari lombari addominali quadricipiti dorsali avambracci
 durata 1.9
+tre_d si
 attrezzo kettlebell
 camera_yaw 52
 camera_centro 0 0.9 0.1
