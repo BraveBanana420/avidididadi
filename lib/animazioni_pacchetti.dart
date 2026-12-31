@@ -126,7 +126,9 @@ const pacchettiNellApp = <String, (String, int)>{
   'piegamenti_muscoli': ('b9e257153651ef2259c6f0be0fcc060b365c194c70ab59d41a4cd01f42dc32c1', 486),
   'piegamenti_arciere_muscoli': ('d9468cbff2a82c758a46d1f74dce2e9f26ef84908f8c6ec9e15218b9f01ea3a5', 671),
   'piegamenti_battuti_muscoli': ('d8486f95c1e439de7885d338466bbad1ba204ce44b7379f97c51ccbb2973f0f4', 500),
+  'piegamenti_delfino_muscoli': ('837d968f9ffb5e598e196e782522b979e5b69c042838d0118cb2bb7a8ad0c393', 580),
   'piegamenti_elastico_muscoli': ('d30b2601501b989def9c18f1756c586643b83f5eff5c31450ec3e27612aba2f1', 525),
+  'piegamenti_indu_muscoli': ('954424087b9cb3615a18c87d91cebb11f1b0cbf846521531be733b0086b6538a', 957),
   'piegamenti_larghi_muscoli': ('93fc1a76d59c1b3e52aa65e35a67239dd3e12f9bbea70d256c4d6f9e7f1904b7', 470),
   'piegamenti_mani_rialzate_muscoli': ('fb8dc9e91edfea6a5d75988ae4e11b8992527fdff588b7c2ceb6f3d1229f9014', 419),
   'piegamenti_piedi_rialzati_muscoli': ('e402d61b080973212d1a4e2baec7cf444a2dea3be9526aef6a738eda53d1485a', 422),
@@ -136,6 +138,9 @@ const pacchettiNellApp = <String, (String, int)>{
   'piegamenti_trx_muscoli': ('a0f99a6ea79583908eda8ccfd553c28b246b85844b174e298f1fa7bf070b00a9', 392),
   'piegamenti_una_mano_muscoli': ('e6fb6bb46b6304361a1389719d0e8029275683664c3c57cc2c12cfd1faff0e70', 476),
   'piegamenti_v_muscoli': ('3ef9104e7f6d97e62cc33da340a9ac1ee5e8b7dcae61952cac22907a9e32f43c', 459),
+  'piegamenti_v_mani_rialzate_muscoli': ('1a18b0bf6d45316f027e1deb4040ce88a8c08c166b3942ad90bb78d3d233d560', 472),
+  'piegamenti_v_piedi_rialzati_muscoli': ('e7f6fd4d4f3d28c284b1e9bbe6f7382d932782455498424cadd9c0525ffb785a', 428),
+  'piegamenti_verticale_muro_muscoli': ('c1e47254f4f3523fb45f99e6cdfb0c1fec59c1d11002dcb959b21bfae3083245', 427),
   'piegamento_avanti_muscoli': ('da43e70a9320a09fd52c198967d13d9d5ef943a37829ecf27fda8cacba9eced1', 638),
   'piegamento_plank_laterale_muscoli': ('79ea55486ab84fd84357b49757e9dbf57a56a4dd5fe8bba2ec96a6d53abb3e1e', 1163),
   'plank_muscoli': ('5fef94c27318f11298bc135eb3c38b7521c16996a8fd7a9d1adde42d004e1db6', 370),
@@ -260,7 +265,7 @@ const pacchettiNellApp = <String, (String, int)>{
 
 /// Il numero del catalogo (esercizi e animazioni) compreso nell'app: ne vale
 /// uno scaricato solo se è più alto. Sale quando cambia l'impronta.
-const numeroCatalogo = 31;
+const numeroCatalogo = 32;
 // ignore: unused_element
 const _improntaCatalogo =
-    '51757e3567d573fcb56366e9409621adb46c594b75546745ec0b1463d052528b';
+    '68b6142aa019c3a59e9d0818c3780dddac6ca777486b5477c64e9e8f483c793f';
