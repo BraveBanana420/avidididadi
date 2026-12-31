@@ -46,27 +46,30 @@ Future<File?> immagineEsercizio(String percorso) =>
 /// animazioni_esercizi.dart), altrimenti le sue foto alternate ogni secondo.
 /// [mini]: anteprima piccola, senza la scritta quando manca la rete.
 /// [con3d]: la freccia della vista 3D, per gli esercizi che ce l'hanno.
+/// [specchio]: girata in orizzontale, per l'altro lato.
 class AnimazioneEsercizio extends StatelessWidget {
   final String id;
   final List<String> immagini;
   final bool mini;
   final bool con3d;
+  final bool specchio;
   const AnimazioneEsercizio({
     super.key,
     this.id = '',
     required this.immagini,
     this.mini = false,
     this.con3d = true,
+    this.specchio = false,
   });
 
   @override
   Widget build(BuildContext context) {
     final avatar = avatarEsercizi[id];
     if (avatar != null) {
-      return AnimazioneAvatar(avatar, con3d: con3d);
+      return AnimazioneAvatar(avatar, con3d: con3d, specchio: specchio);
     }
     final webp = animazioneDi(id);
-    return webp != null
+    final figura = webp != null
         ? AnimazioneWebp(webp)
         // La chiave cambia con l'esercizio: si ricaricano le sue foto, non
         // restano quelle di prima (es. l'anteprima durante la seduta).
@@ -75,6 +78,7 @@ class AnimazioneEsercizio extends StatelessWidget {
             immagini: immagini,
             mini: mini,
           );
+    return Transform.flip(flipX: specchio, child: figura);
   }
 }
 

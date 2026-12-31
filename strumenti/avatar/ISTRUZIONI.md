@@ -63,7 +63,9 @@ Si lanciano da questa cartella; servono anche `numpy` e `scipy`.
 - `aiuti/esempio_salto.py` (Mountain climber: spinta, volo con la gravità, arrivo) e `aiuti/esempio_mani_sul_corpo.py` (squat e affondi assistiti, good morning): esempi completi da copiare. Rifanno gli stessi file di `esercizi/`: se cambi un esercizio nato da qui, cambia l'esempio e rilancialo.
 
 ## il file di un esercizio
-Unità: metri e gradi. `x` = destra della figura, `y` = alto, `z` = davanti. Il pavimento è `y 0`. Un valore resta valido finché una posa successiva non lo cambia. Le righe che iniziano con `#` sono commenti.
+**Attenzione a destra e sinistra**: `_dx` e `x` positivo sono la destra di chi guarda la figura di fronte, cioè il lato **sinistro** del suo corpo. Gli esercizi per lato si scrivono sempre con `_dx` come lato che lavora: l'app specchia l'animazione per il "Lato destro" (`daSpecchiare` in `lib/esecuzione.dart`).
+
+Unità: metri e gradi. `x` = destra di chi guarda la figura di fronte, `y` = alto, `z` = davanti. Il pavimento è `y 0`. Un valore resta valido finché una posa successiva non lo cambia. Le righe che iniziano con `#` sono commenti.
 
 Impostazioni generali, prima della prima posa:
 - `durata 3.2` secondi del loop

@@ -148,7 +148,7 @@ function trovaMuro(D) {
 // dal vivo: [punti per pixel, occlusione e riflesso]. Si parte dal meglio e si scende solo se il telefono non ce la fa
 const LIVELLI = [[3, true], [2, true], [1.5, false]]; let livello = 0;
 
-window.apriAvatar3D = async (canvas, { nome, stile = 'manichino', base = '3d/', yaw, altezza, foto = false } = {}) => {
+window.apriAvatar3D = async (canvas, { nome, stile = 'manichino', base = '3d/', yaw, altezza, foto = false, specchio = false } = {}) => {
   const gl = canvas.getContext('webgl2', { antialias: !foto, alpha: false, powerPreference: foto ? 'high-performance' : 'low-power' }); if (!gl) throw Error('WebGL2 non disponibile');
   const mezzi = gl.getExtension('EXT_color_buffer_float') || gl.getExtension('EXT_color_buffer_half_float'); if (foto && !mezzi) throw Error('servono le texture a virgola mobile');
   const D = await leggi(nome, base), muro = foto ? null : trovaMuro(D);
@@ -222,12 +222,14 @@ window.apriAvatar3D = async (canvas, { nome, stile = 'manichino', base = '3d/', 
   if (foto) return { durata: D.durata, chiudi: () => gl.getExtension('WEBGL_lose_context')?.loseContext(),
     fotogramma: t => { tf = t; disegna(); const b = new Uint8Array(canvas.width*canvas.height*4); gl.readPixels(0, 0, canvas.width, canvas.height, gl.RGBA, gl.UNSIGNED_BYTE, b); return b; } };
 
+  // specchio = l'altro lato di un esercizio per lato: si gira l'immagine, e il dito con lei
+  const verso = specchio ? -1 : 1; canvas.style.transform = specchio ? 'scaleX(-1)' : '';
   // un dito: orizzontale gira, verticale alza o abbassa la camera. Resta dove la lasci
   const dita = new Map(); const giu = e => { dita.set(e.pointerId, [e.clientX, e.clientY]); try { canvas.setPointerCapture(e.pointerId); } catch {} };
   const via = e => dita.delete(e.pointerId);
   const vista = (a, b) => { gy = (a % 360 + 360) % 360; ga = Math.max(-4, Math.min(70, b)); canvas.dispatchEvent(new CustomEvent('vista', { detail: { yaw: gy, altezza: ga } })); };
-  const muove = e => { const d = dita.get(e.pointerId); if (!d) return; const s = 300/Math.max(260, Math.min(canvas.clientWidth, 520)); if (dita.size === 1) vista(gy - (e.clientX - d[0])*s, ga + (e.clientY - d[1])*s*.5); dita.set(e.pointerId, [e.clientX, e.clientY]); };
-  const tasti = e => { const k = { ArrowLeft: [15, 0], ArrowRight: [-15, 0], ArrowUp: [0, 5], ArrowDown: [0, -5] }[e.key]; if (k) { e.preventDefault(); vista(gy + k[0], ga + k[1]); } };
+  const muove = e => { const d = dita.get(e.pointerId); if (!d) return; const s = 300/Math.max(260, Math.min(canvas.clientWidth, 520)); if (dita.size === 1) vista(gy - (e.clientX - d[0])*s*verso, ga + (e.clientY - d[1])*s*.5); dita.set(e.pointerId, [e.clientX, e.clientY]); };
+  const tasti = e => { const k = { ArrowLeft: [15, 0], ArrowRight: [-15, 0], ArrowUp: [0, 5], ArrowDown: [0, -5] }[e.key]; if (k) { e.preventDefault(); vista(gy + k[0]*verso, ga + k[1]); } };
   canvas.style.touchAction = 'none'; canvas.tabIndex = 0; const ev = { pointerdown: giu, pointermove: muove, pointerup: via, pointercancel: via, keydown: tasti }; for (const k in ev) canvas.addEventListener(k, ev[k]);
   t0 = performance.now(); raf = requestAnimationFrame(passo);
   return { stile: vesti, vista, dove: () => ({ yaw: gy, altezza: ga }), pausa: p => { if (p === fermo) return; fermo = p; if (!p) t0 = performance.now() - tf*1000; }, istante: t => { fermo = true; tf = t; },
