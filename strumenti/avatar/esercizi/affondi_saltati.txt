@@ -1,4 +1,4 @@
-# affondi saltati: gambe distese nella spinta, si scambiano in volo
+# affondi saltati: gambe distese nella spinta, si scambiano in volo; il piede dietro e' abbastanza indietro da tenere la coscia sotto il corpo
 # stessi muscoli della scheda (Split_Jump)
 muscoli quadricipiti
 muscoli_secondari polpacci glutei femorali
@@ -19,11 +19,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -24.00 0.47
-mani_arco_sx -0.28 36.00 0.47
+mani_arco_dx 0.2801 -24.00 0.4700
+mani_arco_sx -0.1784 36.00 0.4200
 piedi_dx 0.10 0.0900 0.3400
 piedi_pitch_dx 0.00
-piedi_sx -0.10 0.2087 -0.3136
+piedi_sx -0.10 0.2087 -0.4336
 piedi_pitch_sx 54.00
 respiro 0.90
 tempo 0.04
@@ -33,11 +33,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -23.61 0.47
-mani_arco_sx -0.28 36.39 0.47
+mani_arco_dx 0.2802 -23.61 0.4700
+mani_arco_sx -0.1777 36.39 0.4200
 piedi_dx 0.10 0.0900 0.3400
 piedi_pitch_dx 0.00
-piedi_sx -0.10 0.2087 -0.3136
+piedi_sx -0.10 0.2087 -0.4336
 piedi_pitch_sx 54.00
 respiro 0.94
 tempo 0.08
@@ -47,11 +47,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -22.51 0.47
-mani_arco_sx -0.28 37.49 0.47
+mani_arco_dx 0.2802 -22.51 0.4700
+mani_arco_sx -0.1759 37.49 0.4200
 piedi_dx 0.10 0.0900 0.3400
 piedi_pitch_dx 0.00
-piedi_sx -0.10 0.2087 -0.3136
+piedi_sx -0.10 0.2087 -0.4336
 piedi_pitch_sx 54.00
 respiro 0.97
 tempo 0.12
@@ -61,11 +61,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -20.83 0.47
-mani_arco_sx -0.28 39.17 0.47
+mani_arco_dx 0.2804 -20.83 0.4700
+mani_arco_sx -0.1737 39.17 0.4200
 piedi_dx 0.10 0.0900 0.3400
 piedi_pitch_dx 0.00
-piedi_sx -0.10 0.2087 -0.3136
+piedi_sx -0.10 0.2087 -0.4336
 piedi_pitch_sx 54.00
 respiro 1.00
 tempo 0.16
@@ -75,11 +75,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -18.70 0.47
-mani_arco_sx -0.28 41.30 0.47
+mani_arco_dx 0.2808 -18.70 0.4700
+mani_arco_sx -0.1717 41.30 0.4200
 piedi_dx 0.10 0.0900 0.3400
 piedi_pitch_dx 0.00
-piedi_sx -0.10 0.2088 -0.3136
+piedi_sx -0.10 0.2088 -0.4336
 piedi_pitch_sx 54.01
 respiro 0.99
 tempo 0.20
@@ -89,11 +89,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -16.23 0.47
-mani_arco_sx -0.28 43.77 0.47
+mani_arco_dx 0.2815 -16.23 0.4700
+mani_arco_sx -0.1705 43.77 0.4200
 piedi_dx 0.10 0.0900 0.3400
 piedi_pitch_dx 0.00
-piedi_sx -0.10 0.2093 -0.3127
+piedi_sx -0.10 0.2093 -0.4327
 piedi_pitch_sx 54.33
 respiro 0.94
 tempo 0.24
@@ -103,11 +103,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -13.56 0.47
-mani_arco_sx -0.28 46.44 0.47
+mani_arco_dx 0.2828 -13.56 0.4700
+mani_arco_sx -0.1700 46.44 0.4200
 piedi_dx 0.10 0.0900 0.3400
 piedi_pitch_dx 0.00
-piedi_sx -0.10 0.2107 -0.3102
+piedi_sx -0.10 0.2107 -0.4302
 piedi_pitch_sx 55.24
 respiro 0.85
 tempo 0.28
@@ -117,11 +117,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -10.79 0.47
-mani_arco_sx -0.28 49.21 0.47
+mani_arco_dx 0.2848 -10.79 0.4700
+mani_arco_sx -0.1700 49.21 0.4200
 piedi_dx 0.10 0.0900 0.3400
 piedi_pitch_dx 0.00
-piedi_sx -0.10 0.2130 -0.3061
+piedi_sx -0.10 0.2130 -0.4261
 piedi_pitch_sx 56.70
 respiro 0.74
 tempo 0.32
@@ -131,11 +131,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -8.07 0.47
-mani_arco_sx -0.28 51.93 0.47
+mani_arco_dx 0.2874 -8.07 0.4700
+mani_arco_sx -0.1700 51.93 0.4200
 piedi_dx 0.10 0.0900 0.3400
 piedi_pitch_dx 0.00
-piedi_sx -0.10 0.2156 -0.3014
+piedi_sx -0.10 0.2156 -0.4214
 piedi_pitch_sx 58.44
 respiro 0.62
 tempo 0.36
@@ -145,11 +145,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -5.50 0.47
-mani_arco_sx -0.28 54.50 0.47
+mani_arco_dx 0.2901 -5.50 0.4696
+mani_arco_sx -0.1700 54.50 0.4200
 piedi_dx 0.10 0.1000 0.3476
 piedi_pitch_dx 4.55
-piedi_sx -0.10 0.2179 -0.2968
+piedi_sx -0.10 0.2179 -0.4168
 piedi_pitch_sx 60.08
 respiro 0.50
 tempo 0.40
@@ -159,11 +159,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -3.22 0.47
-mani_arco_sx -0.28 56.78 0.47
-piedi_dx 0.10 0.1321 0.3832
+mani_arco_dx 0.2923 -3.22 0.4687
+mani_arco_sx -0.1700 56.78 0.4200
+piedi_dx 0.10 0.1400 0.3832
 piedi_pitch_dx 22.00
-piedi_sx -0.10 0.2181 -0.2935
+piedi_sx -0.10 0.2181 -0.4135
 piedi_pitch_sx 61.29
 respiro 0.40
 tempo 0.44
@@ -173,11 +173,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -1.34 0.47
-mani_arco_sx -0.28 58.65 0.47
-piedi_dx 0.10 0.1797 0.4268
+mani_arco_dx 0.2933 -1.34 0.4675
+mani_arco_sx -0.1700 58.65 0.4200
+piedi_dx 0.10 0.1837 0.4268
 piedi_pitch_dx 39.45
-piedi_sx -0.10 0.2179 -0.2919
+piedi_sx -0.10 0.2179 -0.4119
 piedi_pitch_sx 61.89
 respiro 0.33
 tempo 0.48
@@ -187,11 +187,11 @@ bacino_yaw -4.92
 torsione 7.88
 schiena 2
 testa -6
-mani_arco_dx 0.28 0.45 0.47
-mani_arco_sx -0.28 59.55 0.47
+mani_arco_dx 0.2932 0.45 0.4660
+mani_arco_sx -0.1700 59.55 0.4200
 piedi_dx 0.10 0.1899 0.4390
 piedi_pitch_dx 44.00
-piedi_sx -0.10 0.2178 -0.2916
+piedi_sx -0.10 0.2178 -0.4116
 piedi_pitch_sx 62.00
 respiro 0.30
 tempo 0.52
@@ -201,11 +201,11 @@ bacino_yaw -4.61
 torsione 7.38
 schiena 2
 testa -6
-mani_arco_dx 0.28 3.38 0.47
-mani_arco_sx -0.28 58.74 0.47
+mani_arco_dx 0.2904 3.38 0.4624
+mani_arco_sx -0.1700 58.74 0.4200
 piedi_dx 0.1000 0.2808 0.4352
 piedi_pitch_dx 44.07
-piedi_sx -0.1000 0.2798 -0.2858
+piedi_sx -0.1000 0.2512 -0.4058
 piedi_pitch_sx 61.69
 respiro 0.30
 tempo 0.56
@@ -215,11 +215,11 @@ bacino_yaw -3.98
 torsione 6.37
 schiena 2
 testa -6
-mani_arco_dx 0.28 8.20 0.47
-mani_arco_sx -0.28 55.97 0.47
+mani_arco_dx 0.2785 8.20 0.4545
+mani_arco_sx -0.1700 55.97 0.4200
 piedi_dx 0.1000 0.2868 0.4068
 piedi_pitch_dx 44.50
-piedi_sx -0.1000 0.2404 -0.2608
+piedi_sx -0.1000 0.2558 -0.3804
 piedi_pitch_sx 59.91
 respiro 0.30
 tempo 0.60
@@ -229,11 +229,11 @@ bacino_yaw -3.02
 torsione 4.84
 schiena 2
 testa -6
-mani_arco_dx 0.28 14.84 0.47
-mani_arco_sx -0.28 51.13 0.47
+mani_arco_dx 0.2525 14.84 0.4413
+mani_arco_sx -0.1700 51.13 0.4200
 piedi_dx 0.1000 0.2661 0.3446
 piedi_pitch_dx 45.42
-piedi_sx -0.1000 0.2199 -0.2062
+piedi_sx -0.1000 0.2511 -0.3178
 piedi_pitch_sx 56.03
 respiro 0.31
 tempo 0.64
@@ -243,11 +243,11 @@ bacino_yaw -1.80
 torsione 2.88
 schiena 2
 testa -6
-mani_arco_dx 0.28 22.84 0.47
-mani_arco_sx -0.28 44.45 0.47
+mani_arco_dx 0.2187 22.84 0.4273
+mani_arco_sx -0.1703 44.45 0.4200
 piedi_dx 0.1000 0.2560 0.2500
 piedi_pitch_dx 46.80
-piedi_sx -0.1000 0.2281 -0.1231
+piedi_sx -0.1000 0.2346 -0.1991
 piedi_pitch_sx 50.22
 respiro 0.32
 tempo 0.68
@@ -257,11 +257,11 @@ bacino_yaw -0.41
 torsione 0.66
 schiena 2
 testa -6
-mani_arco_dx 0.28 31.50 0.47
-mani_arco_sx -0.28 36.46 0.47
+mani_arco_dx 0.1888 31.50 0.4204
+mani_arco_sx -0.1776 36.46 0.4200
 piedi_dx 0.1000 0.2382 0.1327
 piedi_pitch_dx 48.49
-piedi_sx -0.1000 0.2282 -0.0201
+piedi_sx -0.1000 0.2282 -0.0410
 piedi_pitch_sx 43.15
 respiro 0.33
 tempo 0.72
@@ -271,9 +271,9 @@ bacino_yaw 1.01
 torsione -1.62
 schiena 2
 testa -6
-mani_arco_dx 0.28 39.53 0.47
-mani_arco_sx -0.28 27.39 0.47
-piedi_dx 0.1000 0.2209 0.0073
+mani_arco_dx 0.1733 39.53 0.4200
+mani_arco_sx -0.2017 27.39 0.4224
+piedi_dx 0.1000 0.2209 -0.0036
 piedi_pitch_dx 50.24
 piedi_sx -0.1000 0.2256 0.0901
 piedi_pitch_sx 35.77
@@ -285,9 +285,9 @@ bacino_yaw 2.34
 torsione -3.75
 schiena 2
 testa -6
-mani_arco_dx 0.28 45.30 0.47
-mani_arco_sx -0.28 17.18 0.47
-piedi_dx 0.1000 0.2051 -0.1100
+mani_arco_dx 0.1701 45.30 0.4200
+mani_arco_sx -0.2424 17.18 0.4367
+piedi_dx 0.1000 0.2095 -0.1786
 piedi_pitch_dx 51.83
 piedi_sx -0.1000 0.2198 0.1931
 piedi_pitch_sx 29.12
@@ -299,9 +299,9 @@ bacino_yaw 3.46
 torsione -5.54
 schiena 2
 testa -6
-mani_arco_dx 0.28 48.77 0.47
-mani_arco_sx -0.28 7.20 0.47
-piedi_dx 0.1000 0.1839 -0.2046
+mani_arco_dx 0.1700 48.77 0.4200
+mani_arco_sx -0.2817 7.20 0.4563
+piedi_dx 0.1000 0.2193 -0.3158
 piedi_pitch_dx 53.03
 piedi_sx -0.1000 0.2045 0.2762
 piedi_pitch_sx 24.07
@@ -313,9 +313,9 @@ bacino_yaw 4.29
 torsione -6.86
 schiena 2
 testa -6
-mani_arco_dx 0.28 50.16 0.47
-mani_arco_sx -0.28 -1.30 0.47
-piedi_dx 0.1000 0.1852 -0.2668
+mani_arco_dx 0.1700 50.16 0.4200
+mani_arco_sx -0.2933 -1.30 0.4675
+piedi_dx 0.1000 0.2222 -0.3866
 piedi_pitch_dx 53.74
 piedi_sx -0.1000 0.1892 0.3308
 piedi_pitch_sx 21.10
@@ -327,9 +327,9 @@ bacino_yaw 4.78
 torsione -7.65
 schiena 2
 testa -6
-mani_arco_dx 0.28 49.99 0.47
-mani_arco_sx -0.28 -7.38 0.47
-piedi_dx 0.1000 0.2322 -0.2952
+mani_arco_dx 0.1700 49.99 0.4200
+mani_arco_sx -0.2881 -7.38 0.4699
+piedi_dx 0.1000 0.2164 -0.4152
 piedi_pitch_dx 53.98
 piedi_sx -0.1000 0.1718 0.3558
 piedi_pitch_sx 20.06
@@ -341,9 +341,9 @@ bacino_yaw 4.98
 torsione -7.96
 schiena 2
 testa -6
-mani_arco_dx 0.28 49.08 0.47
-mani_arco_sx -0.28 -10.64 0.47
-piedi_dx 0.10 0.2087 -0.3136
+mani_arco_dx 0.1700 49.08 0.4200
+mani_arco_sx -0.2849 -10.64 0.4700
+piedi_dx 0.10 0.2087 -0.4336
 piedi_pitch_dx 54.00
 piedi_sx -0.10 0.1279 0.3770
 piedi_pitch_sx 19.27
@@ -355,9 +355,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 47.34 0.47
-mani_arco_sx -0.28 -12.66 0.47
-piedi_dx 0.10 0.2087 -0.3136
+mani_arco_dx 0.1700 47.34 0.4200
+mani_arco_sx -0.2834 -12.66 0.4700
+piedi_dx 0.10 0.2087 -0.4336
 piedi_pitch_dx 54.00
 piedi_sx -0.10 0.1061 0.3528
 piedi_pitch_sx 7.46
@@ -369,9 +369,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 45.47 0.47
-mani_arco_sx -0.28 -14.53 0.47
-piedi_dx 0.10 0.2087 -0.3136
+mani_arco_dx 0.1701 45.47 0.4200
+mani_arco_sx -0.2822 -14.53 0.4700
+piedi_dx 0.10 0.2087 -0.4336
 piedi_pitch_dx 54.00
 piedi_sx -0.10 0.0900 0.3400
 piedi_pitch_sx 0.01
@@ -383,9 +383,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 43.65 0.47
-mani_arco_sx -0.28 -16.35 0.47
-piedi_dx 0.10 0.2087 -0.3136
+mani_arco_dx 0.1705 43.65 0.4200
+mani_arco_sx -0.2814 -16.35 0.4700
+piedi_dx 0.10 0.2087 -0.4336
 piedi_pitch_dx 54.00
 piedi_sx -0.10 0.0900 0.3400
 piedi_pitch_sx 0.00
@@ -397,9 +397,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 41.92 0.47
-mani_arco_sx -0.28 -18.08 0.47
-piedi_dx 0.10 0.2087 -0.3136
+mani_arco_dx 0.1713 41.92 0.4200
+mani_arco_sx -0.2809 -18.08 0.4700
+piedi_dx 0.10 0.2087 -0.4336
 piedi_pitch_dx 54.00
 piedi_sx -0.10 0.0900 0.3400
 piedi_pitch_sx 0.00
@@ -411,9 +411,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 40.32 0.47
-mani_arco_sx -0.28 -19.68 0.47
-piedi_dx 0.10 0.2087 -0.3136
+mani_arco_dx 0.1725 40.32 0.4200
+mani_arco_sx -0.2806 -19.68 0.4700
+piedi_dx 0.10 0.2087 -0.4336
 piedi_pitch_dx 54.00
 piedi_sx -0.10 0.0900 0.3400
 piedi_pitch_sx 0.00
@@ -425,9 +425,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 38.91 0.47
-mani_arco_sx -0.28 -21.09 0.47
-piedi_dx 0.10 0.2087 -0.3136
+mani_arco_dx 0.1740 38.91 0.4200
+mani_arco_sx -0.2804 -21.09 0.4700
+piedi_dx 0.10 0.2087 -0.4336
 piedi_pitch_dx 54.00
 piedi_sx -0.10 0.0900 0.3400
 piedi_pitch_sx 0.00
@@ -439,9 +439,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 37.73 0.47
-mani_arco_sx -0.28 -22.27 0.47
-piedi_dx 0.10 0.2087 -0.3136
+mani_arco_dx 0.1756 37.73 0.4200
+mani_arco_sx -0.2803 -22.27 0.4700
+piedi_dx 0.10 0.2087 -0.4336
 piedi_pitch_dx 54.00
 piedi_sx -0.10 0.0900 0.3400
 piedi_pitch_sx 0.00
@@ -453,9 +453,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 36.82 0.47
-mani_arco_sx -0.28 -23.18 0.47
-piedi_dx 0.10 0.2087 -0.3136
+mani_arco_dx 0.1770 36.82 0.4200
+mani_arco_sx -0.2802 -23.18 0.4700
+piedi_dx 0.10 0.2087 -0.4336
 piedi_pitch_dx 54.00
 piedi_sx -0.10 0.0900 0.3400
 piedi_pitch_sx 0.00
@@ -467,9 +467,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 36.23 0.47
-mani_arco_sx -0.28 -23.77 0.47
-piedi_dx 0.10 0.2087 -0.3136
+mani_arco_dx 0.1780 36.23 0.4200
+mani_arco_sx -0.2801 -23.77 0.4700
+piedi_dx 0.10 0.2087 -0.4336
 piedi_pitch_dx 54.00
 piedi_sx -0.10 0.0900 0.3400
 piedi_pitch_sx 0.00
@@ -481,9 +481,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 36.00 0.47
-mani_arco_sx -0.28 -24.00 0.47
-piedi_dx 0.10 0.2087 -0.3136
+mani_arco_dx 0.1784 36.00 0.4200
+mani_arco_sx -0.2801 -24.00 0.4700
+piedi_dx 0.10 0.2087 -0.4336
 piedi_pitch_dx 54.00
 piedi_sx -0.10 0.0900 0.3400
 piedi_pitch_sx 0.00
@@ -495,9 +495,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 36.00 0.47
-mani_arco_sx -0.28 -24.00 0.47
-piedi_dx 0.10 0.2087 -0.3136
+mani_arco_dx 0.1784 36.00 0.4200
+mani_arco_sx -0.2801 -24.00 0.4700
+piedi_dx 0.10 0.2087 -0.4336
 piedi_pitch_dx 54.00
 piedi_sx -0.10 0.0900 0.3400
 piedi_pitch_sx 0.00
@@ -509,9 +509,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 36.00 0.47
-mani_arco_sx -0.28 -24.00 0.47
-piedi_dx 0.10 0.2087 -0.3136
+mani_arco_dx 0.1784 36.00 0.4200
+mani_arco_sx -0.2801 -24.00 0.4700
+piedi_dx 0.10 0.2087 -0.4336
 piedi_pitch_dx 54.00
 piedi_sx -0.10 0.0900 0.3400
 piedi_pitch_sx 0.00
@@ -523,9 +523,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 36.39 0.47
-mani_arco_sx -0.28 -23.61 0.47
-piedi_dx 0.10 0.2087 -0.3136
+mani_arco_dx 0.1777 36.39 0.4200
+mani_arco_sx -0.2802 -23.61 0.4700
+piedi_dx 0.10 0.2087 -0.4336
 piedi_pitch_dx 54.00
 piedi_sx -0.10 0.0900 0.3400
 piedi_pitch_sx 0.00
@@ -537,9 +537,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 37.49 0.47
-mani_arco_sx -0.28 -22.51 0.47
-piedi_dx 0.10 0.2087 -0.3136
+mani_arco_dx 0.1759 37.49 0.4200
+mani_arco_sx -0.2802 -22.51 0.4700
+piedi_dx 0.10 0.2087 -0.4336
 piedi_pitch_dx 54.00
 piedi_sx -0.10 0.0900 0.3400
 piedi_pitch_sx 0.00
@@ -551,9 +551,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 39.17 0.47
-mani_arco_sx -0.28 -20.83 0.47
-piedi_dx 0.10 0.2087 -0.3136
+mani_arco_dx 0.1737 39.17 0.4200
+mani_arco_sx -0.2804 -20.83 0.4700
+piedi_dx 0.10 0.2087 -0.4336
 piedi_pitch_dx 54.00
 piedi_sx -0.10 0.0900 0.3400
 piedi_pitch_sx 0.00
@@ -565,9 +565,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 41.30 0.47
-mani_arco_sx -0.28 -18.70 0.47
-piedi_dx 0.10 0.2088 -0.3136
+mani_arco_dx 0.1717 41.30 0.4200
+mani_arco_sx -0.2808 -18.70 0.4700
+piedi_dx 0.10 0.2088 -0.4336
 piedi_pitch_dx 54.01
 piedi_sx -0.10 0.0900 0.3400
 piedi_pitch_sx 0.00
@@ -579,9 +579,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 43.77 0.47
-mani_arco_sx -0.28 -16.23 0.47
-piedi_dx 0.10 0.2093 -0.3127
+mani_arco_dx 0.1705 43.77 0.4200
+mani_arco_sx -0.2815 -16.23 0.4700
+piedi_dx 0.10 0.2093 -0.4327
 piedi_pitch_dx 54.33
 piedi_sx -0.10 0.0900 0.3400
 piedi_pitch_sx 0.00
@@ -593,9 +593,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 46.44 0.47
-mani_arco_sx -0.28 -13.56 0.47
-piedi_dx 0.10 0.2107 -0.3102
+mani_arco_dx 0.1700 46.44 0.4200
+mani_arco_sx -0.2828 -13.56 0.4700
+piedi_dx 0.10 0.2107 -0.4302
 piedi_pitch_dx 55.24
 piedi_sx -0.10 0.0900 0.3400
 piedi_pitch_sx 0.00
@@ -607,9 +607,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 49.21 0.47
-mani_arco_sx -0.28 -10.79 0.47
-piedi_dx 0.10 0.2130 -0.3061
+mani_arco_dx 0.1700 49.21 0.4200
+mani_arco_sx -0.2848 -10.79 0.4700
+piedi_dx 0.10 0.2130 -0.4261
 piedi_pitch_dx 56.70
 piedi_sx -0.10 0.0900 0.3400
 piedi_pitch_sx 0.00
@@ -621,9 +621,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 51.93 0.47
-mani_arco_sx -0.28 -8.07 0.47
-piedi_dx 0.10 0.2156 -0.3014
+mani_arco_dx 0.1700 51.93 0.4200
+mani_arco_sx -0.2874 -8.07 0.4700
+piedi_dx 0.10 0.2156 -0.4214
 piedi_pitch_dx 58.44
 piedi_sx -0.10 0.0900 0.3400
 piedi_pitch_sx 0.00
@@ -635,9 +635,9 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 54.50 0.47
-mani_arco_sx -0.28 -5.50 0.47
-piedi_dx 0.10 0.2179 -0.2968
+mani_arco_dx 0.1700 54.50 0.4200
+mani_arco_sx -0.2901 -5.50 0.4696
+piedi_dx 0.10 0.2179 -0.4168
 piedi_pitch_dx 60.08
 piedi_sx -0.10 0.1000 0.3476
 piedi_pitch_sx 4.55
@@ -649,11 +649,11 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 56.78 0.47
-mani_arco_sx -0.28 -3.22 0.47
-piedi_dx 0.10 0.2181 -0.2935
+mani_arco_dx 0.1700 56.78 0.4200
+mani_arco_sx -0.2923 -3.22 0.4687
+piedi_dx 0.10 0.2181 -0.4135
 piedi_pitch_dx 61.29
-piedi_sx -0.10 0.1321 0.3832
+piedi_sx -0.10 0.1400 0.3832
 piedi_pitch_sx 22.00
 respiro 0.40
 tempo 1.84
@@ -663,11 +663,11 @@ bacino_yaw 5.00
 torsione -8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 58.65 0.47
-mani_arco_sx -0.28 -1.34 0.47
-piedi_dx 0.10 0.2179 -0.2919
+mani_arco_dx 0.1700 58.65 0.4200
+mani_arco_sx -0.2933 -1.34 0.4675
+piedi_dx 0.10 0.2179 -0.4119
 piedi_pitch_dx 61.89
-piedi_sx -0.10 0.1797 0.4268
+piedi_sx -0.10 0.1837 0.4268
 piedi_pitch_sx 39.45
 respiro 0.33
 tempo 1.88
@@ -677,9 +677,9 @@ bacino_yaw 4.92
 torsione -7.88
 schiena 2
 testa -6
-mani_arco_dx 0.28 59.55 0.47
-mani_arco_sx -0.28 0.45 0.47
-piedi_dx 0.10 0.2178 -0.2916
+mani_arco_dx 0.1700 59.55 0.4200
+mani_arco_sx -0.2932 0.45 0.4660
+piedi_dx 0.10 0.2178 -0.4116
 piedi_pitch_dx 62.00
 piedi_sx -0.10 0.1899 0.4390
 piedi_pitch_sx 44.00
@@ -691,9 +691,9 @@ bacino_yaw 4.61
 torsione -7.38
 schiena 2
 testa -6
-mani_arco_dx 0.28 58.74 0.47
-mani_arco_sx -0.28 3.38 0.47
-piedi_dx 0.1000 0.2798 -0.2858
+mani_arco_dx 0.1700 58.74 0.4200
+mani_arco_sx -0.2904 3.38 0.4624
+piedi_dx 0.1000 0.2512 -0.4058
 piedi_pitch_dx 61.69
 piedi_sx -0.1000 0.2808 0.4352
 piedi_pitch_sx 44.07
@@ -705,9 +705,9 @@ bacino_yaw 3.98
 torsione -6.37
 schiena 2
 testa -6
-mani_arco_dx 0.28 55.97 0.47
-mani_arco_sx -0.28 8.20 0.47
-piedi_dx 0.1000 0.2404 -0.2608
+mani_arco_dx 0.1700 55.97 0.4200
+mani_arco_sx -0.2785 8.20 0.4545
+piedi_dx 0.1000 0.2558 -0.3804
 piedi_pitch_dx 59.91
 piedi_sx -0.1000 0.2868 0.4068
 piedi_pitch_sx 44.50
@@ -719,9 +719,9 @@ bacino_yaw 3.02
 torsione -4.84
 schiena 2
 testa -6
-mani_arco_dx 0.28 51.13 0.47
-mani_arco_sx -0.28 14.84 0.47
-piedi_dx 0.1000 0.2199 -0.2062
+mani_arco_dx 0.1700 51.13 0.4200
+mani_arco_sx -0.2525 14.84 0.4413
+piedi_dx 0.1000 0.2511 -0.3178
 piedi_pitch_dx 56.03
 piedi_sx -0.1000 0.2661 0.3446
 piedi_pitch_sx 45.42
@@ -733,9 +733,9 @@ bacino_yaw 1.80
 torsione -2.88
 schiena 2
 testa -6
-mani_arco_dx 0.28 44.45 0.47
-mani_arco_sx -0.28 22.84 0.47
-piedi_dx 0.1000 0.2281 -0.1231
+mani_arco_dx 0.1703 44.45 0.4200
+mani_arco_sx -0.2187 22.84 0.4273
+piedi_dx 0.1000 0.2346 -0.1991
 piedi_pitch_dx 50.22
 piedi_sx -0.1000 0.2560 0.2500
 piedi_pitch_sx 46.80
@@ -747,9 +747,9 @@ bacino_yaw 0.41
 torsione -0.66
 schiena 2
 testa -6
-mani_arco_dx 0.28 36.46 0.47
-mani_arco_sx -0.28 31.50 0.47
-piedi_dx 0.1000 0.2282 -0.0201
+mani_arco_dx 0.1776 36.46 0.4200
+mani_arco_sx -0.1888 31.50 0.4204
+piedi_dx 0.1000 0.2282 -0.0410
 piedi_pitch_dx 43.15
 piedi_sx -0.1000 0.2382 0.1327
 piedi_pitch_sx 48.49
@@ -761,11 +761,11 @@ bacino_yaw -1.01
 torsione 1.62
 schiena 2
 testa -6
-mani_arco_dx 0.28 27.39 0.47
-mani_arco_sx -0.28 39.53 0.47
+mani_arco_dx 0.2017 27.39 0.4224
+mani_arco_sx -0.1733 39.53 0.4200
 piedi_dx 0.1000 0.2256 0.0901
 piedi_pitch_dx 35.77
-piedi_sx -0.1000 0.2209 0.0073
+piedi_sx -0.1000 0.2209 -0.0036
 piedi_pitch_sx 50.24
 respiro 0.34
 tempo 2.16
@@ -775,11 +775,11 @@ bacino_yaw -2.34
 torsione 3.75
 schiena 2
 testa -6
-mani_arco_dx 0.28 17.18 0.47
-mani_arco_sx -0.28 45.30 0.47
+mani_arco_dx 0.2424 17.18 0.4367
+mani_arco_sx -0.1701 45.30 0.4200
 piedi_dx 0.1000 0.2198 0.1931
 piedi_pitch_dx 29.12
-piedi_sx -0.1000 0.2051 -0.1100
+piedi_sx -0.1000 0.2095 -0.1786
 piedi_pitch_sx 51.83
 respiro 0.35
 tempo 2.20
@@ -789,11 +789,11 @@ bacino_yaw -3.46
 torsione 5.54
 schiena 2
 testa -6
-mani_arco_dx 0.28 7.20 0.47
-mani_arco_sx -0.28 48.77 0.47
+mani_arco_dx 0.2817 7.20 0.4563
+mani_arco_sx -0.1700 48.77 0.4200
 piedi_dx 0.1000 0.2045 0.2762
 piedi_pitch_dx 24.07
-piedi_sx -0.1000 0.1839 -0.2046
+piedi_sx -0.1000 0.2193 -0.3158
 piedi_pitch_sx 53.03
 respiro 0.36
 tempo 2.24
@@ -803,11 +803,11 @@ bacino_yaw -4.29
 torsione 6.86
 schiena 2
 testa -6
-mani_arco_dx 0.28 -1.30 0.47
-mani_arco_sx -0.28 50.16 0.47
+mani_arco_dx 0.2933 -1.30 0.4675
+mani_arco_sx -0.1700 50.16 0.4200
 piedi_dx 0.1000 0.1892 0.3308
 piedi_pitch_dx 21.10
-piedi_sx -0.1000 0.1852 -0.2668
+piedi_sx -0.1000 0.2222 -0.3866
 piedi_pitch_sx 53.74
 respiro 0.38
 tempo 2.28
@@ -817,11 +817,11 @@ bacino_yaw -4.78
 torsione 7.65
 schiena 2
 testa -6
-mani_arco_dx 0.28 -7.38 0.47
-mani_arco_sx -0.28 49.99 0.47
+mani_arco_dx 0.2881 -7.38 0.4699
+mani_arco_sx -0.1700 49.99 0.4200
 piedi_dx 0.1000 0.1718 0.3558
 piedi_pitch_dx 20.06
-piedi_sx -0.1000 0.2322 -0.2952
+piedi_sx -0.1000 0.2164 -0.4152
 piedi_pitch_sx 53.98
 respiro 0.39
 tempo 2.32
@@ -831,11 +831,11 @@ bacino_yaw -4.98
 torsione 7.96
 schiena 2
 testa -6
-mani_arco_dx 0.28 -10.64 0.47
-mani_arco_sx -0.28 49.08 0.47
+mani_arco_dx 0.2849 -10.64 0.4700
+mani_arco_sx -0.1700 49.08 0.4200
 piedi_dx 0.10 0.1279 0.3770
 piedi_pitch_dx 19.27
-piedi_sx -0.10 0.2087 -0.3136
+piedi_sx -0.10 0.2087 -0.4336
 piedi_pitch_sx 54.00
 respiro 0.41
 tempo 2.36
@@ -845,11 +845,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -12.66 0.47
-mani_arco_sx -0.28 47.34 0.47
+mani_arco_dx 0.2834 -12.66 0.4700
+mani_arco_sx -0.1700 47.34 0.4200
 piedi_dx 0.10 0.1061 0.3528
 piedi_pitch_dx 7.46
-piedi_sx -0.10 0.2087 -0.3136
+piedi_sx -0.10 0.2087 -0.4336
 piedi_pitch_sx 54.00
 respiro 0.43
 tempo 2.40
@@ -859,11 +859,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -14.53 0.47
-mani_arco_sx -0.28 45.47 0.47
+mani_arco_dx 0.2822 -14.53 0.4700
+mani_arco_sx -0.1701 45.47 0.4200
 piedi_dx 0.10 0.0900 0.3400
 piedi_pitch_dx 0.01
-piedi_sx -0.10 0.2087 -0.3136
+piedi_sx -0.10 0.2087 -0.4336
 piedi_pitch_sx 54.00
 respiro 0.46
 tempo 2.44
@@ -873,11 +873,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -16.35 0.47
-mani_arco_sx -0.28 43.65 0.47
+mani_arco_dx 0.2814 -16.35 0.4700
+mani_arco_sx -0.1705 43.65 0.4200
 piedi_dx 0.10 0.0900 0.3400
 piedi_pitch_dx 0.00
-piedi_sx -0.10 0.2087 -0.3136
+piedi_sx -0.10 0.2087 -0.4336
 piedi_pitch_sx 54.00
 respiro 0.50
 tempo 2.48
@@ -887,11 +887,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -18.08 0.47
-mani_arco_sx -0.28 41.92 0.47
+mani_arco_dx 0.2809 -18.08 0.4700
+mani_arco_sx -0.1713 41.92 0.4200
 piedi_dx 0.10 0.0900 0.3400
 piedi_pitch_dx 0.00
-piedi_sx -0.10 0.2087 -0.3136
+piedi_sx -0.10 0.2087 -0.4336
 piedi_pitch_sx 54.00
 respiro 0.54
 tempo 2.52
@@ -901,11 +901,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -19.68 0.47
-mani_arco_sx -0.28 40.32 0.47
+mani_arco_dx 0.2806 -19.68 0.4700
+mani_arco_sx -0.1725 40.32 0.4200
 piedi_dx 0.10 0.0900 0.3400
 piedi_pitch_dx 0.00
-piedi_sx -0.10 0.2087 -0.3136
+piedi_sx -0.10 0.2087 -0.4336
 piedi_pitch_sx 54.00
 respiro 0.59
 tempo 2.56
@@ -915,11 +915,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -21.09 0.47
-mani_arco_sx -0.28 38.91 0.47
+mani_arco_dx 0.2804 -21.09 0.4700
+mani_arco_sx -0.1740 38.91 0.4200
 piedi_dx 0.10 0.0900 0.3400
 piedi_pitch_dx 0.00
-piedi_sx -0.10 0.2087 -0.3136
+piedi_sx -0.10 0.2087 -0.4336
 piedi_pitch_sx 54.00
 respiro 0.63
 tempo 2.60
@@ -929,11 +929,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -22.27 0.47
-mani_arco_sx -0.28 37.73 0.47
+mani_arco_dx 0.2803 -22.27 0.4700
+mani_arco_sx -0.1756 37.73 0.4200
 piedi_dx 0.10 0.0900 0.3400
 piedi_pitch_dx 0.00
-piedi_sx -0.10 0.2087 -0.3136
+piedi_sx -0.10 0.2087 -0.4336
 piedi_pitch_sx 54.00
 respiro 0.68
 tempo 2.64
@@ -943,11 +943,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -23.18 0.47
-mani_arco_sx -0.28 36.82 0.47
+mani_arco_dx 0.2802 -23.18 0.4700
+mani_arco_sx -0.1770 36.82 0.4200
 piedi_dx 0.10 0.0900 0.3400
 piedi_pitch_dx 0.00
-piedi_sx -0.10 0.2087 -0.3136
+piedi_sx -0.10 0.2087 -0.4336
 piedi_pitch_sx 54.00
 respiro 0.73
 tempo 2.68
@@ -957,11 +957,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -23.77 0.47
-mani_arco_sx -0.28 36.23 0.47
+mani_arco_dx 0.2801 -23.77 0.4700
+mani_arco_sx -0.1780 36.23 0.4200
 piedi_dx 0.10 0.0900 0.3400
 piedi_pitch_dx 0.00
-piedi_sx -0.10 0.2087 -0.3136
+piedi_sx -0.10 0.2087 -0.4336
 piedi_pitch_sx 54.00
 respiro 0.78
 tempo 2.72
@@ -971,11 +971,11 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -24.00 0.47
-mani_arco_sx -0.28 36.00 0.47
+mani_arco_dx 0.2801 -24.00 0.4700
+mani_arco_sx -0.1784 36.00 0.4200
 piedi_dx 0.10 0.0900 0.3400
 piedi_pitch_dx 0.00
-piedi_sx -0.10 0.2087 -0.3136
+piedi_sx -0.10 0.2087 -0.4336
 piedi_pitch_sx 54.00
 respiro 0.82
 tempo 2.76
@@ -985,10 +985,10 @@ bacino_yaw -5.00
 torsione 8.00
 schiena 2
 testa -6
-mani_arco_dx 0.28 -24.00 0.47
-mani_arco_sx -0.28 36.00 0.47
+mani_arco_dx 0.2801 -24.00 0.4700
+mani_arco_sx -0.1784 36.00 0.4200
 piedi_dx 0.10 0.0900 0.3400
 piedi_pitch_dx 0.00
-piedi_sx -0.10 0.2087 -0.3136
+piedi_sx -0.10 0.2087 -0.4336
 piedi_pitch_sx 54.00
 respiro 0.86
