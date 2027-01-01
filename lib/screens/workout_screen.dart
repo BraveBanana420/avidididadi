@@ -337,7 +337,8 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
       );
       if (tot > 0) children.add(Text(l10n.durataTotaleMin(tot)));
       // Nella forza riscaldamento e defaticamento sono sezioni con le figure,
-      // come nei circuiti; gli esercizi restano in elenco, con serie e kg.
+      // come nei circuiti; gli esercizi restano in elenco, con serie e kg. La
+      // figura c'è per ogni esercizio del catalogo, in qualsiasi sport.
       final sezioni = {for (final s in sezioniDi(steps)) s.primo: s};
       String? faseCorrente;
       for (var k = 0; k < steps.length; k++) {
@@ -458,6 +459,14 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            SizedBox(
+                              width: larghezzaFigura,
+                              child: FiguraEsercizio(
+                                state: state,
+                                esercizio: esercizio,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
                             Expanded(child: testo),
                             IconButton(
                               tooltip: l10n.immaginiIstruzioni,

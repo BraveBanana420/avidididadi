@@ -651,7 +651,7 @@ class _EditorCircuitoScreenState extends State<EditorCircuitoScreen> {
                         ListTile(
                           contentPadding: EdgeInsets.zero,
                           leading: SizedBox(
-                            width: 72,
+                            width: larghezzaFigura,
                             child: FiguraEsercizio(
                               state: widget.state,
                               esercizio: _perId[e.esercizio],

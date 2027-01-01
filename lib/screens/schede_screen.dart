@@ -13,6 +13,7 @@ import '../widgets.dart';
 import '../l10n/lingua.dart';
 import '../l10n/vocabolario.dart';
 import 'circuito_screen.dart';
+import 'sezioni_seduta.dart';
 
 /// Le schede scritte a mano: forza (per esempio dal personal trainer) e
 /// corsa, bici e nuoto (per esempio dall'allenatore o dal gruppo).
@@ -617,6 +618,15 @@ class ElencoEsercizi extends StatelessWidget {
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
     final gruppi = _gruppi;
+    final perId = {for (final e in state.esercizi) e.id: e};
+    // Solo per gli esercizi del catalogo: quelli scritti a mano non l'hanno.
+    Widget? figura(EsercizioScheda e, double larga) =>
+        perId[e.esercizio] == null
+        ? null
+        : SizedBox(
+            width: larga,
+            child: FiguraEsercizio(state: state, esercizio: perId[e.esercizio]),
+          );
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -632,6 +642,9 @@ class ElencoEsercizi extends StatelessWidget {
               for (final (i, g) in gruppi.indexed)
                 ListTile(
                   contentPadding: EdgeInsets.zero,
+                  leading: g.first.circuito > 0
+                      ? null
+                      : figura(g.first, larghezzaFigura),
                   title: g.first.circuito > 0
                       ? Row(
                           children: [
@@ -641,19 +654,34 @@ class ElencoEsercizi extends StatelessWidget {
                           ],
                         )
                       : Text(g.first.nome),
-                  subtitle: Text(
-                    g.first.circuito > 0
-                        ? [
-                            descriviCircuito(g),
+                  subtitle: g.first.circuito > 0
+                      ? Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          spacing: 8,
+                          children: [
+                            Text(descriviCircuito(g)),
                             for (final e in g)
-                              '${e.nome} · ${mostraTesto(e.riassunto)}',
-                          ].join('\n')
-                        : [
+                              Row(
+                                spacing: 12,
+                                children: [
+                                  ?figura(e, 56),
+                                  Expanded(
+                                    child: Text(
+                                      '${e.nome} · '
+                                      '${mostraTesto(e.riassunto)}',
+                                    ),
+                                  ),
+                                ],
+                              ),
+                          ],
+                        )
+                      : Text(
+                          [
                             if (_forza && g.first.contorno)
                               titoloContorno(g.first.fase),
                             g.first.riassunto,
                           ].join(' · '),
-                  ),
+                        ),
                   onTap: () => g.first.circuito > 0
                       ? _modificaCircuito(context, i)
                       : _modifica(

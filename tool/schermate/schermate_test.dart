@@ -13,6 +13,7 @@ import 'dart:io';
 import 'dart:ui' as ui;
 
 import 'package:allenamenti_app/aggiornamento.dart';
+import 'package:allenamenti_app/allenamento_agente.dart';
 import 'package:allenamenti_app/app_state.dart';
 import 'package:allenamenti_app/attivita_libera.dart';
 import 'package:allenamenti_app/avvisi.dart';
@@ -882,6 +883,93 @@ void main() {
         await t.tap(find.text('Poster'));
         await _assesta(t, 8);
         await _foto(t, nome, '43_condividi_senza_ripetizioni');
+      } finally {
+        debugDisableShadows = true;
+      }
+    });
+  }
+
+  // Sedute senza circuito: ogni esercizio del catalogo con la sua figura.
+  for (final (nome, scuro, conNeon) in const [
+    ('scuro_neon', true, true),
+    ('scuro_rosso', true, false),
+    ('chiaro_neon', false, true),
+    ('chiaro_rosso', false, false),
+  ]) {
+    testWidgets('figure nelle sedute: $nome', (t) async {
+      t.view.physicalSize = const Size(1080, 3400);
+      t.view.devicePixelRatio = 3;
+      addTearDown(t.view.reset);
+      temaScuroAttivo = scuro;
+      neonAttivo = conNeon;
+      debugDisableShadows = false;
+      final giorno = DateTime(2027, 1, 4);
+      final state = AppState();
+      List<WorkoutStep> seduta(String sport, List<(String, String)> esercizi) =>
+          [
+            for (final (k, (fase, id)) in esercizi.indexed)
+              WorkoutStep(
+                id: idAllenamentoAgente(giorno, sport),
+                sport: sport,
+                nome: '',
+                durataTot: 40,
+                ordine: k + 1,
+                fase: fase,
+                descrizione: id,
+                serie: fase == 'principale' ? '3' : '1',
+                ripetizioni: fase == 'principale' ? '10' : '30 s',
+                distanzaM: '',
+                durataMin: '',
+                intensita: '',
+                recuperoS: fase == 'principale' ? '60' : '',
+                note: '',
+                esercizio: id,
+              ),
+          ];
+      try {
+        await t.runAsync(state.load);
+        state.allenamentiAgente = [
+          ...seduta('Forza', const [
+            ('riscaldamento', 'Arm_Circles'),
+            ('principale', 'Bodyweight_Squat'),
+            ('principale', 'Push-Ups_-_Close_Triceps_Position'),
+            ('principale', 'Split_Jump'),
+            ('mobilità', 'Cat_Stretch'),
+          ]),
+          ...seduta('Mobilità', const [
+            ('mobilità', 'Cat_Stretch'),
+            ('mobilità', 'Arm_Circles'),
+            ('mobilità', 'Dead_Bug'),
+          ]),
+        ];
+        for (final (sport, foto) in const [
+          ('Forza', '45_seduta_forza'),
+          ('Mobilità', '46_seduta_mobilita'),
+        ]) {
+          await t.pumpWidget(
+            RepaintBoundary(
+              key: _cornice,
+              child: MaterialApp(
+                debugShowCheckedModeBanner: false,
+                theme: creaTema(
+                  scuro ? Brightness.dark : Brightness.light,
+                  neon: conNeon,
+                ),
+                home: WorkoutScreen(
+                  key: ValueKey(sport),
+                  state: state,
+                  data: giorno,
+                  sport: sport,
+                  tipo: '',
+                  fascia: '',
+                  durataMin: 40,
+                ),
+              ),
+            ),
+          );
+          await _assesta(t, 8);
+          await _foto(t, nome, foto);
+        }
       } finally {
         debugDisableShadows = true;
       }
