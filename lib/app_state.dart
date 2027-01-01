@@ -55,6 +55,7 @@ import 'potenza.dart';
 import 'profilo.dart';
 import 'recupero.dart';
 import 'registro_forza.dart';
+import 'righe_forza.dart';
 import 'scheda.dart';
 import 'sessioni_eliminate.dart';
 import 'serie_sessione.dart';
@@ -3220,6 +3221,52 @@ class AppState extends ChangeNotifier {
     } on ErroreIntervals {
       return const [];
     }
+  }
+
+  /// La seduta di forza registrata con l'app dietro a [s]: quella mostrata può
+  /// essere la copia dell'orologio o di intervals.icu, ma i blocchi fatti
+  /// stanno sotto l'id dell'app. Null se l'app non l'ha registrata.
+  Sessione? forzaApp(Sessione s) {
+    if (s.id.startsWith('app-')) return s;
+    Duration distanza(Sessione x) => x.inizio == null || s.inizio == null
+        ? const Duration(days: 1)
+        : x.inizio!.difference(s.inizio!).abs();
+    final sue =
+        storicoCsv
+            .where(
+              (x) =>
+                  x.fonte == fonteApp &&
+                  x.data == soloData(s.data) &&
+                  stessoSport(x.sport, 'Forza'),
+            )
+            .toList()
+          ..sort((a, b) => distanza(a).compareTo(distanza(b)));
+    return sue.firstOrNull;
+  }
+
+  /// Il circuito fatto in [s], dal suo nome. Null se non era un circuito o se
+  /// non c'è più.
+  Circuito? circuitoDi(Sessione s) {
+    final app = forzaApp(s);
+    if (app == null || app.note.isEmpty) return null;
+    return circuiti.where((c) => c.nome == app.note).firstOrNull;
+  }
+
+  /// Le serie di forza di una seduta, con quelle rimaste senza ripetizioni
+  /// scritte (vedi [serieConMancanti]).
+  Map<String, List<SerieFatta>> serieSeduta(
+    Sessione s,
+    List<IntervalloFatto> tratti,
+  ) {
+    final c = circuitoDi(s);
+    return serieConMancanti(
+      serieDel(s.data),
+      tratti,
+      c == null
+          ? passiSeduta(s.data, s.sport, tipoDel(s.data, s.sport))
+          : passiDiCircuito(c),
+      soloData(s.data),
+    );
   }
 
   /// I giri dell'orologio di un'attività di intervals.icu: la copia già

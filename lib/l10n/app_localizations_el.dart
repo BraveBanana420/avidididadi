@@ -565,7 +565,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get nuotoLibero => 'Ελεύθερη κολύμβηση';
 
   @override
-  String get toccaFattoQuandoHai => 'Πάτα «Έγινε» όταν τελειώσεις.';
+  String get toccaFattoQuandoHai => 'Πάτα «Επόμενο» όταν τελειώσεις.';
 
   @override
   String get duePagine => 'Δύο σελίδες';
@@ -2458,7 +2458,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get lavoroVuotoFincheNon =>
-      'Κενή δουλειά = μέχρι να τελειώσεις (μια διαδρομή, ένα boulder): πατάς «Έγινε». Παύση: ανάμεσα σε μια επανάληψη και την επόμενη.';
+      'Κενή δουλειά = μέχρι να τελειώσεις (μια διαδρομή, ένα boulder): πατάς «Επόμενο». Παύση: ανάμεσα σε μια επανάληψη και την επόμενη.';
 
   @override
   String get intensitaOGrado => 'Ένταση ή βαθμός';
@@ -4102,7 +4102,7 @@ class AppLocalizationsEl extends AppLocalizations {
   String get poiPassaSolo => 'μετά προχωρά μόνο του';
 
   @override
-  String get toccaFattoQuandoHai2 => 'πάτα Έγινε όταν τελειώσεις';
+  String get toccaFattoQuandoHai2 => 'πάτα Επόμενο όταν τελειώσεις';
 
   @override
   String guardaMovimento(Object p0) {
@@ -6356,7 +6356,7 @@ class AppLocalizationsEl extends AppLocalizations {
 
   @override
   String get tiGuidoEsercizioEsercizio =>
-      'Σε καθοδηγώ άσκηση προς άσκηση: πάτα «Έγινε» όταν τελειώνεις, μετράω εγώ τα διαλείμματα και τα κομμάτια με χρόνο.';
+      'Σε καθοδηγώ άσκηση προς άσκηση: πάτα «Επόμενο» όταν τελειώνεις, μετράω εγώ τα διαλείμματα και τα κομμάτια με χρόνο.';
 
   @override
   String allenamentoPrevisto(Object p0) {

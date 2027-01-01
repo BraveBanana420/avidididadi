@@ -32,6 +32,12 @@ import 'package:allenamenti_app/sensori_bici.dart';
 import 'package:allenamenti_app/storage.dart';
 import 'package:allenamenti_app/registro_forza.dart';
 import 'package:allenamenti_app/screens/condividi_screen.dart';
+import 'package:allenamenti_app/circuito.dart';
+import 'package:allenamenti_app/esecuzione.dart';
+import 'package:allenamenti_app/intervalli.dart';
+import 'package:allenamenti_app/scheda.dart';
+import 'package:allenamenti_app/sincronizzazione.dart';
+import 'package:allenamenti_app/screens/workout_screen.dart';
 import 'package:allenamenti_app/tema.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/rendering.dart';
@@ -670,7 +676,7 @@ void main() {
         sensoreBattito.azzera();
         await _assesta(t, 6);
         await _foto(t, nome, '36_forza_senza_battito');
-        await t.tap(find.text('Fatto'));
+        await t.tap(find.text('Avanti'));
         await _assesta(t, 6);
         await _foto(t, nome, '37_forza_recupero_senza_battito');
         await t.pumpWidget(const SizedBox());
@@ -759,6 +765,123 @@ void main() {
         formatoCondiviso.value = FormatoCondiviso.storia;
         await _assesta(t, 8);
         await _foto(t, nome, '41_condividi_storia');
+      } finally {
+        debugDisableShadows = true;
+      }
+    });
+  }
+
+  // Una seduta di circuito finita con la freccia: tempi sì, ripetizioni no.
+  for (final (nome, scuro, conNeon) in const [
+    ('scuro_neon', true, true),
+    ('scuro_rosso', true, false),
+    ('chiaro_neon', false, true),
+    ('chiaro_rosso', false, false),
+  ]) {
+    testWidgets('seduta di circuito: $nome', (t) async {
+      t.view.physicalSize = const Size(1080, 4600);
+      t.view.devicePixelRatio = 3;
+      addTearDown(t.view.reset);
+      temaScuroAttivo = scuro;
+      neonAttivo = conNeon;
+      debugDisableShadows = false;
+      final giorno = DateTime(2026, 12, 31);
+      const nomeCircuito = 'Circuito busto viaggio 4 giri';
+      final state = AppState();
+      EsercizioScheda e(String id, String rip) => EsercizioScheda(
+        esercizio: id,
+        nome: state.esercizi.firstWhere((x) => x.id == id).nome,
+        serie: 4,
+        ripetizioni: rip,
+        recuperoS: 10,
+        circuito: 1,
+        recuperoGiriS: 60,
+      );
+      final sessione = Sessione(
+        id: 'app-2026-12-31-forza-1932',
+        data: giorno,
+        inizio: DateTime(2026, 12, 31, 19, 32),
+        fine: DateTime(2026, 12, 31, 20, 7),
+        sport: 'Forza',
+        tipo: 'Circuito',
+        durataMin: 35,
+        fcMedia: 109,
+        fcMax: 140,
+        calorieAttive: 256,
+        fonte: fonteApp,
+        note: nomeCircuito,
+      );
+      try {
+        await t.runAsync(() async {
+          await state.load();
+          state.circuiti = [
+            Circuito(
+              id: 'c',
+              nome: nomeCircuito,
+              esercizi: [
+                e('Pushups', '15'),
+                e('Superman_Pull', '15'),
+                e('Push-Ups_-_Close_Triceps_Position', '10'),
+                e('Prone_W_Raise', '12'),
+                e('Dead_Bug', '20'),
+                e('Plank_Shoulder_Taps', '20'),
+                e('Mountain_Climbers', '30'),
+              ],
+            ),
+          ];
+          final blocchi = blocchiDa(
+            state.passiDiCircuito(state.circuiti.first),
+          );
+          await state.registraSvolta(sessione);
+          await state.salvaIntervalliApp(
+            sessione.id,
+            intervalliDaTratti(
+              blocchi,
+              trattiDaTempi({
+                for (final (k, b) in blocchi.indexed)
+                  k: Duration(seconds: b.secondi ?? 40 + k),
+              }, sessione.inizio!),
+            ),
+          );
+        });
+        await t.pumpWidget(
+          RepaintBoundary(
+            key: _cornice,
+            child: MaterialApp(
+              debugShowCheckedModeBanner: false,
+              theme: creaTema(
+                scuro ? Brightness.dark : Brightness.light,
+                neon: conNeon,
+              ),
+              home: Builder(
+                builder: (c) => Column(
+                  children: [
+                    TextButton(
+                      onPressed: () => apriSvolta(c, state, sessione),
+                      child: const Text('seduta'),
+                    ),
+                    TextButton(
+                      onPressed: () =>
+                          apriCondividiSessione(c, state, sessione),
+                      child: const Text('condividi'),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        );
+        await t.tap(find.text('seduta'));
+        await _assesta(t, 8);
+        await _foto(t, nome, '42_seduta_circuito');
+        await t.pageBack();
+        await _assesta(t, 6);
+        await t.tap(find.text('condividi'));
+        await _assesta(t, 8);
+        await _foto(t, nome, '44_condividi_esercizi');
+        await t.tap(find.text('Poster'));
+        await _assesta(t, 8);
+        await _foto(t, nome, '43_condividi_senza_ripetizioni');
       } finally {
         debugDisableShadows = true;
       }

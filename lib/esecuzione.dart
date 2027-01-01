@@ -6,7 +6,7 @@ import 'l10n/lingua.dart';
 
 // Modalità allenamento: i passi di un workout diventano blocchi da eseguire uno
 // alla volta. Quelli a tempo hanno un conto alla rovescia e passano da soli;
-// quelli a ripetizioni o a distanza finiscono quando si tocca "Fatto".
+// quelli a ripetizioni o a distanza finiscono quando si tocca "Avanti".
 
 enum TipoBlocco { lavoro, recupero }
 
@@ -19,7 +19,7 @@ class Blocco {
   final String note;
   final String fase; // riscaldamento, principale, mobilità…
   final String esercizio; // id nel catalogo, per la figura dei muscoli
-  final int? secondi; // null: si va avanti toccando "Fatto"
+  final int? secondi; // null: si va avanti toccando "Avanti"
   final int passo; // a quale passo del workout appartiene (da 0)
   final int serie; // numero della serie (da 1)
   final String ripetizioni; // previste: "8-10", "45 s"…
@@ -170,7 +170,7 @@ List<Blocco> blocchiDa(List<WorkoutStep> passi) {
 
 /// Nella forza e nella mobilità un esercizio a tempo parte da solo: senza
 /// recupero prima, non si farebbe in tempo a mettersi in posizione. Quelli a
-/// ripetizioni aspettano "Fatto", quindi non serve.
+/// ripetizioni aspettano "Avanti", quindi non serve.
 List<Blocco> _conPause(List<Blocco> blocchi, List<WorkoutStep> passi) {
   final out = <Blocco>[];
   for (final b in blocchi) {

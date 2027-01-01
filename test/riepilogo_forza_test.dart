@@ -1,6 +1,8 @@
 import 'dart:convert';
 import 'dart:io';
 
+import 'package:allenamenti_app/app_state.dart';
+import 'package:allenamenti_app/circuito.dart';
 import 'package:allenamenti_app/esercizi.dart';
 import 'package:allenamenti_app/intervalli.dart';
 import 'package:allenamenti_app/l10n/lingua.dart';
@@ -8,6 +10,8 @@ import 'package:allenamenti_app/models.dart';
 import 'package:allenamenti_app/registro_forza.dart';
 import 'package:allenamenti_app/riepilogo_condiviso.dart';
 import 'package:allenamenti_app/riepilogo_forza.dart';
+import 'package:allenamenti_app/scheda.dart';
+import 'package:allenamenti_app/sincronizzazione.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 /// Il riepilogo della forza nell'immagine da condividere, con il catalogo vero.
@@ -90,6 +94,102 @@ void main() {
       tratto('${id('Pushups').nome} 1/2', 30),
     ], catalogo);
     expect(r.ripetizioni, 24);
+  });
+
+  test('circuito tutto a tempo, anche con un nome fuori dal catalogo', () {
+    final r = riepilogoForza(const {}, [
+      tratto('Squat del viaggio 1/2', 40),
+      tratto('Squat del viaggio 2/2', 40),
+      tratto('${id('Plank').nome} 1/2', 30),
+      tratto('${id('Plank').nome} 2/2', 30),
+      tratto('Gatto e mucca', 30, fase: 'mobilità'),
+    ], catalogo);
+    expect(r.esercizi.map((e) => (e.nome, e.secondi)), [
+      ('Squat del viaggio', 80),
+      (id('Plank').nome, 60),
+    ]);
+  });
+
+  test('senza più dati valgono gli esercizi del circuito', () {
+    const previsti = [
+      EsercizioScheda(esercizio: 'Pushups', nome: 'P', serie: 4, circuito: 1),
+      EsercizioScheda(
+        esercizio: 'Pistol_Squat',
+        nome: 'Pistol',
+        serie: 4,
+        ripetizioni: '5 per lato',
+        circuito: 1,
+      ),
+      EsercizioScheda(
+        esercizio: 'Plank',
+        nome: 'Plank',
+        serie: 4,
+        ripetizioni: '30 s',
+        circuito: 1,
+      ),
+      EsercizioScheda(nome: 'Marcia', fase: 'riscaldamento'),
+    ];
+    // Le serie del riscaldamento non bastano: è mobilità.
+    final r = riepilogoForza(
+      serie([
+        ('Ankle_Circles', [10], 0),
+      ]),
+      const [],
+      catalogo,
+      previsti: previsti,
+    );
+    expect(r.ripetizioni, 40 + 40);
+    expect(r.esercizi, hasLength(3));
+    expect(r.esercizi.last.secondi, 120);
+    // Con le serie vere i previsti non contano.
+    final vero = riepilogoForza(
+      serie([
+        ('Pushups', [7], 0),
+      ]),
+      const [],
+      catalogo,
+      previsti: previsti,
+    );
+    expect(vero.ripetizioni, 7);
+  });
+
+  test('la copia dell\'orologio ritrova la seduta e il circuito dell\'app', () {
+    final app = Sessione(
+      id: 'app-2026-12-31-forza-1932',
+      data: giorno,
+      inizio: DateTime(2026, 12, 31, 19, 32),
+      fine: DateTime(2026, 12, 31, 20, 7),
+      sport: 'Forza',
+      tipo: 'Circuito',
+      fonte: fonteApp,
+      note: 'Circuito busto viaggio',
+    );
+    final copia = Sessione(
+      id: 'icu-i1',
+      data: giorno,
+      inizio: DateTime(2026, 12, 31, 19, 32),
+      sport: 'Forza',
+    );
+    final state = AppState()
+      ..storicoCsv = [app]
+      ..circuiti = const [
+        Circuito(
+          id: 'c',
+          nome: 'Circuito busto viaggio',
+          esercizi: [EsercizioScheda(esercizio: 'Pushups', nome: 'P')],
+        ),
+      ];
+    expect(state.forzaApp(copia)?.id, app.id);
+    expect(state.circuitoDi(copia)?.id, 'c');
+  });
+
+  test('una seduta ripresa tiene i tempi dei blocchi', () {
+    final t = trattiDaTempi({
+      2: const Duration(seconds: 40),
+      0: const Duration(seconds: 30),
+    }, giorno);
+    expect(t.map((x) => (x.blocco, x.secondi)), [(0, 30), (2, 40)]);
+    expect(t.last.inizio, giorno.add(const Duration(seconds: 30)));
   });
 
   test('un esercizio scritto a mano, fuori dal catalogo, conta lo stesso', () {

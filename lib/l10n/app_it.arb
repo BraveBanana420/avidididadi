@@ -914,7 +914,7 @@
   "@nuotoLibero": {
     "description": "attivita_libera.dart"
   },
-  "toccaFattoQuandoHai": "Tocca \"Fatto\" quando hai finito.",
+  "toccaFattoQuandoHai": "Tocca \"Avanti\" quando hai finito.",
   "@toccaFattoQuandoHai": {
     "description": "attivita_libera.dart"
   },
@@ -3607,7 +3607,7 @@
   "@traSerie": {
     "description": "screens/allenamenti_arrampicata_screen.dart"
   },
-  "lavoroVuotoFincheNon": "Lavoro vuoto = finché non hai finito (una via, un blocco): tocchi \"Fatto\". Pausa: tra una ripetizione e l'altra.",
+  "lavoroVuotoFincheNon": "Lavoro vuoto = finché non hai finito (una via, un blocco): tocchi \"Avanti\". Pausa: tra una ripetizione e l'altra.",
   "@lavoroVuotoFincheNon": {
     "description": "screens/allenamenti_arrampicata_screen.dart"
   },
@@ -5957,7 +5957,7 @@
   "@poiPassaSolo": {
     "description": "screens/esecuzione_screen.dart"
   },
-  "toccaFattoQuandoHai2": "tocca Fatto quando hai finito",
+  "toccaFattoQuandoHai2": "tocca Avanti quando hai finito",
   "@toccaFattoQuandoHai2": {
     "description": "screens/esecuzione_screen.dart"
   },
@@ -9053,7 +9053,7 @@
   "@hoGiaFattaScrivi": {
     "description": "screens/workout_screen.dart"
   },
-  "tiGuidoEsercizioEsercizio": "Ti guido esercizio per esercizio: tocchi \"Fatto\" quando finisci, i recuperi e le parti a tempo li conto io.",
+  "tiGuidoEsercizioEsercizio": "Ti guido esercizio per esercizio: tocchi \"Avanti\" quando finisci, i recuperi e le parti a tempo li conto io.",
   "@tiGuidoEsercizioEsercizio": {
     "description": "screens/workout_screen.dart"
   },

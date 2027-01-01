@@ -937,7 +937,7 @@ abstract class AppLocalizations {
   /// attivita_libera.dart
   ///
   /// In it, this message translates to:
-  /// **'Tocca \"Fatto\" quando hai finito.'**
+  /// **'Tocca \"Avanti\" quando hai finito.'**
   String get toccaFattoQuandoHai;
 
   /// avvisi.dart
@@ -4075,7 +4075,7 @@ abstract class AppLocalizations {
   /// screens/allenamenti_arrampicata_screen.dart
   ///
   /// In it, this message translates to:
-  /// **'Lavoro vuoto = finché non hai finito (una via, un blocco): tocchi \"Fatto\". Pausa: tra una ripetizione e l\'altra.'**
+  /// **'Lavoro vuoto = finché non hai finito (una via, un blocco): tocchi \"Avanti\". Pausa: tra una ripetizione e l\'altra.'**
   String get lavoroVuotoFincheNon;
 
   /// screens/allenamenti_arrampicata_screen.dart
@@ -6763,7 +6763,7 @@ abstract class AppLocalizations {
   /// screens/esecuzione_screen.dart
   ///
   /// In it, this message translates to:
-  /// **'tocca Fatto quando hai finito'**
+  /// **'tocca Avanti quando hai finito'**
   String get toccaFattoQuandoHai2;
 
   /// screens/esecuzione_screen.dart
@@ -10535,7 +10535,7 @@ abstract class AppLocalizations {
   /// screens/workout_screen.dart
   ///
   /// In it, this message translates to:
-  /// **'Ti guido esercizio per esercizio: tocchi \"Fatto\" quando finisci, i recuperi e le parti a tempo li conto io.'**
+  /// **'Ti guido esercizio per esercizio: tocchi \"Avanti\" quando finisci, i recuperi e le parti a tempo li conto io.'**
   String get tiGuidoEsercizioEsercizio;
 
   /// screens/workout_screen.dart
