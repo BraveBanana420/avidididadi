@@ -1,11 +1,13 @@
 import 'package:allenamenti_app/allenamento_agente.dart';
 import 'package:allenamenti_app/app_state.dart';
+import 'package:allenamenti_app/csv.dart';
 import 'package:allenamenti_app/esercizi.dart';
 import 'package:allenamenti_app/models.dart';
 import 'package:allenamenti_app/scheda.dart';
 import 'package:allenamenti_app/screens/schede_screen.dart';
 import 'package:allenamenti_app/screens/sezioni_seduta.dart';
 import 'package:allenamenti_app/screens/workout_screen.dart';
+import 'package:allenamenti_app/sincronizzazione.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
 
@@ -48,8 +50,9 @@ void main() {
   Future<void> apri(
     WidgetTester t,
     String sport,
-    List<WorkoutStep> passi,
-  ) async {
+    List<WorkoutStep> passi, {
+    bool fatta = false,
+  }) async {
     t.view.physicalSize = const Size(360, 3000);
     t.view.devicePixelRatio = 1;
     addTearDown(t.view.reset);
@@ -58,7 +61,19 @@ void main() {
         home: WorkoutScreen(
           state: AppState()
             ..esercizi = catalogo
-            ..allenamentiAgente = passi,
+            ..allenamentiAgente = passi
+            ..piano = [PianoRiga(data: giorno, fascia: 'Mattina', sport: sport)]
+            ..sessioni = [
+              if (fatta)
+                Sessione(
+                  id: 'app-1',
+                  data: giorno,
+                  sport: sport,
+                  tipo: '',
+                  durataMin: 40,
+                  fonte: fonteApp,
+                ),
+            ],
           data: giorno,
           sport: sport,
           tipo: '',
@@ -104,6 +119,39 @@ void main() {
     ]);
     expect(find.byType(FiguraEsercizio), findsNWidgets(2));
     expect(find.text('Salto della corda'), findsOneWidget);
+  });
+
+  testWidgets('sedute già salvate, da fare e fatte: figure', (t) async {
+    // Un file di prima dei circuiti, con un esercizio che poi è stato
+    // sostituito nel catalogo.
+    const colonne = ['id_workout', 'sport', 'ordine', 'fase', 'descrizione'];
+    final vecchia = Tabella({
+      for (final (i, c) in [...colonne, 'id_esercizio'].indexed) c: i,
+    }, []);
+    final id = idAllenamentoAgente(giorno, 'Forza');
+    final passi = [
+      for (final r in [
+        [id, 'Forza', '1', 'riscaldamento', 'Circonduzioni', 'Arm_Circles'],
+        [id, 'Forza', '2', 'principale', 'Squat', 'Bodyweight_Squat'],
+        [
+          id,
+          'Forza',
+          '3',
+          'principale',
+          'Affondi camminati',
+          'Bodyweight_Walking_Lunge',
+        ],
+      ])
+        WorkoutStep.da(vecchia, r)!,
+    ];
+    for (final fatta in [false, true]) {
+      await apri(t, 'Forza', passi, fatta: fatta);
+      expect(
+        find.byType(FiguraEsercizio),
+        findsNWidgets(3),
+        reason: 'fatta: $fatta',
+      );
+    }
   });
 
   testWidgets('schede e brick: figure in elenco, circuiti compresi', (t) async {
