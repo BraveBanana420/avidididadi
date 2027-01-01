@@ -2,6 +2,13 @@
 
 English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points, one line each. Greek: [CHANGELOG.el.md](CHANGELOG.el.md).
 
+## 1.9.4
+
+- Workouts: the figure is next to every exercise in the catalogue, in strength, mobility, routines and bricks too, and also in those already created.
+- Strength: a single button to move on, and reps are always saved, shown in the details for past workouts too.
+- Sharing strength workouts: all the exercises of the session are there, not just the first five.
+- Split jump: corrected animation, with the back thigh under the body.
+
 ## 1.9.3
 
 - Workout: the 3D view turns right on the large figure, with no window opening on top.

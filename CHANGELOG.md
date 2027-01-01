@@ -2,6 +2,13 @@
 
 Una sezione per ogni versione distribuita: novità rispetto alla precedente, molto in breve, una riga per punto senza a capo interni (il testo va anche sul Desktop come `Avidididadi-<versione>-novita.txt`).
 
+## 1.9.4
+
+- Sedute: la figura è accanto a ogni esercizio del catalogo, anche in forza, mobilità, schede e brick, e pure in quelle già create.
+- Forza: un solo tasto per andare avanti e le ripetizioni si salvano sempre, visibili nel dettaglio anche per le sedute già fatte.
+- Condivisione della forza: ci sono tutti gli esercizi della seduta, non solo i primi cinque.
+- Affondi saltati: animazione corretta, con la coscia dietro sotto il corpo.
+
 ## 1.9.3
 
 - Allenamento: la vista 3D si gira direttamente sulla figura grande, senza finestre che si aprono sopra.
