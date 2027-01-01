@@ -16,6 +16,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_test/flutter_test.dart';
 
+import 'finta_animazione.dart';
+
 // L'assistente non sostituisce brick e circuiti salvati senza una conferma, e
 // dal calendario si tolgono solo da "Cambia gli allenamenti".
 
@@ -68,11 +70,16 @@ void main() {
     ),
   );
 
-  Future<void> tocca(WidgetTester t, String testo) async {
-    await t.runAsync(() async {
-      await t.tap(find.text(testo));
-      await Future<void>.delayed(const Duration(milliseconds: 300));
-    });
+  /// Tocca [testo]. Con [salva] aspetta l'avviso, che arriva quando tutti i
+  /// file sono scritti: il disco può essere lento e la cartella si cancella a
+  /// fine test.
+  Future<void> tocca(WidgetTester t, String testo, {bool salva = false}) async {
+    await t.tap(find.text(testo));
+    await t.pump();
+    if (salva) {
+      await disco(t, finche: find.byType(SnackBar));
+      expect(find.byType(SnackBar), findsOneWidget);
+    }
     await t.pumpAndSettle();
   }
 
@@ -90,7 +97,7 @@ void main() {
     await tocca(t, 'Annulla');
     expect((ripetizioni(s), m.applicata), ('10', false));
     await tocca(t, 'Salva');
-    await tocca(t, 'Sostituisci');
+    await tocca(t, 'Sostituisci', salva: true);
     expect((ripetizioni(s), m.applicata), ('20', true));
     await t.pump(const Duration(seconds: 10));
   });
@@ -104,7 +111,7 @@ void main() {
     await tocca(t, 'Annulla');
     expect(s.brick.single.parti.first.durataMin, 30);
     await tocca(t, 'Salva');
-    await tocca(t, 'Sostituisci');
+    await tocca(t, 'Sostituisci', salva: true);
     expect(s.brick.single.parti.first.durataMin, 45);
     await t.pump(const Duration(seconds: 10));
   });
@@ -127,7 +134,7 @@ void main() {
     await tocca(t, 'Annulla');
     expect((ripetizioni(s), s.brick.single.parti.first.durataMin), ('10', 30));
     await tocca(t, 'Applica tutto');
-    await tocca(t, 'Sostituisci');
+    await tocca(t, 'Sostituisci', salva: true);
     expect((ripetizioni(s), s.brick.single.parti.first.durataMin), ('20', 45));
     await t.pump(const Duration(seconds: 10));
   });
@@ -137,7 +144,7 @@ void main() {
     final p = [PropostaCircuito(_circuito('', 'Nuovo', '5'))];
     final m = MessaggioChat(false, '', circuiti: p);
     await mostra(t, SchedaCircuiti(state: s, proposte: p, messaggio: m));
-    await tocca(t, 'Salva');
+    await tocca(t, 'Salva', salva: true);
     expect(s.circuiti, hasLength(2));
     await t.pump(const Duration(seconds: 10));
   });

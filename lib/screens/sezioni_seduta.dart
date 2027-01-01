@@ -197,6 +197,9 @@ String quantoBreve(WorkoutStep p) {
   ].where((x) => x.isNotEmpty).join(' · ');
 }
 
+/// Quanto è larga la figura accanto a un esercizio in elenco.
+const larghezzaFigura = 72.0;
+
 /// Il primo fotogramma dell'animazione: fermo, perché tanti video insieme
 /// rallenterebbero il telefono. Un tocco apre quella vera.
 class FiguraEsercizio extends StatelessWidget {

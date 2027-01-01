@@ -3,6 +3,7 @@ import 'dart:convert';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
+import '../righe_forza.dart';
 import '../avviso.dart';
 import '../adattamento.dart';
 import '../app_state.dart';
@@ -336,7 +337,8 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
       );
       if (tot > 0) children.add(Text(l10n.durataTotaleMin(tot)));
       // Nella forza riscaldamento e defaticamento sono sezioni con le figure,
-      // come nei circuiti; gli esercizi restano in elenco, con serie e kg.
+      // come nei circuiti; gli esercizi restano in elenco, con serie e kg. La
+      // figura c'è per ogni esercizio del catalogo, in qualsiasi sport.
       final sezioni = {for (final s in sezioniDi(steps)) s.primo: s};
       String? faseCorrente;
       for (var k = 0; k < steps.length; k++) {
@@ -457,6 +459,14 @@ class _WorkoutScreenState extends State<WorkoutScreen> {
                         Row(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
+                            SizedBox(
+                              width: larghezzaFigura,
+                              child: FiguraEsercizio(
+                                state: state,
+                                esercizio: esercizio,
+                              ),
+                            ),
+                            const SizedBox(width: 12),
                             Expanded(child: testo),
                             IconButton(
                               tooltip: l10n.immaginiIstruzioni,
@@ -1196,7 +1206,18 @@ class _IntervalliState extends State<_Intervalli> {
         // Abbinati alla seduta prevista: le sue sezioni e i suoi pallini.
         final fasi = fasiDegliIntervalli(lista, passi);
         final conSezioni = fasi.any((f) => f.isNotEmpty);
-        Widget voce(IntervalloFatto i) => i.recupero
+        // Forza: le ripetizioni accanto al nome e il giro una volta sola.
+        final righe = stessoSport(s.sport, 'Forza')
+            ? righeForza(
+                lista,
+                state.serieSeduta(s, lista),
+                perLato: {
+                  for (final e in state.esercizi)
+                    if (e.lati) e.nomeIt,
+                },
+              )
+            : null;
+        Widget voce(IntervalloFatto i, int k) => i.recupero
             ? Text(
                 rigaIntervallo(i, s.sport),
                 style: t.bodySmall?.copyWith(color: scheme.onSurfaceVariant),
@@ -1206,7 +1227,7 @@ class _IntervalliState extends State<_Intervalli> {
                 children: [
                   if (i.nome.isNotEmpty)
                     Text(
-                      mostra(i.nome),
+                      righe?[k].titolo ?? mostra(i.nome),
                       style: conSezioni ? t.titleSmall : t.labelMedium,
                     ),
                   Text(rigaIntervallo(i, s.sport)),
@@ -1232,6 +1253,9 @@ class _IntervalliState extends State<_Intervalli> {
               ),
             );
           }
+          if (righe?[k].giro case final giro? when giro.isNotEmpty) {
+            conLinea.add(_titoloGiro(context, giro));
+          }
           conLinea.add(
             IntrinsicHeight(
               child: Row(
@@ -1246,7 +1270,7 @@ class _IntervalliState extends State<_Intervalli> {
                   Expanded(
                     child: Padding(
                       padding: EdgeInsets.only(bottom: i.recupero ? 10 : 12),
-                      child: voce(i),
+                      child: voce(i, k),
                     ),
                   ),
                 ],
@@ -1286,15 +1310,18 @@ class _IntervalliState extends State<_Intervalli> {
               ],
             ),
             if (!conSezioni)
-              for (final i in lista)
+              for (final (k, i) in lista.indexed) ...[
+                if (righe?[k].giro case final giro? when giro.isNotEmpty)
+                  _titoloGiro(context, giro),
                 Padding(
                   padding: EdgeInsets.only(
                     top: 3,
                     bottom: 3,
                     left: i.recupero ? 16 : 0,
                   ),
-                  child: voce(i),
-                )
+                  child: voce(i, k),
+                ),
+              ]
             else
               ...conLinea,
             ?_schemaCorsa(lista, passi),
@@ -1304,6 +1331,12 @@ class _IntervalliState extends State<_Intervalli> {
     );
   }
 }
+
+/// "Serie 1 di 4", sopra gli esercizi di quel giro.
+Widget _titoloGiro(BuildContext context, String testo) => Padding(
+  padding: const EdgeInsets.only(top: 6, bottom: 10),
+  child: Text(testo, style: Theme.of(context).textTheme.titleMedium),
+);
 
 /// Il titolo di una sezione della seduta ("RISCALDAMENTO"): uguale nella
 /// seduta prevista e negli intervalli fatti.
