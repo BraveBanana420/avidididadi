@@ -77,7 +77,12 @@ void main() {
   });
   tearDown(() => cartella.deleteSync(recursive: true));
 
-  Future<void> mostra(WidgetTester t, String id, {bool attivo = true}) async {
+  Future<void> mostra(
+    WidgetTester t,
+    String id, {
+    bool attivo = true,
+    Finder? finche,
+  }) async {
     await t.pumpWidget(
       MaterialApp(
         home: Scaffold(
@@ -88,12 +93,13 @@ void main() {
         ),
       ),
     );
-    await disco(t);
+    await disco(t, finche: finche);
   }
 
   testWidgets('il video si ripete muto, senza fermare la musica', (t) async {
-    await mostra(t, 'Bodyweight_Squat');
-    expect(find.byKey(const Key('lettore finto')), findsOneWidget);
+    final video = find.byKey(const Key('lettore finto'));
+    await mostra(t, 'Bodyweight_Squat', finche: video);
+    expect(video, findsOneWidget);
     expect(
       lettore.comandi,
       containsAll([
