@@ -521,4 +521,37 @@ void main() {
     );
     expect(nomeFreeletics(['Riscaldamento', 'Intervallo']), isNull);
   });
+
+  group('la stessa corsa da due fonti si manda fuori una volta sola', () {
+    Sessione s(String id, String sport, DateTime da, DateTime a) => Sessione(
+      id: id,
+      data: DateTime(2026, 10, 15),
+      sport: sport,
+      durataMin: a.difference(da).inMinutes,
+      inizio: da,
+      fine: a,
+    );
+    final hc = s('hc-1', 'Corsa', ora(10, 8), ora(11, 13));
+    final icu = s('icu-9', 'Corsa', ora(10, 9), ora(11, 13));
+
+    test('le copie si riconoscono da sport e orario', () {
+      final altre = [
+        hc,
+        icu,
+        s('hc-2', 'Corsa', ora(18, 0), ora(18, 30)),
+        s('hc-3', 'Forza', ora(10, 10), ora(11, 0)),
+      ];
+      expect(altreCopie(icu, altre), {'hc-1'});
+      expect(altreCopie(hc, altre), {'icu-9'});
+    });
+
+    test('appena finita si aspetta intervals.icu, per due ore', () {
+      expect(daAttendereIcu(hc, ora(11, 20)), isTrue);
+      expect(daAttendereIcu(hc, ora(13, 14)), isFalse);
+      expect(daAttendereIcu(icu, ora(11, 20)), isFalse);
+      // La forza resta quella di Health Connect: niente da aspettare.
+      final forza = s('hc-4', 'Forza', ora(10, 0), ora(11, 0));
+      expect(daAttendereIcu(forza, ora(11, 5)), isFalse);
+    });
+  });
 }

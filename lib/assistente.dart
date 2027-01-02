@@ -284,6 +284,10 @@ String contestoAllenamento({
         if (r.tipo.isNotEmpty) r.tipo,
         '${r.durataMin} min',
         r.fascia.toLowerCase(),
+        // Senza, sembra un altro allenamento da aggiungere a quello svolto.
+        if (r.data == o &&
+            recenti.any((s) => s.data == o && stessoSport(s.sport, r.sport)))
+          'GIÀ FATTA: è tra le sessioni svolte, non contarla due volte',
       ].join(', '),
     );
   }
@@ -359,7 +363,8 @@ List<String> righeBlocchi(
   }
   righe.add(
     'Blocchi (durata fatta/prevista, metri, passo, watt medi/previsti, '
-    'FC media):',
+    'FC media). Sono le parti della seduta qui sopra, già comprese nei suoi '
+    'km e minuti: non sommarle al totale.',
   );
   final mostrati = blocchi.take(_maxBlocchi).toList();
   for (var n = 0; n < mostrati.length; n++) {

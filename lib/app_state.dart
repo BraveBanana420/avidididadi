@@ -4414,16 +4414,24 @@ class AppState extends ChangeNotifier {
       webhook = webhook.copyWith(hashPiano: h);
       await _salvaImpostazioniWebhook();
     }
+    final ora = DateTime.now();
+    bool attende(Sessione s) => intervalsCollegato && daAttendereIcu(s, ora);
+    Set<String> copie(Sessione s) =>
+        altreCopie(s, [...storicoCsv, ...sessioniHc, ...sessioniIcu]);
     if (webhook.vuole(eventoAllenamento) && webhook.origini == origineTutti) {
-      final oggi = soloData(DateTime.now());
+      final oggi = soloData(ora);
       final nuove = [
         for (final s in sessioni)
           if (!s.data.isAfter(oggi) &&
+              !attende(s) &&
               !_inviatiWebhook.contains('sessione:${s.id}'))
             s,
       ]..sort((a, b) => a.data.compareTo(b.data));
       for (final s in nuove) {
+        final giaMandata = copie(s)
+            .any((id) => _inviatiWebhook.contains('sessione:$id'));
         _inviatiWebhook.add('sessione:${s.id}');
+        if (giaMandata) continue; // la stessa, arrivata prima da un'altra fonte
         eventi.add((eventoAllenamento, datiAllenamento(s, serieFatte)));
       }
       segnati = nuove.isNotEmpty;
@@ -4434,9 +4442,21 @@ class AppState extends ChangeNotifier {
         sessioni: sessioni,
         oggi: DateTime.now(),
       )) {
+        final s = sessioni
+            .where((x) => x.id == r.dati['session_id'])
+            .firstOrNull;
+        if (s != null && attende(s)) continue;
         if (_inviatiWebhook.add(r.chiave)) {
-          eventi.add((eventoRecord, r.dati));
           segnati = true;
+          // Lo stesso record, già mandato con l'id dell'altra copia.
+          if (s != null &&
+              copie(s).any(
+                (id) =>
+                    _inviatiWebhook.contains(r.chiave.replaceFirst(s.id, id)),
+              )) {
+            continue;
+          }
+          eventi.add((eventoRecord, r.dati));
         }
       }
     }

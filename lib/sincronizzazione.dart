@@ -581,6 +581,30 @@ List<Sessione> icuSenzaDoppioniHc(List<Sessione> icu, List<Sessione> hc) {
   ];
 }
 
+/// Gli id delle altre copie dello stesso allenamento tra [tutte]: la corsa
+/// dell'orologio arriva da Health Connect e da intervals.icu con due id
+/// diversi, e fuori dall'app va mandata una volta sola.
+Set<String> altreCopie(Sessione s, Iterable<Sessione> tutte) => {
+  for (final x in tutte)
+    if (x.id != s.id &&
+        (stessoSport(x.sport, s.sport) ||
+            x.sport == sportAttivitaLibera ||
+            s.sport == sportAttivitaLibera) &&
+        _sovrapposte(x, s))
+      x.id,
+};
+
+/// Quanto si aspetta la copia di intervals.icu, più completa.
+const attesaIcu = Duration(hours: 2);
+
+/// Con intervals.icu collegato, una sessione di Health Connect appena finita
+/// non si manda subito fuori dall'app: tra poco arriva la copia migliore.
+bool daAttendereIcu(Sessione s, DateTime ora) =>
+    s.id.startsWith('hc-') &&
+    !_meglioDaHc(s.sport) &&
+    s.fine != null &&
+    ora.isBefore(s.fine!.add(attesaIcu));
+
 /// Tornando nell'app si risincronizza solo se l'avvio ha già finito
 /// ([ultima] non null) e sono passati almeno 5 minuti: passare da un'app
 /// all'altra non deve far ripartire tutto ogni volta.

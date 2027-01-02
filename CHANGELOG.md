@@ -6,6 +6,7 @@ Una sezione per ogni versione distribuita: novità rispetto alla precedente, mol
 
 - Distanza, passi e calorie: non si sommano più i dati di orologio e telefono, niente più corse lunghe il doppio; si correggono anche quelle passate.
 - Corsa e bici col Garmin: i tratti seguono l'allenamento caricato sull'orologio, anche con il giro automatico di 1 km, senza blocchi in più.
+- Assistente e webhook: la stessa corsa arriva una volta sola, e i tratti non si confondono più con altri chilometri.
 
 ## 1.9.4
 
