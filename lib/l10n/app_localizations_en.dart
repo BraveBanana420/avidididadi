@@ -5324,6 +5324,23 @@ class AppLocalizationsEn extends AppLocalizations {
       'Your calendar is empty: write a plan for yourself or let the app prepare one.';
 
   @override
+  String get schedaUnaSettimana => '1 week';
+
+  @override
+  String schedaSettimane(Object p0) {
+    return '$p0 weeks';
+  }
+
+  @override
+  String get schedaMenoSettimane => 'One week less';
+
+  @override
+  String get schedaPiuSettimane => 'One week more';
+
+  @override
+  String get pianoNuovoSchede => 'The days of your written plan don\'t change.';
+
+  @override
   String get mieSchede => 'My plans';
 
   @override

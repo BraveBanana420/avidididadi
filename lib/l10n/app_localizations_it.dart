@@ -5341,6 +5341,23 @@ class AppLocalizationsIt extends AppLocalizations {
       'Il tuo calendario è vuoto: scrivi una scheda per te o fatti preparare un piano dall\'app.';
 
   @override
+  String get schedaUnaSettimana => '1 settimana';
+
+  @override
+  String schedaSettimane(Object p0) {
+    return '$p0 settimane';
+  }
+
+  @override
+  String get schedaMenoSettimane => 'Una settimana in meno';
+
+  @override
+  String get schedaPiuSettimane => 'Una settimana in più';
+
+  @override
+  String get pianoNuovoSchede => 'I giorni della tua scheda non cambiano.';
+
+  @override
   String get mieSchede => 'Le mie schede';
 
   @override

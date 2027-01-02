@@ -7687,6 +7687,31 @@
   "@trainerCalendarioVuoto": {
     "description": "screens/schede_screen.dart"
   },
+  "schedaUnaSettimana": "1 settimana",
+  "@schedaUnaSettimana": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaSettimane": "{p0} settimane",
+  "@schedaSettimane": {
+    "description": "screens/schede_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "schedaMenoSettimane": "Una settimana in meno",
+  "@schedaMenoSettimane": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaPiuSettimane": "Una settimana in più",
+  "@schedaPiuSettimane": {
+    "description": "screens/schede_screen.dart"
+  },
+  "pianoNuovoSchede": "I giorni della tua scheda non cambiano.",
+  "@pianoNuovoSchede": {
+    "description": "screens/schede_screen.dart"
+  },
   "mieSchede": "Le mie schede",
   "@mieSchede": {
     "description": "screens/profile_screen.dart"

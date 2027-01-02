@@ -607,7 +607,13 @@ class AppState extends ChangeNotifier {
   Future<void> _generaFino(DateTime ini, DateTime fine) async {
     await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
     final passate = piano.where((r) => r.data.isBefore(ini));
-    piano = [...passate, ...generaPianoFino(settimana, ini, fine)];
+    piano = conGiorniDelleSchede(
+      prima: piano,
+      nuovo: [...passate, ...generaPianoFino(settimana, ini, fine)],
+      schede: schede,
+      da: ini,
+      decideLei: profilo.trainer,
+    );
     await Storage.writePiano(piano);
     _ricombina(); // il tipo delle corse svolte può venire dal piano
     await _aggiornaForza();
@@ -1064,8 +1070,14 @@ class AppState extends ChangeNotifier {
     }
     if (nome.trim().isNotEmpty) profilo.nome = nome.trim();
     profilo.benvenuto = true;
-    profilo.trainer = false;
-    profilo.attivita = sport.toSet();
+    // Con una scheda in corso il trainer resta: quando manda la prossima, va
+    // ancora da sola nel calendario.
+    final inCorso = [
+      for (final s in schede)
+        if (!s.archiviata && !s.finita(oggi)) s,
+    ];
+    profilo.trainer = profilo.trainer && inCorso.isNotEmpty;
+    profilo.attivita = {...sport, for (final s in inCorso) normSport(s.sport)};
     profilo.daZero = livello == 'principiante';
     if (nuovo) {
       profilo
@@ -1109,6 +1121,11 @@ class AppState extends ChangeNotifier {
     };
     if (resistenza.isNotEmpty || profilo.sportGenerati.isNotEmpty) {
       await creaPianoEndurance(resistenza);
+    }
+    if (inCorso.isNotEmpty) {
+      // Spegnendo uno sport si tolgono anche i passi delle sue schede.
+      await _aggiornaForza();
+      await _aggiornaEndurance();
     }
     notifyListeners();
     return piano.where((r) => !r.data.isBefore(oggi)).length;
@@ -3929,10 +3946,15 @@ class AppState extends ChangeNotifier {
   /// Salva una scheda nuova o modificata e rifà le sedute di forza da oggi.
   Future<void> salvaScheda(Scheda s) async {
     final prima = schede.where((x) => x.id == s.id).firstOrNull;
+    // Una scheda finita non ha più giorni nel calendario: archiviarla non
+    // deve togliere le sedute dell'app.
+    final chiusa =
+        s.archiviata && (prima?.finita(soloData(DateTime.now())) ?? false);
     schede = [...schede.where((x) => x.id != s.id), s]
       ..sort((a, b) => a.inizio.compareTo(b.inizio));
     await _salvaSchede();
     if (calendarioDalleSchede &&
+        !chiusa &&
         (prima == null || !stessiGiorniSchede(prima, s))) {
       if (!profilo.trainer) {
         profilo.trainer = true;
@@ -4003,7 +4025,7 @@ class AppState extends ChangeNotifier {
   Future<void> eliminaScheda(String id) async {
     final sport = {
       for (final x in schede)
-        if (x.id == id) x.sport,
+        if (x.id == id && !x.finita(soloData(DateTime.now()))) x.sport,
     };
     schede = schede.where((x) => x.id != id).toList();
     await _salvaSchede();

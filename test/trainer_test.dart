@@ -136,6 +136,75 @@ void main() {
     expect([for (final r in s.piano) '${r.data} ${r.sport}'], prima);
   });
 
+  test('un piano nuovo non tocca i giorni della scheda', () async {
+    final s = AppState();
+    await s.configuraConTrainer(nome: '');
+    await s.salvaScheda(ricevuta()); // forza lunedì, giovedì e sabato
+    List<(DateTime, String, int)> forza(bool Function(DateTime) quando) => [
+      for (final r in s.piano)
+        if (r.sport == 'Forza' && quando(r.data)) (r.data, r.tipo, r.durataMin),
+    ];
+    bool vale(DateTime d) => !d.isAfter(tra(27));
+    final prima = forza(vale);
+    expect(prima, hasLength(12));
+
+    for (final sport in [
+      ['Corsa'],
+      ['Corsa', 'Forza'],
+    ]) {
+      await s.configuraDaZero(
+        nome: '',
+        sport: sport,
+        giorni: 6,
+        minuti: 30,
+        livello: 'intermedio',
+        settimane: 8,
+        nuovo: true,
+      );
+      // Stesse sedute, negli stessi giorni, da sole e con i loro esercizi.
+      expect(forza(vale), prima);
+      final giorni = {for (final r in prima) r.$1};
+      expect(s.piano.where((r) => giorni.contains(r.data)), hasLength(12));
+      for (final d in giorni) {
+        expect(
+          {for (final w in s.passiDel(d, 'Forza')) w.descrizione}
+              .difference({'Panca piana', 'Squat'}),
+          isEmpty,
+        );
+        expect(s.passiDel(d, 'Forza'), isNotEmpty);
+      }
+      // Gli altri giorni li riempie l'app, anche dopo la scheda.
+      expect(s.piano.any((r) => r.sport == 'Corsa' && vale(r.data)), true);
+      expect(s.piano.any((r) => !vale(r.data)), true);
+    }
+
+    // La scheda dopo va ancora da sola nel calendario.
+    final due = ricevuta('b');
+    await s.salvaScheda(
+      due.copyWith(
+        giorni: [
+          due.giorni.first.copyWith(giorni: {2, 5}),
+        ],
+      ),
+    );
+    expect({for (final d in forza(vale)) d.$1.weekday}, {2, 5});
+    expect(s.piano.any((r) => r.sport == 'Corsa'), true);
+  });
+
+  test('quattro settimane sono 28 giorni anche con il cambio dell\'ora', () {
+    final s = Scheda(
+      id: 'x',
+      nome: '',
+      inizio: DateTime(2027, 3, 20),
+      fine: DateTime(2027, 4, 16),
+      giorni: const [],
+    );
+    expect(s.durataGiorni, 28);
+    expect(durataScheda(28), '4 settimane');
+    expect(durataScheda(7), '1 settimana');
+    expect(durataScheda(15), '15 giorni');
+  });
+
   // Caso reale: un trainer che prepara una cliente alla maratona.
   test('scheda di corsa mandata: giorni, passi e durata giusti', () async {
     final trainer = Scheda(

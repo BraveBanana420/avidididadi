@@ -12,6 +12,7 @@ English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points,
 - My plans: send them with WhatsApp or another app; whoever gets one opens it, checks it and saves it in their own Avidididadi.
 - First start: if you have a personal trainer just say so; the app creates no plan and you can import theirs, which fills the calendar by itself.
 - Personal trainers: the Profile has "My clients' plans", to write and send them without touching your own.
+- My plans: you choose how many weeks they last, and a new plan from the app leaves the days of a current one alone.
 
 ## 1.9.4
 

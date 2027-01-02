@@ -632,7 +632,12 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
     return _domanda(
       t,
       nome.isEmpty ? l10n.eccoTuaSettimana : l10n.eccoTuaSettimana2(nome),
-      '$dura ${widget.nuovo ? l10n.pianoNuovoSostituisce : l10n.ogniGiornoNellaPagina}',
+      [
+        dura,
+        widget.nuovo ? l10n.pianoNuovoSostituisce : l10n.ogniGiornoNellaPagina,
+        if (widget.nuovo && widget.state.schedeAttive.isNotEmpty)
+          l10n.pianoNuovoSchede,
+      ].join(' '),
       Card(
         child: Column(
           children: [

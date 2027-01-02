@@ -167,7 +167,7 @@ class SchedeScreen extends StatelessWidget {
               if (!clienti)
                 descriviValidita(s)
               else if (s.durataGiorni case final n?)
-                l10n.quantiGiorni(n),
+                durataScheda(n),
               s.giorni.map((g) => g.nome).join(', '),
             ].where((x) => x.isNotEmpty).join(' · '),
             linea: linea,
@@ -243,7 +243,14 @@ String descriviValidita(Scheda s) {
 }
 
 List<String> get _iniziali => inizialiGiorni;
-const _durate = [15, 30, 60];
+const _settimane = 4; // quanto dura una scheda nuova
+
+/// "4 settimane", oppure i giorni se non sono settimane intere.
+String durataScheda(int giorni) => giorni == 7
+    ? l10n.schedaUnaSettimana
+    : giorni % 7 == 0
+    ? l10n.schedaSettimane(giorni ~/ 7)
+    : l10n.quantiGiorni(giorni);
 
 /// Scrittura e modifica di una scheda.
 class SchedaScreen extends StatefulWidget {
@@ -274,7 +281,7 @@ class _SchedaScreenState extends State<SchedaScreen> {
         nome: '',
         sport: widget.sport,
         inizio: soloData(DateTime.now()),
-        fine: soloData(DateTime.now()).add(const Duration(days: 14)),
+        fine: _fineDopo(soloData(DateTime.now()), _settimane),
         giorni: [
           GiornoScheda(
             nome: _nomeGiorno(0),
@@ -308,6 +315,12 @@ class _SchedaScreenState extends State<SchedaScreen> {
     s = nuova;
     _modificata = true;
   });
+
+  static DateTime _fineDopo(DateTime inizio, int settimane) =>
+      DateTime(inizio.year, inizio.month, inizio.day + settimane * 7 - 1);
+
+  void _dura(int settimane) =>
+      _cambia(s.copyWith(fine: () => _fineDopo(s.inizio, settimane)));
 
   void _cambiaGiorno(int i, GiornoScheda g) =>
       _cambia(s.copyWith(giorni: [...s.giorni]..[i] = g));
@@ -583,21 +596,35 @@ class _SchedaScreenState extends State<SchedaScreen> {
             Wrap(
               spacing: 8,
               runSpacing: 4,
+              crossAxisAlignment: WrapCrossAlignment.center,
               children: [
-                for (final g in _durate)
-                  ChoiceChip(
-                    label: Text(l10n.quantiGiorni(g)),
-                    selected: durata == g,
-                    onSelected: (_) => _cambia(
-                      s.copyWith(
-                        fine: () => s.inizio.add(Duration(days: g - 1)),
+                if (durata != null)
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      IconButton(
+                        tooltip: l10n.schedaMenoSettimane,
+                        onPressed: durata <= 7
+                            ? null
+                            : () => _dura((durata / 7).ceil() - 1),
+                        icon: const Icon(Icons.remove_rounded),
                       ),
-                    ),
+                      Text(durataScheda(durata), style: t.titleMedium),
+                      IconButton(
+                        tooltip: l10n.schedaPiuSettimane,
+                        onPressed: durata >= 52 * 7
+                            ? null
+                            : () => _dura(durata ~/ 7 + 1),
+                        icon: const Icon(Icons.add_rounded),
+                      ),
+                    ],
                   ),
-                ChoiceChip(
+                FilterChip(
                   label: Text(l10n.fincheNonCambio),
                   selected: durata == null,
-                  onSelected: (_) => _cambia(s.copyWith(fine: () => null)),
+                  onSelected: (si) => si
+                      ? _cambia(s.copyWith(fine: () => null))
+                      : _dura(_settimane),
                 ),
               ],
             ),

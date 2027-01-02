@@ -8864,6 +8864,36 @@ abstract class AppLocalizations {
   /// **'Il tuo calendario è vuoto: scrivi una scheda per te o fatti preparare un piano dall\'app.'**
   String get trainerCalendarioVuoto;
 
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'1 settimana'**
+  String get schedaUnaSettimana;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} settimane'**
+  String schedaSettimane(Object p0);
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Una settimana in meno'**
+  String get schedaMenoSettimane;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Una settimana in più'**
+  String get schedaPiuSettimane;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'I giorni della tua scheda non cambiano.'**
+  String get pianoNuovoSchede;
+
   /// screens/profile_screen.dart
   ///
   /// In it, this message translates to:

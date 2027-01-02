@@ -5369,6 +5369,24 @@ class AppLocalizationsEl extends AppLocalizations {
       'Το ημερολόγιό σου είναι άδειο: γράψε ένα πρόγραμμα για σένα ή άφησε την εφαρμογή να το ετοιμάσει.';
 
   @override
+  String get schedaUnaSettimana => '1 εβδομάδα';
+
+  @override
+  String schedaSettimane(Object p0) {
+    return '$p0 εβδομάδες';
+  }
+
+  @override
+  String get schedaMenoSettimane => 'Μία εβδομάδα λιγότερο';
+
+  @override
+  String get schedaPiuSettimane => 'Μία εβδομάδα περισσότερο';
+
+  @override
+  String get pianoNuovoSchede =>
+      'Οι ημέρες του γραπτού σου προγράμματος δεν αλλάζουν.';
+
+  @override
   String get mieSchede => 'Τα προγράμματά μου';
 
   @override

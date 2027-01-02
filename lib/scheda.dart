@@ -235,7 +235,8 @@ class Scheda {
 
   /// Giorni di validità (null se non scade).
   int? get durataGiorni =>
-      fine == null ? null : fine!.difference(inizio).inDays + 1;
+      // Arrotondato: con l'ora legale un giorno dura 23 ore.
+      fine == null ? null : (fine!.difference(inizio).inHours / 24).round() + 1;
 
   Scheda copyWith({
     String? nome,
@@ -257,10 +258,10 @@ class Scheda {
   Scheda rinnovata(int giorniValidita) {
     final da = fine == null
         ? soloData(DateTime.now())
-        : fine!.add(const Duration(days: 1));
+        : DateTime(fine!.year, fine!.month, fine!.day + 1);
     return copyWith(
       inizio: da,
-      fine: () => da.add(Duration(days: giorniValidita - 1)),
+      fine: () => DateTime(da.year, da.month, da.day + giorniValidita - 1),
     );
   }
 }
@@ -727,6 +728,45 @@ int minutiGiorno(GiornoScheda g, String sport) {
 
 // ---------------------------------------------------------------------------
 // Settimana tipo
+
+/// Il calendario [nuovo] appena generato, senza toccare i giorni delle schede:
+/// da [da] in poi, dove una scheda ha un allenamento restano le righe di
+/// [prima]. Con [decideLei] (c'è un trainer) finché la scheda vale non si
+/// aggiungono altre sedute dello stesso sport: quante farne lo dice lei.
+List<PianoRiga> conGiorniDelleSchede({
+  required List<PianoRiga> prima,
+  required List<PianoRiga> nuovo,
+  required List<Scheda> schede,
+  required DateTime da,
+  required bool decideLei,
+}) {
+  bool sua(PianoRiga r) =>
+      !r.data.isBefore(da) &&
+      (schedaDel(
+            schede,
+            r.data,
+            r.sport,
+          )?.giornoPer(r.data)?.esercizi.isNotEmpty ??
+          false);
+  final tenute = [
+    for (final r in prima)
+      if (sua(r)) r,
+  ];
+  final giorni = {for (final r in tenute) r.data};
+  return [
+    for (final r in nuovo)
+      if (r.data.isBefore(da) ||
+          !giorni.contains(r.data) &&
+              !(decideLei && schedaDel(schede, r.data, r.sport) != null))
+        r,
+    ...tenute,
+  ]..sort((a, b) {
+    final c = a.data.compareTo(b.data);
+    return c != 0
+        ? c
+        : fasce.indexOf(a.fascia).compareTo(fasce.indexOf(b.fascia));
+  });
+}
 
 /// La settimana tipo con [sport] anche nel giorno [giorno] (1 = lunedì).
 /// Con [sostituisci] toglie quello che c'era in quel giorno, e lo restituisce
