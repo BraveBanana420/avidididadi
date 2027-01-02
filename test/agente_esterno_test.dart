@@ -91,8 +91,12 @@ void main() {
       for (final m in [dati, inizio]) {
         expect('nella STESSA risposta'.allMatches(m), hasLength(1));
         expect(m.indexOf('COSA DEVI FARE'), lessThan(m.indexOf('MIEI\n')));
-        expect(m.trim(), endsWith('"Nessuna modifica da importare".'));
+        expect(
+          m.trim(),
+          endsWith('"Nessuna modifica da importare:" seguito dal perché.'),
+        );
         expect(m, contains('DEVE finire con il blocco'));
+        expect(m, contains('spiegami sempre perché non c\'è'));
       }
       expect(istruzioniAgente(codice), contains('nella STESSA risposta'));
     },

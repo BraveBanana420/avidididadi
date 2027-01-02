@@ -34,18 +34,20 @@ const _sport = {'Corsa', 'Camminata', 'Nuoto', 'Bici', 'Forza', 'Mobilità'};
 /// Cosa fare con i dati, detto in modo esplicito: senza, ChatGPT si ferma
 /// all'analisi e il blocco da importare va chiesto a parte.
 const _compito =
-    'Ogni volta che ricevi i miei dati, nella STESSA risposta: 1) un\'analisi '
-    'breve; 2) i cambi che servono al piano da oggi in poi; 3) in fondo il '
-    'blocco <avidididadi> già pronto da importare con quei cambi. Il blocco è '
-    'la parte che mi serve di più: non chiedermi se lo voglio, non descrivere '
-    'i cambi solo a parole e non aspettare un altro messaggio. Nell\'app vedo '
-    'l\'anteprima e decido io se applicarli.';
+    'Ogni volta che ricevi i miei dati: 1) fai un\'analisi breve; 2) decidi se '
+    'il piano da oggi in poi va cambiato.\n'
+    '- Se va cambiato: nella STESSA risposta, in fondo, metti il blocco '
+    '<avidididadi> già pronto da importare con i cambi. Non chiedermi se lo '
+    'voglio, non descrivere i cambi solo a parole e non aspettare un altro '
+    'messaggio: nell\'app vedo l\'anteprima e decido io se applicarli.\n'
+    '- Se non va cambiato: niente blocco, ma spiegami sempre perché non c\'è, '
+    'cioè perché il piano va bene così, in base ai miei dati.';
 
 String _formato(String codice) =>
     '''Ogni cambio al piano che proponi, anche quando ti faccio solo una domanda, va IN FONDO alla stessa risposta in un blocco di codice (tra ```, così i segni < > non spariscono quando copio) con dentro solo questo (JSON valido), che io copio nell'app:
 ${formatoProposte('<avidididadi codice="$codice">', '</avidididadi>')}
 Usa sempre esattamente il codice $codice.
-PRIMA DI INVIARE, controlla: hai proposto o consigliato un cambio (durata, giorno, tipo, sedute in più o in meno)? Allora la risposta DEVE finire con il blocco <avidididadi codice="$codice">…</avidididadi> compilato. Solo se il piano va già bene così com'è non inventare cambi: niente blocco, e chiudi con la riga "Nessuna modifica da importare".''';
+PRIMA DI INVIARE, controlla: hai proposto o consigliato un cambio (durata, giorno, tipo, sedute in più o in meno)? Allora la risposta DEVE finire con il blocco <avidididadi codice="$codice">…</avidididadi> compilato. Non proponi nessun cambio? Allora niente blocco e non inventarne: chiudi con "Nessuna modifica da importare:" seguito dal perché.''';
 
 String get _ruolo =>
     '''Da adesso sei il mio allenatore personale. Io seguo gli allenamenti nell'app Avidididadi (corsa, camminata, nuoto, bici, forza, mobilità); tu mi aiuti a capire come vanno e prepari o cambi il piano.
