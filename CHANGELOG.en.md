@@ -7,6 +7,7 @@ English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points,
 - Distance, steps and calories: data from watch and phone are no longer added together, so runs no longer show up twice as long; past ones are corrected too.
 - Running and cycling with Garmin: the segments follow the workout loaded on the watch, even with the automatic 1 km lap, with no extra blocks.
 - Assistant and webhook: the same run is sent only once, and its segments are no longer mistaken for extra kilometres.
+- Your assistant (ChatGPT, Gemini, Claude): along with the analysis the app now asks straight away for the block to import, and running cadence is in steps per minute.
 
 ## 1.9.4
 
