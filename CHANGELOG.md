@@ -13,6 +13,7 @@ Una sezione per ogni versione distribuita: novità rispetto alla precedente, mol
 - Primo avvio: chi ha un personal trainer lo dice subito, l'app non crea nessun piano e si può importare la scheda, che riempie da sola il calendario.
 - Personal trainer: nel Profilo c'è "Le schede dei clienti", per scriverle e mandarle senza toccare le proprie.
 - Le mie schede: la durata si sceglie a settimane, e un piano nuovo dell'app non tocca i giorni di una scheda in corso.
+- Oggi: all'inizio e poi ogni tre mesi, a chi si allena per conto suo, l'app ricorda che un personal trainer può fare di più.
 
 ## 1.9.4
 

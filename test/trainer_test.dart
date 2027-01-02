@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:allenamenti_app/app_state.dart';
 import 'package:allenamenti_app/models.dart';
+import 'package:allenamenti_app/motivazione.dart';
 import 'package:allenamenti_app/scheda.dart';
 import 'package:allenamenti_app/scheda_condivisa.dart';
 import 'package:allenamenti_app/screens/benvenuto_screen.dart';
@@ -203,6 +204,57 @@ void main() {
     expect(durataScheda(28), '4 settimane');
     expect(durataScheda(7), '1 settimana');
     expect(durataScheda(15), '15 giorni');
+  });
+
+  test('invito a prendere un trainer: a chi, quando e con che parole', () {
+    Sessione s(int fa) => Sessione(
+      id: '$fa',
+      data: tra(-fa),
+      sport: 'Corsa',
+      tipo: '',
+      durataMin: 30,
+      distanzaKm: 5,
+    );
+    int? invito(List<int> giorniFa, DateTime? prossimo) => invitoTrainer(
+      sessioni: giorniFa.map(s),
+      oggi: oggi,
+      prossimo: prossimo,
+    );
+    final costante = [for (var i = 0; i < 15; i++) i * 6];
+    // La prima volta a tutti: i complimenti solo se ci sono allenamenti.
+    expect(invito([], null), 0);
+    expect(invito(costante, null), 15);
+    // Poi dopo tre mesi, e solo a chi si sta allenando.
+    expect(invito(costante, tra(1)), null);
+    expect(invito(costante, oggi), 15);
+    expect(invito([1, 8], oggi), null);
+    expect(invito([for (final g in costante) g ~/ 2 + 20], oggi), null);
+  });
+
+  testWidgets('l\'invito non lo vede chi ha un trainer o lo è', (t) async {
+    await t.runAsync(() async {
+      final s = AppState();
+      expect(s.invitoTrainerOggi, null); // prima apertura
+      s.profilo.benvenuto = true;
+      expect(s.invitoTrainerOggi, 0);
+      s.profilo.trainer = true;
+      expect(s.invitoTrainerOggi, null);
+      s.profilo
+        ..trainer = false
+        ..sonoTrainer = true;
+      expect(s.invitoTrainerOggi, null);
+      s.profilo.sonoTrainer = false;
+      await s.chiudiInvitoTrainer();
+      expect(s.invitoTrainerOggi, null);
+      // Resta chiuso riaprendo l'app.
+      final dopo = AppState();
+      await dopo.load();
+      expect(dopo.invitoTrainerOggi, null);
+      expect(
+        dopo.profilo.prossimoInvitoTrainer,
+        DateTime(oggi.year, oggi.month + 3, oggi.day),
+      );
+    });
   });
 
   // Caso reale: un trainer che prepara una cliente alla maratona.

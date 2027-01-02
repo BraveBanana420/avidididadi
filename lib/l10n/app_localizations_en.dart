@@ -5341,6 +5341,21 @@ class AppLocalizationsEn extends AppLocalizations {
   String get pianoNuovoSchede => 'The days of your written plan don\'t change.';
 
   @override
+  String get invitoTrainerInizio => 'Here we go!';
+
+  @override
+  String invitoTrainerBravo(Object p0) {
+    return 'Great work: $p0 workouts in the last 3 months!';
+  }
+
+  @override
+  String get invitoTrainerTesto =>
+      'You can keep going on your own. But no app can replace a personal trainer, who watches you train, corrects you and knows you: if you can, work with one. Their plans open here too.';
+
+  @override
+  String get invitoTrainerOk => 'Got it';
+
+  @override
   String get mieSchede => 'My plans';
 
   @override

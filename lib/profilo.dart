@@ -72,6 +72,9 @@ class Profilo {
   bool consigli = true;
   DateTime? consigliChiusi; // nascosto per questo giorno
   DateTime? attrezzoRimandato; // fino a quando non consigliare un attrezzo
+  // Da quando ricordare di nuovo che un personal trainer sa fare di più; null =
+  // mai detto.
+  DateTime? prossimoInvitoTrainer;
 
   /// Il consiglio del giorno si vede oggi?
   bool consigliIn(DateTime oggi) =>
@@ -164,6 +167,10 @@ class Profilo {
     ],
     ['trainer', trainer ? 'si' : ''],
     ['sono_trainer', sonoTrainer ? 'si' : ''],
+    [
+      'invito_trainer',
+      prossimoInvitoTrainer == null ? '' : isoData(prossimoInvitoTrainer!),
+    ],
   ];
 
   static Profilo da(Tabella? t) {
@@ -195,6 +202,7 @@ class Profilo {
     p.benvenuto = m['benvenuto'] == 'si';
     p.trainer = m['trainer'] == 'si';
     p.sonoTrainer = m['sono_trainer'] == 'si';
+    p.prossimoInvitoTrainer = parseData(m['invito_trainer'] ?? '');
     p.senzaLungo = m['senza_lungo'] == 'si';
     p.avanzata = m['avanzata'] ?? '';
     p.terminiAccettati = m['termini'] ?? '';

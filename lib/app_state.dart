@@ -48,6 +48,7 @@ import 'llm.dart';
 import 'attivita.dart';
 import 'modifica_sessione.dart';
 import 'models.dart';
+import 'motivazione.dart';
 import 'navigazione.dart';
 import 'obiettivo.dart';
 import 'percorso.dart';
@@ -1150,6 +1151,29 @@ class AppState extends ChangeNotifier {
     profilo.consigli = acceso;
     profilo.consigliChiusi = null;
     // Niente ricalcolo delle sedute: cambia solo Oggi.
+    await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
+    notifyListeners();
+  }
+
+  /// Il promemoria del personal trainer ([invitoTrainer]), solo a chi si allena
+  /// per conto suo: non a chi ha un trainer o lo è.
+  int? get invitoTrainerOggi =>
+      primaVolta || profilo.trainer || profilo.sonoTrainer
+      ? null
+      : invitoTrainer(
+          sessioni: sessioni,
+          oggi: DateTime.now(),
+          prossimo: profilo.prossimoInvitoTrainer,
+        );
+
+  /// Letto: torna tra tre mesi.
+  Future<void> chiudiInvitoTrainer() async {
+    final o = soloData(DateTime.now());
+    profilo.prossimoInvitoTrainer = DateTime(
+      o.year,
+      o.month + mesiInvitoTrainer,
+      o.day,
+    );
     await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
     notifyListeners();
   }

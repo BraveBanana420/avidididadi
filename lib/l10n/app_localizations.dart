@@ -8894,6 +8894,30 @@ abstract class AppLocalizations {
   /// **'I giorni della tua scheda non cambiano.'**
   String get pianoNuovoSchede;
 
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Si parte!'**
+  String get invitoTrainerInizio;
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Ottimo lavoro: {p0} allenamenti negli ultimi 3 mesi!'**
+  String invitoTrainerBravo(Object p0);
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Puoi andare avanti in autonomia. Però nessuna app può sostituire un personal trainer, che ti guarda mentre ti alleni, ti corregge e ti conosce: se puoi, fatti seguire. Le sue schede si aprono anche qui.'**
+  String get invitoTrainerTesto;
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Ho capito'**
+  String get invitoTrainerOk;
+
   /// screens/profile_screen.dart
   ///
   /// In it, this message translates to:

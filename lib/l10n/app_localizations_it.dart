@@ -5358,6 +5358,21 @@ class AppLocalizationsIt extends AppLocalizations {
   String get pianoNuovoSchede => 'I giorni della tua scheda non cambiano.';
 
   @override
+  String get invitoTrainerInizio => 'Si parte!';
+
+  @override
+  String invitoTrainerBravo(Object p0) {
+    return 'Ottimo lavoro: $p0 allenamenti negli ultimi 3 mesi!';
+  }
+
+  @override
+  String get invitoTrainerTesto =>
+      'Puoi andare avanti in autonomia. Però nessuna app può sostituire un personal trainer, che ti guarda mentre ti alleni, ti corregge e ti conosce: se puoi, fatti seguire. Le sue schede si aprono anche qui.';
+
+  @override
+  String get invitoTrainerOk => 'Ho capito';
+
+  @override
   String get mieSchede => 'Le mie schede';
 
   @override

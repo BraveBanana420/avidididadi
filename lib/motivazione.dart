@@ -30,6 +30,32 @@ const traguardiSettimane = [5, 10, 20, 30, 40, 52, 75, 100];
 bool traguardoSettimane(int n) =>
     traguardiSettimane.contains(n) || (n > 100 && n % 50 == 0);
 
+/// Ogni quanti mesi si ricorda che un personal trainer sa fare di più.
+const mesiInvitoTrainer = 3;
+
+/// Gli allenamenti fatti negli ultimi [mesiInvitoTrainer] mesi da citare nel
+/// promemoria del personal trainer; 0 = la prima volta, a chi comincia; null =
+/// niente promemoria. Dopo la prima volta solo a chi si allena davvero: almeno
+/// una volta a settimana in media, e anche nelle ultime due.
+int? invitoTrainer({
+  required Iterable<Sessione> sessioni,
+  required DateTime oggi,
+  required DateTime? prossimo,
+}) {
+  final o = soloData(oggi);
+  if (prossimo != null && o.isBefore(prossimo)) return null;
+  final da = DateTime(o.year, o.month - mesiInvitoTrainer, o.day);
+  final recenti = [
+    for (final s in sessioni)
+      if (!soloData(s.data).isBefore(da)) soloData(s.data),
+  ];
+  final costante =
+      recenti.length >= 13 &&
+      recenti.any((d) => !d.isBefore(DateTime(o.year, o.month, o.day - 14)));
+  if (costante) return recenti.length;
+  return prossimo == null ? 0 : null;
+}
+
 /// Un traguardo o un record resta in vista per questi giorni dopo la seduta.
 const _giorniInVista = 2;
 

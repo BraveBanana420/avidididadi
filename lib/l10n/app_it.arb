@@ -7712,6 +7712,27 @@
   "@pianoNuovoSchede": {
     "description": "screens/schede_screen.dart"
   },
+  "invitoTrainerInizio": "Si parte!",
+  "@invitoTrainerInizio": {
+    "description": "screens/calendar_screen.dart"
+  },
+  "invitoTrainerBravo": "Ottimo lavoro: {p0} allenamenti negli ultimi 3 mesi!",
+  "@invitoTrainerBravo": {
+    "description": "screens/calendar_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "invitoTrainerTesto": "Puoi andare avanti in autonomia. Però nessuna app può sostituire un personal trainer, che ti guarda mentre ti alleni, ti corregge e ti conosce: se puoi, fatti seguire. Le sue schede si aprono anche qui.",
+  "@invitoTrainerTesto": {
+    "description": "screens/calendar_screen.dart"
+  },
+  "invitoTrainerOk": "Ho capito",
+  "@invitoTrainerOk": {
+    "description": "screens/calendar_screen.dart"
+  },
   "mieSchede": "Le mie schede",
   "@mieSchede": {
     "description": "screens/profile_screen.dart"

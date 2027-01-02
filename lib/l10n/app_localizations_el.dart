@@ -5387,6 +5387,21 @@ class AppLocalizationsEl extends AppLocalizations {
       'Οι ημέρες του γραπτού σου προγράμματος δεν αλλάζουν.';
 
   @override
+  String get invitoTrainerInizio => 'Ξεκινάμε!';
+
+  @override
+  String invitoTrainerBravo(Object p0) {
+    return 'Εξαιρετική δουλειά: $p0 προπονήσεις τους τελευταίους 3 μήνες!';
+  }
+
+  @override
+  String get invitoTrainerTesto =>
+      'Μπορείς να συνεχίσεις μόνος ή μόνη σου. Όμως καμία εφαρμογή δεν αντικαθιστά έναν προσωπικό προπονητή, που σε βλέπει, σε διορθώνει και σε ξέρει: αν μπορείς, συνεργάσου με κάποιον. Τα προγράμματά του ανοίγουν κι εδώ.';
+
+  @override
+  String get invitoTrainerOk => 'Κατάλαβα';
+
+  @override
   String get mieSchede => 'Τα προγράμματά μου';
 
   @override
