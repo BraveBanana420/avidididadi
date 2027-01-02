@@ -5248,7 +5248,7 @@ class AppLocalizationsEn extends AppLocalizations {
 
   @override
   String get bnvTrainerAiuto =>
-      'If they write your workouts, the app follows their plan.';
+      'If a trainer writes your workouts, the app follows their plan.';
 
   @override
   String get bnvTrainerNo => 'No, I train on my own';
@@ -5272,6 +5272,56 @@ class AppLocalizationsEn extends AppLocalizations {
   @override
   String get trainerAspettaScheda =>
       'The calendar is waiting for your trainer\'s plan: import it or write it. If you prefer, the app can create a plan.';
+
+  @override
+  String get sonoTrainer => 'I am a personal trainer';
+
+  @override
+  String get sonoTrainerSotto => 'I write plans for my clients';
+
+  @override
+  String get schedeClienti => 'My clients\' plans';
+
+  @override
+  String get schedeClientiSotto =>
+      'Write and send them, without touching yours';
+
+  @override
+  String get schedeClientiAiuto =>
+      'Write your clients\' plans here and send them with WhatsApp or another app. They don\'t go into your calendar or change your own plans.';
+
+  @override
+  String get schedaClienteInvia => 'Save and send to client';
+
+  @override
+  String get schedaClienteEsempio => 'E.g. Anna, muscle';
+
+  @override
+  String get schedaClienteGiorni =>
+      'Choose the weekdays for each workout: your client finds them like this in their calendar and can change them.';
+
+  @override
+  String get schedaClienteInizio => 'It starts the day your client saves it.';
+
+  @override
+  String get schedaSalvaClienti => 'Save with my clients\' plans';
+
+  @override
+  String get schedaScegliGiorno => 'Choose at least one weekday.';
+
+  @override
+  String get bnvTrainerSono => 'I am a personal trainer';
+
+  @override
+  String get bnvTrainerSonoSpiega =>
+      'You\'ll find your clients\' plans in the Profile, under My plans. If you train too, the app can prepare a plan for you.';
+
+  @override
+  String get bnvTrainerAnchePerMe => 'I want a plan for me too';
+
+  @override
+  String get trainerCalendarioVuoto =>
+      'Your calendar is empty: write a plan for yourself or let the app prepare one.';
 
   @override
   String get mieSchede => 'My plans';

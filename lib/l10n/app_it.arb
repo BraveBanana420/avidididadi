@@ -7595,11 +7595,11 @@
   "@bnvTrainerTitolo": {
     "description": "screens/benvenuto_screen.dart"
   },
-  "bnvTrainerAiuto": "Se ti scrive lui gli allenamenti, l'app segue la sua scheda.",
+  "bnvTrainerAiuto": "Se gli allenamenti te li scrive un trainer, l'app segue la sua scheda.",
   "@bnvTrainerAiuto": {
     "description": "screens/benvenuto_screen.dart"
   },
-  "bnvTrainerNo": "No, mi alleno da solo",
+  "bnvTrainerNo": "No, mi alleno per conto mio",
   "@bnvTrainerNo": {
     "description": "screens/benvenuto_screen.dart"
   },
@@ -7625,6 +7625,66 @@
   },
   "trainerAspettaScheda": "Il calendario aspetta la scheda del tuo trainer: importala o scrivila. Se preferisci, il piano lo crea l'app.",
   "@trainerAspettaScheda": {
+    "description": "screens/schede_screen.dart"
+  },
+  "sonoTrainer": "Sono un personal trainer",
+  "@sonoTrainer": {
+    "description": "screens/schede_screen.dart"
+  },
+  "sonoTrainerSotto": "Scrivo le schede per i miei clienti",
+  "@sonoTrainerSotto": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedeClienti": "Le schede dei clienti",
+  "@schedeClienti": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedeClientiSotto": "Scrivile e mandale, senza toccare le tue",
+  "@schedeClientiSotto": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedeClientiAiuto": "Qui scrivi le schede per i tuoi clienti e le mandi con WhatsApp o un'altra app. Non entrano nel tuo calendario e non cambiano le tue schede.",
+  "@schedeClientiAiuto": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaClienteInvia": "Salva e invia al cliente",
+  "@schedaClienteInvia": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaClienteEsempio": "Es. Anna, massa",
+  "@schedaClienteEsempio": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaClienteGiorni": "Scegli i giorni della settimana per ogni allenamento: il cliente li trova così nel suo calendario e può cambiarli.",
+  "@schedaClienteGiorni": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaClienteInizio": "Parte dal giorno in cui il cliente la salva.",
+  "@schedaClienteInizio": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaSalvaClienti": "Salva tra le schede dei clienti",
+  "@schedaSalvaClienti": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaScegliGiorno": "Scegli almeno un giorno della settimana.",
+  "@schedaScegliGiorno": {
+    "description": "screens/schede_screen.dart"
+  },
+  "bnvTrainerSono": "Sono io un personal trainer",
+  "@bnvTrainerSono": {
+    "description": "screens/schede_screen.dart"
+  },
+  "bnvTrainerSonoSpiega": "Trovi le schede dei clienti nel Profilo, sotto Le mie schede. Se ti alleni anche tu, l'app può prepararti un piano.",
+  "@bnvTrainerSonoSpiega": {
+    "description": "screens/schede_screen.dart"
+  },
+  "bnvTrainerAnchePerMe": "Voglio anche un piano per me",
+  "@bnvTrainerAnchePerMe": {
+    "description": "screens/schede_screen.dart"
+  },
+  "trainerCalendarioVuoto": "Il tuo calendario è vuoto: scrivi una scheda per te o fatti preparare un piano dall'app.",
+  "@trainerCalendarioVuoto": {
     "description": "screens/schede_screen.dart"
   },
   "mieSchede": "Le mie schede",

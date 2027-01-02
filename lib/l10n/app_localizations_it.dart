@@ -5265,10 +5265,10 @@ class AppLocalizationsIt extends AppLocalizations {
 
   @override
   String get bnvTrainerAiuto =>
-      'Se ti scrive lui gli allenamenti, l\'app segue la sua scheda.';
+      'Se gli allenamenti te li scrive un trainer, l\'app segue la sua scheda.';
 
   @override
-  String get bnvTrainerNo => 'No, mi alleno da solo';
+  String get bnvTrainerNo => 'No, mi alleno per conto mio';
 
   @override
   String get bnvTrainerNoAiuto => 'Il piano lo prepara l\'app';
@@ -5289,6 +5289,56 @@ class AppLocalizationsIt extends AppLocalizations {
   @override
   String get trainerAspettaScheda =>
       'Il calendario aspetta la scheda del tuo trainer: importala o scrivila. Se preferisci, il piano lo crea l\'app.';
+
+  @override
+  String get sonoTrainer => 'Sono un personal trainer';
+
+  @override
+  String get sonoTrainerSotto => 'Scrivo le schede per i miei clienti';
+
+  @override
+  String get schedeClienti => 'Le schede dei clienti';
+
+  @override
+  String get schedeClientiSotto => 'Scrivile e mandale, senza toccare le tue';
+
+  @override
+  String get schedeClientiAiuto =>
+      'Qui scrivi le schede per i tuoi clienti e le mandi con WhatsApp o un\'altra app. Non entrano nel tuo calendario e non cambiano le tue schede.';
+
+  @override
+  String get schedaClienteInvia => 'Salva e invia al cliente';
+
+  @override
+  String get schedaClienteEsempio => 'Es. Anna, massa';
+
+  @override
+  String get schedaClienteGiorni =>
+      'Scegli i giorni della settimana per ogni allenamento: il cliente li trova così nel suo calendario e può cambiarli.';
+
+  @override
+  String get schedaClienteInizio =>
+      'Parte dal giorno in cui il cliente la salva.';
+
+  @override
+  String get schedaSalvaClienti => 'Salva tra le schede dei clienti';
+
+  @override
+  String get schedaScegliGiorno => 'Scegli almeno un giorno della settimana.';
+
+  @override
+  String get bnvTrainerSono => 'Sono io un personal trainer';
+
+  @override
+  String get bnvTrainerSonoSpiega =>
+      'Trovi le schede dei clienti nel Profilo, sotto Le mie schede. Se ti alleni anche tu, l\'app può prepararti un piano.';
+
+  @override
+  String get bnvTrainerAnchePerMe => 'Voglio anche un piano per me';
+
+  @override
+  String get trainerCalendarioVuoto =>
+      'Il tuo calendario è vuoto: scrivi una scheda per te o fatti preparare un piano dall\'app.';
 
   @override
   String get mieSchede => 'Le mie schede';

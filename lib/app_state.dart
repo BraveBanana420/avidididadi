@@ -122,6 +122,8 @@ class AppState extends ChangeNotifier {
   List<SedutaArrampicata> arrampicate = []; // vie, blocchi e gradi
   List<SedutaNuoto> nuotate = []; // vasche e tempi scritti a mano
   List<Scheda> schede = []; // schede scritte a mano (personal trainer)
+  // Le schede che un trainer scrive per i clienti: mai nel suo calendario.
+  List<Scheda> schedeClienti = [];
   List<GiornoRecupero> recupero = []; // FC a riposo, HRV e sonno, per giorno
   ConfigAssistente assistente = ConfigAssistente();
   List<MessaggioChat> chat = []; // solo in memoria: si azzera alla chiusura
@@ -313,6 +315,10 @@ class AppState extends ChangeNotifier {
     schede = schedeDa(
       await Storage.readTabella('schede.csv'),
       await Storage.readTabella('schede_esercizi.csv'),
+    );
+    schedeClienti = schedeDa(
+      await Storage.readTabella('schede_clienti.csv'),
+      await Storage.readTabella('schede_clienti_esercizi.csv'),
     );
     await _caricaBrick();
     await _caricaCircuiti();
@@ -1003,13 +1009,18 @@ class AppState extends ChangeNotifier {
 
   /// Prime domande per chi ha un personal trainer: l'app non prepara nessuna
   /// seduta (e toglie quelle preparate prima), ci pensano le schede.
-  Future<void> configuraConTrainer({required String nome}) async {
+  /// Anche per chi è lui il trainer ([sonoTrainer]) e non vuole un piano suo.
+  Future<void> configuraConTrainer({
+    required String nome,
+    bool sonoTrainer = false,
+  }) async {
     final oggi = soloData(DateTime.now());
     if (primaVolta) profilo.avanzata = 'no';
     if (nome.trim().isNotEmpty) profilo.nome = nome.trim();
     profilo
       ..benvenuto = true
-      ..trainer = true;
+      ..trainer = true
+      ..sonoTrainer = sonoTrainer;
     await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
     if (profilo.obiettivo.isNotEmpty) await disattivaForza();
     if (profilo.sportGenerati.isNotEmpty) await creaPianoEndurance({});
@@ -1101,6 +1112,14 @@ class AppState extends ChangeNotifier {
     }
     notifyListeners();
     return piano.where((r) => !r.data.isBefore(oggi)).length;
+  }
+
+  /// Le schede dei clienti in vista o no. Spegnendole restano salvate.
+  Future<void> impostaSonoTrainer(bool acceso) async {
+    profilo.sonoTrainer = acceso;
+    // Niente ricalcolo delle sedute: cambia solo il Profilo.
+    await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
+    notifyListeners();
   }
 
   /// Funzioni avanzate (zone, watt, sensori, intervals.icu) in vista o no.
@@ -3951,6 +3970,34 @@ class AppState extends ChangeNotifier {
     await Storage.writeSettimana(settimana);
     await Storage.writePiano(piano);
     _ricombina();
+  }
+
+  /// Salva la scheda di un cliente: non tocca né le proprie né il calendario.
+  Future<void> salvaSchedaCliente(Scheda s) async {
+    final i = schedeClienti.indexWhere((x) => x.id == s.id);
+    schedeClienti = i < 0
+        ? [...schedeClienti, s]
+        : ([...schedeClienti]..[i] = s);
+    await _salvaSchedeClienti();
+  }
+
+  Future<void> eliminaSchedaCliente(String id) async {
+    schedeClienti = schedeClienti.where((x) => x.id != id).toList();
+    await _salvaSchedeClienti();
+  }
+
+  Future<void> _salvaSchedeClienti() async {
+    await Storage.write(
+      'schede_clienti.csv',
+      schedeHeader,
+      righeSchede(schedeClienti),
+    );
+    await Storage.write(
+      'schede_clienti_esercizi.csv',
+      schedeEserciziHeader,
+      righeEserciziSchede(schedeClienti),
+    );
+    notifyListeners();
   }
 
   Future<void> eliminaScheda(String id) async {

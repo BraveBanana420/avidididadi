@@ -39,6 +39,8 @@ class Profilo {
   // Segue un personal trainer: l'app non prepara sedute e sono le schede a
   // riempire il calendario. Torna falso creando un piano dell'app.
   bool trainer = false;
+  // È un personal trainer: in Profilo ha anche le schede dei clienti.
+  bool sonoTrainer = false;
   // Funzioni avanzate (zone, watt, sensori, intervals.icu): 'si', 'no', o
   // vuoto per chi usava l'app prima di questa scelta, che le vede tutte.
   String avanzata = '';
@@ -161,6 +163,7 @@ class Profilo {
       attrezzoRimandato == null ? '' : isoData(attrezzoRimandato!),
     ],
     ['trainer', trainer ? 'si' : ''],
+    ['sono_trainer', sonoTrainer ? 'si' : ''],
   ];
 
   static Profilo da(Tabella? t) {
@@ -191,6 +194,7 @@ class Profilo {
     p.inizioEndurance = parseData(m['inizio_endurance'] ?? '');
     p.benvenuto = m['benvenuto'] == 'si';
     p.trainer = m['trainer'] == 'si';
+    p.sonoTrainer = m['sono_trainer'] == 'si';
     p.senzaLungo = m['senza_lungo'] == 'si';
     p.avanzata = m['avanzata'] ?? '';
     p.terminiAccettati = m['termini'] ?? '';

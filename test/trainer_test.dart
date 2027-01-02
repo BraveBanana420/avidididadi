@@ -136,6 +136,31 @@ void main() {
     expect([for (final r in s.piano) '${r.data} ${r.sport}'], prima);
   });
 
+  test('le schede dei clienti non toccano le proprie', () async {
+    final s = AppState();
+    await s.configuraConTrainer(nome: 'Marta', sonoTrainer: true);
+    await s.salvaScheda(ricevuta('mia'));
+    final piano = [...s.piano];
+    await s.salvaSchedaCliente(ricevuta('anna'));
+    await s.salvaSchedaCliente(ricevuta('luca').copyWith(nome: 'Luca'));
+    await s.salvaSchedaCliente(ricevuta('anna').copyWith(nome: 'Anna'));
+    expect([for (final x in s.schedeClienti) x.nome], ['Anna', 'Luca']);
+    expect(s.schede.single.id, 'mia');
+    expect(s.piano, piano);
+    await s.eliminaSchedaCliente('luca');
+
+    // Restano dopo aver chiuso l'app.
+    final dopo = AppState();
+    await dopo.load();
+    expect(dopo.profilo.sonoTrainer, true);
+    expect(dopo.schedeClienti.single.nome, 'Anna');
+    expect(
+      dopo.schedeClienti.single.giorni.first.esercizi.single.nome,
+      'Panca piana',
+    );
+    expect(dopo.schede.single.id, 'mia');
+  });
+
   Future<AppState> finoAllaDomanda(WidgetTester t) async {
     // Largo: il carattere dei test occupa più spazio di quello vero.
     t.view.physicalSize = const Size(2400, 2700);
@@ -198,8 +223,39 @@ void main() {
 
   testWidgets('primo avvio: senza trainer le domande di sempre', (t) async {
     await finoAllaDomanda(t);
-    await tocca(t, 'No, mi alleno da solo');
+    await tocca(t, 'No, mi alleno per conto mio');
     await tocca(t, 'Avanti');
     expect(find.text('Cosa ti piacerebbe fare?'), findsOneWidget);
+  });
+
+  testWidgets('primo avvio: senza rispondere si va avanti lo stesso', (
+    t,
+  ) async {
+    final s = await finoAllaDomanda(t);
+    await tocca(t, 'Avanti');
+    expect(find.text('Cosa ti piacerebbe fare?'), findsOneWidget);
+    expect((s.profilo.trainer, s.profilo.sonoTrainer), (false, false));
+  });
+
+  testWidgets('primo avvio: chi è un trainer va alle schede dei clienti', (
+    t,
+  ) async {
+    final s = await finoAllaDomanda(t);
+    await tocca(t, 'Sono io un personal trainer');
+    await tocca(t, 'Le schede dei clienti');
+    expect(find.byType(SchedeScreen), findsOneWidget);
+    expect(find.text('Le schede dei clienti'), findsOneWidget);
+    expect((s.profilo.sonoTrainer, s.piano.length), (true, 0));
+
+    // Una scheda nuova: senza esercizi non si manda.
+    await tocca(t, 'Nuova scheda');
+    await tocca(t, 'Forza');
+    await t.scrollUntilVisible(
+      find.text('Salva e invia al cliente'),
+      300,
+      scrollable: find.byType(Scrollable).first,
+    );
+    await tocca(t, 'Salva e invia al cliente');
+    expect(s.schedeClienti, isEmpty);
   });
 }

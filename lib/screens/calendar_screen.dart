@@ -1650,7 +1650,9 @@ class PromemoriaPiano extends StatelessWidget {
     final oggi = soloData(DateTime.now());
     final String testo;
     if (aspetta) {
-      testo = l10n.trainerAspettaScheda;
+      testo = state.profilo.sonoTrainer
+          ? l10n.trainerCalendarioVuoto
+          : l10n.trainerAspettaScheda;
     } else if (ultimo == null) {
       testo = l10n.calendarioVuotoAllungaloSapere;
     } else if (ultimo.isBefore(oggi)) {

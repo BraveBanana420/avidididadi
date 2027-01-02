@@ -33,4 +33,25 @@ void main() {
       expect(find.text('Nuova scheda'), findsOneWidget);
     });
   }
+
+  testWidgets('"Le schede dei clienti" solo per chi è un trainer', (t) async {
+    t.view.physicalSize = const Size(1080, 6000);
+    t.view.devicePixelRatio = 2.7;
+    addTearDown(t.view.reset);
+    for (final sono in [false, true]) {
+      final state = AppState();
+      state.profilo.sonoTrainer = sono;
+      await t.pumpWidget(
+        MaterialApp(
+          key: ValueKey(sono),
+          home: Scaffold(body: ProfileScreen(state: state)),
+        ),
+      );
+      await t.pump(const Duration(seconds: 1));
+      expect(
+        find.text('Le schede dei clienti'),
+        sono ? findsOneWidget : findsNothing,
+      );
+    }
+  });
 }

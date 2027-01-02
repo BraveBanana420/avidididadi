@@ -311,6 +311,13 @@ class ProfileScreen extends StatelessWidget {
                         ),
                       ],
                     ),
+                    if (p.sonoTrainer)
+                      voce(
+                        Icons.groups_rounded,
+                        l10n.schedeClienti,
+                        l10n.schedeClientiSotto,
+                        SchedeScreen(state: state, clienti: true),
+                      ),
                     voce(
                       Icons.fitness_center_rounded,
                       l10n.miaAttrezzatura,
@@ -402,6 +409,16 @@ class ProfileScreen extends StatelessWidget {
                       l10n.mieiSensori,
                       l10n.fasciaCardioRulloSensori,
                       SensoriScreen(state: state),
+                    ),
+                    RigaPulse(
+                      segno: const IconaQuadrata(Icons.groups_rounded),
+                      titolo: l10n.sonoTrainer,
+                      sottotitolo: l10n.sonoTrainerSotto,
+                      onTap: () => state.impostaSonoTrainer(!p.sonoTrainer),
+                      fine: Switch(
+                        value: p.sonoTrainer,
+                        onChanged: state.impostaSonoTrainer,
+                      ),
                     ),
                     RigaPulse(
                       segno: const IconaQuadrata(Icons.speed_rounded),

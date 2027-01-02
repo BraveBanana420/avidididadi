@@ -48,7 +48,9 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
   late String livello = widget.nuovo && widget.state.profilo.livello.isNotEmpty
       ? widget.state.profilo.livello
       : 'principiante';
-  bool? trainer; // ha un personal trainer? null = non ancora detto
+  // 'no', 'ho' (ha un trainer), 'sono' (lo è); null = non detto,
+  // e si va avanti come chi si allena per conto suo
+  String? trainer;
   bool? orologio; // ha un orologio o una fascia? null = non ancora detto
   bool inCorso = false;
 
@@ -120,7 +122,6 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
       sportBenvenuto.length.isOdd && s == sportBenvenuto.keys.last;
 
   bool get _puoiAndare => switch (passo) {
-    2 => trainer != null,
     3 => sport.isNotEmpty,
     _ => true,
   };
@@ -141,17 +142,18 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
     navigator.pop();
   }
 
-  /// Con un personal trainer l'app non prepara niente. Con [importa] si apre
-  /// la pagina delle schede, altrimenti si va a Oggi.
-  Future<void> _conTrainer({required bool importa}) async {
+  /// Con un personal trainer, o se lo si è, l'app non prepara niente. Con
+  /// [schede] si apre la loro pagina, altrimenti si va a Oggi.
+  Future<void> _conTrainer({required bool schede}) async {
     final navigator = Navigator.of(context);
     FocusScope.of(context).unfocus();
     setState(() => inCorso = true);
-    await widget.state.configuraConTrainer(nome: _nome.text);
-    if (importa) {
+    final sono = trainer == 'sono';
+    await widget.state.configuraConTrainer(nome: _nome.text, sonoTrainer: sono);
+    if (schede) {
       await navigator.pushReplacement(
         MaterialPageRoute<void>(
-          builder: (_) => SchedeScreen(state: widget.state),
+          builder: (_) => SchedeScreen(state: widget.state, clienti: sono),
         ),
       );
     } else {
@@ -167,6 +169,9 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
     final messenger = ScaffoldMessenger.of(context);
     FocusScope.of(context).unfocus();
     setState(() => inCorso = true);
+    if (!widget.nuovo) {
+      widget.state.profilo.sonoTrainer = trainer == 'sono';
+    }
     await widget.state.configuraDaZero(
       nome: _nome.text,
       sport: [
@@ -365,20 +370,30 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                         height: 60,
                         child: Center(child: CircularProgressIndicator()),
                       )
-                    : passo == 2 && trainer == true
+                    : passo == 2 && trainer != null && trainer != 'no'
                     ? Column(
                         mainAxisSize: MainAxisSize.min,
                         crossAxisAlignment: CrossAxisAlignment.stretch,
                         children: [
                           PulsantePrincipale(
-                            onPressed: () => _conTrainer(importa: true),
-                            icona: Icons.file_open_rounded,
-                            testo: l10n.importaScheda,
+                            onPressed: () => _conTrainer(schede: true),
+                            icona: trainer == 'sono'
+                                ? Icons.groups_rounded
+                                : Icons.file_open_rounded,
+                            testo: trainer == 'sono'
+                                ? l10n.schedeClienti
+                                : l10n.importaScheda,
                           ),
                           const SizedBox(height: 4),
                           TextButton(
-                            onPressed: () => _conTrainer(importa: false),
-                            child: Text(l10n.bnvTrainerDopo),
+                            onPressed: trainer == 'sono'
+                                ? () => _vai(3)
+                                : () => _conTrainer(schede: false),
+                            child: Text(
+                              trainer == 'sono'
+                                  ? l10n.bnvTrainerAnchePerMe
+                                  : l10n.bnvTrainerDopo,
+                            ),
                           ),
                         ],
                       )
@@ -484,18 +499,27 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
         _Scelta(
           titolo: l10n.bnvTrainerNo,
           testo: l10n.bnvTrainerNoAiuto,
-          scelta: trainer == false,
-          onTap: () => setState(() => trainer = false),
+          scelta: trainer == 'no',
+          onTap: () => setState(() => trainer = 'no'),
         ),
         _Scelta(
           titolo: l10n.bnvTrainerSi,
           testo: l10n.bnvTrainerSiAiuto,
-          scelta: trainer == true,
-          onTap: () => setState(() => trainer = true),
+          scelta: trainer == 'ho',
+          onTap: () => setState(() => trainer = 'ho'),
         ),
-        if (trainer == true) ...[
+        _Scelta(
+          titolo: l10n.bnvTrainerSono,
+          testo: l10n.sonoTrainerSotto,
+          scelta: trainer == 'sono',
+          onTap: () => setState(() => trainer = 'sono'),
+        ),
+        if (trainer == 'ho' || trainer == 'sono') ...[
           const SizedBox(height: 8),
-          Text(l10n.bnvTrainerSpiega, style: t.bodyMedium),
+          Text(
+            trainer == 'ho' ? l10n.bnvTrainerSpiega : l10n.bnvTrainerSonoSpiega,
+            style: t.bodyMedium,
+          ),
         ],
       ],
     ),
