@@ -585,16 +585,19 @@ class MainActivity : FlutterFragmentActivity() {
                         startActivity(Intent.createChooser(invio, call.argument<String>("titolo")))
                         result.success(null)
                     }
+                    // Il file di una scheda aperto da un'altra app.
+                    "schedaCondivisa" -> result.success(ApriSchedaActivity.prendi())
+                    // Un'immagine, o il file di una scheda ("tipo").
                     "condividiImmagine" -> {
                         // Solo file della cartella cache/condivisi.
                         val cartella = java.io.File(cacheDir, "condivisi").canonicalFile
                         val file = java.io.File(call.argument<String>("percorso").orEmpty()).canonicalFile
                         if (file.parentFile != cartella || !file.exists()) {
-                            result.error("file", "Immagine non trovata", null)
+                            result.error("file", "File non trovato", null)
                         } else {
                             val uri = FileProvider.getUriForFile(this@MainActivity, "$packageName.condivisi", file)
                             val invio = Intent(Intent.ACTION_SEND)
-                                .setType("image/png")
+                                .setType(call.argument<String>("tipo") ?: "image/png")
                                 .putExtra(Intent.EXTRA_STREAM, uri)
                                 .addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
                             call.argument<String>("testo")?.takeIf { it.isNotEmpty() }?.let {
@@ -825,6 +828,7 @@ class MainActivity : FlutterFragmentActivity() {
         // Pulsante ▶ del widget con l'app già aperta: parte l'allenamento di oggi.
         if (azioneDi(intent) == WidgetOggi.AZIONE_AVVIA) canale?.invokeMethod("avviaDaWidget", null)
         testoDi(intent)?.let { canale?.invokeMethod("testoCondiviso", it) }
+        if (intent.action == ApriSchedaActivity.AZIONE) canale?.invokeMethod("schedaCondivisa", null)
     }
 
     private fun ingressoAgente() = "$packageName.RiceviDaAgente"

@@ -27,6 +27,7 @@ import 'screens/benvenuto_screen.dart';
 import 'screens/privacy_screen.dart';
 import 'screens/calendar_screen.dart';
 import 'screens/profile_screen.dart';
+import 'screens/schede_screen.dart';
 import 'screens/progress_screen.dart';
 import 'screens/tour.dart';
 import 'tema.dart';
@@ -147,6 +148,7 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       _apriPrivacy,
       avviaDaWidget: _avviaOggi,
       testoCondiviso: _daAgente,
+      schedaCondivisa: _apriSchedaRicevuta,
     );
     // L'installatore di Android ha annullato o non è riuscito.
     esitoAggiornamento = (esito) {
@@ -201,10 +203,21 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       await _proponiRipresa(interrotto);
     }
     // Prima apertura: domande semplici e il piano è pronto.
+    // Chi ha installato l'app per la scheda del suo trainer la trova subito
+    // dopo.
+    _prontoPerSchede = true;
     if (state.primaVolta && mounted) {
-      Navigator.of(
-        context,
-      ).push(MaterialPageRoute(builder: (_) => BenvenutoScreen(state: state)));
+      unawaited(
+        Navigator.of(context)
+            .push(
+              MaterialPageRoute<void>(
+                builder: (_) => BenvenutoScreen(state: state),
+              ),
+            )
+            .then((_) => _apriSchedaRicevuta()),
+      );
+    } else {
+      unawaited(_apriSchedaRicevuta());
     }
     // All'apertura sincronizza solo se Health Connect è già collegato:
     // nessuna richiesta di permessi senza che l'utente lo chieda.
@@ -333,6 +346,18 @@ class _HomePageState extends State<HomePage> with WidgetsBindingObserver {
       ScaffoldMessenger.of(context)
           .showSnackBar(avviso(content: Text(l10n.rispostaRicevutaTroviCoach)));
     }
+  }
+
+  /// Falso finché i dati non sono caricati e i termini accettati: una scheda
+  /// arrivata prima aspetta.
+  bool _prontoPerSchede = false;
+
+  /// La scheda aperta da un'altra app (WhatsApp…): si vede prima di salvarla.
+  Future<void> _apriSchedaRicevuta() async {
+    if (!_prontoPerSchede) return;
+    final testo = await Condivisione.schedaRicevuta();
+    if (testo == null || !mounted) return;
+    apriSchedaDaTesto(context, state, testo);
   }
 
   void _apriPrivacy() {

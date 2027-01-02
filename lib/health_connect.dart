@@ -376,6 +376,7 @@ class HealthConnectService {
     void Function() apri, {
     void Function()? avviaDaWidget,
     void Function(String testo)? testoCondiviso,
+    void Function()? schedaCondivisa,
   }) {
     _canale.setMethodCallHandler((call) async {
       if (call.method == 'apriPrivacy') apri();
@@ -384,6 +385,7 @@ class HealthConnectService {
       if (call.method == 'esitoAggiornamento' && call.arguments is String) {
         esitoAggiornamento?.call(call.arguments as String);
       }
+      if (call.method == 'schedaCondivisa') schedaCondivisa?.call();
       if (call.method == 'testoCondiviso' && call.arguments is String) {
         testoCondiviso?.call(call.arguments as String);
       }

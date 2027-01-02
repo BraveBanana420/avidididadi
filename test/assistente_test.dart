@@ -289,8 +289,11 @@ poi allunghiamo il lungo:
         tipo: 'Lungo',
         durataMin: 65,
         distanzaKm: 10.96,
+        cadenzaMedia: 85,
       );
       final c = contesto([fatta]);
+      expect(c, contains('cadenza 170 passi al minuto'));
+      expect(c, isNot(contains('85 rpm')));
       expect('10.96 km'.allMatches(c).length, 1);
       expect(c, contains('già comprese nei suoi km e minuti'));
       expect(c, contains('GIÀ FATTA'));

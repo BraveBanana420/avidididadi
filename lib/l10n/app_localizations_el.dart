@@ -5257,6 +5257,176 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String get importaScheda => 'Εισαγωγή προγράμματος';
+
+  @override
+  String get importaSchedaSpiega =>
+      'Σου έστειλαν ένα; Πάτησέ το στη συνομιλία και άνοιξέ το με το Avidididadi, ή αποθήκευσέ το και διάλεξε εδώ το αρχείο.';
+
+  @override
+  String get condividiScheda => 'Κοινοποίηση προγράμματος';
+
+  @override
+  String get schedaCondivisaTesto =>
+      'Ορίστε το πρόγραμμά σου. Άνοιξε το αρχείο με το Avidididadi, ή στην εφαρμογή πήγαινε στο Προφίλ → Τα προγράμματά μου → Εισαγωγή προγράμματος.';
+
+  @override
+  String get schedaRicevuta =>
+      'Έλαβες ένα πρόγραμμα: έλεγξε ημέρες, διάρκεια και κιλά και μετά αποθήκευσέ το στο τέλος.';
+
+  @override
+  String schedaRicevutaSostituisce(Object p0) {
+    return 'Όσο ισχύει, παίρνει τη θέση του \"$p0\".';
+  }
+
+  @override
+  String get fileNonScheda => 'Το αρχείο δεν είναι πρόγραμμα του Avidididadi.';
+
+  @override
+  String get schedaRiempieCalendario =>
+      'Διάλεξε τις ημέρες: οι προπονήσεις μπαίνουν μόνες τους στο ημερολόγιο, μέχρι το τέλος του προγράμματος.';
+
+  @override
+  String get bnvTrainerTitolo => 'Έχεις προσωπικό προπονητή;';
+
+  @override
+  String get bnvTrainerAiuto =>
+      'Αν τις προπονήσεις σου τις γράφει προπονητής, η εφαρμογή ακολουθεί το πρόγραμμά του.';
+
+  @override
+  String get bnvTrainerNo => 'Όχι, προπονούμαι χωρίς προπονητή';
+
+  @override
+  String get bnvTrainerNoAiuto => 'Το πρόγραμμα το ετοιμάζει η εφαρμογή';
+
+  @override
+  String get bnvTrainerSi => 'Ναι, έχω προσωπικό προπονητή';
+
+  @override
+  String get bnvTrainerSiAiuto => 'Χρησιμοποιώ το δικό του πρόγραμμα';
+
+  @override
+  String get bnvTrainerSpiega =>
+      'Η εφαρμογή δεν ετοιμάζει πρόγραμμα. Αν σου έστειλε ένα, για παράδειγμα στο WhatsApp, μπορείς να το εισαγάγεις τώρα· αλλιώς το προσθέτεις όποτε θέλεις από Προφίλ → Τα προγράμματά μου.';
+
+  @override
+  String get bnvTrainerDopo => 'Όχι τώρα';
+
+  @override
+  String get trainerAspettaScheda =>
+      'Το ημερολόγιο περιμένει το πρόγραμμα του προπονητή σου: εισήγαγέ το ή γράψε το. Αν προτιμάς, το φτιάχνει η εφαρμογή.';
+
+  @override
+  String get sonoTrainer => 'Είμαι προσωπικός προπονητής';
+
+  @override
+  String get sonoTrainerSotto => 'Γράφω προγράμματα για τους πελάτες μου';
+
+  @override
+  String get schedeClienti => 'Τα προγράμματα των πελατών';
+
+  @override
+  String get schedeClientiSotto =>
+      'Γράψ\' τα και στείλ\' τα, χωρίς να αγγίξεις τα δικά σου';
+
+  @override
+  String get schedeClientiAiuto =>
+      'Εδώ γράφεις τα προγράμματα των πελατών σου και τα στέλνεις με WhatsApp ή άλλη εφαρμογή. Δεν μπαίνουν στο ημερολόγιό σου και δεν αλλάζουν τα δικά σου.';
+
+  @override
+  String get schedaClienteInvia => 'Αποθήκευση και αποστολή';
+
+  @override
+  String get schedaClienteEsempio => 'Π.χ. Άννα, όγκος';
+
+  @override
+  String get schedaClienteGiorni =>
+      'Διάλεξε τις ημέρες για κάθε προπόνηση: ο πελάτης τις βρίσκει έτσι στο ημερολόγιό του και μπορεί να τις αλλάξει.';
+
+  @override
+  String get schedaClienteInizio =>
+      'Ξεκινά την ημέρα που θα το αποθηκεύσει ο πελάτης.';
+
+  @override
+  String get schedaSalvaClienti => 'Αποθήκευση στα προγράμματα πελατών';
+
+  @override
+  String get schedaScegliGiorno =>
+      'Διάλεξε τουλάχιστον μία ημέρα της εβδομάδας.';
+
+  @override
+  String get bnvTrainerSono => 'Είμαι εγώ προσωπικός προπονητής';
+
+  @override
+  String get bnvTrainerSonoSpiega =>
+      'Θα βρεις τα προγράμματα των πελατών στο Προφίλ, κάτω από Τα προγράμματά μου. Αν προπονείσαι κι εσύ, η εφαρμογή μπορεί να σου ετοιμάσει πρόγραμμα.';
+
+  @override
+  String get bnvTrainerAnchePerMe => 'Θέλω πρόγραμμα και για μένα';
+
+  @override
+  String get trainerCalendarioVuoto =>
+      'Το ημερολόγιό σου είναι άδειο: γράψε ένα πρόγραμμα για σένα ή άφησε την εφαρμογή να το ετοιμάσει.';
+
+  @override
+  String get schedaUnaSettimana => '1 εβδομάδα';
+
+  @override
+  String schedaSettimane(Object p0) {
+    return '$p0 εβδομάδες';
+  }
+
+  @override
+  String get schedaMenoSettimane => 'Μία εβδομάδα λιγότερο';
+
+  @override
+  String get schedaPiuSettimane => 'Μία εβδομάδα περισσότερο';
+
+  @override
+  String get pianoNuovoSchede =>
+      'Οι ημέρες του γραπτού σου προγράμματος δεν αλλάζουν.';
+
+  @override
+  String get invitoTrainerInizio => 'Ξεκινάμε!';
+
+  @override
+  String invitoTrainerBravo(Object p0) {
+    return 'Εξαιρετική δουλειά: $p0 προπονήσεις τους τελευταίους 3 μήνες!';
+  }
+
+  @override
+  String get invitoTrainerTesto =>
+      'Μπορείς να συνεχίσεις μόνος ή μόνη σου. Όμως καμία εφαρμογή δεν αντικαθιστά έναν προσωπικό προπονητή, που σε βλέπει, σε διορθώνει και σε ξέρει: αν μπορείς, συνεργάσου με κάποιον. Τα προγράμματά του ανοίγουν κι εδώ.';
+
+  @override
+  String get invitoTrainerOk => 'Κατάλαβα';
+
+  @override
+  String get ruoloTrainer => 'Προσωπικός προπονητής';
+
+  @override
+  String get ruoloTrainerNo => 'Προπονούμαι χωρίς προπονητή';
+
+  @override
+  String get ruoloTrainerNoSotto =>
+      'Το πρόγραμμα το ετοιμάζει η εφαρμογή ή το γράφω εγώ';
+
+  @override
+  String get ruoloTrainerHo => 'Έχω προσωπικό προπονητή';
+
+  @override
+  String get ruoloTrainerHoSotto =>
+      'Τα προγράμματα που εισάγω μπαίνουν απευθείας στο ημερολόγιο';
+
+  @override
+  String get ruoloTrainerSonoSotto =>
+      'Γράφω προγράμματα για τους πελάτες μου, χωριστά από τα δικά μου';
+
+  @override
+  String get ruoloTrainerResta =>
+      'Μπορείς να το αλλάξεις όποτε θέλεις: το ημερολόγιο και τα προγράμματα μένουν όπως είναι.';
+
+  @override
   String get mieSchede => 'Τα προγράμματά μου';
 
   @override

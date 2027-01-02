@@ -7554,6 +7554,213 @@
       }
     }
   },
+  "importaScheda": "Importa una scheda",
+  "@importaScheda": {
+    "description": "screens/schede_screen.dart"
+  },
+  "importaSchedaSpiega": "Te ne hanno mandata una? Toccala nella chat e aprila con Avidididadi, oppure salvala e scegli qui il file.",
+  "@importaSchedaSpiega": {
+    "description": "screens/schede_screen.dart"
+  },
+  "condividiScheda": "Condividi la scheda",
+  "@condividiScheda": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaCondivisaTesto": "Ecco la tua scheda. Apri il file con Avidididadi, oppure nell'app vai su Profilo → Le mie schede → Importa una scheda.",
+  "@schedaCondivisaTesto": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaRicevuta": "Scheda ricevuta: controlla giorni, durata e pesi, poi salvala in fondo.",
+  "@schedaRicevuta": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaRicevutaSostituisce": "Finché vale, prende il posto di \"{p0}\".",
+  "@schedaRicevutaSostituisce": {
+    "description": "screens/schede_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "fileNonScheda": "Il file non è una scheda di Avidididadi.",
+  "@fileNonScheda": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaRiempieCalendario": "Scegli i giorni: gli allenamenti si mettono da soli nel calendario, fino alla fine della scheda.",
+  "@schedaRiempieCalendario": {
+    "description": "screens/schede_screen.dart"
+  },
+  "bnvTrainerTitolo": "Hai un personal trainer?",
+  "@bnvTrainerTitolo": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "bnvTrainerAiuto": "Se gli allenamenti te li scrive un trainer, l'app segue la sua scheda.",
+  "@bnvTrainerAiuto": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "bnvTrainerNo": "No, mi alleno per conto mio",
+  "@bnvTrainerNo": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "bnvTrainerNoAiuto": "Il piano lo prepara l'app",
+  "@bnvTrainerNoAiuto": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "bnvTrainerSi": "Sì, ho un personal trainer",
+  "@bnvTrainerSi": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "bnvTrainerSiAiuto": "Uso la sua scheda",
+  "@bnvTrainerSiAiuto": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "bnvTrainerSpiega": "L'app non prepara nessun piano. Se ti ha mandato la scheda, per esempio su WhatsApp, puoi importarla adesso; altrimenti la aggiungi quando vuoi da Profilo → Le mie schede.",
+  "@bnvTrainerSpiega": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "bnvTrainerDopo": "Non adesso",
+  "@bnvTrainerDopo": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "trainerAspettaScheda": "Il calendario aspetta la scheda del tuo trainer: importala o scrivila. Se preferisci, il piano lo crea l'app.",
+  "@trainerAspettaScheda": {
+    "description": "screens/schede_screen.dart"
+  },
+  "sonoTrainer": "Sono un personal trainer",
+  "@sonoTrainer": {
+    "description": "screens/schede_screen.dart"
+  },
+  "sonoTrainerSotto": "Scrivo le schede per i miei clienti",
+  "@sonoTrainerSotto": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedeClienti": "Le schede dei clienti",
+  "@schedeClienti": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedeClientiSotto": "Scrivile e mandale, senza toccare le tue",
+  "@schedeClientiSotto": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedeClientiAiuto": "Qui scrivi le schede per i tuoi clienti e le mandi con WhatsApp o un'altra app. Non entrano nel tuo calendario e non cambiano le tue schede.",
+  "@schedeClientiAiuto": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaClienteInvia": "Salva e invia al cliente",
+  "@schedaClienteInvia": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaClienteEsempio": "Es. Anna, massa",
+  "@schedaClienteEsempio": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaClienteGiorni": "Scegli i giorni della settimana per ogni allenamento: il cliente li trova così nel suo calendario e può cambiarli.",
+  "@schedaClienteGiorni": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaClienteInizio": "Parte dal giorno in cui il cliente la salva.",
+  "@schedaClienteInizio": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaSalvaClienti": "Salva tra le schede dei clienti",
+  "@schedaSalvaClienti": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaScegliGiorno": "Scegli almeno un giorno della settimana.",
+  "@schedaScegliGiorno": {
+    "description": "screens/schede_screen.dart"
+  },
+  "bnvTrainerSono": "Sono io un personal trainer",
+  "@bnvTrainerSono": {
+    "description": "screens/schede_screen.dart"
+  },
+  "bnvTrainerSonoSpiega": "Trovi le schede dei clienti nel Profilo, sotto Le mie schede. Se ti alleni anche tu, l'app può prepararti un piano.",
+  "@bnvTrainerSonoSpiega": {
+    "description": "screens/schede_screen.dart"
+  },
+  "bnvTrainerAnchePerMe": "Voglio anche un piano per me",
+  "@bnvTrainerAnchePerMe": {
+    "description": "screens/schede_screen.dart"
+  },
+  "trainerCalendarioVuoto": "Il tuo calendario è vuoto: scrivi una scheda per te o fatti preparare un piano dall'app.",
+  "@trainerCalendarioVuoto": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaUnaSettimana": "1 settimana",
+  "@schedaUnaSettimana": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaSettimane": "{p0} settimane",
+  "@schedaSettimane": {
+    "description": "screens/schede_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "schedaMenoSettimane": "Una settimana in meno",
+  "@schedaMenoSettimane": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaPiuSettimane": "Una settimana in più",
+  "@schedaPiuSettimane": {
+    "description": "screens/schede_screen.dart"
+  },
+  "pianoNuovoSchede": "I giorni della tua scheda non cambiano.",
+  "@pianoNuovoSchede": {
+    "description": "screens/schede_screen.dart"
+  },
+  "invitoTrainerInizio": "Si parte!",
+  "@invitoTrainerInizio": {
+    "description": "screens/calendar_screen.dart"
+  },
+  "invitoTrainerBravo": "Ottimo lavoro: {p0} allenamenti negli ultimi 3 mesi!",
+  "@invitoTrainerBravo": {
+    "description": "screens/calendar_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "invitoTrainerTesto": "Puoi andare avanti in autonomia. Però nessuna app può sostituire un personal trainer, che ti guarda mentre ti alleni, ti corregge e ti conosce: se puoi, fatti seguire. Le sue schede si aprono anche qui.",
+  "@invitoTrainerTesto": {
+    "description": "screens/calendar_screen.dart"
+  },
+  "invitoTrainerOk": "Ho capito",
+  "@invitoTrainerOk": {
+    "description": "screens/calendar_screen.dart"
+  },
+  "ruoloTrainer": "Personal trainer",
+  "@ruoloTrainer": {
+    "description": "screens/profile_screen.dart"
+  },
+  "ruoloTrainerNo": "Mi alleno per conto mio",
+  "@ruoloTrainerNo": {
+    "description": "screens/profile_screen.dart"
+  },
+  "ruoloTrainerNoSotto": "Il piano lo prepara l'app, o scrivo io le mie schede",
+  "@ruoloTrainerNoSotto": {
+    "description": "screens/profile_screen.dart"
+  },
+  "ruoloTrainerHo": "Ho un personal trainer",
+  "@ruoloTrainerHo": {
+    "description": "screens/profile_screen.dart"
+  },
+  "ruoloTrainerHoSotto": "Le schede che importo vanno da sole nel calendario",
+  "@ruoloTrainerHoSotto": {
+    "description": "screens/profile_screen.dart"
+  },
+  "ruoloTrainerSonoSotto": "Scrivo le schede per i miei clienti, separate dalle mie",
+  "@ruoloTrainerSonoSotto": {
+    "description": "screens/profile_screen.dart"
+  },
+  "ruoloTrainerResta": "Puoi cambiarlo quando vuoi: calendario e schede restano come sono.",
+  "@ruoloTrainerResta": {
+    "description": "screens/profile_screen.dart"
+  },
   "mieSchede": "Le mie schede",
   "@mieSchede": {
     "description": "screens/profile_screen.dart"

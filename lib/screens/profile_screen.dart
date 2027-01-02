@@ -115,6 +115,52 @@ class ProfileScreen extends StatelessWidget {
     await state.salvaMisura(campo, v);
   }
 
+  /// Nome e spiegazione di ogni scelta sul personal trainer.
+  Map<String, (String, String)> get _ruoli => {
+    'no': (l10n.ruoloTrainerNo, l10n.ruoloTrainerNoSotto),
+    'ho': (l10n.ruoloTrainerHo, l10n.ruoloTrainerHoSotto),
+    'sono': (l10n.sonoTrainer, l10n.ruoloTrainerSonoSotto),
+  };
+
+  Future<void> _scegliRuolo(BuildContext context) async {
+    final scelto = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true, // con i caratteri grandi serve più spazio
+      builder: (c) => SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              RadioGroup<String>(
+                groupValue: state.profilo.ruoloTrainer,
+                onChanged: (r) => Navigator.pop(c, r),
+                child: Column(
+                  children: [
+                    for (final e in _ruoli.entries)
+                      RadioListTile<String>(
+                        value: e.key,
+                        title: Text(e.value.$1),
+                        subtitle: Text(e.value.$2),
+                      ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+                child: Text(
+                  l10n.ruoloTrainerResta,
+                  style: Theme.of(c).textTheme.bodySmall,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (scelto != null) await state.impostaRuoloTrainer(scelto);
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -291,26 +337,33 @@ class ProfileScreen extends StatelessWidget {
                           CreaPianoScreen(state: state),
                           evidenza: true,
                         ),
-                        // Versione semplice: niente schede del personal trainer.
-                        if (p.modoAvanzato)
-                          voce(
-                            Icons.assignment_rounded,
-                            l10n.mieSchede,
-                            state.schedeAttive.isEmpty
-                                ? l10n.schedePersonalTrainerO
-                                : l10n.corso(
-                                    state.schedeAttive
-                                        .map(
-                                          (s) => s.nome.isEmpty
-                                              ? mostra(s.sport)
-                                              : s.nome,
-                                        )
-                                        .join(', '),
-                                  ),
-                            SchedeScreen(state: state),
-                          ),
+                        // Anche nella versione semplice: chi segue un personal
+                        // trainer la cerca qui, con o senza sensori.
+                        voce(
+                          Icons.assignment_rounded,
+                          l10n.mieSchede,
+                          state.schedeAttive.isEmpty
+                              ? l10n.schedePersonalTrainerO
+                              : l10n.corso(
+                                  state.schedeAttive
+                                      .map(
+                                        (s) => s.nome.isEmpty
+                                            ? mostra(s.sport)
+                                            : s.nome,
+                                      )
+                                      .join(', '),
+                                ),
+                          SchedeScreen(state: state),
+                        ),
                       ],
                     ),
+                    if (p.sonoTrainer)
+                      voce(
+                        Icons.groups_rounded,
+                        l10n.schedeClienti,
+                        l10n.schedeClientiSotto,
+                        SchedeScreen(state: state, clienti: true),
+                      ),
                     voce(
                       Icons.fitness_center_rounded,
                       l10n.miaAttrezzatura,
@@ -402,6 +455,12 @@ class ProfileScreen extends StatelessWidget {
                       l10n.mieiSensori,
                       l10n.fasciaCardioRulloSensori,
                       SensoriScreen(state: state),
+                    ),
+                    RigaPulse(
+                      segno: const IconaQuadrata(Icons.groups_rounded),
+                      titolo: l10n.ruoloTrainer,
+                      sottotitolo: _ruoli[p.ruoloTrainer]!.$1,
+                      onTap: () => _scegliRuolo(context),
                     ),
                     RigaPulse(
                       segno: const IconaQuadrata(Icons.speed_rounded),

@@ -48,6 +48,7 @@ import 'llm.dart';
 import 'attivita.dart';
 import 'modifica_sessione.dart';
 import 'models.dart';
+import 'motivazione.dart';
 import 'navigazione.dart';
 import 'obiettivo.dart';
 import 'percorso.dart';
@@ -122,6 +123,8 @@ class AppState extends ChangeNotifier {
   List<SedutaArrampicata> arrampicate = []; // vie, blocchi e gradi
   List<SedutaNuoto> nuotate = []; // vasche e tempi scritti a mano
   List<Scheda> schede = []; // schede scritte a mano (personal trainer)
+  // Le schede che un trainer scrive per i clienti: mai nel suo calendario.
+  List<Scheda> schedeClienti = [];
   List<GiornoRecupero> recupero = []; // FC a riposo, HRV e sonno, per giorno
   ConfigAssistente assistente = ConfigAssistente();
   List<MessaggioChat> chat = []; // solo in memoria: si azzera alla chiusura
@@ -313,6 +316,10 @@ class AppState extends ChangeNotifier {
     schede = schedeDa(
       await Storage.readTabella('schede.csv'),
       await Storage.readTabella('schede_esercizi.csv'),
+    );
+    schedeClienti = schedeDa(
+      await Storage.readTabella('schede_clienti.csv'),
+      await Storage.readTabella('schede_clienti_esercizi.csv'),
     );
     await _caricaBrick();
     await _caricaCircuiti();
@@ -601,7 +608,13 @@ class AppState extends ChangeNotifier {
   Future<void> _generaFino(DateTime ini, DateTime fine) async {
     await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
     final passate = piano.where((r) => r.data.isBefore(ini));
-    piano = [...passate, ...generaPianoFino(settimana, ini, fine)];
+    piano = conGiorniDelleSchede(
+      prima: piano,
+      nuovo: [...passate, ...generaPianoFino(settimana, ini, fine)],
+      schede: schede,
+      da: ini,
+      decideLei: profilo.trainer,
+    );
     await Storage.writePiano(piano);
     _ricombina(); // il tipo delle corse svolte può venire dal piano
     await _aggiornaForza();
@@ -1001,6 +1014,35 @@ class AppState extends ChangeNotifier {
     await salvaProfilo();
   }
 
+  /// Prime domande per chi ha un personal trainer: l'app non prepara nessuna
+  /// seduta (e toglie quelle preparate prima), ci pensano le schede.
+  /// Anche per chi è lui il trainer ([sonoTrainer]) e non vuole un piano suo.
+  Future<void> configuraConTrainer({
+    required String nome,
+    bool sonoTrainer = false,
+  }) async {
+    final oggi = soloData(DateTime.now());
+    if (primaVolta) profilo.avanzata = 'no';
+    if (nome.trim().isNotEmpty) profilo.nome = nome.trim();
+    profilo
+      ..benvenuto = true
+      ..trainer = !sonoTrainer
+      ..sonoTrainer = sonoTrainer
+      ..soloSchede = true;
+    await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
+    if (profilo.obiettivo.isNotEmpty) await disattivaForza();
+    if (profilo.sportGenerati.isNotEmpty) await creaPianoEndurance({});
+    settimana = [];
+    piano = [
+      for (final r in piano)
+        if (r.data.isBefore(oggi) || sessioni.any((s) => s.data == r.data)) r,
+    ];
+    await _calendarioDaSchede({for (final s in schede) s.sport});
+    await _aggiornaForza();
+    await _aggiornaEndurance();
+    notifyListeners();
+  }
+
   /// Configurazione guidata: settimana tipo, piano di [settimane] settimane e
   /// sedute pronte per gli sport scelti. Restituisce quante sedute ci sono da oggi.
   /// Con [daOggi] ("Inizia oggi") i giorni sono dal lunedì al venerdì e la
@@ -1030,7 +1072,15 @@ class AppState extends ChangeNotifier {
     }
     if (nome.trim().isNotEmpty) profilo.nome = nome.trim();
     profilo.benvenuto = true;
-    profilo.attivita = sport.toSet();
+    final inCorso = [
+      for (final s in schede)
+        if (!s.archiviata && !s.finita(oggi)) s,
+    ];
+    // Chi ha un trainer lo ha ancora: la prossima scheda va da sola nel
+    // calendario.
+    profilo.trainer = profilo.trainer && nuovo;
+    profilo.soloSchede = false;
+    profilo.attivita = {...sport, for (final s in inCorso) normSport(s.sport)};
     profilo.daZero = livello == 'principiante';
     if (nuovo) {
       profilo
@@ -1075,8 +1125,24 @@ class AppState extends ChangeNotifier {
     if (resistenza.isNotEmpty || profilo.sportGenerati.isNotEmpty) {
       await creaPianoEndurance(resistenza);
     }
+    if (inCorso.isNotEmpty) {
+      // Spegnendo uno sport si tolgono anche i passi delle sue schede.
+      await _aggiornaForza();
+      await _aggiornaEndurance();
+    }
     notifyListeners();
     return piano.where((r) => !r.data.isBefore(oggi)).length;
+  }
+
+  /// Ha un trainer, lo è o nessuna delle due ([Profilo.ruoloTrainer]): può
+  /// cambiare negli anni. Calendario e schede, anche dei clienti, restano.
+  Future<void> impostaRuoloTrainer(String ruolo) async {
+    profilo
+      ..trainer = ruolo == 'ho'
+      ..sonoTrainer = ruolo == 'sono';
+    // Niente ricalcolo delle sedute: cambia solo il Profilo.
+    await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
+    notifyListeners();
   }
 
   /// Funzioni avanzate (zone, watt, sensori, intervals.icu) in vista o no.
@@ -1090,6 +1156,29 @@ class AppState extends ChangeNotifier {
     profilo.consigli = acceso;
     profilo.consigliChiusi = null;
     // Niente ricalcolo delle sedute: cambia solo Oggi.
+    await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
+    notifyListeners();
+  }
+
+  /// Il promemoria del personal trainer ([invitoTrainer]), solo a chi si allena
+  /// per conto suo: non a chi ha un trainer o lo è.
+  int? get invitoTrainerOggi =>
+      primaVolta || profilo.trainer || profilo.sonoTrainer
+      ? null
+      : invitoTrainer(
+          sessioni: sessioni,
+          oggi: DateTime.now(),
+          prossimo: profilo.prossimoInvitoTrainer,
+        );
+
+  /// Letto: torna tra tre mesi.
+  Future<void> chiudiInvitoTrainer() async {
+    final o = soloData(DateTime.now());
+    profilo.prossimoInvitoTrainer = DateTime(
+      o.year,
+      o.month + mesiInvitoTrainer,
+      o.day,
+    );
     await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
     notifyListeners();
   }
@@ -3885,17 +3974,95 @@ class AppState extends ChangeNotifier {
 
   /// Salva una scheda nuova o modificata e rifà le sedute di forza da oggi.
   Future<void> salvaScheda(Scheda s) async {
+    final prima = schede.where((x) => x.id == s.id).firstOrNull;
+    // Una scheda finita non ha più giorni nel calendario: archiviarla non
+    // deve togliere le sedute dell'app.
+    final chiusa =
+        s.archiviata && (prima?.finita(soloData(DateTime.now())) ?? false);
     schede = [...schede.where((x) => x.id != s.id), s]
       ..sort((a, b) => a.inizio.compareTo(b.inizio));
     await _salvaSchede();
+    if (calendarioDalleSchede &&
+        !chiusa &&
+        (prima == null || !stessiGiorniSchede(prima, s))) {
+      if (settimana.isEmpty && piano.isEmpty && !profilo.soloSchede) {
+        profilo.soloSchede = true;
+        await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
+      }
+      await _calendarioDaSchede({s.sport});
+    }
     await _aggiornaForza();
     await _aggiornaEndurance(); // le schede di corsa, bici e nuoto
     notifyListeners();
   }
 
+  /// Sono le schede a riempire il calendario: per chi segue un trainer, o
+  /// quando non c'è ancora niente (altrimenti la scheda non si vedrebbe mai).
+  bool get calendarioDalleSchede =>
+      profilo.trainer ||
+      profilo.soloSchede ||
+      (settimana.isEmpty && piano.isEmpty);
+
+  Future<void> _calendarioDaSchede(Set<String> sport) async {
+    final oggi = soloData(DateTime.now());
+    final fine = finePiano(oggi, profilo.pianoSettimane); // esclusa
+    for (final sp in sport) {
+      final r = calendarioDaSchede(
+        schede: schede,
+        sport: sp,
+        settimana: settimana,
+        piano: piano,
+        oggi: oggi,
+        senzaFine: DateTime(fine.year, fine.month, fine.day - 1),
+        fatti: (d) =>
+            sessioni.any((x) => x.data == d && stessoSport(x.sport, sp)),
+      );
+      settimana = r.settimana;
+      piano = r.piano;
+    }
+    await Storage.writeSettimana(settimana);
+    await Storage.writePiano(piano);
+    _ricombina();
+  }
+
+  /// Salva la scheda di un cliente: non tocca né le proprie né il calendario.
+  Future<void> salvaSchedaCliente(Scheda s) async {
+    final i = schedeClienti.indexWhere((x) => x.id == s.id);
+    schedeClienti = i < 0
+        ? [...schedeClienti, s]
+        : ([...schedeClienti]..[i] = s);
+    await _salvaSchedeClienti();
+  }
+
+  Future<void> eliminaSchedaCliente(String id) async {
+    schedeClienti = schedeClienti.where((x) => x.id != id).toList();
+    await _salvaSchedeClienti();
+  }
+
+  Future<void> _salvaSchedeClienti() async {
+    await Storage.write(
+      'schede_clienti.csv',
+      schedeHeader,
+      righeSchede(schedeClienti),
+    );
+    await Storage.write(
+      'schede_clienti_esercizi.csv',
+      schedeEserciziHeader,
+      righeEserciziSchede(schedeClienti),
+    );
+    notifyListeners();
+  }
+
   Future<void> eliminaScheda(String id) async {
+    final sport = {
+      for (final x in schede)
+        if (x.id == id && !x.finita(soloData(DateTime.now()))) x.sport,
+    };
     schede = schede.where((x) => x.id != id).toList();
     await _salvaSchede();
+    if (profilo.trainer || profilo.soloSchede) {
+      await _calendarioDaSchede(sport);
+    }
     await _aggiornaForza();
     await _aggiornaEndurance(); // le schede di corsa, bici e nuoto
     notifyListeners();

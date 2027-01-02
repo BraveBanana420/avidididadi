@@ -78,6 +78,30 @@ void main() {
     },
   );
 
+  // Caso reale: ChatGPT analizzava i dati e il blocco andava chiesto a parte.
+  test(
+    'il blocco è chiesto nella stessa risposta, all\'inizio e alla fine',
+    () {
+      final dati = datiAgente(codice: codice, contesto: 'MIEI', oggi: oggi);
+      final inizio = messaggioInizialeAgente(
+        codice: codice,
+        contesto: 'MIEI',
+        oggi: oggi,
+      );
+      for (final m in [dati, inizio]) {
+        expect('nella STESSA risposta'.allMatches(m), hasLength(1));
+        expect(m.indexOf('COSA DEVI FARE'), lessThan(m.indexOf('MIEI\n')));
+        expect(
+          m.trim(),
+          endsWith('"Nessuna modifica da importare:" seguito dal perché.'),
+        );
+        expect(m, contains('DEVE finire con il blocco'));
+        expect(m, contains('spiegami sempre perché non c\'è'));
+      }
+      expect(istruzioniAgente(codice), contains('nella STESSA risposta'));
+    },
+  );
+
   test('il formato chiede un blocco solo e spiega "scambia"', () {
     final m = istruzioniAgente(codice);
     expect(m, contains('UN SOLO blocco'));

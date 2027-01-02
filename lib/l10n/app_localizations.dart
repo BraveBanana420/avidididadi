@@ -8672,6 +8672,294 @@ abstract class AppLocalizations {
   /// **'Forza: {p0}'**
   String forza(Object p0);
 
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Importa una scheda'**
+  String get importaScheda;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Te ne hanno mandata una? Toccala nella chat e aprila con Avidididadi, oppure salvala e scegli qui il file.'**
+  String get importaSchedaSpiega;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Condividi la scheda'**
+  String get condividiScheda;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Ecco la tua scheda. Apri il file con Avidididadi, oppure nell\'app vai su Profilo → Le mie schede → Importa una scheda.'**
+  String get schedaCondivisaTesto;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scheda ricevuta: controlla giorni, durata e pesi, poi salvala in fondo.'**
+  String get schedaRicevuta;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Finché vale, prende il posto di \"{p0}\".'**
+  String schedaRicevutaSostituisce(Object p0);
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Il file non è una scheda di Avidididadi.'**
+  String get fileNonScheda;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli i giorni: gli allenamenti si mettono da soli nel calendario, fino alla fine della scheda.'**
+  String get schedaRiempieCalendario;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Hai un personal trainer?'**
+  String get bnvTrainerTitolo;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Se gli allenamenti te li scrive un trainer, l\'app segue la sua scheda.'**
+  String get bnvTrainerAiuto;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'No, mi alleno per conto mio'**
+  String get bnvTrainerNo;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Il piano lo prepara l\'app'**
+  String get bnvTrainerNoAiuto;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Sì, ho un personal trainer'**
+  String get bnvTrainerSi;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Uso la sua scheda'**
+  String get bnvTrainerSiAiuto;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'L\'app non prepara nessun piano. Se ti ha mandato la scheda, per esempio su WhatsApp, puoi importarla adesso; altrimenti la aggiungi quando vuoi da Profilo → Le mie schede.'**
+  String get bnvTrainerSpiega;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Non adesso'**
+  String get bnvTrainerDopo;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Il calendario aspetta la scheda del tuo trainer: importala o scrivila. Se preferisci, il piano lo crea l\'app.'**
+  String get trainerAspettaScheda;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Sono un personal trainer'**
+  String get sonoTrainer;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scrivo le schede per i miei clienti'**
+  String get sonoTrainerSotto;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Le schede dei clienti'**
+  String get schedeClienti;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scrivile e mandale, senza toccare le tue'**
+  String get schedeClientiSotto;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Qui scrivi le schede per i tuoi clienti e le mandi con WhatsApp o un\'altra app. Non entrano nel tuo calendario e non cambiano le tue schede.'**
+  String get schedeClientiAiuto;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Salva e invia al cliente'**
+  String get schedaClienteInvia;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Es. Anna, massa'**
+  String get schedaClienteEsempio;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli i giorni della settimana per ogni allenamento: il cliente li trova così nel suo calendario e può cambiarli.'**
+  String get schedaClienteGiorni;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Parte dal giorno in cui il cliente la salva.'**
+  String get schedaClienteInizio;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Salva tra le schede dei clienti'**
+  String get schedaSalvaClienti;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli almeno un giorno della settimana.'**
+  String get schedaScegliGiorno;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Sono io un personal trainer'**
+  String get bnvTrainerSono;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Trovi le schede dei clienti nel Profilo, sotto Le mie schede. Se ti alleni anche tu, l\'app può prepararti un piano.'**
+  String get bnvTrainerSonoSpiega;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Voglio anche un piano per me'**
+  String get bnvTrainerAnchePerMe;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Il tuo calendario è vuoto: scrivi una scheda per te o fatti preparare un piano dall\'app.'**
+  String get trainerCalendarioVuoto;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'1 settimana'**
+  String get schedaUnaSettimana;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'{p0} settimane'**
+  String schedaSettimane(Object p0);
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Una settimana in meno'**
+  String get schedaMenoSettimane;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Una settimana in più'**
+  String get schedaPiuSettimane;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'I giorni della tua scheda non cambiano.'**
+  String get pianoNuovoSchede;
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Si parte!'**
+  String get invitoTrainerInizio;
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Ottimo lavoro: {p0} allenamenti negli ultimi 3 mesi!'**
+  String invitoTrainerBravo(Object p0);
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Puoi andare avanti in autonomia. Però nessuna app può sostituire un personal trainer, che ti guarda mentre ti alleni, ti corregge e ti conosce: se puoi, fatti seguire. Le sue schede si aprono anche qui.'**
+  String get invitoTrainerTesto;
+
+  /// screens/calendar_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Ho capito'**
+  String get invitoTrainerOk;
+
+  /// screens/profile_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Personal trainer'**
+  String get ruoloTrainer;
+
+  /// screens/profile_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Mi alleno per conto mio'**
+  String get ruoloTrainerNo;
+
+  /// screens/profile_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Il piano lo prepara l\'app, o scrivo io le mie schede'**
+  String get ruoloTrainerNoSotto;
+
+  /// screens/profile_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Ho un personal trainer'**
+  String get ruoloTrainerHo;
+
+  /// screens/profile_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Le schede che importo vanno da sole nel calendario'**
+  String get ruoloTrainerHoSotto;
+
+  /// screens/profile_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scrivo le schede per i miei clienti, separate dalle mie'**
+  String get ruoloTrainerSonoSotto;
+
+  /// screens/profile_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Puoi cambiarlo quando vuoi: calendario e schede restano come sono.'**
+  String get ruoloTrainerResta;
+
   /// screens/profile_screen.dart
   ///
   /// In it, this message translates to:

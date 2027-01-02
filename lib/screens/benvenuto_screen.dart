@@ -13,6 +13,7 @@ import '../widgets.dart';
 import '../l10n/lingua.dart';
 import '../l10n/vocabolario.dart';
 import 'attrezzatura_screen.dart';
+import 'schede_screen.dart';
 
 /// Configurazione guidata: scelti gli sport si parte subito ("Inizia oggi"),
 /// oppure si risponde a qualche domanda in più e il piano è su misura.
@@ -30,10 +31,10 @@ class BenvenutoScreen extends StatefulWidget {
 }
 
 class _BenvenutoScreenState extends State<BenvenutoScreen> {
-  static const _passi = 8;
+  static const _passi = 9;
   late final _pagine = PageController(initialPage: passo);
   late final _nome = TextEditingController(text: widget.state.profilo.nome);
-  late int passo = widget.nuovo ? 2 : 0;
+  late int passo = widget.nuovo ? 3 : 0;
   late final sport = <String>{
     if (widget.nuovo)
       for (final s in sportBenvenuto.keys)
@@ -47,6 +48,9 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
   late String livello = widget.nuovo && widget.state.profilo.livello.isNotEmpty
       ? widget.state.profilo.livello
       : 'principiante';
+  // 'no', 'ho' (ha un trainer), 'sono' (lo è); null = non detto,
+  // e si va avanti come chi si allena per conto suo
+  String? trainer;
   bool? orologio; // ha un orologio o una fascia? null = non ancora detto
   bool inCorso = false;
 
@@ -62,16 +66,16 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
     return n == 0 ? null : n.clamp(2, 6);
   }
 
-  /// Le pagine da mostrare: gli attrezzi solo a chi fa forza, nome e orologio
+  /// Le pagine da mostrare: gli attrezzi solo a chi fa forza, nome, trainer e orologio
   /// solo la prima volta.
   List<int> get _percorso => [
-    if (!widget.nuovo) ...[0, 1],
-    2,
+    if (!widget.nuovo) ...[0, 1, 2],
     3,
     4,
-    if (sport.contains('Forza')) 5,
-    if (!widget.nuovo) 6,
-    7,
+    5,
+    if (sport.contains('Forza')) 6,
+    if (!widget.nuovo) 7,
+    8,
   ];
   int get _dopo => _percorso[_percorso.indexOf(passo) + 1];
 
@@ -118,7 +122,7 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
       sportBenvenuto.length.isOdd && s == sportBenvenuto.keys.last;
 
   bool get _puoiAndare => switch (passo) {
-    2 => sport.isNotEmpty,
+    3 => sport.isNotEmpty,
     _ => true,
   };
 
@@ -138,6 +142,25 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
     navigator.pop();
   }
 
+  /// Con un personal trainer, o se lo si è, l'app non prepara niente. Con
+  /// [schede] si apre la loro pagina, altrimenti si va a Oggi.
+  Future<void> _conTrainer({required bool schede}) async {
+    final navigator = Navigator.of(context);
+    FocusScope.of(context).unfocus();
+    setState(() => inCorso = true);
+    final sono = trainer == 'sono';
+    await widget.state.configuraConTrainer(nome: _nome.text, sonoTrainer: sono);
+    if (schede) {
+      await navigator.pushReplacement(
+        MaterialPageRoute<void>(
+          builder: (_) => SchedeScreen(state: widget.state, clienti: sono),
+        ),
+      );
+    } else {
+      navigator.pop();
+    }
+  }
+
   /// Crea il piano con le risposte date. Con [subito] ("Inizia oggi") le
   /// altre domande si saltano: 30 minuti, livello principiante, tre giorni
   /// (o uno per sport) dal lunedì al venerdì, con la prima seduta già oggi.
@@ -146,6 +169,9 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
     final messenger = ScaffoldMessenger.of(context);
     FocusScope.of(context).unfocus();
     setState(() => inCorso = true);
+    if (!widget.nuovo) {
+      widget.state.profilo.sonoTrainer = trainer == 'sono';
+    }
     await widget.state.configuraDaZero(
       nome: _nome.text,
       sport: [
@@ -231,6 +257,7 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                       onSubmitted: (_) => _vai(2),
                     ),
                   ),
+                  _trainer(t),
                   _domanda(
                     t,
                     l10n.cosaTiPiacerebbeFare,
@@ -343,7 +370,34 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                         height: 60,
                         child: Center(child: CircularProgressIndicator()),
                       )
-                    : passo == 2 && sport.isNotEmpty && !widget.nuovo
+                    : passo == 2 && trainer != null && trainer != 'no'
+                    ? Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          PulsantePrincipale(
+                            onPressed: () => _conTrainer(schede: true),
+                            icona: trainer == 'sono'
+                                ? Icons.groups_rounded
+                                : Icons.file_open_rounded,
+                            testo: trainer == 'sono'
+                                ? l10n.schedeClienti
+                                : l10n.importaScheda,
+                          ),
+                          const SizedBox(height: 4),
+                          TextButton(
+                            onPressed: trainer == 'sono'
+                                ? () => _vai(3)
+                                : () => _conTrainer(schede: false),
+                            child: Text(
+                              trainer == 'sono'
+                                  ? l10n.bnvTrainerAnchePerMe
+                                  : l10n.bnvTrainerDopo,
+                            ),
+                          ),
+                        ],
+                      )
+                    : passo == 3 && sport.isNotEmpty && !widget.nuovo
                     // Scelti gli sport si può partire subito: le altre
                     // domande restano per chi vuole decidere tutto.
                     ? Column(
@@ -357,7 +411,7 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                           ),
                           const SizedBox(height: 4),
                           TextButton(
-                            onPressed: () => _vai(3),
+                            onPressed: () => _vai(4),
                             child: Text(l10n.primaScelgoGiorniDurata),
                           ),
                         ],
@@ -373,7 +427,7 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                             : Icons.arrow_forward_rounded,
                         testo: ultimo
                             ? l10n.creaMioPiano
-                            : passo == 2 && sport.isEmpty
+                            : passo == 3 && sport.isEmpty
                             ? l10n.scegliAlmenoUnoSport
                             : l10n.avanti,
                       ),
@@ -433,6 +487,43 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
       ),
     );
   }
+
+  /// Chi ha un personal trainer segue le sue schede: niente piano dell'app.
+  Widget _trainer(TextTheme t) => _domanda(
+    t,
+    l10n.bnvTrainerTitolo,
+    l10n.bnvTrainerAiuto,
+    Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _Scelta(
+          titolo: l10n.bnvTrainerNo,
+          testo: l10n.bnvTrainerNoAiuto,
+          scelta: trainer == 'no',
+          onTap: () => setState(() => trainer = 'no'),
+        ),
+        _Scelta(
+          titolo: l10n.bnvTrainerSi,
+          testo: l10n.bnvTrainerSiAiuto,
+          scelta: trainer == 'ho',
+          onTap: () => setState(() => trainer = 'ho'),
+        ),
+        _Scelta(
+          titolo: l10n.bnvTrainerSono,
+          testo: l10n.sonoTrainerSotto,
+          scelta: trainer == 'sono',
+          onTap: () => setState(() => trainer = 'sono'),
+        ),
+        if (trainer == 'ho' || trainer == 'sono') ...[
+          const SizedBox(height: 8),
+          Text(
+            trainer == 'ho' ? l10n.bnvTrainerSpiega : l10n.bnvTrainerSonoSpiega,
+            style: t.bodyMedium,
+          ),
+        ],
+      ],
+    ),
+  );
 
   /// Cosa si ha per la forza: senza, il piano sarebbe tutto a corpo libero
   /// anche per chi ha i manubri in casa.
@@ -541,7 +632,12 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
     return _domanda(
       t,
       nome.isEmpty ? l10n.eccoTuaSettimana : l10n.eccoTuaSettimana2(nome),
-      '$dura ${widget.nuovo ? l10n.pianoNuovoSostituisce : l10n.ogniGiornoNellaPagina}',
+      [
+        dura,
+        widget.nuovo ? l10n.pianoNuovoSostituisce : l10n.ogniGiornoNellaPagina,
+        if (widget.nuovo && widget.state.schedeAttive.isNotEmpty)
+          l10n.pianoNuovoSchede,
+      ].join(' '),
       Card(
         child: Column(
           children: [

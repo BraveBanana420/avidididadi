@@ -232,7 +232,12 @@ String contestoAllenamento({
         if (s.fcMedia > 0) 'FC media ${s.fcMedia}',
         if (s.fcMax > 0) 'FC max ${s.fcMax}',
         if (s.potenzaMedia > 0) '${s.potenzaMedia} W medi',
-        if (s.cadenzaMedia > 0) 'cadenza ${s.cadenzaMedia} rpm',
+        // Corsa e camminata in passi al minuto, come nell'app: l'orologio ne
+        // conta uno su due.
+        if (siCammina(s.sport))
+          ?_passiAlMinuto(s)
+        else if (s.cadenzaMedia > 0)
+          'cadenza ${s.cadenzaMedia} rpm',
         if (n != null && n.vasche > 0)
           '${n.vasche} vasche da ${n.lunghezzaM} m',
         if (n != null && n.passo100S > 0)
@@ -399,6 +404,9 @@ List<String> righeBlocchi(
   }
   return righe;
 }
+
+String? _passiAlMinuto(Sessione s) =>
+    cadenza(s) == null ? null : 'cadenza ${cadenza(s)} passi al minuto';
 
 String? _vuotoNull(String s) => s.isEmpty ? null : s;
 

@@ -89,6 +89,7 @@ Future<void> _preparaDati() async {
     ..garaData = DateTime(oggi.year, oggi.month, oggi.day + 146)
     ..garaTempoMin = 165;
   await s.salvaProfilo();
+  await s.chiudiInvitoTrainer(); // niente inviti nelle immagini
   // (giorni fa, sport, tipo, minuti, km, battito, fatica)
   const fatte = [
     (0, 'Corsa', 'Lungo', 95, 16.4, 146, 6.0), // fa scattare un consiglio
