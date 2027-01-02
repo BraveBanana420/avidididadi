@@ -232,7 +232,12 @@ String contestoAllenamento({
         if (s.fcMedia > 0) 'FC media ${s.fcMedia}',
         if (s.fcMax > 0) 'FC max ${s.fcMax}',
         if (s.potenzaMedia > 0) '${s.potenzaMedia} W medi',
-        if (s.cadenzaMedia > 0) 'cadenza ${s.cadenzaMedia} rpm',
+        // Corsa e camminata in passi al minuto, come nell'app: l'orologio ne
+        // conta uno su due.
+        if (siCammina(s.sport))
+          ?_passiAlMinuto(s)
+        else if (s.cadenzaMedia > 0)
+          'cadenza ${s.cadenzaMedia} rpm',
         if (n != null && n.vasche > 0)
           '${n.vasche} vasche da ${n.lunghezzaM} m',
         if (n != null && n.passo100S > 0)
@@ -284,6 +289,10 @@ String contestoAllenamento({
         if (r.tipo.isNotEmpty) r.tipo,
         '${r.durataMin} min',
         r.fascia.toLowerCase(),
+        // Senza, sembra un altro allenamento da aggiungere a quello svolto.
+        if (r.data == o &&
+            recenti.any((s) => s.data == o && stessoSport(s.sport, r.sport)))
+          'GIÀ FATTA: è tra le sessioni svolte, non contarla due volte',
       ].join(', '),
     );
   }
@@ -359,7 +368,8 @@ List<String> righeBlocchi(
   }
   righe.add(
     'Blocchi (durata fatta/prevista, metri, passo, watt medi/previsti, '
-    'FC media):',
+    'FC media). Sono le parti della seduta qui sopra, già comprese nei suoi '
+    'km e minuti: non sommarle al totale.',
   );
   final mostrati = blocchi.take(_maxBlocchi).toList();
   for (var n = 0; n < mostrati.length; n++) {
@@ -394,6 +404,9 @@ List<String> righeBlocchi(
   }
   return righe;
 }
+
+String? _passiAlMinuto(Sessione s) =>
+    cadenza(s) == null ? null : 'cadenza ${cadenza(s)} passi al minuto';
 
 String? _vuotoNull(String s) => s.isEmpty ? null : s;
 

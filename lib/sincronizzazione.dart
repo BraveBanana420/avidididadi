@@ -13,7 +13,9 @@ const pacchettoGarmin = 'com.garmin.android.apps.connectmobile';
 /// rilegge tutto lo storico, così le sessioni prima ignorate vengono recuperate.
 /// 2: "OTHER" di Garmin come Forza e titoli delle sessioni.
 /// 3: nuovo tentativo di lettura dei titoli.
-const versioneRegole = 5; // 5: camminata e attività libere
+/// 5: camminata e attività libere.
+/// 6: distanza, passi e calorie da un'app sola, non sommati tra più app.
+const versioneRegole = 6;
 
 bool _daFreeletics(String pacchetto) =>
     pacchetto.toLowerCase().contains('freeletics');
@@ -103,7 +105,9 @@ class RecordHc {
   final String nomeFonte;
   final DateTime inizio;
   final DateTime fine;
-  final double? distanzaM; // totali della sessione, se l'app li ha scritti
+  // Totali dati dal pacchetto health: sommano i dati di tutte le app, quindi
+  // possono essere doppi. Servono solo se mancano i singoli campioni.
+  final double? distanzaM;
   final double? calorie;
   final int? passi;
   final String titolo; // nome dato dall'app, es. "Milano - Fartlek FC"
@@ -139,7 +143,8 @@ class CampioneHc {
   final DateTime da;
   final DateTime a;
   final double valore;
-  const CampioneHc(this.da, this.a, this.valore);
+  final String origine; // pacchetto dell'app che l'ha scritto
+  const CampioneHc(this.da, this.a, this.valore, [this.origine = '']);
 }
 
 /// Le metriche lette nella finestra di una sessione, da qualunque app.
@@ -169,8 +174,66 @@ double _quota(CampioneHc c, DateTime da, DateTime a) {
   return dentro <= 0 ? 0 : dentro / durata;
 }
 
-double _somma(List<CampioneHc> c, DateTime da, DateTime a) =>
-    c.fold(0.0, (t, x) => t + x.valore * _quota(x, da, a));
+/// Somma dei campioni di una sola app nella finestra [da, a]. Ogni momento conta
+/// una volta: dove due campioni si sovrappongono (il totale e i suoi pezzi, o lo
+/// stesso dato scritto due volte) vale il più breve, che è il più preciso.
+/// Con il tempo coperto in secondi, per scegliere tra più app.
+(double, double) _sommaApp(List<CampioneHc> campioni, DateTime da, DateTime a) {
+  final inizio = da.millisecondsSinceEpoch, fine = a.millisecondsSinceEpoch;
+  final ordinati = [...campioni]
+    ..sort((x, y) {
+      final d = x.a.difference(x.da).compareTo(y.a.difference(y.da));
+      return d != 0 ? d : x.da.compareTo(y.da);
+    });
+  var totale = 0.0;
+  final istanti = <int>{};
+  var coperti = <(int, int)>[]; // in ordine e senza sovrapposizioni
+  for (final c in ordinati) {
+    final c1 = c.da.millisecondsSinceEpoch, c2 = c.a.millisecondsSinceEpoch;
+    if (c2 <= c1) {
+      if (c1 >= inizio && c1 <= fine && istanti.add(c1)) totale += c.valore;
+      continue;
+    }
+    final i = math.max(c1, inizio), f = math.min(c2, fine);
+    if (f <= i) continue;
+    var liberi = f - i;
+    var (nuovoI, nuovoF) = (i, f);
+    final resto = <(int, int)>[];
+    for (final (x, y) in coperti) {
+      liberi -= math.max(0, math.min(y, f) - math.max(x, i));
+      if (y < i || x > f) {
+        resto.add((x, y));
+      } else {
+        nuovoI = math.min(nuovoI, x);
+        nuovoF = math.max(nuovoF, y);
+      }
+    }
+    totale += c.valore * liberi / (c2 - c1);
+    final dove = resto.indexWhere((r) => r.$1 > nuovoF);
+    resto.insert(dove < 0 ? resto.length : dove, (nuovoI, nuovoF));
+    coperti = resto;
+  }
+  return (totale, coperti.fold(0, (t, r) => t + r.$2 - r.$1) / 1000);
+}
+
+/// Totale di una metrica nella sessione, preso da **un'app sola**: orologio e
+/// telefono scrivono tutti e due i metri della stessa corsa, e sommarli li
+/// raddoppia. Vince l'app che ha registrato la sessione; se non ha scritto
+/// quella metrica, quella che copre più tempo.
+double _totale(List<CampioneHc> campioni, RecordHc r) {
+  final perApp = <String, List<CampioneHc>>{};
+  for (final c in campioni) {
+    (perApp[c.origine] ??= []).add(c);
+  }
+  var migliore = (0.0, -1.0);
+  for (final MapEntry(key: app, value: suoi) in perApp.entries) {
+    final t = _sommaApp(suoi, r.inizio, r.fine);
+    if (t.$1 <= 0) continue;
+    if (app == r.pacchetto) return t.$1;
+    if (t.$2 > migliore.$2) migliore = t;
+  }
+  return migliore.$1;
+}
 
 /// Converte un record in una sessione dell'app, con le metriche aggregate nella
 /// sua finestra. Null se il tipo di attività non interessa.
@@ -181,15 +244,14 @@ Sessione? sessioneDa(RecordHc r, MetricheHc m) {
     for (final c in m.fc)
       if (_quota(c, r.inizio, r.fine) > 0) c.valore,
   ];
-  final metri = (r.distanzaM ?? 0) > 0
-      ? r.distanzaM!
-      : _somma(m.distanza, r.inizio, r.fine);
-  final totali = (r.calorie ?? 0) > 0
-      ? r.calorie!
-      : _somma(m.calorieTotali, r.inizio, r.fine);
-  final passi = (r.passi ?? 0) > 0
-      ? r.passi!
-      : _somma(m.passi, r.inizio, r.fine).round();
+  double totale(List<CampioneHc> campioni, num? riserva) {
+    final t = _totale(campioni, r);
+    return t > 0 ? t : (riserva ?? 0).toDouble();
+  }
+
+  final metri = totale(m.distanza, r.distanzaM);
+  final totali = totale(m.calorieTotali, r.calorie);
+  final passi = totale(m.passi, r.passi).round();
   return Sessione(
     id: 'hc-${r.uuid}',
     data: soloData(r.inizio),
@@ -200,7 +262,7 @@ Sessione? sessioneDa(RecordHc r, MetricheHc m) {
     distanzaKm: (metri / 10).round() / 100,
     fcMedia: fc.isEmpty ? 0 : (fc.reduce((a, b) => a + b) / fc.length).round(),
     fcMax: fc.isEmpty ? 0 : fc.reduce(math.max).round(),
-    calorieAttive: _somma(m.calorieAttive, r.inizio, r.fine).roundToDouble(),
+    calorieAttive: _totale(m.calorieAttive, r).roundToDouble(),
     calorieTotali: totali.roundToDouble(),
     passi: passi,
     fonte: r.nomeFonte,
@@ -518,6 +580,30 @@ List<Sessione> icuSenzaDoppioniHc(List<Sessione> icu, List<Sessione> hc) {
       if (!coperta(i)) i,
   ];
 }
+
+/// Gli id delle altre copie dello stesso allenamento tra [tutte]: la corsa
+/// dell'orologio arriva da Health Connect e da intervals.icu con due id
+/// diversi, e fuori dall'app va mandata una volta sola.
+Set<String> altreCopie(Sessione s, Iterable<Sessione> tutte) => {
+  for (final x in tutte)
+    if (x.id != s.id &&
+        (stessoSport(x.sport, s.sport) ||
+            x.sport == sportAttivitaLibera ||
+            s.sport == sportAttivitaLibera) &&
+        _sovrapposte(x, s))
+      x.id,
+};
+
+/// Quanto si aspetta la copia di intervals.icu, più completa.
+const attesaIcu = Duration(hours: 2);
+
+/// Con intervals.icu collegato, una sessione di Health Connect appena finita
+/// non si manda subito fuori dall'app: tra poco arriva la copia migliore.
+bool daAttendereIcu(Sessione s, DateTime ora) =>
+    s.id.startsWith('hc-') &&
+    !_meglioDaHc(s.sport) &&
+    s.fine != null &&
+    ora.isBefore(s.fine!.add(attesaIcu));
 
 /// Tornando nell'app si risincronizza solo se l'avvio ha già finito
 /// ([ultima] non null) e sono passati almeno 5 minuti: passare da un'app

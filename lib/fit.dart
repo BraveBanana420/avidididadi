@@ -16,6 +16,11 @@ class GiroFit {
   final int fcMedia; // 0 se manca
   final int wattMedi; // 0 se mancano
   final bool riposo; // segnato come recupero dall'allenamento sull'orologio
+
+  /// Il passo dell'allenamento caricato sull'orologio a cui appartiene il giro;
+  /// null fuori dall'allenamento. I giri automatici di 1 km hanno tutti il
+  /// passo in cui sono caduti.
+  final int? passo;
   const GiroFit({
     required this.inizio,
     required this.secondi,
@@ -23,6 +28,7 @@ class GiroFit {
     this.fcMedia = 0,
     this.wattMedi = 0,
     this.riposo = false,
+    this.passo,
   });
 }
 
@@ -36,6 +42,7 @@ const _distanza = 9; // total_distance, centimetri
 const _fcMedia = 15; // avg_heart_rate, bpm
 const _wattMedi = 19; // avg_power, W
 const _intensita = 23; // intensity: 0 attivo, 1 riposo, 2 riscaldamento…
+const _passo = 71; // wkt_step_index, il passo dell'allenamento
 
 /// Il giorno zero dei tempi FIT.
 final _zeroFit = DateTime.utc(1989, 12, 31);
@@ -160,7 +167,9 @@ int _leggiDati(ByteData b, int pos, _Definizione d, List<GiroFit> giri) {
           metri: (valori[_distanza] ?? 0) / 100,
           fcMedia: valori[_fcMedia] ?? 0,
           wattMedi: valori[_wattMedi] ?? 0,
-          riposo: valori[_intensita] == 1,
+          // 1 riposo, 4 recupero.
+          riposo: valori[_intensita] == 1 || valori[_intensita] == 4,
+          passo: valori[_passo],
         ),
       );
     }

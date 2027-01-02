@@ -5231,6 +5231,173 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get importaScheda => 'Importa una scheda';
+
+  @override
+  String get importaSchedaSpiega =>
+      'Te ne hanno mandata una? Toccala nella chat e aprila con Avidididadi, oppure salvala e scegli qui il file.';
+
+  @override
+  String get condividiScheda => 'Condividi la scheda';
+
+  @override
+  String get schedaCondivisaTesto =>
+      'Ecco la tua scheda. Apri il file con Avidididadi, oppure nell\'app vai su Profilo → Le mie schede → Importa una scheda.';
+
+  @override
+  String get schedaRicevuta =>
+      'Scheda ricevuta: controlla giorni, durata e pesi, poi salvala in fondo.';
+
+  @override
+  String schedaRicevutaSostituisce(Object p0) {
+    return 'Finché vale, prende il posto di \"$p0\".';
+  }
+
+  @override
+  String get fileNonScheda => 'Il file non è una scheda di Avidididadi.';
+
+  @override
+  String get schedaRiempieCalendario =>
+      'Scegli i giorni: gli allenamenti si mettono da soli nel calendario, fino alla fine della scheda.';
+
+  @override
+  String get bnvTrainerTitolo => 'Hai un personal trainer?';
+
+  @override
+  String get bnvTrainerAiuto =>
+      'Se gli allenamenti te li scrive un trainer, l\'app segue la sua scheda.';
+
+  @override
+  String get bnvTrainerNo => 'No, mi alleno per conto mio';
+
+  @override
+  String get bnvTrainerNoAiuto => 'Il piano lo prepara l\'app';
+
+  @override
+  String get bnvTrainerSi => 'Sì, ho un personal trainer';
+
+  @override
+  String get bnvTrainerSiAiuto => 'Uso la sua scheda';
+
+  @override
+  String get bnvTrainerSpiega =>
+      'L\'app non prepara nessun piano. Se ti ha mandato la scheda, per esempio su WhatsApp, puoi importarla adesso; altrimenti la aggiungi quando vuoi da Profilo → Le mie schede.';
+
+  @override
+  String get bnvTrainerDopo => 'Non adesso';
+
+  @override
+  String get trainerAspettaScheda =>
+      'Il calendario aspetta la scheda del tuo trainer: importala o scrivila. Se preferisci, il piano lo crea l\'app.';
+
+  @override
+  String get sonoTrainer => 'Sono un personal trainer';
+
+  @override
+  String get sonoTrainerSotto => 'Scrivo le schede per i miei clienti';
+
+  @override
+  String get schedeClienti => 'Le schede dei clienti';
+
+  @override
+  String get schedeClientiSotto => 'Scrivile e mandale, senza toccare le tue';
+
+  @override
+  String get schedeClientiAiuto =>
+      'Qui scrivi le schede per i tuoi clienti e le mandi con WhatsApp o un\'altra app. Non entrano nel tuo calendario e non cambiano le tue schede.';
+
+  @override
+  String get schedaClienteInvia => 'Salva e invia al cliente';
+
+  @override
+  String get schedaClienteEsempio => 'Es. Anna, massa';
+
+  @override
+  String get schedaClienteGiorni =>
+      'Scegli i giorni della settimana per ogni allenamento: il cliente li trova così nel suo calendario e può cambiarli.';
+
+  @override
+  String get schedaClienteInizio =>
+      'Parte dal giorno in cui il cliente la salva.';
+
+  @override
+  String get schedaSalvaClienti => 'Salva tra le schede dei clienti';
+
+  @override
+  String get schedaScegliGiorno => 'Scegli almeno un giorno della settimana.';
+
+  @override
+  String get bnvTrainerSono => 'Sono io un personal trainer';
+
+  @override
+  String get bnvTrainerSonoSpiega =>
+      'Trovi le schede dei clienti nel Profilo, sotto Le mie schede. Se ti alleni anche tu, l\'app può prepararti un piano.';
+
+  @override
+  String get bnvTrainerAnchePerMe => 'Voglio anche un piano per me';
+
+  @override
+  String get trainerCalendarioVuoto =>
+      'Il tuo calendario è vuoto: scrivi una scheda per te o fatti preparare un piano dall\'app.';
+
+  @override
+  String get schedaUnaSettimana => '1 settimana';
+
+  @override
+  String schedaSettimane(Object p0) {
+    return '$p0 settimane';
+  }
+
+  @override
+  String get schedaMenoSettimane => 'Una settimana in meno';
+
+  @override
+  String get schedaPiuSettimane => 'Una settimana in più';
+
+  @override
+  String get pianoNuovoSchede => 'I giorni della tua scheda non cambiano.';
+
+  @override
+  String get invitoTrainerInizio => 'Si parte!';
+
+  @override
+  String invitoTrainerBravo(Object p0) {
+    return 'Ottimo lavoro: $p0 allenamenti negli ultimi 3 mesi!';
+  }
+
+  @override
+  String get invitoTrainerTesto =>
+      'Puoi andare avanti in autonomia. Però nessuna app può sostituire un personal trainer, che ti guarda mentre ti alleni, ti corregge e ti conosce: se puoi, fatti seguire. Le sue schede si aprono anche qui.';
+
+  @override
+  String get invitoTrainerOk => 'Ho capito';
+
+  @override
+  String get ruoloTrainer => 'Personal trainer';
+
+  @override
+  String get ruoloTrainerNo => 'Mi alleno per conto mio';
+
+  @override
+  String get ruoloTrainerNoSotto =>
+      'Il piano lo prepara l\'app, o scrivo io le mie schede';
+
+  @override
+  String get ruoloTrainerHo => 'Ho un personal trainer';
+
+  @override
+  String get ruoloTrainerHoSotto =>
+      'Le schede che importo vanno da sole nel calendario';
+
+  @override
+  String get ruoloTrainerSonoSotto =>
+      'Scrivo le schede per i miei clienti, separate dalle mie';
+
+  @override
+  String get ruoloTrainerResta =>
+      'Puoi cambiarlo quando vuoi: calendario e schede restano come sono.';
+
+  @override
   String get mieSchede => 'Le mie schede';
 
   @override

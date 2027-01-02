@@ -153,7 +153,8 @@ class HealthConnectService {
   }
 
   /// Frequenza cardiaca, distanza, calorie e passi nella finestra della sessione,
-  /// da qualunque app li abbia scritti (per esempio l'orologio Garmin).
+  /// da qualunque app li abbia scritti (per esempio l'orologio Garmin): ogni
+  /// campione porta la sua app, così [sessioneDa] non somma i doppioni.
   Future<MetricheHc> metricheDi(RecordHc r) async {
     await _configura();
     final punti = await _h.getHealthDataFromTypes(
@@ -168,6 +169,7 @@ class HealthConnectService {
             p.dateFrom,
             p.dateTo,
             (p.value as NumericHealthValue).numericValue.toDouble(),
+            _pacchetto(p),
           ),
     ];
     return MetricheHc(
@@ -374,6 +376,7 @@ class HealthConnectService {
     void Function() apri, {
     void Function()? avviaDaWidget,
     void Function(String testo)? testoCondiviso,
+    void Function()? schedaCondivisa,
   }) {
     _canale.setMethodCallHandler((call) async {
       if (call.method == 'apriPrivacy') apri();
@@ -382,6 +385,7 @@ class HealthConnectService {
       if (call.method == 'esitoAggiornamento' && call.arguments is String) {
         esitoAggiornamento?.call(call.arguments as String);
       }
+      if (call.method == 'schedaCondivisa') schedaCondivisa?.call();
       if (call.method == 'testoCondiviso' && call.arguments is String) {
         testoCondiviso?.call(call.arguments as String);
       }

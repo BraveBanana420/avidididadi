@@ -158,6 +158,20 @@ void main() {
     expect(g.last.riposo, isTrue);
   });
 
+  test('il passo dell\'allenamento di ogni giro, e i recuperi', () {
+    final w = _ScriviFit()..definizione(1, 19, [..._campiGiro, (71, 2)]);
+    for (final (da, s, intensita, passo) in const [
+      (0, 600, 2, 0),
+      (600, 180, 4, 1),
+      (780, 1, 3, 0xFFFF), // dopo la fine dell'allenamento
+    ]) {
+      w.dati(1, [..._giro(da, s, 500, intensita: intensita), (passo, 2)]);
+    }
+    final g = giriDaFit(w.file());
+    expect(g.map((x) => x.passo), [0, 1, null]);
+    expect(g.map((x) => x.riposo), [false, true, false]);
+  });
+
   test('un file che non è un FIT o è tagliato non dà giri', () {
     expect(giriDaFit('<gpx></gpx>'.codeUnits), isEmpty);
     expect(giriDaFit(const []), isEmpty);

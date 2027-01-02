@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<!-- Solo le immagini da condividere (cache/condivisi): nient'altro dell'app
+<!-- Solo immagini e schede da condividere (cache/condivisi): nient'altro dell'app
      è raggiungibile dalle altre app. -->
 <paths>
     <cache-path name="condivisi" path="condivisi/" />

@@ -2,6 +2,19 @@
 
 Una sezione per ogni versione distribuita: novità rispetto alla precedente, molto in breve, una riga per punto senza a capo interni (il testo va anche sul Desktop come `Avidididadi-<versione>-novita.txt`).
 
+## 1.9.5
+
+- Distanza, passi e calorie: non si sommano più i dati di orologio e telefono, niente più corse lunghe il doppio; si correggono anche quelle passate.
+- Corsa e bici col Garmin: i tratti seguono l'allenamento caricato sull'orologio, anche con il giro automatico di 1 km, senza blocchi in più.
+- Assistente e webhook: la stessa corsa arriva una volta sola, e i tratti non si confondono più con altri chilometri.
+- Il tuo assistente (ChatGPT, Gemini, Claude): se il piano va cambiato il blocco da importare arriva insieme all'analisi, altrimenti spiega perché non serve; la cadenza della corsa è in passi al minuto.
+- Le mie schede: nel Profilo si vedono sempre, senza accendere le funzioni avanzate.
+- Le mie schede: si mandano con WhatsApp o un'altra app, e chi le riceve le apre, le controlla e le salva nella sua Avidididadi.
+- Primo avvio: chi ha un personal trainer lo dice subito, l'app non crea nessun piano e si può importare la scheda, che riempie da sola il calendario.
+- Personal trainer: nel Profilo c'è "Le schede dei clienti", per scriverle e mandarle senza toccare le proprie; se hai un trainer, lo sei o nessuna delle due si cambia quando vuoi dal Profilo.
+- Le mie schede: la durata si sceglie a settimane, e un piano nuovo dell'app non tocca i giorni di una scheda in corso.
+- Oggi: all'inizio e poi ogni tre mesi, a chi si allena per conto suo, l'app ricorda che un personal trainer può fare di più.
+
 ## 1.9.4
 
 - Sedute: la figura è accanto a ogni esercizio del catalogo, anche in forza, mobilità, schede e brick, e pure in quelle già create.

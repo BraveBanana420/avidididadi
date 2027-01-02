@@ -5214,6 +5214,173 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get importaScheda => 'Import a plan';
+
+  @override
+  String get importaSchedaSpiega =>
+      'Did someone send you one? Tap it in the chat and open it with Avidididadi, or save it and choose the file here.';
+
+  @override
+  String get condividiScheda => 'Share the plan';
+
+  @override
+  String get schedaCondivisaTesto =>
+      'Here is your plan. Open the file with Avidididadi, or in the app go to Profile → My plans → Import a plan.';
+
+  @override
+  String get schedaRicevuta =>
+      'Plan received: check days, length and weights, then save it at the bottom.';
+
+  @override
+  String schedaRicevutaSostituisce(Object p0) {
+    return 'While it is active, it takes the place of \"$p0\".';
+  }
+
+  @override
+  String get fileNonScheda => 'The file is not an Avidididadi plan.';
+
+  @override
+  String get schedaRiempieCalendario =>
+      'Choose the days: the workouts go into the calendar by themselves, until the plan ends.';
+
+  @override
+  String get bnvTrainerTitolo => 'Do you have a personal trainer?';
+
+  @override
+  String get bnvTrainerAiuto =>
+      'If a trainer writes your workouts, the app follows their plan.';
+
+  @override
+  String get bnvTrainerNo => 'No, I train on my own';
+
+  @override
+  String get bnvTrainerNoAiuto => 'The app prepares the plan';
+
+  @override
+  String get bnvTrainerSi => 'Yes, I have a personal trainer';
+
+  @override
+  String get bnvTrainerSiAiuto => 'I use their plan';
+
+  @override
+  String get bnvTrainerSpiega =>
+      'The app won\'t prepare any plan. If they sent you one, for example on WhatsApp, you can import it now; otherwise add it whenever you like from Profile → My plans.';
+
+  @override
+  String get bnvTrainerDopo => 'Not now';
+
+  @override
+  String get trainerAspettaScheda =>
+      'The calendar is waiting for your trainer\'s plan: import it or write it. If you prefer, the app can create a plan.';
+
+  @override
+  String get sonoTrainer => 'I am a personal trainer';
+
+  @override
+  String get sonoTrainerSotto => 'I write plans for my clients';
+
+  @override
+  String get schedeClienti => 'My clients\' plans';
+
+  @override
+  String get schedeClientiSotto =>
+      'Write and send them, without touching yours';
+
+  @override
+  String get schedeClientiAiuto =>
+      'Write your clients\' plans here and send them with WhatsApp or another app. They don\'t go into your calendar or change your own plans.';
+
+  @override
+  String get schedaClienteInvia => 'Save and send to client';
+
+  @override
+  String get schedaClienteEsempio => 'E.g. Anna, muscle';
+
+  @override
+  String get schedaClienteGiorni =>
+      'Choose the weekdays for each workout: your client finds them like this in their calendar and can change them.';
+
+  @override
+  String get schedaClienteInizio => 'It starts the day your client saves it.';
+
+  @override
+  String get schedaSalvaClienti => 'Save with my clients\' plans';
+
+  @override
+  String get schedaScegliGiorno => 'Choose at least one weekday.';
+
+  @override
+  String get bnvTrainerSono => 'I am a personal trainer';
+
+  @override
+  String get bnvTrainerSonoSpiega =>
+      'You\'ll find your clients\' plans in the Profile, under My plans. If you train too, the app can prepare a plan for you.';
+
+  @override
+  String get bnvTrainerAnchePerMe => 'I want a plan for me too';
+
+  @override
+  String get trainerCalendarioVuoto =>
+      'Your calendar is empty: write a plan for yourself or let the app prepare one.';
+
+  @override
+  String get schedaUnaSettimana => '1 week';
+
+  @override
+  String schedaSettimane(Object p0) {
+    return '$p0 weeks';
+  }
+
+  @override
+  String get schedaMenoSettimane => 'One week less';
+
+  @override
+  String get schedaPiuSettimane => 'One week more';
+
+  @override
+  String get pianoNuovoSchede => 'The days of your written plan don\'t change.';
+
+  @override
+  String get invitoTrainerInizio => 'Here we go!';
+
+  @override
+  String invitoTrainerBravo(Object p0) {
+    return 'Great work: $p0 workouts in the last 3 months!';
+  }
+
+  @override
+  String get invitoTrainerTesto =>
+      'You can keep going on your own. But no app can replace a personal trainer, who watches you train, corrects you and knows you: if you can, work with one. Their plans open here too.';
+
+  @override
+  String get invitoTrainerOk => 'Got it';
+
+  @override
+  String get ruoloTrainer => 'Personal trainer';
+
+  @override
+  String get ruoloTrainerNo => 'I train on my own';
+
+  @override
+  String get ruoloTrainerNoSotto =>
+      'The app prepares the plan, or I write my own';
+
+  @override
+  String get ruoloTrainerHo => 'I have a personal trainer';
+
+  @override
+  String get ruoloTrainerHoSotto =>
+      'The plans I import go straight into my calendar';
+
+  @override
+  String get ruoloTrainerSonoSotto =>
+      'I write plans for my clients, separate from mine';
+
+  @override
+  String get ruoloTrainerResta =>
+      'You can change this any time: your calendar and plans stay as they are.';
+
+  @override
   String get mieSchede => 'My plans';
 
   @override

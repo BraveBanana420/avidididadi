@@ -256,6 +256,7 @@ class _CalendarScreenState extends State<CalendarScreen> {
                       PromemoriaPiano(state: state),
                       PromemoriaScheda(state: state),
                       PromemoriaTest(state: state),
+                      PromemoriaTrainer(state: state),
                       KeyedSubtree(
                         key: chiaveTour(context, ChiaviTour.feedback),
                         child: PromemoriaFeedback(state: state),
@@ -1636,11 +1637,24 @@ class PromemoriaPiano extends StatelessWidget {
     if (!state.pianoInScadenza || state.promemoriaChiuso) {
       return const SizedBox.shrink();
     }
+    // Con le sole schede il calendario finisce con loro: cosa fare dopo lo
+    // chiede già la scheda finita.
+    final attive = state.schedeAttive;
+    final soloSchede = state.profilo.soloSchede;
+    if (soloSchede &&
+        (state.schedaFinita != null || attive.any((s) => s.fine != null))) {
+      return const SizedBox.shrink();
+    }
+    final aspetta = soloSchede && attive.isEmpty;
     final scheme = Theme.of(context).colorScheme;
     final ultimo = state.ultimoGiornoPiano;
     final oggi = soloData(DateTime.now());
     final String testo;
-    if (ultimo == null) {
+    if (aspetta) {
+      testo = state.profilo.trainer
+          ? l10n.trainerAspettaScheda
+          : l10n.trainerCalendarioVuoto;
+    } else if (ultimo == null) {
       testo = l10n.calendarioVuotoAllungaloSapere;
     } else if (ultimo.isBefore(oggi)) {
       testo = l10n.pianoFinitoScegli(dataLunga(ultimo).toLowerCase());
@@ -1687,8 +1701,17 @@ class PromemoriaPiano extends StatelessWidget {
             Wrap(
               spacing: 4,
               children: [
+                if (aspetta)
+                  TextButton(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => SchedeScreen(state: state),
+                      ),
+                    ),
+                    child: Text(l10n.mieSchede),
+                  )
                 // Senza settimana tipo non c'è niente da continuare.
-                if (state.settimana.isNotEmpty)
+                else if (state.settimana.isNotEmpty)
                   TextButton(
                     onPressed: ultimo == null
                         ? () => showModalBottomSheet<void>(
@@ -1847,6 +1870,49 @@ class _Promemoria extends StatelessWidget {
                 TextButton(onPressed: onChiudi, child: Text(l10n.piuTardi)),
                 TextButton(onPressed: onAzione, child: Text(azione)),
               ],
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+}
+
+/// All'inizio e poi ogni tre mesi, a chi si allena per conto suo: bravo, e un
+/// personal trainer può fare più dell'app.
+class PromemoriaTrainer extends StatelessWidget {
+  final AppState state;
+  const PromemoriaTrainer({super.key, required this.state});
+
+  @override
+  Widget build(BuildContext context) {
+    final fatti = state.invitoTrainerOggi;
+    if (fatti == null) return const SizedBox.shrink();
+    final scheme = Theme.of(context).colorScheme;
+    final t = Theme.of(context).textTheme;
+    final colore = scheme.onPrimaryContainer;
+    return Card(
+      color: scheme.primaryContainer,
+      margin: const EdgeInsets.only(bottom: 12),
+      child: Padding(
+        padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
+        child: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              fatti == 0
+                  ? l10n.invitoTrainerInizio
+                  : l10n.invitoTrainerBravo(fatti),
+              style: t.titleMedium?.copyWith(color: colore),
+            ),
+            const SizedBox(height: 6),
+            Text(l10n.invitoTrainerTesto, style: TextStyle(color: colore)),
+            Align(
+              alignment: Alignment.centerRight,
+              child: TextButton(
+                onPressed: state.chiudiInvitoTrainer,
+                child: Text(l10n.invitoTrainerOk),
+              ),
             ),
           ],
         ),

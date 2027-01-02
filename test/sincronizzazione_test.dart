@@ -158,13 +158,75 @@ void main() {
       },
     );
 
-    test('i totali scritti dall\'app hanno la precedenza', () {
+    test('i totali del pacchetto valgono solo se mancano i campioni', () {
+      final c2 = record('c2', 'RUNNING', distanzaM: 7020, calorie: 520);
       final s = sessione(
-        record('c2', 'RUNNING', distanzaM: 7020, calorie: 520),
+        c2,
         MetricheHc(distanza: [CampioneHc(ora(7, 0), ora(7, 45), 6000)]),
       );
-      expect(s.distanzaKm, 7.02);
+      expect(s.distanzaKm, 6);
       expect(s.calorieTotali, 520);
+      expect(sessione(c2).distanzaKm, 7.02);
+    });
+
+    // Caso reale: corsa di 10,96 km mostrata come più di 20, perché anche il
+    // telefono aveva scritto i suoi metri in Health Connect.
+    test('orologio e telefono insieme non raddoppiano la corsa', () {
+      const telefono = 'com.google.android.apps.fitness';
+      final corsa = RecordHc(
+        uuid: 'doppia',
+        tipo: 'RUNNING',
+        pacchetto: pacchettoGarmin,
+        nomeFonte: 'Garmin',
+        inizio: ora(10, 8),
+        fine: ora(11, 13),
+        distanzaM: 20564.69, // la somma che dà il pacchetto
+        calorie: 1500,
+        passi: 21000,
+      );
+      List<CampioneHc> due(double garmin, double tel) => [
+        CampioneHc(ora(10, 8), ora(11, 13), tel, telefono),
+        CampioneHc(ora(10, 8), ora(11, 13), garmin, pacchettoGarmin),
+      ];
+      final s = sessione(
+        corsa,
+        MetricheHc(
+          distanza: due(10964.69, 9600),
+          calorieAttive: due(700, 600),
+          calorieTotali: due(800, 700),
+          passi: due(11000, 10000),
+        ),
+      );
+      expect(s.distanzaKm, 10.96);
+      expect(s.calorieAttive, 700);
+      expect(s.calorieTotali, 800);
+      expect(s.passi, 11000);
+    });
+
+    test('la stessa app che scrive totale e pezzi conta una volta', () {
+      CampioneHc c(int m1, int m2, double v) =>
+          CampioneHc(ora(7, m1), ora(7, m2), v, pacchettoGarmin);
+      double km(List<CampioneHc> d) =>
+          sessione(r, MetricheHc(distanza: d)).distanzaKm;
+      final pezzi = [c(0, 15, 2000), c(15, 30, 2500), c(30, 45, 3000)];
+      expect(km(pezzi), 7.5);
+      expect(km([c(0, 45, 7500), ...pezzi]), 7.5);
+      expect(km([...pezzi, ...pezzi]), 7.5);
+      // Dove mancano i pezzi, il resto viene dal totale.
+      expect(km([c(0, 45, 9000), c(15, 30, 2500)]), 8.5);
+    });
+
+    test('se l\'app della sessione non ha i metri, vale chi copre di più', () {
+      final s = sessione(
+        r,
+        MetricheHc(
+          distanza: [
+            CampioneHc(ora(7, 0), ora(7, 10), 1500, 'app.a'),
+            CampioneHc(ora(7, 0), ora(7, 45), 7000, 'app.b'),
+          ],
+        ),
+      );
+      expect(s.distanzaKm, 7);
     });
 
     test('id, giorno, durata, fonte e orari', () {
@@ -458,5 +520,38 @@ void main() {
       '5/10 PANDORA · 25x Leg Wipers',
     );
     expect(nomeFreeletics(['Riscaldamento', 'Intervallo']), isNull);
+  });
+
+  group('la stessa corsa da due fonti si manda fuori una volta sola', () {
+    Sessione s(String id, String sport, DateTime da, DateTime a) => Sessione(
+      id: id,
+      data: DateTime(2026, 10, 15),
+      sport: sport,
+      durataMin: a.difference(da).inMinutes,
+      inizio: da,
+      fine: a,
+    );
+    final hc = s('hc-1', 'Corsa', ora(10, 8), ora(11, 13));
+    final icu = s('icu-9', 'Corsa', ora(10, 9), ora(11, 13));
+
+    test('le copie si riconoscono da sport e orario', () {
+      final altre = [
+        hc,
+        icu,
+        s('hc-2', 'Corsa', ora(18, 0), ora(18, 30)),
+        s('hc-3', 'Forza', ora(10, 10), ora(11, 0)),
+      ];
+      expect(altreCopie(icu, altre), {'hc-1'});
+      expect(altreCopie(hc, altre), {'icu-9'});
+    });
+
+    test('appena finita si aspetta intervals.icu, per due ore', () {
+      expect(daAttendereIcu(hc, ora(11, 20)), isTrue);
+      expect(daAttendereIcu(hc, ora(13, 14)), isFalse);
+      expect(daAttendereIcu(icu, ora(11, 20)), isFalse);
+      // La forza resta quella di Health Connect: niente da aspettare.
+      final forza = s('hc-4', 'Forza', ora(10, 0), ora(11, 0));
+      expect(daAttendereIcu(forza, ora(11, 5)), isFalse);
+    });
   });
 }

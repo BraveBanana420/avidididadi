@@ -31,10 +31,23 @@ String nuovoCodiceAgente([Random? r]) {
 
 const _sport = {'Corsa', 'Camminata', 'Nuoto', 'Bici', 'Forza', 'Mobilità'};
 
+/// Cosa fare con i dati, detto in modo esplicito: senza, ChatGPT si ferma
+/// all'analisi e il blocco da importare va chiesto a parte.
+const _compito =
+    'Ogni volta che ricevi i miei dati: 1) fai un\'analisi breve; 2) decidi se '
+    'il piano da oggi in poi va cambiato.\n'
+    '- Se va cambiato: nella STESSA risposta, in fondo, metti il blocco '
+    '<avidididadi> già pronto da importare con i cambi. Non chiedermi se lo '
+    'voglio, non descrivere i cambi solo a parole e non aspettare un altro '
+    'messaggio: nell\'app vedo l\'anteprima e decido io se applicarli.\n'
+    '- Se non va cambiato: niente blocco, ma spiegami sempre perché non c\'è, '
+    'cioè perché il piano va bene così, in base ai miei dati.';
+
 String _formato(String codice) =>
-    '''Quando vuoi cambiare il piano, metti IN FONDO alla risposta un blocco di codice con dentro solo questo (JSON valido), che io copio nell'app:
+    '''Ogni cambio al piano che proponi, anche quando ti faccio solo una domanda, va IN FONDO alla stessa risposta in un blocco di codice (tra ```, così i segni < > non spariscono quando copio) con dentro solo questo (JSON valido), che io copio nell'app:
 ${formatoProposte('<avidididadi codice="$codice">', '</avidididadi>')}
-Usa sempre esattamente il codice $codice. Se non serve cambiare il piano, non aggiungere il blocco.''';
+Usa sempre esattamente il codice $codice.
+PRIMA DI INVIARE, controlla: hai proposto o consigliato un cambio (durata, giorno, tipo, sedute in più o in meno)? Allora la risposta DEVE finire con il blocco <avidididadi codice="$codice">…</avidididadi> compilato. Non proponi nessun cambio? Allora niente blocco e non inventarne: chiudi con "Nessuna modifica da importare:" seguito dal perché.''';
 
 String get _ruolo =>
     '''Da adesso sei il mio allenatore personale. Io seguo gli allenamenti nell'app Avidididadi (corsa, camminata, nuoto, bici, forza, mobilità); tu mi aiuti a capire come vanno e prepari o cambi il piano.
@@ -51,7 +64,10 @@ String messaggioInizialeAgente({
 ${datiAgente(codice: codice, contesto: contesto, oggi: oggi)}''';
 
 /// Solo le istruzioni fisse (per un Progetto di Claude, un GPT o un Gem).
-String istruzioniAgente(String codice) => '''$_ruolo
+String istruzioniAgente(String codice) =>
+    '''$_ruolo
+
+$_compito
 
 ${_formato(codice)}''';
 
@@ -64,6 +80,10 @@ String datiAgente({
   required DateTime oggi,
 }) =>
     '''I MIEI DATI, aggiornati a ${dataLunga(oggi)} (codice $codice). Usa questi al posto di quelli mandati prima.
+
+COSA DEVI FARE ADESSO
+$_compito
+
 $contesto
 
 COME RISPONDERE (vale per tutta la conversazione)

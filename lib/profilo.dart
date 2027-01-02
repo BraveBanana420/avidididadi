@@ -36,6 +36,20 @@ class Profilo {
   Map<String, int> regolazioneEndurance = {}; // per sport, dai feedback
   Map<String, String> progressione = {}; // per sport: durata, intensita, auto
   bool benvenuto = false; // configurazione guidata già fatta (o saltata)
+  // Segue un personal trainer: l'app non prepara sedute e sono le schede a
+  // riempire il calendario. Torna falso creando un piano dell'app.
+  bool trainer = false;
+  // È un personal trainer: in Profilo ha anche le schede dei clienti.
+  bool sonoTrainer = false;
+  // Nel calendario ci sono solo le schede, nessun piano dell'app.
+  bool soloSchede = false;
+
+  /// Come l'ha detto lui: 'ho' un trainer, lo 'sono', o 'no' (Profilo).
+  String get ruoloTrainer => sonoTrainer
+      ? 'sono'
+      : trainer
+      ? 'ho'
+      : 'no';
   // Funzioni avanzate (zone, watt, sensori, intervals.icu): 'si', 'no', o
   // vuoto per chi usava l'app prima di questa scelta, che le vede tutte.
   String avanzata = '';
@@ -67,6 +81,9 @@ class Profilo {
   bool consigli = true;
   DateTime? consigliChiusi; // nascosto per questo giorno
   DateTime? attrezzoRimandato; // fino a quando non consigliare un attrezzo
+  // Da quando ricordare di nuovo che un personal trainer sa fare di più; null =
+  // mai detto.
+  DateTime? prossimoInvitoTrainer;
 
   /// Il consiglio del giorno si vede oggi?
   bool consigliIn(DateTime oggi) =>
@@ -157,6 +174,13 @@ class Profilo {
       'attrezzo_rimandato',
       attrezzoRimandato == null ? '' : isoData(attrezzoRimandato!),
     ],
+    ['trainer', trainer ? 'si' : ''],
+    ['sono_trainer', sonoTrainer ? 'si' : ''],
+    ['solo_schede', soloSchede ? 'si' : ''],
+    [
+      'invito_trainer',
+      prossimoInvitoTrainer == null ? '' : isoData(prossimoInvitoTrainer!),
+    ],
   ];
 
   static Profilo da(Tabella? t) {
@@ -186,6 +210,10 @@ class Profilo {
         .toSet();
     p.inizioEndurance = parseData(m['inizio_endurance'] ?? '');
     p.benvenuto = m['benvenuto'] == 'si';
+    p.trainer = m['trainer'] == 'si';
+    p.sonoTrainer = m['sono_trainer'] == 'si';
+    p.soloSchede = m['solo_schede'] == 'si';
+    p.prossimoInvitoTrainer = parseData(m['invito_trainer'] ?? '');
     p.senzaLungo = m['senza_lungo'] == 'si';
     p.avanzata = m['avanzata'] ?? '';
     p.terminiAccettati = m['termini'] ?? '';

@@ -1,5 +1,7 @@
+import 'circuito.dart';
 import 'csv.dart';
 import 'esercizi.dart';
+import 'generator.dart';
 import 'generatore_endurance.dart';
 import 'generatore_forza.dart';
 import 'models.dart';
@@ -233,7 +235,8 @@ class Scheda {
 
   /// Giorni di validità (null se non scade).
   int? get durataGiorni =>
-      fine == null ? null : fine!.difference(inizio).inDays + 1;
+      // Arrotondato: con l'ora legale un giorno dura 23 ore.
+      fine == null ? null : (fine!.difference(inizio).inHours / 24).round() + 1;
 
   Scheda copyWith({
     String? nome,
@@ -255,21 +258,22 @@ class Scheda {
   Scheda rinnovata(int giorniValidita) {
     final da = fine == null
         ? soloData(DateTime.now())
-        : fine!.add(const Duration(days: 1));
+        : DateTime(fine!.year, fine!.month, fine!.day + 1);
     return copyWith(
       inizio: da,
-      fine: () => da.add(Duration(days: giorniValidita - 1)),
+      fine: () => DateTime(da.year, da.month, da.day + giorniValidita - 1),
     );
   }
 }
 
-/// La scheda di [sport] che vale in [d] (l'ultima iniziata, se più d'una).
+/// La scheda di [sport] che vale in [d] (l'ultima iniziata, se più d'una; tra
+/// quelle iniziate lo stesso giorno, l'ultima salvata).
 Scheda? schedaDel(List<Scheda> schede, DateTime d, [String sport = 'Forza']) {
   Scheda? s;
   for (final x in schede) {
     if (stessoSport(x.sport, sport) &&
         x.valida(d) &&
-        (s == null || x.inizio.isAfter(s.inizio))) {
+        (s == null || !x.inizio.isBefore(s.inizio))) {
       s = x;
     }
   }
@@ -593,7 +597,176 @@ List<Esercizio> cercaEsercizi(
 }
 
 // ---------------------------------------------------------------------------
+// Calendario dalle schede (chi segue un trainer)
+
+/// Vero se le due versioni di una scheda vanno negli stessi giorni: cambiare
+/// un peso non deve rifare il calendario, dove una seduta può essere stata
+/// spostata a mano.
+bool stessiGiorniSchede(Scheda a, Scheda b) {
+  String chiave(Scheda s) => [
+    s.sport,
+    isoData(s.inizio),
+    if (s.fine case final f?) isoData(f),
+    s.archiviata,
+    for (final g in s.giorni)
+      if (g.esercizi.isNotEmpty) (g.giorni.toList()..sort()).join(),
+  ].join('|');
+  return chiave(a) == chiave(b);
+}
+
+/// Secondi al km quando la scheda non dice il passo: un ritmo tranquillo.
+const _secondiKm = {'Corsa': 360, 'Camminata': 660, 'Bici': 144, 'Nuoto': 1350};
+
+/// Quanto dura più o meno un giorno della scheda, a passi di 5 minuti: un
+/// lungo di 30 km non può dire "45 minuti" a chi lo deve fare.
+int minutiGiorno(GiornoScheda g, String sport) {
+  var s = 0.0;
+  final km = _secondiKm[normSport(sport)];
+  if (km == null) {
+    s = durataStimata(passiScheda(g, DateTime(2000), 0, sport: sport)).inSeconds
+        .toDouble();
+  } else {
+    for (final e in g.esercizi) {
+      final minuti = double.tryParse(e.durataMin.replaceAll(',', '.')) ?? 0;
+      final metri = double.tryParse(e.distanzaM.replaceAll(',', '.')) ?? 0;
+      final p = RegExp(r'(\d+):(\d\d)\s*/\s*(km|100)').firstMatch(e.intensita);
+      final passo = p == null
+          ? km
+          : (int.parse(p[1]!) * 60 + int.parse(p[2]!)) *
+                (p[3] == 'km' ? 1 : 10);
+      final uno = minuti > 0 ? minuti * 60 : metri / 1000 * passo;
+      s += e.serie * uno + (e.serie - 1) * e.recuperoS;
+    }
+  }
+  return ((s / 300).ceil() * 5).clamp(10, 1440);
+}
+
+/// Settimana tipo e calendario di [sport] scritti dalle sue schede, da [oggi]
+/// alla loro fine ([senzaFine] per quelle che non scadono). Gli altri sport e
+/// i giorni in [fatti] restano come sono.
+({List<Slot> settimana, List<PianoRiga> piano}) calendarioDaSchede({
+  required List<Scheda> schede,
+  required String sport,
+  required List<Slot> settimana,
+  required List<PianoRiga> piano,
+  required DateTime oggi,
+  required DateTime senzaFine,
+  required bool Function(DateTime) fatti,
+}) {
+  final sue = [
+    for (final s in schede)
+      if (stessoSport(s.sport, sport) &&
+          !s.archiviata &&
+          (s.fine == null || !s.fine!.isBefore(oggi)))
+        s,
+  ];
+  final giorni = {
+    for (final s in sue)
+      for (final g in s.giorni)
+        if (g.esercizi.isNotEmpty) ...g.giorni,
+  };
+  var nuova = [
+    for (final x in settimana)
+      if (!stessoSport(x.sport, sport) || giorni.contains(x.giorno)) x,
+  ];
+  for (final d in giorni.toList()..sort()) {
+    if (nuova.any((x) => x.giorno == d && stessoSport(x.sport, sport))) {
+      continue;
+    }
+    nuova = conSportNelGiorno(nuova, d, sport, sostituisci: false).settimana;
+  }
+  final righe = [
+    for (final r in piano)
+      if (r.data.isBefore(oggi) ||
+          !stessoSport(r.sport, sport) ||
+          fatti(r.data))
+        r,
+  ];
+  var ultimo = oggi.subtract(const Duration(days: 1));
+  for (final s in sue) {
+    final f = s.fine ?? senzaFine;
+    if (f.isAfter(ultimo)) ultimo = f;
+  }
+  final soloSuoi = [
+    for (final x in nuova)
+      if (stessoSport(x.sport, sport)) x,
+  ];
+  for (
+    var d = oggi;
+    !d.isAfter(ultimo);
+    d = DateTime(d.year, d.month, d.day + 1)
+  ) {
+    final g = fatti(d) ? null : schedaDel(schede, d, sport)?.giornoPer(d);
+    if (g == null) continue;
+    final minuti = minutiGiorno(g, sport);
+    righe.addAll(
+      generaPianoFino(
+        [
+          for (final x in soloSuoi)
+            Slot(
+              giorno: x.giorno,
+              fascia: x.fascia,
+              sport: x.sport,
+              tipo: x.tipo,
+              durataMin: minuti,
+              note: x.note,
+            ),
+        ],
+        d,
+        DateTime(d.year, d.month, d.day + 1),
+      ),
+    );
+  }
+  righe.sort((a, b) {
+    final c = a.data.compareTo(b.data);
+    return c != 0
+        ? c
+        : fasce.indexOf(a.fascia).compareTo(fasce.indexOf(b.fascia));
+  });
+  return (settimana: nuova, piano: righe);
+}
+
+// ---------------------------------------------------------------------------
 // Settimana tipo
+
+/// Il calendario [nuovo] appena generato, senza toccare i giorni delle schede:
+/// da [da] in poi, dove una scheda ha un allenamento restano le righe di
+/// [prima]. Con [decideLei] (c'è un trainer) finché la scheda vale non si
+/// aggiungono altre sedute dello stesso sport: quante farne lo dice lei.
+List<PianoRiga> conGiorniDelleSchede({
+  required List<PianoRiga> prima,
+  required List<PianoRiga> nuovo,
+  required List<Scheda> schede,
+  required DateTime da,
+  required bool decideLei,
+}) {
+  bool sua(PianoRiga r) =>
+      !r.data.isBefore(da) &&
+      (schedaDel(
+            schede,
+            r.data,
+            r.sport,
+          )?.giornoPer(r.data)?.esercizi.isNotEmpty ??
+          false);
+  final tenute = [
+    for (final r in prima)
+      if (sua(r)) r,
+  ];
+  final giorni = {for (final r in tenute) r.data};
+  return [
+    for (final r in nuovo)
+      if (r.data.isBefore(da) ||
+          !giorni.contains(r.data) &&
+              !(decideLei && schedaDel(schede, r.data, r.sport) != null))
+        r,
+    ...tenute,
+  ]..sort((a, b) {
+    final c = a.data.compareTo(b.data);
+    return c != 0
+        ? c
+        : fasce.indexOf(a.fascia).compareTo(fasce.indexOf(b.fascia));
+  });
+}
 
 /// La settimana tipo con [sport] anche nel giorno [giorno] (1 = lunedì).
 /// Con [sostituisci] toglie quello che c'era in quel giorno, e lo restituisce
