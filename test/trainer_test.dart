@@ -136,6 +136,78 @@ void main() {
     expect([for (final r in s.piano) '${r.data} ${r.sport}'], prima);
   });
 
+  // Caso reale: un trainer che prepara una cliente alla maratona.
+  test('scheda di corsa mandata: giorni, passi e durata giusti', () async {
+    final trainer = Scheda(
+      id: 't',
+      nome: 'Maratona',
+      sport: 'Corsa',
+      inizio: oggi,
+      fine: tra(13),
+      giorni: const [
+        GiornoScheda(
+          nome: 'Ripetute',
+          giorni: {2},
+          esercizi: [
+            EsercizioScheda(
+              nome: 'Riscaldamento',
+              fase: 'riscaldamento',
+              serie: 1,
+              durataMin: '15',
+              recuperoS: 0,
+            ),
+            EsercizioScheda(
+              nome: 'Forte',
+              serie: 6,
+              distanzaM: '1000',
+              intensita: 'passo 4:30/km',
+              recuperoS: 120,
+            ),
+          ],
+        ),
+        GiornoScheda(
+          nome: 'Lungo',
+          giorni: {7},
+          esercizi: [
+            EsercizioScheda(
+              nome: 'Lungo',
+              serie: 1,
+              distanzaM: '30000',
+              intensita: 'zona 2',
+              recuperoS: 0,
+            ),
+          ],
+        ),
+      ],
+    );
+    final s = AppState();
+    await s.configuraConTrainer(nome: '');
+    await s.salvaScheda(schedaDaCsv(csvScheda(trainer), id: 'c', oggi: oggi));
+    expect(s.piano, hasLength(4));
+    final minuti = {for (final r in s.piano) r.data.weekday: s.minutiDi(r)};
+    // 15' + 6 x 4:30 + 5 recuperi da 2' = 52'; 30 km a 6:00 = 3 ore.
+    expect(minuti, {2: 55, 7: 180});
+    expect(s.programma.every((p) => p.sport == 'Corsa'), true);
+    expect(
+      minutiGiorno(
+        const GiornoScheda(
+          nome: 'Vasche',
+          esercizi: [
+            EsercizioScheda(
+              nome: 'x',
+              serie: 10,
+              distanzaM: '100',
+              intensita: 'passo 2:00/100 m',
+              recuperoS: 20,
+            ),
+          ],
+        ),
+        'Nuoto',
+      ),
+      25,
+    );
+  });
+
   test('le schede dei clienti non toccano le proprie', () async {
     final s = AppState();
     await s.configuraConTrainer(nome: 'Marta', sonoTrainer: true);

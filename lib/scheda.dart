@@ -1,3 +1,4 @@
+import 'circuito.dart';
 import 'csv.dart';
 import 'esercizi.dart';
 import 'generator.dart';
@@ -612,6 +613,33 @@ bool stessiGiorniSchede(Scheda a, Scheda b) {
   return chiave(a) == chiave(b);
 }
 
+/// Secondi al km quando la scheda non dice il passo: un ritmo tranquillo.
+const _secondiKm = {'Corsa': 360, 'Camminata': 660, 'Bici': 144, 'Nuoto': 1350};
+
+/// Quanto dura più o meno un giorno della scheda, a passi di 5 minuti: un
+/// lungo di 30 km non può dire "45 minuti" a chi lo deve fare.
+int minutiGiorno(GiornoScheda g, String sport) {
+  var s = 0.0;
+  final km = _secondiKm[normSport(sport)];
+  if (km == null) {
+    s = durataStimata(passiScheda(g, DateTime(2000), 0, sport: sport)).inSeconds
+        .toDouble();
+  } else {
+    for (final e in g.esercizi) {
+      final minuti = double.tryParse(e.durataMin.replaceAll(',', '.')) ?? 0;
+      final metri = double.tryParse(e.distanzaM.replaceAll(',', '.')) ?? 0;
+      final p = RegExp(r'(\d+):(\d\d)\s*/\s*(km|100)').firstMatch(e.intensita);
+      final passo = p == null
+          ? km
+          : (int.parse(p[1]!) * 60 + int.parse(p[2]!)) *
+                (p[3] == 'km' ? 1 : 10);
+      final uno = minuti > 0 ? minuti * 60 : metri / 1000 * passo;
+      s += e.serie * uno + (e.serie - 1) * e.recuperoS;
+    }
+  }
+  return ((s / 300).ceil() * 5).clamp(10, 1440);
+}
+
 /// Settimana tipo e calendario di [sport] scritti dalle sue schede, da [oggi]
 /// alla loro fine ([senzaFine] per quelle che non scadono). Gli altri sport e
 /// i giorni in [fatti] restano come sono.
@@ -667,9 +695,25 @@ bool stessiGiorniSchede(Scheda a, Scheda b) {
     !d.isAfter(ultimo);
     d = DateTime(d.year, d.month, d.day + 1)
   ) {
-    if (fatti(d) || schedaDel(schede, d, sport)?.giornoPer(d) == null) continue;
+    final g = fatti(d) ? null : schedaDel(schede, d, sport)?.giornoPer(d);
+    if (g == null) continue;
+    final minuti = minutiGiorno(g, sport);
     righe.addAll(
-      generaPianoFino(soloSuoi, d, DateTime(d.year, d.month, d.day + 1)),
+      generaPianoFino(
+        [
+          for (final x in soloSuoi)
+            Slot(
+              giorno: x.giorno,
+              fascia: x.fascia,
+              sport: x.sport,
+              tipo: x.tipo,
+              durataMin: minuti,
+              note: x.note,
+            ),
+        ],
+        d,
+        DateTime(d.year, d.month, d.day + 1),
+      ),
     );
   }
   righe.sort((a, b) {
