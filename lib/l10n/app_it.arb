@@ -7733,6 +7733,34 @@
   "@invitoTrainerOk": {
     "description": "screens/calendar_screen.dart"
   },
+  "ruoloTrainer": "Personal trainer",
+  "@ruoloTrainer": {
+    "description": "screens/profile_screen.dart"
+  },
+  "ruoloTrainerNo": "Mi alleno per conto mio",
+  "@ruoloTrainerNo": {
+    "description": "screens/profile_screen.dart"
+  },
+  "ruoloTrainerNoSotto": "Il piano lo prepara l'app, o scrivo io le mie schede",
+  "@ruoloTrainerNoSotto": {
+    "description": "screens/profile_screen.dart"
+  },
+  "ruoloTrainerHo": "Ho un personal trainer",
+  "@ruoloTrainerHo": {
+    "description": "screens/profile_screen.dart"
+  },
+  "ruoloTrainerHoSotto": "Le schede che importo vanno da sole nel calendario",
+  "@ruoloTrainerHoSotto": {
+    "description": "screens/profile_screen.dart"
+  },
+  "ruoloTrainerSonoSotto": "Scrivo le schede per i miei clienti, separate dalle mie",
+  "@ruoloTrainerSonoSotto": {
+    "description": "screens/profile_screen.dart"
+  },
+  "ruoloTrainerResta": "Puoi cambiarlo quando vuoi: calendario e schede restano come sono.",
+  "@ruoloTrainerResta": {
+    "description": "screens/profile_screen.dart"
+  },
   "mieSchede": "Le mie schede",
   "@mieSchede": {
     "description": "screens/profile_screen.dart"

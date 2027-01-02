@@ -119,7 +119,8 @@ void main() {
       livello: 'principiante',
       nuovo: true,
     );
-    expect(s.profilo.trainer, false);
+    // Il trainer resta: lo si toglie dal Profilo.
+    expect((s.profilo.trainer, s.profilo.soloSchede), (true, false));
     expect(s.piano, isNotEmpty);
   });
 
@@ -256,6 +257,48 @@ void main() {
       );
     });
   });
+
+  test('dal Profilo si cambia ruolo senza perdere niente', () async {
+    final s = AppState();
+    await s.configuraDaZero(
+      nome: 'Luca',
+      sport: ['Corsa'],
+      giorni: 3,
+      minuti: 30,
+      livello: 'intermedio',
+    );
+    expect(s.profilo.ruoloTrainer, 'no');
+    final piano = [...s.piano];
+
+    await s.impostaRuoloTrainer('sono');
+    await s.salvaSchedaCliente(ricevuta('anna'));
+    await s.impostaRuoloTrainer('ho');
+    expect((s.profilo.trainer, s.profilo.sonoTrainer), (true, false));
+    expect(s.piano, piano);
+    // Ora la scheda del trainer va da sola nel calendario, con il piano.
+    await s.salvaScheda(ricevuta());
+    expect(s.piano.where((r) => r.sport == 'Forza'), hasLength(12));
+    expect(s.piano.where((r) => r.sport == 'Corsa'), hasLength(piano.length));
+
+    await s.impostaRuoloTrainer('no');
+    final dopo = AppState();
+    await dopo.load();
+    expect(dopo.profilo.ruoloTrainer, 'no');
+    expect(dopo.schedeClienti.single.id, 'anna');
+    expect(dopo.piano, hasLength(piano.length + 12));
+  });
+
+  test(
+    'chi scrive da solo la prima scheda non risulta avere un trainer',
+    () async {
+      final s = AppState();
+      await s.salvaScheda(ricevuta());
+      expect(s.piano, hasLength(12));
+      expect((s.profilo.ruoloTrainer, s.profilo.soloSchede), ('no', true));
+      await s.salvaScheda(ricevuta().copyWith(archiviata: true));
+      expect(s.piano, isEmpty);
+    },
+  );
 
   // Caso reale: un trainer che prepara una cliente alla maratona.
   test('scheda di corsa mandata: giorni, passi e durata giusti', () async {

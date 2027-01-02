@@ -41,6 +41,15 @@ class Profilo {
   bool trainer = false;
   // È un personal trainer: in Profilo ha anche le schede dei clienti.
   bool sonoTrainer = false;
+  // Nel calendario ci sono solo le schede, nessun piano dell'app.
+  bool soloSchede = false;
+
+  /// Come l'ha detto lui: 'ho' un trainer, lo 'sono', o 'no' (Profilo).
+  String get ruoloTrainer => sonoTrainer
+      ? 'sono'
+      : trainer
+      ? 'ho'
+      : 'no';
   // Funzioni avanzate (zone, watt, sensori, intervals.icu): 'si', 'no', o
   // vuoto per chi usava l'app prima di questa scelta, che le vede tutte.
   String avanzata = '';
@@ -167,6 +176,7 @@ class Profilo {
     ],
     ['trainer', trainer ? 'si' : ''],
     ['sono_trainer', sonoTrainer ? 'si' : ''],
+    ['solo_schede', soloSchede ? 'si' : ''],
     [
       'invito_trainer',
       prossimoInvitoTrainer == null ? '' : isoData(prossimoInvitoTrainer!),
@@ -202,6 +212,7 @@ class Profilo {
     p.benvenuto = m['benvenuto'] == 'si';
     p.trainer = m['trainer'] == 'si';
     p.sonoTrainer = m['sono_trainer'] == 'si';
+    p.soloSchede = m['solo_schede'] == 'si';
     p.prossimoInvitoTrainer = parseData(m['invito_trainer'] ?? '');
     p.senzaLungo = m['senza_lungo'] == 'si';
     p.avanzata = m['avanzata'] ?? '';

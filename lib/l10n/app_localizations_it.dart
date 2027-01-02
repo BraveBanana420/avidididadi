@@ -5373,6 +5373,31 @@ class AppLocalizationsIt extends AppLocalizations {
   String get invitoTrainerOk => 'Ho capito';
 
   @override
+  String get ruoloTrainer => 'Personal trainer';
+
+  @override
+  String get ruoloTrainerNo => 'Mi alleno per conto mio';
+
+  @override
+  String get ruoloTrainerNoSotto =>
+      'Il piano lo prepara l\'app, o scrivo io le mie schede';
+
+  @override
+  String get ruoloTrainerHo => 'Ho un personal trainer';
+
+  @override
+  String get ruoloTrainerHoSotto =>
+      'Le schede che importo vanno da sole nel calendario';
+
+  @override
+  String get ruoloTrainerSonoSotto =>
+      'Scrivo le schede per i miei clienti, separate dalle mie';
+
+  @override
+  String get ruoloTrainerResta =>
+      'Puoi cambiarlo quando vuoi: calendario e schede restano come sono.';
+
+  @override
   String get mieSchede => 'Le mie schede';
 
   @override

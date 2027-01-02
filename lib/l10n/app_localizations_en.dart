@@ -5356,6 +5356,31 @@ class AppLocalizationsEn extends AppLocalizations {
   String get invitoTrainerOk => 'Got it';
 
   @override
+  String get ruoloTrainer => 'Personal trainer';
+
+  @override
+  String get ruoloTrainerNo => 'I train on my own';
+
+  @override
+  String get ruoloTrainerNoSotto =>
+      'The app prepares the plan, or I write my own';
+
+  @override
+  String get ruoloTrainerHo => 'I have a personal trainer';
+
+  @override
+  String get ruoloTrainerHoSotto =>
+      'The plans I import go straight into my calendar';
+
+  @override
+  String get ruoloTrainerSonoSotto =>
+      'I write plans for my clients, separate from mine';
+
+  @override
+  String get ruoloTrainerResta =>
+      'You can change this any time: your calendar and plans stay as they are.';
+
+  @override
   String get mieSchede => 'My plans';
 
   @override

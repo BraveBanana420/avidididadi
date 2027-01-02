@@ -8921,6 +8921,48 @@ abstract class AppLocalizations {
   /// screens/profile_screen.dart
   ///
   /// In it, this message translates to:
+  /// **'Personal trainer'**
+  String get ruoloTrainer;
+
+  /// screens/profile_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Mi alleno per conto mio'**
+  String get ruoloTrainerNo;
+
+  /// screens/profile_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Il piano lo prepara l\'app, o scrivo io le mie schede'**
+  String get ruoloTrainerNoSotto;
+
+  /// screens/profile_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Ho un personal trainer'**
+  String get ruoloTrainerHo;
+
+  /// screens/profile_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Le schede che importo vanno da sole nel calendario'**
+  String get ruoloTrainerHoSotto;
+
+  /// screens/profile_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scrivo le schede per i miei clienti, separate dalle mie'**
+  String get ruoloTrainerSonoSotto;
+
+  /// screens/profile_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Puoi cambiarlo quando vuoi: calendario e schede restano come sono.'**
+  String get ruoloTrainerResta;
+
+  /// screens/profile_screen.dart
+  ///
+  /// In it, this message translates to:
   /// **'Le mie schede'**
   String get mieSchede;
 

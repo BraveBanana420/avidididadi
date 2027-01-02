@@ -11,7 +11,7 @@ Una sezione per ogni versione distribuita: novità rispetto alla precedente, mol
 - Le mie schede: nel Profilo si vedono sempre, senza accendere le funzioni avanzate.
 - Le mie schede: si mandano con WhatsApp o un'altra app, e chi le riceve le apre, le controlla e le salva nella sua Avidididadi.
 - Primo avvio: chi ha un personal trainer lo dice subito, l'app non crea nessun piano e si può importare la scheda, che riempie da sola il calendario.
-- Personal trainer: nel Profilo c'è "Le schede dei clienti", per scriverle e mandarle senza toccare le proprie.
+- Personal trainer: nel Profilo c'è "Le schede dei clienti", per scriverle e mandarle senza toccare le proprie; se hai un trainer, lo sei o nessuna delle due si cambia quando vuoi dal Profilo.
 - Le mie schede: la durata si sceglie a settimane, e un piano nuovo dell'app non tocca i giorni di una scheda in corso.
 - Oggi: all'inizio e poi ogni tre mesi, a chi si allena per conto suo, l'app ricorda che un personal trainer può fare di più.
 

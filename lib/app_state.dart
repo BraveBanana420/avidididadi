@@ -1026,8 +1026,9 @@ class AppState extends ChangeNotifier {
     if (nome.trim().isNotEmpty) profilo.nome = nome.trim();
     profilo
       ..benvenuto = true
-      ..trainer = true
-      ..sonoTrainer = sonoTrainer;
+      ..trainer = !sonoTrainer
+      ..sonoTrainer = sonoTrainer
+      ..soloSchede = true;
     await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
     if (profilo.obiettivo.isNotEmpty) await disattivaForza();
     if (profilo.sportGenerati.isNotEmpty) await creaPianoEndurance({});
@@ -1071,13 +1072,14 @@ class AppState extends ChangeNotifier {
     }
     if (nome.trim().isNotEmpty) profilo.nome = nome.trim();
     profilo.benvenuto = true;
-    // Con una scheda in corso il trainer resta: quando manda la prossima, va
-    // ancora da sola nel calendario.
     final inCorso = [
       for (final s in schede)
         if (!s.archiviata && !s.finita(oggi)) s,
     ];
-    profilo.trainer = profilo.trainer && inCorso.isNotEmpty;
+    // Chi ha un trainer lo ha ancora: la prossima scheda va da sola nel
+    // calendario.
+    profilo.trainer = profilo.trainer && nuovo;
+    profilo.soloSchede = false;
     profilo.attivita = {...sport, for (final s in inCorso) normSport(s.sport)};
     profilo.daZero = livello == 'principiante';
     if (nuovo) {
@@ -1132,9 +1134,12 @@ class AppState extends ChangeNotifier {
     return piano.where((r) => !r.data.isBefore(oggi)).length;
   }
 
-  /// Le schede dei clienti in vista o no. Spegnendole restano salvate.
-  Future<void> impostaSonoTrainer(bool acceso) async {
-    profilo.sonoTrainer = acceso;
+  /// Ha un trainer, lo è o nessuna delle due ([Profilo.ruoloTrainer]): può
+  /// cambiare negli anni. Calendario e schede, anche dei clienti, restano.
+  Future<void> impostaRuoloTrainer(String ruolo) async {
+    profilo
+      ..trainer = ruolo == 'ho'
+      ..sonoTrainer = ruolo == 'sono';
     // Niente ricalcolo delle sedute: cambia solo il Profilo.
     await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
     notifyListeners();
@@ -3980,8 +3985,8 @@ class AppState extends ChangeNotifier {
     if (calendarioDalleSchede &&
         !chiusa &&
         (prima == null || !stessiGiorniSchede(prima, s))) {
-      if (!profilo.trainer) {
-        profilo.trainer = true;
+      if (settimana.isEmpty && piano.isEmpty && !profilo.soloSchede) {
+        profilo.soloSchede = true;
         await Storage.write('profilo.csv', profiloHeader, profilo.toRows());
       }
       await _calendarioDaSchede({s.sport});
@@ -3994,7 +3999,9 @@ class AppState extends ChangeNotifier {
   /// Sono le schede a riempire il calendario: per chi segue un trainer, o
   /// quando non c'è ancora niente (altrimenti la scheda non si vedrebbe mai).
   bool get calendarioDalleSchede =>
-      profilo.trainer || (settimana.isEmpty && piano.isEmpty);
+      profilo.trainer ||
+      profilo.soloSchede ||
+      (settimana.isEmpty && piano.isEmpty);
 
   Future<void> _calendarioDaSchede(Set<String> sport) async {
     final oggi = soloData(DateTime.now());
@@ -4053,7 +4060,9 @@ class AppState extends ChangeNotifier {
     };
     schede = schede.where((x) => x.id != id).toList();
     await _salvaSchede();
-    if (profilo.trainer) await _calendarioDaSchede(sport);
+    if (profilo.trainer || profilo.soloSchede) {
+      await _calendarioDaSchede(sport);
+    }
     await _aggiornaForza();
     await _aggiornaEndurance(); // le schede di corsa, bici e nuoto
     notifyListeners();

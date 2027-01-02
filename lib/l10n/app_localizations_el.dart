@@ -5402,6 +5402,31 @@ class AppLocalizationsEl extends AppLocalizations {
   String get invitoTrainerOk => 'Κατάλαβα';
 
   @override
+  String get ruoloTrainer => 'Προσωπικός προπονητής';
+
+  @override
+  String get ruoloTrainerNo => 'Προπονούμαι χωρίς προπονητή';
+
+  @override
+  String get ruoloTrainerNoSotto =>
+      'Το πρόγραμμα το ετοιμάζει η εφαρμογή ή το γράφω εγώ';
+
+  @override
+  String get ruoloTrainerHo => 'Έχω προσωπικό προπονητή';
+
+  @override
+  String get ruoloTrainerHoSotto =>
+      'Τα προγράμματα που εισάγω μπαίνουν απευθείας στο ημερολόγιο';
+
+  @override
+  String get ruoloTrainerSonoSotto =>
+      'Γράφω προγράμματα για τους πελάτες μου, χωριστά από τα δικά μου';
+
+  @override
+  String get ruoloTrainerResta =>
+      'Μπορείς να το αλλάξεις όποτε θέλεις: το ημερολόγιο και τα προγράμματα μένουν όπως είναι.';
+
+  @override
   String get mieSchede => 'Τα προγράμματά μου';
 
   @override

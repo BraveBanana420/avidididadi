@@ -54,4 +54,27 @@ void main() {
       );
     }
   });
+
+  testWidgets('dal Profilo si sceglie: ho, sono o nessuna delle due', (
+    t,
+  ) async {
+    t.view.physicalSize = const Size(1080, 6000);
+    t.view.devicePixelRatio = 2.7;
+    addTearDown(t.view.reset);
+    final state = AppState();
+    await t.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: ProfileScreen(state: state)),
+      ),
+    );
+    await t.pump(const Duration(seconds: 1));
+    await t.tap(find.text('Mi alleno per conto mio'));
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    expect(find.text('Ho un personal trainer'), findsOneWidget);
+    await t.tap(find.text('Sono un personal trainer'));
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+    expect(state.profilo.ruoloTrainer, 'sono');
+  });
 }

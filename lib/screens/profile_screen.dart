@@ -115,6 +115,52 @@ class ProfileScreen extends StatelessWidget {
     await state.salvaMisura(campo, v);
   }
 
+  /// Nome e spiegazione di ogni scelta sul personal trainer.
+  Map<String, (String, String)> get _ruoli => {
+    'no': (l10n.ruoloTrainerNo, l10n.ruoloTrainerNoSotto),
+    'ho': (l10n.ruoloTrainerHo, l10n.ruoloTrainerHoSotto),
+    'sono': (l10n.sonoTrainer, l10n.ruoloTrainerSonoSotto),
+  };
+
+  Future<void> _scegliRuolo(BuildContext context) async {
+    final scelto = await showModalBottomSheet<String>(
+      context: context,
+      showDragHandle: true,
+      isScrollControlled: true, // con i caratteri grandi serve più spazio
+      builder: (c) => SafeArea(
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              RadioGroup<String>(
+                groupValue: state.profilo.ruoloTrainer,
+                onChanged: (r) => Navigator.pop(c, r),
+                child: Column(
+                  children: [
+                    for (final e in _ruoli.entries)
+                      RadioListTile<String>(
+                        value: e.key,
+                        title: Text(e.value.$1),
+                        subtitle: Text(e.value.$2),
+                      ),
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.fromLTRB(24, 8, 24, 16),
+                child: Text(
+                  l10n.ruoloTrainerResta,
+                  style: Theme.of(c).textTheme.bodySmall,
+                ),
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+    if (scelto != null) await state.impostaRuoloTrainer(scelto);
+  }
+
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
@@ -412,13 +458,9 @@ class ProfileScreen extends StatelessWidget {
                     ),
                     RigaPulse(
                       segno: const IconaQuadrata(Icons.groups_rounded),
-                      titolo: l10n.sonoTrainer,
-                      sottotitolo: l10n.sonoTrainerSotto,
-                      onTap: () => state.impostaSonoTrainer(!p.sonoTrainer),
-                      fine: Switch(
-                        value: p.sonoTrainer,
-                        onChanged: state.impostaSonoTrainer,
-                      ),
+                      titolo: l10n.ruoloTrainer,
+                      sottotitolo: _ruoli[p.ruoloTrainer]!.$1,
+                      onTap: () => _scegliRuolo(context),
                     ),
                     RigaPulse(
                       segno: const IconaQuadrata(Icons.speed_rounded),

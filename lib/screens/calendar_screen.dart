@@ -1637,23 +1637,23 @@ class PromemoriaPiano extends StatelessWidget {
     if (!state.pianoInScadenza || state.promemoriaChiuso) {
       return const SizedBox.shrink();
     }
-    // Con un trainer il calendario finisce con la scheda: cosa fare dopo lo
+    // Con le sole schede il calendario finisce con loro: cosa fare dopo lo
     // chiede già la scheda finita.
     final attive = state.schedeAttive;
-    final trainer = state.profilo.trainer;
-    if (trainer &&
+    final soloSchede = state.profilo.soloSchede;
+    if (soloSchede &&
         (state.schedaFinita != null || attive.any((s) => s.fine != null))) {
       return const SizedBox.shrink();
     }
-    final aspetta = trainer && attive.isEmpty;
+    final aspetta = soloSchede && attive.isEmpty;
     final scheme = Theme.of(context).colorScheme;
     final ultimo = state.ultimoGiornoPiano;
     final oggi = soloData(DateTime.now());
     final String testo;
     if (aspetta) {
-      testo = state.profilo.sonoTrainer
-          ? l10n.trainerCalendarioVuoto
-          : l10n.trainerAspettaScheda;
+      testo = state.profilo.trainer
+          ? l10n.trainerAspettaScheda
+          : l10n.trainerCalendarioVuoto;
     } else if (ultimo == null) {
       testo = l10n.calendarioVuotoAllungaloSapere;
     } else if (ultimo.isBefore(oggi)) {
