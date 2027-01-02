@@ -9,6 +9,8 @@ Una sezione per ogni versione distribuita: novità rispetto alla precedente, mol
 - Assistente e webhook: la stessa corsa arriva una volta sola, e i tratti non si confondono più con altri chilometri.
 - Il tuo assistente (ChatGPT, Gemini, Claude): se il piano va cambiato il blocco da importare arriva insieme all'analisi, altrimenti spiega perché non serve; la cadenza della corsa è in passi al minuto.
 - Le mie schede: nel Profilo si vedono sempre, senza accendere le funzioni avanzate.
+- Le mie schede: si mandano con WhatsApp o un'altra app, e chi le riceve le apre, le controlla e le salva nella sua Avidididadi.
+- Primo avvio: chi ha un personal trainer lo dice subito, l'app non crea nessun piano e si può importare la scheda, che riempie da sola il calendario.
 
 ## 1.9.4
 

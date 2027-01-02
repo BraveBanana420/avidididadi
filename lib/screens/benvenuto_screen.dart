@@ -13,6 +13,7 @@ import '../widgets.dart';
 import '../l10n/lingua.dart';
 import '../l10n/vocabolario.dart';
 import 'attrezzatura_screen.dart';
+import 'schede_screen.dart';
 
 /// Configurazione guidata: scelti gli sport si parte subito ("Inizia oggi"),
 /// oppure si risponde a qualche domanda in più e il piano è su misura.
@@ -30,10 +31,10 @@ class BenvenutoScreen extends StatefulWidget {
 }
 
 class _BenvenutoScreenState extends State<BenvenutoScreen> {
-  static const _passi = 8;
+  static const _passi = 9;
   late final _pagine = PageController(initialPage: passo);
   late final _nome = TextEditingController(text: widget.state.profilo.nome);
-  late int passo = widget.nuovo ? 2 : 0;
+  late int passo = widget.nuovo ? 3 : 0;
   late final sport = <String>{
     if (widget.nuovo)
       for (final s in sportBenvenuto.keys)
@@ -47,6 +48,7 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
   late String livello = widget.nuovo && widget.state.profilo.livello.isNotEmpty
       ? widget.state.profilo.livello
       : 'principiante';
+  bool? trainer; // ha un personal trainer? null = non ancora detto
   bool? orologio; // ha un orologio o una fascia? null = non ancora detto
   bool inCorso = false;
 
@@ -62,16 +64,16 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
     return n == 0 ? null : n.clamp(2, 6);
   }
 
-  /// Le pagine da mostrare: gli attrezzi solo a chi fa forza, nome e orologio
+  /// Le pagine da mostrare: gli attrezzi solo a chi fa forza, nome, trainer e orologio
   /// solo la prima volta.
   List<int> get _percorso => [
-    if (!widget.nuovo) ...[0, 1],
-    2,
+    if (!widget.nuovo) ...[0, 1, 2],
     3,
     4,
-    if (sport.contains('Forza')) 5,
-    if (!widget.nuovo) 6,
-    7,
+    5,
+    if (sport.contains('Forza')) 6,
+    if (!widget.nuovo) 7,
+    8,
   ];
   int get _dopo => _percorso[_percorso.indexOf(passo) + 1];
 
@@ -118,7 +120,8 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
       sportBenvenuto.length.isOdd && s == sportBenvenuto.keys.last;
 
   bool get _puoiAndare => switch (passo) {
-    2 => sport.isNotEmpty,
+    2 => trainer != null,
+    3 => sport.isNotEmpty,
     _ => true,
   };
 
@@ -136,6 +139,24 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
     final navigator = Navigator.of(context);
     await widget.state.saltaBenvenuto();
     navigator.pop();
+  }
+
+  /// Con un personal trainer l'app non prepara niente. Con [importa] si apre
+  /// la pagina delle schede, altrimenti si va a Oggi.
+  Future<void> _conTrainer({required bool importa}) async {
+    final navigator = Navigator.of(context);
+    FocusScope.of(context).unfocus();
+    setState(() => inCorso = true);
+    await widget.state.configuraConTrainer(nome: _nome.text);
+    if (importa) {
+      await navigator.pushReplacement(
+        MaterialPageRoute<void>(
+          builder: (_) => SchedeScreen(state: widget.state),
+        ),
+      );
+    } else {
+      navigator.pop();
+    }
   }
 
   /// Crea il piano con le risposte date. Con [subito] ("Inizia oggi") le
@@ -231,6 +252,7 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                       onSubmitted: (_) => _vai(2),
                     ),
                   ),
+                  _trainer(t),
                   _domanda(
                     t,
                     l10n.cosaTiPiacerebbeFare,
@@ -343,7 +365,24 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                         height: 60,
                         child: Center(child: CircularProgressIndicator()),
                       )
-                    : passo == 2 && sport.isNotEmpty && !widget.nuovo
+                    : passo == 2 && trainer == true
+                    ? Column(
+                        mainAxisSize: MainAxisSize.min,
+                        crossAxisAlignment: CrossAxisAlignment.stretch,
+                        children: [
+                          PulsantePrincipale(
+                            onPressed: () => _conTrainer(importa: true),
+                            icona: Icons.file_open_rounded,
+                            testo: l10n.importaScheda,
+                          ),
+                          const SizedBox(height: 4),
+                          TextButton(
+                            onPressed: () => _conTrainer(importa: false),
+                            child: Text(l10n.bnvTrainerDopo),
+                          ),
+                        ],
+                      )
+                    : passo == 3 && sport.isNotEmpty && !widget.nuovo
                     // Scelti gli sport si può partire subito: le altre
                     // domande restano per chi vuole decidere tutto.
                     ? Column(
@@ -357,7 +396,7 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                           ),
                           const SizedBox(height: 4),
                           TextButton(
-                            onPressed: () => _vai(3),
+                            onPressed: () => _vai(4),
                             child: Text(l10n.primaScelgoGiorniDurata),
                           ),
                         ],
@@ -373,7 +412,7 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
                             : Icons.arrow_forward_rounded,
                         testo: ultimo
                             ? l10n.creaMioPiano
-                            : passo == 2 && sport.isEmpty
+                            : passo == 3 && sport.isEmpty
                             ? l10n.scegliAlmenoUnoSport
                             : l10n.avanti,
                       ),
@@ -433,6 +472,34 @@ class _BenvenutoScreenState extends State<BenvenutoScreen> {
       ),
     );
   }
+
+  /// Chi ha un personal trainer segue le sue schede: niente piano dell'app.
+  Widget _trainer(TextTheme t) => _domanda(
+    t,
+    l10n.bnvTrainerTitolo,
+    l10n.bnvTrainerAiuto,
+    Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        _Scelta(
+          titolo: l10n.bnvTrainerNo,
+          testo: l10n.bnvTrainerNoAiuto,
+          scelta: trainer == false,
+          onTap: () => setState(() => trainer = false),
+        ),
+        _Scelta(
+          titolo: l10n.bnvTrainerSi,
+          testo: l10n.bnvTrainerSiAiuto,
+          scelta: trainer == true,
+          onTap: () => setState(() => trainer = true),
+        ),
+        if (trainer == true) ...[
+          const SizedBox(height: 8),
+          Text(l10n.bnvTrainerSpiega, style: t.bodyMedium),
+        ],
+      ],
+    ),
+  );
 
   /// Cosa si ha per la forza: senza, il piano sarebbe tutto a corpo libero
   /// anche per chi ha i manubri in casa.

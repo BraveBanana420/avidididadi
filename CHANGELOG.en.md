@@ -9,6 +9,8 @@ English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points,
 - Assistant and webhook: the same run is sent only once, and its segments are no longer mistaken for extra kilometres.
 - Your assistant (ChatGPT, Gemini, Claude): if the plan needs changing, the block to import comes with the analysis, otherwise it explains why none is needed; running cadence is in steps per minute.
 - My plans: always visible in the Profile, without turning on the advanced features.
+- My plans: send them with WhatsApp or another app; whoever gets one opens it, checks it and saves it in their own Avidididadi.
+- First start: if you have a personal trainer just say so; the app creates no plan and you can import theirs, which fills the calendar by itself.
 
 ## 1.9.4
 

@@ -5214,6 +5214,66 @@ class AppLocalizationsEn extends AppLocalizations {
   }
 
   @override
+  String get importaScheda => 'Import a plan';
+
+  @override
+  String get importaSchedaSpiega =>
+      'Did someone send you one? Tap it in the chat and open it with Avidididadi, or save it and choose the file here.';
+
+  @override
+  String get condividiScheda => 'Share the plan';
+
+  @override
+  String get schedaCondivisaTesto =>
+      'Here is your plan. Open the file with Avidididadi, or in the app go to Profile → My plans → Import a plan.';
+
+  @override
+  String get schedaRicevuta =>
+      'Plan received: check days, length and weights, then save it at the bottom.';
+
+  @override
+  String schedaRicevutaSostituisce(Object p0) {
+    return 'While it is active, it takes the place of \"$p0\".';
+  }
+
+  @override
+  String get fileNonScheda => 'The file is not an Avidididadi plan.';
+
+  @override
+  String get schedaRiempieCalendario =>
+      'Choose the days: the workouts go into the calendar by themselves, until the plan ends.';
+
+  @override
+  String get bnvTrainerTitolo => 'Do you have a personal trainer?';
+
+  @override
+  String get bnvTrainerAiuto =>
+      'If they write your workouts, the app follows their plan.';
+
+  @override
+  String get bnvTrainerNo => 'No, I train on my own';
+
+  @override
+  String get bnvTrainerNoAiuto => 'The app prepares the plan';
+
+  @override
+  String get bnvTrainerSi => 'Yes, I have a personal trainer';
+
+  @override
+  String get bnvTrainerSiAiuto => 'I use their plan';
+
+  @override
+  String get bnvTrainerSpiega =>
+      'The app won\'t prepare any plan. If they sent you one, for example on WhatsApp, you can import it now; otherwise add it whenever you like from Profile → My plans.';
+
+  @override
+  String get bnvTrainerDopo => 'Not now';
+
+  @override
+  String get trainerAspettaScheda =>
+      'The calendar is waiting for your trainer\'s plan: import it or write it. If you prefer, the app can create a plan.';
+
+  @override
   String get mieSchede => 'My plans';
 
   @override

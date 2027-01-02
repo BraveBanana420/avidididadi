@@ -5257,6 +5257,66 @@ class AppLocalizationsEl extends AppLocalizations {
   }
 
   @override
+  String get importaScheda => 'Εισαγωγή προγράμματος';
+
+  @override
+  String get importaSchedaSpiega =>
+      'Σου έστειλαν ένα; Πάτησέ το στη συνομιλία και άνοιξέ το με το Avidididadi, ή αποθήκευσέ το και διάλεξε εδώ το αρχείο.';
+
+  @override
+  String get condividiScheda => 'Κοινοποίηση προγράμματος';
+
+  @override
+  String get schedaCondivisaTesto =>
+      'Ορίστε το πρόγραμμά σου. Άνοιξε το αρχείο με το Avidididadi, ή στην εφαρμογή πήγαινε στο Προφίλ → Τα προγράμματά μου → Εισαγωγή προγράμματος.';
+
+  @override
+  String get schedaRicevuta =>
+      'Έλαβες ένα πρόγραμμα: έλεγξε ημέρες, διάρκεια και κιλά και μετά αποθήκευσέ το στο τέλος.';
+
+  @override
+  String schedaRicevutaSostituisce(Object p0) {
+    return 'Όσο ισχύει, παίρνει τη θέση του \"$p0\".';
+  }
+
+  @override
+  String get fileNonScheda => 'Το αρχείο δεν είναι πρόγραμμα του Avidididadi.';
+
+  @override
+  String get schedaRiempieCalendario =>
+      'Διάλεξε τις ημέρες: οι προπονήσεις μπαίνουν μόνες τους στο ημερολόγιο, μέχρι το τέλος του προγράμματος.';
+
+  @override
+  String get bnvTrainerTitolo => 'Έχεις προσωπικό προπονητή;';
+
+  @override
+  String get bnvTrainerAiuto =>
+      'Αν σου γράφει τις προπονήσεις, η εφαρμογή ακολουθεί το δικό του πρόγραμμα.';
+
+  @override
+  String get bnvTrainerNo => 'Όχι, προπονούμαι χωρίς προπονητή';
+
+  @override
+  String get bnvTrainerNoAiuto => 'Το πρόγραμμα το ετοιμάζει η εφαρμογή';
+
+  @override
+  String get bnvTrainerSi => 'Ναι, έχω προσωπικό προπονητή';
+
+  @override
+  String get bnvTrainerSiAiuto => 'Χρησιμοποιώ το δικό του πρόγραμμα';
+
+  @override
+  String get bnvTrainerSpiega =>
+      'Η εφαρμογή δεν ετοιμάζει πρόγραμμα. Αν σου έστειλε ένα, για παράδειγμα στο WhatsApp, μπορείς να το εισαγάγεις τώρα· αλλιώς το προσθέτεις όποτε θέλεις από Προφίλ → Τα προγράμματά μου.';
+
+  @override
+  String get bnvTrainerDopo => 'Όχι τώρα';
+
+  @override
+  String get trainerAspettaScheda =>
+      'Το ημερολόγιο περιμένει το πρόγραμμα του προπονητή σου: εισήγαγέ το ή γράψε το. Αν προτιμάς, το φτιάχνει η εφαρμογή.';
+
+  @override
   String get mieSchede => 'Τα προγράμματά μου';
 
   @override

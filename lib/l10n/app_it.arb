@@ -7554,6 +7554,79 @@
       }
     }
   },
+  "importaScheda": "Importa una scheda",
+  "@importaScheda": {
+    "description": "screens/schede_screen.dart"
+  },
+  "importaSchedaSpiega": "Te ne hanno mandata una? Toccala nella chat e aprila con Avidididadi, oppure salvala e scegli qui il file.",
+  "@importaSchedaSpiega": {
+    "description": "screens/schede_screen.dart"
+  },
+  "condividiScheda": "Condividi la scheda",
+  "@condividiScheda": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaCondivisaTesto": "Ecco la tua scheda. Apri il file con Avidididadi, oppure nell'app vai su Profilo → Le mie schede → Importa una scheda.",
+  "@schedaCondivisaTesto": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaRicevuta": "Scheda ricevuta: controlla giorni, durata e pesi, poi salvala in fondo.",
+  "@schedaRicevuta": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaRicevutaSostituisce": "Finché vale, prende il posto di \"{p0}\".",
+  "@schedaRicevutaSostituisce": {
+    "description": "screens/schede_screen.dart",
+    "placeholders": {
+      "p0": {
+        "type": "Object"
+      }
+    }
+  },
+  "fileNonScheda": "Il file non è una scheda di Avidididadi.",
+  "@fileNonScheda": {
+    "description": "screens/schede_screen.dart"
+  },
+  "schedaRiempieCalendario": "Scegli i giorni: gli allenamenti si mettono da soli nel calendario, fino alla fine della scheda.",
+  "@schedaRiempieCalendario": {
+    "description": "screens/schede_screen.dart"
+  },
+  "bnvTrainerTitolo": "Hai un personal trainer?",
+  "@bnvTrainerTitolo": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "bnvTrainerAiuto": "Se ti scrive lui gli allenamenti, l'app segue la sua scheda.",
+  "@bnvTrainerAiuto": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "bnvTrainerNo": "No, mi alleno da solo",
+  "@bnvTrainerNo": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "bnvTrainerNoAiuto": "Il piano lo prepara l'app",
+  "@bnvTrainerNoAiuto": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "bnvTrainerSi": "Sì, ho un personal trainer",
+  "@bnvTrainerSi": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "bnvTrainerSiAiuto": "Uso la sua scheda",
+  "@bnvTrainerSiAiuto": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "bnvTrainerSpiega": "L'app non prepara nessun piano. Se ti ha mandato la scheda, per esempio su WhatsApp, puoi importarla adesso; altrimenti la aggiungi quando vuoi da Profilo → Le mie schede.",
+  "@bnvTrainerSpiega": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "bnvTrainerDopo": "Non adesso",
+  "@bnvTrainerDopo": {
+    "description": "screens/benvenuto_screen.dart"
+  },
+  "trainerAspettaScheda": "Il calendario aspetta la scheda del tuo trainer: importala o scrivila. Se preferisci, il piano lo crea l'app.",
+  "@trainerAspettaScheda": {
+    "description": "screens/schede_screen.dart"
+  },
   "mieSchede": "Le mie schede",
   "@mieSchede": {
     "description": "screens/profile_screen.dart"

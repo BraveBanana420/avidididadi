@@ -1636,11 +1636,22 @@ class PromemoriaPiano extends StatelessWidget {
     if (!state.pianoInScadenza || state.promemoriaChiuso) {
       return const SizedBox.shrink();
     }
+    // Con un trainer il calendario finisce con la scheda: cosa fare dopo lo
+    // chiede già la scheda finita.
+    final attive = state.schedeAttive;
+    final trainer = state.profilo.trainer;
+    if (trainer &&
+        (state.schedaFinita != null || attive.any((s) => s.fine != null))) {
+      return const SizedBox.shrink();
+    }
+    final aspetta = trainer && attive.isEmpty;
     final scheme = Theme.of(context).colorScheme;
     final ultimo = state.ultimoGiornoPiano;
     final oggi = soloData(DateTime.now());
     final String testo;
-    if (ultimo == null) {
+    if (aspetta) {
+      testo = l10n.trainerAspettaScheda;
+    } else if (ultimo == null) {
       testo = l10n.calendarioVuotoAllungaloSapere;
     } else if (ultimo.isBefore(oggi)) {
       testo = l10n.pianoFinitoScegli(dataLunga(ultimo).toLowerCase());
@@ -1687,8 +1698,17 @@ class PromemoriaPiano extends StatelessWidget {
             Wrap(
               spacing: 4,
               children: [
+                if (aspetta)
+                  TextButton(
+                    onPressed: () => Navigator.of(context).push(
+                      MaterialPageRoute<void>(
+                        builder: (_) => SchedeScreen(state: state),
+                      ),
+                    ),
+                    child: Text(l10n.mieSchede),
+                  )
                 // Senza settimana tipo non c'è niente da continuare.
-                if (state.settimana.isNotEmpty)
+                else if (state.settimana.isNotEmpty)
                   TextButton(
                     onPressed: ultimo == null
                         ? () => showModalBottomSheet<void>(

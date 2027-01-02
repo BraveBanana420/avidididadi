@@ -1,5 +1,9 @@
+import 'dart:convert';
+
+import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 
+import '../condivisione.dart';
 import '../avviso.dart';
 import '../circuito.dart';
 import '../app_state.dart';
@@ -9,11 +13,31 @@ import '../potenza.dart';
 import '../pulse.dart';
 import '../registro_forza.dart';
 import '../scheda.dart';
+import '../scheda_condivisa.dart';
 import '../widgets.dart';
 import '../l10n/lingua.dart';
 import '../l10n/vocabolario.dart';
 import 'circuito_screen.dart';
 import 'sezioni_seduta.dart';
+
+/// Mostra la scheda scritta in [testo] (un file ricevuto), da controllare e
+/// salvare. Se non è una scheda lo dice e basta.
+void apriSchedaDaTesto(BuildContext context, AppState state, String testo) {
+  final Scheda s;
+  try {
+    final ora = DateTime.now();
+    s = schedaDaCsv(testo, id: 'sch-${ora.millisecondsSinceEpoch}', oggi: ora);
+  } on FormatException catch (e) {
+    ScaffoldMessenger.of(context)
+        .showSnackBar(avviso(content: Text(e.message)));
+    return;
+  }
+  Navigator.of(context).push(
+    MaterialPageRoute<void>(
+      builder: (_) => SchedaScreen(state: state, ricevuta: s, sport: s.sport),
+    ),
+  );
+}
 
 /// Le schede scritte a mano: forza (per esempio dal personal trainer) e
 /// corsa, bici e nuoto (per esempio dall'allenatore o dal gruppo).
@@ -27,6 +51,27 @@ class SchedeScreen extends StatelessWidget {
           builder: (_) => SchedaScreen(state: state, scheda: s, sport: sport),
         ),
       );
+
+  /// Un file ricevuto da un'altra persona e salvato sul telefono.
+  Future<void> _importa(BuildContext context) async {
+    final messenger = ScaffoldMessenger.of(context);
+    try {
+      final files = await FilePicker.pickFiles(type: FileType.any);
+      if (files.isEmpty) return;
+      final f = files.first;
+      if ((await f.length() ?? 0) > maxByteScheda) {
+        throw FormatException(l10n.fileNonScheda);
+      }
+      final testo = utf8.decode(await f.readAsBytes(), allowMalformed: true);
+      if (context.mounted) apriSchedaDaTesto(context, state, testo);
+    } on FormatException catch (e) {
+      messenger.showSnackBar(avviso(content: Text(e.message)));
+    } catch (e) {
+      messenger.showSnackBar(
+        avviso(content: Text(l10n.impossibileLeggereFile(e))),
+      );
+    }
+  }
 
   /// Prima lo sport, poi la scheda.
   Future<void> _nuova(BuildContext context) async {
@@ -105,6 +150,14 @@ class SchedeScreen extends StatelessWidget {
                 icona: Icons.add_rounded,
                 testo: l10n.nuovaScheda,
               ),
+              const SizedBox(height: 12),
+              OutlinedButton.icon(
+                onPressed: () => _importa(context),
+                icon: const Icon(Icons.file_open_rounded),
+                label: Text(l10n.importaScheda),
+              ),
+              const SizedBox(height: 8),
+              Text(l10n.importaSchedaSpiega, style: t.bodySmall),
               if (inCorso.isNotEmpty) ...[
                 TitoloSezione(l10n.corso2),
                 SuperficiePulse(
@@ -153,11 +206,13 @@ const _durate = [15, 30, 60];
 class SchedaScreen extends StatefulWidget {
   final AppState state;
   final Scheda? scheda; // null: nuova
+  final Scheda? ricevuta; // da un file, ancora da salvare
   final String sport; // per una scheda nuova
   const SchedaScreen({
     super.key,
     required this.state,
     this.scheda,
+    this.ricevuta,
     this.sport = 'Forza',
   });
 
@@ -168,6 +223,7 @@ class SchedaScreen extends StatefulWidget {
 class _SchedaScreenState extends State<SchedaScreen> {
   late Scheda s =
       widget.scheda ??
+      widget.ricevuta ??
       Scheda(
         id: 'sch-${DateTime.now().millisecondsSinceEpoch}',
         nome: '',
@@ -182,7 +238,8 @@ class _SchedaScreenState extends State<SchedaScreen> {
         ],
       );
   late final _nome = TextEditingController(text: s.nome);
-  bool _modificata = false;
+  // Una scheda ricevuta non è ancora salvata: uscendo si chiede conferma.
+  late bool _modificata = widget.ricevuta != null;
 
   String get _sport => widget.scheda?.sport ?? widget.sport;
   bool get _forza => stessoSport(_sport, 'Forza');
@@ -308,6 +365,20 @@ class _SchedaScreenState extends State<SchedaScreen> {
     );
   }
 
+  /// Manda la scheda com'è ora, anche con le modifiche non salvate.
+  Future<void> _condividi() async {
+    final nome = _nome.text.trim();
+    await Condivisione.condividiCsv(
+      csvScheda(s.copyWith(nome: nome)),
+      nomeFileScheda(nome),
+      testo: l10n.schedaCondivisaTesto,
+      titolo: l10n.condividiScheda,
+    );
+  }
+
+  /// La scheda di questo sport che quella ricevuta mette da parte.
+  Scheda? get _sostituita => schedaDel(widget.state.schede, s.inizio, s.sport);
+
   Future<void> _elimina() async {
     final navigator = Navigator.of(context);
     final ok = await showDialog<bool>(
@@ -373,7 +444,9 @@ class _SchedaScreenState extends State<SchedaScreen> {
   @override
   Widget build(BuildContext context) {
     final t = Theme.of(context).textTheme;
-    final forza = _giorniSport();
+    // Se il calendario lo scrivono le schede, ogni giorno va bene.
+    final libero = widget.state.calendarioDalleSchede;
+    final forza = libero ? {1, 2, 3, 4, 5, 6, 7} : _giorniSport();
     final durata = s.durataGiorni;
     final senzaForza = {
       for (final g in s.giorni)
@@ -394,6 +467,13 @@ class _SchedaScreenState extends State<SchedaScreen> {
             '${widget.scheda == null ? l10n.nuovaScheda : l10n.scheda4} · $_sport',
           ),
           actions: [
+            if (widget.scheda != null &&
+                s.giorni.any((g) => g.esercizi.isNotEmpty))
+              IconButton(
+                tooltip: l10n.condividiScheda,
+                onPressed: _condividi,
+                icon: const Icon(Icons.share_rounded),
+              ),
             if (widget.scheda != null)
               IconButton(
                 tooltip: l10n.elimina,
@@ -405,6 +485,22 @@ class _SchedaScreenState extends State<SchedaScreen> {
         body: ListView(
           padding: const EdgeInsets.fromLTRB(16, 8, 16, 24),
           children: [
+            if (widget.ricevuta != null) ...[
+              SuperficiePulse(
+                child: Text(
+                  [
+                    l10n.schedaRicevuta,
+                    if (_sostituita case final v?)
+                      l10n.schedaRicevutaSostituisce(
+                        v.nome.isEmpty
+                            ? l10n.scheda3(mostra(v.sport).toLowerCase())
+                            : v.nome,
+                      ),
+                  ].join(' '),
+                ),
+              ),
+              const SizedBox(height: 16),
+            ],
             TextField(
               controller: _nome,
               textCapitalization: TextCapitalization.sentences,
@@ -449,7 +545,9 @@ class _SchedaScreenState extends State<SchedaScreen> {
             ),
             TitoloSezione(l10n.giorni),
             Text(
-              _forza
+              libero
+                  ? l10n.schedaRiempieCalendario
+                  : _forza
                   ? l10n.ogniGiornoSchedaBusto
                   : l10n.ogniSedutaSchedaRipetute(mostra(_sport).toLowerCase()),
               style: t.bodySmall,

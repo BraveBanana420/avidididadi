@@ -5231,6 +5231,66 @@ class AppLocalizationsIt extends AppLocalizations {
   }
 
   @override
+  String get importaScheda => 'Importa una scheda';
+
+  @override
+  String get importaSchedaSpiega =>
+      'Te ne hanno mandata una? Toccala nella chat e aprila con Avidididadi, oppure salvala e scegli qui il file.';
+
+  @override
+  String get condividiScheda => 'Condividi la scheda';
+
+  @override
+  String get schedaCondivisaTesto =>
+      'Ecco la tua scheda. Apri il file con Avidididadi, oppure nell\'app vai su Profilo → Le mie schede → Importa una scheda.';
+
+  @override
+  String get schedaRicevuta =>
+      'Scheda ricevuta: controlla giorni, durata e pesi, poi salvala in fondo.';
+
+  @override
+  String schedaRicevutaSostituisce(Object p0) {
+    return 'Finché vale, prende il posto di \"$p0\".';
+  }
+
+  @override
+  String get fileNonScheda => 'Il file non è una scheda di Avidididadi.';
+
+  @override
+  String get schedaRiempieCalendario =>
+      'Scegli i giorni: gli allenamenti si mettono da soli nel calendario, fino alla fine della scheda.';
+
+  @override
+  String get bnvTrainerTitolo => 'Hai un personal trainer?';
+
+  @override
+  String get bnvTrainerAiuto =>
+      'Se ti scrive lui gli allenamenti, l\'app segue la sua scheda.';
+
+  @override
+  String get bnvTrainerNo => 'No, mi alleno da solo';
+
+  @override
+  String get bnvTrainerNoAiuto => 'Il piano lo prepara l\'app';
+
+  @override
+  String get bnvTrainerSi => 'Sì, ho un personal trainer';
+
+  @override
+  String get bnvTrainerSiAiuto => 'Uso la sua scheda';
+
+  @override
+  String get bnvTrainerSpiega =>
+      'L\'app non prepara nessun piano. Se ti ha mandato la scheda, per esempio su WhatsApp, puoi importarla adesso; altrimenti la aggiungi quando vuoi da Profilo → Le mie schede.';
+
+  @override
+  String get bnvTrainerDopo => 'Non adesso';
+
+  @override
+  String get trainerAspettaScheda =>
+      'Il calendario aspetta la scheda del tuo trainer: importala o scrivila. Se preferisci, il piano lo crea l\'app.';
+
+  @override
   String get mieSchede => 'Le mie schede';
 
   @override

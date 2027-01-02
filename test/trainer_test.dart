@@ -1,0 +1,205 @@
+import 'dart:io';
+
+import 'package:allenamenti_app/app_state.dart';
+import 'package:allenamenti_app/models.dart';
+import 'package:allenamenti_app/scheda.dart';
+import 'package:allenamenti_app/scheda_condivisa.dart';
+import 'package:allenamenti_app/screens/benvenuto_screen.dart';
+import 'package:allenamenti_app/screens/schede_screen.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_test/flutter_test.dart';
+
+// Chi ha un personal trainer: nessun piano dell'app, il calendario lo riempie
+// la sua scheda.
+void main() {
+  late Directory cartella;
+  setUpAll(() {
+    TestWidgetsFlutterBinding.ensureInitialized();
+    cartella = Directory.systemTemp.createTempSync('trainer_test');
+    TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+        .setMockMethodCallHandler(
+          const MethodChannel('plugins.flutter.io/path_provider'),
+          (c) async => cartella.path,
+        );
+  });
+  tearDownAll(() => cartella.deleteSync(recursive: true));
+  setUp(() {
+    for (final f in cartella.listSync(recursive: true).whereType<File>()) {
+      f.deleteSync();
+    }
+  });
+
+  final oggi = soloData(DateTime.now());
+  DateTime tra(int n) => DateTime(oggi.year, oggi.month, oggi.day + n);
+  final file = csvScheda(
+    Scheda(
+      id: 't',
+      nome: 'Massa',
+      inizio: tra(-60),
+      fine: tra(-60 + 27),
+      giorni: const [
+        GiornoScheda(
+          nome: 'Busto',
+          giorni: {1, 4},
+          esercizi: [
+            EsercizioScheda(nome: 'Panca piana', kg: [30]),
+          ],
+        ),
+        GiornoScheda(
+          nome: 'Gambe',
+          giorni: {6},
+          esercizi: [EsercizioScheda(nome: 'Squat')],
+        ),
+      ],
+    ),
+  );
+  Scheda ricevuta([String id = 'a']) => schedaDaCsv(file, id: id, oggi: oggi);
+
+  test('nessun piano finché non arriva la scheda', () async {
+    final s = AppState();
+    await s.configuraConTrainer(nome: 'Anna');
+    expect(s.primaVolta, false);
+    expect([...s.piano, ...s.settimana, ...s.workout], isEmpty);
+
+    await s.salvaScheda(ricevuta());
+    // Quattro settimane per tre giorni, e solo quelli.
+    expect(s.piano, hasLength(12));
+    expect({for (final r in s.piano) r.data.weekday}, {1, 4, 6});
+    expect(s.piano.every((r) => r.sport == 'Forza'), true);
+    expect(s.piano.last.data.isAfter(tra(27)), false);
+    expect({for (final x in s.settimana) x.giorno}, {1, 4, 6});
+    // Ogni seduta ha gli esercizi della scheda, nessuno dell'app.
+    expect(s.programma, hasLength(12));
+    expect(
+      {for (final w in s.workout) w.descrizione},
+      {'Panca piana', 'Squat'},
+    );
+  });
+
+  test('una seduta spostata a mano resta cambiando solo i pesi', () async {
+    final s = AppState();
+    await s.configuraConTrainer(nome: '');
+    await s.salvaScheda(ricevuta());
+    final tolta = s.piano[5].data;
+    await s.salvaGiorno(tolta, const []);
+    await s.aggiornaPesiScheda('a', {
+      'Panca piana': [35],
+    });
+    expect(s.piano, hasLength(11));
+    // Cambiando i giorni, invece, il calendario si rifà.
+    await s.salvaScheda(
+      s.schede.single.copyWith(
+        giorni: [
+          s.schede.single.giorni.first.copyWith(giorni: {2}),
+        ],
+      ),
+    );
+    expect({for (final r in s.piano) r.data.weekday}, {2});
+    expect(s.settimana.single.giorno, 2);
+  });
+
+  test('tolta la scheda il calendario torna vuoto', () async {
+    final s = AppState();
+    await s.configuraConTrainer(nome: '');
+    await s.salvaScheda(ricevuta());
+    await s.eliminaScheda('a');
+    expect([...s.piano, ...s.settimana], isEmpty);
+  });
+
+  test('il piano dell\'app c\'è solo se lo si crea', () async {
+    final s = AppState();
+    await s.configuraConTrainer(nome: '');
+    await s.configuraDaZero(
+      nome: '',
+      sport: ['Corsa'],
+      giorni: 3,
+      minuti: 30,
+      livello: 'principiante',
+      nuovo: true,
+    );
+    expect(s.profilo.trainer, false);
+    expect(s.piano, isNotEmpty);
+  });
+
+  test('chi ha già una settimana sua non se la vede cambiare', () async {
+    final s = AppState();
+    await s.configuraDaZero(
+      nome: '',
+      sport: ['Corsa'],
+      giorni: 3,
+      minuti: 30,
+      livello: 'principiante',
+    );
+    final prima = [for (final r in s.piano) '${r.data} ${r.sport}'];
+    await s.salvaScheda(ricevuta());
+    expect([for (final r in s.piano) '${r.data} ${r.sport}'], prima);
+  });
+
+  Future<AppState> finoAllaDomanda(WidgetTester t) async {
+    // Largo: il carattere dei test occupa più spazio di quello vero.
+    t.view.physicalSize = const Size(2400, 2700);
+    t.view.devicePixelRatio = 2.7;
+    addTearDown(t.view.reset);
+    final s = AppState();
+    await t.pumpWidget(
+      MaterialApp(
+        home: Builder(
+          builder: (c) => TextButton(
+            onPressed: () => Navigator.of(c).push(
+              MaterialPageRoute<void>(
+                builder: (_) => BenvenutoScreen(state: s),
+              ),
+            ),
+            child: const Text('Oggi'),
+          ),
+        ),
+      ),
+    );
+    Future<void> tocca(String testo) async {
+      await t.tap(find.text(testo));
+      await t.pump();
+      await t.pump(const Duration(seconds: 1));
+    }
+
+    await tocca('Oggi');
+    await tocca('Iniziamo');
+    await tocca('Avanti');
+    expect(find.text('Hai un personal trainer?'), findsOneWidget);
+    return s;
+  }
+
+  Future<void> tocca(WidgetTester t, String testo) async {
+    await t.runAsync(() async {
+      await t.tap(find.text(testo));
+      await Future<void>.delayed(const Duration(milliseconds: 500));
+    });
+    await t.pump();
+    await t.pump(const Duration(seconds: 1));
+  }
+
+  testWidgets('primo avvio: dal trainer alla pagina per importare', (t) async {
+    final s = await finoAllaDomanda(t);
+    await tocca(t, 'Sì, ho un personal trainer');
+    await tocca(t, 'Importa una scheda');
+    expect(find.byType(SchedeScreen), findsOneWidget);
+    expect(find.byType(BenvenutoScreen), findsNothing);
+    expect(find.text('Importa una scheda'), findsOneWidget);
+    expect((s.profilo.trainer, s.piano.length), (true, 0));
+  });
+
+  testWidgets('primo avvio: "Non adesso" torna a Oggi senza piano', (t) async {
+    final s = await finoAllaDomanda(t);
+    await tocca(t, 'Sì, ho un personal trainer');
+    await tocca(t, 'Non adesso');
+    expect(find.text('Oggi'), findsOneWidget);
+    expect((s.profilo.trainer, s.piano.length), (true, 0));
+  });
+
+  testWidgets('primo avvio: senza trainer le domande di sempre', (t) async {
+    await finoAllaDomanda(t);
+    await tocca(t, 'No, mi alleno da solo');
+    await tocca(t, 'Avanti');
+    expect(find.text('Cosa ti piacerebbe fare?'), findsOneWidget);
+  });
+}

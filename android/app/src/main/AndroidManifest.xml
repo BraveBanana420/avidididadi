@@ -91,6 +91,30 @@
                 <category android:name="android.intent.category.HEALTH_PERMISSIONS"/>
             </intent-filter>
         </activity-alias>
+        <!-- Una scheda (CSV) aperta o condivisa da un'altra app, per esempio
+             WhatsApp: l'app la mostra e la salva solo se l'utente vuole. -->
+        <activity
+            android:name=".ApriSchedaActivity"
+            android:exported="true"
+            android:excludeFromRecents="true"
+            android:label="Avidididadi"
+            android:noHistory="true"
+            android:taskAffinity=""
+            android:theme="@android:style/Theme.Translucent.NoTitleBar">
+            <intent-filter>
+                <action android:name="android.intent.action.VIEW"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:scheme="content"/>
+                <data android:mimeType="text/csv"/>
+                <data android:mimeType="text/comma-separated-values"/>
+            </intent-filter>
+            <intent-filter>
+                <action android:name="android.intent.action.SEND"/>
+                <category android:name="android.intent.category.DEFAULT"/>
+                <data android:mimeType="text/csv"/>
+                <data android:mimeType="text/comma-separated-values"/>
+            </intent-filter>
+        </activity>
         <!-- Ingresso riservato al pulsante ▶ del widget: non esportato, quindi le
              altre app non possono far partire l'allenamento (né il GPS). -->
         <activity-alias
@@ -118,7 +142,7 @@
             android:name="flutterEmbedding"
             android:value="2" />
 
-        <!-- Immagini da condividere (sessione, settimana): solo cache/condivisi,
+        <!-- Immagini e schede da condividere: solo cache/condivisi,
              e solo all'app scelta nel menu Condividi, per il tempo dell'invio. -->
         <provider
             android:name="androidx.core.content.FileProvider"

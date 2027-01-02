@@ -8672,6 +8672,108 @@ abstract class AppLocalizations {
   /// **'Forza: {p0}'**
   String forza(Object p0);
 
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Importa una scheda'**
+  String get importaScheda;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Te ne hanno mandata una? Toccala nella chat e aprila con Avidididadi, oppure salvala e scegli qui il file.'**
+  String get importaSchedaSpiega;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Condividi la scheda'**
+  String get condividiScheda;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Ecco la tua scheda. Apri il file con Avidididadi, oppure nell\'app vai su Profilo → Le mie schede → Importa una scheda.'**
+  String get schedaCondivisaTesto;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scheda ricevuta: controlla giorni, durata e pesi, poi salvala in fondo.'**
+  String get schedaRicevuta;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Finché vale, prende il posto di \"{p0}\".'**
+  String schedaRicevutaSostituisce(Object p0);
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Il file non è una scheda di Avidididadi.'**
+  String get fileNonScheda;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Scegli i giorni: gli allenamenti si mettono da soli nel calendario, fino alla fine della scheda.'**
+  String get schedaRiempieCalendario;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Hai un personal trainer?'**
+  String get bnvTrainerTitolo;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Se ti scrive lui gli allenamenti, l\'app segue la sua scheda.'**
+  String get bnvTrainerAiuto;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'No, mi alleno da solo'**
+  String get bnvTrainerNo;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Il piano lo prepara l\'app'**
+  String get bnvTrainerNoAiuto;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Sì, ho un personal trainer'**
+  String get bnvTrainerSi;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Uso la sua scheda'**
+  String get bnvTrainerSiAiuto;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'L\'app non prepara nessun piano. Se ti ha mandato la scheda, per esempio su WhatsApp, puoi importarla adesso; altrimenti la aggiungi quando vuoi da Profilo → Le mie schede.'**
+  String get bnvTrainerSpiega;
+
+  /// screens/benvenuto_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Non adesso'**
+  String get bnvTrainerDopo;
+
+  /// screens/schede_screen.dart
+  ///
+  /// In it, this message translates to:
+  /// **'Il calendario aspetta la scheda del tuo trainer: importala o scrivila. Se preferisci, il piano lo crea l\'app.'**
+  String get trainerAspettaScheda;
+
   /// screens/profile_screen.dart
   ///
   /// In it, this message translates to:
