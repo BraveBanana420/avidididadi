@@ -245,6 +245,58 @@ poi allunghiamo il lungo:
       expect(c, isNot(contains('2026-10-20'))); // piano passato escluso
     });
 
+    // Caso vero: una corsa di 10,96 km letta dall'assistente come più di 20.
+    test('la corsa di oggi non si conta due volte', () {
+      final d = DateTime(2027, 1, 2);
+      String contesto(List<Sessione> fatte) => contestoAllenamento(
+        oggi: d,
+        zone: const Zone(fcMax: 184, fcRiposo: 46),
+        sessioni: fatte,
+        piano: [
+          PianoRiga(
+            data: d,
+            fascia: 'Mattina',
+            sport: 'Corsa',
+            tipo: 'Lungo',
+            durataMin: 65,
+          ),
+        ],
+        feedback: const [],
+        recupero: const [],
+        blocchi: const {
+          'icu-1': [
+            IntervalloFatto(
+              recupero: false,
+              inizioS: 0,
+              secondi: 600,
+              metri: 1530,
+              nome: 'Avvio',
+            ),
+            IntervalloFatto(
+              recupero: false,
+              inizioS: 600,
+              secondi: 2999,
+              metri: 8713,
+              nome: 'Fondo',
+            ),
+          ],
+        },
+      );
+      final fatta = Sessione(
+        id: 'icu-1',
+        data: d,
+        sport: 'Corsa',
+        tipo: 'Lungo',
+        durataMin: 65,
+        distanzaKm: 10.96,
+      );
+      final c = contesto([fatta]);
+      expect('10.96 km'.allMatches(c).length, 1);
+      expect(c, contains('già comprese nei suoi km e minuti'));
+      expect(c, contains('GIÀ FATTA'));
+      expect(contesto(const []), isNot(contains('GIÀ FATTA')));
+    });
+
     test('test FTP a rampa: watt di ogni gradino e gradino più alto', () {
       final ieri = oggi.subtract(const Duration(days: 1));
       final blocchi = [

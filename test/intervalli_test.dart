@@ -509,6 +509,137 @@ void main() {
     });
   });
 
+  group('lungo con riscaldamento e giro automatico (caso vero)', () {
+    IntervalloFatto g(int s, double m, int? passo, {bool r = false}) =>
+        IntervalloFatto(
+          recupero: r,
+          inizioS: 0,
+          secondi: s,
+          metri: m,
+          passo: passo,
+        );
+    List<WorkoutStep> lungo(String minuti) => [
+      _passoCorsa(1, 'riscaldamento', 'Avvio', minuti: '10'),
+      _passoCorsa(2, 'principale', 'Fondo', minuti: minuti),
+      _passoCorsa(3, 'defaticamento', 'Sciolto', minuti: '5'),
+    ];
+    final giri = [
+      g(403, 1000, 0),
+      g(197, 530, 0),
+      for (final s in const [346, 350, 351, 350, 343, 339, 338, 341])
+        g(s, 1000, 1),
+      g(241, 713, 1),
+      g(300, 721, 2),
+      g(0, 0, null),
+    ];
+    final senzaPasso = [
+      for (final x in giri)
+        IntervalloFatto(
+          recupero: false,
+          inizioS: 0,
+          secondi: x.secondi,
+          metri: x.metri,
+        ),
+    ];
+
+    // L'ultimo giro del fondo (4 minuti su 50) finiva nel defaticamento, e il
+    // defaticamento vero diventava un tratto in più.
+    test('il fondo è intero e non spunta un tratto in più', () {
+      for (final l in [giri, senzaPasso]) {
+        final m = trattiDaMostrare('Corsa', l, lungo('50'));
+        expect(m.map((i) => i.nome), ['Avvio', 'Fondo', 'Sciolto']);
+        expect(m.map((i) => i.secondi), [600, 2999, 300]);
+      }
+    });
+
+    test('coi passi dell\'orologio anche se i minuti non sono quelli', () {
+      for (final minuti in ['45', '60']) {
+        final m = trattiDaMostrare('Corsa', giri, lungo(minuti));
+        expect(m.map((i) => i.secondi), [600, 2999, 300], reason: minuti);
+      }
+    });
+
+    test('i passi restano nella copia salvata sul telefono', () {
+      final r = intervalliDaCsv(intervalliCsv(giri));
+      expect(r.map((i) => i.passo), giri.map((i) => i.passo));
+      expect(r.every((i) => i.nome.isEmpty), isTrue);
+    });
+
+    // Tempo run vero: 2 × 12 minuti con 3 di recupero.
+    final tempo = [
+      g(395, 1000, 0),
+      g(325, 851, 0),
+      for (var k = 0; k < 2; k++) ...[
+        g(341, 1000, 1),
+        g(337, 1000, 1),
+        g(42, 120, 1),
+        g(180, 456, 2, r: true),
+      ],
+      g(429, 1000, 4),
+      g(171, 424, 4),
+      g(1, 4, null),
+    ];
+    List<WorkoutStep> tempoRun(int serie, String minuti, String rec) => [
+      _passoCorsa(1, 'riscaldamento', 'Facile', minuti: '12'),
+      _passoCorsa(
+        2,
+        'principale',
+        'Tempo',
+        minuti: minuti,
+        serie: serie,
+        recupero: rec,
+      ),
+      _passoCorsa(3, 'defaticamento', 'Sciolto', minuti: '10'),
+    ];
+
+    test('ripetute e recuperi dai passi dell\'orologio', () {
+      final m = trattiDaMostrare('Corsa', tempo, tempoRun(2, '12', '180'));
+      expect(m.map((i) => i.nome), [
+        'Facile',
+        'Tempo 1/2',
+        '',
+        'Tempo 2/2',
+        '',
+        'Sciolto',
+      ]);
+      expect(m.map((i) => i.secondi), [720, 720, 180, 720, 180, 600]);
+      // Senza il recupero dopo l'ultima.
+      final senza = [...tempo]..removeAt(9);
+      expect(
+        trattiDaMostrare('Corsa', senza, tempoRun(2, '12', '180')).last.nome,
+        'Sciolto',
+      );
+    });
+
+    test('un allenamento diverso dalla seduta: nessun nome', () {
+      expect(
+        trattiDaMostrare('Corsa', tempo, tempoRun(3, '7', '120')),
+        isEmpty,
+      );
+    });
+
+    test('un passo chiuso prima non si prende quello dopo', () {
+      // 10 minuti chiusi a 9, poi 1 di recupero: il recupero resta tale.
+      final passi = [
+        _passoCorsa(
+          1,
+          'principale',
+          'Medio',
+          minuti: '10',
+          serie: 2,
+          recupero: '60',
+        ),
+      ];
+      final l = abbinaAlPiano('Corsa', [
+        g(540, 1500, null),
+        g(60, 100, null),
+        g(600, 1700, null),
+      ], passi);
+      expect(l.map((i) => i.secondi), [540, 60, 600]);
+      expect(l[1].recupero, isTrue);
+    });
+  });
+
   group("sedute registrate con l'app", () {
     // Rulli in ERG: 10 min, 3 × 8 min con 2 min di recupero.
     final passi = [

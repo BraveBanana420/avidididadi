@@ -27,6 +27,9 @@ class IntervalloFatto {
   /// I watt da tenere previsti dal blocco (sedute di bici dell'app); null se
   /// il blocco non li chiedeva o la seduta è di prima.
   final (int, int)? wattPrevisti;
+
+  /// Il passo dell'allenamento sull'orologio (vedi [GiroFit.passo]).
+  final int? passo;
   const IntervalloFatto({
     required this.recupero,
     required this.inizioS,
@@ -38,6 +41,7 @@ class IntervalloFatto {
     this.previstoS = 0,
     this.fase = '',
     this.wattPrevisti,
+    this.passo,
   });
 
   IntervalloFatto copia({
@@ -57,6 +61,7 @@ class IntervalloFatto {
     previstoS: previstoS ?? this.previstoS,
     fase: fase,
     wattPrevisti: wattPrevisti,
+    passo: passo,
   );
 
   IntervalloFatto conNome(String n) => copia(nome: n);
@@ -86,7 +91,8 @@ List<IntervalloFatto> intervalliDaIcu(Object? risposta) {
 /// Per tenerli sul telefono: una riga per intervallo. Le colonne nuove stanno
 /// in fondo (le righe vecchie ne hanno 5) e il nome è l'ultima, perché può
 /// contenere virgole. I watt previsti, se ci sono, vanno prima del nome come
-/// "@da-a": le righe senza restano come prima.
+/// "@da-a", e il passo dell'orologio come "#n": le righe senza restano come
+/// prima.
 String intervalliCsv(List<IntervalloFatto> l) => [
   for (final i in l)
     [
@@ -99,6 +105,7 @@ String intervalliCsv(List<IntervalloFatto> l) => [
       i.previstoS,
       i.fase.replaceAll(RegExp(r'[,\n\r]'), ' '),
       if (i.wattPrevisti case (final da, final a)) '@$da-$a',
+      if (i.passo case final p?) '#$p',
       i.nome.replaceAll(RegExp(r'[\n\r]'), ' '),
     ].join(','),
 ].join('\n');
@@ -107,22 +114,35 @@ final _wattPrevisti = RegExp(r'^@(\d+)-(\d+)$');
 
 List<IntervalloFatto> intervalliDaCsv(String testo) => [
   for (final riga in testo.split('\n'))
-    if (riga.trimRight().split(',') case final c when c.length >= 5)
-      _daRiga(c, c.length > 9 ? _wattPrevisti.firstMatch(c[8]) : null),
+    if (riga.trimRight().split(',') case final c when c.length >= 5) _daRiga(c),
 ];
 
-IntervalloFatto _daRiga(List<String> c, RegExpMatch? w) => IntervalloFatto(
-  recupero: c[0] == 'r',
-  inizioS: int.tryParse(c[1]) ?? 0,
-  secondi: int.tryParse(c[2]) ?? 0,
-  metri: double.tryParse(c[3]) ?? 0,
-  fcMedia: int.tryParse(c[4]) ?? 0,
-  wattMedi: c.length > 5 ? int.tryParse(c[5]) ?? 0 : 0,
-  previstoS: c.length > 6 ? int.tryParse(c[6]) ?? 0 : 0,
-  fase: c.length > 7 ? c[7] : '',
-  wattPrevisti: w == null ? null : (int.parse(w[1]!), int.parse(w[2]!)),
-  nome: c.length > 8 ? c.sublist(w == null ? 8 : 9).join(',') : '',
-);
+final _passoOrologio = RegExp(r'^#(\d+)$');
+
+IntervalloFatto _daRiga(List<String> c) {
+  var nome = 8; // dove comincia il nome, dopo i campi facoltativi
+  RegExpMatch? facoltativo(RegExp r) {
+    final m = c.length > nome + 1 ? r.firstMatch(c[nome]) : null;
+    if (m != null) nome++;
+    return m;
+  }
+
+  final w = facoltativo(_wattPrevisti);
+  final p = facoltativo(_passoOrologio);
+  return IntervalloFatto(
+    recupero: c[0] == 'r',
+    inizioS: int.tryParse(c[1]) ?? 0,
+    secondi: int.tryParse(c[2]) ?? 0,
+    metri: double.tryParse(c[3]) ?? 0,
+    fcMedia: int.tryParse(c[4]) ?? 0,
+    wattMedi: c.length > 5 ? int.tryParse(c[5]) ?? 0 : 0,
+    previstoS: c.length > 6 ? int.tryParse(c[6]) ?? 0 : 0,
+    fase: c.length > 7 ? c[7] : '',
+    wattPrevisti: w == null ? null : (int.parse(w[1]!), int.parse(w[2]!)),
+    passo: p == null ? null : int.parse(p[1]!),
+    nome: c.length > 8 ? c.sublist(nome).join(',') : '',
+  );
+}
 
 /// I passi in programma, una voce per ogni ripetizione: (nome, metri).
 /// "4 × 50 m Gambe" diventa quattro voci "Gambe 1/4"… da 50 m.
@@ -232,12 +252,18 @@ List<IntervalloFatto> intervalliDaGiri(List<GiroFit> giri) => [
       metri: g.metri,
       fcMedia: g.fcMedia,
       wattMedi: g.wattMedi,
+      passo: g.passo,
     ),
 ];
 
-/// File con i giri letti dal file originale dell'orologio (corsa, bici). Se
-/// è vuoto il file originale non aveva giri: non si riscarica.
+/// File con i giri letti dal file originale dell'orologio (corsa, bici), col
+/// passo dell'allenamento. Se è vuoto il file originale non aveva giri: non si
+/// riscarica.
 String fileGiri(String idSessione) =>
+    'giri_passi_${idSessione.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '_')}.csv';
+
+/// Le copie di prima, senza il passo: valgono finché non si riscarica il file.
+String fileGiriVecchio(String idSessione) =>
     'giri_${idSessione.toLowerCase().replaceAll(RegExp(r'[^a-z0-9]+'), '_')}.csv';
 
 /// File in cui restano gli intervalli di un'attività, già letti.
@@ -455,12 +481,16 @@ double _margine(_Tratto t) => t.metri > 0
 /// un giro non torna la corsa non seguiva la seduta (giri automatici di una
 /// corsa libera) e non si dà nessun nome: meglio nessuno che uno sbagliato.
 /// Finire prima della seduta invece va bene.
+///
+/// Se i giri dicono a quale passo dell'allenamento appartengono si usa quello
+/// ([_conPassiOrologio]); il conto dei tempi serve per tutti gli altri.
 List<IntervalloFatto> conNomiATempo(
   List<IntervalloFatto> fatti,
   List<WorkoutStep> passi,
 ) {
   final previsti = _trattiDelPiano(passi);
   if (previsti.isEmpty) return fatti;
+  if (_conPassiOrologio(fatti, previsti) case final l?) return l;
   final out = <IntervalloFatto>[];
   final pezzi = <IntervalloFatto>[]; // giri del tratto in corso
   var j = 0; // tratto previsto a cui si è arrivati
@@ -477,7 +507,7 @@ List<IntervalloFatto> conNomiATempo(
     if (j < previsti.length) resto = _intero(previsti[j]);
   }
 
-  for (final f in fatti) {
+  for (final (k, f) in fatti.indexed) {
     while (j < previsti.length) {
       final t = previsti[j];
       if (_quanto(f, t) <= resto + _margine(t)) break; // ci sta
@@ -496,10 +526,87 @@ List<IntervalloFatto> conNomiATempo(
     final t = previsti[j];
     pezzi.add(f);
     resto -= _quanto(f, t);
-    if (resto <= _margine(t)) prossimo();
+    if (resto <= _margine(t) &&
+        !_continua(fatti, k + 1, t, resto, previsti.elementAtOrNull(j + 1))) {
+      prossimo();
+    }
   }
   if (j < previsti.length) chiudi(); // finito prima della seduta
   return out;
+}
+
+/// Scarto entro cui un passo è finito proprio dove previsto.
+double _preciso(_Tratto t) => t.metri > 0 ? 20 : 15;
+
+/// Vero se i giri da [k] in poi arrivano proprio a [quanto] del tratto [t].
+bool _arrivaA(List<IntervalloFatto> fatti, int k, _Tratto t, double quanto) {
+  var somma = 0.0;
+  for (var i = k; i < fatti.length && somma < quanto; i++) {
+    somma += _quanto(fatti[i], t);
+    if ((somma - quanto).abs() <= _preciso(t)) return true;
+  }
+  return false;
+}
+
+/// Al tratto [t] manca poco ([resto] è nel margine): è stato chiuso un po'
+/// prima o va ancora avanti? In un passo lungo il margine è di minuti (5 su
+/// 50) e ci sta un giro intero: se i giri dopo arrivano proprio alla fine
+/// prevista sono ancora suoi, a meno che non siano il passo [dopo].
+bool _continua(
+  List<IntervalloFatto> fatti,
+  int k,
+  _Tratto t,
+  double resto,
+  _Tratto? dopo,
+) =>
+    resto > _preciso(t) &&
+    _arrivaA(fatti, k, t, resto) &&
+    (dopo == null || !_arrivaA(fatti, k, dopo, _intero(dopo)));
+
+/// L'abbinamento dai passi scritti dall'orologio: i giri di fila con lo stesso
+/// passo sono un tratto solo, anche se il giro automatico li ha spezzati, e i
+/// tratti seguono in ordine quelli della seduta. Null se i giri non hanno il
+/// passo o se l'allenamento sull'orologio era fatto in un altro modo.
+List<IntervalloFatto>? _conPassiOrologio(
+  List<IntervalloFatto> fatti,
+  List<_Tratto> previsti,
+) {
+  final gruppi = <List<IntervalloFatto>>[];
+  final fuori = <IntervalloFatto>[]; // corsi dopo la fine dell'allenamento
+  for (final f in fatti) {
+    if (f.passo == null) {
+      fuori.add(f);
+    } else if (fuori.isNotEmpty) {
+      return null; // un buco in mezzo: non si sa dov'era
+    } else if (gruppi.isNotEmpty && gruppi.last.first.passo == f.passo) {
+      gruppi.last.add(f);
+    } else {
+      gruppi.add([f]);
+    }
+  }
+  if (gruppi.length < 2) return null;
+  // Certi orologi non segnano i recuperi: allora conta solo l'ordine.
+  final segnati = gruppi.any((g) => g.first.recupero);
+  final out = <IntervalloFatto>[];
+  var j = 0;
+  for (final g in gruppi) {
+    bool torna(_Tratto t) {
+      if (segnati && g.first.recupero != t.recupero) return false;
+      // Più corto va bene (chiuso col tasto), molto più lungo è un altro passo.
+      final quanto = g.fold(0.0, (s, f) => s + _quanto(f, t));
+      return quanto <= _intero(t) * 1.5 + _margine(t);
+    }
+
+    while (j < previsti.length &&
+        previsti[j].facoltativo &&
+        !torna(previsti[j])) {
+      j++;
+    }
+    if (j >= previsti.length || !torna(previsti[j])) return null;
+    out.add(_unisci(g, previsti[j]));
+    j++;
+  }
+  return [...out, ...fuori];
 }
 
 /// I giri di un tratto (spezzato dal giro automatico di 1 km) in una riga

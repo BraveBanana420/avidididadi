@@ -153,7 +153,8 @@ class HealthConnectService {
   }
 
   /// Frequenza cardiaca, distanza, calorie e passi nella finestra della sessione,
-  /// da qualunque app li abbia scritti (per esempio l'orologio Garmin).
+  /// da qualunque app li abbia scritti (per esempio l'orologio Garmin): ogni
+  /// campione porta la sua app, così [sessioneDa] non somma i doppioni.
   Future<MetricheHc> metricheDi(RecordHc r) async {
     await _configura();
     final punti = await _h.getHealthDataFromTypes(
@@ -168,6 +169,7 @@ class HealthConnectService {
             p.dateFrom,
             p.dateTo,
             (p.value as NumericHealthValue).numericValue.toDouble(),
+            _pacchetto(p),
           ),
     ];
     return MetricheHc(

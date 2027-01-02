@@ -2,6 +2,12 @@
 
 English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points, one line each. Greek: [CHANGELOG.el.md](CHANGELOG.el.md).
 
+## 1.9.5
+
+- Distance, steps and calories: data from watch and phone are no longer added together, so runs no longer show up twice as long; past ones are corrected too.
+- Running and cycling with Garmin: the segments follow the workout loaded on the watch, even with the automatic 1 km lap, with no extra blocks.
+- Assistant and webhook: the same run is sent only once, and its segments are no longer mistaken for extra kilometres.
+
 ## 1.9.4
 
 - Workouts: the figure is next to every exercise in the catalogue, in strength, mobility, routines and bricks too, and also in those already created.
