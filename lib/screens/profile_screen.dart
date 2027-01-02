@@ -291,24 +291,24 @@ class ProfileScreen extends StatelessWidget {
                           CreaPianoScreen(state: state),
                           evidenza: true,
                         ),
-                        // Versione semplice: niente schede del personal trainer.
-                        if (p.modoAvanzato)
-                          voce(
-                            Icons.assignment_rounded,
-                            l10n.mieSchede,
-                            state.schedeAttive.isEmpty
-                                ? l10n.schedePersonalTrainerO
-                                : l10n.corso(
-                                    state.schedeAttive
-                                        .map(
-                                          (s) => s.nome.isEmpty
-                                              ? mostra(s.sport)
-                                              : s.nome,
-                                        )
-                                        .join(', '),
-                                  ),
-                            SchedeScreen(state: state),
-                          ),
+                        // Anche nella versione semplice: chi segue un personal
+                        // trainer la cerca qui, con o senza sensori.
+                        voce(
+                          Icons.assignment_rounded,
+                          l10n.mieSchede,
+                          state.schedeAttive.isEmpty
+                              ? l10n.schedePersonalTrainerO
+                              : l10n.corso(
+                                  state.schedeAttive
+                                      .map(
+                                        (s) => s.nome.isEmpty
+                                            ? mostra(s.sport)
+                                            : s.nome,
+                                      )
+                                      .join(', '),
+                                ),
+                          SchedeScreen(state: state),
+                        ),
                       ],
                     ),
                     voce(

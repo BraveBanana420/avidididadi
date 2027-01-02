@@ -8,6 +8,7 @@ English translation of [CHANGELOG.md](CHANGELOG.md): same versions, same points,
 - Running and cycling with Garmin: the segments follow the workout loaded on the watch, even with the automatic 1 km lap, with no extra blocks.
 - Assistant and webhook: the same run is sent only once, and its segments are no longer mistaken for extra kilometres.
 - Your assistant (ChatGPT, Gemini, Claude): if the plan needs changing, the block to import comes with the analysis, otherwise it explains why none is needed; running cadence is in steps per minute.
+- My plans: always visible in the Profile, without turning on the advanced features.
 
 ## 1.9.4
 

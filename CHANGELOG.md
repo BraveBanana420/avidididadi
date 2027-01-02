@@ -8,6 +8,7 @@ Una sezione per ogni versione distribuita: novità rispetto alla precedente, mol
 - Corsa e bici col Garmin: i tratti seguono l'allenamento caricato sull'orologio, anche con il giro automatico di 1 km, senza blocchi in più.
 - Assistente e webhook: la stessa corsa arriva una volta sola, e i tratti non si confondono più con altri chilometri.
 - Il tuo assistente (ChatGPT, Gemini, Claude): se il piano va cambiato il blocco da importare arriva insieme all'analisi, altrimenti spiega perché non serve; la cadenza della corsa è in passi al minuto.
+- Le mie schede: nel Profilo si vedono sempre, senza accendere le funzioni avanzate.
 
 ## 1.9.4
 
