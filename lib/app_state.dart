@@ -3277,14 +3277,19 @@ class AppState extends ChangeNotifier {
     final t = await Storage.leggiTesto(file);
     if (t != null) return intervalliDaCsv(t);
     final chiave = await ChiaveIntervals.leggi();
-    if (chiave == null) return const [];
+    // La copia di prima, senza i passi dell'orologio: meglio di niente.
+    final vecchio = fileGiriVecchio(s.id);
+    final prima = intervalliDaCsv(await Storage.leggiTesto(vecchio) ?? '');
+    if (chiave == null) return prima;
     try {
       final giri = await ClientIntervals(chiave)
           .giriOrologio(s.id.substring(prefissoIcu.length));
+      if (giri.isEmpty && prima.isNotEmpty) return prima;
       await Storage.scriviTesto(file, intervalliCsv(giri));
+      await Storage.cancella(vecchio);
       return giri;
     } on ErroreIntervals {
-      return const []; // senza rete: si riprova la prossima volta
+      return prima; // senza rete: si riprova la prossima volta
     }
   }
 
