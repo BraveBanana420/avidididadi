@@ -2,6 +2,11 @@
 
 Una sezione per ogni versione distribuita: novità rispetto alla precedente, molto in breve, una riga per punto senza a capo interni (il testo va anche sul Desktop come `Avidididadi-<versione>-novita.txt`).
 
+## 1.9.5
+
+- Distanza, passi e calorie: non si sommano più i dati di orologio e telefono, niente più corse lunghe il doppio; si correggono anche quelle passate.
+- Corsa e bici col Garmin: i tratti seguono l'allenamento caricato sull'orologio, anche con il giro automatico di 1 km, senza blocchi in più.
+
 ## 1.9.4
 
 - Sedute: la figura è accanto a ogni esercizio del catalogo, anche in forza, mobilità, schede e brick, e pure in quelle già create.
